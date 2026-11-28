@@ -218,15 +218,19 @@ implementation's clamps, that constant, `SYSTEM_PROMPT` and this file.
 ## 2. The ObservationRecord path
 
 One object per measured quantity, in a JSON array. The app converts units, chooses the scale
-exponents, places the bodies, derives the initial speeds, evaluates the qLock exponent `q_exact`
-and reuses the shared correction D₀ — **the AI supplies transcribed observations only**.
+exponents, places the bodies, derives the initial speeds and declares the physics — **the AI
+supplies transcribed observations only**. Before any form is chosen, the shared build step evaluates
+the qLock exponent `q_exact` once, at the innermost satellite's semi-major axis (it needs the central
+body's radius, so records without that radius are rejected), and rejects the input when the value
+(rounded to four decimals) lies outside the range of `q`.
 (Wave 357g: the builder now declares the form by the rotation rows. When the central body and every
 satellite have a rotation row (`rotation_period` or `spin`), it declares **the same rule form as the
 in-place planet books** — variant `g3k1`: geoPN=3, kFrame=0, the K1 rule R_d = Y_k m, G_loc n = 2, a 3D
 book with a planar initial state. When any body has no rotation row, it declares the reference form
 compared with the observed inputs as they are — variant `g1kf0`: geoPN=1, kFrame=0, λ_PN=1, a 2D book.
-Neither form evaluates `q_exact` or reuses the shared D₀, and neither has a matched value; `q_exact`
-and D₀ remain only in the earlier form (variant `kf1`), which is kept for a system whose receiver check
+In both new forms that value and the shared correction D₀ are not used in the calculation, and
+neither form has a matched value; `q_exact` (rounded, as `q`) and D₀ are settings of the earlier
+form only (variant `kf1`), which is kept for a system whose receiver check
 or self-check does not pass the declared form. The app's result line names the form taken and, for
 geoPN=1, the bodies without a rotation row. See §419.)
 The mandatory quantities, the SI units, the rejection rules and the ±1% self-check are unchanged
@@ -716,8 +720,8 @@ mass・semi_major_axis・orbital_period について複数出典が 1% を超え
 | スケール指数 L/T/M | `L=floor(log10 R_中心[m])`、**`T=L−4`・`M=L+19`**(規約 `L−T=4` で c₀=3×10⁴、`M+2T−3L=11` で G=6.674 が保たれる唯一の1径数族)。値域に収まらないときだけ L を ±1、±2…とずらす |
 | 単位換算 | SI 値 ÷ 10^L(長さ)・÷ 10^M(質量)・× 10^T(角速度)。換算後は**有効9桁へ正規化**(出典桁より十分深い — 2進変換の桁ノイズだけを落とす) |
 | 配置・初速 | カタログ経路と**同一の関数**(実ケプラー接線速度。二体は重心系 — 惑星ティアは近点整列 `barycentric-peri`・**恒星ティアは遠点整列 `barycentric-apo`**〔第211便: DFM 版と初期位相を統一。自己診断は感度最大の近点位相の複製で実施〕、多衛星は近点整列 `kepler-peri`)。初速較正 f=1.000 |
-| `q` | qLock の**厳密一致式** `q_exact = q* + 3·ln(a/(R+a))/ln((R+a)/R)`(第172便の運用規約)を**最内衛星の a で1回だけ**評価した直値(小数4桁)。多天体系では実行時 qLock を掛けない(a_ref が一意に決まらない — 🟠🌞 と同じ既存裁定) |
-| `D₀` | **0.006**(🌘 で決まった共有値の流用。**本系でのフィットはゼロ**) |
+| `q` | qLock の**厳密一致式** `q_exact = q* + 3·ln(a/(R+a))/ln((R+a)/R)`(第172便の運用規約)を**最内衛星の a で1回だけ**評価した直値(小数4桁)。多天体系では実行時 qLock を掛けない(a_ref が一意に決まらない — 🟠🌞 と同じ既存裁定)。第359便f: この値は、形を選ぶ前の共通の段で 1 度だけ数え(中心の天体の半径が要る)、値域の外なら入力を断る —— 計算に使うのは前の形 `kf1` だけ(新しい 2 つの形 `g3k1`・`g1kf0` は `q:3` を宣言する) |
+| `D₀` | **0.006**(🌘 で決まった共有値の流用。**本系でのフィットはゼロ**)。第359便f: 前の形 `kf1` の設定 —— 新しい 2 つの形 `g3k1`・`g1kf0` は使わない(`D0:0.1` を宣言する) |
 | 物理の宣言(第357便g〔§419〕から —— **既定**) | **形は自転の行の有無で選ぶ**(§419 の「統合の後の直し 2」): 中心の天体と衛星の全部に自転の行(`rotation_period` か `spin`)が在れば下の `g3k1`、1 つでも欠ければ **観測入力のまま照合する基準の形**(変種 `g1kf0`: `geoPN:1`・`kFrame:0`・`lambdaPN:1`・`D0:0.1`・`q:3`・`frameWeight:"share"`・二次元 —— 合わせる値を持たない)。出来た本の 1 行が、採った形と、自転の行が無い天体の名を挙げる。**在位の惑星の本と同じ規則の形**(変種 `g3k1`): `geoPN:3`・`kFrame:0`・`lambdaPN:0`・`relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM"}, pairs:"all", history:"positions", initMotion:"observed"}`・`gLoc:{law:"kappaC2"}`・`coord:"3d"`(初期状態は平面 z = v_z = 0)。引きずりの半径は規則 R_d = Y_k m で、**合わせる値を持たない**(上の `q`・`D₀` の行は使わない —— q=3・D0=0.1・frameWeight "share" は在位の惑星の本と同じ値で、kFrame 0 では走行に効かない)。選んだ形(`g3k1` か `g1kf0`)が受理器か自己診断を通らない系だけ、上の行の前の形(変種 `kf1`)で組み立て、理由を説明の文と注記に書く。`g3k1` と同じ宣言の二次元の版は無い(G_loc は三次元の本だけ) |
 | `camera.scale` | 最外衛星の遠点距離 × 1.2 を**有効2桁へ切り捨て** |
 | `dispMag` | 中心天体の描画半径が `camera.scale` の 3〜15% 帯の幾何中央へ最も近くなる刻み(1/3×10^k) |

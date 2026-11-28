@@ -135919,7 +135919,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       // 変異 2〜4(第358便): 形の決まりの字を「いつも geoPN=3」の字へ戻すと落ちる(入口の英語の行・仕様の英語の §2・表の行)
       const cut = (t, a, b) => { const i = t.indexOf(a), j = i >= 0 ? t.indexOf(b, i) : -1; return (i >= 0 && j > i) ? t.slice(0, i) + t.slice(j) : null; };
       const m2 = cut(CH, ' — geoPN=3 (the same rule form as the standing planet presets) when every body', ' If you cannot open sources,');
-      const m3 = cut(AS, 'When any body has no rotation row,', 'Neither form evaluates');
+      const m3 = cut(AS, 'When any body has no rotation row,', 'In both new forms that value');   // 第359便f: 切り口の字を §2 の新しい文の頭に(判定は不変)
       const m4 = cut(AS, '1 つでも欠ければ **観測入力のまま照合する基準の形**', '**在位の惑星の本と同じ規則の形**(変種 `g3k1`): ');
       if (!(m2 && formTextWhy(m2, AS).length === 1)) bad.push('⑥ 変異 2(入口の英語の行)で落ちないか、切る所が無い');
       if (!(m3 && formTextWhy(CH, m3).length === 1)) bad.push('⑥ 変異 3(仕様の英語の §2)で落ちないか、切る所が無い');
