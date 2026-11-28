@@ -32,6 +32,7 @@ export const DECL = Object.freeze({
   range: Object.freeze(AP.RANGES.main.slice()), rangesCmp: Object.freeze({ lo: Object.freeze(AP.RANGES.lo.slice()), hi: Object.freeze(AP.RANGES.hi.slice()) }), nFit: 8,
   three: Object.freeze([1, 2, 4]),                                      // 箱の記録と同じ 3 つの温度(T_B の倍)で当てた比 —— 比べ
   tbMult: Object.freeze([0.5, 0.75, 1, 1.5, 2, 3]), TK: Object.freeze([100, 200, 300, 500]),
+  recPts: Object.freeze({ H2: Object.freeze([1, 2, 4]), He: Object.freeze([0.5, 0.75, 1, 1.5, 2, 3]) }),   // 探索の走行の記録の箱と同じ名目の温度(水素は T_B の倍・ヘリウムは器の温度)—— 式の値を並べるため(器は記録を読まない)
   tabSolve: Object.freeze({ K: 8000, nR: 320, seed: 5 }),               // 合わせ(同時に満たす点)に使った向きの組
   tabRead: Object.freeze({ K: 8000, nR: 480, seed: 2 }),                // 表(物の単位の B・押しが理想と同じになる温度)に使う向きの組
   tbNominal: Object.freeze({ He: 0.6875034447908492, H2: 4.399943951545807 }),   // 合わせの点の名目の温度(器の単位 —— 当てる温度の物差し。探索の解の記録の値)
@@ -92,6 +93,12 @@ export function boyleRows(U, tabR) {
   ];
 }
 
+/** 記録の箱と同じ名目の温度の、2 つの粒の式(並べるためだけ) */
+export function recPtsRows(tabR) {
+  return DECL.recPts.H2.map((m) => { const T = m * DECL.tbNominal.H2; return { gas: 'H2', mult: m, T0: T, B: BH(T, tabR), err: BHerr(T, tabR) }; })
+    .concat(DECL.recPts.He.map((T) => ({ gas: 'He', mult: null, T0: T, B: BM(T), err: null })));
+}
+
 /* ───────── 零試験 ───────── */
 const rel = (a, b) => Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-300);
 export function pureScenes() {
@@ -108,10 +115,10 @@ export function pureScenes() {
   // g5: 単位の換算(a・b → 長さ・温度・体積)を逆に戻すと与えられた値
   { const bBack = U.bM * U.vol / 1000, tbBack = U.tau * U.aM / U.bM, volBack = U.ell ** 3 * 1e-24 * GIVEN.NA; z.g5 = { what: '単位の換算 —— b_M × 体積の単位 = ヘリウムの b・τ × a_M ÷ b_M = a ÷ (R b)・体積の単位 = ℓ³ N_A', bBack, tbBack, volBack, ok: rel(bBack, GIVEN.He.b) < 1e-12 && rel(tbBack, GIVEN.He.a / (GIVEN.R * GIVEN.He.b)) < 1e-12 && rel(volBack, U.vol) < 1e-12 }; }
   // g6: 宣言の結びの長さ = 0.74 Å ÷ ℓ(探索の記録の値と bit で同じ)・ℓ・τ も探索の記録と bit で同じ
-  { z.g6 = { what: '結びの長さ 0.74 Å ÷ ℓ = 宣言の d・ℓ・τ = 探索の解の記録', d: U.dFromBond, ell: U.ell, tau: U.tau, ok: U.dFromBond === DECL.dH && U.ell === DECL.explored.ell && U.tau === DECL.explored.tau }; }
+  { z.g6 = { what: '結びの長さ 0.74 Å ÷ ℓ = 宣言の d・ℓ・τ = 探索の解の記録(相対 1e-12 —— Node の版の末尾の bit を許す)', d: U.dFromBond, ell: U.ell, tau: U.tau, ok: rel(U.dFromBond, DECL.dH) < 1e-12 && rel(U.ell, DECL.explored.ell) < 1e-12 && rel(U.tau, DECL.explored.tau) < 1e-12 }; }
   // g7: 合わせに使った向きの組・当てる範囲で、b の比・a の比 = 探索の解の記録(bit)・与えられた比との差は二分の幅の内
   { const tb = tabOf(DECL.tabSolve), m = fitOn((T) => BM(T), DECL.range), h = fitOn((T) => BH(T, tb), DECL.range), bR = h.b / m.b, aR = h.a / m.a;
-    z.g7 = { what: '同時に満たす点 —— 比 = 探索の解の記録(bit)・与えられた比との差 < 1e-3(b)・< 1e-3(a ÷ a)', bR, aR, TBH: h.TBroot, ok: bR === DECL.explored.bRatio && aR === DECL.explored.aRatio && h.TBroot === DECL.tbNominal.H2 && m.TBroot === DECL.tbNominal.He && Math.abs(bR - TGT.b) < 1e-3 && Math.abs(aR / TGT.a - 1) < 1e-3 }; }
+    z.g7 = { what: '同時に満たす点 —— 比と B = 0 の根 = 探索の解の記録(相対 1e-12)・与えられた比との差 < 1e-3(b)・< 1e-3(a ÷ a)', bR, aR, TBH: h.TBroot, ok: rel(bR, DECL.explored.bRatio) < 1e-12 && rel(aR, DECL.explored.aRatio) < 1e-12 && rel(h.TBroot, DECL.tbNominal.H2) < 1e-12 && rel(m.TBroot, DECL.tbNominal.He) < 1e-12 && Math.abs(bR - TGT.b) < 1e-3 && Math.abs(aR / TGT.a - 1) < 1e-3 }; }
   // g8: 直線の当てはめ —— b − a/T の点から b・a を戻す
   { const Ts = [0.5, 1, 2, 4], f = fitFixed((T) => 2.1 - 1.4 / T, Ts); z.g8 = { what: 'fitBA —— 直線の点から b・a を戻す', b: f.b, a: f.a, ok: Math.abs(f.b - 2.1) < 1e-12 && Math.abs(f.a - 1.4) < 1e-12 }; }
   // g9: 式の線 —— T = a ÷ (R b) で 0・高い温度で b へ
@@ -122,3 +129,47 @@ export function pureScenes() {
 }
 export function pureGates(z) { return Object.fromEntries(Object.entries(z).map(([k, v]) => [k, !!v.ok])); }
 export const N_PURE = 10;
+
+/* ───────── 本体の表と門 ───────── */
+/** 表を全部作る(器の本体 —— 同期・settleRun が Math の関数をずらして走らせ直す) */
+export function tablesAll() {
+  const t0 = Date.now(), tm = {}, mark = (k) => { tm[k] = { wallSec: (Date.now() - t0) / 1000 }; };
+  const J = {};
+  const tabS = tabOf(DECL.tabSolve), tabR = tabOf(DECL.tabRead); mark('tables');
+  J.units = unitsRows(); mark('units');
+  J.B = bRows(J.units, tabR); mark('B');
+  J.ab = abRows(tabS, tabR); mark('ab');
+  J.boyle = boyleRows(J.units, tabR); mark('boyle');
+  J.recPts = recPtsRows(tabR); mark('recPts');
+  J.timing = tm;
+  return J;
+}
+/** settle の後に足す欄(零試験・まとめ・門) */
+export function finish(J) {
+  J.pure = { scenes: pureScenes() };   // 零試験は Math の関数をずらさない走行で(bit の比べを、ずらした走り直しで揺らさない)
+  J.pure.gates = pureGates(J.pure.scenes);
+  const at = (gas, TK) => J.B.find((r) => r.gas === gas && r.tag === 'K' && r.TK === TK);
+  J.summary = {
+    diff300: { He: at('He', 300).diff, H2: at('H2', 300).diff }, diff100: { He: at('He', 100).diff, H2: at('H2', 100).diff },
+    B0atNominal: { He: J.B.find((r) => r.gas === 'He' && r.mult === 1).B0, H2: J.B.find((r) => r.gas === 'H2' && r.mult === 1).B0 },
+    abMain: (() => { const r = J.ab.rows.find((q) => q.name === 'main' && q.tab === 'solve'); return { b: r.bRatio, a: r.aRatio }; })(),
+    abThree: (() => { const r = J.ab.rows.find((q) => q.name === 'three'); return { b: r.bRatio, a: r.aRatio }; })(),
+    abMove: J.ab.rows.filter((q) => q.name === 'lo' || q.name === 'hi').map((q) => ({ name: q.name, range: q.range, b: q.bRatio, a: q.aRatio })),
+    boyleK: Object.fromEntries(J.boyle.map((r) => [r.gas, r.boyleK])), nominalK: Object.fromEntries(J.boyle.map((r) => [r.gas, r.nominalK])),
+    given: { b: TGT.b, a: TGT.a }, used: DECL.used.length,
+  };
+  J.gates = gatesOf(J); J.ok = Object.values(J.gates).every(Boolean);
+  return J;
+}
+export function gatesOf(J) {
+  const nB = 2 * (DECL.tbMult.length + DECL.TK.length);
+  return {
+    pure: Object.values(J.pure.gates).every(Boolean) && Object.keys(J.pure.gates).length === N_PURE,
+    units: [J.units.ell, J.units.tau, J.units.vol, J.units.bM, J.units.aM].every(Number.isFinite),
+    B: J.B.length === nB && J.B.every((r) => Number.isFinite(r.B) && Number.isFinite(r.line) && (r.gas === 'He' ? r.err === null : Number.isFinite(r.err))),
+    ab: J.ab.rows.length === 5 && J.ab.rows.every((r) => Number.isFinite(r.bRatio) && Number.isFinite(r.aRatio)) && J.ab.halves.length === 2,
+    boyle: J.boyle.length === 2 && J.boyle.every((r) => Number.isFinite(r.boyleK) && Number.isFinite(r.nominalK)),
+    recPts: J.recPts.length === DECL.recPts.H2.length + DECL.recPts.He.length && J.recPts.every((r) => Number.isFinite(r.B)),
+    used4: DECL.used.length === 4 && J.summary.used === 4,
+  };
+}
