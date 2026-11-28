@@ -6072,3 +6072,8 @@ SYSTEM_PROMPT の規則 13(逐語):
 - **何を足したか**: 内蔵の本 👥 `twoBodyOnly3d`(群「運動と時空」の ♊ の直前・`sampleClass:"principle"`)・器 `tests/exp-w357e-twobody.mjs`・lib `tests/lib-w357e-twobody.mjs`・正本 `tests/out/twobody-w357e.json`・段 `twobody-357e`・PHYSICS〔第357便e〕・構成案の論文3 の ⑤ と V3-1 に「足した」。
 - **AI が読むときの要点**: 宣言は ⚖️ `binaryCheckRatio3Inertial3d` の写しで、変えたのは質量比 1:10・D0 = 0(背景なし)・説明の文だけ。宇宙に在るのは 2 つの天体だけで、引きずりの比と局所重力の比が質量の比と同じ(軽い方が重い方の座標に引かれる)。2 体に共通の並進は、相対の位置と相対の速さに出ない(門で見た 2 つの量だけ)。近点の移動の物差しは ♊・⚖️ で見る(画面の刻みでは刻みの誤差の方が大きい)。2 体で慣性と重力の解釈を言い切らない・ジャイロトルクの採否には触れない。
 - QA `behavior.twobody357e`(門 count・trans・beta・ratio・canon・bookSame・rerun・自己試験 16 例・対象の html で作り直して正本と照合・本の宣言の守り)・`docs.twobody357e`(本の文 ja/en・本節・入口の表・§6 の表・構成案の行・段の行・.gitignore・post-merge・書かない語)。
+
+## 421. 第359便a —— 論文 5 の気体の圧力: ファンデルワールスの状態方程式の線と、主の列の比べ(原仮定者の文(2026-11-27)・統括の検証項目 R529・**診断と文書だけ** —— エンジン・既定の値・受理器・内蔵の本・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何を足したか**: 器 `tests/exp-w359a-gasline.mjs`・lib `tests/lib-w359a-gasline.mjs`(探索の lib `tests/lib-w358an-vdw.mjs`・`tests/lib-w358ap-r6.mjs` の口を呼ぶ)・文書の lib `tests/lib-w359a-gaslinedoc.mjs`・正本 `tests/out/gasline-359a.json`・段 `gasline-359a`・探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る) `tests/data-w359a-gasboxrec.json`・PHYSICS〔第359便a〕・構成案の論文 5 の ⑭ 表 6f。
+- **AI が読むときの要点**: ヘリウム = 単原子・水素 = 長さを固定した一対・近づけない距離は定数・引き合いは ε ÷ r²(届く長さは定数)—— 物理化学の「大きさを定めた球 + 引き合い」と同じ形の候補の列で、仮説に固有の所は扱っていない。合わせに使った数は 4 つ(ヘリウムの b・a・水素の b の比・a の比 —— 与えられた値・文献の値・未照合)。式の線との差は数で読む(300 K で -0.36・-0.19 cm³/mol)。箱の数は探索の走行の記録(器が数え直した数ではない)。
+- QA `behavior.gasline359a`(零試験と表の一部を作り直して正本と同じ・別に書いた式〔式の線・単位の換算・硬い球の 2π/3〕・import の一覧)・`docs.gasline359a`(門・版・来歴・原文と表が PHYSICS と PAPER_PLAN に逐語・節の位置・記録の但し書き・書かない語・変異 2)。
