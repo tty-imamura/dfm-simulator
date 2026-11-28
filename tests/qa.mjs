@@ -60,10 +60,18 @@ function secUntilNext329c(text, i, seps) {
 //   (文字列は書き換えられない値なので、写しを共有しても、読む側の結果は同じ)。ファイルが書き換わっていれば読み直す。バッファで読む読み・リポジトリの外の道・小さいファイル・
 //   stat できない道(無いファイル ほか)は、元の関数をそのまま呼ぶ(例外の字も元のまま)。持つ字数には上限(古い順に手放す)。QA_READ_CACHE=0 で切る(比べるため)。
 //   heap の上限・判定・検査の順は変えていない。QA lint.qaHeapRelease310 が、この塊の在ることと働き(同じ読みは数えられる・書き換えで読み直す・外の道とバッファは素通し)を見る。
-const QA_READ_CACHE_358 = (() => {
-  const orig = fs.readFileSync, cache = new Map(), st = { hit: 0, miss: 0, pass: 0, chars: 0, evict: 0 };
-  const MAX_CHARS = Number(process.env.QA_READ_CACHE_MAX_CHARS || 96e6), MIN_BYTES = 65536n, on = process.env.QA_READ_CACHE !== '0';
-  const rootPrefix = ROOT.endsWith(path.sep) ? ROOT : ROOT + path.sep;
+// 第359便f(原仮定者の指示(2026-11-28)を受けた、文書と道具の点検・統括の検証項目 R534): 共有を作る関数に分けた(上限と根の道を渡せる —— 検査が、動いている共有を壊さずに、
+//   小さい上限の写しを作って試す)。(i) 上限より大きい 1 本は共有に入れず、読んだ字をそのまま返す(前に持っていた同じ道の写しは手放す)(ii) 上限の指定が 0 以上の数で
+//   なければ既定の 9,600 万字(iii) 持つ字数は、どの時点でも上限を越えない。既定の上限(いちばん大きい文書は約 2,300 万字)での当たりの数・手放しの順・返す字は前の版と同じ。
+//   QA lint.qaHeapRelease310 と lint.readCache359f が見る。
+function readCacheMaxChars358(v) {
+  const n = (v === undefined || v === null || v === '') ? NaN : Number(v);
+  return n >= 0 ? n : 96e6;
+}
+function makeReadCache358(o) {
+  const orig = o.orig, cache = new Map(), st = { hit: 0, miss: 0, pass: 0, chars: 0, evict: 0, over: 0 };
+  const MAX_CHARS = o.maxChars, MIN_BYTES = 65536n;
+  const rootPrefix = o.root.endsWith(path.sep) ? o.root : o.root + path.sep;
   function readFileSyncShared358(p, opt) {
     const enc = typeof opt === 'string' ? opt : (opt && typeof opt === 'object' && (opt.flag === undefined || opt.flag === 'r') ? opt.encoding : null);
     if (typeof p !== 'string' || !(enc === 'utf8' || enc === 'utf-8')) { st.pass++; return orig.apply(fs, arguments); }
@@ -74,12 +82,19 @@ const QA_READ_CACHE_358 = (() => {
     if (c && c.key === key) { st.hit++; cache.delete(abs); cache.set(abs, c); return c.text; }
     const text = orig.call(fs, abs, 'utf8');
     if (c) { st.chars -= c.text.length; cache.delete(abs); }
-    cache.set(abs, { key, text }); st.chars += text.length; st.miss++;
+    st.miss++;
+    if (text.length > MAX_CHARS) { st.over++; return text; }   // 第359便f (i): 上限より大きい 1 本は持たない
+    cache.set(abs, { key, text }); st.chars += text.length;
     for (const [k, v] of cache) { if (st.chars <= MAX_CHARS || k === abs) break; cache.delete(k); st.chars -= v.text.length; st.evict++; }
     return text;
   }
-  if (on) fs.readFileSync = readFileSyncShared358;
-  return { version: 'w358-readcache-1', on, stats: st, files: () => cache.size, orig, maxChars: MAX_CHARS };
+  return { read: readFileSyncShared358, stats: st, files: () => cache.size, maxChars: MAX_CHARS };
+}
+const QA_READ_CACHE_358 = (() => {
+  const orig = fs.readFileSync, on = process.env.QA_READ_CACHE !== '0';
+  const C = makeReadCache358({ orig, maxChars: readCacheMaxChars358(process.env.QA_READ_CACHE_MAX_CHARS), root: ROOT });
+  if (on) fs.readFileSync = C.read;
+  return { version: 'w358-readcache-2', on, stats: C.stats, files: C.files, orig, maxChars: C.maxChars, make: makeReadCache358, maxCharsOf: readCacheMaxChars358 };
 })();
 // ==== 第358便 の塊(ここまで)====
 // 第286便b(原仮定者の裁定(第76報)AN59): **cLight の真値化の世代**。実単位の本の c は c_SI·10^(T−L)(L−T=4 の族 29979.2458・
@@ -86050,7 +86065,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       try {
         const RC = QA_READ_CACHE_358, src358 = fs.readFileSync(path.join(ROOT, 'tests', 'qa.mjs'), 'utf8');
         const i0 = src358.indexOf('// ==== 第358便 の塊(ここから —— 大きいファイルの読みを 1 つの写しに)===='), i1 = src358.indexOf('const C_TRUE_286B');
-        if (!(i0 >= 0 && i1 > i0 && RC.version === 'w358-readcache-1')) bad.push('第358便: 読みの共有の塊が、最初の大きい読み(C_TRUE_286B)の前に無い');
+        if (!(i0 >= 0 && i1 > i0 && RC.version === 'w358-readcache-2')) bad.push('第358便: 読みの共有の塊が、最初の大きい読み(C_TRUE_286B)の前に無い');
         if (RC.on) {
           if (fs.readFileSync.name !== 'readFileSyncShared358') bad.push('第358便: fs.readFileSync が包まれていない');
           const big = path.join(ROOT, 'docs', 'PHYSICS.md'), h0 = RC.stats.hit;
@@ -86070,7 +86085,17 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
             if (thrown !== 'ENOENT') bad.push('第358便: 無いファイルの例外が元のままでない(' + thrown + ')');
           } finally { for (const f of [tmpOut, tmpIn]) { try { fs.unlinkSync(f); } catch { /* 無い */ } } }
         }
-        rc358 = ` / **大きいファイルの読みを 1 つの写しに**(第358便 —— 台本の頭の塊 ${RC.version}・${RC.on ? '働いている' : 'QA_READ_CACHE=0 で切ってある'}): リポジトリの中の utf8 の読みは、ファイルが同じなら同じ文字列を返す(ここまでの共有 ${RC.stats.hit} 回・読み ${RC.stats.miss} 回・素通し ${RC.stats.pass} 回・持つ字数の上限 ${RC.maxChars})・書き換えで読み直す・外の道とバッファと無いファイルは元のまま。heap の上限は変えていない`;
+        // 第359便f(R534): 小さい上限の写し(動いている共有とは別 —— 根は一時の場所)で、上限を越える 1 本は持たない・持つ字数は上限を越えない
+        {
+          const os359 = await import('node:os'), d359 = fs.mkdtempSync(path.join(os359.tmpdir(), 'w359f-heap-'));
+          try {
+            const C = RC.make({ orig: RC.orig, maxChars: 100000, root: d359 }), fb = path.join(d359, 'big.txt');
+            fs.writeFileSync(fb, 'c'.repeat(150000));
+            const tb = C.read(fb, 'utf8');
+            if (!(tb.length === 150000 && C.files() === 0 && C.stats.chars === 0 && C.stats.over === 1 && C.stats.chars <= C.maxChars)) bad.push('第359便f: 上限を越える 1 本を共有に持つか、持つ字数が上限を越える');
+          } finally { try { fs.rmSync(d359, { recursive: true, force: true }); } catch { /* 無い */ } }
+        }
+        rc358 =` / **大きいファイルの読みを 1 つの写しに**(第358便 —— 台本の頭の塊 ${RC.version}・${RC.on ? '働いている' : 'QA_READ_CACHE=0 で切ってある'}): リポジトリの中の utf8 の読みは、ファイルが同じなら同じ文字列を返す(ここまでの共有 ${RC.stats.hit} 回・読み ${RC.stats.miss} 回・素通し ${RC.stats.pass} 回・持つ字数の上限 ${RC.maxChars})・書き換えで読み直す・外の道とバッファと無いファイルは元のまま。heap の上限は変えていない`;
       } catch (e) { bad.push('第358便: 読みの共有の確かめが走らない: ' + String(e && e.stack || e).slice(0, 200)); }
       add('lint.qaHeapRelease310', bad.length === 0,
         `**QA の heap —— headless の写しをブロックの後で手放す**(第310便c・R224): headless の写し(loadHtmlHeadless・vm.createContext)を作る最上位のブロック `
@@ -134279,7 +134304,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const DECL356F = {
     jobs: ['preflight', 'qa', 'perf'],
     before: { qa: '事前検査 → 依存の導入 → 全部の検査(直列)', perf: '性能の門' },
-    preflight: { timeout: 90, node: '24', run: 'npm run test:preflight', artifact: 'qa-preflight-${{ matrix.name }}' },
+    preflight: { timeout: 90, timeoutNow: 120, node: '24', run: 'npm run test:preflight', artifact: 'qa-preflight-${{ matrix.name }}' },   // 第359便f: timeout = 本枝の表 1 の当時の上限・timeoutNow = 今の ci.yml の上限(90 → 120 分)
     qa: { timeout: 240, node: '24', run: 'npm test', artifact: 'qa-results-${{ matrix.name }}' },
     perf: { timeout: 15 },
     matrix: [['root', 'index.html'], ['beta', 'beta/index.html']],
@@ -134310,7 +134335,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!J[j]) { bad.push(tag + ' 仕事 ' + j + ' が無い'); return b; }
       if (!/^ {4}runs-on: ubuntu-latest\s*$/m.test(b)) bad.push(tag + ' ' + j + ' の runs-on が ubuntu-latest でない');
       const tm = b.match(/^ {4}timeout-minutes:\s*(\d+)\s*$/m);
-      if (!tm || +tm[1] !== d.timeout) bad.push(tag + ' ' + j + ' の timeout-minutes が ' + d.timeout + ' でない: ' + (tm ? tm[1] : 'なし'));
+      const tNow = d.timeoutNow || d.timeout;   // 第359便f: 今の上限で照らす(表 1 は当時の上限のまま)
+      if (!tm || +tm[1] !== tNow) bad.push(tag + ' ' + j + ' の timeout-minutes が ' + tNow + ' でない: ' + (tm ? tm[1] : 'なし'));
       if (d.node) { const nv = [...b.matchAll(/^ {10}node-version:\s*([^\s#]+)/gm)].map((m) => m[1]); if (nv.join('|') !== d.node) bad.push(tag + ' ' + j + ' の node-version ' + (nv.join('・') || 'なし') + ' ≠ ' + d.node); }
       return b;
     };
@@ -134330,7 +134356,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (/npm ci|playwright install|run: npm test\s*$/m.test(b)) bad.push('② preflight が依存の導入か `npm test` を持つ');
       if (art(b) !== DECL356F.preflight.artifact) bad.push('② preflight の保存物の名 ' + art(b) + ' ≠ ' + DECL356F.preflight.artifact);
       if (!/^ {10}path: tests\/out\/qa-preflight\*\.json\s*$/m.test(b)) bad.push('② preflight の保存物の道が tests/out/qa-preflight*.json でない');
-      cases.push(`② preflight: 上限 ${DECL356F.preflight.timeout} 分・Node ${DECL356F.preflight.node}・matrix root/beta・\`npm run test:preflight\` 1 つ・依存の導入なし・保存物 qa-preflight-<name>`); }
+      cases.push(`② preflight: 上限 ${DECL356F.preflight.timeoutNow} 分(第359便f で 90 → 120)・Node ${DECL356F.preflight.node}・matrix root/beta・\`npm run test:preflight\` 1 つ・依存の導入なし・保存物 qa-preflight-<name>`); }
     // ③ qa
     { const b = commonJob('qa', '③'); matrixOk('qa', '③', b);
       if (cnt(b, /^ {8}run: npm test\s*$/gm) !== 1) bad.push('③ qa に `npm test` の段が 1 つでない');
@@ -134367,7 +134393,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       ['preflight の段を qa へ戻す(直列)', rep('      - name: Install Playwright\n        run: |\n          npm ci\n          npx playwright install --with-deps chromium\n      - name: Run QA suite', '      - name: QA preflight again\n        run: npm run test:preflight\n      - name: Install Playwright\n        run: |\n          npm ci\n          npx playwright install --with-deps chromium\n      - name: Run QA suite'), /^③ qa が preflight を持つ/],
       ['qa に needs: preflight', rep(/(\n {2}qa:\s*\n {4}runs-on: ubuntu-latest\n)/, '$1    needs: preflight\n'), /^④ ci\.yml に needs が在る/],
       ['preflight を continue-on-error に', rep(/(\n {2}preflight:\s*\n {4}runs-on: ubuntu-latest\n)/, '$1    continue-on-error: true\n'), /^④ ci\.yml に continue-on-error/],
-      ['preflight の上限を 120 に', rep(/(\n {2}preflight:\s*\n {4}runs-on: ubuntu-latest\n {4}timeout-minutes: )90\n/, '$1120\n'), /^② preflight の timeout-minutes が 90 でない/],
+      ['preflight の上限を 90 に戻す', rep(/(\n {2}preflight:\s*\n {4}runs-on: ubuntu-latest\n {4}timeout-minutes: )120\n/, '$190\n'), /^② preflight の timeout-minutes が 120 でない/],   // 第359便f: 上限 90 → 120 に合わせて、変異の向きを替えた
       ['qa の上限を 180 に', rep(/^    timeout-minutes: 240$/m, '    timeout-minutes: 180'), /^③ qa の timeout-minutes が 240 でない/],
       ['preflight の Node を 22 に', (() => { const i = CI0.indexOf('          node-version: 24', iPf); return i < 0 || i > iQa ? CI0 : CI0.slice(0, i) + '          node-version: 22' + CI0.slice(i + '          node-version: 24'.length); })(), /^② preflight の node-version 22/],
       ['preflight の matrix から beta を消す', (() => { const i = CI0.indexOf('          - name: beta\n            target: beta/index.html\n', iPf); const s = '          - name: beta\n            target: beta/index.html\n'; return i < 0 || i > iQa ? CI0 : CI0.slice(0, i) + CI0.slice(i + s.length); })(), /^② preflight の matrix/],
@@ -136272,6 +136298,90 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第357便e の塊(ここまで)====
+// ==== 第359便f の塊(ここから —— docs.docfix359f・lint.readCache359f の 2 ブロック。root は SKIP)====
+// ---- 第359便f(原仮定者の指示(2026-11-28)を受けた、文書と道具の点検・統括の検証項目 R534): **文書と道具の直し 5 つ**(html・判定・閾値・メモリの上限・検査の数は変えない)。
+// ----   docs.docfix359f(本体は tests/lib-w359f-docfix.mjs の checkDocfix —— 純関数): ① 英語の仕様 §2 の新しい 2 文(共通の段が q_exact を 1 度数えて値域を見る・新しい 2 つの形は
+// ----     その値と D₀ を計算に使わない)・前の文が無い・§6.4.3 の注・docs/AI_SPEC_CORE.md = tools/aispec-core.mjs の作る字・README の観測の表の行 ② README の事前検査の所要の字(CI の実測)
+// ----     ③ ci.yml の仕事 preflight の上限 120 分と注(qa は 240 分のまま)④ nightly.yml に読まれない行が無い ⑤ PHYSICS〔第359便f〕・AI_SPEC §426・post-merge の塊・書かない語 ⑥ 変異の自己試験。
+// ----   lint.readCache359f(本体は同じ lib の readCacheProbe): 台本の頭の読みの共有(QA_READ_CACHE_358)の「共有を作る関数」で、一時の場所を根にした小さい上限の写しを作り、
+// ----     上限を越える 1 本は持たない・持つ字数はどの読みの後も上限の内・古い順の手放し・上限 0・既定の大きさの上限・上限の指定の読みを見る(動いている共有の数えは変えない)。
+// ----     変異の自己試験: 前の版の動きの写し(legacyReadCache358・legacyMaxChars358)で、同じ試しが落ちる。
+{
+  await (async () => {   // 第310便c(heap)
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP docs.docfix359f(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); console.log('SKIP lint.readCache359f(beta 対象でない: ' + TARGET + ')'); return; }
+  const rd359f = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let L = null, T = null, err0 = null;
+  try { L = await import('file://' + path.join(ROOT, 'tests', 'lib-w359f-docfix.mjs')); T = await import('file://' + path.join(ROOT, 'tools', 'aispec-core.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── docs.docfix359f ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w359f-docfix-lib-\d+$/.test(L.DOC_LIB_VERSION)) bad.push('文書の lib の版の名の型');
+      const F = { spec: rd359f('docs/AI_SPEC.md'), core: rd359f('docs/AI_SPEC_CORE.md'), readme: rd359f('README.md'), ci: rd359f('.github/workflows/ci.yml'),
+        nightly: rd359f('.github/workflows/nightly.yml'), physics: rd359f('docs/PHYSICS.md'), postmerge: rd359f('tools/post-merge-qa.sh') };
+      F.coreBuilt = T.buildCore(F.spec);
+      const R = L.checkDocfix(F);
+      bad.push(...R.bad); cases.push(...R.cases);
+      // ⑥ 変異の自己試験(狙う所を切り出してから当てる —— 種が無い変異は空振りとして落とす)
+      const S2 = L.specSec2(F.spec), sec = L.secOf(F.physics);
+      const inS2 = (a, b) => { const z = S2.replace(a, b); return z === S2 ? null : Object.assign({}, F, { spec: F.spec.replace(S2, z) }); };
+      const one = (k, a, b) => { const z = String(F[k]).replace(a, b); return z === F[k] ? null : Object.assign({}, F, { [k]: z }); };
+      const pf = L.ciJob(F.ci, 'preflight').body;
+      const MUT = [
+        ['§2 に前の文を戻す', inS2('In both new forms that value and the shared correction D₀ are not used in the calculation, and', 'Neither form evaluates `q_exact` or reuses the shared D₀, and'), /^① AI_SPEC の英語の §2/],
+        ['§2 の共通の段の文を消す', inS2('Before any form is chosen, the shared build step evaluates', 'The builder evaluates'), /^① AI_SPEC の英語の §2 に新しい文が無い/],
+        ['短いページの 1 字を変える', one('core', 'In both new forms that value', 'In both new forms the value'), /^① AI_SPEC_CORE\.md/],
+        ['README の事前検査の行を十数秒に戻す', one('readme', L.README_PF_NEW, '(Chromium なし・' + L.README_PF_OLD + ')'), /^② README の事前検査の行/],
+        ['preflight の上限を 90 に戻す', (() => { const z = pf.replace(/^( {4}timeout-minutes: )120$/m, '$190'); return z === pf ? null : Object.assign({}, F, { ci: F.ci.replace(pf, z) }); })(), /^③ ci\.yml の仕事 preflight の timeout-minutes/],
+        ['nightly に読まれない行を戻す', one('nightly', '| tee root.json\n', '| tee root.json\n          echo "exit=$?" >> "$GITHUB_OUTPUT"\n'), /^④ nightly\.yml に読まれない行/],
+        ['本節に言い切りの語', (() => { const w = ['た', 'し', '認', '確'].reverse().join(''), z = sec.replace('**④ 言わないこと。**', '**④ 言わないこと。** 動きは' + w + '。'); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); })(), /^⑤ PHYSICS〔第359便f〕 に書かない語/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('⑥ 変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        if (Fm.spec !== F.spec) Fm.coreBuilt = F.coreBuilt;   // 仕様だけを変える変異は、短いページの照らしを前の字のまま(§2 の照らしで落ちることを見る)
+        const r = L.checkDocfix(Fm), hit = r.bad.some((b) => re.test(b));
+        if (!hit) bad.push('⑥ 変異「' + nm + '」が期待の違反で落ちない: ' + (r.bad[0] || '通った'));
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`⑥ 変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.docfix359f', bad.length === 0,
+      `**文書と道具の直し 5 つ**(第359便f・R534 —— 英語の仕様 §2 の観測の表からの組み立ての文・短いページ・README の 2 行・ci.yml の事前検査の上限 120 分・nightly.yml の読まれない行): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── lint.readCache359f ─────
+  {
+    const bad = [], cases = [];
+    const os359f = await import('node:os'), dirs = [];
+    const mk = () => { const d = fs.mkdtempSync(path.join(os359f.tmpdir(), 'w359f-rc-')); dirs.push(d); return d; };
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const RC = QA_READ_CACHE_358;
+      if (!(typeof RC.make === 'function' && typeof RC.maxCharsOf === 'function' && RC.version === 'w358-readcache-2')) bad.push('読みの共有の塊に、共有を作る関数と上限の読みの口が無い(版 ' + RC.version + ')');
+      if (!(RC.maxChars === RC.maxCharsOf(process.env.QA_READ_CACHE_MAX_CHARS))) bad.push('動いている共有の上限が、上限の読みの口の値と違う');
+      const live0 = JSON.stringify(RC.stats), files0 = RC.files();
+      const E = { make: RC.make, maxCharsOf: RC.maxCharsOf, orig: RC.orig, fs, path };
+      const P = L.readCacheProbe(Object.assign({}, E, { dir: mk() }));
+      bad.push(...P.bad); cases.push(...P.cases);
+      if (!(JSON.stringify(RC.stats) === live0 && RC.files() === files0)) bad.push('試しの写しが、動いている共有の数えを変えた');
+      cases.push('動いている共有(' + (RC.on ? '働いている' : 'QA_READ_CACHE=0 で切ってある') + '・上限 ' + RC.maxChars + ' 字)の数えは試しの前後で同じ');
+      // 変異の自己試験: 前の版の動きの写しで、同じ試しが落ちる
+      const M = L.readCacheProbe(Object.assign({}, E, { make: L.legacyReadCache358, maxCharsOf: L.legacyMaxChars358, dir: mk() }));
+      const need = [/^上限を越える 1 本を共有に持つ/, /^持つ字数が上限を越えた/, /^上限の指定が 0 以上の数でないとき/];
+      const miss = need.filter((re) => !M.bad.some((b) => re.test(b)));
+      if (miss.length) bad.push('変異(前の版の動きの写し)で落ちない所: ' + miss.map((re) => re.source).join(' / '));
+      cases.push('変異の自己試験: 前の版の動きの写しで ' + (need.length - miss.length) + '/' + need.length + ' の違反(上限を越える 1 本を持つ・持つ字数が上限を越える・数でない上限)');
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    finally { for (const d of dirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* 無い */ } } }
+    add('lint.readCache359f', bad.length === 0,
+      `**検査の台本の読みの共有の上限まわり**(第359便f・R534 —— 上限より大きい 1 本は持たない・持つ字数は上限の内・上限の指定が 0 以上の数でなければ既定 9,600 万字・既定の上限での動きは前の版と同じ): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第359便f の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
