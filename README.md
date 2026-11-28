@@ -841,7 +841,8 @@ iPhoneのブラウザで観察できるシミュレータです。
     ②実在天体で観測値をウェブ出典から写せる → **ObservationRecord 配列を優先**(各行に url と
     取得日が必須・記憶で埋めるのは禁止)③それ以外 → プリセットJSON。
   - **貼付欄は1つだけで、形はアプリが自動判別**します。レコード配列なら第176便の決定的構築
-    (単位換算・スケール指数・配置と初速・qLock の q・共有補正 D₀ + 周期 ±1% の自己診断)、
+    (単位換算・スケール指数・配置と初速・qLock の q_exact の値域の確かめ + 周期 ±1% の自己診断 ——
+    q_exact と共有補正 D₀ を計算に使うのは前の形 `kf1` だけ)、
     プリセットJSONなら下の**整形・安定化パス**へ回ります。プリセットのインポート欄に
     レコード配列を貼った場合は「これは観測レコードです — AI追加タブの貼付欄へ」と案内します。
   - **整形・安定化パス(新設)**: 貼り付け・生成されたプリセットは決定的な後処理を通します。
@@ -933,7 +934,7 @@ iPhoneのブラウザで観察できるシミュレータです。
 
 ```bash
 npm ci && npx playwright install --with-deps chromium   # 初回のみ(lockfile 固定 — CI と同一手順。依存更新は明示的な PR で)
-npm run test:preflight # ① 簡易チェックの一周(Chromium なし・十数秒): 構文・ブラウザに触れない lint/文書検査・全内蔵の受理/構築/1 歩
+npm run test:preflight # ① 簡易チェックの一周(Chromium なし・CI の実測〔2026-11-27〜28 の 4 走行〕で公開版の対象は 1 分ほど・beta の対象は 1 時間ほど): 構文・ブラウザに触れない lint/文書検査・全内蔵の受理/構築/1 歩
 npm test          # ③ 全QA(フル)。結果は tests/out/qa-results.json(フル走行は qa-results-full*.json にも保存)
 npm run test:fast # 長時間挙動テストを省略した高速版(= QA_TIER=fast)
 node tests/perf.mjs # 動的性能ゲート(v1.31 — 同一Chromiumで root と beta を実測し中央値比 ≤1.10 を検査)
