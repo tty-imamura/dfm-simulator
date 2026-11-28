@@ -43,14 +43,16 @@ export const DECL = Object.freeze({
   fitSpec: Object.freeze({ nS: 8000, cH: 0.004, seed: 21, seedOther: 99, it: 14, lo: 0.5, hi: 1.2, itM: 40, loM: 0.5, hiM: 4 }),
   target: Object.freeze({ M: 2 * Math.PI / 3, H: 2.3316 }),                  // 的(引き合いを外した B₀ —— 水素は主の列の配置の積分の値。表 fit はその場で数え直す)
   nPlaced: 2,
+  // 探索の表の数(照らし合わせ —— ヘリウムの 2 つの粒の式は探索と同じ標本の数・同じ種なので、同じ数に成るはず。器の門には入れない)
+  explored: Object.freeze({ He300: 1.957313249152802, He300q: 0.6007541437391783, He03: -4.724418055350897, kappa: 1.2777102462130188, AH: 1.0816314697265623 }),
   sGrid: Object.freeze(S.S_GRID.slice()),
   sH: Object.freeze([0.5, 0.35, 0.25]),                                      // 水素の指数(器の時間の内 —— 残りは探索の走行の記録)
   tbMult: Object.freeze([0.3, 0.4, 0.5, 0.75, 1, 1.5, 2, 3]), TK: Object.freeze([100, 300, 500]),
   abMult: Object.freeze([0.5, 0.75, 1, 1.5, 2, 3]),                          // 表 ab の当てる温度(T_B の倍)
   TKs: Object.freeze([100, 200, 300, 500]),                                  // 表 s の粘性の温度(K)
-  sampB: Object.freeze({ H: Object.freeze({ nS: 1500, nSb: 7500, seed: 31 }), M: Object.freeze({ nS: 3000, nSb: 15000, seed: 31 }) }),
-  sampV: Object.freeze({ H: Object.freeze({ nS: 800, seed: 41 }), M: Object.freeze({ nS: 2000, seed: 41 }) }),
-  reduced: Object.freeze('探索の表の標本(B: 12000・束 60000/粘性: 水素 12000・ヘリウム 20000)を、器の本体の時間の内に減らした(B: 水素 1500・束 7500/ヘリウム 3000・束 15000、粘性: 水素 800・ヘリウム 2000)。水素の指数は 3 つ(1/2・0.35・1/4)—— 残り 4 つと、標本の多い表は探索の走行の記録'),
+  sampB: Object.freeze({ H: Object.freeze({ nS: 1500, nSb: 7500, seed: 31 }), M: Object.freeze({ nS: 12000, nSb: 60000, seed: 31 }) }),   // ヘリウムは探索の表と同じ標本の数・同じ種
+  sampV: Object.freeze({ H: Object.freeze({ nS: 800, seed: 41 }), M: Object.freeze({ nS: 5000, seed: 41 }) }),
+  reduced: Object.freeze('探索の表の標本(B: 12000・束 60000/粘性: 水素 12000・ヘリウム 20000)のうち、器の本体の時間の内に、水素の B(1500・束 7500)と粘性(水素 800・ヘリウム 5000)を減らした(ヘリウムの B は探索の表と同じ 12000・束 60000・種 31)。水素の指数は 3 つ(1/2・0.35・1/4)—— 残り 4 つと、標本の多い表は探索の走行の記録'),
   used: Object.freeze(['決まりの強さ κ(ヘリウムの T_B の 1 点で、引き合いを外した B₀ = 2π/3)', 'スピンの半径の比 ρ(水素の T_B の 1 点で、引き合いを外した B₀ = 2.3316)']),
   notUsed: Object.freeze(['押しの外れ ÷ 密度の、温度ごとの値(表 B —— 基準の温度の 1 点のほか)', '当てた a・b と比(表 ab)', '粘性と、その温度への依り方(表 s)', '時を逆にする試験', '箱の目印(探索の走行の記録 —— b の比・a の比・回転 ÷ 並進・比熱・壁・2 つの部屋・混ぜた箱)']),
 });
@@ -225,6 +227,8 @@ export function finish(J) {
     s05: { He: sr('He', 0.5) && { slope: sr('He', 0.5).slope, eta300: sr('He', 0.5).eta300 }, H2: sr('H2', 0.5) && { slope: sr('H2', 0.5).slope, eta300: sr('H2', 0.5).eta300 } },
     fit: { kappa: J.fit.kappa, AH: J.fit.AH, rho: J.fit.rho }, nPlaced: DECL.nPlaced,
   };
+  { const X = DECL.explored, q = J.s.find((r) => r.gas === 'He' && r.col === 'cand' && r.s === 0.25), cmp = (mine, ex) => ({ mine, explored: ex, relDiff: r9(Math.abs(mine - ex) / Math.abs(ex)) });
+    J.explored = { He300: cmp(at('He', 300).B, X.He300), He300q: cmp(q.B300 / MAIN.vol, X.He300q), He03: cmp(atm('He', 0.3).B, X.He03), kappa: cmp(J.fit.kappa, X.kappa), AH: cmp(J.fit.AH, X.AH) }; }
   J.gates = gatesOf(J); J.ok = Object.values(J.gates).every(Boolean);
   return J;
 }

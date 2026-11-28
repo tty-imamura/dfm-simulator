@@ -3676,6 +3676,15 @@ export const REGEN_STEPS = [
     note: '第357便e: 天体の数と背景の宣言(宣言の D0・q を差し替えた写しの 1 公転のビット)/2 体に共通の速度を足した写しの相対の位置と速さ/引きずりの比 β と局所重力の比 ψ と質量の比/'
       + '質量比の列 q = 1・1/3・1/10・1/100 × h・h/4 の OFF を差し引いた近点の移動の比(q = 1・1/3 は正本 binbooks とビットで同じ)/本 👥 と写しのビット/走り直し' }),
   // ==== 第357便e の塊(ここまで)====
+  // ==== 第359便b の塊(ここから)====
+  // ---- 第359便b(統括の検証項目 R530): **論文 5 の気体の圧力 —— 仮説の側の形(近づけない距離を、スピンの速さ ÷ 近づく速さで決める候補・近づく速さは対の全エネルギーで測る)と、否定の結果の列の器**
+  //   (段 gasrule-359b —— 正本 tests/out/gasrule-359b.json・lib tests/lib-w359b-gasrule.mjs —— 探索の lib tests/lib-w358aq-enc.mjs・tests/lib-w358ar-pairE.mjs・tests/lib-w358as-spinT.mjs を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**
+  S('gasrule-359b', 'node tests/exp-w359b-gasrule.mjs', ['tests/out/gasrule-359b.json'], 380, { secSource: 'w359b-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 2 つの粒の式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/gasrule-359b.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },
+    note: '第359便b: 零試験 10(時を逆にする試験・否定の結果の列を含む)/表 fit(置く数 2 つ)/表 B(2 つの気体 × 基準の温度の 8 倍数 + 3 温度)/表 ab/表 s(指数 7 つ・水素 3 つ・主の列・与えられた値)' }),
+  // ==== 第359便b の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

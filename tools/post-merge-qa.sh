@@ -2018,6 +2018,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxone357d docs.boxone357d"
 #   (behavior.twobody357e —— 対象の html で器の measure を作り直して正本と同じ・門と自己試験 / docs.twobody357e —— 正本の門・本の文・PHYSICS〔第357便e〕・文書)と、新しい段 twobody-357e
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.twobody357e docs.twobody357e"
 # ==== 第357便e の塊(ここまで)====
+# ==== 第359便b の塊(ここから)====
+# 第359便b(統括の検証項目 R530 —— html は変えない: 論文 5 の気体の圧力・仮説の側の形と否定の結果の列を標準の形の器 1 本に): 枝 b の新設 2 本
+#   (behavior.gasrule359b —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.gasrule359b —— 正本の門・原文と表が PHYSICS〔第359便b〕と PAPER_PLAN に逐語)と、新しい段 gasrule-359b
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gasrule359b docs.gasrule359b"
+# ==== 第359便b の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
