@@ -2028,6 +2028,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gasline359a docs.gasline359a"
 #   (behavior.gasrule359b —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.gasrule359b —— 正本の門・原文と表が PHYSICS〔第359便b〕と PAPER_PLAN に逐語)と、新しい段 gasrule-359b
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gasrule359b docs.gasrule359b"
 # ==== 第359便b の塊(ここまで)====
+# ==== 第359便c の塊(ここから)====
+# 第359便c(統括の検証項目 R531 —— html は変えない: 論文 3 のジャイロトルクの採否の材料と検証の表を、標準の形の器 2 本に): 枝 c の新設 4 本
+#   (behavior.gyroadopt359c・docs.gyroadopt359c —— 零試験と天体の行の一部を作り直して正本と同じ・節の表が逐語 / behavior.p3tables359c・docs.p3tables359c —— 表を作り直して正本と同じ・表が PAPER_PLAN と節に逐語)と、新しい段 gyroadopt-359c・p3tables-359c
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyroadopt359c docs.gyroadopt359c"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.p3tables359c docs.p3tables359c"
+# ==== 第359便c の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
