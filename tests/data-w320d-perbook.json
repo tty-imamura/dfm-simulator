@@ -4,12 +4,12 @@
  "count": {
   "A": 12,
   "B": 36,
-  "C": 328
+  "C": 334
  },
  "secByTier": {
   "A": 7346,
   "B": 13025,
-  "C": 60313
+  "C": 61475
  },
  "reuseContract": "本ごとの行を再利用してよいのは入力 hash(本の生の定義と受理後の定義の hash)・コード(器と lib の sha)・環境(Node と Chromium の版)の一致する行だけ(AN478)",
  "note": "機械の読み(器の --only/--merge・正本の本ごとの容器・全体集計/共有フィット/対の比較の印)。A = 本ごとに分けられる(--merge の実装は名簿の上位から)・B = 器を読んで確かめる候補・C = 全体の再走",
@@ -412,7 +412,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "正本に宣言の本の過半を覆う本ごとの容器 presetaxes-w275a.json#/rows(187/189 本 —— 器を読んで確かめる)"
+   "why": "正本に宣言の本の過半を覆う本ごとの容器 presetaxes-w275a.json#/rows(189/189 本 —— 器を読んで確かめる)"
   },
   {
    "key": "bgfield",
@@ -636,7 +636,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "正本に宣言の本の過半を覆う本ごとの容器 calcontract-w282a.json#/rows(187/189 本 —— 器を読んで確かめる)"
+   "why": "正本に宣言の本の過半を覆う本ごとの容器 calcontract-w282a.json#/rows(189/189 本 —— 器を読んで確かめる)"
   },
   {
    "key": "obscompare",
@@ -684,7 +684,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "正本に宣言の本の過半を覆う本ごとの容器 cluster-w283f.json#/rays/survey(187/189 本 —— 器を読んで確かめる)"
+   "why": "正本に宣言の本の過半を覆う本ごとの容器 cluster-w283f.json#/rays/survey(189/189 本 —— 器を読んで確かめる)"
   },
   {
    "key": "clusterStable",
@@ -956,7 +956,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "正本に宣言の本の過半を覆う本ごとの容器 corecensus-w293c.json#/census/rows(187/189 本 —— 器を読んで確かめる)"
+   "why": "正本に宣言の本の過半を覆う本ごとの容器 corecensus-w293c.json#/census/rows(189/189 本 —— 器を読んで確かめる)"
   },
   {
    "key": "swing293",
@@ -1036,7 +1036,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "正本に宣言の本の過半を覆う本ごとの容器 timestd-w297c.json#/rows(187/189 本 —— 器を読んで確かめる)"
+   "why": "正本に宣言の本の過半を覆う本ごとの容器 timestd-w297c.json#/rows(189/189 本 —— 器を読んで確かめる)"
   },
   {
    "key": "coord3d-298a",
@@ -1100,7 +1100,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "本ごとの容器が宣言の本の過半を覆わない(31/189 —— 宣言の多くは参照・凍結の写し)"
+   "why": "本ごとの容器が宣言の本の過半を覆わない(32/189 —— 宣言の多くは参照・凍結の写し)"
   },
   {
    "key": "approxmany-301b",
@@ -1116,7 +1116,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "正本に宣言の本の過半を覆う本ごとの容器 clone-w301f.json#/rows(122/189 本 —— 器を読んで確かめる)"
+   "why": "正本に宣言の本の過半を覆う本ごとの容器 clone-w301f.json#/rows(124/189 本 —— 器を読んで確かめる)"
   },
   {
    "key": "axialsign-302e",
@@ -1492,7 +1492,7 @@
    "presets": "all",
    "only": false,
    "merge": false,
-   "why": "正本に宣言の本の過半を覆う本ごとの容器 symbols-w315a.json#/P/rows(187/189 本 —— 器を読んで確かめる)"
+   "why": "正本に宣言の本の過半を覆う本ごとの容器 symbols-w315a.json#/P/rows(189/189 本 —— 器を読んで確かめる)"
   },
   {
    "key": "rsexcess-315b",
@@ -2989,6 +2989,54 @@
    "only": false,
    "merge": false,
    "why": "本ごとの容器が宣言の本の過半を覆わない(4/20 —— 宣言の多くは参照・凍結の写し)"
+  },
+  {
+   "key": "gasline-359a",
+   "tier": "C",
+   "presets": null,
+   "only": false,
+   "merge": false,
+   "why": "領域の宣言なし(html 全体か html を読まない —— 本の差を分けられない)"
+  },
+  {
+   "key": "gasrule-359b",
+   "tier": "C",
+   "presets": null,
+   "only": false,
+   "merge": false,
+   "why": "領域の宣言なし(html 全体か html を読まない —— 本の差を分けられない)"
+  },
+  {
+   "key": "gyroadopt-359c",
+   "tier": "C",
+   "presets": null,
+   "only": false,
+   "merge": false,
+   "why": "領域の宣言なし(html 全体か html を読まない —— 本の差を分けられない)"
+  },
+  {
+   "key": "p3tables-359c",
+   "tier": "C",
+   "presets": null,
+   "only": false,
+   "merge": false,
+   "why": "領域の宣言なし(html 全体か html を読まない —— 本の差を分けられない)"
+  },
+  {
+   "key": "disksum-359d",
+   "tier": "C",
+   "presets": null,
+   "only": false,
+   "merge": false,
+   "why": "領域の宣言なし(html 全体か html を読まない —— 本の差を分けられない)"
+  },
+  {
+   "key": "pcols-359e",
+   "tier": "C",
+   "presets": null,
+   "only": false,
+   "merge": false,
+   "why": "領域の宣言なし(html 全体か html を読まない —— 本の差を分けられない)"
   },
   {
    "key": "charonaudit-305e",

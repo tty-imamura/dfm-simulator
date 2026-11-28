@@ -218,15 +218,19 @@ implementation's clamps, that constant, `SYSTEM_PROMPT` and this file.
 ## 2. The ObservationRecord path
 
 One object per measured quantity, in a JSON array. The app converts units, chooses the scale
-exponents, places the bodies, derives the initial speeds, evaluates the qLock exponent `q_exact`
-and reuses the shared correction D₀ — **the AI supplies transcribed observations only**.
+exponents, places the bodies, derives the initial speeds and declares the physics — **the AI
+supplies transcribed observations only**. Before any form is chosen, the shared build step evaluates
+the qLock exponent `q_exact` once, at the innermost satellite's semi-major axis (it needs the central
+body's radius, so records without that radius are rejected), and rejects the input when the value
+(rounded to four decimals) lies outside the range of `q`.
 (Wave 357g: the builder now declares the form by the rotation rows. When the central body and every
 satellite have a rotation row (`rotation_period` or `spin`), it declares **the same rule form as the
 in-place planet books** — variant `g3k1`: geoPN=3, kFrame=0, the K1 rule R_d = Y_k m, G_loc n = 2, a 3D
 book with a planar initial state. When any body has no rotation row, it declares the reference form
 compared with the observed inputs as they are — variant `g1kf0`: geoPN=1, kFrame=0, λ_PN=1, a 2D book.
-Neither form evaluates `q_exact` or reuses the shared D₀, and neither has a matched value; `q_exact`
-and D₀ remain only in the earlier form (variant `kf1`), which is kept for a system whose receiver check
+In both new forms that value and the shared correction D₀ are not used in the calculation, and
+neither form has a matched value; `q_exact` (rounded, as `q`) and D₀ are settings of the earlier
+form only (variant `kf1`), which is kept for a system whose receiver check
 or self-check does not pass the declared form. The app's result line names the form taken and, for
 geoPN=1, the bodies without a rotation row. See §419.)
 The mandatory quantities, the SI units, the rejection rules and the ±1% self-check are unchanged
@@ -716,8 +720,8 @@ mass・semi_major_axis・orbital_period について複数出典が 1% を超え
 | スケール指数 L/T/M | `L=floor(log10 R_中心[m])`、**`T=L−4`・`M=L+19`**(規約 `L−T=4` で c₀=3×10⁴、`M+2T−3L=11` で G=6.674 が保たれる唯一の1径数族)。値域に収まらないときだけ L を ±1、±2…とずらす |
 | 単位換算 | SI 値 ÷ 10^L(長さ)・÷ 10^M(質量)・× 10^T(角速度)。換算後は**有効9桁へ正規化**(出典桁より十分深い — 2進変換の桁ノイズだけを落とす) |
 | 配置・初速 | カタログ経路と**同一の関数**(実ケプラー接線速度。二体は重心系 — 惑星ティアは近点整列 `barycentric-peri`・**恒星ティアは遠点整列 `barycentric-apo`**〔第211便: DFM 版と初期位相を統一。自己診断は感度最大の近点位相の複製で実施〕、多衛星は近点整列 `kepler-peri`)。初速較正 f=1.000 |
-| `q` | qLock の**厳密一致式** `q_exact = q* + 3·ln(a/(R+a))/ln((R+a)/R)`(第172便の運用規約)を**最内衛星の a で1回だけ**評価した直値(小数4桁)。多天体系では実行時 qLock を掛けない(a_ref が一意に決まらない — 🟠🌞 と同じ既存裁定) |
-| `D₀` | **0.006**(🌘 で決まった共有値の流用。**本系でのフィットはゼロ**) |
+| `q` | qLock の**厳密一致式** `q_exact = q* + 3·ln(a/(R+a))/ln((R+a)/R)`(第172便の運用規約)を**最内衛星の a で1回だけ**評価した直値(小数4桁)。多天体系では実行時 qLock を掛けない(a_ref が一意に決まらない — 🟠🌞 と同じ既存裁定)。第359便f: この値は、形を選ぶ前の共通の段で 1 度だけ数え(中心の天体の半径が要る)、値域の外なら入力を断る —— 計算に使うのは前の形 `kf1` だけ(新しい 2 つの形 `g3k1`・`g1kf0` は `q:3` を宣言する) |
+| `D₀` | **0.006**(🌘 で決まった共有値の流用。**本系でのフィットはゼロ**)。第359便f: 前の形 `kf1` の設定 —— 新しい 2 つの形 `g3k1`・`g1kf0` は使わない(`D0:0.1` を宣言する) |
 | 物理の宣言(第357便g〔§419〕から —— **既定**) | **形は自転の行の有無で選ぶ**(§419 の「統合の後の直し 2」): 中心の天体と衛星の全部に自転の行(`rotation_period` か `spin`)が在れば下の `g3k1`、1 つでも欠ければ **観測入力のまま照合する基準の形**(変種 `g1kf0`: `geoPN:1`・`kFrame:0`・`lambdaPN:1`・`D0:0.1`・`q:3`・`frameWeight:"share"`・二次元 —— 合わせる値を持たない)。出来た本の 1 行が、採った形と、自転の行が無い天体の名を挙げる。**在位の惑星の本と同じ規則の形**(変種 `g3k1`): `geoPN:3`・`kFrame:0`・`lambdaPN:0`・`relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM"}, pairs:"all", history:"positions", initMotion:"observed"}`・`gLoc:{law:"kappaC2"}`・`coord:"3d"`(初期状態は平面 z = v_z = 0)。引きずりの半径は規則 R_d = Y_k m で、**合わせる値を持たない**(上の `q`・`D₀` の行は使わない —— q=3・D0=0.1・frameWeight "share" は在位の惑星の本と同じ値で、kFrame 0 では走行に効かない)。選んだ形(`g3k1` か `g1kf0`)が受理器か自己診断を通らない系だけ、上の行の前の形(変種 `kf1`)で組み立て、理由を説明の文と注記に書く。`g3k1` と同じ宣言の二次元の版は無い(G_loc は三次元の本だけ) |
 | `camera.scale` | 最外衛星の遠点距離 × 1.2 を**有効2桁へ切り捨て** |
 | `dispMag` | 中心天体の描画半径が `camera.scale` の 3〜15% 帯の幾何中央へ最も近くなる刻み(1/3×10^k) |
@@ -6072,3 +6076,32 @@ SYSTEM_PROMPT の規則 13(逐語):
 - **何を足したか**: 内蔵の本 👥 `twoBodyOnly3d`(群「運動と時空」の ♊ の直前・`sampleClass:"principle"`)・器 `tests/exp-w357e-twobody.mjs`・lib `tests/lib-w357e-twobody.mjs`・正本 `tests/out/twobody-w357e.json`・段 `twobody-357e`・PHYSICS〔第357便e〕・構成案の論文3 の ⑤ と V3-1 に「足した」。
 - **AI が読むときの要点**: 宣言は ⚖️ `binaryCheckRatio3Inertial3d` の写しで、変えたのは質量比 1:10・D0 = 0(背景なし)・説明の文だけ。宇宙に在るのは 2 つの天体だけで、引きずりの比と局所重力の比が質量の比と同じ(軽い方が重い方の座標に引かれる)。2 体に共通の並進は、相対の位置と相対の速さに出ない(門で見た 2 つの量だけ)。近点の移動の物差しは ♊・⚖️ で見る(画面の刻みでは刻みの誤差の方が大きい)。2 体で慣性と重力の解釈を言い切らない・ジャイロトルクの採否には触れない。
 - QA `behavior.twobody357e`(門 count・trans・beta・ratio・canon・bookSame・rerun・自己試験 16 例・対象の html で作り直して正本と照合・本の宣言の守り)・`docs.twobody357e`(本の文 ja/en・本節・入口の表・§6 の表・構成案の行・段の行・.gitignore・post-merge・書かない語)。
+
+## 421. 第359便a —— 論文 5 の気体の圧力: ファンデルワールスの状態方程式の線と、主の列の比べ(原仮定者の文(2026-11-27)・統括の検証項目 R529・**診断と文書だけ** —— エンジン・既定の値・受理器・内蔵の本・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何を足したか**: 器 `tests/exp-w359a-gasline.mjs`・lib `tests/lib-w359a-gasline.mjs`(探索の lib `tests/lib-w358an-vdw.mjs`・`tests/lib-w358ap-r6.mjs` の口を呼ぶ)・文書の lib `tests/lib-w359a-gaslinedoc.mjs`・正本 `tests/out/gasline-359a.json`・段 `gasline-359a`・探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る) `tests/data-w359a-gasboxrec.json`・PHYSICS〔第359便a〕・構成案の論文 5 の ⑭ 表 6f。
+- **AI が読むときの要点**: ヘリウム = 単原子・水素 = 長さを固定した一対・近づけない距離は定数・引き合いは ε ÷ r²(届く長さは定数)—— 物理化学の「大きさを定めた球 + 引き合い」と同じ形の候補の列で、仮説に固有の所は扱っていない。合わせに使った数は 4 つ(ヘリウムの b・a・水素の b の比・a の比 —— 与えられた値・文献の値・未照合)。式の線との差は数で読む(300 K で -0.36・-0.19 cm³/mol)。箱の数は探索の走行の記録(器が数え直した数ではない)。
+- QA `behavior.gasline359a`(零試験と表の一部を作り直して正本と同じ・別に書いた式〔式の線・単位の換算・硬い球の 2π/3〕・import の一覧)・`docs.gasline359a`(門・版・来歴・原文と表が PHYSICS と PAPER_PLAN に逐語・節の位置・記録の但し書き・書かない語・変異 2)。
+
+## 422. 第359便b —— 論文 5 の気体の圧力: 仮説の側の形(近づけない距離を、スピンの速さ ÷ 近づく速さで決める候補)と、否定の結果の列(原仮定者の文(2026-11-27)・統括の検証項目 R530・**診断と文書だけ** —— エンジン・既定の値・受理器・内蔵の本・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何を足したか**: 器 `tests/exp-w359b-gasrule.mjs`・lib `tests/lib-w359b-gasrule.mjs`(探索の lib `tests/lib-w358aq-enc.mjs`・`tests/lib-w358ar-pairE.mjs`・`tests/lib-w358as-spinT.mjs` の口を呼ぶ)・文書の lib `tests/lib-w359b-gasruledoc.mjs`・正本 `tests/out/gasrule-359b.json`・段 `gasrule-359b`・探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る) `tests/data-w359b-gasrulerec.json`・PHYSICS〔第359便b〕・構成案の論文 5 の ⑮ 表 6g。
+- **AI が読むときの要点**: 原仮定者の文を式にした候補(仮説の式から導いた形ではない)。近づく速さは対の全エネルギーで測る・スピンのエネルギーは温度に比例・置く数 2 つ(決まりの強さ 1.2777・原子ごとのスピンの半径の比 0.8465 —— 主の列の近づけない距離の比 0.9064 とは別の量)。主の列の表との差は数で読む(⑥・低い温度で候補が上)。b の比と a の比は独立な 2 つの証拠でない。近づく速さを重心どうしの速さで測る形は、時を逆にすると水素を含む対で戻らない(否定の結果の列)。指数の表は候補の表(指数を選ばない)。箱の数は探索の走行の記録(器が数え直した数ではない)。
+- QA `behavior.gasrule359b`(零試験と表の一部を作り直して正本と同じ・別に書いた式〔硬い球の粘性・2π/3・1/T の直線〕・import の一覧)・`docs.gasrule359b`(門・版・来歴・原文と表が PHYSICS と PAPER_PLAN に逐語・節の位置・記録の但し書き・書かない語・変異 2)。
+
+## 423. 第359便c —— 論文 3 の検証の表と、ジャイロトルクの採否の材料(原仮定者の回答(2026-11-22)・原仮定者の回答(2026-11-21)・統括の検証項目 R531・**診断と文書だけ** —— エンジン・既定の値・受理器・内蔵の本・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何を足したか**: 器 `tests/exp-w359c-gyroadopt.mjs`・lib `tests/lib-w359c-gyroadopt.mjs`・文書の lib `tests/lib-w359c-gyroadoptdoc.mjs`・正本 `tests/out/gyroadopt-359c.json`・段 `gyroadopt-359c`/器 `tests/exp-w359c-p3tables.mjs`・lib `tests/lib-w359c-p3tables.mjs`・文書の lib `tests/lib-w359c-p3tablesdoc.mjs`・正本 `tests/out/p3tables-359c.json`・段 `p3tables-359c`・PHYSICS〔第359便c〕・構成案の論文 3 の ⑨(表 4a〜4f)。
+- **AI が読むときの要点**: ジャイロトルクはアプリの積分に入っていない(EQ-23 は診断の式)。採否は選んでいない —— 材料の表。主の読み (g2−) で反作用を背景へ返す列では、積分に入れても歳差の率・向き・熱・自転の増し分は診断の数と同じ。違うのは、反作用を軌道へ返す列(冥王星–カロン)と、軸を起こす読み (g3)。歳差の率は比べる数(与えられた値(文献の値・未照合))の 1e-3 の桁。検証の表 5 枚は既存の正本 4 つの葉を写しただけで、新しい物理は数えない・どの列が正しいかを選ばない(候補・比べる列・「現行の近似」の列)。
+- QA `behavior.gyroadopt359c`(零試験と天体の一部の行を作り直して正本と同じ・別に書いた式・import の一覧)・`docs.gyroadopt359c`(門・版・来歴・原文と表が PHYSICS と PAPER_PLAN に逐語・節の位置・書かない語・変異 2)・`behavior.p3tables359c`(表を作り直して正本と同じ・入力の sha256)・`docs.p3tables359c`(表 4b〜4f が PAPER_PLAN と PHYSICS に逐語・門・書かない語・変異 2)。
+## 424. 第359便d —— 論文 4: 銀河の円盤の器に「多粒子のスピンの近似の候補」(引きずりを、重みの和で割らない形・距離に反比例で数える形)を候補の列として足す(原仮定者の回答(2026-11-26)・原仮定者の指示(2026-11-26)・統括の検証項目 R532・**診断と文書だけ** —— html・エンジン・内蔵の本・受理器・既存の lib と正本・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何を足したか**: 器 `tests/exp-w359d-disksum.mjs`(正本 `tests/out/disksum-359d.json`・段 `disksum-359d` —— 式の 1 枚・粒 96・192 の格子・刻みの比べ)・lib `tests/lib-w359d-disksum.mjs`・文書の lib `tests/lib-w359d-disksumdoc.mjs`・探索の走行の記録 `tests/data-w359d-disksumrec.json`(粒 384・768 —— 作り直しの段を持たない)・PHYSICS〔第359便d〕・構成案の論文 4 の ⑩(表 5e)。
+- **AI が読むときの要点**: 候補の列の表で、列を選んでいない(採る形ではない —— いまの定義が主の列)。Sc-om(和 × 距離に反比例・公転の角速度)の回転曲線の log の傾きの効果は、欄の在る組の全部で + の向き(剛体の側 —— 平らの 0 から離れる向き): 粒 96→192(器)+0.405〜+1.22・粒 384→768(記録)+0.327〜+1.33。幅の外の欄は 18 のうち 4(円盤 γ* 0.469 192→384・楕円の型 γ 0.3 192→384・円盤 γ 0.1 384→768・楕円の型 γ 0.1 384→768)。 要素の速さの置き方の和の形(Sb-v・Sc-v)の γ 0.3 と γ* は、粒 384・768(記録)で外の帯が 2ε の内に縮んだ走りが 48/48(縮んだ帯の傾きは量として読まない)。
+- QA `behavior.disksum359d`(零試験と式の 1 枚と格子の一部を作り直して正本と照合・記録の形)・`docs.disksum359d`(PHYSICS〔第359便d〕と構成案の ⑩ が文書の lib の出力と逐語・位置・書かない語 —— root は SKIP)。
+
+## 425. 第359便e —— 論文 5 の引きずりの数え直し(並べ方を直した対照・壁の箱と壁を源にする箱・3 つの列 × 3 つの冪・回転だけの箱・ノブ)と、〔第356便i〕の粒 64 の数の但し書き・気体の圧力の探索の否定の結果の記録(原仮定者の回答(2026-11-26)・原仮定者の文(2026-11-27)・統括の検証項目 R533・**診断と文書だけ** —— html・エンジン・内蔵の本・受理器・既存の lib と正本と節は変えていない・SYSTEM_PROMPT には載せない)
+- **何を足したか**: 器 `tests/exp-w359e-pcols.mjs`(正本 `tests/out/pcols-359e.json`・段 `pcols-359e`)・lib `tests/lib-w359e-pcols.mjs`(探索の lib `tests/lib-w358x-pcols.mjs` の口を呼ぶ)・文書の lib `tests/lib-w359e-pcolsdoc.mjs`・探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る) `tests/data-w359e-pcolsrec.json`・否定の結果の記録 `tests/data-w359e-gasnegrec.json`・PHYSICS〔第359便e〕・構成案の論文 5 の ⑯(表 6h)。
+- **AI が読むときの要点**: 候補の表で、どの数え方を「圧力」と呼ぶかは選んでいない。〔第356便i〕の表の、三次元の粒 64 の (T+S1) の比 1.094 は、初めの並べ方で端の層が重なっていた数 —— 直した並べ方では 1.080(差 −0.013・2 つの幅の和 0.009 の外)。三次元の粒 216 は直した並べ方でも幅の内で同じ(1.054 / 1.053)。 壁の箱の比は粒の数に依らず 1 を下回り、位置の進みの流れは 1.305 を越えるが密度への冪が窓の外。否定の結果の表は「この器・この粒の数・この置き方では、線に乗らなかった」の表(形そのものを外へ押し出す読みではない)。
+- QA `behavior.pcols359e`(零試験と表の一部を作り直して正本と照合・記録の形)・`docs.pcols359e`(PHYSICS〔第359便e〕と構成案の ⑯ が文書の lib の出力と逐語・位置・書かない語 —— root は SKIP)。
+
+## 426. 第359便f —— 文書と道具の直し 5 つ: 英語の仕様 §2 の観測の表からの組み立ての文・検査の台本の読みの共有の上限・夜の照合の台本の読まれない行・README の事前検査の所要の字・CI の事前検査の仕事の時間の上限(原仮定者の指示(2026-11-28)を受けた、文書と道具の点検・統括の検証項目 R534・**文書と道具と検査だけ** —— アプリ・判定・閾値・メモリの上限・検査の数は不変)
+- **何をしたか**: 本書の「## 2. The ObservationRecord path」の 2 文を、アプリの組み立ての実物の字に —— 形を選ぶ前の共通の段が `q_exact` を最内の衛星の軌道長半径で 1 度数え(中心の天体の半径が要る —— 無ければ断る)、値域 `CLAMPS.q` の外なら入力を断る/新しい 2 つの形(`g3k1`・`g1kf0`)は、その値と共通の D₀ を計算に使わない(`q:3`・`D0:0.1` を宣言する)・`q_exact` と D₀ は前の形 `kf1` の設定。§6.4.3 の表の `q`・`D₀` の行に同じ向きの注・README の観測の表の 1 行も同じ向き・`docs/AI_SPEC_CORE.md` は `tools/aispec-core.mjs --write` で作り直した。あわせて、`tests/qa.mjs` の読みの共有(`QA_READ_CACHE_358` —— 共有を作る関数 `makeReadCache358` に分け、上限より大きい 1 本は持たない・上限の指定が 0 以上の数でなければ既定 9,600 万字・既定の上限での動きは前の版と同じ)・`.github/workflows/nightly.yml` の読まれない 2 行を外す・README の事前検査の所要の字を CI の実測(2026-11-27〜28 —— 公開版の対象 1 分ほど・beta の対象 1 時間ほど)に・`.github/workflows/ci.yml` の仕事 `preflight` の上限 90 → 120 分(beta の実測 56.2・56.3・66.0・71.6 分)。
+- **AI が読むときの要点**: 返す観測レコードの形・量・単位・必須の量と、アプリの組み立ての動きは変わらない(§2 の字を動きに合わせただけ)。SYSTEM_PROMPT は変えていない(同じ主張の字が無い)。新しい 2 つの形の本には、合わせた値が無い。
+- QA `docs.docfix359f`(5 つの直しの字・短いページ = 道具の字・本節と PHYSICS〔第359便f〕と post-merge の塊・書かない語・変異の自己試験)・`lint.readCache359f`(小さい上限の写しで、上限を越える 1 本は持たない・持つ字数は上限の内・上限の指定の読み —— 前の版の動きの写しで落ちる自己試験)。字の当て先を合わせた既存の鍵: `docs.chatHints357h`(変異 3 の切り口の字)・`lint.ciSplit356f`(仕事 preflight の今の上限 120 分)・`lint.qaHeapRelease310`(版の字と、上限を越える 1 本の確かめ)。

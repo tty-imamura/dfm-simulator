@@ -53,19 +53,18 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 50   # --scan で直近コミットを総当たりするため(PR ゲートではないので許容)
+      # 第359便f(R534): 判定は root.json・beta.json を読む下の段がする(前に在った終了コードを段の出力へ書く行は、読む所が無いので外した)。
       - name: root(index.html)の配信物を照合
         id: collate-root
         run: |
           set -o pipefail
           tests/ci-pages-collate.sh --path index.html --scan 20 | tee root.json
-          echo "exit=$?" >> "$GITHUB_OUTPUT"
         continue-on-error: true
       - name: beta(beta/index.html)の配信物を照合
         id: collate-beta
         run: |
           set -o pipefail
           tests/ci-pages-collate.sh --path beta/index.html --scan 20 | tee beta.json
-          echo "exit=$?" >> "$GITHUB_OUTPUT"
         continue-on-error: true
       # 第355便h(R511): 公開のサイトが対話の入口(docs/AI_CHAT.md)・仕様の頭の短いページ(docs/AI_SPEC_CORE.md)・仕様のページ(docs/AI_SPEC.md)と、
       #   その .html の形を配っているかを記録する(HTTP の状態と大きさ —— 情報のみ。下の判定には入れない・取れなくてもジョブは緑)。

@@ -2018,6 +2018,37 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxone357d docs.boxone357d"
 #   (behavior.twobody357e —— 対象の html で器の measure を作り直して正本と同じ・門と自己試験 / docs.twobody357e —— 正本の門・本の文・PHYSICS〔第357便e〕・文書)と、新しい段 twobody-357e
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.twobody357e docs.twobody357e"
 # ==== 第357便e の塊(ここまで)====
+# ==== 第359便a の塊(ここから)====
+# 第359便a(統括の検証項目 R529 —— html は変えない: 論文 5 の気体の圧力の主の列を標準の形の器 1 本に): 枝 a の新設 2 本
+#   (behavior.gasline359a —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.gasline359a —— 正本の門・原文と表が PHYSICS〔第359便a〕と PAPER_PLAN に逐語)と、新しい段 gasline-359a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gasline359a docs.gasline359a"
+# ==== 第359便a の塊(ここまで)====
+# ==== 第359便b の塊(ここから)====
+# 第359便b(統括の検証項目 R530 —— html は変えない: 論文 5 の気体の圧力・仮説の側の形と否定の結果の列を標準の形の器 1 本に): 枝 b の新設 2 本
+#   (behavior.gasrule359b —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.gasrule359b —— 正本の門・原文と表が PHYSICS〔第359便b〕と PAPER_PLAN に逐語)と、新しい段 gasrule-359b
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gasrule359b docs.gasrule359b"
+# ==== 第359便b の塊(ここまで)====
+# ==== 第359便c の塊(ここから)====
+# 第359便c(統括の検証項目 R531 —— html は変えない: 論文 3 のジャイロトルクの採否の材料と検証の表を、標準の形の器 2 本に): 枝 c の新設 4 本
+#   (behavior.gyroadopt359c・docs.gyroadopt359c —— 零試験と天体の行の一部を作り直して正本と同じ・節の表が逐語 / behavior.p3tables359c・docs.p3tables359c —— 表を作り直して正本と同じ・表が PAPER_PLAN と節に逐語)と、新しい段 gyroadopt-359c・p3tables-359c
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyroadopt359c docs.gyroadopt359c"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.p3tables359c docs.p3tables359c"
+# ==== 第359便c の塊(ここまで)====
+# ==== 第359便d の塊(ここから)====
+# 第359便d(統括の検証項目 R532 —— html は変えない: 論文 4 の銀河の円盤の和の形の列を、標準の形の器 1 本に): 枝 d の新設 2 本
+#   (behavior.disksum359d —— 零試験と式の 1 枚と格子の一部を作り直して正本と同じ / docs.disksum359d —— 正本の門・記録の形・節の表が逐語)と、新しい段 disksum-359d
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.disksum359d docs.disksum359d"
+# ==== 第359便d の塊(ここまで)====
+# ==== 第359便e の塊(ここから)====
+# 第359便e(統括の検証項目 R533 —— html は変えない: 論文 5 の引きずりの数え直しを、標準の形の器 1 本に + 気体の圧力の探索の否定の結果の記録): 枝 e の新設 2 本
+#   (behavior.pcols359e —— 零試験と表の一部を作り直して正本と同じ / docs.pcols359e —— 正本の門・記録の形・節の表が逐語)と、新しい段 pcols-359e
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pcols359e docs.pcols359e"
+# ==== 第359便e の塊(ここまで)====
+# ==== 第359便f の塊(ここから)====
+# 第359便f(統括の検証項目 R534 —— 文書と道具の直し 5 つ・html は変えない): 枝 f の新設 2 本(docs.docfix359f —— 英語の仕様 §2 の文・短いページ・README・ci.yml・nightly.yml・文書 /
+#   lint.readCache359f —— 検査の台本の読みの共有の上限まわり)(字の当て先を合わせた既存の鍵 docs.chatHints357h・lint.ciSplit356f・lint.qaHeapRelease310 は、それぞれの便の塊に在る)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.docfix359f lint.readCache359f"
+# ==== 第359便f の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)

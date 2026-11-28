@@ -3676,6 +3676,60 @@ export const REGEN_STEPS = [
     note: '第357便e: 天体の数と背景の宣言(宣言の D0・q を差し替えた写しの 1 公転のビット)/2 体に共通の速度を足した写しの相対の位置と速さ/引きずりの比 β と局所重力の比 ψ と質量の比/'
       + '質量比の列 q = 1・1/3・1/10・1/100 × h・h/4 の OFF を差し引いた近点の移動の比(q = 1・1/3 は正本 binbooks とビットで同じ)/本 👥 と写しのビット/走り直し' }),
   // ==== 第357便e の塊(ここまで)====
+  // ==== 第359便a の塊(ここから)====
+  // ---- 第359便a(統括の検証項目 R529): **論文 5 の気体の圧力 —— ファンデルワールスの式の線と、主の列(ヘリウム = 単原子・水素 = 長さを固定した一対・近づけない距離は定数・引き合いは距離の 2 乗に反比例)の比べの器**
+  //   (段 gasline-359a —— 正本 tests/out/gasline-359a.json・lib tests/lib-w359a-gasline.mjs —— 探索の lib tests/lib-w358an-vdw.mjs・tests/lib-w358ap-r6.mjs を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**
+  S('gasline-359a', 'node tests/exp-w359a-gasline.mjs', ['tests/out/gasline-359a.json'], 140, { secSource: 'w359a-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 2 つの粒の式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/gasline-359a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },
+    note: '第359便a: 零試験 10/表 units/表 B(2 つの気体 × 基準の温度の 6 倍数 + 4 温度)/表 ab(当てる範囲 3・3 点・向きの組 2)/表 boyle 2/記録の箱と同じ名目の温度の式 9' }),
+  // ==== 第359便a の塊(ここまで)====
+  // ==== 第359便b の塊(ここから)====
+  // ---- 第359便b(統括の検証項目 R530): **論文 5 の気体の圧力 —— 仮説の側の形(近づけない距離を、スピンの速さ ÷ 近づく速さで決める候補・近づく速さは対の全エネルギーで測る)と、否定の結果の列の器**
+  //   (段 gasrule-359b —— 正本 tests/out/gasrule-359b.json・lib tests/lib-w359b-gasrule.mjs —— 探索の lib tests/lib-w358aq-enc.mjs・tests/lib-w358ar-pairE.mjs・tests/lib-w358as-spinT.mjs を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**
+  S('gasrule-359b', 'node tests/exp-w359b-gasrule.mjs', ['tests/out/gasrule-359b.json'], 380, { secSource: 'w359b-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 2 つの粒の式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/gasrule-359b.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },
+    note: '第359便b: 零試験 10(時を逆にする試験・否定の結果の列を含む)/表 fit(置く数 2 つ)/表 B(2 つの気体 × 基準の温度の 8 倍数 + 3 温度)/表 ab/表 s(指数 7 つ・水素 3 つ・主の列・与えられた値)' }),
+  // ==== 第359便b の塊(ここまで)====
+  // ==== 第359便c の塊(ここから)====
+  // ---- 第359便c(統括の検証項目 R531): **論文 3 のジャイロトルクの採否の材料の器 —— 診断の式の列(EQ-23 を始めの姿勢に当てるだけ)と、積分に入れた場合の比べる列(反作用は背景へ・軌道へ)を天体 4 組で並べる**
+  //   (段 gyroadopt-359c —— 正本 tests/out/gyroadopt-359c.json・lib tests/lib-w359c-gyroadopt.mjs —— 第350便c・第348便h・第348便c・第347便e・第341便f・第330便b の lib を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**
+  S('gyroadopt-359c', 'node tests/exp-w359c-gyroadopt.mjs', ['tests/out/gyroadopt-359c.json'], 10, { secSource: 'w359c-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'supply-337a', 'charonInput'],   // 順序だけ(import の閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ 8 段/第337便l の lib・第341便g の lib が出典の正本の名を書くだけ —— 2 段)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力のファイルが無い)—— 全部を走らせても 10 s の内で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/gyroadopt-359c.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第359便c: 零試験 10/天体の入力 12 行 × 向きの読み 4 × 行き先 2 × 反作用 2 × 刻み 2(診断の列と積分の列の比・帳簿の残り・刻みの差)/門 7' }),
+  // ---- 第359便c(統括の検証項目 R531): **論文 3 の検証の表の器 —— すでに在る正本 4 つから論文の表 5 枚を機械で作り、表の数が正本の葉と同じ(丸めの桁の内)であることを門にする**
+  //   (段 p3tables-359c —— 正本 tests/out/p3tables-359c.json・lib tests/lib-w359c-p3tables.mjs —— ほかの lib を import しない)。**新しい物理は数えない**。**html を読まない**
+  S('p3tables-359c', 'node tests/exp-w359c-p3tables.mjs', ['tests/out/p3tables-359c.json'], 2, { secSource: 'w359c-branch', node: true,
+    after: ['convbody-347b', 'draglong-347d', 'spintorque-347e', 'binbooks-322b'],   // 入力の正本 4 つ(読む)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 正本 4 つを読んで表を作るだけで 1 s の内、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/p3tables-359c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第359便c: 零試験 8/表 5 枚(換算の多体・引きずりの 3 体と長い走り・合成の向きと届く時間・熱の窓・質量比ごとの 2 体の入口)/門 6(葉・形・現行の近似の列・版の印・変異 10)' }),
+  // ==== 第359便c の塊(ここまで)====
+  // ==== 第359便d の塊(ここから)====
+  // ---- 第359便d(統括の検証項目 R532): **論文 4 の銀河の円盤の器(第355便f の列・第356便h の量の候補 4 つ)に、和の形の引きずりの列(S-a 平均の形・S-b 和の形 × 距離の 2 乗・S-c 和の形 × 距離に反比例 —— 源の置き方 v・Ω)を候補の列として足す**
+  //   (段 disksum-359d —— 正本 tests/out/disksum-359d.json・lib tests/lib-w359d-disksum.mjs —— 第355便f・第356便h・第337便e・第335便f の lib を呼ぶ。入力は第356便h の正本)。**診断だけ**。**html を読まない**。
+  //   粒 384・768 の走りは段に入れない(探索の走行の記録 tests/data-w359d-disksumrec.json —— 作り直しの段を持たない)
+  S('disksum-359d', 'node tests/exp-w359d-disksum.mjs', ['tests/out/disksum-359d.json'], 370, { secSource: 'w359d-branch', node: true,
+    after: ['corot-356h'],   // 入力の正本(第356便h —— 対照と既存の列の走りを読む)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 低 N の走りを 4 回(尺度の走り直し)で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/disksum-359d.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第359便d: 零試験 8/式の 1 枚(面密度 3 × 形 3 × 源 4)と時刻 0 の課される回転の帯の傾き/新しい列 6 の粒 96・192 の格子 192 本と効果と幅 52/刻みの比べ 24' }),
+  // ==== 第359便d の塊(ここまで)====
+  // ==== 第359便e の塊(ここから)====
+  // ---- 第359便e(統括の検証項目 R533): **論文 5 の引きずりの数え直し —— 並べ方を直した対照・壁の箱と壁を源にする箱の粒 64・216・3 つの列 × 3 つの冪(粒 64)を、宣言した小さい表として数え直す**
+  //   (段 pcols-359e —— 正本 tests/out/pcols-359e.json・lib tests/lib-w359e-pcols.mjs —— 探索の lib tests/lib-w358x-pcols.mjs の口を呼ぶ。入力は第356便i の正本)。**診断だけ**。**html を読まない**。
+  //   粒 512・1000 の壁の箱・二次元の粒 225・529・回転だけの箱の種 8 本・ノブの表は段に入れない(探索の走行の記録 tests/data-w359e-pcolsrec.json —— 作り直しの段を持たない)
+  S('pcols-359e', 'node tests/exp-w359e-pcols.mjs', ['tests/out/pcols-359e.json'], 260, { secSource: 'w359e-branch', node: true,
+    after: ['dragbox-356i'],   // 入力の正本(第356便i —— 壁を源にする箱の粒 64 の比と、直さない並べ方の三次元の粒 64 の比の照合)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 小さな積分器を全部走らせて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/pcols-359e.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第359便e: 零試験 8/並べ方を直した・直さない × 三次元の粒 64・216・二次元の粒 64 × 種 3 本 × 3 つの列/壁の箱と壁を源にする箱の粒 64・216(比・壁に入る率・1 回あたりの力積・近くの層・3 つの冪)/3 つの列 × 3 つの冪(粒 64)' }),
+  // ==== 第359便e の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
