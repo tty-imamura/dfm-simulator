@@ -164,7 +164,7 @@ export function table6g(J, R) {
   const one = (q) => R.rows.filter((r) => r.qty === q), at = (g, TK) => J.B.find((r) => r.gas === g && r.tag === 'K' && Math.abs(r.TK - TK) < 1e-9), atm = (g, m) => J.B.find((r) => r.gas === g && r.tag === 'tb' && r.mult === m);
   const b = one('bRatio').find((r) => r.range === 'tb124'), a = one('aRatio').find((r) => r.range === 'tb124'), bc = one('bRatioCm')[0], ra = one('rotTransAll')[0], s = (g, x) => J.s.find((r) => r.gas === g && r.col === 'cand' && r.s === x);
   return ['| 量 | 候補(対の全エネルギーで測る形・指数 1/2) | 主の列 | 与えられた値(文献の値・未照合)か線 | 合わせに使ったか |', '|---|---|---|---|---|',
-    `| 置く数(κ・原子ごとのスピンの半径の比 ρ) | ${f4(J.fit.kappa)}・${f4(J.fit.rho)} ± ${f4(J.fit.rhoErr)} | (主の列の近づけない距離の比 ${f4(J.decl.main.sH)} —— 別の量) | — | 使った(各気体の T_B の 1 点) |`,
+    `| 置く数(決まりの強さ・原子ごとのスピンの半径の比) | ${f4(J.fit.kappa)}・${f4(J.fit.rho)} ± ${f4(J.fit.rhoErr)} | (主の列の近づけない距離の比 ${f4(J.decl.main.sH)} —— 別の量) | — | 使った(各気体の T_B の 1 点) |`,
     `| 押しの外れ ÷ 密度 300 K ヘリウム・水素(cm³/mol) | ${f1(at('He', 300).Bcm3)} ± ${f1(at('He', 300).errCm3)}・${f1(at('H2', 300).Bcm3)} ± ${f1(at('H2', 300).errCm3)} | ${f1(at('He', 300).BmainCm3)}・${f1(at('H2', 300).BmainCm3)} | 約 ${J.given.B300.He}・約 ${J.given.B300.H2} | 使っていない |`,
     `| 押しの外れ ÷ 密度 基準の温度の 0.3 倍(cm³/mol) | ${f1(atm('He', 0.3).Bcm3)}・${f1(atm('H2', 0.3).Bcm3)} | ${f1(atm('He', 0.3).BmainCm3)}・${f1(atm('H2', 0.3).BmainCm3)} | — | 使っていない |`,
     `| 箱の b の比・a の比(${RECS}・種 3) | ${f3(b.value)}・${f2(a.value)} | — | ${f3(J.ab.given.bRatio)}・${f2(J.ab.given.aRatio)} | 使っていない(2 つは独立でない) |`,
