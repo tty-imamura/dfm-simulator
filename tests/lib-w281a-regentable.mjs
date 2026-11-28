@@ -3676,6 +3676,22 @@ export const REGEN_STEPS = [
     note: '第357便e: 天体の数と背景の宣言(宣言の D0・q を差し替えた写しの 1 公転のビット)/2 体に共通の速度を足した写しの相対の位置と速さ/引きずりの比 β と局所重力の比 ψ と質量の比/'
       + '質量比の列 q = 1・1/3・1/10・1/100 × h・h/4 の OFF を差し引いた近点の移動の比(q = 1・1/3 は正本 binbooks とビットで同じ)/本 👥 と写しのビット/走り直し' }),
   // ==== 第357便e の塊(ここまで)====
+  // ==== 第359便c の塊(ここから)====
+  // ---- 第359便c(統括の検証項目 R531): **論文 3 のジャイロトルクの採否の材料の器 —— 診断の式の列(EQ-23 を始めの姿勢に当てるだけ)と、積分に入れた場合の比べる列(反作用は背景へ・軌道へ)を天体 4 組で並べる**
+  //   (段 gyroadopt-359c —— 正本 tests/out/gyroadopt-359c.json・lib tests/lib-w359c-gyroadopt.mjs —— 第350便c・第348便h・第348便c・第347便e・第341便f・第330便b の lib を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**
+  S('gyroadopt-359c', 'node tests/exp-w359c-gyroadopt.mjs', ['tests/out/gyroadopt-359c.json'], 10, { secSource: 'w359c-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'supply-337a', 'charonInput'],   // 順序だけ(import の閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ 8 段/第337便l の lib・第341便g の lib が出典の正本の名を書くだけ —— 2 段)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力のファイルが無い)—— 全部を走らせても 10 s の内で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/gyroadopt-359c.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第359便c: 零試験 10/天体の入力 12 行 × 向きの読み 4 × 行き先 2 × 反作用 2 × 刻み 2(診断の列と積分の列の比・帳簿の残り・刻みの差)/門 7' }),
+  // ---- 第359便c(統括の検証項目 R531): **論文 3 の検証の表の器 —— すでに在る正本 4 つから論文の表 5 枚を機械で作り、表の数が正本の葉と同じ(丸めの桁の内)であることを門にする**
+  //   (段 p3tables-359c —— 正本 tests/out/p3tables-359c.json・lib tests/lib-w359c-p3tables.mjs —— ほかの lib を import しない)。**新しい物理は数えない**。**html を読まない**
+  S('p3tables-359c', 'node tests/exp-w359c-p3tables.mjs', ['tests/out/p3tables-359c.json'], 2, { secSource: 'w359c-branch', node: true,
+    after: ['convbody-347b', 'draglong-347d', 'spintorque-347e', 'binbooks-322b'],   // 入力の正本 4 つ(読む)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 正本 4 つを読んで表を作るだけで 1 s の内、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/p3tables-359c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第359便c: 零試験 8/表 5 枚(換算の多体・引きずりの 3 体と長い走り・合成の向きと届く時間・熱の窓・質量比ごとの 2 体の入口)/門 6(葉・形・現行の近似の列・版の印・変異 10)' }),
+  // ==== 第359便c の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

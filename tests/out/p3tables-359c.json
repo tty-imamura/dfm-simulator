@@ -1,0 +1,3579 @@
+{
+ "version": "w359c-p3tables-1",
+ "libVersion": "w359c-p3tables-lib-1",
+ "generator": "tests/exp-w359c-p3tables.mjs",
+ "target": "tests/lib-w359c-p3tables.mjs",
+ "ruling": "構成案 論文3 の ⑧ の V3-2・V3-3・V3-6(と V3-1 の入口の表の写し)—— 正本を論文の表の形に写す器",
+ "decl": {
+  "maxRows": 12,
+  "maxCols": 7,
+  "relSlack": 1e-9,
+  "mutateFactor": 1.01
+ },
+ "plan": {
+  "tables": "表 5 枚(換算の多体 V3-2・引きずりの 3 体と長い走り V3-3・合成の向きと届く時間 V3-6・熱の窓 V3-6・質量比ごとの 2 体の入口 V3-1)",
+  "gates": "葉の照合(同じ桁で作り直した字と同じ・字を読み直した数が最後の桁の半分の内)・形(12 行 × 7 列の内)・「現行の近似」の列・版の印",
+  "mutate": "表ごとに 1 葉(数)+ 字の葉 1 つ + 正本に無い葉 1 つ + 版の名 1 つをずらし、門が落ちることを見る",
+  "pure": "零試験 8(葉の道・拒否 5・桁・数でない葉の拒否 4・丸めの幅・変異・Markdown・字の写し)"
+ },
+ "amend": [],
+ "notClaim": [
+  "どの列が正しいかを選ばない —— (α) は主の候補・(β) は比べる列・(0) は「現行の近似」の列、D0 は主・D1〜D3 は比べる列、(C2) は主の候補(並べるだけ)",
+  "新しい物理は数えない —— 正本の葉を写して、宣言の桁で丸めるだけ",
+  "数は宣言した系の比・誇張した系の値 —— 観測の値へ合わせたものではない・観測と同じ/違うとは書かない",
+  "観測の数は載せない(正本の固定の比べる列は表の外)—— 入力の惑星の要素と質量は文献の値・未照合",
+  "アプリ・既存の lib・既存の正本は変えない"
+ ],
+ "pure": {
+  "scenes": {
+   "leaf": true,
+   "reject": 5,
+   "fmt": true,
+   "fmtReject": 4,
+   "round": true,
+   "mutate": true,
+   "md": true,
+   "judge": true
+  },
+  "gates": {
+   "leaf": true,
+   "reject": true,
+   "fmt": true,
+   "fmtReject": true,
+   "round": true,
+   "mutate": true,
+   "md": true,
+   "judge": true
+  }
+ },
+ "stamps": {
+  "conv": {
+   "key": "conv",
+   "path": "tests/out/convbody-347b.json",
+   "version": "w347b-convbody-1",
+   "libVersion": "w347b-convbody-lib-1",
+   "wave": "第347便b",
+   "generatedAt": "2026-11-21T23:05:48.722Z",
+   "codeSha256": "cc98dbdc5d69e0e07d28e4ccc6a6c35d9f104ee8735c6bb5faa3ea8d38ed3780",
+   "ok": true
+  },
+  "drag": {
+   "key": "drag",
+   "path": "tests/out/draglong-347d.json",
+   "version": "w347d-draglong-1",
+   "libVersion": "w347d-draglong-lib-1",
+   "wave": "第347便d",
+   "generatedAt": "2026-11-21T23:16:35.792Z",
+   "codeSha256": "ccfcd57310235932470148566be0d875edac9b1c60f7a838ccba6c53c7ea49a1",
+   "ok": true
+  },
+  "spin": {
+   "key": "spin",
+   "path": "tests/out/spintorque-347e.json",
+   "version": "w347e-spintorque-1",
+   "libVersion": "w347e-spintorque-lib-1",
+   "wave": "第347便e",
+   "generatedAt": "2026-11-21T22:51:47.590Z",
+   "codeSha256": "5d2421029e03ee69721330517e31eaa6d47404873fd72b56ebb000405a2d636a",
+   "ok": true
+  },
+  "bin": {
+   "key": "bin",
+   "path": "tests/out/binbooks-w322b.json",
+   "version": "w322b-binbooks-2",
+   "libVersion": "w322b-binbooks-lib-2",
+   "wave": "第322便b",
+   "generatedAt": "2026-11-26T16:18:12.502Z",
+   "codeSha256": "df8985a2457ae726614ac3005f94a7df4308497e936e78b150d54653e4cb9a1b",
+   "ok": true
+  }
+ },
+ "tables": [
+  {
+   "key": "conv",
+   "item": "V3-2",
+   "title": "当事者時間の換算の多体 —— (0)「現行の近似」・(α) 主の候補・(β) 比べる列(絶対の枠)",
+   "head": [
+    "題材",
+    "量",
+    "(0) 現行の近似(絶対時間・指数 2)",
+    "(α) 主の候補(速度の増し分を当事者時間で・指数 1)",
+    "(β) 比べる列(位置の 2 階の量を当事者時間で・指数 1)",
+    "正本の葉"
+   ],
+   "nRows": 11,
+   "nCols": 6,
+   "currentCol": 2,
+   "rows": [
+    [
+     "太陽–地球–月の型(実の比)",
+     "月の近地点の率 [rad / 月の 1 公転 ÷ ε]",
+     "-0.5323 ± 0.0204",
+     "-0.5092 ± 0.0267",
+     "-0.7409 ± 0.0219",
+     "`t1.realCoef[…].dVarpi.c1`・`.spread`"
+    ],
+    [
+     "太陽–地球–月の型(実の比)",
+     "月の交点の率 [rad / 月の 1 公転 ÷ ε]",
+     "0.2086 ± 0.0123",
+     "0.06696 ± 0.0101",
+     "-1.489 ± 0.00698",
+     "`t1.realCoef[…].dOm.c1`・`.spread`"
+    ],
+    [
+     "太陽–地球–月の型(実の比)",
+     "月の恒星の黄経の率 [rad / 月の 1 公転 ÷ ε]",
+     "-55.06 ± 0.00597",
+     "-48.53 ± 0.00999",
+     "-82.50 ± 0.0161",
+     "`t1.realCoef[…].dLon.c1`・`.spread`"
+    ],
+    [
+     "太陽–地球–月の型(実の比・ε そのもの)",
+     "月の近地点 [″/年]",
+     "-1.45e-2",
+     "-1.39e-2",
+     "-2.02e-2",
+     "`t1.realValues[…].dVarpiAsYr`"
+    ],
+    [
+     "太陽–地球–月の型(実の比・ε そのもの)",
+     "月の交点 [″/年]",
+     "5.69e-3",
+     "1.83e-3",
+     "-4.06e-2",
+     "`t1.realValues[…].dOmAsYr`"
+    ],
+    [
+     "太陽–地球–月の型(実の比・ε そのもの)",
+     "朔望の周期の差 [秒]",
+     "0.2180",
+     "0.1923",
+     "0.3306",
+     "`t1.realValues[…].synodicS`"
+    ],
+    [
+     "水星の型(2 体・太陽も動く)",
+     "近点の進み ÷ 1PN(ε 1e-5)",
+     "-0.666618",
+     "-0.666628",
+     "-0.333308",
+     "`t2.rows[…].overPN`"
+    ],
+    [
+     "金星の型(2 体・太陽も動く)",
+     "近点の進み ÷ 1PN(ε 1e-5)",
+     "-0.666620",
+     "-0.666629",
+     "-0.333312",
+     "`t2.rows[…].overPN`"
+    ],
+    [
+     "水星の型 + 外の摂動の天体",
+     "(型 − ニュートン)÷ 1PN",
+     "-0.661721",
+     "-0.662078",
+     "-0.327565",
+     "`t2.pert[…].overPN`"
+    ],
+    [
+     "金星の型 + 外の摂動の天体",
+     "(型 − ニュートン)÷ 1PN",
+     "-0.644972",
+     "-0.643894",
+     "-0.319303",
+     "`t2.pert[…].overPN`"
+    ],
+    [
+     "水星の本の背景(時計にだけ —— 今のアプリと同じ不揃い)",
+     "近点の一次 ÷ 1PN の、背景なしとの差",
+     "0",
+     "-3.71e-10",
+     "0",
+     "`t3.rows[…].dFirst`"
+    ]
+   ],
+   "leaves": [
+    {
+     "row": 0,
+     "col": 2,
+     "src": "conv",
+     "path": "t1.realCoef[kind=0,frame=abs].dVarpi.c1",
+     "path2": "t1.realCoef[kind=0,frame=abs].dVarpi.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "-0.5323 ± 0.0204"
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "src": "conv",
+     "path": "t1.realCoef[kind=alpha,frame=abs].dVarpi.c1",
+     "path2": "t1.realCoef[kind=alpha,frame=abs].dVarpi.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "-0.5092 ± 0.0267"
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "src": "conv",
+     "path": "t1.realCoef[kind=beta,frame=abs].dVarpi.c1",
+     "path2": "t1.realCoef[kind=beta,frame=abs].dVarpi.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "-0.7409 ± 0.0219"
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "src": "conv",
+     "path": "t1.realCoef[kind=0,frame=abs].dOm.c1",
+     "path2": "t1.realCoef[kind=0,frame=abs].dOm.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "0.2086 ± 0.0123"
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "src": "conv",
+     "path": "t1.realCoef[kind=alpha,frame=abs].dOm.c1",
+     "path2": "t1.realCoef[kind=alpha,frame=abs].dOm.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "0.06696 ± 0.0101"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "src": "conv",
+     "path": "t1.realCoef[kind=beta,frame=abs].dOm.c1",
+     "path2": "t1.realCoef[kind=beta,frame=abs].dOm.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "-1.489 ± 0.00698"
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "src": "conv",
+     "path": "t1.realCoef[kind=0,frame=abs].dLon.c1",
+     "path2": "t1.realCoef[kind=0,frame=abs].dLon.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "-55.06 ± 0.00597"
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "src": "conv",
+     "path": "t1.realCoef[kind=alpha,frame=abs].dLon.c1",
+     "path2": "t1.realCoef[kind=alpha,frame=abs].dLon.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "-48.53 ± 0.00999"
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "src": "conv",
+     "path": "t1.realCoef[kind=beta,frame=abs].dLon.c1",
+     "path2": "t1.realCoef[kind=beta,frame=abs].dLon.spread",
+     "d": [
+      "p",
+      4
+     ],
+     "d2": [
+      "p",
+      3
+     ],
+     "text": "-82.50 ± 0.0161"
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "src": "conv",
+     "path": "t1.realValues[kind=0,frame=abs].dVarpiAsYr",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-1.45e-2"
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "src": "conv",
+     "path": "t1.realValues[kind=alpha,frame=abs].dVarpiAsYr",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-1.39e-2"
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "src": "conv",
+     "path": "t1.realValues[kind=beta,frame=abs].dVarpiAsYr",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-2.02e-2"
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "src": "conv",
+     "path": "t1.realValues[kind=0,frame=abs].dOmAsYr",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "5.69e-3"
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "src": "conv",
+     "path": "t1.realValues[kind=alpha,frame=abs].dOmAsYr",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.83e-3"
+    },
+    {
+     "row": 4,
+     "col": 4,
+     "src": "conv",
+     "path": "t1.realValues[kind=beta,frame=abs].dOmAsYr",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-4.06e-2"
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "src": "conv",
+     "path": "t1.realValues[kind=0,frame=abs].synodicS",
+     "path2": null,
+     "d": [
+      "p",
+      4
+     ],
+     "d2": null,
+     "text": "0.2180"
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "src": "conv",
+     "path": "t1.realValues[kind=alpha,frame=abs].synodicS",
+     "path2": null,
+     "d": [
+      "p",
+      4
+     ],
+     "d2": null,
+     "text": "0.1923"
+    },
+    {
+     "row": 5,
+     "col": 4,
+     "src": "conv",
+     "path": "t1.realValues[kind=beta,frame=abs].synodicS",
+     "path2": null,
+     "d": [
+      "p",
+      4
+     ],
+     "d2": null,
+     "text": "0.3306"
+    },
+    {
+     "row": 6,
+     "col": 2,
+     "src": "conv",
+     "path": "t2.rows[e=0.20563593,kind=0].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.666618"
+    },
+    {
+     "row": 6,
+     "col": 3,
+     "src": "conv",
+     "path": "t2.rows[e=0.20563593,kind=alpha].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.666628"
+    },
+    {
+     "row": 6,
+     "col": 4,
+     "src": "conv",
+     "path": "t2.rows[e=0.20563593,kind=beta].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.333308"
+    },
+    {
+     "row": 7,
+     "col": 2,
+     "src": "conv",
+     "path": "t2.rows[e=0.0068,kind=0].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.666620"
+    },
+    {
+     "row": 7,
+     "col": 3,
+     "src": "conv",
+     "path": "t2.rows[e=0.0068,kind=alpha].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.666629"
+    },
+    {
+     "row": 7,
+     "col": 4,
+     "src": "conv",
+     "path": "t2.rows[e=0.0068,kind=beta].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.333312"
+    },
+    {
+     "row": 8,
+     "col": 2,
+     "src": "conv",
+     "path": "t2.pert[e=0.20563593,kind=0,frame=abs].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.661721"
+    },
+    {
+     "row": 8,
+     "col": 3,
+     "src": "conv",
+     "path": "t2.pert[e=0.20563593,kind=alpha,frame=abs].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.662078"
+    },
+    {
+     "row": 8,
+     "col": 4,
+     "src": "conv",
+     "path": "t2.pert[e=0.20563593,kind=beta,frame=abs].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.327565"
+    },
+    {
+     "row": 9,
+     "col": 2,
+     "src": "conv",
+     "path": "t2.pert[e=0.0068,kind=0,frame=abs].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.644972"
+    },
+    {
+     "row": 9,
+     "col": 3,
+     "src": "conv",
+     "path": "t2.pert[e=0.0068,kind=alpha,frame=abs].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.643894"
+    },
+    {
+     "row": 9,
+     "col": 4,
+     "src": "conv",
+     "path": "t2.pert[e=0.0068,kind=beta,frame=abs].overPN",
+     "path2": null,
+     "d": [
+      "f",
+      6
+     ],
+     "d2": null,
+     "text": "-0.319303"
+    },
+    {
+     "row": 10,
+     "col": 2,
+     "src": "conv",
+     "path": "t3.rows[combo=app,kind=0].dFirst",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "0"
+    },
+    {
+     "row": 10,
+     "col": 3,
+     "src": "conv",
+     "path": "t3.rows[combo=app,kind=undefined].dFirst",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-3.71e-10"
+    },
+    {
+     "row": 10,
+     "col": 4,
+     "src": "conv",
+     "path": "t3.rows[combo=app,kind=beta].dFirst",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "0"
+    }
+   ],
+   "notes": [
+    "月の型の率は、型 − ニュートンの率 ÷ ε の一次の係数 c₁(ε と 10 ε の 2 点から外挿)± 幅(刻みを倍・窓を 6 年 → 12 年にしたときの動きの最大)。ε = GM_sun ÷(c₀² × 天文単位)。実の比の系の入力は文献の値・未照合。",
+    "「ε そのもの」の行は 1 本の走り(刻み 200/月・窓 6 年)の 型 − ニュートン。周期は固定の係数のまま(合わせない)。",
+    "2 体の行は惑星の質量 1e-12・近点 4 回の差。外の摂動の天体は質量 0.001・軌道 2.5・e 0.05。",
+    "背景の行は水星の本(`mercurySunInertial3d`)の背景 ψ₀ = X_k D₀ を時計にだけ入れた組(今のアプリと同じ)。",
+    "今の点の時計の枠・主星の枠の列と、無次元の系の表は正本の同じ欄に在る(本表は絶対の枠だけ —— 枠は列に足さない)。どの列が正しいかは選ばない。"
+   ],
+   "markdown": "| 題材 | 量 | (0) 現行の近似(絶対時間・指数 2) | (α) 主の候補(速度の増し分を当事者時間で・指数 1) | (β) 比べる列(位置の 2 階の量を当事者時間で・指数 1) | 正本の葉 |\n|---|---|---|---|---|---|\n| 太陽–地球–月の型(実の比) | 月の近地点の率 [rad / 月の 1 公転 ÷ ε] | -0.5323 ± 0.0204 | -0.5092 ± 0.0267 | -0.7409 ± 0.0219 | `t1.realCoef[…].dVarpi.c1`・`.spread` |\n| 太陽–地球–月の型(実の比) | 月の交点の率 [rad / 月の 1 公転 ÷ ε] | 0.2086 ± 0.0123 | 0.06696 ± 0.0101 | -1.489 ± 0.00698 | `t1.realCoef[…].dOm.c1`・`.spread` |\n| 太陽–地球–月の型(実の比) | 月の恒星の黄経の率 [rad / 月の 1 公転 ÷ ε] | -55.06 ± 0.00597 | -48.53 ± 0.00999 | -82.50 ± 0.0161 | `t1.realCoef[…].dLon.c1`・`.spread` |\n| 太陽–地球–月の型(実の比・ε そのもの) | 月の近地点 [″/年] | -1.45e-2 | -1.39e-2 | -2.02e-2 | `t1.realValues[…].dVarpiAsYr` |\n| 太陽–地球–月の型(実の比・ε そのもの) | 月の交点 [″/年] | 5.69e-3 | 1.83e-3 | -4.06e-2 | `t1.realValues[…].dOmAsYr` |\n| 太陽–地球–月の型(実の比・ε そのもの) | 朔望の周期の差 [秒] | 0.2180 | 0.1923 | 0.3306 | `t1.realValues[…].synodicS` |\n| 水星の型(2 体・太陽も動く) | 近点の進み ÷ 1PN(ε 1e-5) | -0.666618 | -0.666628 | -0.333308 | `t2.rows[…].overPN` |\n| 金星の型(2 体・太陽も動く) | 近点の進み ÷ 1PN(ε 1e-5) | -0.666620 | -0.666629 | -0.333312 | `t2.rows[…].overPN` |\n| 水星の型 + 外の摂動の天体 | (型 − ニュートン)÷ 1PN | -0.661721 | -0.662078 | -0.327565 | `t2.pert[…].overPN` |\n| 金星の型 + 外の摂動の天体 | (型 − ニュートン)÷ 1PN | -0.644972 | -0.643894 | -0.319303 | `t2.pert[…].overPN` |\n| 水星の本の背景(時計にだけ —— 今のアプリと同じ不揃い) | 近点の一次 ÷ 1PN の、背景なしとの差 | 0 | -3.71e-10 | 0 | `t3.rows[…].dFirst` |",
+   "block": "**表 3x 当事者時間の換算の多体 —— (0)「現行の近似」・(α) 主の候補・(β) 比べる列(絶対の枠)(V3-2)。**\n\n| 題材 | 量 | (0) 現行の近似(絶対時間・指数 2) | (α) 主の候補(速度の増し分を当事者時間で・指数 1) | (β) 比べる列(位置の 2 階の量を当事者時間で・指数 1) | 正本の葉 |\n|---|---|---|---|---|---|\n| 太陽–地球–月の型(実の比) | 月の近地点の率 [rad / 月の 1 公転 ÷ ε] | -0.5323 ± 0.0204 | -0.5092 ± 0.0267 | -0.7409 ± 0.0219 | `t1.realCoef[…].dVarpi.c1`・`.spread` |\n| 太陽–地球–月の型(実の比) | 月の交点の率 [rad / 月の 1 公転 ÷ ε] | 0.2086 ± 0.0123 | 0.06696 ± 0.0101 | -1.489 ± 0.00698 | `t1.realCoef[…].dOm.c1`・`.spread` |\n| 太陽–地球–月の型(実の比) | 月の恒星の黄経の率 [rad / 月の 1 公転 ÷ ε] | -55.06 ± 0.00597 | -48.53 ± 0.00999 | -82.50 ± 0.0161 | `t1.realCoef[…].dLon.c1`・`.spread` |\n| 太陽–地球–月の型(実の比・ε そのもの) | 月の近地点 [″/年] | -1.45e-2 | -1.39e-2 | -2.02e-2 | `t1.realValues[…].dVarpiAsYr` |\n| 太陽–地球–月の型(実の比・ε そのもの) | 月の交点 [″/年] | 5.69e-3 | 1.83e-3 | -4.06e-2 | `t1.realValues[…].dOmAsYr` |\n| 太陽–地球–月の型(実の比・ε そのもの) | 朔望の周期の差 [秒] | 0.2180 | 0.1923 | 0.3306 | `t1.realValues[…].synodicS` |\n| 水星の型(2 体・太陽も動く) | 近点の進み ÷ 1PN(ε 1e-5) | -0.666618 | -0.666628 | -0.333308 | `t2.rows[…].overPN` |\n| 金星の型(2 体・太陽も動く) | 近点の進み ÷ 1PN(ε 1e-5) | -0.666620 | -0.666629 | -0.333312 | `t2.rows[…].overPN` |\n| 水星の型 + 外の摂動の天体 | (型 − ニュートン)÷ 1PN | -0.661721 | -0.662078 | -0.327565 | `t2.pert[…].overPN` |\n| 金星の型 + 外の摂動の天体 | (型 − ニュートン)÷ 1PN | -0.644972 | -0.643894 | -0.319303 | `t2.pert[…].overPN` |\n| 水星の本の背景(時計にだけ —— 今のアプリと同じ不揃い) | 近点の一次 ÷ 1PN の、背景なしとの差 | 0 | -3.71e-10 | 0 | `t3.rows[…].dFirst` |\n\n- 月の型の率は、型 − ニュートンの率 ÷ ε の一次の係数 c₁(ε と 10 ε の 2 点から外挿)± 幅(刻みを倍・窓を 6 年 → 12 年にしたときの動きの最大)。ε = GM_sun ÷(c₀² × 天文単位)。実の比の系の入力は文献の値・未照合。\n- 「ε そのもの」の行は 1 本の走り(刻み 200/月・窓 6 年)の 型 − ニュートン。周期は固定の係数のまま(合わせない)。\n- 2 体の行は惑星の質量 1e-12・近点 4 回の差。外の摂動の天体は質量 0.001・軌道 2.5・e 0.05。\n- 背景の行は水星の本(`mercurySunInertial3d`)の背景 ψ₀ = X_k D₀ を時計にだけ入れた組(今のアプリと同じ)。\n- 今の点の時計の枠・主星の枠の列と、無次元の系の表は正本の同じ欄に在る(本表は絶対の枠だけ —— 枠は列に足さない)。どの列が正しいかは選ばない。"
+  },
+  {
+   "key": "drag",
+   "item": "V3-3",
+   "title": "引きずりの 3 体と長い走り —— D0(当事者時間の因子を掛けない・主)・D1〜D3(掛ける型・比べる列)",
+   "head": [
+    "題材",
+    "量",
+    "D0 掛けない(主 —— 今のアプリの步)",
+    "D1 移送の増し分に受け手の q",
+    "D2 枠の速度を源の q で読む",
+    "D3 移送の重みに受け手の q",
+    "正本の葉"
+   ],
+   "nRows": 11,
+   "nCols": 7,
+   "currentCol": 2,
+   "rows": [
+    [
+     "太陽–地球–月の型",
+     "月の近点の率 [rad / 1 周]",
+     "3.16e-2",
+     "3.16e-2",
+     "3.16e-2",
+     "3.16e-2",
+     "`t1.sem.rows[…].periRate`"
+    ],
+    [
+     "太陽–地球–月の型",
+     "月の交点の率 [rad / 1 周]",
+     "-1.14e-2",
+     "-1.14e-2",
+     "-1.14e-2",
+     "-1.14e-2",
+     "`t1.sem.rows[…].nodeRate`"
+    ],
+    [
+     "太陽–地球–月の型",
+     "重心の漂い(外の 10 周)",
+     "0",
+     "2.69e-4",
+     "2.72e-4",
+     "2.69e-4",
+     "`t1.sem.rows[…].xp`"
+    ],
+    [
+     "太陽–地球–月の型",
+     "角運動量の残りの最大(相対)",
+     "< 1e-10",
+     "1.20e-8",
+     "1.21e-8",
+     "1.20e-8",
+     "`t1.sem.rows[…].dLmax`"
+    ],
+    [
+     "水星の型 + 木星の型",
+     "水星の型の近点の率 [rad / 1 周]",
+     "3.55e-3",
+     "3.55e-3",
+     "3.55e-3",
+     "3.55e-3",
+     "`t1.mj.rows[…].periRate`"
+    ],
+    [
+     "水星の型 + 木星の型",
+     "水星の型の交点の率 [rad / 1 周]",
+     "-2.06e-4",
+     "-2.06e-4",
+     "-2.06e-4",
+     "-2.06e-4",
+     "`t1.mj.rows[…].nodeRate`"
+    ],
+    [
+     "水星の型 + 木星の型",
+     "重心の漂い(外の 4 周)",
+     "0",
+     "1.81e-6",
+     "1.81e-6",
+     "1.81e-6",
+     "`t1.mj.rows[…].xp`"
+    ],
+    [
+     "水星の型 + 木星の型",
+     "角運動量の残りの最大(相対)",
+     "< 1e-10",
+     "< 1e-10",
+     "< 1e-10",
+     "< 1e-10",
+     "`t1.mj.rows[…].dLmax`"
+    ],
+    [
+     "2 体(質量 0.01・0.005・e 0.3)",
+     "帳簿の残りの最大 ÷ abs(E₀)、〜1e3 周の窓(1 周 256 刻み)",
+     "2.30e-5",
+     "1.82e-3",
+     "1.36e-3",
+     "1.52e-3",
+     "`t2long.rows[…].windows[hi=1000].maxR`"
+    ],
+    [
+     "2 体(質量 0.01・0.005・e 0.3)",
+     "帳簿の残りの最大 ÷ abs(E₀)、〜1e4 周の窓(1 周 256 刻み)",
+     "2.30e-4",
+     "1.80e-3",
+     "1.34e-3",
+     "1.50e-3",
+     "`t2long.rows[…].windows[hi=10000].maxR`"
+    ],
+    [
+     "2 体(質量 0.01・0.005・e 0.3)",
+     "帳簿の残りの最大 ÷ abs(E₀)、〜1e5 周の窓(1 周 160 刻み)",
+     "2.61e-2",
+     "2.56e-2",
+     "測っていない",
+     "測っていない",
+     "`t2long.longest[…].windows[hi=100000].maxR`"
+    ]
+   ],
+   "leaves": [
+    {
+     "row": 0,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D0].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.16e-2"
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D1].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.16e-2"
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D2].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.16e-2"
+    },
+    {
+     "row": 0,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D3].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.16e-2"
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D0].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-1.14e-2"
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D1].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-1.14e-2"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D2].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-1.14e-2"
+    },
+    {
+     "row": 1,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D3].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-1.14e-2"
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D0].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "0"
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D1].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.69e-4"
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D2].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.72e-4"
+    },
+    {
+     "row": 2,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D3].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.69e-4"
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D0].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "< 1e-10"
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D1].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.20e-8"
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D2].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.21e-8"
+    },
+    {
+     "row": 3,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.sem.rows[drag=D3].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.20e-8"
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D0].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.55e-3"
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D1].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.55e-3"
+    },
+    {
+     "row": 4,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D2].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.55e-3"
+    },
+    {
+     "row": 4,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D3].periRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.55e-3"
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D0].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-2.06e-4"
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D1].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-2.06e-4"
+    },
+    {
+     "row": 5,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D2].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-2.06e-4"
+    },
+    {
+     "row": 5,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D3].nodeRate",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "-2.06e-4"
+    },
+    {
+     "row": 6,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D0].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "0"
+    },
+    {
+     "row": 6,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D1].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.81e-6"
+    },
+    {
+     "row": 6,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D2].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.81e-6"
+    },
+    {
+     "row": 6,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D3].xp",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.81e-6"
+    },
+    {
+     "row": 7,
+     "col": 2,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D0].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "< 1e-10"
+    },
+    {
+     "row": 7,
+     "col": 3,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D1].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "< 1e-10"
+    },
+    {
+     "row": 7,
+     "col": 4,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D2].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "< 1e-10"
+    },
+    {
+     "row": 7,
+     "col": 5,
+     "src": "drag",
+     "path": "t1.mj.rows[drag=D3].dLmax",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "< 1e-10"
+    },
+    {
+     "row": 8,
+     "col": 2,
+     "src": "drag",
+     "path": "t2long.rows[drag=D0,steps=256].windows[hi=1000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.30e-5"
+    },
+    {
+     "row": 8,
+     "col": 3,
+     "src": "drag",
+     "path": "t2long.rows[drag=D1,steps=256].windows[hi=1000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.82e-3"
+    },
+    {
+     "row": 8,
+     "col": 4,
+     "src": "drag",
+     "path": "t2long.rows[drag=D2,steps=256].windows[hi=1000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.36e-3"
+    },
+    {
+     "row": 8,
+     "col": 5,
+     "src": "drag",
+     "path": "t2long.rows[drag=D3,steps=256].windows[hi=1000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.52e-3"
+    },
+    {
+     "row": 9,
+     "col": 2,
+     "src": "drag",
+     "path": "t2long.rows[drag=D0,steps=256].windows[hi=10000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.30e-4"
+    },
+    {
+     "row": 9,
+     "col": 3,
+     "src": "drag",
+     "path": "t2long.rows[drag=D1,steps=256].windows[hi=10000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.80e-3"
+    },
+    {
+     "row": 9,
+     "col": 4,
+     "src": "drag",
+     "path": "t2long.rows[drag=D2,steps=256].windows[hi=10000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.34e-3"
+    },
+    {
+     "row": 9,
+     "col": 5,
+     "src": "drag",
+     "path": "t2long.rows[drag=D3,steps=256].windows[hi=10000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.50e-3"
+    },
+    {
+     "row": 10,
+     "col": 2,
+     "src": "drag",
+     "path": "t2long.longest[drag=D0,steps=160].windows[hi=100000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.61e-2"
+    },
+    {
+     "row": 10,
+     "col": 3,
+     "src": "drag",
+     "path": "t2long.longest[drag=D1,steps=160].windows[hi=100000].maxR",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.56e-2"
+    },
+    {
+     "row": 10,
+     "col": 4,
+     "src": "drag",
+     "path": "t2long.longest[drag=D2,steps=160]",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "測っていない"
+    },
+    {
+     "row": 10,
+     "col": 5,
+     "src": "drag",
+     "path": "t2long.longest[drag=D3,steps=160]",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "測っていない"
+    }
+   ],
+   "notes": [
+    "重力はニュートン・引きずりは K1 の一次の移送(重み 10 m_j/r_ij・solve)。3 体の系は質量を誇張した系(太陽–地球–月の型 = 1e-3・1e-5・1e-7、水星の型 + 木星の型 = 1e-4・1e-10・1e-7)—— 観測の値へ合わせたものではない。",
+    "帳簿は E_mod = E − m₁m₂K/(2r²)(D0 の 2 体で式の上で保たれる量)。D0 の残りは積分の誤差(刻みを倍にすると約 1/33・時間に比例)。D1〜D3 は 1.3e-3〜1.8e-3 の振れが 1e4 周まで有界(1 周 256 刻み)。",
+    "1e5 周は D0・D1 だけを走らせた(D2・D3 は測っていない)。1e5 周では積分の誤差が振れを上回る。",
+    "引きずりなしの列(参考)は正本の同じ欄に在る(`t1.*.rows[drag=none]`)。"
+   ],
+   "markdown": "| 題材 | 量 | D0 掛けない(主 —— 今のアプリの步) | D1 移送の増し分に受け手の q | D2 枠の速度を源の q で読む | D3 移送の重みに受け手の q | 正本の葉 |\n|---|---|---|---|---|---|---|\n| 太陽–地球–月の型 | 月の近点の率 [rad / 1 周] | 3.16e-2 | 3.16e-2 | 3.16e-2 | 3.16e-2 | `t1.sem.rows[…].periRate` |\n| 太陽–地球–月の型 | 月の交点の率 [rad / 1 周] | -1.14e-2 | -1.14e-2 | -1.14e-2 | -1.14e-2 | `t1.sem.rows[…].nodeRate` |\n| 太陽–地球–月の型 | 重心の漂い(外の 10 周) | 0 | 2.69e-4 | 2.72e-4 | 2.69e-4 | `t1.sem.rows[…].xp` |\n| 太陽–地球–月の型 | 角運動量の残りの最大(相対) | < 1e-10 | 1.20e-8 | 1.21e-8 | 1.20e-8 | `t1.sem.rows[…].dLmax` |\n| 水星の型 + 木星の型 | 水星の型の近点の率 [rad / 1 周] | 3.55e-3 | 3.55e-3 | 3.55e-3 | 3.55e-3 | `t1.mj.rows[…].periRate` |\n| 水星の型 + 木星の型 | 水星の型の交点の率 [rad / 1 周] | -2.06e-4 | -2.06e-4 | -2.06e-4 | -2.06e-4 | `t1.mj.rows[…].nodeRate` |\n| 水星の型 + 木星の型 | 重心の漂い(外の 4 周) | 0 | 1.81e-6 | 1.81e-6 | 1.81e-6 | `t1.mj.rows[…].xp` |\n| 水星の型 + 木星の型 | 角運動量の残りの最大(相対) | < 1e-10 | < 1e-10 | < 1e-10 | < 1e-10 | `t1.mj.rows[…].dLmax` |\n| 2 体(質量 0.01・0.005・e 0.3) | 帳簿の残りの最大 ÷ abs(E₀)、〜1e3 周の窓(1 周 256 刻み) | 2.30e-5 | 1.82e-3 | 1.36e-3 | 1.52e-3 | `t2long.rows[…].windows[hi=1000].maxR` |\n| 2 体(質量 0.01・0.005・e 0.3) | 帳簿の残りの最大 ÷ abs(E₀)、〜1e4 周の窓(1 周 256 刻み) | 2.30e-4 | 1.80e-3 | 1.34e-3 | 1.50e-3 | `t2long.rows[…].windows[hi=10000].maxR` |\n| 2 体(質量 0.01・0.005・e 0.3) | 帳簿の残りの最大 ÷ abs(E₀)、〜1e5 周の窓(1 周 160 刻み) | 2.61e-2 | 2.56e-2 | 測っていない | 測っていない | `t2long.longest[…].windows[hi=100000].maxR` |",
+   "block": "**表 3x 引きずりの 3 体と長い走り —— D0(当事者時間の因子を掛けない・主)・D1〜D3(掛ける型・比べる列)(V3-3)。**\n\n| 題材 | 量 | D0 掛けない(主 —— 今のアプリの步) | D1 移送の増し分に受け手の q | D2 枠の速度を源の q で読む | D3 移送の重みに受け手の q | 正本の葉 |\n|---|---|---|---|---|---|---|\n| 太陽–地球–月の型 | 月の近点の率 [rad / 1 周] | 3.16e-2 | 3.16e-2 | 3.16e-2 | 3.16e-2 | `t1.sem.rows[…].periRate` |\n| 太陽–地球–月の型 | 月の交点の率 [rad / 1 周] | -1.14e-2 | -1.14e-2 | -1.14e-2 | -1.14e-2 | `t1.sem.rows[…].nodeRate` |\n| 太陽–地球–月の型 | 重心の漂い(外の 10 周) | 0 | 2.69e-4 | 2.72e-4 | 2.69e-4 | `t1.sem.rows[…].xp` |\n| 太陽–地球–月の型 | 角運動量の残りの最大(相対) | < 1e-10 | 1.20e-8 | 1.21e-8 | 1.20e-8 | `t1.sem.rows[…].dLmax` |\n| 水星の型 + 木星の型 | 水星の型の近点の率 [rad / 1 周] | 3.55e-3 | 3.55e-3 | 3.55e-3 | 3.55e-3 | `t1.mj.rows[…].periRate` |\n| 水星の型 + 木星の型 | 水星の型の交点の率 [rad / 1 周] | -2.06e-4 | -2.06e-4 | -2.06e-4 | -2.06e-4 | `t1.mj.rows[…].nodeRate` |\n| 水星の型 + 木星の型 | 重心の漂い(外の 4 周) | 0 | 1.81e-6 | 1.81e-6 | 1.81e-6 | `t1.mj.rows[…].xp` |\n| 水星の型 + 木星の型 | 角運動量の残りの最大(相対) | < 1e-10 | < 1e-10 | < 1e-10 | < 1e-10 | `t1.mj.rows[…].dLmax` |\n| 2 体(質量 0.01・0.005・e 0.3) | 帳簿の残りの最大 ÷ abs(E₀)、〜1e3 周の窓(1 周 256 刻み) | 2.30e-5 | 1.82e-3 | 1.36e-3 | 1.52e-3 | `t2long.rows[…].windows[hi=1000].maxR` |\n| 2 体(質量 0.01・0.005・e 0.3) | 帳簿の残りの最大 ÷ abs(E₀)、〜1e4 周の窓(1 周 256 刻み) | 2.30e-4 | 1.80e-3 | 1.34e-3 | 1.50e-3 | `t2long.rows[…].windows[hi=10000].maxR` |\n| 2 体(質量 0.01・0.005・e 0.3) | 帳簿の残りの最大 ÷ abs(E₀)、〜1e5 周の窓(1 周 160 刻み) | 2.61e-2 | 2.56e-2 | 測っていない | 測っていない | `t2long.longest[…].windows[hi=100000].maxR` |\n\n- 重力はニュートン・引きずりは K1 の一次の移送(重み 10 m_j/r_ij・solve)。3 体の系は質量を誇張した系(太陽–地球–月の型 = 1e-3・1e-5・1e-7、水星の型 + 木星の型 = 1e-4・1e-10・1e-7)—— 観測の値へ合わせたものではない。\n- 帳簿は E_mod = E − m₁m₂K/(2r²)(D0 の 2 体で式の上で保たれる量)。D0 の残りは積分の誤差(刻みを倍にすると約 1/33・時間に比例)。D1〜D3 は 1.3e-3〜1.8e-3 の振れが 1e4 周まで有界(1 周 256 刻み)。\n- 1e5 周は D0・D1 だけを走らせた(D2・D3 は測っていない)。1e5 周では積分の誤差が振れを上回る。\n- 引きずりなしの列(参考)は正本の同じ欄に在る(`t1.*.rows[drag=none]`)。"
+  },
+  {
+   "key": "spin",
+   "item": "V3-6",
+   "title": "「今の自転に合成する」—— 続けて足すトルク (C2)(主の候補)の向きと、1% まで届く時間(読み m1・b 0.1)",
+   "head": [
+    "天体",
+    "源",
+    "(C2) 定常の自転の速さの向き —— 受け手の位置の緯度(主の候補)",
+    "同 —— 軸どうしの角(比べる列)",
+    "1% まで届く時間 [年] —— (S0) 今",
+    "同 —— (S1) 軸引きずりの率",
+    "同 —— (S2) トルク固定・天体のノブ"
+   ],
+   "nRows": 12,
+   "nCols": 7,
+   "currentCol": 4,
+   "rows": [
+    [
+     "水星",
+     "太陽",
+     "減る",
+     "増す",
+     "2.85e-7",
+     "1.97e+7",
+     "4.78e+0"
+    ],
+    [
+     "金星",
+     "太陽",
+     "増す",
+     "増す",
+     "2.85e-7",
+     "3.68e+7",
+     "2.16e+0"
+    ],
+    [
+     "地球",
+     "太陽",
+     "減る",
+     "増す",
+     "2.83e-7",
+     "5.09e+7",
+     "7.26e+2"
+    ],
+    [
+     "火星",
+     "太陽",
+     "減る",
+     "増す",
+     "2.84e-7",
+     "7.76e+7",
+     "1.08e+3"
+    ],
+    [
+     "木星",
+     "太陽",
+     "減る",
+     "増す",
+     "2.84e-7",
+     "2.65e+8",
+     "9.12e+3"
+    ],
+    [
+     "土星",
+     "太陽",
+     "減る",
+     "増す",
+     "2.84e-7",
+     "4.88e+8",
+     "1.56e+4"
+    ],
+    [
+     "天王星",
+     "太陽",
+     "増す",
+     "減る",
+     "2.84e-7",
+     "9.77e+8",
+     "1.94e+4"
+    ],
+    [
+     "海王星",
+     "太陽",
+     "減る",
+     "増す",
+     "2.84e-7",
+     "1.53e+9",
+     "3.24e+4"
+    ],
+    [
+     "月",
+     "地球(傾きの最大の交点)",
+     "減る",
+     "増す",
+     "2.51e-7",
+     "1.73e+9",
+     "9.03e+2"
+    ],
+    [
+     "月",
+     "太陽",
+     "減る",
+     "増す",
+     "2.83e-7",
+     "5.09e+7",
+     "2.65e+1"
+    ],
+    [
+     "イオ",
+     "木星",
+     "減る",
+     "増す",
+     "2.85e-7",
+     "2.48e+6",
+     "2.00e+1"
+    ],
+    [
+     "冥王星",
+     "カロン",
+     "減る",
+     "増す",
+     "2.85e-7",
+     "2.13e+12",
+     "4.75e+6"
+    ]
+   ],
+   "leaves": [
+    {
+     "row": 0,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Mercury,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Mercury,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Mercury,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.85e-7"
+    },
+    {
+     "row": 0,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Mercury,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.97e+7"
+    },
+    {
+     "row": 0,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Mercury,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "4.78e+0"
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Venus,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Venus,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Venus,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.85e-7"
+    },
+    {
+     "row": 1,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Venus,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.68e+7"
+    },
+    {
+     "row": 1,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Venus,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.16e+0"
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Earth,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Earth,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Earth,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.83e-7"
+    },
+    {
+     "row": 2,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Earth,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "5.09e+7"
+    },
+    {
+     "row": 2,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Earth,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "7.26e+2"
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Mars,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Mars,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Mars,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.84e-7"
+    },
+    {
+     "row": 3,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Mars,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "7.76e+7"
+    },
+    {
+     "row": 3,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Mars,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.08e+3"
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Jupiter,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Jupiter,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 4,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Jupiter,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.84e-7"
+    },
+    {
+     "row": 4,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Jupiter,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.65e+8"
+    },
+    {
+     "row": 4,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Jupiter,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "9.12e+3"
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Saturn,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Saturn,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 5,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Saturn,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.84e-7"
+    },
+    {
+     "row": 5,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Saturn,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "4.88e+8"
+    },
+    {
+     "row": 5,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Saturn,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.56e+4"
+    },
+    {
+     "row": 6,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Uranus,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 6,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Uranus,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 6,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Uranus,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.84e-7"
+    },
+    {
+     "row": 6,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Uranus,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "9.77e+8"
+    },
+    {
+     "row": 6,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Uranus,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.94e+4"
+    },
+    {
+     "row": 7,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Neptune,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 7,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Neptune,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 7,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Neptune,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.84e-7"
+    },
+    {
+     "row": 7,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Neptune,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.53e+9"
+    },
+    {
+     "row": 7,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Neptune,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.24e+4"
+    },
+    {
+     "row": 8,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Moon,src=EarthHi,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 8,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Moon,src=EarthHi,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 8,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Moon,src=EarthHi].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.51e-7"
+    },
+    {
+     "row": 8,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Moon,src=EarthHi].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.73e+9"
+    },
+    {
+     "row": 8,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Moon,src=EarthHi].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "9.03e+2"
+    },
+    {
+     "row": 9,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Moon,src=Sun,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 9,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Moon,src=Sun,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 9,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Moon,src=Sun].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.83e-7"
+    },
+    {
+     "row": 9,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Moon,src=Sun].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "5.09e+7"
+    },
+    {
+     "row": 9,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Moon,src=Sun].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.65e+1"
+    },
+    {
+     "row": 10,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Io,src=Jupiter,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 10,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Io,src=Jupiter,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 10,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Io,src=Jupiter].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.85e-7"
+    },
+    {
+     "row": 10,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Io,src=Jupiter].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.48e+6"
+    },
+    {
+     "row": 10,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Io,src=Jupiter].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.00e+1"
+    },
+    {
+     "row": 11,
+     "col": 2,
+     "src": "spin",
+     "path": "t1[id=Pluto,src=Charon,mag=m1].lat.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "減る"
+    },
+    {
+     "row": 11,
+     "col": 3,
+     "src": "spin",
+     "path": "t1[id=Pluto,src=Charon,mag=m1].ax.judge",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "増す"
+    },
+    {
+     "row": 11,
+     "col": 4,
+     "src": "spin",
+     "path": "t2[id=Pluto,src=Charon].reachS0",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.85e-7"
+    },
+    {
+     "row": 11,
+     "col": 5,
+     "src": "spin",
+     "path": "t2[id=Pluto,src=Charon].reachS1",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.13e+12"
+    },
+    {
+     "row": 11,
+     "col": 6,
+     "src": "spin",
+     "path": "t2[id=Pluto,src=Charon].reachS2",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "4.75e+6"
+    }
+   ],
+   "notes": [
+    "積分の時間は絶対時間(現行の近似 —— 当事者時間の換算は当てていない)。尺度 (S0) は今の置き方。向きは 3 値の判定(係数 4 —— 尺度は丸めの桁)。",
+    "極の向き・公転の要素は文献の値・未照合。観測の自転の変化の率(地球・火星)は正本の `obs` に固定の比べる列として在る(本表には載せない)。",
+    "載せない行(正本に在る): 月 —— 地球(傾きの最小の交点)・イオ —— 太陽・冥王星 —— 太陽。",
+    "向き・届く時間・熱の窓は、この型・この引数・この尺度では、の表 —— 天体の自転や熱の予測ではない。"
+   ],
+   "markdown": "| 天体 | 源 | (C2) 定常の自転の速さの向き —— 受け手の位置の緯度(主の候補) | 同 —— 軸どうしの角(比べる列) | 1% まで届く時間 [年] —— (S0) 今 | 同 —— (S1) 軸引きずりの率 | 同 —— (S2) トルク固定・天体のノブ |\n|---|---|---|---|---|---|---|\n| 水星 | 太陽 | 減る | 増す | 2.85e-7 | 1.97e+7 | 4.78e+0 |\n| 金星 | 太陽 | 増す | 増す | 2.85e-7 | 3.68e+7 | 2.16e+0 |\n| 地球 | 太陽 | 減る | 増す | 2.83e-7 | 5.09e+7 | 7.26e+2 |\n| 火星 | 太陽 | 減る | 増す | 2.84e-7 | 7.76e+7 | 1.08e+3 |\n| 木星 | 太陽 | 減る | 増す | 2.84e-7 | 2.65e+8 | 9.12e+3 |\n| 土星 | 太陽 | 減る | 増す | 2.84e-7 | 4.88e+8 | 1.56e+4 |\n| 天王星 | 太陽 | 増す | 減る | 2.84e-7 | 9.77e+8 | 1.94e+4 |\n| 海王星 | 太陽 | 減る | 増す | 2.84e-7 | 1.53e+9 | 3.24e+4 |\n| 月 | 地球(傾きの最大の交点) | 減る | 増す | 2.51e-7 | 1.73e+9 | 9.03e+2 |\n| 月 | 太陽 | 減る | 増す | 2.83e-7 | 5.09e+7 | 2.65e+1 |\n| イオ | 木星 | 減る | 増す | 2.85e-7 | 2.48e+6 | 2.00e+1 |\n| 冥王星 | カロン | 減る | 増す | 2.85e-7 | 2.13e+12 | 4.75e+6 |",
+   "block": "**表 3x 「今の自転に合成する」—— 続けて足すトルク (C2)(主の候補)の向きと、1% まで届く時間(読み m1・b 0.1)(V3-6)。**\n\n| 天体 | 源 | (C2) 定常の自転の速さの向き —— 受け手の位置の緯度(主の候補) | 同 —— 軸どうしの角(比べる列) | 1% まで届く時間 [年] —— (S0) 今 | 同 —— (S1) 軸引きずりの率 | 同 —— (S2) トルク固定・天体のノブ |\n|---|---|---|---|---|---|---|\n| 水星 | 太陽 | 減る | 増す | 2.85e-7 | 1.97e+7 | 4.78e+0 |\n| 金星 | 太陽 | 増す | 増す | 2.85e-7 | 3.68e+7 | 2.16e+0 |\n| 地球 | 太陽 | 減る | 増す | 2.83e-7 | 5.09e+7 | 7.26e+2 |\n| 火星 | 太陽 | 減る | 増す | 2.84e-7 | 7.76e+7 | 1.08e+3 |\n| 木星 | 太陽 | 減る | 増す | 2.84e-7 | 2.65e+8 | 9.12e+3 |\n| 土星 | 太陽 | 減る | 増す | 2.84e-7 | 4.88e+8 | 1.56e+4 |\n| 天王星 | 太陽 | 増す | 減る | 2.84e-7 | 9.77e+8 | 1.94e+4 |\n| 海王星 | 太陽 | 減る | 増す | 2.84e-7 | 1.53e+9 | 3.24e+4 |\n| 月 | 地球(傾きの最大の交点) | 減る | 増す | 2.51e-7 | 1.73e+9 | 9.03e+2 |\n| 月 | 太陽 | 減る | 増す | 2.83e-7 | 5.09e+7 | 2.65e+1 |\n| イオ | 木星 | 減る | 増す | 2.85e-7 | 2.48e+6 | 2.00e+1 |\n| 冥王星 | カロン | 減る | 増す | 2.85e-7 | 2.13e+12 | 4.75e+6 |\n\n- 積分の時間は絶対時間(現行の近似 —— 当事者時間の換算は当てていない)。尺度 (S0) は今の置き方。向きは 3 値の判定(係数 4 —— 尺度は丸めの桁)。\n- 極の向き・公転の要素は文献の値・未照合。観測の自転の変化の率(地球・火星)は正本の `obs` に固定の比べる列として在る(本表には載せない)。\n- 載せない行(正本に在る): 月 —— 地球(傾きの最小の交点)・イオ —— 太陽・冥王星 —— 太陽。\n- 向き・届く時間・熱の窓は、この型・この引数・この尺度では、の表 —— 天体の自転や熱の予測ではない。"
+  },
+  {
+   "key": "win",
+   "item": "V3-6",
+   "title": "「今の自転に合成する」の散逸の項の熱の窓 —— イオの熱 ≤ 観測・木星の熱 ≥ 物差しの 0.1 倍",
+   "head": [
+    "目標の回転の大きさの読み",
+    "尺度",
+    "2 倍角の則の角の引数",
+    "イオの上限 X",
+    "木星に要る下限 X",
+    "下限 ÷ 上限",
+    "窓"
+   ],
+   "nRows": 12,
+   "nCols": 7,
+   "currentCol": 1,
+   "rows": [
+    [
+     "(m1) 軸引きずりの率",
+     "(S0) 今",
+     "受け手の位置の緯度(主の候補)",
+     "3.20e+1",
+     "8.72e+1",
+     "2.72",
+     "重ならない"
+    ],
+    [
+     "(m1) 軸引きずりの率",
+     "(S0) 今",
+     "軸どうしの角(比べる列)",
+     "3.20e+1",
+     "8.67e+1",
+     "2.71",
+     "重ならない"
+    ],
+    [
+     "(m1) 軸引きずりの率",
+     "(S1) 軸引きずりの率",
+     "受け手の位置の緯度(主の候補)",
+     "2.79e+14",
+     "8.14e+16",
+     "292",
+     "重ならない"
+    ],
+    [
+     "(m1) 軸引きずりの率",
+     "(S1) 軸引きずりの率",
+     "軸どうしの角(比べる列)",
+     "2.79e+14",
+     "8.05e+16",
+     "289",
+     "重ならない"
+    ],
+    [
+     "(m1) 軸引きずりの率",
+     "(S2) トルク固定・天体のノブ",
+     "受け手の位置の緯度(主の候補)",
+     "2.25e+9",
+     "2.80e+12",
+     "1.25e+3",
+     "重ならない"
+    ],
+    [
+     "(m1) 軸引きずりの率",
+     "(S2) トルク固定・天体のノブ",
+     "軸どうしの角(比べる列)",
+     "2.25e+9",
+     "2.77e+12",
+     "1.23e+3",
+     "重ならない"
+    ],
+    [
+     "(m2) 源の自転の速さ",
+     "(S0) 今",
+     "受け手の位置の緯度(主の候補)",
+     "1.07e-7",
+     "1.65e-7",
+     "1.54",
+     "重ならない"
+    ],
+    [
+     "(m2) 源の自転の速さ",
+     "(S0) 今",
+     "軸どうしの角(比べる列)",
+     "1.07e-7",
+     "1.64e-7",
+     "1.54",
+     "重ならない"
+    ],
+    [
+     "(m2) 源の自転の速さ",
+     "(S1) 軸引きずりの率",
+     "受け手の位置の緯度(主の候補)",
+     "3.11e-3",
+     "2.93e-1",
+     "94.1",
+     "重ならない"
+    ],
+    [
+     "(m2) 源の自転の速さ",
+     "(S1) 軸引きずりの率",
+     "軸どうしの角(比べる列)",
+     "3.11e-3",
+     "2.90e-1",
+     "93.0",
+     "重ならない"
+    ],
+    [
+     "(m2) 源の自転の速さ",
+     "(S2) トルク固定・天体のノブ",
+     "受け手の位置の緯度(主の候補)",
+     "2.51e-8",
+     "1.01e-5",
+     "401",
+     "重ならない"
+    ],
+    [
+     "(m2) 源の自転の速さ",
+     "(S2) トルク固定・天体のノブ",
+     "軸どうしの角(比べる列)",
+     "2.51e-8",
+     "9.96e-6",
+     "397",
+     "重ならない"
+    ]
+   ],
+   "leaves": [
+    {
+     "row": 0,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=lat].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.20e+1"
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=lat].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "8.72e+1"
+    },
+    {
+     "row": 0,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=lat].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "2.72"
+    },
+    {
+     "row": 0,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=lat].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=ax].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.20e+1"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=ax].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "8.67e+1"
+    },
+    {
+     "row": 1,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=ax].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "2.71"
+    },
+    {
+     "row": 1,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S0,arg=ax].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=lat].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.79e+14"
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=lat].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "8.14e+16"
+    },
+    {
+     "row": 2,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=lat].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "292"
+    },
+    {
+     "row": 2,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=lat].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=ax].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.79e+14"
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=ax].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "8.05e+16"
+    },
+    {
+     "row": 3,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=ax].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "289"
+    },
+    {
+     "row": 3,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S1,arg=ax].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=lat].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.25e+9"
+    },
+    {
+     "row": 4,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=lat].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.80e+12"
+    },
+    {
+     "row": 4,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=lat].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "1.25e+3"
+    },
+    {
+     "row": 4,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=lat].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=ax].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.25e+9"
+    },
+    {
+     "row": 5,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=ax].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.77e+12"
+    },
+    {
+     "row": 5,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=ax].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "1.23e+3"
+    },
+    {
+     "row": 5,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m1,scale=S2,arg=ax].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 6,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=lat].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.07e-7"
+    },
+    {
+     "row": 6,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=lat].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.65e-7"
+    },
+    {
+     "row": 6,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=lat].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "1.54"
+    },
+    {
+     "row": 6,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=lat].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 7,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=ax].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.07e-7"
+    },
+    {
+     "row": 7,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=ax].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.64e-7"
+    },
+    {
+     "row": 7,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=ax].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "1.54"
+    },
+    {
+     "row": 7,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S0,arg=ax].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 8,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=lat].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.11e-3"
+    },
+    {
+     "row": 8,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=lat].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.93e-1"
+    },
+    {
+     "row": 8,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=lat].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "94.1"
+    },
+    {
+     "row": 8,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=lat].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 9,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=ax].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.11e-3"
+    },
+    {
+     "row": 9,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=ax].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.90e-1"
+    },
+    {
+     "row": 9,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=ax].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "93.0"
+    },
+    {
+     "row": 9,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S1,arg=ax].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 10,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=lat].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.51e-8"
+    },
+    {
+     "row": 10,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=lat].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "1.01e-5"
+    },
+    {
+     "row": 10,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=lat].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "401"
+    },
+    {
+     "row": 10,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=lat].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    },
+    {
+     "row": 11,
+     "col": 3,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=ax].capX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "2.51e-8"
+    },
+    {
+     "row": 11,
+     "col": 4,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=ax].needX",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "9.96e-6"
+    },
+    {
+     "row": 11,
+     "col": 5,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=ax].needOverCap",
+     "path2": null,
+     "d": [
+      "p",
+      3
+     ],
+     "d2": null,
+     "text": "397"
+    },
+    {
+     "row": 11,
+     "col": 6,
+     "src": "spin",
+     "path": "win[mag=m2,scale=S2,arg=ax].open",
+     "path2": null,
+     "d": null,
+     "d2": null,
+     "text": "重ならない"
+    }
+   ],
+   "notes": [
+    "X × Σ_j c_j abs(ΔΩ_j)²(b = 1 を単位に・潮汐の熱を足す —— 銀河の項の位置の緯度は 0 の宣言)。尺度 (S0) は今の置き方(現行の近似の行)。",
+    "イオの観測の熱・木星の物差しは正本の宣言の値(文献の値・未照合)。"
+   ],
+   "markdown": "| 目標の回転の大きさの読み | 尺度 | 2 倍角の則の角の引数 | イオの上限 X | 木星に要る下限 X | 下限 ÷ 上限 | 窓 |\n|---|---|---|---|---|---|---|\n| (m1) 軸引きずりの率 | (S0) 今 | 受け手の位置の緯度(主の候補) | 3.20e+1 | 8.72e+1 | 2.72 | 重ならない |\n| (m1) 軸引きずりの率 | (S0) 今 | 軸どうしの角(比べる列) | 3.20e+1 | 8.67e+1 | 2.71 | 重ならない |\n| (m1) 軸引きずりの率 | (S1) 軸引きずりの率 | 受け手の位置の緯度(主の候補) | 2.79e+14 | 8.14e+16 | 292 | 重ならない |\n| (m1) 軸引きずりの率 | (S1) 軸引きずりの率 | 軸どうしの角(比べる列) | 2.79e+14 | 8.05e+16 | 289 | 重ならない |\n| (m1) 軸引きずりの率 | (S2) トルク固定・天体のノブ | 受け手の位置の緯度(主の候補) | 2.25e+9 | 2.80e+12 | 1.25e+3 | 重ならない |\n| (m1) 軸引きずりの率 | (S2) トルク固定・天体のノブ | 軸どうしの角(比べる列) | 2.25e+9 | 2.77e+12 | 1.23e+3 | 重ならない |\n| (m2) 源の自転の速さ | (S0) 今 | 受け手の位置の緯度(主の候補) | 1.07e-7 | 1.65e-7 | 1.54 | 重ならない |\n| (m2) 源の自転の速さ | (S0) 今 | 軸どうしの角(比べる列) | 1.07e-7 | 1.64e-7 | 1.54 | 重ならない |\n| (m2) 源の自転の速さ | (S1) 軸引きずりの率 | 受け手の位置の緯度(主の候補) | 3.11e-3 | 2.93e-1 | 94.1 | 重ならない |\n| (m2) 源の自転の速さ | (S1) 軸引きずりの率 | 軸どうしの角(比べる列) | 3.11e-3 | 2.90e-1 | 93.0 | 重ならない |\n| (m2) 源の自転の速さ | (S2) トルク固定・天体のノブ | 受け手の位置の緯度(主の候補) | 2.51e-8 | 1.01e-5 | 401 | 重ならない |\n| (m2) 源の自転の速さ | (S2) トルク固定・天体のノブ | 軸どうしの角(比べる列) | 2.51e-8 | 9.96e-6 | 397 | 重ならない |",
+   "block": "**表 3x 「今の自転に合成する」の散逸の項の熱の窓 —— イオの熱 ≤ 観測・木星の熱 ≥ 物差しの 0.1 倍(V3-6)。**\n\n| 目標の回転の大きさの読み | 尺度 | 2 倍角の則の角の引数 | イオの上限 X | 木星に要る下限 X | 下限 ÷ 上限 | 窓 |\n|---|---|---|---|---|---|---|\n| (m1) 軸引きずりの率 | (S0) 今 | 受け手の位置の緯度(主の候補) | 3.20e+1 | 8.72e+1 | 2.72 | 重ならない |\n| (m1) 軸引きずりの率 | (S0) 今 | 軸どうしの角(比べる列) | 3.20e+1 | 8.67e+1 | 2.71 | 重ならない |\n| (m1) 軸引きずりの率 | (S1) 軸引きずりの率 | 受け手の位置の緯度(主の候補) | 2.79e+14 | 8.14e+16 | 292 | 重ならない |\n| (m1) 軸引きずりの率 | (S1) 軸引きずりの率 | 軸どうしの角(比べる列) | 2.79e+14 | 8.05e+16 | 289 | 重ならない |\n| (m1) 軸引きずりの率 | (S2) トルク固定・天体のノブ | 受け手の位置の緯度(主の候補) | 2.25e+9 | 2.80e+12 | 1.25e+3 | 重ならない |\n| (m1) 軸引きずりの率 | (S2) トルク固定・天体のノブ | 軸どうしの角(比べる列) | 2.25e+9 | 2.77e+12 | 1.23e+3 | 重ならない |\n| (m2) 源の自転の速さ | (S0) 今 | 受け手の位置の緯度(主の候補) | 1.07e-7 | 1.65e-7 | 1.54 | 重ならない |\n| (m2) 源の自転の速さ | (S0) 今 | 軸どうしの角(比べる列) | 1.07e-7 | 1.64e-7 | 1.54 | 重ならない |\n| (m2) 源の自転の速さ | (S1) 軸引きずりの率 | 受け手の位置の緯度(主の候補) | 3.11e-3 | 2.93e-1 | 94.1 | 重ならない |\n| (m2) 源の自転の速さ | (S1) 軸引きずりの率 | 軸どうしの角(比べる列) | 3.11e-3 | 2.90e-1 | 93.0 | 重ならない |\n| (m2) 源の自転の速さ | (S2) トルク固定・天体のノブ | 受け手の位置の緯度(主の候補) | 2.51e-8 | 1.01e-5 | 401 | 重ならない |\n| (m2) 源の自転の速さ | (S2) トルク固定・天体のノブ | 軸どうしの角(比べる列) | 2.51e-8 | 9.96e-6 | 397 | 重ならない |\n\n- X × Σ_j c_j abs(ΔΩ_j)²(b = 1 を単位に・潮汐の熱を足す —— 銀河の項の位置の緯度は 0 の宣言)。尺度 (S0) は今の置き方(現行の近似の行)。\n- イオの観測の熱・木星の物差しは正本の宣言の値(文献の値・未照合)。"
+  },
+  {
+   "key": "bin",
+   "item": "V3-1",
+   "title": "質量比ごとの 2 体の入口 —— OFF を差し引いた近点の移動の比と 1 + (4/3)η(連星の検証の本 4 本・c₀ = 30)",
+   "head": [
+    "本",
+    "η",
+    "1 + (4/3)η",
+    "比 (この本 − OFF)/(geo1 − OFF)(h/4・回帰)",
+    "比 / (1 + (4/3)η)(h/4・回帰)",
+    "同(検出器 B)",
+    "刻みの帯(回帰)"
+   ],
+   "nRows": 4,
+   "nCols": 7,
+   "currentCol": null,
+   "rows": [
+    [
+     "♊ 等質量(検証の本) `binaryCheckEqualInertial3d`",
+     "0.25000",
+     "1.33333",
+     "1.3331",
+     "0.9999",
+     "0.9997",
+     "4.69e-8"
+    ],
+    [
+     "⚖️ 1:3(検証の本) `binaryCheckRatio3Inertial3d`",
+     "0.18750",
+     "1.25000",
+     "1.2498",
+     "0.9998",
+     "0.9997",
+     "5.60e-8"
+    ],
+    [
+     "🌠 シリウス A・B `siriusABInertial3d`",
+     "0.22124",
+     "1.29499",
+     "1.2951",
+     "1.0001",
+     "1.0001",
+     "9.00e-12"
+    ],
+    [
+     "🔶 α Cen A・B `alphaCenABInertial3d`",
+     "0.24818",
+     "1.33091",
+     "1.3310",
+     "1.0001",
+     "1.0001",
+     "3.74e-12"
+    ]
+   ],
+   "leaves": [
+    {
+     "row": 0,
+     "col": 1,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckEqualInertial3d].eta",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "0.25000"
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckEqualInertial3d].f",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "1.33333"
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckEqualInertial3d].byQty.rate.ratio[2]",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.3331"
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckEqualInertial3d].byQty.rate.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "0.9999"
+    },
+    {
+     "row": 0,
+     "col": 5,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckEqualInertial3d].byQty.rateB.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "0.9997"
+    },
+    {
+     "row": 0,
+     "col": 6,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckEqualInertial3d].byQty.rate.band",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "4.69e-8"
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckRatio3Inertial3d].eta",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "0.18750"
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckRatio3Inertial3d].f",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "1.25000"
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckRatio3Inertial3d].byQty.rate.ratio[2]",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.2498"
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckRatio3Inertial3d].byQty.rate.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "0.9998"
+    },
+    {
+     "row": 1,
+     "col": 5,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckRatio3Inertial3d].byQty.rateB.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "0.9997"
+    },
+    {
+     "row": 1,
+     "col": 6,
+     "src": "bin",
+     "path": "T.rows[id=binaryCheckRatio3Inertial3d].byQty.rate.band",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "5.60e-8"
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "src": "bin",
+     "path": "T.rows[id=siriusABInertial3d].eta",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "0.22124"
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "src": "bin",
+     "path": "T.rows[id=siriusABInertial3d].f",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "1.29499"
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "src": "bin",
+     "path": "T.rows[id=siriusABInertial3d].byQty.rate.ratio[2]",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.2951"
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "src": "bin",
+     "path": "T.rows[id=siriusABInertial3d].byQty.rate.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.0001"
+    },
+    {
+     "row": 2,
+     "col": 5,
+     "src": "bin",
+     "path": "T.rows[id=siriusABInertial3d].byQty.rateB.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.0001"
+    },
+    {
+     "row": 2,
+     "col": 6,
+     "src": "bin",
+     "path": "T.rows[id=siriusABInertial3d].byQty.rate.band",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "9.00e-12"
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "src": "bin",
+     "path": "T.rows[id=alphaCenABInertial3d].eta",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "0.24818"
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "src": "bin",
+     "path": "T.rows[id=alphaCenABInertial3d].f",
+     "path2": null,
+     "d": [
+      "f",
+      5
+     ],
+     "d2": null,
+     "text": "1.33091"
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "src": "bin",
+     "path": "T.rows[id=alphaCenABInertial3d].byQty.rate.ratio[2]",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.3310"
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "src": "bin",
+     "path": "T.rows[id=alphaCenABInertial3d].byQty.rate.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.0001"
+    },
+    {
+     "row": 3,
+     "col": 5,
+     "src": "bin",
+     "path": "T.rows[id=alphaCenABInertial3d].byQty.rateB.ratioOverF",
+     "path2": null,
+     "d": [
+      "f",
+      4
+     ],
+     "d2": null,
+     "text": "1.0001"
+    },
+    {
+     "row": 3,
+     "col": 6,
+     "src": "bin",
+     "path": "T.rows[id=alphaCenABInertial3d].byQty.rate.band",
+     "path2": null,
+     "d": [
+      "e",
+      3
+     ],
+     "d2": null,
+     "text": "3.74e-12"
+    }
+   ],
+   "notes": [
+    "q_1PN = 6πGM/(c²a(1−e²)) は二体の 1PN の式(観測ではない)。geo1 は同じ入力の二次元の geoPN=1(測地線 1PN)。窓 8 公転。",
+    "(1 + (4/3)η) は K1 と G_loc の規則の有限質量比の既知の寄与として表示するだけで、補正の係数は入れない。",
+    "「現行の近似」の列は、この表の題(本の積分そのもの)には無い —— 本の積分は今のアプリの步。"
+   ],
+   "markdown": "| 本 | η | 1 + (4/3)η | 比 (この本 − OFF)/(geo1 − OFF)(h/4・回帰) | 比 / (1 + (4/3)η)(h/4・回帰) | 同(検出器 B) | 刻みの帯(回帰) |\n|---|---|---|---|---|---|---|\n| ♊ 等質量(検証の本) `binaryCheckEqualInertial3d` | 0.25000 | 1.33333 | 1.3331 | 0.9999 | 0.9997 | 4.69e-8 |\n| ⚖️ 1:3(検証の本) `binaryCheckRatio3Inertial3d` | 0.18750 | 1.25000 | 1.2498 | 0.9998 | 0.9997 | 5.60e-8 |\n| 🌠 シリウス A・B `siriusABInertial3d` | 0.22124 | 1.29499 | 1.2951 | 1.0001 | 1.0001 | 9.00e-12 |\n| 🔶 α Cen A・B `alphaCenABInertial3d` | 0.24818 | 1.33091 | 1.3310 | 1.0001 | 1.0001 | 3.74e-12 |",
+   "block": "**表 3x 質量比ごとの 2 体の入口 —— OFF を差し引いた近点の移動の比と 1 + (4/3)η(連星の検証の本 4 本・c₀ = 30)(V3-1)。**\n\n| 本 | η | 1 + (4/3)η | 比 (この本 − OFF)/(geo1 − OFF)(h/4・回帰) | 比 / (1 + (4/3)η)(h/4・回帰) | 同(検出器 B) | 刻みの帯(回帰) |\n|---|---|---|---|---|---|---|\n| ♊ 等質量(検証の本) `binaryCheckEqualInertial3d` | 0.25000 | 1.33333 | 1.3331 | 0.9999 | 0.9997 | 4.69e-8 |\n| ⚖️ 1:3(検証の本) `binaryCheckRatio3Inertial3d` | 0.18750 | 1.25000 | 1.2498 | 0.9998 | 0.9997 | 5.60e-8 |\n| 🌠 シリウス A・B `siriusABInertial3d` | 0.22124 | 1.29499 | 1.2951 | 1.0001 | 1.0001 | 9.00e-12 |\n| 🔶 α Cen A・B `alphaCenABInertial3d` | 0.24818 | 1.33091 | 1.3310 | 1.0001 | 1.0001 | 3.74e-12 |\n\n- q_1PN = 6πGM/(c²a(1−e²)) は二体の 1PN の式(観測ではない)。geo1 は同じ入力の二次元の geoPN=1(測地線 1PN)。窓 8 公転。\n- (1 + (4/3)η) は K1 と G_loc の規則の有限質量比の既知の寄与として表示するだけで、補正の係数は入れない。\n- 「現行の近似」の列は、この表の題(本の積分そのもの)には無い —— 本の積分は今のアプリの步。"
+  }
+ ],
+ "check": {
+  "per": {
+   "conv": {
+    "cells": 66,
+    "num": 33,
+    "bad": [],
+    "shape": true,
+    "current": true,
+    "leaves": true
+   },
+   "drag": {
+    "cells": 77,
+    "num": 42,
+    "bad": [],
+    "shape": true,
+    "current": true,
+    "leaves": true
+   },
+   "spin": {
+    "cells": 84,
+    "num": 60,
+    "bad": [],
+    "shape": true,
+    "current": true,
+    "leaves": true
+   },
+   "win": {
+    "cells": 84,
+    "num": 48,
+    "bad": [],
+    "shape": true,
+    "current": true,
+    "leaves": true
+   },
+   "bin": {
+    "cells": 28,
+    "num": 24,
+    "bad": [],
+    "shape": true,
+    "current": true,
+    "leaves": true
+   }
+  },
+  "stamps": {
+   "conv": true,
+   "drag": true,
+   "spin": true,
+   "bin": true
+  },
+  "gates": {
+   "leaves": true,
+   "shape": true,
+   "convCurrent": true,
+   "current": true,
+   "stamps": true,
+   "count": true
+  }
+ },
+ "mutations": [
+  {
+   "key": "conv",
+   "path": "t1.realCoef[kind=0,frame=abs].dVarpi.c1",
+   "what": "換算の多体の (0) の月の近地点の係数",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "conv",
+   "path": "t1.realCoef[kind=alpha,frame=abs].dOm.spread",
+   "what": "換算の多体の (α) の月の交点の幅",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "drag",
+   "path": "t1.sem.rows[drag=D1].xp",
+   "what": "引きずりの D1 の重心の漂い",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "drag",
+   "path": "t1.mj.rows[drag=D0].dLmax",
+   "what": "床で書いた葉(角運動量の残り —— 床を越えるまでずらす)",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "spin",
+   "path": "t2[id=Earth,src=Sun].reachS1",
+   "what": "地球の (S1) の届く時間",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "spin",
+   "path": "t1[id=Venus,src=Sun,mag=m1].lat.judge",
+   "what": "金星の緯度の向き(字の葉)",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "spin",
+   "path": "win[mag=m2,scale=S2,arg=ax].open",
+   "what": "熱の窓の重なり(真偽の葉)",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "bin",
+   "path": "T.rows[id=siriusABInertial3d].byQty.rate.ratioOverF",
+   "what": "シリウスの比 / (1 + (4/3)η)",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "drag",
+   "path": "t2long.longest[drag=D2,steps=160]",
+   "what": "「測っていない」の行が正本に現れる",
+   "leaves": false,
+   "ok": false,
+   "caught": true
+  },
+  {
+   "key": "conv",
+   "path": "version",
+   "what": "正本の版の名の型",
+   "leaves": true,
+   "ok": false,
+   "caught": true
+  }
+ ],
+ "gatesOk": {
+  "pure": true,
+  "leaves": true,
+  "shape": true,
+  "current": true,
+  "stamps": true,
+  "mutate": true
+ },
+ "ok": true,
+ "timing": {
+  "pure": {
+   "wallSec": 0.001
+  },
+  "build": {
+   "wallSec": 0.011
+  },
+  "check": {
+   "wallSec": 0.015
+  },
+  "mutate": {
+   "wallSec": 0.055
+  }
+ },
+ "elapsedS": 0.143,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第359便c",
+  "target": "tests/lib-w359c-p3tables.mjs",
+  "targetSha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
+  "generatedAt": "2026-11-28T08:33:44.102Z",
+  "inputs": [
+   {
+    "file": "tests/out/convbody-347b.json",
+    "bytes": 67227,
+    "sha256": "dc93ed578d6d027ca73aedcc0114f7d787f5dddf7c0093716a2ae5264a2ed18e",
+    "mtime": "2026-11-28T08:30:13.619Z"
+   },
+   {
+    "file": "tests/out/draglong-347d.json",
+    "bytes": 47155,
+    "sha256": "f496abd63660af76fb30de26bf85c5501be4cceeda341a68b2e9a12ce27b26c5",
+    "mtime": "2026-11-28T08:30:13.647Z"
+   },
+   {
+    "file": "tests/out/spintorque-347e.json",
+    "bytes": 149214,
+    "sha256": "3f06ae5055d139be601e3a6b41f00fd575f86702b83b1b4e6a97293bb0b973c4",
+    "mtime": "2026-11-28T08:30:13.871Z"
+   },
+   {
+    "file": "tests/out/binbooks-w322b.json",
+    "bytes": 93889,
+    "sha256": "917c5d485c9f87adf04e8904e837cfbfac74d20901181a5f73c899824bbd803e",
+    "mtime": "2026-11-28T08:30:13.575Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w359c-p3tables.mjs",
+    "bytes": 9515,
+    "sha256": "a13b3bddf754fa7e4f4e9c40e876df77ce063a0b7011e695b9f89a3669364477",
+    "mtime": "2026-11-28T08:33:11.737Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-11-28T08:30:13.451Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-11-28T08:30:13.495Z"
+   },
+   {
+    "file": "tests/lib-w359c-p3tables.mjs",
+    "bytes": 29669,
+    "sha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
+    "mtime": "2026-11-28T08:32:57.348Z"
+   }
+  ],
+  "codeSha256": "bee9b59cbd56344099d1273a36e12b5816abf6fe9b8a3e45a0d64580efd3dedd",
+  "harnessVersion": "w359c-p3tables-1",
+  "stage": "p3tables",
+  "engine": "Node(html を読まない —— 純関数の lib・既存の正本 4 つを読むだけ)・1 プロセス",
+  "notClaim": [
+   "どの列が正しいかを選ばない —— (α) は主の候補・(β) は比べる列・(0) は「現行の近似」の列、D0 は主・D1〜D3 は比べる列、(C2) は主の候補(並べるだけ)",
+   "新しい物理は数えない —— 正本の葉を写して、宣言の桁で丸めるだけ",
+   "数は宣言した系の比・誇張した系の値 —— 観測の値へ合わせたものではない・観測と同じ/違うとは書かない",
+   "観測の数は載せない(正本の固定の比べる列は表の外)—— 入力の惑星の要素と質量は文献の値・未照合",
+   "アプリ・既存の lib・既存の正本は変えない"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 602,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  }
+ }
+}
