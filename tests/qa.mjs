@@ -136397,7 +136397,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const B = D0.sectionBlocks(J, R, G);
     for (const [k, v] of Object.entries(B)) if (sec.indexOf(v) < 0) bad.push('② PHYSICS〔第359便e〕に ' + k + ' が逐語で無い');
     if (Object.keys(B).length !== 15) bad.push('② 表と数の文の数 ' + Object.keys(B).length);
-    if (!(s16.indexOf(B.t6h) >= 0 && s16.indexOf(B.caveat) >= 0 && s16.indexOf('**表 6h ') >= 0 && s16.indexOf('〔第359便e〕') >= 0)) bad.push('② 構成案の論文 5 の ⑯ に表 6h・但し書きが逐語で無い');
+    if (!(s16.indexOf(B.t6h) >= 0 && s16.indexOf(B.caveat) >= 0 && s16.indexOf('**表 6h ') >= 0 && s16.indexOf(D0.SEC_NAME) >= 0)) bad.push('② 構成案の論文 5 の ⑯ に表 6h・但し書きが逐語で無い');
     if (B.caveat.indexOf(C.sum.pbc.find((q) => q.id === 'TS-S1').pRatioT.mean.toFixed(3)) < 0) bad.push('② 但し書きの数が第356便i の正本の数と違う');
     cases.push(`② 原文 ${D0.ORIGINAL.length} つ(探索の lib の頭の注の字と同じ)・読み・表と数の文 ${Object.keys(B).length} が節に逐語・表 6h と但し書きが構成案の ⑯ に逐語`);
   } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
