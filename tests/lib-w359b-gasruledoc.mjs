@@ -33,7 +33,7 @@ export const RECS = '探索の走行の記録';
 /** ± の定義(数ごと —— 表の注に 1 行ずつ) */
 export const PM = Object.freeze({
   B: '± は標本の誤差(同じ標本の差 v(σ(g_E)) − v(σ_主) の、標本の標準誤差 —— 探索の lib の B2kinAtt の dBerr)',
-  fit: '± は、別の種の標本の B₀ の標本の標準誤差 ÷ B₀ の A_H に対する傾き(ρ は、それを κ で割った数)',
+  fit: '± は、別の種の標本の B₀ の標本の標準誤差 ÷ B₀ の A_H に対する傾き(ρ は、それを `kappa` で割った数)',
   ab: '± は、表 B の点の誤差を互いに独立と読んで直線の係数へ伝えた近い見積り(同じ種の標本を温度で共通に使うので、点の誤差は独立ではない —— 目安)',
   eta: '± は標本の標準誤差(粘性の式の標本の散りから)・傾きの ± は、標本を 10 の塊に分けた塊ごとの傾きの、平均の標準誤差',
   box: '幅は種の散りの半分((最大 − 最小) ÷ 2)',
@@ -54,15 +54,15 @@ export function tablesOf(J) {
     `| z7 | 近づけない距離が定数なら、出会いの率の形 = 配置の積分 | ${z.z7.rows.map((r) => `${GN[r.k]} ${f3(r.B)} ± ${f3(r.err)}(${f3(r.conf)})`).join('・')} | ${z.z7.ok} |`,
     `| z8 | ヘリウム・引き合い 0 の候補: 軌道の粘性 = 求積 | ${f4(z.z8.eta)} ± ${f4(z.z8.err)}(求積 ${f4(z.z8.quad)}) | ${z.z8.ok} |`,
     `| z9 | ヘリウム・引き合い 0 の箱で、2 つの形が同じ | 押し ${f5(z.z9.Z[0])}・覚えた σ の平均 ${f4(z.z9.sig[0])} が bit で同じ | ${z.z9.ok} |`,
-    `| z10 | 宣言の κ と下の端 | ヘリウムの B₀(T_B) ${f5(z.z10.b0)}(2π/3)・下の端 ${f4(z.z10.sl)}・${f4(z.z10.slH)} | ${z.z10.ok} |`].join('\n');
+    `| z10 | 宣言の \`kappa\` と下の端 | ヘリウムの B₀(T_B) ${f5(z.z10.b0)}(2π/3)・下の端 ${f4(z.z10.sl)}・${f4(z.z10.slH)} | ${z.z10.ok} |`].join('\n');
   const F = J.fit;
   T.fit = ['| 量 | 値 | 読み |', '|---|---|---|',
-    `| 決まりの強さ κ | ${f4(F.kappa)} | ヘリウムの T_B(${f4(D.main.TBM)})の 1 点で、引き合いを外した B₀ = 2π/3(${f4(F.tgtM)})—— ヘリウムの式の二分 |`,
-    `| 水素の側の強さ A_H = κ ρ | ${f4(F.AH)} ± ${f4(F.AHerr)} | 水素の T_B(${f4(D.main.TBH)})の 1 点で、B₀ = ${f4(F.tgtH)}(主の列の配置の積分 —— その場で数え直した)—— 出会いの率の積分(標本 ${D.fitSpec.nS}・種 ${D.fitSpec.seed})の二分 ${D.fitSpec.it} 回 |`,
+    `| 決まりの強さ \`kappa\` | ${f4(F.kappa)} | ヘリウムの T_B(${f4(D.main.TBM)})の 1 点で、引き合いを外した B₀ = 2π/3(${f4(F.tgtM)})—— ヘリウムの式の二分 |`,
+    `| 水素の側の強さ A_H = \`kappa\` ρ | ${f4(F.AH)} ± ${f4(F.AHerr)} | 水素の T_B(${f4(D.main.TBH)})の 1 点で、B₀ = ${f4(F.tgtH)}(主の列の配置の積分 —— その場で数え直した)—— 出会いの率の積分(標本 ${D.fitSpec.nS}・種 ${D.fitSpec.seed})の二分 ${D.fitSpec.it} 回 |`,
     `| **原子ごとのスピンの半径の比 ρ = R_H ÷ R_He**(決まりの中の半径の比) | ${f4(F.rho)} ± ${f4(F.rhoErr)} | 置く数の 2 つめ。主の列の「近づけない距離の比(水素の原子 ÷ ヘリウム)${f4(D.main.sH)}」(置いた大きさの比)とは別の量 |`,
     `| 残りの外れ(同じ種) | ${sg(F.resid, f5)}(誤差 ± ${f4(F.chk.err)}) | 解いた A_H での B₀ − 的 |`,
     `| 別の種の標本での確かめ(種 ${F.other.seed}) | ${f4(F.other.B)} ± ${f4(F.other.err)}(的との差 ${sg(F.other.dev, f4)}) | 解いた A_H を、別の乱数の標本で |`,
-    `| 探索の解との照らし合わせ | κ ${F.sameAsDecl.kappa ? 'bit で同じ' : '違う'}・A_H ${F.sameAsDecl.AH ? 'bit で同じ' : '違う'} | 同じ標本の数・同じ種で解き直した |`].join('\n') + '\n\n' + PM.fit + '。';
+    `| 探索の解との照らし合わせ | \`kappa\` ${F.sameAsDecl.kappa ? 'bit で同じ' : '違う'}・A_H ${F.sameAsDecl.AH ? 'bit で同じ' : '違う'} | 同じ標本の数・同じ種で解き直した |`].join('\n') + '\n\n' + PM.fit + '。';
   const tbName = (r) => r.tag === 'tb' ? `${r.mult} 倍(${f1(r.TK)} K)` : `${f1(r.TK)} K`;
   T.B = ['| 気体 | 温度(基準の温度の倍 / K) | 主の列(cm³/mol) | 候補(cm³/mol) | 標本の誤差 | 差(候補 − 主) | 束ねられた対の分(器の単位 —— 差の内訳) | 束ねられた対の B(器の単位) |', '|---|---|---|---|---|---|---|---|']
     .concat(J.B.map((r) => `| ${GN[r.gas]} | ${tbName(r)} | ${f2(r.BmainCm3)} | ${f2(r.Bcm3)} | ± ${f2(r.errCm3)} | ${sg(r.diffCm3, f2)} | ${f4(r.dBbound)} | ${f4(r.Bbound)} |`)).join('\n') + '\n\n' + PM.B + '。標本の数: ' + `ヘリウム ${D.sampB.M.nS}(束 ${D.sampB.M.nSb})・水素 ${D.sampB.H.nS}(束 ${D.sampB.H.nSb})・種 ${D.sampB.H.seed}。`;
@@ -123,7 +123,7 @@ export function usedTable(J, R) {
   const one = (q) => R.rows.filter((r) => r.qty === q), at = (g, TK) => J.B.find((r) => r.gas === g && r.tag === 'K' && Math.abs(r.TK - TK) < 1e-9), b124 = one('bRatio').find((r) => r.range === 'tb124'), a124 = one('aRatio').find((r) => r.range === 'tb124'), ra = one('rotTransAll')[0];
   const bz = (g) => one('boyle').find((r) => r.gas === g), z = J.pure.scenes;
   return ['| 数 | 与えられた値(文献の値・未照合)か線 | 主の列 | 候補(指数 1/2) | 合わせに使ったか | 独立な見方か |', '|---|---|---|---|---|---|',
-    `| 決まりの強さ κ | — | — | ${f4(J.fit.kappa)} | 使った(ヘリウムの T_B の 1 点) | — |`,
+    `| 決まりの強さ \`kappa\` | — | — | ${f4(J.fit.kappa)} | 使った(ヘリウムの T_B の 1 点) | — |`,
     `| 原子ごとのスピンの半径の比 ρ | — | (主の列の近づけない距離の比 ${f4(J.decl.main.sH)} とは別の量) | ${f4(J.fit.rho)} | 使った(水素の T_B の 1 点) | — |`,
     `| 押しの外れ ÷ 密度 300 K(cm³/mol) | 約 ${J.given.B300.He}・約 ${J.given.B300.H2} | ${f2(at('He', 300).BmainCm3)}・${f2(at('H2', 300).BmainCm3)} | ${f2(at('He', 300).Bcm3)}・${f2(at('H2', 300).Bcm3)} | 使っていない | 温度ごとの B の 1 行(表 B の行どうしは同じ置く数から出る) |`,
     `| 箱の b の比(1・2・4 倍 —— ${RECS}) | ${f4(J.ab.given.bRatio)} | — | ${f3(b124.value)}(幅 ${f3(b124.width)}) | 使っていない | b の比と a の比は独立でない(下の注) |`,
