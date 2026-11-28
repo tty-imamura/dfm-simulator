@@ -3710,6 +3710,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/p3tables-359c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第359便c: 零試験 8/表 5 枚(換算の多体・引きずりの 3 体と長い走り・合成の向きと届く時間・熱の窓・質量比ごとの 2 体の入口)/門 6(葉・形・現行の近似の列・版の印・変異 10)' }),
   // ==== 第359便c の塊(ここまで)====
+  // ==== 第359便d の塊(ここから)====
+  // ---- 第359便d(統括の検証項目 R532): **論文 4 の銀河の円盤の器(第355便f の列・第356便h の量の候補 4 つ)に、和の形の引きずりの列(S-a 平均の形・S-b 和の形 × 距離の 2 乗・S-c 和の形 × 距離に反比例 —— 源の置き方 v・Ω)を候補の列として足す**
+  //   (段 disksum-359d —— 正本 tests/out/disksum-359d.json・lib tests/lib-w359d-disksum.mjs —— 第355便f・第356便h・第337便e・第335便f の lib を呼ぶ。入力は第356便h の正本)。**診断だけ**。**html を読まない**。
+  //   粒 384・768 の走りは段に入れない(探索の走行の記録 tests/data-w359d-disksumrec.json —— 作り直しの段を持たない)
+  S('disksum-359d', 'node tests/exp-w359d-disksum.mjs', ['tests/out/disksum-359d.json'], 370, { secSource: 'w359d-branch', node: true,
+    after: ['corot-356h'],   // 入力の正本(第356便h —— 対照と既存の列の走りを読む)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 低 N の走りを 4 回(尺度の走り直し)で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/disksum-359d.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第359便d: 零試験 8/式の 1 枚(面密度 3 × 形 3 × 源 4)と時刻 0 の課される回転の帯の傾き/新しい列 6 の粒 96・192 の格子 192 本と効果と幅 52/刻みの比べ 24' }),
+  // ==== 第359便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
