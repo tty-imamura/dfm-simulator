@@ -3720,6 +3720,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/disksum-359d.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第359便d: 零試験 8/式の 1 枚(面密度 3 × 形 3 × 源 4)と時刻 0 の課される回転の帯の傾き/新しい列 6 の粒 96・192 の格子 192 本と効果と幅 52/刻みの比べ 24' }),
   // ==== 第359便d の塊(ここまで)====
+  // ==== 第359便e の塊(ここから)====
+  // ---- 第359便e(統括の検証項目 R533): **論文 5 の引きずりの数え直し —— 並べ方を直した対照・壁の箱と壁を源にする箱の粒 64・216・3 つの列 × 3 つの冪(粒 64)を、宣言した小さい表として数え直す**
+  //   (段 pcols-359e —— 正本 tests/out/pcols-359e.json・lib tests/lib-w359e-pcols.mjs —— 探索の lib tests/lib-w358x-pcols.mjs の口を呼ぶ。入力は第356便i の正本)。**診断だけ**。**html を読まない**。
+  //   粒 512・1000 の壁の箱・二次元の粒 225・529・回転だけの箱の種 8 本・ノブの表は段に入れない(探索の走行の記録 tests/data-w359e-pcolsrec.json —— 作り直しの段を持たない)
+  S('pcols-359e', 'node tests/exp-w359e-pcols.mjs', ['tests/out/pcols-359e.json'], 260, { secSource: 'w359e-branch', node: true,
+    after: ['dragbox-356i'],   // 入力の正本(第356便i —— 壁を源にする箱の粒 64 の比と、直さない並べ方の三次元の粒 64 の比の照合)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 小さな積分器を全部走らせて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/pcols-359e.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第359便e: 零試験 8/並べ方を直した・直さない × 三次元の粒 64・216・二次元の粒 64 × 種 3 本 × 3 つの列/壁の箱と壁を源にする箱の粒 64・216(比・壁に入る率・1 回あたりの力積・近くの層・3 つの冪)/3 つの列 × 3 つの冪(粒 64)' }),
+  // ==== 第359便e の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

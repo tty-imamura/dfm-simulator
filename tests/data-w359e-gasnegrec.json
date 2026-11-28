@@ -1,0 +1,316 @@
+{
+ "what": "気体の圧力の探索の否定の結果の記録(作り直しの段を持たない —— 器と正本は、lib が公開の木に無い形では公開の木の外)。「この器・この粒の数・この置き方では、線に乗らなかった」形の数を、探索の正本の葉から機械で転記した。葉が見つからなかった数は持たない",
+ "version": "w359e-gasnegrec-1",
+ "forms": [
+  {
+   "id": 1,
+   "values": {
+    "t": 1500,
+    "XpOverLx": 0.04887788688373928,
+    "Tk1": 0.0309729545074978,
+    "Tk2": 0.27875136338674333,
+    "V1overV2": 0.05138970717818299
+   },
+   "cfg": {
+    "L": 4,
+    "every": 100,
+    "drag": true,
+    "gamma": 0,
+    "N1": 32,
+    "N2": 32,
+    "X0frac": 0.35,
+    "T1": 0.27,
+    "T2": 0.27,
+    "Ts1": 0.78,
+    "Ts2": 0.78,
+    "steps": 25000,
+    "dt": 0.02
+   },
+   "valueIs": "track の列 = [時間, 仕切りの位置 ÷ 箱の長さ, 部屋 1 の運動の温度, 部屋 2 の運動の温度, …](lib の simPart7 の注の字)。V1overV2 は位置の比から作った数",
+   "src": {
+    "file": "vbox7-358j-P1-s3a.json",
+    "leaf": "sum['N32-32-eq-x0.35'].track[0][0..3]",
+    "lib": "tests/lib-w358j-vbox7.mjs の simPart7",
+    "libVersion": "w358j-vbox7-lib-1",
+    "libInPublic": false,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-27"
+   }
+  },
+  {
+   "id": 2,
+   "values": [
+    {
+     "n": 0.005,
+     "T0": 1,
+     "nSeed": 6,
+     "dZ": 0.0033440802941148893,
+     "dZse": 0.004282340718957723,
+     "Zoff": 1.0213269324325271,
+     "Zon": 1.0246710127266418,
+     "shareOff": 0.7133141636566674,
+     "shareOn": 0.7811887511325187
+    },
+    {
+     "n": 0.01,
+     "T0": 1,
+     "nSeed": 6,
+     "dZ": 0.005360343994043208,
+     "dZse": 0.009276719396496462,
+     "Zoff": 1.0420635254868398,
+     "Zon": 1.0474238694808828,
+     "shareOff": 0.6428995568597324,
+     "shareOn": 0.7821149524878305
+    },
+    {
+     "n": 0.02,
+     "T0": 1,
+     "nSeed": 6,
+     "dZ": -0.02371142662186687,
+     "dZse": 0.00649530290409776,
+     "Zoff": 1.0878215180515924,
+     "Zon": 1.0641100914297257,
+     "shareOff": 0.6568170910199053,
+     "shareOn": 0.7558113762784254
+    },
+    {
+     "n": 0.04,
+     "T0": 1,
+     "nSeed": 6,
+     "dZ": -0.010756411421065351,
+     "dZse": 0.0033609070969594884,
+     "Zoff": 1.1822465636547623,
+     "Zon": 1.1714901522336971,
+     "shareOff": 0.6679904125670227,
+     "shareOn": 0.6936681616261978
+    }
+   ],
+   "valueIs": "dZ = 押し ÷ (密度 × 温度)の、引きずりあり − なし(同じ種どうしの差の平均)・dZse = その標準誤差(器の SUM の段の式)・share = 回転 ÷ 並進",
+   "src": {
+    "file": "diatom4-358e-SUM.json",
+    "leaf": "P.P[0..3].dZ・Zoff・Zon・shareOff・shareOn([平均, 標準誤差] の 0 番)",
+    "lib": "tests/lib-w358e-diatom4.mjs",
+    "libVersion": "w358e-diatom4-lib-3",
+    "libInPublic": false,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-27"
+   }
+  },
+  {
+   "id": 3,
+   "values": [
+    {
+     "T0": 1,
+     "z0": 4.3957856424047765,
+     "b": -32.600773390069214
+    },
+    {
+     "T0": 2,
+     "z0": 4.382171318936188,
+     "b": -30.762930884942826
+    }
+   ],
+   "idealDiatom": 1,
+   "valueIs": "z0 = 密度 0.01 以下の点の押し ÷ (分子の密度 × 温度)を、密度の直線に当てた切片(器の SUM の段の式)",
+   "src": {
+    "file": "main3-358ai-SUM-B-markA.json",
+    "leaf": "fit[0..1].z0",
+    "lib": "tests/lib-w358ai-main3.mjs",
+    "libVersion": "w358ai-main3-lib-2",
+    "libInPublic": false,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-27"
+   }
+  },
+  {
+   "id": 4,
+   "values": {
+    "rot": [
+     {
+      "p": 0.1,
+      "n": 14,
+      "min": 0.48896035233735624,
+      "max": 0.6234934924743876
+     },
+     {
+      "p": 0.23,
+      "n": 14,
+      "min": 0.390982625115427,
+      "max": 0.5944034790036131
+     },
+     {
+      "p": 0.5,
+      "n": 14,
+      "min": 0.2612757897793927,
+      "max": 0.5739001739412353
+     }
+    ],
+    "rotAll": {
+     "n": 42,
+     "min": 0.2612757897793927,
+     "max": 0.6234934924743876
+    },
+    "pair": {
+     "n": 24,
+     "min": 0.5420894260061071,
+     "max": 0.7299513855557564
+    },
+    "constant": {
+     "n": 14,
+     "min": 0.6245888974475768,
+     "max": 0.7254477606714046
+    }
+   },
+   "line": 0.6666666666666666,
+   "valueIs": "ratio.m = 回転のエネルギー ÷ (1.5 × 温度)の窓の平均(lib の ratio の式)—— 等分配の線は 2/3",
+   "src": {
+    "file": "realgas-358c-SUM-Q.json",
+    "leaf": "rows[src='round12'・mode='rot'・p>0].ratio.m/rows[mode='pair'・p>0].ratio.m/rows[src='round12'・mode='rot'・p=0].ratio.m",
+    "lib": "tests/lib-w358d-balance.mjs(回転のエネルギーの形)・tests/lib-w358c-realgas.mjs(対のエネルギーの形と表)",
+    "libVersion": "w358c-realgas-lib-1",
+    "libInPublic": true,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-27"
+   }
+  },
+  {
+   "id": 5,
+   "values": {
+    "rule": "enc",
+    "d": 0.3,
+    "mean": 0.6453376327872566,
+    "se": 0.009974880470911713,
+    "min": 0.6099760637344656,
+    "max": 0.6813053215956348,
+    "n": 8
+   },
+   "line": 0.6666666666666666,
+   "valueIs": "孤立の対の回転 ÷ 並進の走行ごとの値の平均・標準誤差(n 本)(器の RT の段の式)",
+   "cmRef": "近づく速さを重心どうしの速さで測る形の数は tests/data-w359b-gasrulerec.json の rotTransRT・bRatioCm・aRatioCm の行",
+   "src": {
+    "file": "enc-358aq-RT-enc-d03.json",
+    "leaf": "ratio.mean・se・min・max・n",
+    "lib": "tests/lib-w358aq-enc.mjs の simE(端の原子の口は tests/lib-w358ap-r6.mjs)",
+    "libVersion": "w358aq-enc-lib-1",
+    "libInPublic": true,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-28"
+   }
+  },
+  {
+   "id": 6,
+   "values": {
+    "nRoots": 12,
+    "nStable": 0,
+    "xWithRoot": [
+     0.03,
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.5,
+     0.7,
+     1,
+     1.5,
+     2,
+     3,
+     5
+    ],
+    "xNoRoot": [
+     7,
+     10,
+     15,
+     20,
+     30,
+     50,
+     100
+    ],
+    "rRange": [
+     0.977,
+     4.516
+    ]
+   },
+   "valueIs": "sets.main.rows[i] = 口の強さの比 x ごとの釣り合いの根 r と安定の印(器の S3 の段 —— rootsOf)",
+   "placement": "角速度を一定に置いた形(公転の角速度を入れた形ではない)",
+   "src": {
+    "file": "pairbal-358aa-S3.json",
+    "leaf": "sets.main.rows[0..18].roots[*].stable・r",
+    "lib": "tests/lib-w358aa-pairbal.mjs の rootsOf",
+    "libVersion": "w358aa-pairbal-lib-1",
+    "libInPublic": false,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-27"
+   }
+  },
+  {
+   "id": 7,
+   "values": {
+    "T0": 1,
+    "n": 0.0025,
+    "tag": "saM",
+    "series": [
+     {
+      "t": 200,
+      "T": 1.033
+     },
+     {
+      "t": 700,
+      "T": 0.3301
+     },
+     {
+      "t": 1150,
+      "T": 0.088
+     }
+    ],
+    "nSeries": 20
+   },
+   "valueIs": "series の列 = [時間, 温度, 1 つあたりの全エネルギー, …](lib の series の push の字)",
+   "src": {
+    "file": "main5-358ak-LG-saM-c2-dep16-n0.0025-T1-N32-tm1000.json",
+    "leaf": "rows[0].series[0・10・19][0..1]",
+    "lib": "tests/lib-w358ak-main5.mjs",
+    "libVersion": "w358ak-main5-lib-1",
+    "libInPublic": false,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-27"
+   }
+  },
+  {
+   "id": 8,
+   "values": [
+    {
+     "T0": 0.5,
+     "z0": 1.0532573548366044,
+     "b": 13.944488541339046
+    },
+    {
+     "T0": 1,
+     "z0": 1.8823418063552557,
+     "b": -77.8634415195992
+    },
+    {
+     "T0": 2,
+     "z0": 1.995694876151359,
+     "b": -10.670189116906663
+    },
+    {
+     "T0": 4,
+     "z0": 2.000903203824952,
+     "b": -1.0729142685385178
+    }
+   ],
+   "idealDiatom": 1,
+   "idealMono": 2,
+   "valueIs": "z0 = 密度 0.01 以下の点の押し ÷ (分子の密度 × 温度)を、密度の直線に当てた切片(器の SUM の段の式)",
+   "src": {
+    "file": "main3-358ai-SUM-B-main.json",
+    "leaf": "fit[0..3].z0",
+    "lib": "tests/lib-w358ai-main3.mjs",
+    "libVersion": "w358ai-main3-lib-2",
+    "libInPublic": false,
+    "node": "v22.23.5",
+    "ranAt": "2026-11-27"
+   }
+  }
+ ]
+}
