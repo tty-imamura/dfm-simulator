@@ -137508,7 +137508,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 // ---- 第360便a: docs.softgas360a は別の最上位のブロック。世代切替は上と同じ
 // ----   docs.softgas360a(正本と記録): ① 門(lib の gatesOf で作り直して同じ・全部真)・版・来歴(html を読まない —— target は lib・入力のファイルなし・settleRun の meta.recheck)・宣言が lib と器と同じ・記録の行の欄
-// ----     ② 原文 4 つ(探索の lib の頭の注に在る字)と表 1・表 7 本・記録の表 3 本・並びの 1 枚・弱い所の表・ノブの表・数の文 6 つが PHYSICS〔第360便a〕に逐語・表 6i が PAPER_PLAN の論文 5 の ⑰ に逐語
+// ----     ② 原文 4 つ(探索の lib の頭の注に在る字)と表 1・表 6 本・記録の表 3 本・並びの 1 枚・弱い所の表・ノブの表・数の文 6 つが PHYSICS〔第360便a〕に逐語・表 6i が PAPER_PLAN の論文 5 の ⑰ に逐語
 // ----     ③ 節の位置(〔第359便f〕の節の後・第328便の統括の節の前)・必須の語(古典の式の版・量子の効きの但し書き・記録の但し書きを含む)・ノブの表(6 列・状態の欄が 1 語)・AI_SPEC §427(§426 の後)・CHANGELOG(第360便a の行が在れば)・段の行・.gitignore・post-merge
 // ----     ④ 書かない語・禁句・報の番号・探索の中の呼び名・出典の名の型・言い切りの文・変異 2(狙う塊を切り出してから当てる)
 {
@@ -137556,7 +137556,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       for (const [k, v] of Object.entries(T)) if (sec.indexOf(v) < 0) bad.push('② PHYSICS〔第360便a〕に表 ' + k + ' が逐語で無い');
       for (const [k, v] of Object.entries(RT2)) if (sec.indexOf(v) < 0) bad.push('② PHYSICS〔第360便a〕に記録の表 ' + k + ' が逐語で無い');
       for (const [k, v] of [['並びの 1 枚', D0.lineTable(J, R, J9, R9)], ['弱い所の表', D0.weakTable(J, R)], ['ノブの表', D0.knobTable()]]) if (sec.indexOf(v) < 0) bad.push('② PHYSICS〔第360便a〕に' + k + 'が逐語で無い');
-      if (Object.keys(T).length !== 7 || Object.keys(RT2).length !== 3) bad.push('② 表の数 ' + Object.keys(T).length + '・' + Object.keys(RT2).length);
+      if (Object.keys(T).length !== 6 || Object.keys(RT2).length !== 3) bad.push('② 表の数 ' + Object.keys(T).length + '・' + Object.keys(RT2).length);
       for (const [k, v] of Object.entries(F)) if (sec.indexOf(v) < 0) bad.push('② PHYSICS〔第360便a〕に数の文 ' + k + ' が逐語で無い');
       if (Object.keys(F).length !== 6) bad.push('② 数の文の数 ' + Object.keys(F).length);
       if (!(p6 >= 0 && p16 > p6 && p17 > p16 && p7 > p17 && s6i.indexOf(D0.table6i(J, R)) >= 0 && s6i.indexOf(D0.QUANTUM_NOTE) >= 0)) bad.push('② PAPER_PLAN の論文 5 の ⑰ に表 6i と量子の効きの但し書きが逐語で無い(⑯ の後・「## 7.」の前)');
