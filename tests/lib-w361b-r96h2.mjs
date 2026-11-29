@@ -126,8 +126,9 @@ export function pureScenes() {
 export function pureGates(z) { return Object.fromEntries(Object.entries(z).map(([k, v]) => [k, !!v.ok])); }
 export const N_PURE = 7;
 
-/* ───────── 本体の表(器の本体 —— 同期・settleRun が Math の関数をずらして走らせ直す) ───────── */
-export function tablesAll() {
+/* ───────── 本体の表(器の本体) ───────── */
+/** 道 D の表(同期 —— settleRun が Math の関数をずらして走らせ直す部分) */
+export function tablesD() {
   const t0 = Date.now(), tm = {}, mark = (k) => { tm[k] = { wallSec: (Date.now() - t0) / 1000 }; }, v = V(), fm = formMain(), J0 = {};
   const SU = setups(J.mkForm(MAIN.kind, 1, 1, MAIN.nu), ang()); mark('setups');
   const TsD = DECL.TD.map(toT), rr = routeDphase(TsD, SU, fm.E, fm.c, J.kmaxH(DECL.KMD));
@@ -135,11 +136,18 @@ export function tablesAll() {
     return { K: Kk, B: (q.Bphase + tl) * v, cl: (q.Bcl + tl) * v, dQ: q.dQ * v, tail: tl * v, pairs: pr }; });
   J0.curves = Object.fromEntries(Object.entries(rr.info).map(([nm, x]) => [nm, { N: x.N, curves: x.curves.map((c) => ({ M: c.M, k: c.k, mult: c.mult, nb: c.nb, EminK: c.EminK, uminK: c.umin * F.UNITS.tau, rmin: c.rmin })) }]));
   mark('routeD');
-  J0.A = routeA(DECL.TA.map(toT), fm, J.kmaxH(DECL.routeA.KM)).map((r, i) => Object.assign({ K: DECL.TA[i] }, r)); mark('routeA');
   J0.levels = DECL.TD.concat(DECL.TA).map(levelSummary);
   J0.timing = tm;
   return J0;
 }
+/** 道 A の表(1 回だけ —— 向き 9 つの位相の表が重いので、尺度の走り直しはしない。値は 0 に潰す葉の無い大きさ〔B・古典・回転・量子の差 —— どれも 0.3 cm³/mol 以上〕) */
+export function tablesA() {
+  const t0 = Date.now(), fm = formMain();
+  const A = routeA(DECL.TA.map(toT), fm, J.kmaxH(DECL.routeA.KM)).map((r, i) => Object.assign({ K: DECL.TA[i] }, r));
+  return { A, timingA: { routeA: { wallSec: (Date.now() - t0) / 1000 } } };
+}
+/** 本体の全部(QA や試しの走行で、1 回で数えるとき) */
+export function tablesAll() { const J0 = tablesD(), a = tablesA(); J0.A = a.A; J0.timing = Object.assign(J0.timing, a.timingA); return J0; }
 
 /* ───────── 与えられた値との差・主の列・まとめ・門 ───────── */
 /** 主の列(113.15 K 以下は道 D・198.15 K 以上は道 A) */
