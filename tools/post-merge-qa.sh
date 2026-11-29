@@ -2064,6 +2064,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.thermorel360b docs.thermorel360b"
 #   判定が落ちたら終了コード 1 を立てる行を持つ / docs.toolfix360c —— PHYSICS〔第360便c〕・AI_SPEC §429・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.exitCode360c docs.toolfix360c"
 # ==== 第360便c の塊(ここまで)====
+# ==== 第360便d の塊(ここから)====
+# 第360便d(統括の検証項目 R538 —— html は変えない: 論文 2 の 6 組の共通部分を、天体ごとの k₂/Q の入力の列で数える候補の表を、標準の形の器 1 本に): 枝 d の新設 2 本
+#   (behavior.kqbody360d —— 零試験と表を作り直して正本と同じ / docs.kqbody360d —— 正本の門・節の表が逐語・書かない語)と、新しい段 kqbody-360d
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.kqbody360d docs.kqbody360d"
+# ==== 第360便d の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
