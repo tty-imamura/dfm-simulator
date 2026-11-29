@@ -2054,6 +2054,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.docfix359f lint.readCache359f"
 #   (behavior.softgas360a —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.softgas360a —— 正本の門・原文と表が PHYSICS〔第360便a〕と PAPER_PLAN に逐語)と、新しい段 softgas-360a
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.softgas360a docs.softgas360a"
 # ==== 第360便a の塊(ここまで)====
+# ==== 第360便b の塊(ここから)====
+# 第360便b(統括の検証項目 R536 —— html は変えない: 論文 5 の気体の圧力・熱力学の関係と熱の補足を数えた箱の記録を標準の形の器 1 本に): 枝 b の新設 2 本
+#   (behavior.thermorel360b —— 零試験と見込みを作り直して正本と同じ・別に書いた式 / docs.thermorel360b —— 正本の門・原文と表が PHYSICS〔第360便b〕と PAPER_PLAN に逐語)と、新しい段 thermorel-360b
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.thermorel360b docs.thermorel360b"
+# ==== 第360便b の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
