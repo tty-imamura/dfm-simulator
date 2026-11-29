@@ -102,6 +102,7 @@ export async function main() {
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
   console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), JSON.stringify(out.gateSum), '0 と書いた葉 ' + St.meta.zeroed + '・不安定 ' + St.meta.unstable, out.elapsedS + ' s');
   if (!out.ok) process.exitCode = 1;
+  if (St.meta.unstable > 0) { console.error('尺度の走り直しで構造が変わる葉が在る —— 終了コード 1'); process.exitCode = 1; }
   console.log(JSON.stringify(tm));
 }
 if (IS_MAIN) await main();

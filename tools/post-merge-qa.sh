@@ -2094,6 +2094,26 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96box361c docs.r96box361c"
 #   (docs.maincand361d —— PHYSICS〔第361便d〕の全文が文書の lib の字・既存の 3 節と構成案の 3 塊への第361便の更新・AI_SPEC §435・基点の指紋)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.maincand361d"
 # ==== 第361便d の塊(ここまで)====
+# ==== 第361便e の塊(ここから)====
+# 第361便e(統括の検証項目 R544 —— html は変えない: 論文 5 の気体の圧力・圧縮の箱で、動く壁が受ける力を直に数える列を標準の形の器 1 本に): 枝 e の新設 2 本
+#   (behavior.wallforce361e —— 記録の行から数え直して正本と同じ・別に書いた式 / docs.wallforce361e —— 正本の門・節と §436 と表 6o が文書の lib の字のまま)と、新しい段 wallforce-361e
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.wallforce361e docs.wallforce361e"
+# ==== 第361便e の塊(ここまで)====
+# ==== 第361便f の塊(ここから)====
+# 第361便f(統括の検証項目 R545 —— 道具の直し・html は変えない・器と正本と段は作らない): 枝 f の新設 2 本(lint.exitUnstable361f —— 第359便から後の標準の形の器が、
+#   正本を書いた後に、尺度の走り直しで構造が変わる葉が在れば終了コード 1 を立てる / docs.unstablefix361f —— PHYSICS〔第361便f〕・AI_SPEC §437・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.exitUnstable361f docs.unstablefix361f"
+# ==== 第361便f の塊(ここまで)====
+# ==== 第361便g の塊(ここから)====
+# 第361便g(統括の検証項目 R546 —— html は変えない: 論文 5 の気体の圧力・パラ水素の押しの外れの、採る数と、パラ–パラの組の数を標準の形の器 1 本に): 枝 g の新設 2 本
+#   (behavior.parah2361g —— 零試験と表を作り直して正本と同じ・別に書いた式 / docs.parah2361g —— 正本の門・節の全文が PHYSICS〔第361便g〕に・表 6p が PAPER_PLAN に逐語)と、新しい段 parah2-361g
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.parah2361g docs.parah2361g"
+# ==== 第361便g の塊(ここまで)====
+# ==== 第361便h の塊(ここから)====
+# 第361便h(統括の検証項目 R547 —— html は変えない: 論文 2 の 6 組の共通部分の k₂/Q の候補の表に、イオの潮の種類と周期を入れた版を標準の形の器 1 本に): 枝 h の新設 2 本
+#   (behavior.kqio361h —— 零試験と表を作り直して正本と同じ・別に書いた式 / docs.kqio361h —— 正本の門・節と構成案の塊と AI_SPEC §439 が文書の lib の字・書かない語)と、新しい段 kqio-361h
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.kqio361h docs.kqio361h"
+# ==== 第361便h の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
