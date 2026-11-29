@@ -138836,7 +138836,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----   docs.maincand361d(字は tests/lib-w361d-maincand.mjs が正本と探索の走行の記録から描く —— この塊は照らすだけ):
 // ----     ① PHYSICS〔第361便d〕の位置(〔第361便c〕の後・第328便の統括の節の前・前に空行 1 つ)と、節の全文が文書の lib の sectionOf と同じ
 // ----     ② 「第361便の更新」の段落が〔第360便a〕〔第360便b〕の末尾と、〔第360便e〕の後ろの見出しの下に 1 つずつ(全部で 3)・構成案の ⑰⑱⑲ の塊の末尾に更新の 1 行が 1 つずつ(全部で 3)
-// ----       ・AI_SPEC §435(§434 の後・末尾)・post-merge の塊 ③ 「最初の線は外」「回し直しは内」の両方が節に ④ 書かない語・禁句・報の番号・private の字(原文の引用は外す)
+// ----       ・AI_SPEC §435(§434 の後・次の見出しまで)・post-merge の塊 ③ 「最初の線は外」「回し直しは内」の両方が節に ④ 書かない語・禁句・報の番号・private の字(原文の引用は外す)
 // ----     ⑤ 既存の節と塊の、更新より前の字が、基点の指紋(lib の BASE_FP —— 長さと sha256)と同じ(過去の行を書き換えていない)。変異の自己試験 2 つ(狙う塊を切り出してから当てる)。
 {
   await (async () => {   // 第310便c(heap)
@@ -138883,7 +138883,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (!(cnt(s, '\n' + L.PP_PREFIX) === 1 && s.replace(/\n+$/, '').endsWith('\n' + PPL[k]))) B.push('② 構成案の「' + L.PP_BLOCKS[k].slice(4, 9) + '」の塊の末尾に第361便d の更新の 1 行が逐語で無い'); }
       if (cnt(pp, '\n' + L.PP_PREFIX) !== 3) B.push('② 構成案の第361便d の更新の行の数 ' + cnt(pp, '\n' + L.PP_PREFIX) + '(3 のはず)');
       const a34 = as.indexOf('\n## 434. 第361便c'), a35 = as.indexOf('\n## 435. 第361便d');
-      if (!(a34 >= 0 && a35 > a34 && as.slice(a35 + 1).replace(/\n+$/, '') === AI)) B.push('② AI_SPEC §435(§434 の後・末尾)が文書の lib の字と同じでない');
+      { const a36 = as.indexOf('\n## ', a35 + 1);   // 次の見出しまで(後ろに項が足されても通る —— 統合の継ぎ目の直し)
+        if (!(a34 >= 0 && a35 > a34 && (a36 > a35 ? as.slice(a35 + 1, a36) : as.slice(a35 + 1)).replace(/\n+$/, '') === AI)) B.push('② AI_SPEC §435(§434 の後・次の見出しまで)が文書の lib の字と同じでない'); }
       const p0 = pm.indexOf('# ==== 第361便d の塊(ここから)===='), p1 = pm.indexOf('# ==== 第361便d の塊(ここまで)===='), pc = pm.indexOf('# ==== 第361便c の塊(ここまで)====');
       if (!(pc >= 0 && p0 > pc && p1 > p0 && /DEFAULT_WAVE_IDS="\$DEFAULT_WAVE_IDS docs\.maincand361d"/.test(pm.slice(p0, p1)))) B.push('② post-merge に第361便d の塊(第361便c の塊の後・鍵 1 本)');
       // ③ 両方を書く

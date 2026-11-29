@@ -17,12 +17,13 @@ export const DOC_LIB_VERSION = 'w361f-unstablefix-lib-1';
 
 // ① 見る器の名の型(第359便から後の標準の形の器)
 export const HARNESS_RE = /^exp-w(?:359|36\d)[a-z]+-[A-Za-z0-9]+\.mjs$/;
-// 器の一覧と型(この便で、二行の型の 2 行目を足した 8 本・一行の型 1 本・渡す型 3 本・宣言の型 1 本)
+// 器の一覧と型(この便で、二行の型の 2 行目を足した 8 本・一行の型 4 本・渡す型 3 本・宣言の型 1 本 —— 全部で 16 本)
 export const LIST = Object.freeze({
   'exp-w359a-gasline.mjs': 'two', 'exp-w359b-gasrule.mjs': 'two', 'exp-w359c-gyroadopt.mjs': 'two', 'exp-w359c-p3tables.mjs': 'two',
   'exp-w359d-disksum.mjs': 'decl', 'exp-w359e-pcols.mjs': 'two', 'exp-w360a-softgas.mjs': 'one', 'exp-w360b-thermorel.mjs': 'two',
   'exp-w360d-kqbody.mjs': 'two', 'exp-w360e-softgasq.mjs': 'pass', 'exp-w361a-r96he.mjs': 'pass', 'exp-w361b-r96h2.mjs': 'pass',
   'exp-w361c-r96box.mjs': 'two',
+  'exp-w361e-wallforce.mjs': 'one', 'exp-w361g-parah2.mjs': 'one', 'exp-w361h-kqio.mjs': 'one',   // 統合で足した(この便の、後から入った器)
 });
 export const FIXED_361F = Object.freeze(Object.keys(LIST).filter((n) => LIST[n] === 'two'));
 export const GATE_LINE = '  if (!out.ok) process.exitCode = 1;';
