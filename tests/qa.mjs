@@ -137838,7 +137838,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (err0) throw new Error('lib が読めない: ' + err0);
       if (!/^w360c-toolfix-lib-\d+$/.test(L.DOC_LIB_VERSION)) bad.push('lib の版の名の型');
       const H = {};
-      for (const n of fs.readdirSync(path.join(ROOT, 'tests'))) if (L.HARNESS_RE.test(n)) H[n] = rd360c('tests/' + n);
+      if (String(L.HARNESS_RE) !== String(new RegExp('^exp-w(?:359|360)[a-z]+-[A-Za-z0-9]+\\.mjs$'))) bad.push('名の型の式(次の行の字)が lib の HARNESS_RE と違う: ' + String(L.HARNESS_RE));
+      for (const n of fs.readdirSync(path.join(ROOT, 'tests'))) if (/^exp-w(?:359|360)[a-z]+-[A-Za-z0-9]+\.mjs$/.test(n) && L.HARNESS_RE.test(n)) H[n] = rd360c('tests/' + n);   // 名の型の式は字でも書く(dot で始まる名 = 事前検査の一時の写しを受けない —— lint.qaTempCopy353i が字で読む)
       const R = L.checkExitCode(H);
       bad.push(...R.bad); cases.push(...R.cases);
       // 変異の自己試験(狙う 1 本を切り出してから当てる)
