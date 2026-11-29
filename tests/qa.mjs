@@ -138406,7 +138406,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '新しい主の候補', 'これまでの主の候補', '押し返し 9 乗 + 引き合い 6 乗', '古典の式で当てた数', '切ることの効き', '見込み B', '外れの大きさ', '読み', '後から足した列', '〔第360便b〕',
       '走行の前に固定した最初の線', '線を先に固定した回し直しは内', '速さに比例する分ひとつでは、読み切れていない', '格子の端', 'ノブの表', '何を満たすために足したか', '既定と振った範囲', '効いた量', '効かなかった量', '状態', '決断事項の候補', '推奨', '次点', '得るもの', '失うもの', '候補'];
     for (const w of want) if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第361便c〕に「' + w + '」が無い');
-    for (const [nm, tx] of [['節', sec], ['AI_SPEC §434', ai], ['PAPER_PLAN の ㉒', s6n]]) if (!(/走行の前に固定した最初の線(?:(壁の速さ 0\.01[^)]*))?は外/.test(tx) && tx.indexOf('線を先に固定した回し直しは内') >= 0)) bad.push('③ ' + nm + ' に「最初の線は外」と「回し直しは内」の両方が無い');
+    for (const [nm, tx] of [['節', sec], ['AI_SPEC §434', ai], ['PAPER_PLAN の ㉒', s6n]]) if (!(/走行の前に固定した最初の線(?:\(壁の速さ 0\.01[^)]*\))?は外/.test(tx) && tx.indexOf('線を先に固定した回し直しは内') >= 0)) bad.push('③ ' + nm + ' に「最初の線は外」と「回し直しは内」の両方が無い');
     const kt = sec.indexOf('| ノブの名 |'), ktabAll = kt >= 0 ? sec.slice(kt).split('\n\n')[0].split('\n') : [], ktab = ktabAll.slice(2);
     const states = ktab.map((l) => l.split('|').map((c) => c.trim()).filter((c, k, a) => k > 0 && k < a.length - 1).pop());
     if (!(ktabAll.length >= 2 && ktabAll[0] === '| ノブの名 | 何を満たすために足したか | 既定と振った範囲 | 効いた量 | 効かなかった量 | 状態 |' && ktab.length >= 3
