@@ -1,4 +1,4 @@
-// 第360便a(統括の検証項目 R535): **論文 5 の気体の圧力 —— 主の候補(力の形・冪 12)を、与えられた値(文献の値・未照合)に当てて、粘性・自己拡散 × 密度 ÷ 粘性・押しの外れ・違う種の対を並べる —— 純関数の lib**
+// 第360便a(統括の検証項目 R535): **論文 5 の気体の圧力(古典の式の版)—— 主の候補(力の形・冪 12)を、与えられた値(文献の値・未照合)に当てて、粘性・自己拡散 × 密度 ÷ 粘性・押しの外れ・違う種の対を並べる —— 純関数の lib**
 //   主の候補: 同じ種の原子の対に u(r) = E_X (1/r)^12 − E_X r_c^{−12} − ε_X (1/r − 1/r_c)(r < r_c = 4)。物理化学の側の「柔らかい球」と同じ形で、形そのものに、仮説に固有の所は無い。
 //   原仮定者の回答(2026-11-29)で、気体の圧力の主の候補を、この力の形(冪 12)に替えた。隣の冪 10・11 は、並べる列(同じ的で当て直す —— 主の冪は選び直さない)。
 //   ヘリウム = 単原子(質量 4)・水素 = 長さを固定した一対(端の原子どうし 4 つの対の和)。気体ごとに数 2 つ(E_X・ε_X)を、的 2 つに当てる。
@@ -6,14 +6,14 @@
 //   診断だけ —— アプリ・エンジン・内蔵の本・受理器・既存の lib の本文は変えない。ファイルを読まない。乱数は探索の lib の口の、定めた種の線形合同のまま。
 //
 // ■ 式(探索の lib のまま —— この lib は口を呼ぶだけ)
-//   (B) 押しの外れ ÷ 密度 B(T) = −2π ∫ (e^{−u/T} − 1) r² dr(古典の配置の積分 —— 低い温度の量子の効きは入れていない)。ヘリウムは台形 4 万点(乱数なし)・
+//   (B) 押しの外れ ÷ 密度 B(T) = −2π ∫ (e^{−u/T} − 1) r² dr(古典の配置の積分 —— 低い温度の量子の効きは入れていない。量子の効きは、原仮定者の指示(2026-11-29)で、次の段で、計算を合わせるのに必要な範囲で入れる —— この段の数は、入れる前の、古典の式の数)。ヘリウムは台形 4 万点(乱数なし)・
 //       水素は向きの組の表(種 2・組 8000・重心の距離の区切り 960)—— 標本の誤差は、向きの組の半分ずつの B の差の半分。
 //   (F) 当て直し: (ln E, ε) のニュートン(探索の lib の solveEF)・範囲は 300 K の正面の折り返し 0.3〜3・ε は 0〜5 倍。的は気体ごとに 2 つ(DECL.targets)。
 //   (K) 粘性 η = 5T/(8 Ω⁽²²⁾)・自己拡散 × 密度 ÷ 粘性 = (3/5) Ω⁽²²⁾/Ω⁽¹¹⁾(2 つの粒の出会いの式の第 1 近似 —— 探索の lib の etaDiffF)。
 //   (C) 違う種の対(ヘリウムの原子と水素の端の原子)B_HM: 探索の lib の B2cross(向きはガウス–ルジャンドル 48 点・乱数なし)。
 //       置き方 ア E_HM = √(E_He E_H)・ε_HM = √(ε_He ε_H)(主)/イ 300 K の正面の折り返しが 2 つの気体の算術平均(ε は ア)—— 並べる。2 つの気体は同じ冪。
 // ■ 宣言(走行の前に固定 —— 見た後に替えない)は DECL。主の数の組(冪 12・与えられた値を的に当てた数)は MAIN に定数で置き、当て直しがその数を返すことを門で見る。
-//   粘性は、ヘリウムだけを数え直す(標本 5000・種 41 —— 探索の表の標本 2 万・種 41 + 4 本より減らした)。水素の粘性と自己拡散は、探索の走行の記録(器は数えない)。
+//   粘性は、ヘリウムだけを数え直す(標本 4000・種 41 —— 探索の表の標本 2 万・種 41 + 4 本より減らした)。水素の粘性と自己拡散は、探索の走行の記録(器は数えない)。
 export const LIB_VERSION = 'w360a-softgas-lib-1';
 import * as R from './lib-w358bd-refit.mjs';
 import * as F from './lib-w358ba-force.mjs';
@@ -30,13 +30,13 @@ export const DECL = Object.freeze({
   targetsOld: Object.freeze({ M: Object.freeze(F.TARGETS.M.map((q) => Object.freeze(q.slice()))), H: Object.freeze(F.TARGETS.H.map((q) => Object.freeze(q.slice()))) }),
   tabH: Object.freeze({ K: 8000, nR: 960, seed: 2 }),
   TBM: Object.freeze(R.T_BM.slice()), TBH: Object.freeze(R.T_BH.slice()), TB223: 223.152,
-  TzeroH: Object.freeze([12]),                                           // 水素の B が 0 に成る温度は主の冪だけ(1 回 約 9 秒 —— 本体の時間の内に)
+  TzeroH: Object.freeze([]),                                             // 水素の B が 0 に成る温度は数えない(1 回 約 9 秒 —— 本体の時間の内に。探索の表の値は報告の側)
   lowK: 24,                                                              // ヘリウムの 24 K 以下の B は古典の式(量子の効きを入れていない)—— 表の行の名に書く
-  TBHMmain: Object.freeze(R.T_BHM.slice()), TBHMside: Object.freeze([50, 100, 200, 300, 400, 500]),   // 違う種の対: 主の冪は 11 温度・隣の冪は 6 温度(本体の時間の内に)
+  TBHMmain: Object.freeze(R.T_BHM.slice()), TBHMside: Object.freeze([50, 100, 300, 500]),   // 違う種の対: 主の冪は 11 温度・隣の冪は 4 温度(本体の時間の内に)
   rules: Object.freeze(['a', 'b']),
-  eta: Object.freeze({ kind: 'M', TK: Object.freeze(R.T_ETA4.slice()), nS: 5000, seed: 41, rDeSeeds: Object.freeze([41, 1, 1009]), cN: 0.02, cF: 0.05 }),
+  eta: Object.freeze({ kind: 'M', TK: Object.freeze(R.T_ETA4.slice()), nS: 4000, seed: 41, rDeSeeds: Object.freeze([41, 1, 1009]), cN: 0.02, cF: 0.05 }),
   explored: Object.freeze({ nS: 20000, nSH: 12000, seedEta: 41, rDeSeedsM: Object.freeze([41, 1, 1009, 20011, 300007]), rDeSeedsH: Object.freeze([41, 1]), TK5: Object.freeze(R.T_ETA5.slice()) }),
-  reduced: '粘性の標本を 2 万 → 5000・自己拡散 × 密度 ÷ 粘性の種を 5 本 → 3 本(41・1・1009)に減らした(ヘリウムだけ —— 本体 1 回を 150 秒の内に)。水素の粘性と自己拡散は数え直さない(探索の走行の記録)',
+  reduced: '粘性の標本を 2 万 → 4000・自己拡散 × 密度 ÷ 粘性の種を 5 本 → 3 本(41・1・1009)に減らした(ヘリウムだけ —— 本体 1 回を 150 秒の内に)。水素の粘性と自己拡散は数え直さない(探索の走行の記録)',
   notRefit: Object.freeze(['違う種の対に効く数(置き方の外の数)', '気体ごとの冪']),
 });
 
@@ -147,7 +147,7 @@ export function finish(J) {
     slopeM: Object.fromEntries(DECL.nuList.map((nu) => [nu, e(nu).slope])), eta300M: Object.fromEntries(DECL.nuList.map((nu) => [nu, e(nu).pts.find((p) => p.K === 300).eta])),
     rDeM: Object.fromEntries(DECL.nuList.map((nu) => [nu, e(nu).rDe.mean])),
     BHM300: Object.fromEntries(DECL.nuList.map((nu) => [nu, DECL.rules.map((r) => bm(nu, r).B.find((q) => q.K === 300).B)])),
-    TzeroH12: J.B.find((b) => b.kind === 'H' && b.nu === 12).Tzero, nPure: Object.keys(J.pure.gates).length,
+    TzeroM: Object.fromEntries(DECL.nuList.map((nu) => [nu, J.B.find((b) => b.kind === 'M' && b.nu === nu).Tzero])), nPure: Object.keys(J.pure.gates).length,
   };
   J.gates = gatesOf(J); J.ok = Object.values(J.gates).every(Boolean);
   return J;
