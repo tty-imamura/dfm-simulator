@@ -51,7 +51,7 @@ export function tablesOf(J, R) {
   const sq = (id) => J.squeeze.find((s) => s.id === id);
   const cmpCell = (s, k) => (s.cmp[k] ? `${sg(s.cmp[k].diff, f4)}(${zs(s.cmp[k].z)})` : '—');
   const thinM = sq('C-mirror-thin-vw001-Tratio'), denseM = sq('C-mirror-dense-Tratio'), denseF = sq('C-force-dense-Tratio'), denseO = sq('C-forceOld-dense-Tratio'), thinO = sq('C-forceOld-thin-vw001-Tratio');
-  const cyc = J.cycle.diffs.find((d) => d.set === 'all');
+  const cyc = J.cycle.diffs.find((d) => d.set === 'all'), c31 = J.cycle31.primary;
   T.side = ['| 見る所 | 並べる列(鏡の形 —— 指数 0・冪 1/3) | 主の候補(力の形・冪 12 —— 当て直した数) | 力の形(これまでの当ての数) | 熱力学の関係を満たす置き方なら |', '|---|---|---|---|---|',
     `| 外れの大きさ Δ ÷ (nT₀)・密度 0.0125(面から) | ${pm(dn(M, 0.0125), dnE(M, 0.0125), f4)} | ${pm(dn(F, 0.0125), dnE(F, 0.0125), f4)} | ${pm(dn(O, 0.0125), dnE(O, 0.0125), f4)} | 0 |`,
     `| 同・密度 0.05 | ${pm(dn(M, 0.05), dnE(M, 0.05), f4)} | ${pm(dn(F, 0.05), dnE(F, 0.05), f4)} | ${pm(dn(O, 0.05), dnE(O, 0.05), f4)} | 0 |`,
@@ -62,7 +62,8 @@ export function tablesOf(J, R) {
     `| 箱 − A′ | ${cmpCell(denseM, 'Ap')} | ${cmpCell(denseF, 'Ap')} | ${cmpCell(denseO, 'Ap')} | — |`,
     `| 箱 − B | ${cmpCell(denseM, 'B')} | ${cmpCell(denseF, 'B')} | ${cmpCell(denseO, 'B')} | 0 |`,
     `| 薄い側の圧縮の箱(0.0125 → 0.025・種 8 / 11) | ${pm(thinM.box, thinM.boxSe, f4)}(A′ ${cmpCell(thinM, 'Ap')}・B ${cmpCell(thinM, 'B')}) | (当て直した数では数えていない) | ${pm(thinO.box, thinO.boxSe, f4)}(1 次の式 ${cmpCell(thinO, 'v1')}) | — |`,
-    `| 箱で直に回した 1 周(鏡の形 − 定数の σ + 引き合い・粒 125・種 9) | ${pm(cyc.diff, cyc.sigma, f4)}(0 から ${zs(cyc.zFrom0)}・面からの式の値 ${f4(cyc.pred)} から ${zs(cyc.zFromPred)}) | (数えていない) | (数えていない) | 0 |`].join('\n');
+    `| 箱で直に回した 1 周(鏡の形 − 定数の σ + 引き合い・粒 125・前に見た 9 本) | ${pm(cyc.diff, cyc.sigma, f4)}(0 から ${zs(cyc.zFrom0)}・面からの式の値 ${f4(cyc.pred)} から ${zs(cyc.zFromPred)}) | (数えていない) | (数えていない) | 0 |`,
+    `| 同・走行の前に固定した 31 本(主 —— Σ″) | ${pm(c31.diff, c31.sigma, f4)}(0 から ${zs(c31.z0)}・面からの式の値から ${zs(c31.zP)} —— 先に固定した判定の線では「${c31.read}」に当たる) | (数えていない) | (数えていない) | 0 |`].join('\n');
   const sqRow = (s, nm) => `| ${nm} | ${s.nSeeds} | ${pm(s.box, s.boxSe, f4)} | ${['A', 'Ap', 'App', 'B', 'v1'].map((k) => (s.cmp[k] ? `${f4(s.cmp[k].pred)}・${sg(s.cmp[k].diff, f4)}・${zs(s.cmp[k].z)}` : '—')).join(' | ')} |`;
   T.squeeze = ['| 圧縮の箱(探索の走行の記録) | 種 | T の倍率(平均 ± 種の標準偏差 ÷ √本数) | A(見込み・差・σ) | A′ | A″ | B | 1 次の式 |', '|---|---|---|---|---|---|---|---|',
     sqRow(denseM, '鏡の形・濃い側(0.05 → 0.1・粒 216・壁 0.01)'), sqRow(sq('C-mirror-dense-N125-vw005-Tratio'), '鏡の形・濃い側(粒 125・壁 0.005)'), sqRow(thinM, '鏡の形・薄い側(0.0125 → 0.025・壁 0.01)'), sqRow(sq('C-mirror-thin-vw002-Tratio'), '鏡の形・薄い側(壁 0.02)'),
@@ -75,6 +76,12 @@ export function tablesOf(J, R) {
   T.cycle = ['| 箱(1 周: 熱を逃がさない圧縮 → 体積を保って冷ます → T₀ の壁で膨らます・粒 125) | 種 | Σ″(主の数え) | Σ′_当たり |', '|---|---|---|---|',
     cr('mirror', 'all', '鏡の形(先に決めた 6 本 + 足した 3 本)'), cr('constSigma', 'all', '定数の σ 0.856 + 引き合い(熱力学の関係を満たす箱)'), cr('hardSphere', 'all', '硬い球(σ 0.856・引き合い 0)'), cr('mirror', 'decided', '鏡の形(先に決めた 6 本)'), cr('constSigma', 'decided', '定数の σ + 引き合い(先に決めた 6 本)')].join('\n')
     + '\n\n' + ['| 差(鏡の形 − 定数の σ + 引き合い) | Σ″ の差 | 0 から | 面からの式の値から | 読み |', '|---|---|---|---|---|', dr(J.cycle.diffs[0], '9 本'), dr(J.cycle.diffs[1], '先に決めた 6 本')].join('\n');
+  const WN = { new31: '走行の前に固定した 31 本(主)', all40: '40 本(前に見た 9 本 + 固定した 31 本 —— 並べる)' }, FN3 = { mirror: '鏡の形', constSigma: '定数の σ + 引き合い', hardSphere: '硬い球(道具の偏りの目安)' };
+  T.cycle31 = ['| 箱(粒 125) | 組 | 種 | Σ″(主の数え) | Σ′_当たり(並べる) |', '|---|---|---|---|---|']
+    .concat(J.cycle31.rows.map((r) => `| ${FN3[r.form]} | ${WN[r.which]} | ${r.n} | ${pm(r.sigma2, r.se2, f5)} | ${pm(r.hit, r.seHit, f5)} |`))
+    .concat(J.cycle31.hardSphere === 'あり' ? [] : [`| 硬い球(道具の偏りの目安) | 走行の前に固定した 31 本 | — | ${J.cycle31.hardSphere} | — |`]).join('\n')
+    + '\n\n' + ['| 差(鏡の形 − 定数の σ + 引き合い) | 数え方 | 差 | 0 から | 面からの式の値から | 先に固定した判定の線に当てた読み |', '|---|---|---|---|---|---|']
+    .concat(J.cycle31.diffs.map((d) => `| ${WN[d.which]} | ${d.est === 'sigma2' ? 'Σ″(主)' : 'Σ′_当たり(圧縮の揺れを引かない)'} | ${pm(d.diff, d.sigma, f5)} | ${zs(d.z0)} | ${zs(d.zP)} | 「${d.read}」に当たる |`)).join('\n');
   return T;
 }
 /** 記録の表(熱の補足・水素・粘性・2 つの粒の式) */
@@ -132,7 +139,8 @@ export function factsOf(J, R) {
   F.force = `主の候補(力の形・当て直した数の組)の箱は、熱力学の関係を、数えた確かさの内で満たす: 面から当て直した外れの大きさ Δ ÷ (nT₀) は密度 0.05・0.0707・0.1 で ${[0.05, 0.0707, 0.1].map((n) => pm(dn(Fo, n), dnE(Fo, n), f4)).join('・')}、1 周の ∮dQ/T は ${pm(Fo.cyc, Fo.boot.cyc.sd, f4)}(どれも誤差の 2 倍の内)。濃い側の圧縮の箱 ${pm(dF.box, dF.boxSe, f4)}(種 8)は、関係を満たす置き方の見込み B ${f4(Fo.B)} と ${sg(dF.cmp.B.diff, f4)}(${zs(dF.cmp.B.z)} —— 「来る」)、箱の置き方の見込み A′ ${f4(Fo.Ap)} と ${sg(dF.cmp.Ap.diff, f4)}(${zs(dF.cmp.Ap.z)})・A ${f4(Fo.A)} と ${zs(dF.cmp.A.z)}(どちらも 2σ と 5σ の間)。A′ と B は見分けていない —— 見込みの側が、面の散りと刻みで 0.003 動く(見込みの A − B は、当て直した数・刻み 0.001 で ${pm(Fo.AmB, Fo.boot.AmB.sd, f4)}、これまでの当ての数・刻み 0.002 で ${pm(J.pred.forceOld.AmB, J.pred.forceOld.boot.AmB.sd, f4)} —— 符号が替わった)。位置のエネルギーを持つ箱なので、式の上では関係を満たす —— 数えた数は、それと矛盾しない。`;
   F.mirror = `並べる列(鏡の形)の箱は、熱力学の関係を外す: 外れの大きさ Δ ÷ (nT₀) は密度 0.0125・0.05・0.1 で ${[0.0125, 0.05, 0.1].map((n) => f4(dn(M, n))).join('・')}(揺らしの平均 ${[0.0125, 0.05, 0.1].map((n) => f4(M.boot['Dn' + n].m)).join('・')} —— 密度にほぼ比例)。濃い側の圧縮の箱 ${pm(dM.box, dM.boxSe, f4)}(種 8)は、箱の置き方の見込み A′ ${f4(M.Ap)} と ${sg(dM.cmp.Ap.diff, f4)}(${zs(dM.cmp.Ap.z)})、関係を満たす置き方の見込み B ${f4(M.B)} と ${sg(dM.cmp.B.diff, f4)}(${zs(dM.cmp.B.z)} —— 「来ない」)。1 周の ∮dQ/T は面からの式で ${pm(M.cyc, M.boot.cyc.sd, f4)}(N あたり・k の単位)。実在の気体の 1 気圧・300 K に密度の 1 次で縮めた目安(読み)は Δ ≈ 1.5e-4 × p。`;
   F.first = `1 次の式の値(密度 0.0125): 鏡の形は、配置のエネルギー −nTB′ ÷ T = ${sg(J.first.mirror.confE, f5)}(記録の 3 点の B から)に対して、箱の U ÷ (NT) は ${f5(J.first.mirror.boxU)}(壁の箱の圧縮の前の窓 —— 引き合いだけ)で、Δ ÷ (nT) の 1 次の形は ${sg(J.first.mirror.delta1, f4)}(面から当てた ${f4(J.first.mirror.surfDoverN)} と並ぶ —— 差 ${sg(J.first.mirror.fromSurfMinusFirst, f5)})。力の形は ${sg(J.first.force.confE, f5)}(積分から)に対して箱 ${pm(J.first.force.boxU, J.first.force.boxUse, f5)}(周期の箱・種 2)で ${sg(J.first.force.delta1, f5)}(箱の Z ${pm(J.first.force.boxZ, J.first.force.boxZse, f5)}・式 1 + Bn ${f5(J.first.force.Z1)})。鏡の形の箱は、式の配置のエネルギー(σ が近づく速さで縮む分の蓄え)を持たない —— これが外れの芯の分。`;
-  F.cycle = `箱で直に回した 1 周(粒 125・鏡の形と、定数の σ + 引き合いの箱の差・種 9): Σ″ の差 ${pm(cyc.diff, cyc.sigma, f4)} —— 0 から ${zs(cyc.zFrom0)}・面からの式の値 ${f4(cyc.pred)} から ${zs(cyc.zFromPred)}。この確かさでは、0 とも面からの式の値とも見分けられない(先に決めた 6 本では ${pm(J.cycle.diffs[1].diff, J.cycle.diffs[1].sigma, f4)})。道具の偏り(ゆっくりでない分)は、硬い球 ${pm(J.cycle.toolBias.hardSphere, J.cycle.toolBias.hardSphereSe, f4)}・定数の σ + 引き合い ${pm(J.cycle.toolBias.constSigma, J.cycle.toolBias.constSigmaSe, f4)}(どちらも負の側)。`;
+  const g31 = (w, e) => J.cycle31.diffs.find((d) => d.which === w && d.est === e), p31 = g31('new31', 'sigma2'), h31 = g31('new31', 'hit'), a40 = g31('all40', 'sigma2');
+  F.cycle = `箱で直に回した 1 周(粒 125・鏡の形と、定数の σ + 引き合いの箱の差): 前に見た 9 本ずつでは、Σ″ の差 ${pm(cyc.diff, cyc.sigma, f4)}(0 から ${zs(cyc.zFrom0)}・面からの式の値 ${f4(cyc.pred)} から ${zs(cyc.zFromPred)})で、見分けられなかった。原仮定者の回答(2026-11-29)を受けて、種・数え方・判定の線を走行の前に固定して、新しい 31 本ずつを足した。新しい 31 本だけ(主)で ${pm(p31.diff, p31.sigma, f4)}(0 から ${zs(p31.z0)}・面からの式の値から ${zs(p31.zP)})—— 先に固定した判定の線では「${p31.read}」に当たる。圧縮の揺れを引かない数え方(Σ′_当たり)では ${pm(h31.diff, h31.sigma, f4)}(0 から ${zs(h31.z0)})で、「${h31.read}」に当たる。40 本(並べる)では ${pm(a40.diff, a40.sigma, f4)}(0 から ${zs(a40.z0)}・面からの式の値から ${zs(a40.zP)})。道具の偏り(ゆっくりでない分)は、硬い球 ${pm(J.cycle.toolBias.hardSphere, J.cycle.toolBias.hardSphereSe, f4)}・定数の σ + 引き合い ${pm(J.cycle.toolBias.constSigma, J.cycle.toolBias.constSigmaSe, f4)}(どちらも負の側)。`;
   const v = (id) => row(R, id);
   F.heat = `熱の補足を数えた箱は、鏡の形と力の形で同じ向きに出る: 圧縮で T が上がり(薄い側で ${f3(v('H-mirror-Tratio').value)}・${f3(v('H-forceOld-Tratio').value)} 倍)、熱を逃がすと T は ${f3(v('H-mirror-T2overT0').value)}・${f3(v('H-forceOld-T2overT0').value)} T₀ へ戻り、p の比(ビリアル)は ${f3(v('H-mirror-pv2').value)}・${f3(v('H-forceOld-pv2').value)} に下がる。2 つの部屋で流れが止まったときに等しく成るのは T_kin(比 ${pm(v('R-mirror-rTkin').value, v('R-mirror-rTkin').width, f3)}・${pm(v('R-forceOld-rTkin').value, v('R-forceOld-rTkin').width, f3)})で、T_p は押しの外れの分だけ違う。力の形の数は、当て直す前の数の組での記録(当て直しで動く分は、強さ・引き合いの数で 1% 未満)。`;
   return F;
@@ -144,6 +152,7 @@ export function declTable(R) {
     '| 後から足した列 | 水素の圧縮の、これまでの当ての数の T_eq の倍率(種ごとの散りを見た後に足した列) | 当て直した数の T_eq は走行の前に固定した見る所。後から足した列は、その札で並べる |',
     '| 途中で足した数え方と種 | 箱で直に回した 1 周の、当たるたびの数えと Σ″ は、走行の途中で足した数え方。種は 6 本 → 9 本(6 本の差を見た後に足した)。濃い側の鏡の形の圧縮も、決めの 4 本の後に 4 本を足した | 6 本の数と 9 本の数を両方書く・先に決めた窓 30 の数えも探索の記録に在る |',
     '| 窓・落ち着きを縮めた | 圧縮の箱の落ち着き・窓を、1 本 6 分の内に収めるため、走行の前に縮めた(鏡の形 30・100/力の形 20・80) | 同じ条件の種どうしで平均 |',
+    `| 走行の前に固定した 31 本 | 箱で直に回した 1 周に、種・数え方・判定の線を走行の前に固定して(${R.cyclePlan.fixedAt})、新しい 31 本ずつを足した(最初の走行 ${R.cyclePlan.firstRunAt})。主は新しい 31 本だけ(前の 9 本は、もう見た数)。硬い球: ${R.cyclePlan.hardSphere} | 主(31 本)と並べる(40 本)を書き分ける |`,
     '| 取り下げた読み 2 つ | 探索の記録で、取り下げた(濃い側で速い出会いが少ない、と、種の散りが重心の動き、の 2 つ) | 表に入れていない |'].join('\n');
 }
 /** 決断事項の候補 */
@@ -156,10 +165,10 @@ export function decisionText(J) {
     '   - 読み: 位置のエネルギーを持つ箱なので、式の上では関係を満たす。数えた数は、それと矛盾しない。',
     '   - **推奨**: 「この箱は、熱力学の関係を、数えた確かさ(外れの大きさで ± 0.002)の内で満たす」と書く。得るもの: 主の候補の性質を、数の幅つきで書ける。失うもの: A′ との 3.3σ の訳(壁の面の分の読みと、見込みの面の散り)は分けないまま残る。',
     '   - **次点**: 濃い側の面を種 4 にして見込みを当て直してから書く。得るもの: 見込みの側の 0.003 の動きの訳。失うもの: 走行 1 時間ほど。',
-    '2. **(統括で決められる)鏡の形の記録を閉じるか**',
-    '   - 数: 面からの外れ・圧縮の箱の 13σ は記録に在る。箱で直に回した 1 周は ± 0.0025 で見分けられない(見分けるには種 約 40 本ずつ —— 読み)。',
-    '   - **推奨**: 並べる列なので、この記録で閉じる(1 周の数え直しはしない)。得るもの: 走行の時間を主の候補へ回せる。失うもの: 1 周の直の数は「見分けられない」のまま。',
-    '   - **次点**: 種 40 本ずつで 1 周を回し切る(約 5.5 時間 —— 読み)。',
+    '2. **(統括で決められる)箱で直に回した 1 周の読みを、公開の文にどう書くか**',
+    `   - 数: 走行の前に固定した 31 本で、Σ″ の差 ${pm(J.cycle31.primary.diff, J.cycle31.primary.sigma, f4)}(先に固定した判定の線では「${J.cycle31.primary.read}」に当たる)・Σ′_当たりでは「${J.cycle31.diffs.find((d) => d.which === 'new31' && d.est === 'hit').read}」に当たる。`,
+    '   - **推奨**: 主の読み(Σ″・31 本)と、並べる読み(Σ′_当たり・40 本)を両方、判定の線に当てた読みとして並べる(言い切らない)。得るもの: 走行の前の決めのとおりの読み。失うもの: 数え方で読みが替わる所は残る。',
+    '   - **次点**: Σ′_当たりの読みを主に書く(圧縮の揺れを引かない数え方 —— 走行の前の決めとは違う)。',
   ].join('\n');
 }
 /** 表 6j(PAPER_PLAN の論文 5 —— 正本と記録から) */
@@ -171,7 +180,7 @@ export function table6j(J, R) {
     `| 濃い側の圧縮の箱 − 見込み B(関係を満たす置き方) | ${sg(dF.cmp.B.diff, f4)}(${zs(dF.cmp.B.z)}) | ${sg(dM.cmp.B.diff, f4)}(${zs(dM.cmp.B.z)}) | 0 |`,
     `| 濃い側の圧縮の箱 − 見込み A′(箱の置き方 + 壁の面の分) | ${sg(dF.cmp.Ap.diff, f4)}(${zs(dF.cmp.Ap.z)}) | ${sg(dM.cmp.Ap.diff, f4)}(${zs(dM.cmp.Ap.z)}) | — |`,
     `| 1 周の ∮dQ/T(面からの式) | ${pm(Fo.cyc, Fo.boot.cyc.sd, f4)} | ${pm(M.cyc, M.boot.cyc.sd, f4)} | 0 |`,
-    `| 箱で直に回した 1 周(鏡の形 − 定数の σ + 引き合い) | (数えていない) | ${pm(cyc.diff, cyc.sigma, f4)}(見分けられない) | 0 |`,
+    `| 箱で直に回した 1 周(鏡の形 − 定数の σ + 引き合い・走行の前に固定した 31 本・Σ″) | (数えていない) | ${pm(J.cycle31.primary.diff, J.cycle31.primary.sigma, f4)}(0 から ${zs(J.cycle31.primary.z0)} —— 先に固定した判定の線では「${J.cycle31.primary.read}」に当たる。前に見た 9 本では ${pm(cyc.diff, cyc.sigma, f4)}) | 0 |`,
     `| 水素の圧縮の T_eq の倍率(1 次の式 ${f4(J.h2.v1)}) | ${pm(J.h2.box, J.h2.boxSe, f4)}(${zs(J.h2.zV1)}) | (数えていない) | — |`,
     `| 熱を逃がした後の T ÷ T₀(薄い側) | ${f3(v('H-forceOld-T2overT0').value)}(当て直す前の数の組での記録) | ${f3(v('H-mirror-T2overT0').value)} | 1 |`,
     `| 2 つの部屋の T_kin の比 | ${f3(v('R-forceOld-rTkin').value)}(当て直す前の数の組での記録) | ${f3(v('R-mirror-rTkin').value)} | 「T_kin が等しい」1 |`].join('\n');
@@ -203,6 +212,8 @@ export function sectionBody(J, R) {
     F.first,
     '**⑨ 表 cycle —— 箱で直に回した 1 周(' + REC_NOTE + ')。** 主の数え Σ″ = Σ′_当たり + (3/2) ln(T₁ ÷ T̄₁)(当たるたびに δQ ÷ 中点の T_kin を足し、戻りの直しをして、圧縮の T の倍率の種ごとの揺れの分を式の傾きで引く —— T̄₁ は同じ箱・同じ組の種の平均)。',
     T.cycle,
+    '走行の前に固定した 31 本(主)と、40 本(並べる)—— 種・数え方・判定の線は、走行の前に固定(判定の線: 差が面からの式の値から 2σ の内で、0 から 2σ の外なら「箱でも出た」/0 から 2σ の内で、面からの式の値から 2σ の外なら「箱では見えない」/両方の内なら「見分けられない」。σ は 2 つの箱の、種の標準偏差 ÷ √本数を 2 乗で足した数)。',
+    T.cycle31,
     F.cycle,
     '**⑩ 熱の補足を数えた箱(' + REC_NOTE + ')。** 原仮定者の文(2026-11-28)の、圧縮の仕事 → 熱・熱を逃がすと圧力が下がる・温度は熱の流れを決める、を、圧縮の箱・熱を逃がす段・2 つの部屋で数えた数。',
     RT.heat,
@@ -220,6 +231,6 @@ export function sectionBody(J, R) {
     knobTable(),
     '**⑰ 決断事項の候補(原文 / 読み / 数 —— 推奨と次点・得るもの・失うもの)。**',
     decisionText(J),
-    '**⑱ 言わないこと。** 主の候補の箱について「熱力学の関係を満たすことを数で言い切る文」・並べる列の箱について、外れの大きさを越える言い切り・箱で直に回した 1 周について「箱でも出た/出なかった」の文。力の形の出どころを、原仮定者の文に置かない(物理化学の側の形)。どの列が良い、とも書かない(候補の表)。',
+    '**⑱ 言わないこと。** 主の候補の箱について「熱力学の関係を満たすことを数で言い切る文」・並べる列の箱について、外れの大きさを越える言い切り・箱で直に回した 1 周について、先に固定した判定の線に当てた読みを越える言い切り。力の形の出どころを、原仮定者の文に置かない(物理化学の側の形)。どの列が良い、とも書かない(候補の表)。',
   ].join('\n\n');
 }

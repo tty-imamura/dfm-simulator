@@ -36,8 +36,8 @@ export const DECL = Object.freeze({
   nBoot: 200, bootSeed: 12345, dense: Object.freeze([0.05, 0.1]), thin: Object.freeze([0.0125, 0.025]), nThinBox: 0.0125,
   judge: Object.freeze({ come: 2, notCome: 5 }),
   rel: 1e-9, absD: 1e-12,   // 零試験: 見込みは相対 1e-9・Δ と 1 周(差の型の葉 —— T₀ の単位・N あたり)は相対 1e-9 か絶対 1e-12
-  recRows: 105, recSurf: 18,
-  recSects: Object.freeze({ BOX: 3, C: 31, H: 13, H2: 11, M: 19, R: 10, V: 4, Y: 14 }),
+  recRows: 113, recSurf: 18,
+  recSects: Object.freeze({ BOX: 3, C: 31, H: 13, H2: 11, M: 19, R: 10, V: 4, Y: 22 }),
   sigmaFactor: 1.5,  // Σ″ の傾き (3/2) —— 式の値(当てていない)
 });
 
@@ -127,6 +127,30 @@ export function cycleBox(rec) {
   const hs = g('hardSphere', 'all'), cs = g('constSigma', 'all');
   return { rows, diffs, toolBias: { hardSphere: hs.sigma2, hardSphereSe: hs.se, constSigma: cs.sigma2, constSigmaSe: cs.se } };
 }
+/** 判定の線(走行の前に固定 —— 記録の cyclePlan の字のまま)を差に当てる。σ = √(σ_鏡² + σ_比べる²) */
+export function judge31(d, sig, pred) {
+  const z0 = d / sig, zP = (d - pred) / sig, in0 = Math.abs(z0) <= 2, inP = Math.abs(zP) <= 2;
+  const read = inP && !in0 ? '箱でも出た' : in0 && !inP ? '箱では見えない' : in0 && inP ? '見分けられない' : 'どちらの 2σ の内でもない(そのまま書く)';
+  return { z0: r6(z0), zP: r6(zP), read };
+}
+/** 箱で直に回した 1 周 —— 走行の前に固定した 31 本(主)と、前に見た 9 本を足した 40 本(並べる)。Σ″ と Σ′_当たりの両方 */
+export function cycle31(rec) {
+  const pred = rec.pred.mirror.cyc, get = (id) => rec.rows.find((q) => q.id === id) || null;
+  const set = (form, which) => { const nH = get(`Y3-${form}-hitCorr`), nT = get(`Y3-${form}-Tratio`); if (!nH) return null;
+    let h = nH.perSeed.slice(), t = nT.perSeed.slice(), seeds = nH.seeds.slice();
+    if (which === 'all40') { const oH = get(`Y-${form}-hitCorr`), oT = get(`Y-${form}-Tratio`); h = oH.perSeed.concat(h); t = oT.perSeed.concat(t); seeds = oH.seeds.concat(seeds); }
+    const tm = t.reduce((a, b) => a + b, 0) / t.length, S2 = ms(h.map((v, i) => v + DECL.sigmaFactor * Math.log(t[i] / tm))), S1 = ms(h);
+    return { form, which, n: h.length, sigma2: S2.m, se2: S2.se, sd2: S2.sd, hit: S1.m, seHit: S1.se, sdHit: S1.sd, seeds }; };
+  const rows = [], diffs = [];
+  for (const which of ['new31', 'all40']) {
+    const a = set('mirror', which), b = set('constSigma', which), c = which === 'new31' ? set('hardSphere', which) : null;
+    rows.push(a, b); if (c) rows.push(c);
+    for (const [est, k, e] of [['sigma2', 'sigma2', 'se2'], ['hit', 'hit', 'seHit']]) { const d = a[k] - b[k], sg = Math.sqrt(a[e] ** 2 + b[e] ** 2);
+      diffs.push(Object.assign({ which, est, diff: r9(d), sigma: r9(sg), pred }, judge31(d, sg, pred))); }
+  }
+  const hs = rows.find((r) => r && r.form === 'hardSphere');
+  return { rows: rows.filter(Boolean).map((r) => { const o = Object.assign({}, r); delete o.seeds; return o; }), diffs, hardSphere: hs ? 'あり' : (rec.cyclePlan ? rec.cyclePlan.hardSphere : '記録なし'), primary: diffs.find((d) => d.which === 'new31' && d.est === 'sigma2') };
+}
 /** 記録の行の平均の表(数え直さない —— 種の平均 ± 種の標準偏差 ÷ √本数) */
 export function recTable(rec, ids) { return ids.map((id) => { const r = findRow(rec, id); return { id, form: r.form, gas: r.gas, qty: r.qty, value: r.value, width: r.width ?? null, nSeeds: r.perSeed ? r.perSeed.length : null, flags: r.flags, note: r.note ?? null }; }); }
 export const IDS = Object.freeze({
@@ -194,6 +218,7 @@ export function tablesRec(rec, pred) {
       old: ms(o.perSeed).m, oldSe: ms(o.perSeed).se, newMinusOld: r9(dd), zNewOld: r6(dd / sdd), oldFlags: o.flags }; }
   J.first = firstOrder(rec);
   J.cycle = cycleBox(rec);
+  J.cycle31 = cycle31(rec);
   J.rec = Object.fromEntries(Object.entries(IDS).map(([k, ids]) => [k, recTable(rec, ids)]));
   delete J.pred;
   return J;
@@ -209,6 +234,6 @@ export function gatesOf(J) {
   return {
     zeroMirror: J.zero.mirror.ok, zeroForce: J.zero.force.ok, zeroForceOld: J.zero.forceOld.ok, zeroThin: J.zero.mirrorThin216.ok, zeroN125: J.zero.mirrorN125.ok,
     recShape: J.shape.ok, bMouth: J.bMouth.ok,
-    finite: [J.first.mirror.delta1, J.first.force.delta1, ...J.squeeze.map((s) => s.box), ...J.cycle.diffs.map((d) => d.diff)].every(Number.isFinite),
+    finite: [J.first.mirror.delta1, J.first.force.delta1, ...J.squeeze.map((s) => s.box), ...J.cycle.diffs.map((d) => d.diff), ...J.cycle31.diffs.map((d) => d.diff)].every(Number.isFinite),
   };
 }
