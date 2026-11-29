@@ -3811,6 +3811,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/parah2-361g.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第361便g: 零試験 3(回転の定数と準位の重み・パラ–パラの組は曲線 1 本で重み 1/16・パラ–パラの曲線 = 向きで均した形)/パラ–パラの組の押しの外れ 形 2 つ × 50・80・100 K/採る数との差・採らない読みと並べる読みとの差/記録の B-pp の行との照らし合わせ(50・100 K は門)' }),
   // ==== 第361便g の塊(ここまで)====
+  // ==== 第361便h の塊(ここから)====
+  // ---- 第361便h(統括の検証項目 R547): **論文 2 の背景の大きさの範囲の 6 組の共通部分の、k₂/Q の候補の表に、イオの潮の種類(公転の周期の潮)と周期(42.5 時間 —— 別の読み 1.769138 日は並べる列)を入れた版**
+  //   (段 kqio-361h —— 正本 tests/out/kqio-361h.json・lib tests/lib-w361h-kqio.mjs —— 〔第360便d〕の lib を呼ぶ。入力は〔第360便d〕の正本 1 本)。
+  //   **診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。正本は第338便c の settleRun で書く。仮の値の lib は閉包に入る(正本の最上位に provisional の印)。
+  S('kqio-361h', 'node tests/exp-w361h-kqio.mjs', ['tests/out/kqio-361h.json'], 1, { secSource: 'w361h-branch', node: true,
+    after: ['kqbody-360d'],   // 入力の正本(〔第360便d〕 —— 零試験 z1)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力は〔第360便d〕の正本 1 本)—— 全部を走らせても 1 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/kqio-361h.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第361便h: 零試験 6(周期の照らしの書き写し・列 5 の両端・周期の比・イオを外した列)/イオの周期の照らし 5 筋書き × 2 値/列 6 × 筋書き 5 の割り当てと端/後から足した列(イオの値の X の端・記号の条件)' }),
+  // ==== 第361便h の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
