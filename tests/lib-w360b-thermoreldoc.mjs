@@ -177,7 +177,7 @@ export function table6j(J, R) {
     `| 2 つの部屋の T_kin の比 | ${f3(v('R-forceOld-rTkin').value)}(当て直す前の数の組での記録) | ${f3(v('R-mirror-rTkin').value)} | 「T_kin が等しい」1 |`].join('\n');
 }
 
-export const HEAD = '〔第360便b — 論文 5 の気体の圧力: 熱力学の関係と、熱の補足を数えた箱の記録 —— 主の候補(力の形・冪 12)の箱と、並べる列(鏡の形 —— 指数 0・冪 1/3)の外れの大きさ: 原仮定者の文(2026-11-27)・原仮定者の文(2026-11-28)・原仮定者の回答(2026-11-27)・原仮定者の回答(2026-11-28)・原仮定者の回答(2026-11-29)・統括の検証項目 R536(**診断と文書だけ —— アプリ(beta/index.html・index.html)・エンジン・内蔵の本・既存の lib と正本と節は変えていない・physics の鍵は足していない**・器 `tests/exp-w360b-thermorel.mjs`(版 w360b-thermorel-1)・lib `tests/lib-w360b-thermorel.mjs`(版 w360b-thermorel-lib-1)・文書の lib `tests/lib-w360b-thermoreldoc.mjs`・正本 `tests/out/thermorel-360b.json`・段 `thermorel-360b`・探索の走行の記録 `tests/data-w360b-gasboxrec.json`)〕';
+export const HEAD = '〔第360便b — 論文 5 の気体の圧力: 熱力学の関係と、熱の補足を数えた箱の記録 —— 主の候補(力の形・冪 12)の箱と、並べる列(鏡の形 —— 指数 0・冪 1/3)の外れの大きさ: 原仮定者の文(2026-11-27)・原仮定者の文(2026-11-28)・原仮定者の回答(2026-11-27)・原仮定者の回答(2026-11-28)・原仮定者の回答(2026-11-29)・統括の検証項目 R536(**診断と文書だけ —— アプリ(beta と root の html)・エンジン・内蔵の本・既存の lib と正本と節は変えていない・physics の鍵は足していない**・器 `tests/exp-w360b-thermorel.mjs`(版 w360b-thermorel-1)・lib `tests/lib-w360b-thermorel.mjs`(版 w360b-thermorel-lib-1)・文書の lib `tests/lib-w360b-thermoreldoc.mjs`・正本 `tests/out/thermorel-360b.json`・段 `thermorel-360b`・探索の走行の記録 `tests/data-w360b-gasboxrec.json`)〕';
 export const REC_NOTE = '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)';
 /** 節の本文(見出しの次の行から —— 文書に置く形。検査は表と数の文を 1 つずつ逐語で見る) */
 export function sectionBody(J, R) {

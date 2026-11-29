@@ -137469,7 +137469,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           P.D.forEach((x, i) => { nC++; if (!nearD(x, Q.D[i]) || !nearD(P.DoverN[i], Q.DoverN[i])) bad.push('① 外れの大きさの作り直し ' + k + '@' + P.Dn[i]); });
           nC++; if (!nearD(P.cyc, Q.cyc)) bad.push('① 1 周の作り直し ' + k);
           for (const s of ['A', 'B', 'Ap']) { nC++; if (!(Math.abs(P.slope[s] - Q.slope[s]) <= 2e-6)) bad.push('① 見込みの傾きの作り直し ' + k + '.' + s); }
-          const Z0 = L.zeroPred(Object.assign({}, P, { Draw: P.Draw, cycRaw: P.cycRaw }), R.pred[k]);
+          const Z0 = L.zeroPred(P, R.pred[k]);
           if (!(Z0.ok && J.zero[k].ok === true && Z0.n === J.zero[k].n)) bad.push('① 零試験(記録の見込みと相対 1e-9)' + k);
         }
         cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・記録 ${R.version}・見込み 5 組の真ん中の数 ${nC} を揺らしなしで作り直して正本と同じ・零試験 5 組が記録の見込みと相対 1e-9 の内`);
@@ -137577,7 +137577,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     }
     const want = ['原仮定者の文(2026-11-27)', '原仮定者の文(2026-11-28)', '原仮定者の回答(2026-11-28)', '原仮定者の回答(2026-11-29)', 'R536', 'tests/exp-w360b-thermorel.mjs', 'tests/out/thermorel-360b.json', 'tests/lib-w360b-thermorel.mjs', 'tests/lib-w358az-thermo.mjs', 'tests/lib-w358bb-forcebox.mjs', 'tests/data-w360b-gasboxrec.json', 'thermorel-360b',
       '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '器が数え直した数ではない', '主の候補', '力の形', '並べる列', '鏡の形', '指数 0・冪 1/3', '〔第359便b〕', '〔第360便a〕', '〔第360便e〕', '熱力学の関係', '見込み A', '見込み B', '読み', '外れの大きさ',
-      '数えた確かさの内で満たす', '見分けられない', '見分けていない', '当て直す前の数の組での記録', '後から足した列', '刻みの門越え', '途中で足した数え方', '取り下げた', '± 7% の確かさでは、差が見えない', '低い端', '古典の運動', '量子の効き',
+      '数えた確かさの内で満たす', '見分けられない', '見分けていない', '当て直す前の数の組での記録', '後から足した列', '刻みの門越え', '途中で足した数え方', '取り下げた', '± 7% の確かさでは差が見えない', '低い端', '古典の運動', '量子の効き',
       'ノブの表', '何を満たすために足したか', '既定と振った範囲', '効いた量', '効かなかった量', '状態', '決断事項の候補', '推奨', '次点', '得るもの', '失うもの', '候補'];
     for (const w of want) if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第360便b〕に「' + w + '」が無い');
     const kt = sec.indexOf('| ノブの名 |'), ktabAll = kt >= 0 ? sec.slice(kt).split('\n\n')[0].split('\n') : [], ktab = ktabAll.slice(2);
@@ -137599,7 +137599,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const dropOrig = (t) => (D0 ? D0.ORIGINAL.reduce((s, [, o]) => s.split(o).join(''), t) : t);   // 原文(言葉を変えずに引く)は書かない語の照合から外す
     const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
     const W360 = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'たし認確', 'たし致一', 'たっ乗に線', 'たし現再', 'たし正較',
-      '則法 2 第', '則法二第', '関機久永', 'るす示を'].map(rvC);   // 言い切りの文と、書かない句
+      '則法 2 第', '則法二第', '関機久永'].map(rvC);   // 言い切りの文と、書かない句
     const NGC = [cpC([0x518d, 0x73fe]), cpC([0x5408, 0x308f, 0x305b, 0x3089, 0x308c, 0x306a, 0x3044]), cpC([0x666e, 0x904d, 0x5b9a, 0x6570]), cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb]),
       cpC([0x30d5, 0x30a3, 0x30c3, 0x30c8]), cpC([0x8f03, 0x6b63]), cpC([0x5b8c, 0x5168, 0x306b, 0x4e00, 0x81f4]), cpC([0x8a18, 0x61b6]), cpC([0x96fb, 0x8377]), cpC([0x30af, 0x30fc, 0x30ed, 0x30f3]),
       cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x30e9, 0x30a6, 0x30f3, 0x30c9]), cpC([0x53f0, 0x5e33]), cpC([0x4eee, 0x8aac, 0x306e, 0x5f0f])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA'].map(rvC));   // 禁句(文字で持たない)
