@@ -6155,3 +6155,9 @@ SYSTEM_PROMPT の規則 13(逐語):
 - **何をしたか**: 第359便から後の標準の形の器 8 本(`tests/exp-w359a-gasline.mjs`・`exp-w359b-gasrule.mjs`・`exp-w359c-gyroadopt.mjs`・`exp-w359c-p3tables.mjs`・`exp-w359e-pcols.mjs`・`exp-w360b-thermorel.mjs`・`exp-w360d-kqbody.mjs`・`exp-w361c-r96box.mjs`)に、門の行の直後の 1 行「不安定(`settleRun` の unstable)が正なら process.exitCode = 1」を足した(門の行は置き換えていない)。不安定の数を finish に渡す器 3 本は、lib の門 settle で 1 が立つので直していない。`exp-w359d-disksum.mjs` は、型を決めて不安定の葉を持つ段なので直していない。8 つの段の正本は来歴が変わる —— 作り直しは統合の後の鎖。
 - **AI が読むときの要点**: 模型・観測レコードの形・アプリの動きは変わらない。単独の起動の終了コードが、全体の検査の「不安定 0」とそろう。
 - QA `lint.exitUnstable361f`(`tests/exp-w359*.mjs`・`tests/exp-w36*.mjs` の全部が、一覧の型どおりに、正本を書いた後に不安定の終了コードを立てる —— 変異の自己試験 2)・`docs.unstablefix361f`(PHYSICS〔第361便f〕・本節・post-merge の塊・書かない語 —— 変異の自己試験 2)。lib `tests/lib-w361f-unstablefix.mjs`(純関数)。
+
+## 438. 第361便g —— 論文 5 の気体の圧力: パラ水素の押しの外れ(50・80・100 K)—— 採る数と、パラ–パラの組の数(R546)
+- 正本 `tests/out/parah2-361g.json`(器 `tests/exp-w361g-parah2.mjs`・lib `tests/lib-w361g-parah2.mjs`・文書の lib `tests/lib-w361g-parah2doc.mjs`・段 parah2-361g)。診断だけ —— SYSTEM_PROMPT には載せない。
+- 数は、パラ水素の押しの外れの、採る数(原仮定者の回答(2026-11-29))と、回転の準位を持つ道のパラ–パラの組の数(形 2 つ —— どれも候補)との差だけ。パラ–パラの組は、通常の水素の当て(298.15 K と 98.15 K の 2 点)から出た数で、パラ水素には当てていない(当ての数は 〔第361便b〕 のまま)。線は引かない(見る所 —— 当てに使っていない・行ごとの幅は、与えられていない)。
+- 50 K と 100 K の数は、通常の水素の表の探索の走行の記録(`tests/data-w361b-r96h2rec.json`)の B-pp の行と同じ(門 —— 相対 ≤ 1e-9)。80 K は新しく数えた数。統括の検証項目 R546。
+- QA `behavior.parah2361g`(零試験 3 を作り直して全部真・表と差を正本の数から作り直して同じ・呼ぶだけ —— html を読まない)・`docs.parah2361g`(正本の門・節の全文が PHYSICS〔第361便g〕に逐語・表 6p が PAPER_PLAN の ㉔ に逐語・書かない語)。
