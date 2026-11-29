@@ -2074,6 +2074,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.kqbody360d docs.kqbody360d"
 #   (behavior.softgasq360e —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.softgasq360e —— 正本の門・原文と節の全文が PHYSICS〔第360便e〕に・表 6k が PAPER_PLAN に逐語)と、新しい段 softgasq-360e
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.softgasq360e docs.softgasq360e"
 # ==== 第360便e の塊(ここまで)====
+# ==== 第361便a の塊(ここから)====
+# 第361便a(統括の検証項目 R540 —— html は変えない: 論文 5 の気体の圧力・新しい主の候補〔押し返し 9 乗 + 引き合い 6 乗〕のヘリウムの表を標準の形の器 1 本に): 枝 a の新設 2 本
+#   (behavior.r96he361a —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.r96he361a —— 正本の門・原文と節の全文が PHYSICS〔第361便a〕に・表 6l が PAPER_PLAN に逐語)と、新しい段 r96he-361a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96he361a docs.r96he361a"
+# ==== 第361便a の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)

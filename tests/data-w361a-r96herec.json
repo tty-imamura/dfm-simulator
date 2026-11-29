@@ -22,7 +22,7 @@
    "K": null,
    "value": 2.6327137380826313,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -46,7 +46,7 @@
    "K": null,
    "value": 2.3416516922346493,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -70,7 +70,7 @@
    "K": 293.153,
    "value": -2.3197896936721918e-08,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -93,7 +93,7 @@
    "K": 23.2,
    "value": -3.069494631813678e-07,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -116,7 +116,7 @@
    "K": null,
    "value": 3,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -139,7 +139,7 @@
    "K": null,
    "value": -8.975025346182772e-05,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -163,7 +163,7 @@
    "K": 5,
    "value": -70.04716643132518,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -188,7 +188,7 @@
    "K": 5,
    "value": -373.5784752947471,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -213,7 +213,7 @@
    "K": 5,
    "value": -154.87229576156506,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -238,7 +238,7 @@
    "K": 10,
    "value": -24.85535960329741,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -263,7 +263,7 @@
    "K": 10,
    "value": -39.67239564197897,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -288,7 +288,7 @@
    "K": 10,
    "value": -49.83726543666882,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -313,7 +313,7 @@
    "K": 15,
    "value": -10.110159368101444,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -338,7 +338,7 @@
    "K": 15,
    "value": -13.171572653970879,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -363,7 +363,7 @@
    "K": 15,
    "value": -23.477827224449854,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -388,7 +388,7 @@
    "K": 20,
    "value": -2.9110239996365435,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -413,7 +413,7 @@
    "K": 20,
    "value": -3.969935261021878,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -438,7 +438,7 @@
    "K": 20,
    "value": -11.715808506854916,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -463,7 +463,7 @@
    "K": 23,
    "value": -0.1567593705627362,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -488,7 +488,7 @@
    "K": 23,
    "value": -0.7977776607862082,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -513,7 +513,7 @@
    "K": 23,
    "value": -7.3898113477282426,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -538,7 +538,7 @@
    "K": 24,
    "value": 0.5991255270793033,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -563,7 +563,7 @@
    "K": 24,
    "value": 0.04808266859209857,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -588,7 +588,7 @@
    "K": 24,
    "value": -6.218401688113011,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -613,7 +613,7 @@
    "K": 50,
    "value": 9.028568530194859,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -638,7 +638,7 @@
    "K": 50,
    "value": 8.98382020304512,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -663,7 +663,7 @@
    "K": 50,
    "value": 6.46503139172477,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -688,7 +688,7 @@
    "K": 100,
    "value": 11.86567605792079,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -713,7 +713,7 @@
    "K": 100,
    "value": 11.86070952316194,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -738,7 +738,7 @@
    "K": 100,
    "value": 10.792550226720742,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -763,7 +763,7 @@
    "K": 200,
    "value": 12.225530810875666,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -788,7 +788,7 @@
    "K": 200,
    "value": 12.22465820620583,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -813,7 +813,7 @@
    "K": 200,
    "value": 11.761536944079854,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -838,7 +838,7 @@
    "K": 300,
    "value": 11.833252527329023,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -863,7 +863,7 @@
    "K": 300,
    "value": 11.833016624817523,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -888,7 +888,7 @@
    "K": 300,
    "value": 11.546429656438587,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -913,7 +913,7 @@
    "K": 400,
    "value": 11.40177853918733,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -938,7 +938,7 @@
    "K": 400,
    "value": 11.401783961171898,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -963,7 +963,7 @@
    "K": 400,
    "value": 11.197249646447558,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -988,7 +988,7 @@
    "K": 500,
    "value": 11.00973342987396,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1013,7 +1013,7 @@
    "K": 500,
    "value": 11.009835997461652,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1038,7 +1038,7 @@
    "K": 500,
    "value": 10.852138855165078,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1063,7 +1063,7 @@
    "K": 100,
    "value": 9.556148252997417,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1087,7 +1087,7 @@
    "K": 100,
    "value": 1.3753697933236912,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1111,7 +1111,7 @@
    "K": 200,
    "value": 15.26112346787685,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1135,7 +1135,7 @@
    "K": 200,
    "value": 1.382631236574799,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1159,7 +1159,7 @@
    "K": 300,
    "value": 20.118321392080176,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1183,7 +1183,7 @@
    "K": 300,
    "value": 1.3863642428722427,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1207,7 +1207,7 @@
    "K": 400,
    "value": 24.50234617711126,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1231,7 +1231,7 @@
    "K": 400,
    "value": 1.388783648954283,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1255,7 +1255,7 @@
    "K": 500,
    "value": 28.567758744273966,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1279,7 +1279,7 @@
    "K": 500,
    "value": 1.3905239286610827,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1308,7 +1308,7 @@
    ],
    "value": 0.6802674886257386,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "r6",
     "nu": 9,
@@ -1331,7 +1331,7 @@
    "K": null,
    "value": 1.9628217434309714,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1355,7 +1355,7 @@
    "K": null,
    "value": 1.8586537927873161,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1379,7 +1379,7 @@
    "K": 293.153,
    "value": -1.06123815513115e-07,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1402,7 +1402,7 @@
    "K": 23.2,
    "value": -1.4100379421945644e-06,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1425,7 +1425,7 @@
    "K": null,
    "value": 3,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1448,7 +1448,7 @@
    "K": null,
    "value": -4.072939813256068e-05,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bi-r6.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1472,7 +1472,7 @@
    "K": 5,
    "value": -66.60238658390172,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1497,7 +1497,7 @@
    "K": 5,
    "value": -641.9812530007349,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1522,7 +1522,7 @@
    "K": 5,
    "value": -166.72261025184343,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1547,7 +1547,7 @@
    "K": 10,
    "value": -23.767719472700993,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1572,7 +1572,7 @@
    "K": 10,
    "value": -49.08333986206492,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1597,7 +1597,7 @@
    "K": 10,
    "value": -51.947910214253696,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1622,7 +1622,7 @@
    "K": 15,
    "value": -9.705573806897457,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1647,7 +1647,7 @@
    "K": 15,
    "value": -14.762189224091005,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1672,7 +1672,7 @@
    "K": 15,
    "value": -24.587942889607138,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1697,7 +1697,7 @@
    "K": 20,
    "value": -2.802981717168142,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1722,7 +1722,7 @@
    "K": 20,
    "value": -4.522849701342982,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1747,7 +1747,7 @@
    "K": 20,
    "value": -12.54559788308031,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1772,7 +1772,7 @@
    "K": 23,
    "value": -0.15117501589185653,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1797,7 +1797,7 @@
    "K": 23,
    "value": -1.1854541377319714,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1822,7 +1822,7 @@
    "K": 23,
    "value": -8.136427916609698,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1847,7 +1847,7 @@
    "K": 23.2,
    "value": -1.409888078035097e-06,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1872,7 +1872,7 @@
    "K": 23.2,
    "value": -1.002501412549575,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1897,7 +1897,7 @@
    "K": 23.2,
    "value": -7.888502368139415,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1922,7 +1922,7 @@
    "K": 24,
    "value": 0.5780536649894574,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1947,7 +1947,7 @@
    "K": 24,
    "value": -0.30941401205604885,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1972,7 +1972,7 @@
    "K": 24,
    "value": -6.9438180488374055,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -1997,7 +1997,7 @@
    "K": 50,
    "value": 8.789338158371638,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2022,7 +2022,7 @@
    "K": 50,
    "value": 8.718939416230764,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2047,7 +2047,7 @@
    "K": 50,
    "value": 5.9787836698937475,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2072,7 +2072,7 @@
    "K": 100,
    "value": 11.66320288355357,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2097,7 +2097,7 @@
    "K": 100,
    "value": 11.655631012322043,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2122,7 +2122,7 @@
    "K": 100,
    "value": 10.487647761244848,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2147,7 +2147,7 @@
    "K": 200,
    "value": 12.14722963792674,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2172,7 +2172,7 @@
    "K": 200,
    "value": 12.146077220454693,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2197,7 +2197,7 @@
    "K": 200,
    "value": 11.637815895488803,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2222,7 +2222,7 @@
    "K": 300,
    "value": 11.838055336263444,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2247,7 +2247,7 @@
    "K": 300,
    "value": 11.83774726370826,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2272,7 +2272,7 @@
    "K": 300,
    "value": 11.522412894580325,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2297,7 +2297,7 @@
    "K": 400,
    "value": 11.464463065430667,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2322,7 +2322,7 @@
    "K": 400,
    "value": 11.464443306039813,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2347,7 +2347,7 @@
    "K": 400,
    "value": 11.23892297985817,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2372,7 +2372,7 @@
    "K": 500,
    "value": 11.115385639936612,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2397,7 +2397,7 @@
    "K": 500,
    "value": 11.115478376064996,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2422,7 +2422,7 @@
    "K": 500,
    "value": 10.941296139561917,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2447,7 +2447,7 @@
    "K": 100,
    "value": 9.615145929525047,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2471,7 +2471,7 @@
    "K": 100,
    "value": 1.3641370634757901,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2495,7 +2495,7 @@
    "K": 200,
    "value": 15.215075678135513,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2519,7 +2519,7 @@
    "K": 200,
    "value": 1.3707938893485698,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2543,7 +2543,7 @@
    "K": 300,
    "value": 19.942442848788005,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2567,7 +2567,7 @@
    "K": 300,
    "value": 1.374237563481335,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2591,7 +2591,7 @@
    "K": 400,
    "value": 24.185425678666576,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2615,7 +2615,7 @@
    "K": 400,
    "value": 1.3764688031111487,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2639,7 +2639,7 @@
    "K": 500,
    "value": 28.103451343694882,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2663,7 +2663,7 @@
    "K": 500,
    "value": 1.3780702234872784,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2692,7 +2692,7 @@
    ],
    "value": 0.666282483681497,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "r6",
     "nu": 10,
@@ -2715,7 +2715,7 @@
    "K": null,
    "value": 1.5212599934272115,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2739,7 +2739,7 @@
    "K": null,
    "value": 1.5753737958324527,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2763,7 +2763,7 @@
    "K": 293.153,
    "value": -3.616891159907709e-07,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2786,7 +2786,7 @@
    "K": 23.2,
    "value": -5.100048541426586e-06,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2809,7 +2809,7 @@
    "K": null,
    "value": 2,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2832,7 +2832,7 @@
    "K": null,
    "value": -9.906448603966188e-06,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bi-r6.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2856,7 +2856,7 @@
    "K": 5,
    "value": -63.78248890836126,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2881,7 +2881,7 @@
    "K": 5,
    "value": -1088.4422874917987,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2906,7 +2906,7 @@
    "K": 5,
    "value": -180.34668457237282,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2931,7 +2931,7 @@
    "K": 10,
    "value": -22.87521259442195,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2956,7 +2956,7 @@
    "K": 10,
    "value": -63.755009622846856,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -2981,7 +2981,7 @@
    "K": 10,
    "value": -54.27818246262615,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3006,7 +3006,7 @@
    "K": 15,
    "value": -9.37256409413186,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3031,7 +3031,7 @@
    "K": 15,
    "value": -17.29353214333596,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3056,7 +3056,7 @@
    "K": 15,
    "value": -25.76056336824033,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3081,7 +3081,7 @@
    "K": 20,
    "value": -2.7138103708888597,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3106,7 +3106,7 @@
    "K": 20,
    "value": -5.369636109758392,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3131,7 +3131,7 @@
    "K": 20,
    "value": -13.385043189734638,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3156,7 +3156,7 @@
    "K": 23,
    "value": -0.1465617933422151,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3181,7 +3181,7 @@
    "K": 23,
    "value": -1.7351740978830652,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3206,7 +3206,7 @@
    "K": 23,
    "value": -8.87608342312426,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3231,7 +3231,7 @@
    "K": 23.2,
    "value": -5.099898237273294e-06,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3256,7 +3256,7 @@
    "K": 23.2,
    "value": -1.539340372972408,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3281,7 +3281,7 @@
    "K": 23.2,
    "value": -8.622831008901848,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3306,7 +3306,7 @@
    "K": 24,
    "value": 0.5606247483829436,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3331,7 +3331,7 @@
    "K": 24,
    "value": -0.8005078216906839,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3356,7 +3356,7 @@
    "K": 24,
    "value": -7.658090870284915,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3381,7 +3381,7 @@
    "K": 50,
    "value": 8.589634153091605,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3406,7 +3406,7 @@
    "K": 50,
    "value": 8.483390610670789,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3431,7 +3431,7 @@
    "K": 50,
    "value": 5.533849381851122,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3456,7 +3456,7 @@
    "K": 100,
    "value": 11.492389789375386,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3481,7 +3481,7 @@
    "K": 100,
    "value": 11.481146332903698,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3506,7 +3506,7 @@
    "K": 100,
    "value": 10.214443662194581,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3531,7 +3531,7 @@
    "K": 200,
    "value": 12.080407563652642,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3556,7 +3556,7 @@
    "K": 200,
    "value": 12.078847333468902,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3581,7 +3581,7 @@
    "K": 200,
    "value": 11.525273050108208,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3606,7 +3606,7 @@
    "K": 300,
    "value": 11.842241762798551,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3631,7 +3631,7 @@
    "K": 300,
    "value": 11.841821513720527,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3656,7 +3656,7 @@
    "K": 300,
    "value": 11.497479463638802,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3681,7 +3681,7 @@
    "K": 400,
    "value": 11.518759086831702,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3706,7 +3706,7 @@
    "K": 400,
    "value": 11.51869575829532,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3731,7 +3731,7 @@
    "K": 400,
    "value": 11.271935685023937,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3756,7 +3756,7 @@
    "K": 500,
    "value": 11.207266225690079,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3781,7 +3781,7 @@
    "K": 500,
    "value": 11.207338744654349,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3806,7 +3806,7 @@
    "K": 500,
    "value": 11.016437271165444,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3831,7 +3831,7 @@
    "K": 100,
    "value": 9.670023815367596,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3855,7 +3855,7 @@
    "K": 100,
    "value": 1.3544005110830906,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3879,7 +3879,7 @@
    "K": 200,
    "value": 15.183693062189027,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3903,7 +3903,7 @@
    "K": 200,
    "value": 1.3603885831914484,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3927,7 +3927,7 @@
    "K": 300,
    "value": 19.804105139708252,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3951,7 +3951,7 @@
    "K": 300,
    "value": 1.3635160684356868,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3975,7 +3975,7 @@
    "K": 400,
    "value": 23.930989436728808,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -3999,7 +3999,7 @@
    "K": 400,
    "value": 1.3655454453175846,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -4023,7 +4023,7 @@
    "K": 500,
    "value": 27.727869971980937,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -4047,7 +4047,7 @@
    "K": 500,
    "value": 1.367000421400968,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -4076,7 +4076,7 @@
    ],
    "value": 0.6544058118293355,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "r6",
     "nu": 11,
@@ -4099,7 +4099,7 @@
    "K": null,
    "value": 1.2041688447773553,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4123,7 +4123,7 @@
    "K": null,
    "value": 1.3912187865916055,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4147,7 +4147,7 @@
    "K": 293.153,
    "value": -1.80239290159534e-08,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4170,7 +4170,7 @@
    "K": 23.2,
    "value": -2.5297416363306796e-07,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4193,7 +4193,7 @@
    "K": null,
    "value": 0,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bi-r6.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4216,7 +4216,7 @@
    "K": null,
    "value": -1.7128439673415105e-10,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bi-r6.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4240,7 +4240,7 @@
    "K": 5,
    "value": -61.452378213282486,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4265,7 +4265,7 @@
    "K": 5,
    "value": -1797.2865178349773,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4290,7 +4290,7 @@
    "K": 5,
    "value": -195.73233997014052,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4315,7 +4315,7 @@
    "K": 10,
    "value": -22.134988546588872,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4340,7 +4340,7 @@
    "K": 10,
    "value": -85.20578938099958,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4365,7 +4365,7 @@
    "K": 10,
    "value": -56.78380474257639,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4390,7 +4390,7 @@
    "K": 15,
    "value": -9.095440829337948,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4415,7 +4415,7 @@
    "K": 15,
    "value": -20.977534129851453,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4440,7 +4440,7 @@
    "K": 15,
    "value": -26.97762107500688,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4465,7 +4465,7 @@
    "K": 20,
    "value": -2.6393894947105565,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4490,7 +4490,7 @@
    "K": 20,
    "value": -6.5731980354838235,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4515,7 +4515,7 @@
    "K": 20,
    "value": -14.228098631365265,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4540,7 +4540,7 @@
    "K": 23,
    "value": -0.14269847808318156,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4565,7 +4565,7 @@
    "K": 23,
    "value": -2.485093328871473,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4590,7 +4590,7 @@
    "K": 23,
    "value": -9.6068691118981,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4615,7 +4615,7 @@
    "K": 23.2,
    "value": -2.528234853532901e-07,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4640,7 +4640,7 @@
    "K": 23.2,
    "value": -2.2691654245613297,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4665,7 +4665,7 @@
    "K": 23.2,
    "value": -9.347632809433726,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4690,7 +4690,7 @@
    "K": 24,
    "value": 0.5460601746141361,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4715,7 +4715,7 @@
    "K": 24,
    "value": -1.4584987505391342,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4740,7 +4740,7 @@
    "K": 24,
    "value": -8.36038078471615,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4765,7 +4765,7 @@
    "K": 50,
    "value": 8.421194257314891,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4790,7 +4790,7 @@
    "K": 50,
    "value": 8.266527547334555,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4815,7 +4815,7 @@
    "K": 50,
    "value": 5.1227067826319965,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4840,7 +4840,7 @@
    "K": 100,
    "value": 11.346958219676525,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4865,7 +4865,7 @@
    "K": 100,
    "value": 11.330716742134895,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4890,7 +4890,7 @@
    "K": 100,
    "value": 9.967017745729217,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4915,7 +4915,7 @@
    "K": 200,
    "value": 12.022960480004768,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4940,7 +4940,7 @@
    "K": 200,
    "value": 12.02083440843364,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4965,7 +4965,7 @@
    "K": 200,
    "value": 11.421991691357928,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -4990,7 +4990,7 @@
    "K": 300,
    "value": 11.845936454955515,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5015,7 +5015,7 @@
    "K": 300,
    "value": 11.845356056048878,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5040,7 +5040,7 @@
    "K": 300,
    "value": 11.471886541117087,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5065,7 +5065,7 @@
    "K": 400,
    "value": 11.566085291370051,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5090,7 +5090,7 @@
    "K": 400,
    "value": 11.565957195295207,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5115,7 +5115,7 @@
    "K": 400,
    "value": 11.297811046042062,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5140,7 +5140,7 @@
    "K": 500,
    "value": 11.287603982063812,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5165,7 +5165,7 @@
    "K": 500,
    "value": 11.28764481164826,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5190,7 +5190,7 @@
    "K": 500,
    "value": 11.079878356770374,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5215,7 +5215,7 @@
    "K": 100,
    "value": 9.720649211367837,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5239,7 +5239,7 @@
    "K": 100,
    "value": 1.3459196247727143,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5263,7 +5263,7 @@
    "K": 200,
    "value": 15.162481117185715,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5287,7 +5287,7 @@
    "K": 200,
    "value": 1.3512165685359685,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5311,7 +5311,7 @@
    "K": 300,
    "value": 19.693578663042857,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5335,7 +5335,7 @@
    "K": 300,
    "value": 1.354021054197103,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5359,7 +5359,7 @@
    "K": 400,
    "value": 23.723603791570163,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5383,7 +5383,7 @@
    "K": 400,
    "value": 1.3558472994487911,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5407,7 +5407,7 @@
    "K": 500,
    "value": 27.419565033766943,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5431,7 +5431,7 @@
    "K": 500,
    "value": 1.357156913578788,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5460,7 +5460,7 @@
    ],
    "value": 0.6442315203470437,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bi-r6.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -5483,7 +5483,7 @@
    "K": null,
    "value": 1.210180171083368,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5507,7 +5507,7 @@
    "K": null,
    "value": 0.2291744523575438,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5531,7 +5531,7 @@
    "K": 293.153,
    "value": -1.5670412700785619e-07,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5554,7 +5554,7 @@
    "K": 23.2,
    "value": -2.479410724810186e-06,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5577,7 +5577,7 @@
    "K": null,
    "value": 2,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5600,7 +5600,7 @@
    "K": null,
    "value": -0.0009093176636009162,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5624,7 +5624,7 @@
    "K": 5,
    "value": -94.554401904467,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5649,7 +5649,7 @@
    "K": 5,
    "value": -99.27402767321462,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5674,7 +5674,7 @@
    "K": 5,
    "value": -125.13077772607721,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5699,7 +5699,7 @@
    "K": 10,
    "value": -31.845670609423006,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5724,7 +5724,7 @@
    "K": 10,
    "value": -32.459403465231325,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5749,7 +5749,7 @@
    "K": 10,
    "value": -43.810476032894485,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5774,7 +5774,7 @@
    "K": 15,
    "value": -12.555129756245865,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5799,7 +5799,7 @@
    "K": 15,
    "value": -12.754740433418354,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5824,7 +5824,7 @@
    "K": 15,
    "value": -19.74012282623695,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5849,7 +5849,7 @@
    "K": 20,
    "value": -3.5352779968476913,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5874,7 +5874,7 @@
    "K": 20,
    "value": -3.626862573505903,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5899,7 +5899,7 @@
    "K": 20,
    "value": -8.596465470701439,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5924,7 +5924,7 @@
    "K": 23,
    "value": -0.18832498557391722,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5949,7 +5949,7 @@
    "K": 23,
    "value": -0.2512544130699127,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5974,7 +5974,7 @@
    "K": 23,
    "value": -4.468663383687477,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -5999,7 +5999,7 @@
    "K": 24,
    "value": 0.7173867149977862,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6024,7 +6024,7 @@
    "K": 24,
    "value": 0.6612363759623352,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6049,7 +6049,7 @@
    "K": 24,
    "value": -3.351234392647139,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6074,7 +6074,7 @@
    "K": 50,
    "value": 10.21842422972295,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6099,7 +6099,7 @@
    "K": 50,
    "value": 10.210497912764955,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6124,7 +6124,7 @@
    "K": 50,
    "value": 8.493135698187835,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6149,7 +6149,7 @@
    "K": 100,
    "value": 12.759238960830556,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6174,7 +6174,7 @@
    "K": 100,
    "value": 12.757824595882425,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6199,7 +6199,7 @@
    "K": 100,
    "value": 11.976746476520981,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6224,7 +6224,7 @@
    "K": 200,
    "value": 12.531034047341663,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6249,7 +6249,7 @@
    "K": 200,
    "value": 12.530536596167327,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6274,7 +6274,7 @@
    "K": 200,
    "value": 12.172494165877799,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6299,7 +6299,7 @@
    "K": 300,
    "value": 11.816042071630223,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6324,7 +6324,7 @@
    "K": 300,
    "value": 11.815892606031229,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6349,7 +6349,7 @@
    "K": 300,
    "value": 11.588518856937608,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6374,7 +6374,7 @@
    "K": 400,
    "value": 11.186501309471627,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6399,7 +6399,7 @@
    "K": 400,
    "value": 11.18652068485113,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6424,7 +6424,7 @@
    "K": 400,
    "value": 11.021659117245296,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6449,7 +6449,7 @@
    "K": 500,
    "value": 10.661307370298777,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6474,7 +6474,7 @@
    "K": 500,
    "value": 10.66139669036879,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6499,7 +6499,7 @@
    "K": 500,
    "value": 10.532883291638505,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6524,7 +6524,7 @@
    "K": 100,
    "value": 9.55327861038504,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6548,7 +6548,7 @@
    "K": 100,
    "value": 1.41487906696718,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6572,7 +6572,7 @@
    "K": 200,
    "value": 15.792368754114003,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6596,7 +6596,7 @@
    "K": 200,
    "value": 1.4142017600953172,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6620,7 +6620,7 @@
    "K": 300,
    "value": 21.182031965882686,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6644,7 +6644,7 @@
    "K": 300,
    "value": 1.4138732912341503,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6668,7 +6668,7 @@
    "K": 400,
    "value": 26.084687830747857,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6692,7 +6692,7 @@
    "K": 400,
    "value": 1.4136893817630947,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6716,7 +6716,7 @@
    "K": 500,
    "value": 30.6544421022502,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6740,7 +6740,7 @@
    "K": 500,
    "value": 1.4135659821095503,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6769,7 +6769,7 @@
    ],
    "value": 0.7244270305239587,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "old",
     "nu": 9,
@@ -6792,7 +6792,7 @@
    "K": null,
    "value": 1.006729905768102,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6816,7 +6816,7 @@
    "K": null,
    "value": 0.20820973757372604,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6840,7 +6840,7 @@
    "K": 293.153,
    "value": 2.77541898796585e-07,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6863,7 +6863,7 @@
    "K": 23.2,
    "value": 5.572017042057089e-07,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6886,7 +6886,7 @@
    "K": null,
    "value": 2,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6909,7 +6909,7 @@
    "K": null,
    "value": -0.0005762070871784315,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6933,7 +6933,7 @@
    "K": 5,
    "value": -88.55087356009243,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6958,7 +6958,7 @@
    "K": 5,
    "value": -95.9886516590108,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -6983,7 +6983,7 @@
    "K": 5,
    "value": -119.9963057498541,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7008,7 +7008,7 @@
    "K": 10,
    "value": -30.045756048709503,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7033,7 +7033,7 @@
    "K": 10,
    "value": -31.05520941161928,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7058,7 +7058,7 @@
    "K": 10,
    "value": -42.60587582625425,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7083,7 +7083,7 @@
    "K": 15,
    "value": -11.906120776066066,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7108,7 +7108,7 @@
    "K": 15,
    "value": -12.240566197884105,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7133,7 +7133,7 @@
    "K": 15,
    "value": -19.528311990016213,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7158,7 +7158,7 @@
    "K": 20,
    "value": -3.3695726755624613,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7183,7 +7183,7 @@
    "K": 20,
    "value": -3.5246338430289677,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7208,7 +7208,7 @@
    "K": 20,
    "value": -8.77575633195236,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7233,7 +7233,7 @@
    "K": 23,
    "value": -0.1858620780174115,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7258,7 +7258,7 @@
    "K": 23,
    "value": -0.29288559981906487,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7283,7 +7283,7 @@
    "K": 23,
    "value": -4.772512407978995,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7308,7 +7308,7 @@
    "K": 24,
    "value": 0.6778266982167723,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7333,7 +7333,7 @@
    "K": 24,
    "value": 0.5822076909909513,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7358,7 +7358,7 @@
    "K": 24,
    "value": -3.6860842144709793,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7383,7 +7383,7 @@
    "K": 50,
    "value": 9.851282695131871,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7408,7 +7408,7 @@
    "K": 50,
    "value": 9.837514393815242,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7433,7 +7433,7 @@
    "K": 50,
    "value": 7.972935190560728,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7458,7 +7458,7 @@
    "K": 100,
    "value": 12.46139851524386,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7483,7 +7483,7 @@
    "K": 100,
    "value": 12.459035953604696,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7508,7 +7508,7 @@
    "K": 100,
    "value": 11.599203516911729,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7533,7 +7533,7 @@
    "K": 200,
    "value": 12.420378078941175,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7558,7 +7558,7 @@
    "K": 200,
    "value": 12.419733704889635,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7583,7 +7583,7 @@
    "K": 200,
    "value": 12.02117955036657,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7608,7 +7608,7 @@
    "K": 300,
    "value": 11.822610968537587,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7633,7 +7633,7 @@
    "K": 300,
    "value": 11.822416153220031,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7658,7 +7658,7 @@
    "K": 300,
    "value": 11.567849233992794,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7683,7 +7683,7 @@
    "K": 400,
    "value": 11.271546378036412,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7708,7 +7708,7 @@
    "K": 400,
    "value": 11.271547632181239,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7733,7 +7733,7 @@
    "K": 400,
    "value": 11.086252139481012,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7758,7 +7758,7 @@
    "K": 500,
    "value": 10.802905252296123,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7783,7 +7783,7 @@
    "K": 500,
    "value": 10.802986317946793,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7808,7 +7808,7 @@
    "K": 500,
    "value": 10.658123449963277,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7833,7 +7833,7 @@
    "K": 100,
    "value": 9.634069505425627,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7857,7 +7857,7 @@
    "K": 100,
    "value": 1.400672935790445,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7881,7 +7881,7 @@
    "K": 200,
    "value": 15.702673115873472,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7905,7 +7905,7 @@
    "K": 200,
    "value": 1.3991467698249835,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7929,7 +7929,7 @@
    "K": 300,
    "value": 20.88260219812584,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7953,7 +7953,7 @@
    "K": 300,
    "value": 1.3984970542124995,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -7977,7 +7977,7 @@
    "K": 400,
    "value": 25.558345476290768,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -8001,7 +8001,7 @@
    "K": 400,
    "value": 1.398140792438042,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -8025,7 +8025,7 @@
    "K": 500,
    "value": 29.89184547954242,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -8049,7 +8049,7 @@
    "K": 500,
    "value": 1.3979088961562454,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -8078,7 +8078,7 @@
    ],
    "value": 0.7035525617059637,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "old",
     "nu": 10,
@@ -8101,7 +8101,7 @@
    "K": null,
    "value": 0.8353401604571596,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8125,7 +8125,7 @@
    "K": null,
    "value": 0.19340908889075573,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8149,7 +8149,7 @@
    "K": 293.153,
    "value": 3.2011442563373294e-07,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8172,7 +8172,7 @@
    "K": 23.2,
    "value": 5.769641919028762e-07,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8195,7 +8195,7 @@
    "K": null,
    "value": 2,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8218,7 +8218,7 @@
    "K": null,
    "value": -0.00035371509385790636,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8242,7 +8242,7 @@
    "K": 5,
    "value": -83.89120319896476,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8267,7 +8267,7 @@
    "K": 5,
    "value": -95.04189296233625,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8292,7 +8292,7 @@
    "K": 5,
    "value": -116.18649652882779,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8317,7 +8317,7 @@
    "K": 10,
    "value": -28.62602444365577,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8342,7 +8342,7 @@
    "K": 10,
    "value": -30.193193201988244,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8367,7 +8367,7 @@
    "K": 10,
    "value": -41.75476535257112,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8392,7 +8392,7 @@
    "K": 15,
    "value": -11.385312581105234,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8417,7 +8417,7 @@
    "K": 15,
    "value": -11.912892402157736,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8442,7 +8442,7 @@
    "K": 15,
    "value": -19.42639311561127,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8467,7 +8467,7 @@
    "K": 20,
    "value": -3.2301948909641607,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8492,7 +8492,7 @@
    "K": 20,
    "value": -3.4771006784337795,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8517,7 +8517,7 @@
    "K": 20,
    "value": -8.968283071736176,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8542,7 +8542,7 @@
    "K": 23,
    "value": -0.17636229765045192,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8567,7 +8567,7 @@
    "K": 23,
    "value": -0.347468515031896,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8592,7 +8592,7 @@
    "K": 23,
    "value": -5.058350812790964,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8617,7 +8617,7 @@
    "K": 24,
    "value": 0.653757599057116,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8642,7 +8642,7 @@
    "K": 24,
    "value": 0.5007046277235663,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8667,7 +8667,7 @@
    "K": 24,
    "value": -3.99505874344526,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8692,7 +8692,7 @@
    "K": 50,
    "value": 9.560028471884484,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8717,7 +8717,7 @@
    "K": 50,
    "value": 9.537614146410831,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8742,7 +8742,7 @@
    "K": 50,
    "value": 7.532309076522466,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8767,7 +8767,7 @@
    "K": 100,
    "value": 12.220474372394113,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8792,7 +8792,7 @@
    "K": 100,
    "value": 12.216698567899636,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8817,7 +8817,7 @@
    "K": 100,
    "value": 11.279819242507696,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8842,7 +8842,7 @@
    "K": 200,
    "value": 12.32939014589127,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8867,7 +8867,7 @@
    "K": 200,
    "value": 12.328524589567888,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8892,7 +8892,7 @@
    "K": 200,
    "value": 11.889909404548735,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8917,7 +8917,7 @@
    "K": 300,
    "value": 11.828101427705322,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8942,7 +8942,7 @@
    "K": 300,
    "value": 11.827835737857546,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8967,7 +8967,7 @@
    "K": 300,
    "value": 11.546273289538897,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -8992,7 +8992,7 @@
    "K": 400,
    "value": 11.342695025923673,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9017,7 +9017,7 @@
    "K": 400,
    "value": 11.34266602768871,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9042,7 +9042,7 @@
    "K": 400,
    "value": 11.137040346126287,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9067,7 +9067,7 @@
    "K": 500,
    "value": 10.921977484467984,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9092,7 +9092,7 @@
    "K": 500,
    "value": 10.922043421142464,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9117,7 +9117,7 @@
    "K": 500,
    "value": 10.760889636808486,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9142,7 +9142,7 @@
    "K": 100,
    "value": 9.708381798523664,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9166,7 +9166,7 @@
    "K": 100,
    "value": 1.3885608815442232,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9190,7 +9190,7 @@
    "K": 200,
    "value": 15.642502137218266,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9214,7 +9214,7 @@
    "K": 200,
    "value": 1.3862387180557851,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9238,7 +9238,7 @@
    "K": 300,
    "value": 20.65769411907405,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9262,7 +9262,7 @@
    "K": 300,
    "value": 1.3852888266726275,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9286,7 +9286,7 @@
    "K": 400,
    "value": 25.156120449948357,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9310,7 +9310,7 @@
    "K": 400,
    "value": 1.3847723042524585,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9334,7 +9334,7 @@
    "K": 500,
    "value": 29.305804699790585,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9358,7 +9358,7 @@
    "K": 500,
    "value": 1.384439974162067,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9387,7 +9387,7 @@
    ],
    "value": 0.686484729147068,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "old",
     "nu": 11,
@@ -9410,7 +9410,7 @@
    "K": null,
    "value": 0.6916701992148127,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9434,7 +9434,7 @@
    "K": null,
    "value": 0.18257096467770964,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(2 つの数を 2 つの的へ)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 2 つの数を 2 つの的へ)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9458,7 +9458,7 @@
    "K": 293.153,
    "value": 2.250615879262341e-05,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9481,7 +9481,7 @@
    "K": 23.2,
    "value": 6.413970212909307e-05,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(的の残り)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 的の残り)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9504,7 +9504,7 @@
    "K": null,
    "value": 1,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の当て(歩の数 —— 始めの数からの)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の solve2(当て —— 歩の数〔始めの数から〕)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9527,7 +9527,7 @@
    "K": null,
    "value": -0.0002022484921480397,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の束縛の状態(偶の l 0 —— 位相の表の R_m で切った u)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の boundG(束縛の状態 —— 偶の l 0・位相の表の R_m で切った u)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9551,7 +9551,7 @@
    "K": 5,
    "value": -80.23924048805996,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9576,7 +9576,7 @@
    "K": 5,
    "value": -96.27544647927911,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9601,7 +9601,7 @@
    "K": 5,
    "value": -113.35234129425044,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9626,7 +9626,7 @@
    "K": 10,
    "value": -27.50216612977817,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9651,7 +9651,7 @@
    "K": 10,
    "value": -29.82242545110834,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9676,7 +9676,7 @@
    "K": 10,
    "value": -41.17013785476901,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9701,7 +9701,7 @@
    "K": 15,
    "value": -10.970538404820761,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9726,7 +9726,7 @@
    "K": 15,
    "value": -11.762642332527264,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9751,7 +9751,7 @@
    "K": 15,
    "value": -19.41071191600556,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9776,7 +9776,7 @@
    "K": 20,
    "value": -3.1188395655615087,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9801,7 +9801,7 @@
    "K": 20,
    "value": -3.4927067250451715,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9826,7 +9826,7 @@
    "K": 20,
    "value": -9.174696071512473,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9851,7 +9851,7 @@
    "K": 23,
    "value": -0.16897476612967724,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9876,7 +9876,7 @@
    "K": 23,
    "value": -0.4290360828945313,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9901,7 +9901,7 @@
    "K": 23,
    "value": -5.334443838710698,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9926,7 +9926,7 @@
    "K": 24,
    "value": 0.6341913815016955,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9951,7 +9951,7 @@
    "K": 24,
    "value": 0.4013148469324201,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -9976,7 +9976,7 @@
    "K": 24,
    "value": -4.288306117954197,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10001,7 +10001,7 @@
    "K": 50,
    "value": 9.32288431425714,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10026,7 +10026,7 @@
    "K": 50,
    "value": 9.288242862415446,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10051,7 +10051,7 @@
    "K": 50,
    "value": 7.14980560086112,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10076,7 +10076,7 @@
    "K": 100,
    "value": 12.021849768985934,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10101,7 +10101,7 @@
    "K": 100,
    "value": 12.016056666445952,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10126,7 +10126,7 @@
    "K": 100,
    "value": 11.004092168588446,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10151,7 +10151,7 @@
    "K": 200,
    "value": 12.253427225392516,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10176,7 +10176,7 @@
    "K": 200,
    "value": 12.252243370792085,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10201,7 +10201,7 @@
    "K": 200,
    "value": 11.774080492029034,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10226,7 +10226,7 @@
    "K": 300,
    "value": 11.832795168381596,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10251,7 +10251,7 @@
    "K": 300,
    "value": 11.832425518797567,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10276,7 +10276,7 @@
    "K": 300,
    "value": 11.524096076224092,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10301,7 +10301,7 @@
    "K": 400,
    "value": 11.40303374838737,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10326,7 +10326,7 @@
    "K": 400,
    "value": 11.40295902162118,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10351,7 +10351,7 @@
    "K": 400,
    "value": 11.177127374772988,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10376,7 +10376,7 @@
    "K": 500,
    "value": 11.023365116076084,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の位相のずれの和(ボース粒子・束縛の項を足す)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BphaseG(位相のずれの和 —— ボース粒子・束縛の項を足す)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10401,7 +10401,7 @@
    "K": 500,
    "value": 11.023407307139884,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典 + 1 次 + 2 次)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典 + 1 次 + 2 次)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10426,7 +10426,7 @@
    "K": 500,
    "value": 10.8460369630022,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の展開(古典)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の BexpG(展開 —— 古典)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10451,7 +10451,7 @@
    "K": 100,
    "value": 9.775983938128313,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10475,7 +10475,7 @@
    "K": 100,
    "value": 1.3781591290161774,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10499,7 +10499,7 @@
    "K": 200,
    "value": 15.601766581231308,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10523,7 +10523,7 @@
    "K": 200,
    "value": 1.3750808244812194,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10547,7 +10547,7 @@
    "K": 300,
    "value": 20.48445776181844,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10571,7 +10571,7 @@
    "K": 300,
    "value": 1.3738461373778383,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10595,7 +10595,7 @@
    "K": 400,
    "value": 24.8407880471435,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10619,7 +10619,7 @@
    "K": 400,
    "value": 1.3731781034304962,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10643,7 +10643,7 @@
    "K": 500,
    "value": 28.843658208608023,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積の粘性(ボース粒子)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(量子の断面積の粘性 —— ボース粒子)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10667,7 +10667,7 @@
    "K": 500,
    "value": 1.3727511517945643,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の量子の断面積(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(自己拡散 × 密度 ÷ 粘性 —— 区別できる粒の Ω⁽¹¹⁾)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10696,7 +10696,7 @@
    ],
    "value": 0.6723047589531431,
    "width": null,
-   "mouth": "tests/lib-w358bh-quantum.mjs の粘性の ln η の傾き(4 点)",
+   "mouth": "tests/lib-w358bh-quantum.mjs の etaQ(粘性の ln η の傾き —— 4 点)",
    "args": {
     "kind": "old",
     "nu": 12,
@@ -10719,7 +10719,7 @@
    "K": null,
    "value": 0,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の形の口(これまでの形を渡す)",
+   "mouth": "tests/lib-w358bi-r6.mjs の formOld(形の口 —— これまでの形を渡す)",
    "args": {
     "kind": "old",
     "nu": 12
@@ -10740,7 +10740,7 @@
    "K": null,
    "value": 5.100364575127969e-13,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の閉じた級数 BseriesN と数の積分 BexpG",
+   "mouth": "tests/lib-w358bi-r6.mjs の BseriesN(閉じた級数)と BexpG(数の積分)",
    "args": {
     "what": "閉じた級数(冪 10・11)÷ 数の積分 + 尾 − 1"
    },
@@ -10886,7 +10886,7 @@
    "K": null,
    "value": 0.004407366003327695,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の位相のずれの和(R_m 4・5・6・8 への依り方 —— 5 K・23.2 K)",
+   "mouth": "tests/lib-w358bi-r6.mjs の BphaseG(位相のずれの和 —— R_m 4・5・6・8 への依り方 —— 5 K・23.2 K)",
    "args": {
     "kind": "r6",
     "nu": 12
@@ -10907,7 +10907,7 @@
    "K": null,
    "value": -0.002799968530062258,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積 ÷ 古典の χ の積分 − 1(ħ を s 倍・E 10 τ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の crossQ と Qcl(量子の断面積 ÷ 古典の χ の積分 − 1(ħ を s 倍・E 10 τ)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -10928,7 +10928,7 @@
    "K": null,
    "value": -0.0016576991317136525,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積 ÷ 古典の χ の積分 − 1(ħ を s 倍・E 10 τ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の crossQ と Qcl(量子の断面積 ÷ 古典の χ の積分 − 1(ħ を s 倍・E 10 τ)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -10949,7 +10949,7 @@
    "K": null,
    "value": -0.00048730315894385257,
    "width": null,
-   "mouth": "tests/lib-w358bi-r6.mjs の量子の断面積 ÷ 古典の χ の積分 − 1(ħ を s 倍・E 10 τ)",
+   "mouth": "tests/lib-w358bi-r6.mjs の crossQ と Qcl(量子の断面積 ÷ 古典の χ の積分 − 1(ħ を s 倍・E 10 τ)",
    "args": {
     "kind": "r6",
     "nu": 12,
@@ -10971,7 +10971,7 @@
    "K": null,
    "value": 0,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の格子の既に在る点の数え直し(冪 10 の 2 つの形・100・500 K)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の BphaseG(格子の既に在る点の数え直し —— 冪 10 の 2 つの形・100・500 K)",
    "args": {},
    "samples": null,
    "grid": null,
@@ -10989,7 +10989,7 @@
    "K": 50,
    "value": 1.071298242460898,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の boundMatch(球に均した水素の形 —— 合わせの道と節の数の道の B の差)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の boundMatch(束縛の状態 —— 球に均した水素の形 —— 合わせの道と節の数の道の B の差)",
    "args": {
     "mouth": "boundMatch"
    },
@@ -11009,7 +11009,7 @@
    "K": 50,
    "value": 1.4762527200673503e-08,
    "width": null,
-   "mouth": "tests/lib-w358bj-hroute.mjs の boundMatch2(球に均した水素の形 —— 合わせの道と節の数の道の B の差)",
+   "mouth": "tests/lib-w358bj-hroute.mjs の boundMatch2(束縛の状態 —— 球に均した水素の形 —— 合わせの道と節の数の道の B の差)",
    "args": {
     "mouth": "boundMatch2"
    },
