@@ -138927,6 +138927,82 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第361便d の塊(ここまで)====
+// ==== 第361便f の塊(ここから —— lint.exitUnstable361f・docs.unstablefix361f の 2 ブロック。root は SKIP)====
+// ---- 第361便f(原仮定者の回答(2026-11-29)を受けた統括の点検・統括の検証項目 R545): **道具の直し**(標準の形の器の、単独の起動の終了コード —— html・門・閾値・正本の中身は変えない)。
+// ----   lint.exitUnstable361f(本体は tests/lib-w361f-unstablefix.mjs の checkUnstable —— 純関数): tests/exp-w359*.mjs・tests/exp-w36*.mjs の全部が、正本を書いた後
+// ----     (最後の writeFileSync( の後)に「尺度の走り直しで構造が変わる葉(不安定)が正なら終了コード 1」を立てる(二行の型・一行の型・渡す型 —— 渡す型は lib の finish と gatesOf を字で読む)。
+// ----     一覧(lib の LIST)は在る器の全部と型。この便で足した 1 行は同じ字で 1 つ。変異の自己試験: 1 行を外す(元の形に戻す)・一覧から 1 本を外す。
+// ----   docs.unstablefix361f(本体は同じ lib の checkDocs): PHYSICS〔第361便f〕の位置と必須の語・AI_SPEC §437・post-merge の塊・書かない語。変異の自己試験 2 つ。
+{
+  await (async () => {   // 第310便c(heap)
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP lint.exitUnstable361f(beta 対象でない: ' + TARGET + ')'); console.log('SKIP docs.unstablefix361f(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  const rd361f = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let L = null, err0 = null;
+  try { L = await import('file://' + path.join(ROOT, 'tests', 'lib-w361f-unstablefix.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.exitUnstable361f ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w361f-unstablefix-lib-\d+$/.test(L.DOC_LIB_VERSION)) bad.push('lib の版の名の型');
+      const H = {}, LB = {};
+      if (String(L.HARNESS_RE) !== String(new RegExp('^exp-w(?:359|36\\d)[a-z]+-[A-Za-z0-9]+\\.mjs$'))) bad.push('名の型の式(次の行の字)が lib の HARNESS_RE と違う: ' + String(L.HARNESS_RE));
+      for (const n of fs.readdirSync(path.join(ROOT, 'tests'))) if (/^exp-w(?:359|36\d)[a-z]+-[A-Za-z0-9]+\.mjs$/.test(n) && L.HARNESS_RE.test(n)) H[n] = rd361f('tests/' + n);   // 名の型の式は字でも書く(dot で始まる名 = 事前検査の一時の写しを受けない —— lint.qaTempCopy353i が字で読む)
+      for (const n of Object.keys(H)) if (L.LIST[n] === 'pass') { const ln = L.libOf(H[n]); if (ln && /^lib-[A-Za-z0-9-]+\.mjs$/.test(ln)) LB[ln] = rd361f('tests/' + ln); }
+      const R = L.checkUnstable(H, LB);
+      bad.push(...R.bad); cases.push(...R.cases);
+      // 変異の自己試験(狙う 1 本を切り出してから当てる)
+      const n0 = 'exp-w360d-kqbody.mjs', ln0 = L.unstableLine(L.settleNameOf(H[n0] || '') || 'S') + '\n';
+      const back = (H[n0] || '').replace(ln0, '');
+      const L1 = Object.assign({}, L.LIST); delete L1['exp-w359e-pcols.mjs'];
+      const MUT = [
+        ['1 行を元の形に戻す', back === H[n0] ? null : [Object.assign({}, H, { [n0]: back }), L.LIST], /^① exp-w360d-kqbody\.mjs\(two\): 不安定の行\(if \(S\.meta\.unstable > 0\) …\)が無い/],
+        ['一覧から 1 本を外す', !H['exp-w359e-pcols.mjs'] ? null : [H, L1], /^① 器 exp-w359e-pcols\.mjs が一覧に無い/],
+      ];
+      const sc = [];
+      for (const [nm, M, re] of MUT) {
+        if (!M) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = L.checkUnstable(M[0], LB, M[1]).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.exitUnstable361f', bad.length === 0,
+      `**標準の形の器の、不安定の終了コード**(第361便f・R545 —— 正本を書いた後、門が落ちた、または、尺度の走り直しで構造が変わる葉が在れば、終了コード 1): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.unstablefix361f ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const F = { physics: rd361f('docs/PHYSICS.md'), spec: rd361f('docs/AI_SPEC.md'), postmerge: rd361f('tools/post-merge-qa.sh') };
+      const R = L.checkDocs(F);
+      bad.push(...R.bad); cases.push(...R.cases);
+      const sec = L.secOf(F.physics);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join('');
+      const MUT = [
+        ['節の器の名を変える', inSec('`tests/exp-w361c-r96box.mjs`', '`tests/exp-w361c-box.mjs`'), /^② PHYSICS〔第361便f〕に「`tests\/exp-w361c-r96box/],
+        ['節に言い切りの語', inSec('**⑥ 言わないこと。**', '**⑥ 言わないこと。** 動きは' + w + '。'), /^② PHYSICS〔第361便f〕 に書かない語/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = L.checkDocs(Fm).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.unstablefix361f', bad.length === 0,
+      `**標準の形の器の、不安定の終了コードの文書**(第361便f・R545 —— PHYSICS〔第361便f〕・AI_SPEC §437・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第361便f の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):

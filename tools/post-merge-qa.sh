@@ -2094,6 +2094,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96box361c docs.r96box361c"
 #   (docs.maincand361d —— PHYSICS〔第361便d〕の全文が文書の lib の字・既存の 3 節と構成案の 3 塊への第361便の更新・AI_SPEC §435・基点の指紋)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.maincand361d"
 # ==== 第361便d の塊(ここまで)====
+# ==== 第361便f の塊(ここから)====
+# 第361便f(統括の検証項目 R545 —— 道具の直し・html は変えない・器と正本と段は作らない): 枝 f の新設 2 本(lint.exitUnstable361f —— 第359便から後の標準の形の器が、
+#   正本を書いた後に、尺度の走り直しで構造が変わる葉が在れば終了コード 1 を立てる / docs.unstablefix361f —— PHYSICS〔第361便f〕・AI_SPEC §437・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.exitUnstable361f docs.unstablefix361f"
+# ==== 第361便f の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
