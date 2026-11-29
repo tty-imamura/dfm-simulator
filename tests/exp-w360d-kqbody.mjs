@@ -1,6 +1,6 @@
 // 第360便d(原仮定者の指示(2026-11-25)「この結果を尊重する」・原仮定者の回答(2026-11-25)「推奨。ただし、必ず0.98 倍である必要は無い」・統括の検証項目 R538):
 //   **背景の大きさの範囲の共通部分を、固体の天体の k₂/Q の、天体ごと・周期ごとの入力の列で数える器 —— 零試験/表 1 周期の照らし/表 2 天体ごとの X(u 1)/
-//   表 3 共通部分(値の在る天体で決まる端・値の無い天体の条件・水星の模型の上限・イオの 2 つの値)/表 4 いまの置き方との並び/表 5 全体の係数で読む題/表 6 不確かさの端/表 7 置いた数の 1 枚**
+//   表 3 共通部分(値の在る天体で出る端・値の無い天体の条件・水星の模型の上限・イオの 2 つの値)/表 4 いまの置き方との並び/表 5 全体の係数で読む題/表 6 不確かさの端/表 7 置いた数の 1 枚**
 //   (段 kqbody-360d —— 正本 tests/out/kqbody-360d.json・lib tests/lib-w360d-kqbody.mjs)。**診断だけ** —— アプリ・エンジン・内蔵の本・受理器・既存の lib の本文は変えない。physics の鍵を足さない。
 //   入力の列は ア(相手も周期の種類もそろう値だけ)・ア′(周期の種類がそろう値 —— 相手は問わない・周期の比 0.9〜1.1)・イ(その天体の値として —— 印つき)と、いまの置き方 2 つ(走行の前に固定)。
 //   潮汐のトルクは全部「比べる列(DFM の式ではない)」。k₂/Q は与えられた値(文献の値・未照合 —— 札は種別と潮だけ)と仮の値・未照合。閉じた形 —— 乱数は使わない。
@@ -119,7 +119,7 @@ export function runAll(Jq, Jb) {
       return { col: id, known: knownRow(S), earthMax: as.every((x) => typeof x.Earth === 'number') ? Math.max(...as.map((x) => maxX(x, 'Earth'))) : null, marsMax: as.every((x) => typeof x.Mars === 'number') ? Math.max(...as.map((x) => maxX(x, 'Mars'))) : null }; }) }; mark('t4');
   /* 表 5 */
   const uV = B.uVOf(true, o), rows5 = Jq.t5.rows.filter((r) => ['a', 'b', 'cTideInf', 'cTideMean', 'cEg', 'dCommon3', 'dSixOpen'].includes(r.id)).map((r) => ({ id: r.id, name: r.name, uLo: r.uLo, uHi: r.uHi }));
-  const colRows = t3.map((r) => ({ id: 'col_' + r.col, name: '入力の列 ' + r.col + ' —— 値の在る天体だけで決まる区間(値の無い天体が条件を満たすとき)', uLo: r.known.lo, uHi: r.known.hi === null ? Infinity : r.known.hi }));
+  const colRows = t3.map((r) => ({ id: 'col_' + r.col, name: '入力の列 ' + r.col + ' —— 値の在る天体だけで出る区間(値の無い天体が条件を満たすとき)', uLo: r.known.lo, uHi: r.known.hi === null ? Infinity : r.known.hi }));
   for (const r of t3) if (r.lineCase) colRows.push({ id: 'line_' + r.col, name: '入力の列 ' + r.col + ' —— 水星を模型の線 0.003 に置いた端の照らし', uLo: r.lineCase.lo, uHi: r.lineCase.hi });
   const all = [...rows5, ...colRows].map((r) => ({ ...r, uHi: nz(r.uHi), coefLo: r.uLo / uV, coefHi: nz(r.uHi / uV) }));
   const ov = (x, y) => { const lo = Math.max(x.uLo, y.uLo), hi = Math.min(x.uHi === null ? Infinity : x.uHi, y.uHi === null ? Infinity : y.uHi); return lo <= hi ? { lo, hi: nz(hi), coefLo: lo / uV, coefHi: nz(hi / uV) } : null; };

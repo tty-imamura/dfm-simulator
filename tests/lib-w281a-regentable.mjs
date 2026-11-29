@@ -3730,6 +3730,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/pcols-359e.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第359便e: 零試験 8/並べ方を直した・直さない × 三次元の粒 64・216・二次元の粒 64 × 種 3 本 × 3 つの列/壁の箱と壁を源にする箱の粒 64・216(比・壁に入る率・1 回あたりの力積・近くの層・3 つの冪)/3 つの列 × 3 つの冪(粒 64)' }),
   // ==== 第359便e の塊(ここまで)====
+  // ==== 第360便d の塊(ここから)====
+  // ---- 第360便d(統括の検証項目 R538): **論文 2 の背景の大きさの範囲の 6 組の共通部分を、固体の天体の k₂/Q の天体ごと・周期ごとの入力の列(ア・ア′・イ)で数える候補の表**
+  //   (段 kqbody-360d —— 正本 tests/out/kqbody-360d.json・lib tests/lib-w360d-kqbody.mjs —— 第355便e・第355便b・第353便zk・第337便c の lib を呼ぶ。入力は第355便e・第355便b の正本 2 本)。
+  //   **診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。正本は第338便c の settleRun で書く。仮の値の lib は閉包に入る(正本の最上位に provisional の印)。
+  S('kqbody-360d', 'node tests/exp-w360d-kqbody.mjs', ['tests/out/kqbody-360d.json'], 1, { secSource: 'w360d-branch', node: true,
+    after: ['kqopen-355e', 'bgrange-355b'],   // 入力の正本(第355便e —— 零試験と表 5・第355便b —— 組ごとの範囲の照合)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力は第355便e・第355便b の正本 2 本)—— 全部を走らせても 1 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/kqbody-360d.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第360便d: 零試験 5/周期の照らし 10 天体/天体ごとの X 6 列 × 3/共通部分 5 列(値の在る天体の端・値の無い天体の条件・水星の模型の線・イオの 2 つの値)/いまの置き方との並び 7/全体の係数の題 17/不確かさの端 2 × 3' }),
+  // ==== 第360便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

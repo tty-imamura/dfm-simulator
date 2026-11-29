@@ -115,7 +115,7 @@ export function solve(assigns, U, pl = DECL.partAsLock) {
     (lockSide(r.state, pl) ? L : P).push(e);
   } });
   const isN = (e) => fin(e.k);
-  // 値だけで決まる端
+  // 値だけで出る端
   const PN = P.filter(isN), LN = L.filter(isN);
   const lo = PN.reduce((a, e) => (a === null || e.a * e.k > a.X ? { X: e.a * e.k, at: e } : a), null);
   const hi = LN.reduce((a, e) => (a === null || e.a * e.k < a.X ? { X: e.a * e.k, at: e } : a), null);
