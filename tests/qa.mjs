@@ -137417,6 +137417,180 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第359便f の塊(ここまで)====
+// ==== 第360便d の塊(ここから —— behavior.kqbody360d・docs.kqbody360d の 2 ブロック。root は SKIP)====
+// ---- 第360便d(原仮定者の指示(2026-11-25)・原仮定者の回答(2026-11-25)・統括の検証項目 R538 —— 診断と文書だけ・html は変えない):
+// ----   **論文 2 の背景の大きさの範囲の 6 組の共通部分を、固体の天体の k₂/Q の天体ごと・周期ごとの入力の列(ア・ア′・イ)で数える候補の表**(新設 —— 器 tests/exp-w360d-kqbody.mjs〔html を読まない〕・
+// ----   lib tests/lib-w360d-kqbody.mjs(第355便e・第355便b・第353便zk・第337便c の lib を import して呼ぶ)・文書の lib tests/lib-w360d-kqbodydoc.mjs・正本 tests/out/kqbody-360d.json・
+// ----   入力は第355便e・第355便b の正本 2 本)。世代切替 = beta 対象 ∧ 器・lib・文書の lib が在る。
+// ----   behavior.kqbody360d: ① 版の名の型と正本の記録・宣言・来歴 ② 器の runAll を第338便c の recheckRun で走らせ直して正本と同じ(零試験 5 を含む)
+// ----     ③ QA の中で別に書いた式(表 2 の a と列の k から、値の在る天体の端・水星の条件・線の位置の照らし・列 ア′ の入る値を直に) ④ 与えられた値の札(種別と潮だけ —— 出典の名が無い)
+// ----     ⑤ 門・仮の値の印・import の閉包・終了コードの行
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w360d-kqbody.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w360d-kqbody.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w360d-kqbodydoc.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
+    console.log('SKIP behavior.kqbody360d(第360便d の天体ごとの k₂/Q の入力の列の表の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, L = null, D0 = null, RC = null, J = null, Jq = null, Jb = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); D0 = await import('file://' + wDoc); RC = await import('file://' + path.join(ROOT, 'tests', 'lib-w338c-recheck.mjs'));
+    J = JSON.parse(rd('tests/out/kqbody-360d.json')); Jq = JSON.parse(rd('tests/out/kqopen-355e.json')); Jb = JSON.parse(rd('tests/out/bgrange-355b.json')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  const js = (o) => JSON.stringify(o), near = (a, b, t = 1e-12) => (a === b) || (typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= t * Math.max(Math.abs(a), Math.abs(b)));
+  const bad = [], cases = [];
+  if (err0) bad.push('読めない: ' + err0);
+  else try {
+    // ① 版・宣言・来歴(版は正本の記録と名の型で見る)
+    if (!((L.LIB_VERSION === J.libVersion && /^w360d-kqbody-lib-\d+$/.test(L.LIB_VERSION)) && (X.HARNESS_VERSION === J.version && /^w360d-kqbody-\d+$/.test(X.HARNESS_VERSION)) && /^w360d-kqbodydoc-\d+$/.test(D0.DOC_VERSION) && X.AMEND.length === 0))
+      bad.push('① 版の名の型と正本の記録');
+    const DL = L.DECL;
+    if (!(js(J.decl) === js(DL) && DL.build === 'M' && DL.ref === 'obs' && DL.partAsLock === true && js(DL.modes) === js(['obs', 'sync', 'syncAbs']) && js(DL.k0) === js({ c: 1e-2, s: 3e-3, g: 1e-5 })
+      && js(DL.cols) === js(['A', 'Ap', 'I1', 'I2', 'now_c', 'now_s']) && js(DL.apRatio) === js([0.9, 1.1]) && js(J.plan) === js(X.PLAN) && js(J.notClaim) === js(X.NOT_CLAIM)))
+      bad.push('① 宣言(主の作り・観測の半径・主の読み・置き方 3・いまの k₂/Q・入力の列 6・列 ア′ の閾 0.9〜1.1・計画・言わないこと)');
+    if (!(J.target === X.TARGET && J.meta && J.meta.stage === 'kqbody' && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.wave === '第360便d' && J.meta.scope === undefined
+      && js((J.meta.inputs || []).map((q) => q.file || q.path || q)) === js(['tests/out/kqopen-355e.json', 'tests/out/bgrange-355b.json']) && J.meta.recheck && J.meta.recheck.version === RC.LIB_VERSION))
+      bad.push('① 来歴(html を読まない —— target は lib・領域の宣言なし・入力 2・settleRun の meta.recheck)');
+    const codeFiles = (J.meta.code || []).map((q) => q.file).sort();
+    if (js(codeFiles) !== js(X.codeClosure())) bad.push('① 来歴の閉包が器の codeClosure と違う');
+    if (!(J.meta.recheck.unstable === 0)) bad.push('① 尺度の走り直しで構造が変わる葉 ' + J.meta.recheck.unstable);
+    cases.push(`① 版 ${J.version}・lib ${J.libVersion}・文書の lib ${D0.DOC_VERSION}・宣言・来歴(閉包 ${codeFiles.length} 本・入力 2)`);
+    // ② 器を走らせ直して正本と同じ
+    const parts = ['pure', 't1', 't2', 't3', 't3d', 't4', 't5', 't6', 't7'];
+    const Rr = RC.recheckRun(() => { const q = X.runAll(Jq, Jb); delete q.timing; return q; }, J, parts), badParts = parts.filter((k) => Rr.diffs[k].n > 0);
+    if (badParts.length) bad.push('② 作り直しが正本と違う(' + badParts.map((k) => k + ' ' + Rr.diffs[k].n + ' 葉・' + Rr.diffs[k].first).join('・') + ')—— 器を走らせ直す');
+    if (Rr.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + Rr.unstable.length);
+    if (!(Object.values(J.pure.gates).every((v) => v === true) && Object.keys(J.pure.gates).length === 5)) bad.push('② 零試験 5 が全部真でない');
+    cases.push(`② 器を走らせ直して ${parts.length} 部分が正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${Rr.nLeaves}・0 と書いた葉 ${Rr.nZero})・零試験 5/5(いまの置き方 2 つが第355便e・第355便b の正本と同じ端)`);
+    // ③ QA の中で別に書いた式(表 2 の a と列の k から直に)
+    const lk = (st) => st === 'lock' || st === 'part';
+    const ends = (cols) => { let lo = 0, hi = Infinity;
+      for (const c of cols) for (const r of J.t2.filter((q) => q.col === c)) for (const q of r.rows) { if (q.free) continue; const x = q.a * q.k; if (lk(q.state)) hi = Math.min(hi, x); else lo = Math.max(lo, x); }
+      return { lo, hi }; };
+    let n3 = 0;
+    for (const [c, cols] of [['A', ['A']], ['Ap', ['Ap']], ['I1', ['I1']], ['I2', ['I2']], ['I12', ['I1', 'I2']]]) { const e = ends(cols), r = J.t3.find((q) => q.col === c); n3++;
+      if (!(r && near(r.known.lo, e.lo) && near(r.known.hi === null ? Infinity : r.known.hi, e.hi))) bad.push('③ 値の在る天体の端を表 2 から直に作り直して違う ' + c); }
+    const aMin = (id) => Math.min(...J.t2.filter((q) => q.col === 'A').map((r) => r.rows.find((q) => q.id === id).a));
+    for (const c of ['Ap', 'I1', 'I2']) { const r = J.t3.find((q) => q.col === c);
+      if (!(r.mercury && near(r.mercury.lo, r.known.lo / aMin('Mercury')) && r.mercury.loInsideLine === (r.mercury.lo < 0.003))) bad.push('③ 水星の条件(値の下の端 ÷ 水星の a の最小)' + c);
+      if (!(near(r.lineCase.hi, Math.min(r.known.hi, aMin('Mercury') * 0.003)) && near(r.lineCase.k098, 0.98 / aMin('Mercury')) && r.lineCase.in098AtLine === (0.98 > r.lineCase.lo && 0.98 < r.lineCase.hi)))
+        bad.push('③ 線の位置の照らし(上の端 = min(値の上の端, 水星の a の最小 × 0.003)・0.98 の水星の k)' + c); }
+    const inAp = Object.fromEntries(J.t1.flatMap((r) => r.given.map((g) => [g.key, g.kind === 'meas' && g.tide !== null && g.tide === r.need.tide && g.periodS !== null && g.periodS / r.need.periodS >= 0.9 && g.periodS / r.need.periodS <= 1.1])));
+    if (!(js(inAp) === js({ Mercury: false, Earth: true, Mars: false, Moon: true, Io1: false, Io2: false }) && js(J.t3.find((q) => q.col === 'Ap').assign[0]) === js(L.colAssign('Ap')))) bad.push('③ 列 ア′ に入る値(地球・月だけ —— 火星は周期の比 0.45・イオは周期の明記なし)');
+    if (!(J.t3d.loSame && J.t3d.hiSame && J.t3d.symsSame)) bad.push('③ イオの 2 つの値で端と条件が同じでない');
+    cases.push(`③ 値の在る天体の端 ${n3} 列を表 2 の a × k から直に・水星の条件と線の位置の照らし 3 列・列 ア′ に入る値(地球・月)・イオの 2 つの値で同じ端`);
+    // ④ 与えられた値の札(種別と潮だけ —— 出典の名が無い)
+    const rvC = (t) => t.split('').reverse().join('');
+    const SRC = ['yaR', 'smailliW', 'sggoB', 'kraP', 'yeniaL', 'ommiN', 'luaF', 'duairB', 'onuJ', 'LIARG', 'thgiSnI', 'oelilaG', 'REGNESSEM'].map(rvC);   // 出典の名(文字で持たない)
+    const srcRe = new RegExp('\\b(' + SRC.join('|') + ')\\b');
+    if (!(J.givenValues.length === 6 && J.givenValues.every((g) => g.mark === '与えられた値(文献の値・未照合)' && !('src' in g) && ['測った値から', '模型の上限'].includes(g.kindLabel)) && J.noValue.length === 5 && J.noValue.every((g) => g.kindLabel === '値は無い')
+      && Object.values(L.GIVEN).every((g) => !('src' in g)) && J.t1.every((r) => r.given.every((g) => !('src' in g)))))
+      bad.push('④ 与えられた値の札(6 つ・札の字・種別の名・src の欄が無い・値の無い天体 5)');
+    for (const [nm, tx] of [['正本', rd('tests/out/kqbody-360d.json')], ['器', rd('tests/exp-w360d-kqbody.mjs')], ['lib', rd('tests/lib-w360d-kqbody.mjs')], ['文書の lib', rd('tests/lib-w360d-kqbodydoc.mjs')]]) if (srcRe.test(tx)) bad.push('④ ' + nm + ' に出典の名');
+    cases.push(`④ 与えられた値の札 ${J.givenValues.length}・値の無い天体 ${J.noValue.length}・出典の名 ${SRC.length} 種が正本・器・lib・文書の lib に無い`);
+    // ⑤ 門・仮の値の印・呼ぶだけ・終了コードの行
+    const G2 = X.gatesOf(J);
+    if (!(js(G2) === js(J.gates) && Object.values(G2).every((v) => v === true) && J.ok === true)) bad.push('⑤ 作り直した門');
+    if (!(J.provisional === true && js(J.provKeys) === js(Jq.provKeys) && typeof J.provMark === 'string' && J.provMark.length > 0)) bad.push('⑤ 仮の値の印(最上位の provisional・provKeys〔第355便e と同じ〕・provMark)');
+    const tl = rd('tests/lib-w360d-kqbody.mjs'), th = rd('tests/exp-w360d-kqbody.mjs'), td = rd('tests/lib-w360d-kqbodydoc.mjs');
+    const imps = [...tl.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]).sort(), impsH = [...th.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]).sort();
+    if (!(js(imps) === js(['lib-w337c-tidelock.mjs', 'lib-w353zk-lockdef.mjs', 'lib-w355b-bgrange.mjs', 'lib-w355e-kqopen.mjs']) && js(impsH) === js(['lib-w272e-provenance.mjs', 'lib-w338c-recheck.mjs', 'lib-w347e-spintorque.mjs', 'lib-w355b-bgrange.mjs', 'lib-w360d-kqbody.mjs'])
+      && !/loadHtml|index\.html/.test(tl + td + th) && !/\bfetch\(|https?\.get\(|child_process|readFileSync/.test(tl + td) && !/from '|import\(/.test(td) && !/Math\.random/.test(tl + th)))
+      bad.push('⑤ 呼ぶだけ(lib の import 4 本・器 5 本・html を読まない・lib と文書の lib はファイルを読まない・Math.random なし)');
+    if (!/\n\s*if \(!out\.ok\) process\.exitCode = 1;/.test(th)) bad.push('⑤ 器の終了コードの行(正本を書いて、結果の 1 行の後)');
+    cases.push(`⑤ 作り直した門 ${Object.values(G2).filter(Boolean).length}/${Object.keys(G2).length}・仮の値の印・呼ぶだけ・終了コードの行`);
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.kqbody360d', bad.length === 0,
+    `**論文 2 の 6 組の共通部分を、天体ごとの k₂/Q の入力の列(ア・ア′・イ)で数える候補の表の作り直しと照合**(第360便d・R538 —— 診断だけ・潮汐のトルクは比べる列(DFM の式ではない)・k₂/Q は与えられた値(文献の値・未照合)と仮の値・未照合・列は選ばない): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ---- 第360便d: docs.kqbody360d は別の最上位のブロック。世代切替は上と同じ
+// ----   docs.kqbody360d: ① 位置(〔第359便f〕の節の後・第328便の統括の節の前)・正本の門 ② 原文 2 つ(〔第355便e〕の lib の頭の注と同じ字)・読み・表 10 本・数の文 8 つが PHYSICS〔第360便d〕に逐語
+// ----     ③ 必須の語・ノブの表(6 列・状態の欄が 1 語)・AI_SPEC §430(§426 の後)・CHANGELOG(在れば)・段の行・.gitignore・post-merge
+// ----     ④ 書かない語・禁句・報の番号・回答の番号・探索の中の呼び名・言い切りの文・出典の名(節・AI_SPEC・器・lib・文書の lib —— 原文は外す)・変異 2(狙う塊を切り出してから当てる)
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w360d-kqbody.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w360d-kqbody.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w360d-kqbodydoc.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
+    console.log('SKIP docs.kqbody360d(第360便d の天体ごとの k₂/Q の入力の列の表の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, D0 = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); D0 = await import('file://' + wDoc); J = JSON.parse(rd('tests/out/kqbody-360d.json')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  const bad = [], cases = [];
+  const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), RT = rd('tests/lib-w281a-regentable.mjs'), GI = rd('.gitignore'), PM = rd('tools/post-merge-qa.sh'), CLx = rd('CHANGELOG.md');
+  const i0 = PH.indexOf('\n〔第360便d — '), i7 = PH.indexOf('\n## 7. 論文'), iF = PH.indexOf('\n〔第359便f — '), iu = PH.indexOf('\n〔第328便 — 統括');
+  const sec = i0 >= 0 ? secUntilNext329c(PH, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n〔第\d+便 — |\n## /) : '';
+  if (!(i0 >= 0 && (i7 < 0 || i0 < i7) && iF >= 0 && iF < i0 && iu > i0)) bad.push('① PHYSICS〔第360便d〕が無いか〔第359便f〕の節の前か第328便の統括の節・「## 7.」の後ろ');
+  if (err0) bad.push('器/lib が読めない: ' + err0);
+  else try {
+    const G2 = X.gatesOf(J);
+    if (!(JSON.stringify(G2) === JSON.stringify(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 正本の門(作り直して同じ・全部真)');
+    if (!(J.version === X.HARNESS_VERSION && J.target === 'tests/lib-w360d-kqbody.mjs' && J.meta && J.meta.scope === undefined && J.meta.wave === '第360便d' && J.provisional === true)) bad.push('① 版・来歴・仮の値の印');
+    cases.push(`① 位置・正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}`);
+    const L355 = rd('tests/lib-w355e-kqopen.mjs').split('\n').slice(0, 3).join('\n');
+    if (!(D0.ORIGINAL.length === 2 && D0.READ.length === 4)) bad.push('② 原文の数(2)・読みの数(4)');
+    for (const [w, o] of D0.ORIGINAL) { if (sec.indexOf(w + '「' + o + '」') < 0) bad.push('② 原文が節に逐語で無い: ' + o.slice(0, 12)); if (L355.indexOf('「' + o + '」') < 0) bad.push('② 原文が〔第355便e〕の lib の頭の注の字と違う: ' + o.slice(0, 12)); }
+    if (sec.indexOf(D0.readList()) < 0) bad.push('② 読みが節に逐語で無い');
+    if (sec.indexOf(D0.openList()) < 0) bad.push('② 未の一覧が節に逐語で無い');
+    const T = D0.tablesOf(J), F = D0.factsOf(J);
+    for (const [k, v] of Object.entries(T)) if (sec.indexOf(v) < 0) bad.push('② PHYSICS〔第360便d〕に表 ' + k + ' が逐語で無い');
+    if (Object.keys(T).length !== 10) bad.push('② 表の数 ' + Object.keys(T).length);
+    for (const [k, v] of Object.entries(F)) if (sec.indexOf(v) < 0) bad.push('② PHYSICS〔第360便d〕に数の文 ' + k + ' が逐語で無い');
+    if (Object.keys(F).length !== 8) bad.push('② 数の文の数 ' + Object.keys(F).length);
+    cases.push(`② 原文 ${D0.ORIGINAL.length} つ(〔第355便e〕の lib の頭の注と同じ字)・読み・表 ${Object.keys(T).length} 本・数の文 ${Object.keys(F).length} つ・未の一覧が節に逐語`);
+    // ③ 必須の語・ノブの表・AI_SPEC・CHANGELOG・段・.gitignore・post-merge
+    const want = ['原仮定者の指示(2026-11-25)', '原仮定者の回答(2026-11-25)', 'R538', 'tests/exp-w360d-kqbody.mjs', 'tests/out/kqbody-360d.json', 'tests/lib-w360d-kqbody.mjs', 'tests/lib-w360d-kqbodydoc.mjs', 'kqbody-360d',
+      '列 ア′', '0.9〜1.1', '与えられた値(文献の値・未照合)', '比べる列(DFM の式ではない)', '`provisional: true`', '値の在る天体の区間 + 値の無い天体の条件', '並べる線', '1 つの区間には置かない',
+      '観測の自転で出したもの', '周期に依らない形', '潮の種類の名で照らした', '平均しない', 'どの列が良い、とは書かない', '出典の名は書かない', 'html を読まない', '終了コードは 1',
+      'ノブの表', '決断事項の候補', '推奨', '次点', '言わないこと'];
+    for (const w of want) if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第360便d〕に「' + w + '」が無い');
+    const kt = sec.indexOf('| ノブの名 |'), ktabAll = kt >= 0 ? sec.slice(kt).split('\n\n')[0].split('\n') : [], ktab = ktabAll.slice(2);
+    const states = ktab.map((l) => l.split('|').map((c) => c.trim()).filter((c, k, a) => k > 0 && k < a.length - 1).pop());
+    if (!(ktabAll.length >= 2 && ktabAll[0] === '| ノブの名 | 何を満たすために足したか | 既定と振った範囲 | 効いた量 | 効かなかった量 | 状態 |' && ktab.length >= 3
+      && ktab.every((l) => l.split('|').length === 8 && l.indexOf('\\|') < 0) && states.every((x) => ['候補', '対照', '不用の見込み'].includes(x))))
+      bad.push('③ ノブの表(6 列・縦棒の逃がしなし・状態の欄が 1 語)');
+    const a0 = AS.indexOf('\n## 430. 第360便d'), ai = a0 >= 0 ? secUntilNext329c(AS, a0, '\n## ') : '', a26 = AS.indexOf('\n## 426. 第359便f');
+    if (!(a0 >= 0 && a26 >= 0 && a26 < a0 && ['tests/out/kqbody-360d.json', 'SYSTEM_PROMPT には載せない', '候補', 'R538', 'provisional: true', '与えられた値(文献の値・未照合', 'behavior.kqbody360d', 'docs.kqbody360d'].every((w) => ai.indexOf(w) >= 0)))
+      bad.push('③ AI_SPEC §430(§426 の後・正本・SYSTEM_PROMPT・候補・R538・仮の値の印・与えられた値・鍵の名)');
+    const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const kz = cls.findIndex((l) => l.indexOf('**第360便d**') >= 0), clz = kz >= 0 ? cls[kz] : '';
+    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360d-kqbody.mjs') >= 0 && clz.indexOf('kqbody-360d') >= 0 && clz.indexOf('R538') >= 0)) bad.push('③ CHANGELOG の第360便d の行(見出しより後・器と段の名・R538)');
+    if (!(/S\('kqbody-360d', 'node tests\/exp-w360d-kqbody\.mjs', \['tests\/out\/kqbody-360d\.json'\]/.test(RT) && RT.indexOf('// ==== 第360便d の塊(ここから)====') > RT.indexOf('// ==== 第359便e の塊(ここまで)====') && RT.indexOf('// ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 kqbody-360d(第359便e の塊の後)');
+    if (!(GI.indexOf('!tests/out/kqbody-360d.json') > GI.indexOf('# ==== 第360便d の塊(ここから)====') && GI.indexOf('# ==== 第360便d の塊(ここから)====') > GI.indexOf('# ==== 第359便e の塊(ここまで)====') && GI.indexOf('# ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第359便e の塊の後)');
+    if (!(PM.indexOf('# ==== 第360便d の塊(ここから)====') > PM.indexOf('# ==== 第359便f の塊(ここまで)====') && PM.indexOf('# ==== 第359便f の塊(ここまで)====') >= 0 && /behavior\.kqbody360d docs\.kqbody360d/.test(PM))) bad.push('③ post-merge に第360便d の塊(第359便f の塊の後)');
+    cases.push('③ 必須の語 ' + want.length + '・ノブの表(6 列・状態の欄)・AI_SPEC §430・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')・段の行・.gitignore・post-merge');
+    // ④ 書かない語・禁句・出典の名・変異
+    const dropOrig = (t) => D0.ORIGINAL.reduce((s, [, o]) => s.split(o).join(''), t);   // 原文(言葉を変えずに引く)は書かない語の照合から外す
+    const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
+    const W360 = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たい導', 'たっか分', 'たきで明説', 'たっま決', 'るま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'たし認確', 'たし致一', 'たっなにら平', 'たれ外', 'るれ外'].map(rvC);   // 言い切りの文
+    const NGC = [cpC([0x518d, 0x73fe]), cpC([0x5408, 0x308f, 0x305b, 0x3089, 0x308c, 0x306a, 0x3044]), cpC([0x666e, 0x904d, 0x5b9a, 0x6570]), cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb]),
+      cpC([0x30d5, 0x30a3, 0x30c3, 0x30c8]), cpC([0x8f03, 0x6b63]), cpC([0x5b8c, 0x5168, 0x306b, 0x4e00, 0x81f4]), cpC([0x8a18, 0x61b6]), cpC([0x96fb, 0x8377]), cpC([0x30af, 0x30fc, 0x30ed, 0x30f3]),
+      cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x30e9, 0x30a6, 0x30f3, 0x30c9]), cpC([0x524d, 0x5012, 0x3057]), cpC([0x53f0, 0x5e33])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA'].map(rvC));   // 禁句(文字で持たない)
+    const SRC = ['yaR', 'smailliW', 'sggoB', 'kraP', 'yeniaL', 'ommiN', 'luaF', 'duairB', 'onuJ', 'LIARG', 'thgiSnI', 'oelilaG', 'REGNESSEM'].map(rvC), srcRe = new RegExp('\\b(' + SRC.join('|') + ')\\b');   // 出典の名(文字で持たない)
+    const texts = [['PHYSICS〔第360便d〕', sec], ['AI_SPEC §430', ai], ['器', rd('tests/exp-w360d-kqbody.mjs')], ['lib', rd('tests/lib-w360d-kqbody.mjs')], ['文書の lib', rd('tests/lib-w360d-kqbodydoc.mjs')]];
+    if (kz >= 0) texts.push(['CHANGELOG の第360便d の行', clz]);
+    for (const [nm, tx0] of texts) {
+      const tx = dropOrig(tx0);
+      for (const w of NGC.concat(W360)) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に禁句か書かない語(' + w.length + ' 字)');
+      if (/第\d+報|\bAN\d+|第 ?\d+ ?ラウンド|枝 [a-z]{1,2}\b/.test(tx)) bad.push('④ ' + nm + ' に報の番号・回答の番号か探索の中の呼び名');
+      if (srcRe.test(tx)) bad.push('④ ' + nm + ' に出典の名');
+      if (/(^|[^_A-Za-z`])κ/.test(tx.replace(/`[^`\n]*`/g, ''))) bad.push('④ ' + nm + ' にコードの書式でない κ');
+    }
+    // 変異の自己試験(狙う塊を切り出してから当てる): 原文の 1 字・表の 1 字
+    { const [w0, o0] = D0.ORIGINAL[1], s2 = sec.split(o0).join(o0.replace('推奨', '推賞'));
+      if (s2.indexOf(w0 + '「' + o0 + '」') >= 0) bad.push('④ 変異(原文の 1 字)で落ちない');
+      const t0 = T.known, s3 = sec.split(t0).join(t0.replace('| (ア′) | 3 |', '| (ア′) ¦ 3 |'));
+      if (t0.indexOf('| (ア′) | 3 |') < 0 || s3.indexOf(t0) >= 0) bad.push('④ 変異(表の 1 字)で落ちない'); }
+    cases.push('④ 書かない語・禁句・報の番号・回答の番号・探索の中の呼び名・言い切りの文・出典の名・コードの書式でない κ(節・AI_SPEC・器・lib・文書の lib —— 原文は外す)・変異 2');
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.kqbody360d', bad.length === 0,
+    `**PHYSICS〔第360便d〕(論文 2 の 6 組の共通部分を、天体ごとの k₂/Q の入力の列で数える候補の表 —— 式の 1 枚・与えられた値の札・周期の照らし・共通部分・いまの置き方との並び・全体の係数・不確かさ・決断事項の候補)**(第360便d・R538 —— 列を選ばない): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第360便d の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
