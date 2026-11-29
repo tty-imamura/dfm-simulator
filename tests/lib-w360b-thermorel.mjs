@@ -164,6 +164,15 @@ export function tablesAll(rec) {
   // 零試験(記録の見込みと)は、丸める前の数で —— その後、丸める前の差の型の葉を外す
   J.zero = Object.fromEntries(Object.keys(J.pred).map((k) => [k, zeroPred(J.pred[k], rec.pred[k])]));
   for (const P of Object.values(J.pred)) { delete P.Draw; delete P.cycRaw; }
+  Object.assign(J, tablesRec(rec, J.pred)); mark('squeeze');
+  J.first.mirror.surfDoverN = J.pred.mirror.DoverN[0]; J.first.force.surfDoverN = J.pred.force.DoverN[0];   // r9 済み
+  J.first.mirror.fromSurfMinusFirst = r9(J.pred.mirror.DoverN[0] - J.first.mirror.delta1); J.first.force.fromSurfMinusFirst = r9(J.pred.force.DoverN[0] - J.first.force.delta1);
+  J.timing = tm;
+  return J;
+}
+/** 記録の数の表(見込み pred を受けて —— 圧縮の箱と見込みの差・水素・1 次の式・1 周・記録の平均)。QA はこの口を正本の見込みで作り直す */
+export function tablesRec(rec, pred) {
+  const J = { pred };
   const cmp = (idT, idTs, P, keys) => compare(rec, findRow(rec, idT), idTs ? findRow(rec, idTs) : null, P, keys);
   J.squeeze = [
     cmp('C-mirror-dense-Tratio', 'C-mirror-dense-Tstart', J.pred.mirror, ['A', 'Ap', 'B']),
@@ -183,13 +192,10 @@ export function tablesAll(rec) {
   { const t = findRow(rec, 'H2-force-TeqRatio'), v = findRow(rec, 'H2-force-v1eq'), d = ms(t.perSeed.map((x, i) => x - v.perSeed[i])), o = findRow(rec, 'H2-forceOld-TeqRatio'), dd = ms(t.perSeed).m - ms(o.perSeed).m, sdd = Math.sqrt(ms(t.perSeed).se ** 2 + ms(o.perSeed).se ** 2);
     J.h2 = { box: ms(t.perSeed).m, boxSe: ms(t.perSeed).se, v1: ms(v.perSeed).m, diffV1: r9(d.m), zV1: r6(d.m / d.se), wordV1: word(d.m / d.se), thin: t.thin, diffThin: r9(ms(t.perSeed).m - t.thin),
       old: ms(o.perSeed).m, oldSe: ms(o.perSeed).se, newMinusOld: r9(dd), zNewOld: r6(dd / sdd), oldFlags: o.flags }; }
-  mark('squeeze');
-  J.first = firstOrder(rec); mark('first');
-  J.first.mirror.surfDoverN = J.pred.mirror.DoverN[0]; J.first.force.surfDoverN = J.pred.force.DoverN[0];   // r9 済み
-  J.first.mirror.fromSurfMinusFirst = r9(J.pred.mirror.DoverN[0] - J.first.mirror.delta1); J.first.force.fromSurfMinusFirst = r9(J.pred.force.DoverN[0] - J.first.force.delta1);
-  J.cycle = cycleBox(rec); mark('cycle');
-  J.rec = Object.fromEntries(Object.entries(IDS).map(([k, ids]) => [k, recTable(rec, ids)])); mark('rec');
-  J.timing = tm;
+  J.first = firstOrder(rec);
+  J.cycle = cycleBox(rec);
+  J.rec = Object.fromEntries(Object.entries(IDS).map(([k, ids]) => [k, recTable(rec, ids)]));
+  delete J.pred;
   return J;
 }
 /** settle の後に足す欄(記録の型・B の口・門)—— 零試験は本体の中で、丸める前の数で数えた */

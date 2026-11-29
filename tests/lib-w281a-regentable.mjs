@@ -3730,6 +3730,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/pcols-359e.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第359便e: 零試験 8/並べ方を直した・直さない × 三次元の粒 64・216・二次元の粒 64 × 種 3 本 × 3 つの列/壁の箱と壁を源にする箱の粒 64・216(比・壁に入る率・1 回あたりの力積・近くの層・3 つの冪)/3 つの列 × 3 つの冪(粒 64)' }),
   // ==== 第359便e の塊(ここまで)====
+  // ==== 第360便b の塊(ここから)====
+  // ---- 第360便b(統括の検証項目 R536): **論文 5 の気体の圧力 —— 熱力学の関係(主の候補〔力の形・冪 12〕の箱と、並べる列〔鏡の形 —— 指数 0・冪 1/3〕の見込みと外れの大きさ)と、熱の補足を数えた箱の記録の器**
+  //   (段 thermorel-360b —— 正本 tests/out/thermorel-360b.json・lib tests/lib-w360b-thermorel.mjs —— 探索の lib tests/lib-w358az-thermo.mjs・tests/lib-w358bb-forcebox.mjs・tests/lib-w358ax-squeeze.mjs を呼ぶ。
+  //   入力のファイルは探索の走行の記録 tests/data-w360b-gasboxrec.json —— 段の正本ではない)。**診断だけ**。**html を読まない**。所要は枝の実測(Node 22・本体 1 回 約 25 s × settleRun の 4 回 —— 160〜170 s)
+  S('thermorel-360b', 'node tests/exp-w360b-thermorel.mjs', ['tests/out/thermorel-360b.json'], 240, { secSource: 'w360b-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 面の当てと断熱の積みを全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/thermorel-360b.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第360便b: 見込み 5 組(鏡の形・力の形〔当て直した数・これまでの当ての数〕・鏡の形の薄い側と粒 125)/零試験 5(記録の見込みと相対 1e-9)/圧縮の箱と見込みの差 ÷ σ 8/1 次の式の値 2/箱で直に回した 1 周/記録の表 5' }),
+  // ==== 第360便b の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
