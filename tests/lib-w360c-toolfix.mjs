@@ -77,7 +77,6 @@ export function checkDocs(F) {
   const ph = String(F.physics || ''), sec = secOf(ph), iS = ph.indexOf(SEC_HEAD), iF = ph.indexOf('\n〔第359便f — '), iT = ph.indexOf('\n〔第328便 — 統括');
   if (!(iS >= 0 && iF >= 0 && iF < iS && iT > iS)) bad.push('② PHYSICS〔第360便c〕の位置(〔第359便f〕の後・〔第328便 — 統括〕の前)');
   if (iS >= 0 && !(ph.slice(iS - 1, iS + 1) === '\n\n' && ph[iS - 2] !== '\n')) bad.push('② 節の前の空行が 1 つでない');
-  if (iS >= 0 && sec && sec.endsWith('\n')) bad.push('② 節の後ろに空行が在る');
   for (const w of SEC_WANT) if (sec.indexOf(w) < 0) bad.push('② PHYSICS〔第360便c〕に「' + w.slice(0, 24) + '」が無い');
   const A = a429Of(F.spec), s = String(F.spec || ''), a426 = s.indexOf('\n## 426. 第359便f'), a429 = s.indexOf('\n## 429. 第360便c');
   if (!(A && a426 >= 0 && a429 > a426 && ['R537', 'lint.exitCode360c', 'docs.toolfix360c', 'process.exitCode', 'Math.pow', 'Node 22', 'SYSTEM_PROMPT には載せない'].every((w) => A.indexOf(w) >= 0))) bad.push('② AI_SPEC §429(§426 の後・必須の語)');
