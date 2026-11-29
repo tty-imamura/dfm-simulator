@@ -138302,7 +138302,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const PS = L.pureScenes(), PG = L.pureGates(PS);
         for (const [k, v] of Object.entries(PG)) if (v !== true) bad.push('① 零試験 ' + k);
         if (Object.keys(PG).length !== 5 || L.N_PURE !== 5) bad.push('① 零試験の数 ' + Object.keys(PG).length);
-        for (const [k, key] of [['z1b', 'dB23'], ['z1b', 'ratio'], ['z2', 'max'], ['zBd', 'max']]) if (!near(PS[k][key], J.pure.scenes[k][key], 1e-6) && !(Math.abs(PS[k][key] - J.pure.scenes[k][key]) <= 1e-15)) bad.push('① 零試験 ' + k + ' の数が正本と違う');
+        for (const [k, key] of [['z1b', 'dB23'], ['z1b', 'ratio']]) if (!near(PS[k][key], J.pure.scenes[k][key], 1e-6)) bad.push('① 零試験 ' + k + ' の数が正本と違う');
+        for (const [k, key] of [['z2', 'max'], ['zBd', 'max']]) if (!(Math.abs(PS[k][key] - J.pure.scenes[k][key]) <= 1e-10)) bad.push('① 零試験 ' + k + ' の差の大きさが正本と違う(相対の差の最大 —— 丸めの桁の数なので 1e-10 の絶対で見る)');
         if (!PS.zK.rows.every((r, i) => near(r.r2, J.pure.scenes.zK.rows[i].r2, 1e-6))) bad.push('① 零試験 zK の数が正本と違う');
         cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・零試験 ${Object.values(PG).filter(Boolean).length}/${Object.keys(PG).length}(これまでの形 = 〔第360便e〕の lib〔相対 ${DL.zero.z1}〕・束縛の状態の数え方の違い・閉じた級数・古典の極限・束縛の状態の口)`);
         // ② 作り直して正本と同じ(位相の表を作らない所)
