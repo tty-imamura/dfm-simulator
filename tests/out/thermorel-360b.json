@@ -1859,40 +1859,40 @@
  "ok": true,
  "timing": {
   "pred-mirror": {
-   "wallSec": 3.694
+   "wallSec": 4.251
   },
   "pred-force": {
-   "wallSec": 8.938
+   "wallSec": 9.269
   },
   "pred-forceOld": {
-   "wallSec": 14.256
+   "wallSec": 14.368
   },
   "pred-thin": {
-   "wallSec": 19.105
+   "wallSec": 19.097
   },
   "pred-N125": {
-   "wallSec": 24.281
+   "wallSec": 24.205
   },
   "squeeze": {
-   "wallSec": 24.282
+   "wallSec": 24.206
   },
   "first": {
-   "wallSec": 24.297
+   "wallSec": 24.221
   },
   "cycle": {
-   "wallSec": 24.298
+   "wallSec": 24.221
   },
   "rec": {
-   "wallSec": 24.298
+   "wallSec": 24.222
   }
  },
- "elapsedS": 161.084,
+ "elapsedS": 163.084,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第360便b",
   "target": "tests/lib-w360b-thermorel.mjs",
-  "targetSha256": "e029fcc1d29c7c1516362affc309866b95ad5e73ef7ec8d00beef6c274ced54a",
-  "generatedAt": "2026-11-29T05:26:51.484Z",
+  "targetSha256": "6c936253e5d9da487e5ecc6f52b6e50cbf83a2527e03af95fec3ae54750ee5ff",
+  "generatedAt": "2026-11-29T05:32:44.187Z",
   "inputs": [
    {
     "file": "tests/data-w360b-gasboxrec.json",
@@ -2222,12 +2222,12 @@
    },
    {
     "file": "tests/lib-w360b-thermorel.mjs",
-    "bytes": 22225,
-    "sha256": "e029fcc1d29c7c1516362affc309866b95ad5e73ef7ec8d00beef6c274ced54a",
-    "mtime": "2026-11-29T05:23:33.723Z"
+    "bytes": 22213,
+    "sha256": "6c936253e5d9da487e5ecc6f52b6e50cbf83a2527e03af95fec3ae54750ee5ff",
+    "mtime": "2026-11-29T05:30:00.987Z"
    }
   ],
-  "codeSha256": "39f19fd470bc5a1354d6b784bef46bc5514fab61375152f50c50f7e93c59b9af",
+  "codeSha256": "6ea7f85cfead5792d9357e995b4b8caea185a618eaad787109b7090f444486a4",
   "harnessVersion": "w360b-thermorel-1",
   "stage": "thermorel",
   "engine": "Node(html を読まない —— 純関数の lib の面の当てと断熱の積み)・1 プロセス",

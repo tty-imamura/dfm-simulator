@@ -86,7 +86,7 @@ export function zeroPred(P, R) {
   if (R.App !== null && R.App !== undefined) pairs.push(['App', P.App, R.App, 0]);
   P.Draw.forEach((x, i) => pairs.push(['D' + P.Dn[i], x, R.D[i], 1]));
   const rows = pairs.map(([k, a, b, isD]) => { const d = Math.abs(a - b), rel = d === 0 ? 0 : d / Math.max(Math.abs(a), Math.abs(b));
-    return { k, mine: isD ? r9(a) : a, rec: isD ? r9(b) : b, rel: r6(rel), abs: isD ? r9(d * 1e6) / 1e6 : null, ok: Number.isFinite(a) && Number.isFinite(b) && (rel <= DECL.rel || (isD === 1 && d <= DECL.absD)) }; });
+    return { k, mine: isD ? r9(a) : a, rec: isD ? r9(b) : b, rel: r6(rel), abs: isD ? r9(d) : null, ok: Number.isFinite(a) && Number.isFinite(b) && (rel <= DECL.rel || (isD === 1 && d <= DECL.absD)) }; });
   return { rows, n: rows.length, ok: rows.every((r) => r.ok) && P.Dn.length === R.D.length };
 }
 const findRow = (rec, id) => { const r = rec.rows.find((q) => q.id === id); if (!r) throw new Error('記録に行が無い: ' + id); return r; };
