@@ -2049,6 +2049,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pcols359e docs.pcols359e"
 #   lint.readCache359f —— 検査の台本の読みの共有の上限まわり)(字の当て先を合わせた既存の鍵 docs.chatHints357h・lint.ciSplit356f・lint.qaHeapRelease310 は、それぞれの便の塊に在る)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.docfix359f lint.readCache359f"
 # ==== 第359便f の塊(ここまで)====
+# ==== 第360便e の塊(ここから)====
+# 第360便e(統括の検証項目 R539 —— html は変えない: 論文 5 の気体の圧力・主の候補〔力の形・冪 12〕に量子の効きを入れた段を標準の形の器 1 本に): 枝 e の新設 2 本
+#   (behavior.softgasq360e —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.softgasq360e —— 正本の門・原文と節の全文が PHYSICS〔第360便e〕に・表 6k が PAPER_PLAN に逐語)と、新しい段 softgasq-360e
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.softgasq360e docs.softgasq360e"
+# ==== 第360便e の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
