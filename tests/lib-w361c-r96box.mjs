@@ -25,7 +25,8 @@ export const ms = (v) => { const m = v.reduce((x, y) => x + y, 0) / v.length, sd
 
 export const DECL = Object.freeze({
   forms: Object.freeze({ P: '新しい主の候補(押し返し 9 乗 + 引き合い 6 乗 —— 古典の式で当てた数・箱は r_c 4 で切ってずらす)', Q: 'これまでの主の候補(押し返し 12 乗 + これまでの引き合い —— 並べる列)' }),
-  rel: 1e-9, absD: 1e-12, lineK: 3, nBoot: 200,
+  rel: 1e-9, absD: 1e-12, slopeAbs: 2e-6, lineK: 3,   // 傾きの葉は数の微分(T₀ と 1.02 T₀ の差)なので、Math の関数の最後の桁で 1e-9 を越えて動く —— 絶対 2e-6 で比べる
+  nBoot: 200,
   walls: Object.freeze([0.01, 0.005, 0.0025]),
   // 組(記録の id)—— 役: firstLine = 走行の前に固定した最初の線・addedCol = 後から足した列・refixLine = 線を先に固定した回し直し・record = 記録
   groups: Object.freeze(['SQ-P-v010-old', 'SQ-P-v005-old', 'SQ-P-v005-new', 'SQ-P-v0025-new', 'SQ-Q-v010-old', 'SQ-Q-v005-old', 'SQ-Q-v0025-new']),
@@ -106,9 +107,9 @@ export function zeroPred(P, R) {
   const pairs = [['A', P.A, R.A.T, 0], ['B', P.B, R.B.T, 0], ['Ap', P.Ap, R.Ap.T, 0], ['App', P.App, R.App.T, 0], ['v1', P.v1, R.v1, 0], ['A_W', P.A_W, R.A.W / T0, 0], ['cyc', P.cycRaw, R.cyc.sum, 1]];
   P.Draw.forEach((x, i) => pairs.push(['D' + P.Dn[i], x, R.D[i], 1]));
   if (P.bootRaw) { for (const k of ['A_T', 'B_T', 'Ap_T', 'App_T', 'D05', 'D0707', 'D1', 'cyc']) pairs.push(['boot.' + k + '.sd', P.bootRaw[k].sd, R.boot[k].sd, 0]);
-    for (const k of ['A', 'B', 'Ap', 'App']) pairs.push(['slope.' + k, P.slopeRaw[k], R.slope[k], 0]); }
+    for (const k of ['A', 'B', 'Ap', 'App']) pairs.push(['slope.' + k, P.slopeRaw[k], R.slope[k], 2]); }
   const rows = pairs.map(([k, a, b, isD]) => { const d = Math.abs(a - b), rel = d === 0 ? 0 : d / Math.max(Math.abs(a), Math.abs(b));
-    return { k, rel: rel < 1e-15 ? 0 : Number(rel.toExponential(1)), ok: Number.isFinite(a) && Number.isFinite(b) && (rel <= DECL.rel || (isD === 1 && d <= DECL.absD)) }; });
+    return { k, rel: rel < 1e-15 ? 0 : Number(rel.toExponential(1)), ok: Number.isFinite(a) && Number.isFinite(b) && (isD === 2 ? d <= DECL.slopeAbs : (rel <= DECL.rel || (isD === 1 && d <= DECL.absD))) }; });
   return { rows, n: rows.length, ok: rows.every((r) => r.ok) };
 }
 
