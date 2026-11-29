@@ -3790,6 +3790,17 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/r96h2-361b.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
     note: '第361便b: 零試験 7/回転の準位を持つ道 7 温度(50〜113.15 K —— 対ごとの B・曲線の底・束縛の状態の数)/向きを止めた位相のずれの和を向きで均す道 3 温度(198.15・273.15・298.15 K —— 1 回だけ)/的 2 つの残り/走行の前に固定した線の記録(門にしない)/与えられた値との差' }),
   // ==== 第361便b の塊(ここまで)====
+  // ==== 第361便c の塊(ここから)====
+  // ---- 第361便c(統括の検証項目 R542): **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の箱(古典の式で当てた数)と、熱力学の関係の確かめの記録の器**
+  //   (段 r96box-361c —— 正本 tests/out/r96box-361c.json・lib tests/lib-w361c-r96box.mjs —— 探索の lib tests/lib-w358bl-box96.mjs・tests/lib-w358bm-slow.mjs を呼ぶ。
+  //   入力のファイルは探索の走行の記録 tests/data-w361c-r96boxrec.json と tests/data-w360b-gasboxrec.json —— 段の正本ではない)。**診断だけ**。**html を読まない**。
+  //   箱そのものは回さない(全部、探索の走行の記録)。所要は枝の実測(Node 22・水素の向きの表 約 7 s + 本体 1 回 約 17 s × settleRun の 4 回 —— 約 91 s)
+  S('r96box-361c', 'node tests/exp-w361c-r96box.mjs', ['tests/out/r96box-361c.json'], 150, { secSource: 'w361c-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 古典の当て・面の当てと断熱の積み・記録の算術を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/r96box-361c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第361便c: 零試験 z1〜z5(古典の B の積分と級数・力の数の微分・壁の押しの閉じた形と 1 次の係数・記録の面の点からの見込み・組ごとの差 ÷ σ)/古典の当て 2 気体と切ることの効き 6/見込み 4 と外れの大きさ 3・1 周/壁の分の式 3 × 2 形/圧縮の箱の組 7 と同じ種の対 4/水素・粘性の記録の平均/第360便b の記録との照らし' }),
+  // ==== 第361便c の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
