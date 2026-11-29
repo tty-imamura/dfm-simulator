@@ -3780,6 +3780,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/r96he-361a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
     note: '第361便a: 零試験 5/ヘリウムの押しの外れ 11 温度(展開と位相のずれの和 —— 偶の l の表 2 枚)・2 つの道の差 200〜500 K/的の残り 2 つ(宣言の数で —— 解き直さない)/粘性 5 温度・4 点の傾き・自己拡散 300 K/与えられた値との差' }),
   // ==== 第361便a の塊(ここまで)====
+  // ==== 第361便b の塊(ここから)====
+  // ---- 第361便b(統括の検証項目 R541): **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の、通常の水素の押しの外れの表(量子の効きの道 —— 低い温度は、回転の準位を持つ道を主の列に)**
+  //   (段 r96h2-361b —— 正本 tests/out/r96h2-361b.json・lib tests/lib-w361b-r96h2.mjs —— 探索の lib tests/lib-w358bk-rotlevel.mjs を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**。
+  //   同じ当ての数のほかの道・並べる列・落としている効きの目安・粘性・違う種の対・零試験の探索の回は段に入れない(探索の走行の記録 tests/data-w361b-r96h2rec.json —— 作り直しの段を持たない)
+  S('r96h2-361b', 'node tests/exp-w361b-r96h2.mjs', ['tests/out/r96h2-361b.json'], 420, { secSource: 'w361b-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d・第360便e の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 曲線ごとの位相の表と、向きを止めた位相の表を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/r96h2-361b.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第361便b: 零試験 7/回転の準位を持つ道 7 温度(50〜113.15 K —— 対ごとの B・曲線の底・束縛の状態の数)/向きを止めた位相のずれの和を向きで均す道 3 温度(198.15・273.15・298.15 K —— 1 回だけ)/的 2 つの残り/走行の前に固定した線の記録(門にしない)/与えられた値との差' }),
+  // ==== 第361便b の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
