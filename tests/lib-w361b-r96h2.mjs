@@ -174,7 +174,7 @@ export function finish(J0, unstable = 0) {
   J0.pure = { scenes: pureScenes() };
   J0.pure.gates = pureGates(J0.pure.scenes);
   J0.settleUnstable = unstable;
-  J0.main = mainCol(J0);
+  J0.mainCol = mainCol(J0);
   J0.given = givenRows(J0);
   J0.line = lineRec(J0);
   const a298 = J0.orient.find((r) => r.K === DECL.targets[0][0]), d98 = J0.level.find((r) => r.K === DECL.targets[1][0]);

@@ -121,58 +121,12 @@
    "箱(粒を動かす走行)"
   ]
  },
- "main": [
-  {
-   "K": 50,
-   "route": "level",
-   "B": -33.870392787327724
-  },
-  {
-   "K": 75,
-   "route": "level",
-   "B": -12.474427506252486
-  },
-  {
-   "K": 80,
-   "route": "level",
-   "B": -9.913777677667865
-  },
-  {
-   "K": 98.15,
-   "route": "level",
-   "B": -2.980009313802166
-  },
-  {
-   "K": 100,
-   "route": "level",
-   "B": -2.4269855264042532
-  },
-  {
-   "K": 103.15,
-   "route": "level",
-   "B": -1.5354468900573421
-  },
-  {
-   "K": 113.15,
-   "route": "level",
-   "B": 0.934456955670487
-  },
-  {
-   "K": 198.15,
-   "route": "orient",
-   "B": 10.688079530384227
-  },
-  {
-   "K": 273.15,
-   "route": "orient",
-   "B": 13.767159778590093
-  },
-  {
-   "K": 298.15,
-   "route": "orient",
-   "B": 14.379998016926796
-  }
- ],
+ "main": {
+  "kind": "r6",
+  "nu": 9,
+  "E": 4.7831071542376264,
+  "C": 3.8543988594244065
+ },
  "side": {
   "old12": {
    "kind": "old",
@@ -1152,6 +1106,58 @@
   }
  },
  "settleUnstable": 0,
+ "mainCol": [
+  {
+   "K": 50,
+   "route": "level",
+   "B": -33.870392787327724
+  },
+  {
+   "K": 75,
+   "route": "level",
+   "B": -12.474427506252486
+  },
+  {
+   "K": 80,
+   "route": "level",
+   "B": -9.913777677667865
+  },
+  {
+   "K": 98.15,
+   "route": "level",
+   "B": -2.980009313802166
+  },
+  {
+   "K": 100,
+   "route": "level",
+   "B": -2.4269855264042532
+  },
+  {
+   "K": 103.15,
+   "route": "level",
+   "B": -1.5354468900573421
+  },
+  {
+   "K": 113.15,
+   "route": "level",
+   "B": 0.934456955670487
+  },
+  {
+   "K": 198.15,
+   "route": "orient",
+   "B": 10.688079530384227
+  },
+  {
+   "K": 273.15,
+   "route": "orient",
+   "B": 13.767159778590093
+  },
+  {
+   "K": 298.15,
+   "route": "orient",
+   "B": 14.379998016926796
+  }
+ ],
  "given": [
   {
    "K": 50,
@@ -1307,22 +1313,22 @@
  "ok": true,
  "timing": {
   "setups": {
-   "wallSec": 9.942
+   "wallSec": 9.627
   },
   "level": {
-   "wallSec": 56.184
+   "wallSec": 52.62
   },
   "orient": {
-   "wallSec": 88.62
+   "wallSec": 81.443
   }
  },
- "elapsedS": 368.774,
+ "elapsedS": 339.919,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第361便b",
   "target": "tests/lib-w361b-r96h2.mjs",
-  "targetSha256": "ce6d4a7afc70a0dc8b397c112abadc97dce34998c0e237d788c4ccc1533dfea5",
-  "generatedAt": "2026-11-29T19:34:19.915Z",
+  "targetSha256": "37d191543bd0101ab33c73cc6a3c3d1e71292764ae4ae231b9f70c8f100aa1c5",
+  "generatedAt": "2026-11-29T19:44:02.993Z",
   "inputs": [],
   "code": [
    {
@@ -1675,12 +1681,12 @@
    },
    {
     "file": "tests/lib-w361b-r96h2.mjs",
-    "bytes": 26700,
-    "sha256": "ce6d4a7afc70a0dc8b397c112abadc97dce34998c0e237d788c4ccc1533dfea5",
-    "mtime": "2026-11-29T19:27:54.694Z"
+    "bytes": 26703,
+    "sha256": "37d191543bd0101ab33c73cc6a3c3d1e71292764ae4ae231b9f70c8f100aa1c5",
+    "mtime": "2026-11-29T19:38:22.916Z"
    }
   ],
-  "codeSha256": "4ac848adfc2f1960aaf4ba0d9ddef723d30cf0a3516d407476d25b8441bff60f",
+  "codeSha256": "4e7f46c15d770dd6d465489fb4d9d30488242e21134d831104fe05c070d353b8",
   "harnessVersion": "w361b-r96h2-1",
   "stage": "r96h2",
   "engine": "Node(html を読まない —— 純関数の lib の 2 つの粒の式と量子の効きの道)・1 プロセス",
