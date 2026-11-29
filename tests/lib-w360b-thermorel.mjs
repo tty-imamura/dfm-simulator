@@ -28,12 +28,14 @@ import * as X from './lib-w358ax-squeeze.mjs';
 
 const F = G.F;
 export const r9 = (x) => (x === null || x === undefined || !Number.isFinite(x)) ? x : Number(x.toFixed(9));
+/** σ の倍・傾きの葉(数の微分の入れ子 —— Node の版の Math.pow の最後の桁で 1e-9 の桁が動く)は 6 桁で持つ */
+export const r6 = (x) => (x === null || x === undefined || !Number.isFinite(x)) ? x : Number(x.toFixed(6));
 export const DECL = Object.freeze({
   forms: Object.freeze(['mirror', 'force', 'forceOld']),
   formName: Object.freeze({ mirror: '並べる列(鏡の形 —— 指数 0・冪 1/3)', force: '主の候補(力の形・冪 12 —— 当て直した数の組)', forceOld: '力の形(冪 12 —— これまでの当ての数の組・刻み 0.002)' }),
   nBoot: 200, bootSeed: 12345, dense: Object.freeze([0.05, 0.1]), thin: Object.freeze([0.0125, 0.025]), nThinBox: 0.0125,
   judge: Object.freeze({ come: 2, notCome: 5 }),
-  rel: 1e-9,
+  rel: 1e-9, absD: 1e-12,   // 零試験: 見込みは相対 1e-9・Δ と 1 周(差の型の葉 —— T₀ の単位・N あたり)は相対 1e-9 か絶対 1e-12
   recRows: 105, recSurf: 18,
   recSects: Object.freeze({ BOX: 3, C: 31, H: 13, H2: 11, M: 19, R: 10, V: 4, Y: 14 }),
   sigmaFactor: 1.5,  // Σ″ の傾き (3/2) —— 式の値(当てていない)
@@ -71,18 +73,20 @@ export function predict(rec, form, o = {}) {
   const bs = []; for (let it = 0; it < (o.nBoot ?? DECL.nBoot); it++) { const pp = pts.map((q) => Object.assign({}, q, { Z: q.Z + q.seZ * gau(), u: q.u + q.seU * gau() })); const ft = Z.fitSurface(pp, T0, Bf), q = pred(ft, T0);
     bs.push([q.A.T, q.B.T, q.Ap.T, q.App ? q.App.T : NaN, q.A.T - q.B.T, q.Ap.T - q.B.T, ...q.D.map((x, i) => x / Dn[i]), q.cyc.sum]); }
   const names = ['A', 'B', 'Ap', 'App', 'AmB', 'ApmB', ...Dn.map((n) => 'Dn' + n), 'cyc'];
-  const boot = Object.fromEntries(names.map((nm, i) => [nm, isF || nm !== 'App' ? (() => { const s = ms(bs.map((r) => r[i])); return { m: s.m, sd: s.sd }; })() : null]));
-  const pH = pred(fit, 1.02 * T0), slope = { A: (pH.A.T - p0.A.T) / 0.02, B: (pH.B.T - p0.B.T) / 0.02, Ap: (pH.Ap.T - p0.Ap.T) / 0.02, App: isF ? (pH.App.T - p0.App.T) / 0.02 : null };
+  const boot = Object.fromEntries(names.map((nm, i) => [nm, isF || nm !== 'App' ? (() => { const s = ms(bs.map((r) => r[i])); return { m: r9(s.m), sd: r9(s.sd) }; })() : null]));
+  const pH = pred(fit, 1.02 * T0), slopeRaw = { A: (pH.A.T - p0.A.T) / 0.02, B: (pH.B.T - p0.B.T) / 0.02, Ap: (pH.Ap.T - p0.Ap.T) / 0.02, App: isF ? (pH.App.T - p0.App.T) / 0.02 : null };
+  const slope = Object.fromEntries(Object.entries(slopeRaw).map(([k, v]) => [k, r6(v)]));
   return { form, surfForm: o.surfForm ?? form, n0, n1, N, nPts: pts.length, A: p0.A.T, B: p0.B.T, Ap: p0.Ap.T, App: isF ? p0.App.T : null, AmB: r9(p0.A.T - p0.B.T), ApmB: r9(p0.Ap.T - p0.B.T),
-    Ap_p: p0.A.p, A_W: p0.A.W / T0, D: p0.D, Dn, DoverN: p0.D.map((x, i) => x / Dn[i]), cyc: p0.cyc.sum, cycCool: p0.cyc.cool, cycIso: p0.cyc.iso, v1: X.adiabat1(1.5, n0, T0, Bf, n1 / n0).T,
+    Ap_p: p0.A.p, A_W: p0.A.W / T0, D: p0.D.map(r9), Draw: p0.D, Dn, DoverN: p0.D.map((x, i) => r9(x / Dn[i])), cyc: r9(p0.cyc.sum), cycRaw: p0.cyc.sum, cycCool: p0.cyc.cool, cycIso: p0.cyc.iso, v1: X.adiabat1(1.5, n0, T0, Bf, n1 / n0).T,
     boot, slope, fit: { cZ: fit.cZ, cU: fit.cU, chi2Z: fit.chi2Z, chi2U: fit.chi2U, dofZ: fit.dofZ, dofU: fit.dofU }, surfMaxErr: [sA.maxErr, sG ? sG.maxErr : null], B0: Bf(T0), Bsrc: fo.Bsrc };
 }
 /** 零試験: 当て直した見込みの真ん中の数 = 記録の見込みの数(相対 1e-9) */
 export function zeroPred(P, R) {
-  const pairs = [['A', P.A, R.A], ['Ap', P.Ap, R.Ap], ['B', P.B, R.B], ['cyc', P.cyc, R.cyc], ['v1', P.v1, R.v1], ['A_W', P.A_W, R.A_W]];
-  if (R.App !== null && R.App !== undefined) pairs.push(['App', P.App, R.App]);
-  P.D.forEach((x, i) => pairs.push(['D' + P.Dn[i], x, R.D[i]]));
-  const rows = pairs.map(([k, a, b]) => { const d = Math.abs(a - b), rel = d === 0 ? 0 : d / Math.max(Math.abs(a), Math.abs(b)); return { k, mine: a, rec: b, rel: r9(rel), ok: Number.isFinite(a) && Number.isFinite(b) && rel <= DECL.rel }; });
+  const pairs = [['A', P.A, R.A, 0], ['Ap', P.Ap, R.Ap, 0], ['B', P.B, R.B, 0], ['cyc', P.cycRaw, R.cyc, 1], ['v1', P.v1, R.v1, 0], ['A_W', P.A_W, R.A_W, 0]];
+  if (R.App !== null && R.App !== undefined) pairs.push(['App', P.App, R.App, 0]);
+  P.Draw.forEach((x, i) => pairs.push(['D' + P.Dn[i], x, R.D[i], 1]));
+  const rows = pairs.map(([k, a, b, isD]) => { const d = Math.abs(a - b), rel = d === 0 ? 0 : d / Math.max(Math.abs(a), Math.abs(b));
+    return { k, mine: isD ? r9(a) : a, rec: isD ? r9(b) : b, rel: r6(rel), abs: isD ? r9(d * 1e6) / 1e6 : null, ok: Number.isFinite(a) && Number.isFinite(b) && (rel <= DECL.rel || (isD === 1 && d <= DECL.absD)) }; });
   return { rows, n: rows.length, ok: rows.every((r) => r.ok) && P.Dn.length === R.D.length };
 }
 const findRow = (rec, id) => { const r = rec.rows.find((q) => q.id === id); if (!r) throw new Error('記録に行が無い: ' + id); return r; };
@@ -94,7 +98,7 @@ export function compare(rec, rowT, rowTs, P, keys) {
   for (const k of keys) {
     const base = P[k], sl = P.slope[k] ?? 0, pb = P.boot[k], d = ms(T1.map((t, i) => t - (base + sl * (Ts[i] - 1))));
     const sig = Math.sqrt(d.se ** 2 + (pb ? pb.sd : 0) ** 2), zz = d.m / sig;
-    out.cmp[k] = { pred: base, diff: r9(d.m), sigma: r9(sig), z: r9(zz), word: word(zz) };
+    out.cmp[k] = { pred: base, diff: r9(d.m), sigma: r9(sig), z: r6(zz), word: word(zz) };
   }
   return out;
 }
@@ -118,7 +122,7 @@ export function cycleBox(rec) {
   for (const set of ['all', 'decided']) for (const form of ['mirror', 'constSigma', 'hardSphere']) { if (form === 'hardSphere' && set === 'decided') continue; rows.push(one(form, set)); }
   const g = (form, set) => rows.find((r) => r.form === form && r.set === set), cycPred = rec.pred.mirror.cyc, cycSd = rec.pred.mirror.boot.cyc.sd;
   const diffs = ['all', 'decided'].map((set) => { const a = g('mirror', set), b = g('constSigma', set), d = a.sigma2 - b.sigma2, s = Math.sqrt(a.se ** 2 + b.se ** 2);
-    return { set, diff: r9(d), sigma: r9(s), zFrom0: r9(d / s), zFromPred: r9((d - cycPred) / Math.sqrt(s * s + cycSd * cycSd)), pred: cycPred,
+    return { set, diff: r9(d), sigma: r9(s), zFrom0: r6(d / s), zFromPred: r6((d - cycPred) / Math.sqrt(s * s + cycSd * cycSd)), pred: cycPred,
       read: Math.abs(d / s) <= 2 && Math.abs((d - cycPred) / s) <= 2 ? '見分けられない(0 からも面からの式の値からも 2σ の内)' : '—' }; });
   const hs = g('hardSphere', 'all'), cs = g('constSigma', 'all');
   return { rows, diffs, toolBias: { hardSphere: hs.sigma2, hardSphereSe: hs.se, constSigma: cs.sigma2, constSigmaSe: cs.se } };
@@ -147,7 +151,7 @@ export function bMouth(rec) {
   const mine = Ts.map((T) => F.B2Mf(T, P.E, P.nu, P.eps)), poly = Ts.map((T) => Bp.f(T)), Bm = X.Binterp(rec.forms.mirror.Bpts);
   const through = rec.forms.mirror.Bpts.map(([T, B]) => Math.abs(Bm(T) - B) / Math.abs(B));
   const polyErr = Math.max(...mine.map((b, i) => Math.abs(poly[i] - b)));
-  return { T: Ts, B2Mf: mine, Bpoly: poly, polyErr, polyMaxErr: Bp.maxErr, mirrorThrough: through, ok: polyErr <= 1e-6 && Bp.maxErr <= 1e-6 && through.every((x) => x <= 1e-12) };
+  return { T: Ts, B2Mf: mine, Bpoly: poly, polyErr: r9(polyErr), polyMaxErr: r9(Bp.maxErr), mirrorThrough: through, ok: polyErr <= 1e-6 && Bp.maxErr <= 1e-6 && through.every((x) => x <= 1e-12) };
 }
 /** 本体(同期) */
 export function tablesAll(rec) {
@@ -157,6 +161,9 @@ export function tablesAll(rec) {
   for (const f of DECL.forms) { J.pred[f] = predict(rec, f); mark('pred-' + f); }
   J.pred.mirrorThin216 = predict(rec, 'mirror', { n0: 0.0125, n1: 0.025, N: 216 }); mark('pred-thin');
   J.pred.mirrorN125 = predict(rec, 'mirror', { N: 125 }); mark('pred-N125');
+  // 零試験(記録の見込みと)は、丸める前の数で —— その後、丸める前の差の型の葉を外す
+  J.zero = Object.fromEntries(Object.keys(J.pred).map((k) => [k, zeroPred(J.pred[k], rec.pred[k])]));
+  for (const P of Object.values(J.pred)) { delete P.Draw; delete P.cycRaw; }
   const cmp = (idT, idTs, P, keys) => compare(rec, findRow(rec, idT), idTs ? findRow(rec, idTs) : null, P, keys);
   J.squeeze = [
     cmp('C-mirror-dense-Tratio', 'C-mirror-dense-Tstart', J.pred.mirror, ['A', 'Ap', 'B']),
@@ -167,30 +174,26 @@ export function tablesAll(rec) {
   ];
   // 粒 125 の鏡の形(始めの T の記録は行の欄 Tstart)
   { const r = findRow(rec, 'C-mirror-dense-N125-vw005-Tratio'), P = J.pred.mirrorN125, out = { id: r.id, nSeeds: r.perSeed.length, box: ms(r.perSeed).m, boxSe: ms(r.perSeed).se, cmp: {} };
-    for (const k of ['Ap', 'B']) { const d = ms(r.perSeed.map((t, i) => t - (P[k] + P.slope[k] * (r.Tstart[i] - 1)))), s = Math.sqrt(d.se ** 2 + P.boot[k].sd ** 2); out.cmp[k] = { pred: P[k], diff: r9(d.m), sigma: r9(s), z: r9(d.m / s), word: word(d.m / s) }; }
+    for (const k of ['Ap', 'B']) { const d = ms(r.perSeed.map((t, i) => t - (P[k] + P.slope[k] * (r.Tstart[i] - 1)))), s = Math.sqrt(d.se ** 2 + P.boot[k].sd ** 2); out.cmp[k] = { pred: P[k], diff: r9(d.m), sigma: r9(s), z: r6(d.m / s), word: word(d.m / s) }; }
     J.squeeze.push(out); }
   // 薄い側の力の形(これまでの当ての数)は 1 次の式と並べる(面の見込みは数えていない)
   for (const id of ['C-forceOld-thin-vw001-Tratio', 'C-forceOld-thin-vw0005-Tratio']) { const r = findRow(rec, id), b = ms(r.perSeed), d = b.m - r.v1;
-    J.squeeze.push({ id, nSeeds: b.n, box: b.m, boxSd: b.sd, boxSe: b.se, cmp: { v1: { pred: r.v1, diff: r9(d), sigma: r9(b.se), z: r9(d / b.se), word: word(d / b.se) } } }); }
+    J.squeeze.push({ id, nSeeds: b.n, box: b.m, boxSd: b.sd, boxSe: b.se, cmp: { v1: { pred: r.v1, diff: r9(d), sigma: r9(b.se), z: r6(d / b.se), word: word(d / b.se) } } }); }
   // 水素(主 = T_eq の倍率 —— 走行の前に固定)
   { const t = findRow(rec, 'H2-force-TeqRatio'), v = findRow(rec, 'H2-force-v1eq'), d = ms(t.perSeed.map((x, i) => x - v.perSeed[i])), o = findRow(rec, 'H2-forceOld-TeqRatio'), dd = ms(t.perSeed).m - ms(o.perSeed).m, sdd = Math.sqrt(ms(t.perSeed).se ** 2 + ms(o.perSeed).se ** 2);
-    J.h2 = { box: ms(t.perSeed).m, boxSe: ms(t.perSeed).se, v1: ms(v.perSeed).m, diffV1: r9(d.m), zV1: r9(d.m / d.se), wordV1: word(d.m / d.se), thin: t.thin, diffThin: r9(ms(t.perSeed).m - t.thin),
-      old: ms(o.perSeed).m, oldSe: ms(o.perSeed).se, newMinusOld: r9(dd), zNewOld: r9(dd / sdd), oldFlags: o.flags }; }
+    J.h2 = { box: ms(t.perSeed).m, boxSe: ms(t.perSeed).se, v1: ms(v.perSeed).m, diffV1: r9(d.m), zV1: r6(d.m / d.se), wordV1: word(d.m / d.se), thin: t.thin, diffThin: r9(ms(t.perSeed).m - t.thin),
+      old: ms(o.perSeed).m, oldSe: ms(o.perSeed).se, newMinusOld: r9(dd), zNewOld: r6(dd / sdd), oldFlags: o.flags }; }
   mark('squeeze');
   J.first = firstOrder(rec); mark('first');
-  J.first.mirror.surfDoverN = J.pred.mirror.DoverN[0]; J.first.force.surfDoverN = J.pred.force.DoverN[0];
+  J.first.mirror.surfDoverN = J.pred.mirror.DoverN[0]; J.first.force.surfDoverN = J.pred.force.DoverN[0];   // r9 済み
   J.first.mirror.fromSurfMinusFirst = r9(J.pred.mirror.DoverN[0] - J.first.mirror.delta1); J.first.force.fromSurfMinusFirst = r9(J.pred.force.DoverN[0] - J.first.force.delta1);
   J.cycle = cycleBox(rec); mark('cycle');
   J.rec = Object.fromEntries(Object.entries(IDS).map(([k, ids]) => [k, recTable(rec, ids)])); mark('rec');
   J.timing = tm;
   return J;
 }
-/** settle の後に足す欄(零試験・型・門)—— 零試験は settle の前の数(base)で */
+/** settle の後に足す欄(記録の型・B の口・門)—— 零試験は本体の中で、丸める前の数で数えた */
 export function finish(J, rec) {
-  J.zero = {
-    mirror: zeroPred(J.pred.mirror, rec.pred.mirror), force: zeroPred(J.pred.force, rec.pred.force), forceOld: zeroPred(J.pred.forceOld, rec.pred.forceOld),
-    mirrorThin216: zeroPred(J.pred.mirrorThin216, rec.pred.mirrorThin216), mirrorN125: zeroPred(J.pred.mirrorN125, rec.pred.mirrorN125),
-  };
   J.shape = recShape(rec);
   J.bMouth = bMouth(rec);
   J.gates = gatesOf(J); J.ok = Object.values(J.gates).every(Boolean);
