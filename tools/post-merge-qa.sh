@@ -2049,6 +2049,31 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pcols359e docs.pcols359e"
 #   lint.readCache359f —— 検査の台本の読みの共有の上限まわり)(字の当て先を合わせた既存の鍵 docs.chatHints357h・lint.ciSplit356f・lint.qaHeapRelease310 は、それぞれの便の塊に在る)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.docfix359f lint.readCache359f"
 # ==== 第359便f の塊(ここまで)====
+# ==== 第360便a の塊(ここから)====
+# 第360便a(統括の検証項目 R535 —— html は変えない: 論文 5 の気体の圧力・主の候補〔力の形・冪 12〕を与えられた値に当てる段〔古典の式の版〕を標準の形の器 1 本に): 枝 a の新設 2 本
+#   (behavior.softgas360a —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.softgas360a —— 正本の門・原文と表が PHYSICS〔第360便a〕と PAPER_PLAN に逐語)と、新しい段 softgas-360a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.softgas360a docs.softgas360a"
+# ==== 第360便a の塊(ここまで)====
+# ==== 第360便b の塊(ここから)====
+# 第360便b(統括の検証項目 R536 —— html は変えない: 論文 5 の気体の圧力・熱力学の関係と熱の補足を数えた箱の記録を標準の形の器 1 本に): 枝 b の新設 2 本
+#   (behavior.thermorel360b —— 零試験と見込みを作り直して正本と同じ・別に書いた式 / docs.thermorel360b —— 正本の門・原文と表が PHYSICS〔第360便b〕と PAPER_PLAN に逐語)と、新しい段 thermorel-360b
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.thermorel360b docs.thermorel360b"
+# ==== 第360便b の塊(ここまで)====
+# ==== 第360便c の塊(ここから)====
+# 第360便c(統括の検証項目 R537 —— 道具の直し 2 つ・html は変えない): 枝 c の新設 2 本(lint.exitCode360c —— 第359便・第360便の標準の形の器が、正本を書いた後に
+#   判定が落ちたら終了コード 1 を立てる行を持つ / docs.toolfix360c —— PHYSICS〔第360便c〕・AI_SPEC §429・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.exitCode360c docs.toolfix360c"
+# ==== 第360便c の塊(ここまで)====
+# ==== 第360便d の塊(ここから)====
+# 第360便d(統括の検証項目 R538 —— html は変えない: 論文 2 の 6 組の共通部分を、天体ごとの k₂/Q の入力の列で数える候補の表を、標準の形の器 1 本に): 枝 d の新設 2 本
+#   (behavior.kqbody360d —— 零試験と表を作り直して正本と同じ / docs.kqbody360d —— 正本の門・節の表が逐語・書かない語)と、新しい段 kqbody-360d
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.kqbody360d docs.kqbody360d"
+# ==== 第360便d の塊(ここまで)====
+# ==== 第360便e の塊(ここから)====
+# 第360便e(統括の検証項目 R539 —— html は変えない: 論文 5 の気体の圧力・主の候補〔力の形・冪 12〕に量子の効きを入れた段を標準の形の器 1 本に): 枝 e の新設 2 本
+#   (behavior.softgasq360e —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.softgasq360e —— 正本の門・原文と節の全文が PHYSICS〔第360便e〕に・表 6k が PAPER_PLAN に逐語)と、新しい段 softgasq-360e
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.softgasq360e docs.softgasq360e"
+# ==== 第360便e の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)

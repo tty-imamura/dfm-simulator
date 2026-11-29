@@ -1,0 +1,3718 @@
+{
+ "what": "探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)。2 つの粒の出会いの式の粘性・温度への依り方・自己拡散 × 密度 ÷ 粘性(標本 1.2 万〜2 万・種 41 ほか)を、探索の正本から台本で機械で転記した。器 tests/exp-w360a-softgas.mjs は読まない(文書の lib が表にするだけ)",
+ "version": "w360a-softgasrec-1",
+ "sets": {
+  "refit": "与えられた値の的で当て直した数(冪 10・11・12)",
+  "refit-H-side": "通常の水素だけ —— 冪 6・9・18(冪 18 は 300 K だけ)",
+  "old-grid": "ヘリウム —— これまでの的で当てた冪 6・9・12・18 の格子(主の冪 12 を選んだときの表)"
+ },
+ "rows": [
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 9.632382613734183,
+   "width": 0.08324217677914215,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.0716210302414205e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 15.607803618576344,
+   "width": 0.147408561804485,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.0439953125419148e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 20.701677501712688,
+   "width": 0.2049076981781022,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 6.964206799153754e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 25.29685832966291,
+   "width": 0.2584230802951552,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 5.224566879708326e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 29.553802303882584,
+   "width": 0.30914462620737515,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.178290739705422e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.696557019849134,
+   "width": 0.001262721425359876,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.6965562040019552,
+   "width": null,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.403062548561767,
+   "width": 0.015967903469174566,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.38465622941466,
+   "width": 0.01620460123343526,
+   "samples": 20000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3894776618702531,
+   "width": 0.015467310581451545,
+   "samples": 20000,
+   "seeds": [
+    1009
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3687873028993982,
+   "width": 0.01507203385772114,
+   "samples": 20000,
+   "seeds": [
+    20011
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3672084953263623,
+   "width": 0.015952727857794256,
+   "samples": 20000,
+   "seeds": [
+    300007
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.9760329330675485,
+    "nu": 10,
+    "eps": 0.18050107072553917,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.3826384476144882,
+   "width": 0.0067004769683441205,
+   "sd": 0.01498272198288916,
+   "samples": 20000,
+   "seeds": [
+    41,
+    1,
+    1009,
+    20011,
+    300007
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 9.72699075615575,
+   "width": 0.07788943401662692,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.7312039070897616e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 15.57722450937451,
+   "width": 0.1344528044152392,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 8.686440524377013e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 20.51800988726082,
+   "width": 0.18426035824087478,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 5.825673593101909e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 24.948367707114354,
+   "width": 0.23011003813603073,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.363088324365091e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 29.034349860356038,
+   "width": 0.27321824932309013,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 3.539677957814533e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.6794697095356241,
+   "width": 0.001026294909452262,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.6794675189080523,
+   "width": null,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3888213505168088,
+   "width": 0.015326522077600066,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.371014520328333,
+   "width": 0.015579464857032705,
+   "samples": 20000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3757846098848605,
+   "width": 0.014904934020961316,
+   "samples": 20000,
+   "seeds": [
+    1009
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.355797100571604,
+   "width": 0.014536093263652286,
+   "samples": 20000,
+   "seeds": [
+    20011
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3543022651284333,
+   "width": 0.015385769355499023,
+   "samples": 20000,
+   "seeds": [
+    300007
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.8089662812591545,
+    "nu": 11,
+    "eps": 0.16449281172298502,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.369143969286008,
+   "width": 0.006454500320117142,
+   "sd": 0.014432701476576083,
+   "samples": 20000,
+   "seeds": [
+    41,
+    1,
+    1009,
+    20011,
+    300007
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 9.813884370101746,
+   "width": 0.0734890218713526,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.4835929233969113e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 15.56238099278384,
+   "width": 0.12408126466974632,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 7.4429424106238345e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 20.379316666757262,
+   "width": 0.16796989566998682,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.999669838883538e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 24.676886940477914,
+   "width": 0.20799193021019588,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 3.7339108895212695e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 28.62560200379123,
+   "width": 0.24536223555795506,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.9892671733707215e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.6651373475643544,
+   "width": 0.0008451034535375716,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.6651340517305843,
+   "width": null,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3763553696447346,
+   "width": 0.014819970559083935,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3590986081983152,
+   "width": 0.015082817058745939,
+   "samples": 20000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3638923402334198,
+   "width": 0.014463172231778154,
+   "samples": 20000,
+   "seeds": [
+    1009
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3444593731515837,
+   "width": 0.01411312000971252,
+   "samples": 20000,
+   "seeds": [
+    20011
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3430011493432634,
+   "width": 0.014939399039511723,
+   "samples": 20000,
+   "seeds": [
+    300007
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6694133809382612,
+    "nu": 12,
+    "eps": 0.15244362638202988,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.3573613681142633,
+   "width": 0.0062414783955340595,
+   "sd": 0.013956369972510478,
+   "samples": 20000,
+   "seeds": [
+    41,
+    1,
+    1009,
+    20011,
+    300007
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 4.334053821565088,
+   "width": 0.035858475546018224,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 6.363701937988318e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 7.026754142050236,
+   "width": 0.05853763024561848,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 3.618008323223603e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 9.284898693132442,
+   "width": 0.07805516815046423,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.220025122298903e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 11.306259778795502,
+   "width": 0.095814306373622,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.0047160689487422e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 13.169116953991272,
+   "width": 0.1123755686005131,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.6650561399918542e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.6905979613621249,
+   "width": 0.0008668190238794519,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.6904855477306175,
+   "width": null,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.39771554287596,
+   "width": 0.01891621686846172,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3740256048349826,
+   "width": 0.021450108042160142,
+   "samples": 12000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 10,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.5285080021427313,
+    "nu": 10,
+    "eps": 0.26381795240783157,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.3858705738554713,
+   "width": 0.011844969020488703,
+   "sd": 0.01675131583466428,
+   "samples": 12000,
+   "seeds": [
+    41,
+    1
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 4.392516659471588,
+   "width": 0.03778264776444589,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 5.463201735174688e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 7.04368917035387,
+   "width": 0.060809853882240014,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.9498902859134428e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 9.24487396357565,
+   "width": 0.08042409201149799,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.384124178784996e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 11.203452391178308,
+   "width": 0.09817689035899724,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.6810297008451585e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 13.000785511397185,
+   "width": 0.11466373310396537,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.0892442678248034e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.6742805926017078,
+   "width": 0.0008183387730448081,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.6741565292177756,
+   "width": null,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3900812171932435,
+   "width": 0.01889355849404453,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3653758521872226,
+   "width": 0.021324605157767865,
+   "samples": 12000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 11,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.3769350115839143,
+    "nu": 11,
+    "eps": 0.24843853500825697,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.377728534690233,
+   "width": 0.01235268250301047,
+   "sd": 0.01746933112744624,
+   "samples": 12000,
+   "seeds": [
+    41,
+    1
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 4.4423552740250285,
+   "width": 0.03967492560860724,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.1383274815407864e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 7.058598596017364,
+   "width": 0.06319847890918491,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.5813420539660314e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 9.212840802608039,
+   "width": 0.08305619203193426,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.819021222159788e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 11.120229930323141,
+   "width": 0.10093311682772305,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.6247165296482657e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 12.864512285201569,
+   "width": 0.11746462190135482,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.4272881237269682e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.660722540036702,
+   "width": 0.0007823367178344594,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.6605888897109611,
+   "width": null,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.384361697398401,
+   "width": 0.018905581933531687,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3584983691792225,
+   "width": 0.021255830980896534,
+   "samples": 12000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 12,
+   "set": "refit",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.2338286454779306,
+    "nu": 12,
+    "eps": 0.2367709862833806,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.3714300332888119,
+   "width": 0.012931664109589234,
+   "sd": 0.01828813476783449,
+   "samples": 12000,
+   "seeds": [
+    41,
+    1
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 3.9621065267624362,
+   "width": 0.03377207609892655,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 0.00015075493628643444,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 6.937731224228314,
+   "width": 0.06645218587991074,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 8.873674753515522e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 9.613130595091175,
+   "width": 0.09625950361374043,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 5.232794836120052e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 12.115489873742378,
+   "width": 0.1237518743396508,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.218022914940372e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 14.496869559476295,
+   "width": 0.14946700687966133,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.119447284338015e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.8059562915208377,
+   "width": 0.0015991839270812205,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.8059013229359734,
+   "width": null,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.4624805458298586,
+   "width": 0.02052906020216135,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.4365108779152267,
+   "width": 0.023799162279328694,
+   "samples": 12000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 6,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 2.1933149078825864,
+    "nu": 6,
+    "eps": 0.44092435177103995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.4494957118725427,
+   "width": 0.012984833957315976,
+   "sd": 0.01836332828759896,
+   "samples": 12000,
+   "seeds": [
+    41,
+    1
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 100,
+   "value": 4.264899783512791,
+   "width": 0.034056471583776476,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 7.159102615070816e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 200,
+   "value": 7.007702603736041,
+   "width": 0.0567968629350178,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.083047411024641e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 9.33590577718883,
+   "width": 0.07658278863086505,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.925271646374609e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 400,
+   "value": 11.43540993699431,
+   "width": 0.09466655735101377,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.0329099433106075e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 500,
+   "value": 13.380620420955129,
+   "width": 0.11158534781693707,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.125757053417895e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.7104868242329999,
+   "width": 0.0008898588892725121,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "slope5",
+   "K": [
+    100,
+    200,
+    300,
+    400,
+    500
+   ],
+   "value": 0.7103863128761985,
+   "width": null,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.4078872027950422,
+   "width": 0.019003299524149565,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3849190131655722,
+   "width": 0.021668486988849107,
+   "samples": 12000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 9,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 1.6868304991450036,
+    "nu": 9,
+    "eps": 0.28492036843095137,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.3964031079803072,
+   "width": 0.011484094814735,
+   "sd": 0.016240962638576776,
+   "samples": 12000,
+   "seeds": [
+    41,
+    1
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "H2",
+   "nu": 18,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 0.5898758055864908,
+    "nu": 18,
+    "eps": 0.20135872204852995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "eta",
+   "K": 300,
+   "value": 9.110414813022796,
+   "width": 0.09745027792591839,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.5286046457113522e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "H2",
+   "nu": 18,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 0.5898758055864908,
+    "nu": 18,
+    "eps": 0.20135872204852995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.3707002843782448,
+   "width": 0.01926454627994834,
+   "samples": 12000,
+   "seeds": [
+    41
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 18,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 0.5898758055864908,
+    "nu": 18,
+    "eps": 0.20135872204852995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDe",
+   "K": 300,
+   "value": 1.338415137108061,
+   "width": 0.021311913395812853,
+   "samples": 12000,
+   "seeds": [
+    1
+   ],
+   "unit": "—"
+  },
+  {
+   "gas": "H2",
+   "nu": 18,
+   "set": "refit-H-side",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "H",
+    "E": 0.5898758055864908,
+    "nu": 18,
+    "eps": 0.20135872204852995,
+    "cN": 0.02,
+    "cF": 0.05
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-29",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.354557710743153,
+   "width": 0.01614257363509186,
+   "sd": 0.022829046566353265,
+   "samples": 12000,
+   "seeds": [
+    41,
+    1
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "He",
+   "nu": 6,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 2.021450574172312,
+    "nu": 6,
+    "eps": 0.372397748939208,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 100,
+   "value": 9.202483179049539,
+   "width": 0.11527351169193852,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 6.515908285252034e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 6,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 2.021450574172312,
+    "nu": 6,
+    "eps": 0.372397748939208,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 200,
+   "value": 16.196082947825737,
+   "width": 0.24160776090338734,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 3.256291676011694e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 6,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 2.021450574172312,
+    "nu": 6,
+    "eps": 0.372397748939208,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 300,
+   "value": 22.566052476169855,
+   "width": 0.36904358889799815,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.1791885551319078e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 6,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 2.021450574172312,
+    "nu": 6,
+    "eps": 0.372397748939208,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 500,
+   "value": 34.29943326270361,
+   "width": 0.6245698126799082,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.3105277522141687e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 6,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 2.021450574172312,
+    "nu": 6,
+    "eps": 0.372397748939208,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.8174157346889682,
+   "width": 0.0036821997148152397,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "He",
+   "nu": 6,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 2.021450574172312,
+    "nu": 6,
+    "eps": 0.372397748939208,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.4632122855242615,
+   "width": 0.008187065643871295,
+   "samples": 20000,
+   "seeds": [
+    41,
+    1,
+    1009,
+    20011,
+    300007
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "He",
+   "nu": 9,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 1.1705992405823253,
+    "nu": 9,
+    "eps": 0.2012963185450453,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 100,
+   "value": 9.538185430537402,
+   "width": 0.08979054292653611,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.5409401006544702e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 9,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 1.1705992405823253,
+    "nu": 9,
+    "eps": 0.2012963185450453,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 200,
+   "value": 15.676542661915322,
+   "width": 0.16380958974473378,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.2727950777780224e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 9,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 1.1705992405823253,
+    "nu": 9,
+    "eps": 0.2012963185450453,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 300,
+   "value": 20.9689090266158,
+   "width": 0.23152721759769077,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 8.532934161849474e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 9,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 1.1705992405823253,
+    "nu": 9,
+    "eps": 0.2012963185450453,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 500,
+   "value": 30.257485432446256,
+   "width": 0.35647617920449065,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 5.132444423424612e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 9,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 1.1705992405823253,
+    "nu": 9,
+    "eps": 0.2012963185450453,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.7172792624564904,
+   "width": 0.001579444777426593,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "He",
+   "nu": 9,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 1.1705992405823253,
+    "nu": 9,
+    "eps": 0.2012963185450453,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.398248598438291,
+   "width": 0.0069865193516309085,
+   "samples": 20000,
+   "seeds": [
+    41,
+    1,
+    1009,
+    20011,
+    300007
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6663142285393399,
+    "nu": 12,
+    "eps": 0.15129648317009506,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 100,
+   "value": 9.821423478305425,
+   "width": 0.073588252814827,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.4723747568521085e-05,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6663142285393399,
+    "nu": 12,
+    "eps": 0.15129648317009506,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 200,
+   "value": 15.574290198564459,
+   "width": 0.124234657292644,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 7.362944107498296e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6663142285393399,
+    "nu": 12,
+    "eps": 0.15129648317009506,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 300,
+   "value": 20.394915075372833,
+   "width": 0.16816993587641554,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 4.941009307541587e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6663142285393399,
+    "nu": 12,
+    "eps": 0.15129648317009506,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 500,
+   "value": 28.64753501668084,
+   "width": 0.245644288787007,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.977874786311702e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6663142285393399,
+    "nu": 12,
+    "eps": 0.15129648317009506,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.6651360819710297,
+   "width": 0.0008442899775652831,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "He",
+   "nu": 12,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.6663142285393399,
+    "nu": 12,
+    "eps": 0.15129648317009506,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.3573732379020238,
+   "width": 0.006241855715588136,
+   "samples": 20000,
+   "seeds": [
+    41,
+    1,
+    1009,
+    20011,
+    300007
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  },
+  {
+   "gas": "He",
+   "nu": 18,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.2091668092628115,
+    "nu": 18,
+    "eps": 0.11543514179885328,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 100,
+   "value": 10.209116049797954,
+   "width": 0.061435191483606794,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 7.68746290024269e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 18,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.2091668092628115,
+    "nu": 18,
+    "eps": 0.11543514179885328,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 200,
+   "value": 15.606534595358886,
+   "width": 0.09537587987496406,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 3.853083284740271e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 18,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.2091668092628115,
+    "nu": 18,
+    "eps": 0.11543514179885328,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 300,
+   "value": 19.99893461508632,
+   "width": 0.12324249540848471,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 2.5714291379923548e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 18,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.2091668092628115,
+    "nu": 18,
+    "eps": 0.11543514179885328,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "eta",
+   "K": 500,
+   "value": 27.329799293971767,
+   "width": 0.1701066060511274,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "μPa·s",
+   "dEmaxT": 1.5521423398806655e-06,
+   "nGuard": 0
+  },
+  {
+   "gas": "He",
+   "nu": 18,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.2091668092628115,
+    "nu": 18,
+    "eps": 0.11543514179885328,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "slope4",
+   "K": [
+    100,
+    200,
+    300,
+    500
+   ],
+   "value": 0.611832418555256,
+   "width": 0.00031054629346621653,
+   "samples": 20000,
+   "seeds": [
+    41
+   ],
+   "unit": "—",
+   "widthIs": "標本を 10 の塊に分けた塊ごとの傾きの平均の標準誤差"
+  },
+  {
+   "gas": "He",
+   "nu": 18,
+   "set": "old-grid",
+   "mouth": "tests/lib-w358ba-force.mjs の etaDiffF",
+   "args": {
+    "kind": "M",
+    "E": 0.2091668092628115,
+    "nu": 18,
+    "eps": 0.11543514179885328,
+    "cN": 0.02,
+    "cF": 0.05,
+    "targets": "これまでの的(B(293.153 K) 11.863・B(23 K) 0)"
+   },
+   "N": 2,
+   "n": null,
+   "steps": null,
+   "dt": "刻み h = min(c_F, c_N r_min ÷ (ν + 1)) ÷ v(c_N 0.02・c_F 0.05)",
+   "node": "v22.23.5",
+   "ranAt": "2026-11-28",
+   "qty": "rDeMean",
+   "K": 300,
+   "value": 1.3095592165740126,
+   "width": 0.005426944308232553,
+   "samples": 20000,
+   "seeds": [
+    41,
+    1,
+    1009,
+    20011,
+    300007
+   ],
+   "unit": "—",
+   "widthIs": "種の散り ÷ √(種の数)"
+  }
+ ]
+}

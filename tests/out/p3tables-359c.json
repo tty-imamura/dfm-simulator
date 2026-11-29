@@ -3458,72 +3458,72 @@
    "wallSec": 0.011
   },
   "check": {
-   "wallSec": 0.015
+   "wallSec": 0.013
   },
   "mutate": {
-   "wallSec": 0.055
+   "wallSec": 0.078
   }
  },
- "elapsedS": 0.143,
+ "elapsedS": 0.238,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第359便c",
   "target": "tests/lib-w359c-p3tables.mjs",
   "targetSha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
-  "generatedAt": "2026-11-28T08:33:44.102Z",
+  "generatedAt": "2026-11-29T08:10:15.928Z",
   "inputs": [
    {
     "file": "tests/out/convbody-347b.json",
     "bytes": 67227,
     "sha256": "dc93ed578d6d027ca73aedcc0114f7d787f5dddf7c0093716a2ae5264a2ed18e",
-    "mtime": "2026-11-28T08:30:13.619Z"
+    "mtime": "2026-11-24T05:41:45.177Z"
    },
    {
     "file": "tests/out/draglong-347d.json",
     "bytes": 47155,
     "sha256": "f496abd63660af76fb30de26bf85c5501be4cceeda341a68b2e9a12ce27b26c5",
-    "mtime": "2026-11-28T08:30:13.647Z"
+    "mtime": "2026-11-24T05:41:45.201Z"
    },
    {
     "file": "tests/out/spintorque-347e.json",
     "bytes": 149214,
     "sha256": "3f06ae5055d139be601e3a6b41f00fd575f86702b83b1b4e6a97293bb0b973c4",
-    "mtime": "2026-11-28T08:30:13.871Z"
+    "mtime": "2026-11-24T05:41:45.373Z"
    },
    {
     "file": "tests/out/binbooks-w322b.json",
     "bytes": 93889,
     "sha256": "917c5d485c9f87adf04e8904e837cfbfac74d20901181a5f73c899824bbd803e",
-    "mtime": "2026-11-28T08:30:13.575Z"
+    "mtime": "2026-11-26T16:18:12.505Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w359c-p3tables.mjs",
-    "bytes": 9515,
-    "sha256": "a13b3bddf754fa7e4f4e9c40e876df77ce063a0b7011e695b9f89a3669364477",
-    "mtime": "2026-11-28T08:33:11.737Z"
+    "bytes": 9552,
+    "sha256": "645e54c101b1618e464a2f2c8253031ba617d90528632f0d0fd1d74a428e58ca",
+    "mtime": "2026-11-29T07:01:28.818Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-28T08:30:13.451Z"
+    "mtime": "2026-11-24T05:41:45.045Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-11-28T08:30:13.495Z"
+    "mtime": "2026-11-24T05:41:45.093Z"
    },
    {
     "file": "tests/lib-w359c-p3tables.mjs",
     "bytes": 29669,
     "sha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
-    "mtime": "2026-11-28T08:32:57.348Z"
+    "mtime": "2026-11-28T11:16:09.376Z"
    }
   ],
-  "codeSha256": "bee9b59cbd56344099d1273a36e12b5816abf6fe9b8a3e45a0d64580efd3dedd",
+  "codeSha256": "c13b9e563ae799f6112cb8469e0d5df89fb0bb83ce0c8b3ac471e448f7163415",
   "harnessVersion": "w359c-p3tables-1",
   "stage": "p3tables",
   "engine": "Node(html を読まない —— 純関数の lib・既存の正本 4 つを読むだけ)・1 プロセス",
