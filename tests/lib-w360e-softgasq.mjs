@@ -2,13 +2,15 @@
 //   主の候補: 同じ種の原子の対に u(r) = E_X (1/r)^12 − E_X r_c^{−12} − ε_X (1/r − 1/r_c)(r < r_c = 4)。物理化学の側の「柔らかい球」と同じ形(形そのものに、仮説に固有の所は無い)。
 //   量子の効きは、物理化学の側の決まった補正 —— 入るのは、プランクの定数と質量だけで、当てる数は増えない(気体ごとに数 2 つ E_X・ε_X を、的 2 つに当てるまま)。
 //   原仮定者の文(2026-11-29)「量子の効きを、計算を合わせるのに必要な範囲で入れる」。
+//   原仮定者の文(2026-11-29)「当事者時間も、必要に応じて考慮する」—— 決定力場に対して動く原子の時間の進みの因子は、熱の速さでは 1 から 1e-11 の桁しか違わない(travelerTime —— 表には入れていない)。
 //   探索の lib(tests/lib-w358bh-quantum.mjs —— その閉包の tests/lib-w358bd-refit.mjs・lib-w358ba-force.mjs・lib-w358bb-forcebox.mjs。1 字も変えない)を import して口を呼び、
 //   宣言した小さい表を、その場で数え直す。診断だけ —— アプリ・エンジン・内蔵の本・受理器・既存の lib の本文は変えない。ファイルを読まない。乱数を使わない(向きの表は、探索の lib の定めた種のまま)。
 //
 // ■ 式(探索の lib のまま —— この lib は口を呼ぶだけ。足した口は、位相の表の作り〔偶・奇の l を分けて作る〕と、乱数を使わない古典の出会いの積分の点の置き方〔ガウス–ラゲール〕だけ)
 //   (U) 単位の数 q0 = ħ²/(1 u · ℓ² · k_B τ)(CODATA 2018 の ħ・k_B・u と、器の長さ ℓ・温度 τ から、探索の lib の q0calc が数える)。宣言 DECL.q0 は、その数を定数で置いたもの。
 //   (Q1)(Q2) 押しの外れ B の展開の 1 次(ħ² の項)・2 次(ħ⁴ の項 —— 前の因子 π/60)。探索の lib の Bexp。
-//   (P) 位相のずれの和(ヘリウム 4 はスピン 0 のボース粒子 —— 偶の l だけ・入れ替えの項 −2^{−5/2} λ³ つき)。探索の lib の phase1・Bphase。
+//   (P) 位相のずれの和(ヘリウム 4 はスピン 0 のボース粒子 —— 偶の l だけ・入れ替えの項 −2^{−5/2} λ³ つき)。探索の lib の phase1・Bphase・boundStates。
+//       B の列は、束縛の状態の項 Σ(e^{−βE_b} − 1)を足す(探索の B の列と同じ)。当て直しの 23.2 K は、探索の当て直しと同じく、その項を足さない形(足した数は、見る所として並べる)。
 //   (K) 量子の断面積 Q⁽²⁾(ボース粒子 —— 偶の l)・Q⁽¹⁾(区別できる粒の読み —— 全部の l)。η = 5T/(8Ω⁽²²⁾)・自己拡散 × 密度 ÷ 粘性 = (3/5)Ω⁽²²⁾/Ω⁽¹¹⁾。探索の lib の crossQ・etaQ。
 //       古典の出会いの積分: 探索の lib の Qcl(χ の積分 —— 乱数なし)を、Ω の重み x³e^{−x}/6 のガウス–ラゲールの点で(DECL.eta.clGL 点)。
 //   (D) 通常の水素(長さを固定した一対)と、違う種の対(ヘリウムと水素)の、展開の 1 次(並進 + 回転)。探索の lib の gradTableH・B1H・BHMq。
@@ -33,7 +35,7 @@ export const DECL = Object.freeze({
   q0note: '探索では、門の的を 0.27376 に置いた(丸めた数からの手の算術)—— この器は、的との比べの門を置かず、lib の q0calc の数と、宣言の数が同じ、だけを見る',
   mass: Object.freeze({ He: Q.MASS.He, H: Q.MASS.H }),
   targets: Object.freeze({ M: Object.freeze([fz([293.153, 11.863]), fz([23.2, 0])]), H: Object.freeze([fz([298.15, 14.38]), fz([98.15, -2.98])]) }),
-  fitWay: Object.freeze({ M: fz(['293.153 K は展開の 1 次 + 2 次', '23.2 K は位相のずれの和(ボース粒子)']), H: fz(['古典 + 展開の 1 次(並進 + 回転)', '古典 + 展開の 1 次(並進 + 回転)']) }),
+  fitWay: Object.freeze({ M: fz(['293.153 K は展開の 1 次 + 2 次', '23.2 K は位相のずれの和(ボース粒子 —— 探索の当て直しと同じく、束縛の状態の項を足さない形)']), H: fz(['古典 + 展開の 1 次(並進 + 回転)', '古典 + 展開の 1 次(並進 + 回転)']) }),
   fitTol: Object.freeze({ M: 1e-4, H: 1e-6 }),                                // 探索の当て直しの止まりの規則(的の残りが 2 つとも、この数以下で止まる —— cm³/mol)
   fitRel: 1e-4,                                                               // 当て直しが返す数と、宣言の数の、相対の門(収まり 1e-4 cm³/mol ÷ 的の B の数の感度〔E・ε の相対 1 あたり 3 cm³/mol 以上〕≤ 3e-5 —— その 3 倍)
   TBM: fz([5, 10, 15, 20, 23, 24, 50, 100, 200, 300, 400, 500]),              // ヘリウムの B: 12 温度(展開 —— 古典・1 次・2 次)
@@ -139,6 +141,12 @@ export function checkGradH(gt, nu = DECL.nu) {
   return { dF, dT, n: 160 };
 }
 
+/** 当事者時間の因子の大きさ(見る所 —— 表には入れない): 熱の速さ v = √(3 k_B T/m)(2 乗の平均の根)・1 − √(1 − v²/c²) ≈ v²/(2c²) */
+export function travelerTime(K = 300) {
+  const c = 299792458, kB = Q.CODATA.kB, u = Q.CODATA.u, gas = [['He', DECL.mass.He], ['H2', 2 * DECL.mass.H]];
+  return gas.map(([g, mu]) => { const v = Math.sqrt(3 * kB * K / (mu * u)); return { gas: g, K, massU: mu, v, half: v * v / (2 * c * c), exact: 1 - Math.sqrt(1 - v * v / (c * c)) }; });
+}
+
 /* ───────── 零試験(Math の関数をずらさない走行で —— finish から) ───────── */
 export function pureScenes() {
   const z = {}, Z = DECL.zero, m = DECL.mass.He, PCL = P12(MAIN_CL.M);
@@ -184,16 +192,17 @@ export function tablesAll() {
   // 偶の l の位相の表(量子で当てた数・500 K まで)と束縛の状態
   const kmax = kmaxOf(DECL.kmaxFor.K, DECL.kmaxFor.f), tab = phaseTableP(PQ, m, { ks: Q.kGrid(kmax), parity: 'even' });
   const bound = [0, 2, 4].map((l) => Object.assign({ l }, Q.boundStates(l, (r) => Q.potD(r, PQ)[0] / tab.A, Q.RC, tab.A)));
-  J.phaseTab = { kmax, nk: tab.ks.length, A: tab.A, bound: bound.map((b) => ({ l: b.l, n: b.n, E: b.E })) }; mark('phaseEven');
+  J.phaseTab = { kmax, nk: tab.ks.length, A: tab.A, bound: bound.map((b) => ({ l: b.l, n: b.n, E: b.E, EK: b.E.map((e) => e * F.UNITS.tau) })) }; mark('phaseEven');
   // ヘリウムの B: 量子で当てた数(展開 + 位相のずれの和)/古典で当てた数(展開 —— 量子の効きの大きさ)
   J.BM = { q: heBRows(PQ, tab, bound), cl: heBRows(PC, null, null) };
   J.zHT = DECL.zHT.K.map((K) => { const r = J.BM.q.find((q) => q.K === K); return { K, phase: r.phase, exp12: r.exp12, d: r.phase - r.exp12 }; }); mark('BM');
   // ヘリウムの当て直し(宣言の数から —— 293.153 K は展開 1 次 + 2 次・23.2 K は位相のずれの和)
-  { const Bof = (K, P, i) => { const T = toT(K); if (i === 1) { const tb = (P.E === PQ.E && P.eps === PQ.eps) ? tab : phaseTableP(P12(P), m, { ks: Q.kGrid(kmax), parity: 'even' }); return Q.Bphase(T, tb, 'bose', bound) * v; } const e = Q.Bexp(T, P12(P), m); return (e.Bc + e.B1 + e.B2) * v; };
+  { const Bof = (K, P, i) => { const T = toT(K); if (i === 1) { const tb = (P.E === PQ.E && P.eps === PQ.eps) ? tab : phaseTableP(P12(P), m, { ks: Q.kGrid(kmax), parity: 'even' }); return Q.Bphase(T, tb, 'bose') * v; }   /* 束縛の状態の項を足さない(探索の当て直しの形) */ const e = Q.Bexp(T, P12(P), m); return (e.Bc + e.B1 + e.B2) * v; };
     const s = refitHe(MAIN_Q.M, Bof);
     J.fitM = { E: s.E, eps: s.eps, steps: s.steps, status: s.status, resid: s.f.map(r9), residRaw: s.f, check: DECL.targets.M.map(([K]) => { const e = Q.Bexp(toT(K), P12(s), m); return { K, exp12: (e.Bc + e.B1 + e.B2) * v, exp1: (e.Bc + e.B1) * v, cl: e.Bc * v }; }),
       move: { E: s.E / MAIN_CL.M.E - 1, eps: s.eps / MAIN_CL.M.eps - 1, rT300: F.rTurn(s.E, 12, 2 * toT(300)) / F.rTurn(MAIN_CL.M.E, 12, 2 * toT(300)) - 1 }, rT300: F.rTurn(s.E, 12, 2 * toT(300)) }; }
-  J.fitM.check[1].phase = Q.Bphase(toT(DECL.targets.M[1][0]), tab, 'bose', bound) * v; mark('fitM');
+  J.fitM.check[1].phase = Q.Bphase(toT(DECL.targets.M[1][0]), tab, 'bose') * v; J.fitM.check[1].phaseBound = Q.Bphase(toT(DECL.targets.M[1][0]), tab, 'bose', bound) * v;   // 見る所: 束縛の状態の項を足した B(23.2 K)
+  mark('fitM');
   // ヘリウムの粘性(量子の断面積 —— ボース粒子)・自己拡散 × 密度 ÷ 粘性(300 K —— 奇の l の表を 300 K の上の端まで足す)・古典の出会いの積分(300 K)
   { const u = etaUnitM(), E = DECL.eta, kR = kmaxOf(E.rDeK, E.rDeF), ksOdd = tab.ks.filter((k) => k <= kR), od = phaseTableP(PQ, m, { ks: ksOdd, parity: 'odd' }), all = mergeTab(tab, od);
     mark('phaseOdd');
@@ -238,6 +247,7 @@ export function finish(J, unstable = 0) {
   J.pure = { scenes: pureScenes() };
   J.pure.gates = pureGates(J.pure.scenes);
   J.settleUnstable = unstable;
+  J.travel = travelerTime(300);
   J.given = givenRows(J);
   const bq = (K) => J.BM.q.find((r) => r.K === K), bc = (K) => J.BM.cl.find((r) => r.K === K), g1 = (K) => GIVEN.BM.rows[K][0];
   J.summary = {
@@ -258,7 +268,7 @@ export function gatesOf(J) {
     fitHe: J.fitM.status === 'ok' && J.fitM.steps === 0 && J.fitM.residRaw.every((r) => Math.abs(r) <= DECL.fitTol.M) && rel(J.fitM.E, MAIN_Q.M.E) <= DECL.fitRel && rel(J.fitM.eps, MAIN_Q.M.eps) <= DECL.fitRel,
     fitH: J.fitH.status === 'ok' && J.fitH.steps === 0 && J.fitH.residRaw.every((r) => Math.abs(r) <= DECL.fitTol.H) && rel(J.fitH.E, MAIN_Q.H.E) <= DECL.fitRel && rel(J.fitH.eps, MAIN_Q.H.eps) <= DECL.fitRel,
     zG: J.zG.dF <= DECL.zero.zG && J.zG.dT <= DECL.zero.zG,
-    B: J.BM.q.length === DECL.TBM.length && J.BM.q.every((r) => fin(r.exp12) && (DECL.TBMphase.includes(r.K) ? fin(r.phase) : r.phase === null)) && J.BM.cl.every((r) => fin(r.cl)) && J.phaseTab.bound.every((b) => b.n === 0),
+    B: J.BM.q.length === DECL.TBM.length && J.BM.q.every((r) => fin(r.exp12) && (DECL.TBMphase.includes(r.K) ? fin(r.phase) : r.phase === null)) && J.BM.cl.every((r) => fin(r.cl)),
     BH: J.BH.q.length === DECL.TBH.length && J.BH.q.every((r) => fin(r.tot) && r.err > 0) && J.BH.cl.every((r) => fin(r.cl)),
     BHM: J.BHM.length === DECL.rules.length + 1 && J.BHM.every((h) => h.rows.length === DECL.TBHM.length && h.rows.every((r) => fin(h.set === 'cl' ? r.cl : r.tot))),
     eta: J.eta.pts.length === DECL.eta.TK.length && J.eta.pts.every((p) => fin(p.eta)) && fin(J.eta.rDe.v) && fin(J.eta.slope3) && J.eta.cl.length === DECL.eta.clK.length && J.eta.cl.every((c) => fin(c.eta) && fin(c.ratio)),
