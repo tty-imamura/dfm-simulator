@@ -138927,6 +138927,143 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第361便d の塊(ここまで)====
+// ==== 第361便e の塊(ここから —— behavior.wallforce361e・docs.wallforce361e の 2 ブロック。root は SKIP)====
+// ---- 第361便e(原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-29)・統括の検証項目 R544):
+// ----   **論文 5 の気体の圧力 —— 圧縮の箱で、動く壁が受ける力を直に数える列(記録 —— 判定に使わない)**
+// ----   (新設 —— 器 tests/exp-w361e-wallforce.mjs〔html を読まない〕・lib tests/lib-w361e-wallforce.mjs(探索の lib tests/lib-w358bn-wallforce.mjs を import して口を呼ぶ)・
+// ----   文書の lib tests/lib-w361e-wallforcedoc.mjs・正本 tests/out/wallforce-361e.json・入力のファイルは探索の走行の記録 tests/data-w361e-wallforcerec.json と tests/data-w361c-r96boxrec.json〔器が読む〕)。
+// ----   世代切替 = beta 対象 ∧ 器・lib・文書の lib が在る。
+// ----   behavior.wallforce361e: ① 版・宣言・記録の行から数え直した表(第338便c の recheckRun)が正本と同じ ② QA の中で別に書いた式(ρ・閉じた形の δ・運動量の帳簿)③ finish の作り直し・呼ぶだけ
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w361e-wallforce.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w361e-wallforce.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w361e-wallforcedoc.mjs');
+  const wOut = path.join(ROOT, 'tests', 'out', 'wallforce-361e.json'), wRec = path.join(ROOT, 'tests', 'data-w361e-wallforcerec.json'), wRecC = path.join(ROOT, 'tests', 'data-w361c-r96boxrec.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
+    console.log('SKIP behavior.wallforce361e(第361便e の動く壁の力の列の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, L = null, D0 = null, R338 = null, J = null, R = null, RC3 = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); D0 = await import('file://' + wDoc); R338 = await import('file://' + path.join(ROOT, 'tests', 'lib-w338c-recheck.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  try { R = JSON.parse(fs.readFileSync(wRec, 'utf8')); } catch (e) { R = null; }
+  try { RC3 = JSON.parse(fs.readFileSync(wRecC, 'utf8')); } catch (e) { RC3 = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/wallforce-361e.json が読めない');
+    else if (!R || !RC3) bad.push('探索の走行の記録 tests/data-w361e-wallforcerec.json か tests/data-w361c-r96boxrec.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x);
+        // ① 版・宣言・作り直し
+        if (!((L.LIB_VERSION === J.libVersion && /^w361e-wallforce-lib-\d+$/.test(L.LIB_VERSION)) && (X.HARNESS_VERSION === J.version && /^w361e-wallforce-\d+$/.test(X.HARNESS_VERSION)) && /^w361e-wallforcedoc-\d+$/.test(D0.DOC_VERSION) && X.AMEND.length === 0
+          && J.recVersion === R.version && /^w361e-wallforcerec-\d+$/.test(R.version) && J.rec361cVersion === RC3.version && J.meta && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION)) bad.push('① 版(lib・器・文書の lib・記録 2 本・照合の lib)');
+        const DL = L.DECL;
+        if (!(DL.rel === 1e-9 && DL.z2 === 1e-9 && DL.z4 === 1e-6 && DL.z6 === 1e-9 && js(DL.groupIds) === js(['W1-v0.0025', 'W2-v0.01', 'W3-v0.005', 'W4-v0.02', 'W4-v0.04', 'W5-v0.01']) && js(DL.mustHave) === js(['W1-v0.0025', 'W2-v0.01'])))
+          bad.push('① 宣言(門の幅・組の一覧・落とさない組)');
+        const parts = ['rowsCheck', 'rows', 'groups', 'z4', 'z5', 'cross361c', 'omegaB2', 'dropped', 'fixed'], canon = Object.fromEntries(parts.map((k) => [k, J[k]]));
+        const RCk = R338.recheckRun(() => { const T = L.tablesAll(R, RC3); return Object.fromEntries(parts.map((k) => [k, T[k]])); }, canon, parts);
+        const badParts = parts.filter((k) => RCk.diffs[k].n > 0);
+        if (badParts.length) bad.push('① 作り直しが正本と違う(' + badParts.map((k) => k + ' ' + RCk.diffs[k].n + ' 葉・' + RCk.diffs[k].first).join('・') + ')—— 器を走らせ直して正本を書き直す');
+        if (RCk.unstable.length) bad.push('① 尺度の走り直しで構造が変わる葉 ' + RCk.unstable.length);
+        cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・記録 ${R.version}(組 ${R.groups.length}・落とした組 ${R.dropped.length})の表を作り直して正本と同じ(葉 ${RCk.nLeaves})`);
+        // ② QA の中で別に書いた式
+        const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length, se = (v) => { const m = mean(v); return Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1) / v.length); };
+        for (const g of R.groups) {
+          const rho = g.rows.map((r) => r.Jmv / r.Jst - 1), mom = g.rows.map((r) => -(r.P1 - r.P0) / r.Jst), jg = J.groups.find((q) => q.id === g.id);
+          if (!(rho.every((x, i) => Math.abs(x - mom[i]) <= 1e-9) && Math.abs(jg.rho - mean(rho)) <= 1e-9 && Math.abs(jg.zI - mean(rho) / se(rho)) <= 1e-6 * Math.max(1, Math.abs(jg.zI)))) bad.push('② ρ・運動量の帳簿・z_イ ' + g.id);
+          const erf = (x) => { const n = 20000, h = x / n; let s = 1 + Math.exp(-x * x); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * Math.exp(-((i * h) ** 2)); return 2 / Math.sqrt(Math.PI) * s * h / 3; };
+          const r0 = g.rows[0], a = (T, m) => g.vw / Math.sqrt(T / m), wr = (T, m) => { const q = a(T, m); return (1 + q * q) * (1 + erf(q / Math.SQRT2)) + q * Math.sqrt(2 / Math.PI) * Math.exp(-q * q / 2); };
+          const dS = wr(r0.Ts0, (r0.delta1S / (2 * g.vw)) ** 2 * Math.PI * r0.Ts0 / 2) - 1;   // 質量は 1 次の式の数から引き戻す(別の道)
+          if (!(Math.abs(dS - r0.deltaS) <= 1e-6 * Math.abs(r0.deltaS))) bad.push('② 閉じた形の δ(別に書いた erf)' + g.id);
+        }
+        cases.push('② ρ = J_mov ÷ J_stat − 1 = −(P1 − P0) ÷ J_stat(運動量の帳簿)・組の平均と z_イ・閉じた形の δ(別に書いた erf —— 組 ' + R.groups.length + ')');
+        // ③ finish・呼ぶだけ
+        const K = JSON.parse(JSON.stringify(J)); delete K.shape; delete K.gates; delete K.ok; L.finish(K, R);
+        if (!(js(K.shape) === js(J.shape) && js(K.gates) === js(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('③ finish を正本の写しで作り直して違うか門が偽');
+        const tl = rd('tests/lib-w361e-wallforce.mjs'), th = rd('tests/exp-w361e-wallforce.mjs'), td = rd('tests/lib-w361e-wallforcedoc.mjs');
+        const impsH = [...th.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]).sort(), impsL = [...tl.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]).sort();
+        if (!(js(impsL) === js(['lib-w358bn-wallforce.mjs']) && js(impsH) === js(['lib-w272e-provenance.mjs', 'lib-w338c-recheck.mjs', 'lib-w361e-wallforce.mjs']) && !/loadHtml|index\.html/.test(tl + td + th)
+          && !/\bfetch\(|https?\.get\(|child_process|\bcurl\b|readFileSync|import\(/.test(tl + td) && !/from '/.test(td) && !/Math\.random/.test(tl + th) && /process\.exitCode = 1/.test(th) && /unstable > 0/.test(th)
+          && Array.isArray(J.meta.inputs) && js(J.meta.inputs.map((q) => q.file)) === js(['tests/data-w361e-wallforcerec.json', 'tests/data-w361c-r96boxrec.json'])))
+          bad.push('③ 呼ぶだけ(lib は探索の lib 1 本を import・文書の lib は import しない・html を読まない・ファイルを読まない・Math.random なし・失敗と不安定で終了コード 1・入力は記録 2 本)');
+        cases.push(`③ finish の作り直し(門 ${Object.keys(J.gates).length})・呼ぶだけ・失敗で終了コード 1`);
+      } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.wallforce361e', bad.length === 0,
+      `**論文 5 の気体の圧力 —— 圧縮の箱で、動く壁が受ける力を直に数える列(ρ・δ_fm・ω・λ ÷ X・組の数)の作り直しと照合**(第361便e・R544 —— html を読まない・判定に使わない): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- 第361便e: docs.wallforce361e は別の最上位のブロック。世代切替は上と同じ
+// ----   docs.wallforce361e: ① 門・版・来歴・記録の欄 ② 節(見出し・頭の段・表・零試験・読める事と読めない事・申告・ノブの表・決断事項の候補)が文書の lib の字のまま・AI_SPEC §436・PAPER_PLAN ㉓
+// ----     ③ 節の位置(〔第361便d〕の後・第328便の統括の節の前)・段の行・.gitignore・post-merge ④ 書かない語・報の番号・探索の中の呼び名・変異 1
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w361e-wallforce.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w361e-wallforce.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w361e-wallforcedoc.mjs');
+  const wOut = path.join(ROOT, 'tests', 'out', 'wallforce-361e.json'), wRec = path.join(ROOT, 'tests', 'data-w361e-wallforcerec.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
+    console.log('SKIP docs.wallforce361e(第361便e の動く壁の力の列の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, L = null, D0 = null, J = null, R = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); D0 = await import('file://' + wDoc); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  try { R = JSON.parse(fs.readFileSync(wRec, 'utf8')); } catch (e) { R = null; }
+  {
+    const bad = [], cases = [];
+    const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), RT = rd('tests/lib-w281a-regentable.mjs'), GI = rd('.gitignore'), PM = rd('tools/post-merge-qa.sh'), PP = rd('docs/PAPER_PLAN.md');
+    const i0 = PH.indexOf('〔第361便e — '), id = PH.indexOf('〔第361便d — '), iu = PH.indexOf('〔第328便 — 統括');
+    const sec = i0 >= 0 ? secUntilNext329c(PH, i0, /\n〔第\d+便[a-z0-9]* — |\n## /) : '';
+    if (!(i0 >= 0 && id >= 0 && id < i0 && iu > i0)) bad.push('PHYSICS〔第361便e〕が無いか〔第361便d〕の節の前か第328便の統括の節の後ろ');
+    const p7 = PP.indexOf('\n## 7. 順番の案'), p22 = PP.indexOf('\n### ㉒ 表 6n'), p23 = PP.indexOf('\n### ㉓ 表 6o 気体の圧力');
+    const a0 = AS.indexOf('\n## 436. 第361便e'), a35 = AS.indexOf('\n## 435. 第361便d');
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/wallforce-361e.json が読めない');
+    else if (!R) bad.push('探索の走行の記録 tests/data-w361e-wallforcerec.json が読めない');
+    else {
+      const G2 = L.gatesOf(J);
+      if (!(JSON.stringify(G2) === JSON.stringify(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 正本の門(作り直して同じ・全部真)');
+      if (!(J.version === X.HARNESS_VERSION && J.meta && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.stage === 'wallforce' && J.target === 'tests/lib-w361e-wallforce.mjs' && J.meta.scope === undefined && J.meta.recheck && J.meta.recheck.unstable === 0))
+        bad.push('① 版・来歴(html を読まない —— target は lib・settleRun の尺度で構造が変わる葉 0)');
+      if (JSON.stringify(J.decl) !== JSON.stringify(L.DECL) || JSON.stringify(J.plan) !== JSON.stringify(X.PLAN) || JSON.stringify(J.notClaim) !== JSON.stringify(X.NOT_CLAIM)) bad.push('① 正本の宣言が lib と器と違う(器を走らせ直す)');
+      if (!(R.what.indexOf('作り直しの段を持たない') >= 0 && R.fixed.fixCommitAt < R.fixed.firstRunAt && R.groups.every((g) => /^tests\/lib-w358[a-z]+-[a-zA-Z0-9]+\.mjs の /.test(g.mouth) && /^v\d+\.\d+\.\d+$/.test(g.node) && g.ranBy in R.ranByLegend))) bad.push('① 記録の欄(口の名・Node の版・走らせた所の札・固定の時刻が最初の走行の前)');
+      cases.push(`① 正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}・記録の組 ${R.groups.length}`);
+      const want = D0.sectionText(J, R);
+      if (PH.indexOf(want + '\n\n〔第328便 — 統括') < 0) bad.push('② PHYSICS〔第361便e〕が文書の lib の字のまま無い(〔第328便 — 統括〕の直前)');
+      if (PH.indexOf(D0.HEAD) !== i0) bad.push('② 節の見出しが文書の lib の HEAD と違う');
+      for (const [, o] of D0.ORIGINAL) { if (sec.indexOf('「' + o + '」') < 0) bad.push('② 原文が節に逐語で無い'); if (rd('tests/lib-w358an-vdw.mjs').indexOf(o) < 0) bad.push('② 原文が探索の lib の頭の注に在る字と違う'); }
+      if (!(a0 >= 0 && a35 >= 0 && a35 < a0 && AS.indexOf(D0.aiSpecText(J)) === a0 + 1)) bad.push('② AI_SPEC §436 が文書の lib の字のまま無い(§435 の後)');
+      if (!(p22 >= 0 && p23 > p22 && p7 > p23 && PP.indexOf(D0.paperPlanText(J)) === p23 + 1)) bad.push('② PAPER_PLAN の ㉓ 表 6o が文書の lib の字のまま無い(㉒ の後・「## 7.」の前)');
+      cases.push('② 節の全文・見出し・原文 1 つ・§436・㉓ 表 6o が文書の lib の字のまま');
+    }
+    const kt = sec.indexOf('| ノブの名 |'), ktab = kt >= 0 ? sec.slice(kt).split('\n\n')[0].split('\n').slice(2) : [];
+    if (!(ktab.length >= 2 && ktab.every((l) => l.split('|').length === 10 && ['候補', '対照', '不用の見込み'].includes(l.split('|')[7].trim())))) bad.push('③ ノブの表(8 列・状態の欄が 1 語)');
+    for (const w of ['原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-29)', 'R544', '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '線は引かない', '判定に使わない', 'δ_fm', 'z_ア', 'z_イ', 'ω', '読めない事', '申告', '決断事項の候補', '推奨', '次点', '後から足した列'])
+      if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第361便e〕に「' + w + '」が無い');
+    if (!(/S\('wallforce-361e', 'node tests\/exp-w361e-wallforce\.mjs', \['tests\/out\/wallforce-361e\.json'\]/.test(RT) && RT.indexOf('// ==== 第361便e の塊(ここから)====') > RT.indexOf('// ==== 第361便c の塊(ここまで)====') && RT.indexOf('// ==== 第361便c の塊(ここまで)====') >= 0)) bad.push('③ 段の行 wallforce-361e(第361便c の塊の後)');
+    if (!(GI.indexOf('!tests/out/wallforce-361e.json') >= 0 && GI.indexOf('# ==== 第361便e の塊(ここから)====') > GI.indexOf('# ==== 第361便c の塊(ここまで)====') && GI.indexOf('# ==== 第361便c の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第361便c の塊の後)');
+    if (!(PM.indexOf('# ==== 第361便e の塊(ここから)====') > PM.indexOf('# ==== 第361便d の塊(ここまで)====') && PM.indexOf('# ==== 第361便d の塊(ここまで)====') >= 0 && /behavior\.wallforce361e docs\.wallforce361e/.test(PM))) bad.push('③ post-merge に第361便e の塊(第361便d の塊の後)');
+    cases.push('③ ノブの表(8 列)・必須の語・段の行・.gitignore・post-merge');
+    const rvC = (t) => t.split('').reverse().join('');
+    const NG = ['ためか確', 'たし示', 'たし明説', 'たっ合', 'たし認確', 'たし致一', 'たし現再', 'たし正較', 'たれらめか確', '則法 2 第', '関機久永', '付添', '荷電', 'ンローク', '帳台'].map(rvC);
+    const texts = [['PHYSICS〔第361便e〕', sec, true], ['文書の lib', rd('tests/lib-w361e-wallforcedoc.mjs'), true], ['記録', R ? JSON.stringify(R) : '', true], ['器', rd('tests/exp-w361e-wallforce.mjs'), false], ['lib', rd('tests/lib-w361e-wallforce.mjs'), false], ['探索の lib', rd('tests/lib-w358bn-wallforce.mjs'), false]];
+    for (const [nm, tx, ng] of texts) {   // 器と lib の注は「言わないこと」の句を引くので、書かない語の照合は節・文書の lib・記録だけ
+      if (ng) for (const w of NG) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に書かない語(' + w.length + ' 字)');
+      if (/第\d+報|\bAN\d+|第 ?\d+ ?ラウンド|枝 [a-z]{1,2}\b|dfm-simulator-private|roadmap_handoff|wip-wave/.test(tx)) bad.push('④ ' + nm + ' に報の番号・回答の番号か探索の中の呼び名・private の字');
+    }
+    { const T0 = J && R && D0 ? D0.groupTable(J) : ''; if (T0 && sec.replace(T0, T0.replace('| 組 |', '| 糸且 |')).indexOf(T0) >= 0) bad.push('④ 変異(表の 1 字)で落ちない'); }
+    cases.push('④ 書かない語(節と記録 —— lib の注の「言わないこと」の句は外す)・報の番号・探索の中の呼び名・変異 1');
+    add('docs.wallforce361e', bad.length === 0,
+      `**PHYSICS〔第361便e〕(論文 5 の気体の圧力 —— 圧縮の箱で、動く壁が受ける力を直に数える列: ρ・ω と 2 つの極限の数・零試験・申告・決断事項の候補)と AI_SPEC §436・PAPER_PLAN の表 6o**(第361便e・R544): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第361便e の塊(ここまで)====
 // ==== 第361便f の塊(ここから —— lint.exitUnstable361f・docs.unstablefix361f の 2 ブロック。root は SKIP)====
 // ---- 第361便f(原仮定者の回答(2026-11-29)を受けた統括の点検・統括の検証項目 R545): **道具の直し**(標準の形の器の、単独の起動の終了コード —— html・門・閾値・正本の中身は変えない)。
 // ----   lint.exitUnstable361f(本体は tests/lib-w361f-unstablefix.mjs の checkUnstable —— 純関数): tests/exp-w359*.mjs・tests/exp-w36*.mjs の全部が、正本を書いた後

@@ -3801,6 +3801,17 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/r96box-361c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第361便c: 零試験 z1〜z5(古典の B の積分と級数・力の数の微分・壁の押しの閉じた形と 1 次の係数・記録の面の点からの見込み・組ごとの差 ÷ σ)/古典の当て 2 気体と切ることの効き 6/見込み 4 と外れの大きさ 3・1 周/壁の分の式 3 × 2 形/圧縮の箱の組 7 と同じ種の対 4/水素・粘性の記録の平均/第360便b の記録との照らし' }),
   // ==== 第361便c の塊(ここまで)====
+  // ==== 第361便e の塊(ここから)====
+  // ---- 第361便e(統括の検証項目 R544): **論文 5 の気体の圧力 —— 圧縮の箱で、動く壁が受ける力を直に数える列の器(記録 —— 判定に使わない)**
+  //   (段 wallforce-361e —— 正本 tests/out/wallforce-361e.json・lib tests/lib-w361e-wallforce.mjs —— 探索の lib tests/lib-w358bn-wallforce.mjs を呼ぶ。
+  //   入力のファイルは探索の走行の記録 tests/data-w361e-wallforcerec.json と tests/data-w361c-r96boxrec.json —— 段の正本ではない)。**診断だけ**。**html を読まない**。
+  //   箱そのものは回さない(全部、探索の走行の記録)。所要は枝の実測(Node 22・本体 1 回 約 0.3 s × settleRun の 4 回 —— 約 1 s)
+  S('wallforce-361e', 'node tests/exp-w361e-wallforce.mjs', ['tests/out/wallforce-361e.json'], 30, { secSource: 'w361e-branch', node: true,
+    after: ['r96box-361c'],   // 順序だけ(記録 tests/data-w361c-r96boxrec.json を読むので、同じ便の記録の器の後ろに)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 記録の算術と壁の押しの式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/wallforce-361e.json': META_RUN.concat(['/elapsedS']) },
+    note: '第361便e: 種ごとの ρ・δ_fm・ω・λ ÷ X の数え直し/組ごとの平均と z_ア・z_イ/零試験 z2・z4・z6 の作り直しと z1・z5 の記録/〔第361便c〕の記録との T の倍率の照らし' }),
+  // ==== 第361便e の塊(ここまで)====
   // ==== 第361便g の塊(ここから)====
   // ---- 第361便g(統括の検証項目 R546): **論文 5 の気体の圧力 —— パラ水素の押しの外れ(50・80・100 K): 採る数と、回転の準位を持つ道のパラ–パラの組の数(見る所 —— 線は引かない)**
   //   (段 parah2-361g —— 正本 tests/out/parah2-361g.json・lib tests/lib-w361g-parah2.mjs —— tests/lib-w361b-r96h2.mjs と探索の lib tests/lib-w358bk-rotlevel.mjs を呼ぶ。
