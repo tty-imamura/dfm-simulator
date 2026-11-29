@@ -2049,6 +2049,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pcols359e docs.pcols359e"
 #   lint.readCache359f —— 検査の台本の読みの共有の上限まわり)(字の当て先を合わせた既存の鍵 docs.chatHints357h・lint.ciSplit356f・lint.qaHeapRelease310 は、それぞれの便の塊に在る)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.docfix359f lint.readCache359f"
 # ==== 第359便f の塊(ここまで)====
+# ==== 第360便c の塊(ここから)====
+# 第360便c(統括の検証項目 R537 —— 道具の直し 2 つ・html は変えない): 枝 c の新設 2 本(lint.exitCode360c —— 第359便・第360便の標準の形の器が、正本を書いた後に
+#   判定が落ちたら終了コード 1 を立てる行を持つ / docs.toolfix360c —— PHYSICS〔第360便c〕・AI_SPEC §429・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.exitCode360c docs.toolfix360c"
+# ==== 第360便c の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
