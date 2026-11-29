@@ -3760,6 +3760,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/kqbody-360d.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第360便d: 零試験 5/周期の照らし 10 天体/天体ごとの X 6 列 × 3/共通部分 5 列(値の在る天体の端・値の無い天体の条件・水星の模型の線・イオの 2 つの値)/いまの置き方との並び 7/全体の係数の題 17/不確かさの端 2 × 3' }),
   // ==== 第360便d の塊(ここまで)====
+  // ==== 第360便e の塊(ここから)====
+  // ---- 第360便e(統括の検証項目 R539): **論文 5 の気体の圧力 —— 主の候補(力の形・冪 12)に、量子の効きを、物理化学の側の決まった補正として入れた器(押しの外れ・当て直し・粘性 —— 当てる数は、気体ごとに 2 つのまま)**
+  //   (段 softgasq-360e —— 正本 tests/out/softgasq-360e.json・lib tests/lib-w360e-softgasq.mjs —— 探索の lib tests/lib-w358bh-quantum.mjs を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**。
+  //   冪 10・11 の量子の当て・粘性の 5 点・水素の球に均した読み・零試験の探索の回は段に入れない(探索の走行の記録 tests/data-w360e-softgasqrec.json —— 作り直しの段を持たない)
+  S('softgasq-360e', 'node tests/exp-w360e-softgasq.mjs', ['tests/out/softgasq-360e.json'], 500, { secSource: 'w360e-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 位相の表と 2 つの粒の式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/softgasq-360e.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第360便e: 零試験 9/ヘリウムの押しの外れ 12 温度(展開と位相のずれの和 —— 偶の l の表 1 枚)・2 つの道の差 200〜500 K(主の門)/当て直しの確かめ(ヘリウム・水素 —— 宣言の数から)/粘性 3 温度・自己拡散 300 K・古典の出会いの積分 300 K/水素 9 温度/違う種の対 11 温度 × 置き方 2/与えられた値との差' }),
+  // ==== 第360便e の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

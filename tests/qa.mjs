@@ -138066,6 +138066,196 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第360便d の塊(ここまで)====
+// ==== 第360便e の塊(ここから —— behavior.softgasq360e・docs.softgasq360e の 2 ブロック。root は SKIP)====
+// ---- 第360便e(原仮定者の文(2026-11-29)・統括の検証項目 R539):
+// ----   **論文 5 の気体の圧力 —— 主の候補(力の形・冪 12)に、量子の効きを、物理化学の側の決まった補正として入れた段(押しの外れ・当て直し・粘性 —— 当てる数は、気体ごとに 2 つのまま)**
+// ----   (新設 —— 器 tests/exp-w360e-softgasq.mjs〔html を読まない〕・lib tests/lib-w360e-softgasq.mjs(探索の lib tests/lib-w358bh-quantum.mjs を import して口を呼ぶ)・
+// ----   文書の lib tests/lib-w360e-softgasqdoc.mjs・正本 tests/out/softgasq-360e.json・入力のファイルなし・探索の走行の記録 tests/data-w360e-softgasqrec.json〔器は読まない —— 文書の lib が表にするだけ〕。html・本の宣言・エンジン・受理器・既存の lib の本文は変えない)。世代切替 = beta 対象 ∧ 器・lib・文書の lib がある。
+// ----   behavior.softgasq360e(正本と照合 —— html を読まない。器の全部の走り直しは約 100 s × 3 なので、QA では位相の表を作らない所〔ヘリウムの B の展開の列・違う種の対・当て直しの 293.153 K〕を第338便c の recheckRun で作り直す —— 約 15 s):
+// ----     ① 版・宣言・数の組 2 つ・零試験 9 を作り直して全部真・正本の零試験の数と同じ ② 表の一部を作り直して正本と同じ
+// ----     ③ QA の中で別に書いた式: 古典の B のシンプソンの積分・単位の数(CODATA 2018 の数を QA で別に持つ)・粘性の 5T/(8Ω)・ln η の直線の傾き・2 つの道の差・熱の速さ・与えられた値との差の葉
+// ----     ④ lib の finish を正本の写しで作り直して同じ・呼ぶだけ(lib は探索の lib 1 本を import・文書の lib は import しない・器は 3 本・html を読まない・lib は記録を読まない・終了コードの行)
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w360e-softgasq.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w360e-softgasq.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w360e-softgasqdoc.mjs');
+  const wOut = path.join(ROOT, 'tests', 'out', 'softgasq-360e.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
+    console.log('SKIP behavior.softgasq360e(第360便e の気体の圧力の量子の効きの段の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, L = null, D0 = null, R338 = null, QB = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); D0 = await import('file://' + wDoc);
+    R338 = await import('file://' + path.join(ROOT, 'tests', 'lib-w338c-recheck.mjs')); QB = await import('file://' + path.join(ROOT, 'tests', 'lib-w358bh-quantum.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/softgasq-360e.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x);
+        const near = (a, b, t) => (a === b) || Math.abs(a - b) <= t * Math.max(Math.abs(a), Math.abs(b));
+        // ① 版・宣言・数の組・零試験
+        if (!((L.LIB_VERSION === J.libVersion && /^w360e-softgasq-lib-\d+$/.test(L.LIB_VERSION)) && (X.HARNESS_VERSION === J.version && /^w360e-softgasq-\d+$/.test(X.HARNESS_VERSION)) && /^w360e-softgasqdoc-\d+$/.test(D0.DOC_VERSION) && X.AMEND.length === 0
+          && J.meta && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION)) bad.push('① 版(lib・器・文書の lib・版の履歴・照合の lib)');
+        const DL = L.DECL;
+        if (!(DL.rc === 4 && DL.nu === 12 && DL.q0 === 0.27382570559920655 && js(DL.targets) === js({ M: [[293.153, 11.863], [23.2, 0]], H: [[298.15, 14.38], [98.15, -2.98]] }) && js(DL.fitTol) === js({ M: 1e-4, H: 1e-6 }) && DL.fitRel === 1e-4
+          && js(DL.TBM) === js([5, 10, 15, 20, 23, 24, 50, 100, 200, 300, 400, 500]) && js(DL.zHT) === js({ K: [200, 300, 400, 500], gate: 0.05 }) && js(DL.eta.TK) === js([100, 300, 500]) && DL.eta.clGL === 10 && js(DL.TBH) === js([50, 75, 98.15, 100, 113.15, 200, 298.15, 300, 500])
+          && js(DL.tabH) === js({ K: 8000, nR: 960, seed: 2 }) && js(DL.zero) === js({ z0: 1e-6, zHS: 1e-4, zHS0: 1e-3, zHO: 1e-6, zK: 0.02, zG: 1e-5, zC: 1e-6 }) && DL.mass.He === 4.002602 && DL.mass.H === 1.00782503
+          && L.MAIN_Q.M.E === 0.6916701992148127 && L.MAIN_Q.M.eps === 0.18257096467770964 && L.MAIN_Q.H.E === 1.3021573473843346 && L.MAIN_Q.H.eps === 0.2657811429523334
+          && L.MAIN_CL.M.E === 0.6694133809382612 && L.MAIN_CL.M.eps === 0.15244362638202988 && L.MAIN_CL.H.E === 1.2338286454779306 && L.MAIN_CL.H.eps === 0.2367709862833806 && L.GIVEN === QB.R.GIVEN && js(J.mainQ) === js(L.MAIN_Q) && js(J.mainCl) === js(L.MAIN_CL)))
+          bad.push('① 宣言(的・止まりの規則・温度の表・門の数・質量・数の組 2 つ・与えられた値は探索の lib のまま)');
+        const PS = L.pureScenes(), PG = L.pureGates(PS);
+        for (const [k, v] of Object.entries(PG)) if (v !== true) bad.push('① 零試験 ' + k);
+        if (Object.keys(PG).length !== 9 || L.N_PURE !== 9) bad.push('① 零試験の数 ' + Object.keys(PG).length);
+        for (const [k, key] of [['z0', 'rel'], ['zHO', 'r2'], ['zC', 'rel'], ['zU', 'q0'], ['zHS0', 'ratio']]) if (!near(PS[k][key], J.pure.scenes[k][key], 1e-9)) bad.push('① 零試験 ' + k + ' の数が正本と違う');
+        if (!PS.zK.rows.every((r, i) => near(r.r2, J.pure.scenes.zK.rows[i].r2, 1e-6))) bad.push('① 零試験 zK の数が正本と違う');
+        cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・零試験 ${Object.values(PG).filter(Boolean).length}/${Object.keys(PG).length}(単位の数 = 宣言・u = 0 の入れ替えの項〔相対 ${DL.zero.z0}〕・硬い球 2・調和の振動子・古典の極限・違う種の対の古典・位相の表の作り・ガウス–ラゲール)`);
+        // ② 作り直して正本と同じ(位相の表を作らない所)
+        const canon = { BMcl: J.BM.cl, BMqExp: J.BM.q.map((r) => ({ K: r.K, cl: r.cl, q1: r.q1, q2: r.q2, exp12: r.exp12 })), BHM: J.BHM, fit293: J.fitM.check[0] };
+        const RC = R338.recheckRun(() => { const m = DL.mass.He, v = QB.F.UNITS.vol, toT = (K) => K / QB.F.UNITS.tau;
+          const BMcl = L.heBRows(L.MAIN_CL.M, null, null), BMqExp = L.heBRows(L.MAIN_Q.M, null, null).map((r) => ({ K: r.K, cl: r.cl, q1: r.q1, q2: r.q2, exp12: r.exp12 }));
+          const BHM = DL.rules.map((rule) => { const cr = QB.R.crossRuleP(rule, L.MAIN_Q.M, L.MAIN_Q.H, 12); return { set: 'q', rule, E: cr.E, eps: cr.eps, rows: DL.TBHM.map((K) => { const b = QB.BHMq(toT(K), cr, { nR: DL.nRHM }); return { K, cl: b.Bc * v, tr: b.tr * v, rot: b.rot * v, tot: (b.Bc + b.tr + b.rot) * v, ratio1: (b.tr + b.rot) / Math.abs(b.Bc) }; }) }; });
+          const crc = QB.R.crossRuleP('a', L.MAIN_CL.M, L.MAIN_CL.H, 12); BHM.push({ set: 'cl', rule: 'a', E: crc.E, eps: crc.eps, rows: DL.TBHM.map((K) => ({ K, cl: QB.R.BHMcm3(K, crc) })) });
+          const e = QB.Bexp(toT(293.153), { E: L.MAIN_Q.M.E, eps: L.MAIN_Q.M.eps, nu: 12 }, m);
+          return { BMcl, BMqExp, BHM, fit293: { K: 293.153, exp12: (e.Bc + e.B1 + e.B2) * v, exp1: (e.Bc + e.B1) * v, cl: e.Bc * v } }; }, canon, ['BMcl', 'BMqExp', 'BHM', 'fit293']);
+        const diffs = RC.diffs, badParts = ['BMcl', 'BMqExp', 'BHM', 'fit293'].filter((k) => diffs[k].n > 0);
+        if (badParts.length) bad.push('② 作り直しが正本と違う(' + badParts.map((k) => k + ' ' + diffs[k].n + ' 葉・最大 ' + diffs[k].worst + '・' + diffs[k].first + '・' + JSON.stringify(diffs[k].hits[0])).join('・') + ')—— 器を走らせ直して正本を書き直す');
+        if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
+        cases.push(`② ヘリウムの B の展開の列 2 × ${DL.TBM.length}・違う種の対 3 × ${DL.TBHM.length}・当て直しの 293.153 K を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves}・0 と書いた葉 ${RC.nZero})`);
+        // ③ QA の中で別に書いた式
+        const tau = 25.28554761181218, vol = 11.167628181539936;
+        const simpB = (K, E, eps) => { const T = K / tau, rc = 4, n = 40000, h = rc / n, xr = E * Math.pow(1 / rc, 12); let s = 0; for (let i = 1; i <= n; i++) { const r = i * h, w = i === n ? 1 : (i % 2 ? 4 : 2), u = E * (Math.pow(r, -12) - xr) - eps * (1 / r - 1 / rc); s += w * r * r * (1 - Math.exp(-u / T)); } return 2 * Math.PI * s * h / 3 * vol; };
+        for (const [set, P] of [['cl', L.MAIN_CL.M], ['q', L.MAIN_Q.M]]) for (const K of [24, 100, 300]) { const b = J.BM[set].find((r) => r.K === K).cl, sv = simpB(K, P.E, P.eps); if (!(Math.abs(b - sv) <= 2e-3)) bad.push('③ 古典の B(シンプソンで別に積分)' + set + '@' + K + ' ' + b + ' 対 ' + sv); }
+        { const hbar = 1.054571817e-34, kB = 1.380649e-23, u = 1.66053906660e-27, ell = 2.646894802761274e-10, q0 = hbar * hbar / (u * ell * ell * kB * tau); if (!near(q0, DL.q0, 1e-12)) bad.push('③ 単位の数(QA で別に持つ CODATA 2018 の数から)' + q0); }
+        { const etaU = QB.F.etaUnit('M', QB.F.UNITS.ell, QB.F.UNITS.tau) / Math.sqrt(4.0026 / 4); for (const p of J.eta.pts) { const T = p.K / tau; if (!near(5 * T / (8 * p.Om22) * etaU, p.eta, 1e-12)) bad.push('③ 粘性 5T/(8Ω⁽²²⁾)@' + p.K); } }
+        { const x = J.eta.pts.map((p) => Math.log(p.K)), y = J.eta.pts.map((p) => Math.log(p.eta)), mx = x.reduce((a, b) => a + b, 0) / x.length, my = y.reduce((a, b) => a + b, 0) / y.length; let p = 0, q = 0; for (let i = 0; i < x.length; i++) { p += (x[i] - mx) * (y[i] - my); q += (x[i] - mx) ** 2; } if (!near(p / q, J.eta.slope3, 1e-9)) bad.push('③ ln η の直線の傾き(3 点)'); }
+        for (const z of J.zHT) { const r = J.BM.q.find((q) => q.K === z.K); if (!(Math.abs(z.d - (r.phase - r.exp12)) <= 1e-9 && z.phase === r.phase && z.exp12 === r.exp12)) bad.push('③ 2 つの道の差 ' + z.K); }
+        for (const t of J.travel) { const mU = t.gas === 'He' ? 4.002602 : 2 * 1.00782503, vv = Math.sqrt(3 * 1.380649e-23 * 300 / (mU * 1.66053906660e-27)); if (!(near(vv, t.v, 1e-12) && near(vv * vv / (2 * 299792458 ** 2), t.half, 1e-12) && t.half < 3e-11)) bad.push('③ 熱の速さと時間の進みの因子 ' + t.gas); }
+        let nG = 0; for (const [k, arr] of Object.entries(J.given)) for (const r of arr) { nG++; if (k === 'eta') { if (!(Math.abs(r.rel - (r.q / r.given - 1)) <= 1e-8)) bad.push('③ 与えられた値との差 ' + k); } else if (k === 'rDe') { if (!(Math.abs(r.diff - (r.q - r.given)) <= 1e-8)) bad.push('③ 与えられた値との差 ' + k); } else if (!(Math.abs(r.dQ - (r.q - r.given)) <= 1e-8 && Math.abs(r.dCl - (r.cl - r.given)) <= 1e-8)) bad.push('③ 与えられた値との差 ' + k + ' ' + r.K); }
+        if (!(J.given.BM.length >= 15 && J.given.BH.length >= 10 && J.given.BHM.length >= 8 && J.given.eta.length === 3 && J.given.rDe.length === 2)) bad.push('③ 与えられた値との差の行の数');
+        cases.push(`③ 古典の B(シンプソン)6 点・単位の数・粘性の 5T/(8Ω) 3・傾き・2 つの道の差 ${J.zHT.length}・熱の速さ 2・与えられた値との差 ${nG} 行`);
+        // ④ finish を正本の写しで作り直す・呼ぶだけ
+        const K = JSON.parse(JSON.stringify(J)); for (const k of ['summary', 'gates', 'ok', 'given', 'pure', 'travel', 'settleUnstable']) delete K[k]; L.finish(K, J.meta.recheck.unstable);
+        if (!(js(K.summary) === js(J.summary) && js(K.gates) === js(J.gates) && js(K.given) === js(J.given) && js(K.travel) === js(J.travel) && js(L.pureGates(K.pure.scenes)) === js(J.pure.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('④ finish を正本の写しで作り直して違う(まとめ・門・与えられた値との差)か門が偽');
+        const tl = rd('tests/lib-w360e-softgasq.mjs'), th = rd('tests/exp-w360e-softgasq.mjs'), td = rd('tests/lib-w360e-softgasqdoc.mjs');
+        const impsH = [...th.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]).sort(), impsL = [...tl.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]).sort();
+        if (!(js(impsL) === js(['lib-w358bh-quantum.mjs']) && js(impsH) === js(['lib-w272e-provenance.mjs', 'lib-w338c-recheck.mjs', 'lib-w360e-softgasq.mjs']) && !/loadHtml|index\.html/.test(tl + td + th)
+          && !/\bfetch\(|https?\.get\(|child_process|\bcurl\b|readFileSync|import\(/.test(tl + td) && !/\bfetch\(|https?\.get\(|child_process|\bcurl\b/.test(th) && !/from '/.test(td) && !/Math\.random/.test(tl + th) && !/softgasqrec/.test(tl + th.replace(/\/\/.*$/gm, '')) && J.provisional === undefined
+          && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 0 && /\n  if \(!out\.ok\) process\.exitCode = 1;\n/.test(th)))
+          bad.push('④ 呼ぶだけ(lib は探索の lib 1 本を import・文書の lib は import しない・器は 3 本・html を読まない・lib と文書の lib はファイルを読まない・ネットへ取りに行かない・Math.random なし・記録を読まない・入力のファイルなし・仮の値の印なし・門が落ちたら終了コード 1)');
+        cases.push(`④ finish の作り直し(零試験・与えられた値との差・まとめ・門 ${Object.keys(J.gates).length})・lib は探索の lib 1 本を import・html を読まない・記録を読まない・門が落ちたら終了コード 1`);
+      } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.softgasq360e', bad.length === 0,
+      `**論文 5 の気体の圧力 —— 主の候補(力の形・冪 12)に量子の効きを入れた段の押しの外れ・当て直し・違う種の対・粘性の作り直しと照合**(第360便e・R539 —— html を読まない): ${cases.join(' / ')}`
+      + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- 第360便e: docs.softgasq360e は別の最上位のブロック。世代切替は上と同じ
+// ----   docs.softgasq360e(正本と記録): ① 門(lib の gatesOf で作り直して同じ・全部真)・版・来歴(html を読まない —— target は lib・入力のファイルなし・settleRun の meta.recheck)・宣言が lib と器と同じ・記録の行の欄
+// ----     ② 原文 4 つ(lib の頭の注に在る字)と、節の全文(文書の lib の sectionOf —— 表・数の文・並びの 1 枚・残る差の表・ノブの表)が PHYSICS〔第360便e〕に逐語・表 6k が PAPER_PLAN の論文 5 の ⑲ に逐語
+// ----     ③ 節の位置(〔第359便f〕の節の後〔〔第360便a〕が在れば、その後〕・第328便の統括の節の前)・必須の語・ノブの表(6 列・状態の欄が 1 語)・AI_SPEC §431・CHANGELOG(第360便e の行が在れば)・段の行・.gitignore・post-merge
+// ----     ④ 書かない語・禁句・報の番号・探索の中の呼び名・出典の名の型・言い切りの文・変異 2(狙う塊を切り出してから当てる)
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w360e-softgasq.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w360e-softgasq.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w360e-softgasqdoc.mjs');
+  const wOut = path.join(ROOT, 'tests', 'out', 'softgasq-360e.json'), wRec = path.join(ROOT, 'tests', 'data-w360e-softgasqrec.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
+    console.log('SKIP docs.softgasq360e(第360便e の気体の圧力の量子の効きの段の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, L = null, D0 = null, J = null, R = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); D0 = await import('file://' + wDoc); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  try { R = JSON.parse(fs.readFileSync(wRec, 'utf8')); } catch (e) { R = null; }
+  {
+    const bad = [], cases = [];
+    const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), RT = rd('tests/lib-w281a-regentable.mjs'), GI = rd('.gitignore'), PM = rd('tools/post-merge-qa.sh'), CLx = rd('CHANGELOG.md'), PP = rd('docs/PAPER_PLAN.md');
+    const i0 = PH.indexOf('〔第360便e — '), i7 = PH.indexOf('\n## 7. 論文'), ie = PH.indexOf('〔第359便f — '), ia = PH.indexOf('〔第360便a — '), iu = PH.indexOf('〔第328便 — 統括');
+    const sec = i0 >= 0 ? secUntilNext329c(PH, i0, /\n〔第\d+便[a-z0-9]* — |\n## /) : '';
+    if (!(i0 >= 0 && (i7 < 0 || i0 < i7) && ie >= 0 && ie < i0 && (ia < 0 || ia < i0) && iu > i0 && PH.slice(0, i0).endsWith('\n\n') && !PH.slice(0, i0).endsWith('\n\n\n'))) bad.push('PHYSICS〔第360便e〕が無いか〔第359便f〕(〔第360便a〕)の節の前か第328便の統括の節・「## 7.」の後ろか、前の空行が 1 つでない');
+    const p6 = PP.indexOf('\n## 6. 論文5'), p7 = PP.indexOf('\n## 7. 順番の案'), p16 = PP.indexOf('\n### ⑯ 表 6h'), p19 = PP.indexOf('\n### ⑲ 表 6k 気体の圧力'), s6k = (p19 >= 0 && p7 > p19) ? secUntilNext329c(PP, p19 + 1, /\n### |\n## /) : '';
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/softgasq-360e.json が読めない');
+    else if (!R) bad.push('探索の走行の記録 tests/data-w360e-softgasqrec.json が読めない');
+    else {
+      const G2 = L.gatesOf(J);
+      if (!(JSON.stringify(G2) === JSON.stringify(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 正本の門(作り直して同じ・全部真)');
+      if (!(J.version === X.HARNESS_VERSION && J.libVersion === L.LIB_VERSION && J.meta && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.provenanceVersion && J.meta.stage === 'softgasq'
+        && J.target === 'tests/lib-w360e-softgasq.mjs' && J.meta.scope === undefined && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 0 && J.meta.recheck && J.meta.recheck.unstable === 0))
+        bad.push('① 版・来歴(html を読まない —— target は lib・領域の宣言なし・入力のファイルなし・settleRun の尺度で構造が変わる葉 0)');
+      if (JSON.stringify(J.decl) !== JSON.stringify(L.DECL) || JSON.stringify(J.plan) !== JSON.stringify(X.PLAN) || JSON.stringify(J.mainQ) !== JSON.stringify(L.MAIN_Q) || JSON.stringify(J.mainCl) !== JSON.stringify(L.MAIN_CL) || JSON.stringify(J.givenValues) !== JSON.stringify(L.GIVEN) || JSON.stringify(J.notClaim) !== JSON.stringify(X.NOT_CLAIM)) bad.push('① 正本の宣言が lib と器と違う(器を走らせ直す)');
+      const keys = ['set', 'qty', 'gas', 'nu', 'K', 'value', 'width', 'mouth', 'args', 'samples', 'grid', 'node', 'ranAt', 'unit', 'planned'];
+      if (!(/^w360e-softgasqrec-\d+$/.test(R.version) && R.what.indexOf('作り直しの段を持たない') >= 0 && R.what.indexOf('機械で転記') >= 0 && R.rows.length >= 500 && R.rows.every((r) => keys.every((k) => k in r) && /^tests\/lib-w358[a-z]+-[a-zA-Z0-9]+\.mjs の /.test(r.mouth) && /^v\d+\.\d+\.\d+$/.test(r.node) && /^\d{4}-\d{2}-\d{2}$/.test(r.ranAt) && Number.isFinite(r.value) && typeof r.planned === 'boolean' && (r.set in R.sets))
+        && ['BT-cl', 'BT-q', 'FIT-main', 'FIT-exp', 'H-q', 'HM-q-a', 'ETA-q', 'ETA-cl', 'ETAH-q', 'HS-q', 'zero-z5', 'zero-zqfit'].every((s) => R.rows.some((r) => r.set === s))
+        && R.rows.some((r) => r.pass === false && r.qty === 'z0-rel') && R.rows.some((r) => r.pass === false && r.qty === 'zU-q0') && R.rows.some((r) => r.pass === false && r.qty === 'zq-c2' && r.planned === true) && R.rows.some((r) => r.planned === false)))
+        bad.push('① 記録の行の欄(組・量・気体・冪・温度・値・幅・口の名と引数・置き方・Node の版・走らせた日・走行の前に固定したか)と、通らなかった零試験の回 3 つ・後から足した読み');
+      cases.push(`① 正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}・target ${J.target}・記録 ${R.rows.length} 行`);
+      if (!(D0.ORIGINAL.length === 4 && D0.READINGS.length === 4 && D0.ORIGINAL_SRC.length === 4)) bad.push('② 原文の数(4)・読みの数・出どころの lib の数');
+      D0.ORIGINAL.forEach(([, o], k) => { if (sec.indexOf('「' + o + '」') < 0) bad.push('② 原文が節に逐語で無い: ' + o.slice(0, 20)); if (rd(D0.ORIGINAL_SRC[k]).indexOf('「' + o + '」') < 0) bad.push('② 原文が lib の頭の注に在る字と違う: ' + o.slice(0, 20)); });
+      const full = D0.sectionOf(J, R);
+      if (sec.replace(/\n+$/, '') !== full) bad.push('② PHYSICS〔第360便e〕が文書の lib の節の全文(sectionOf)と逐語で同じでない');
+      const T = D0.tablesOf(J, R), RT2 = D0.recTablesOf(R), F = D0.factsOf(J, R);
+      for (const [k, v] of Object.entries(T)) if (sec.indexOf(v) < 0) bad.push('② 節に表 ' + k + ' が逐語で無い');
+      for (const [k, v] of Object.entries(RT2)) if (sec.indexOf(v) < 0) bad.push('② 節に記録の表 ' + k + ' が逐語で無い');
+      for (const [k, v] of Object.entries(F)) if (sec.indexOf(v) < 0) bad.push('② 節に数の文 ' + k + ' が逐語で無い');
+      if (Object.keys(T).length !== 8 || Object.keys(RT2).length !== 3 || Object.keys(F).length !== 11) bad.push('② 表・数の文の数 ' + Object.keys(T).length + '・' + Object.keys(RT2).length + '・' + Object.keys(F).length);
+      const lc = D0.lineCounts(J, R); if (!(lc.better > 0 && lc.worse > 0)) bad.push('② 並びの 1 枚に、差が縮んだ行と広がった行の両方が無い');
+      if (!(p6 >= 0 && p16 > p6 && p19 > p16 && p7 > p19 && s6k.indexOf(D0.table6k(J, R)) >= 0 && s6k.indexOf(D0.REMAIN_NOTE) >= 0)) bad.push('② PAPER_PLAN の論文 5 の ⑲ に表 6k と残る差の但し書きが逐語で無い(⑯ の後・「## 7.」の前)');
+      cases.push(`② 原文 ${D0.ORIGINAL.length} つ・節の全文・表 ${Object.keys(T).length} 本・記録の表 ${Object.keys(RT2).length} 本・数の文 ${Object.keys(F).length} つ(並びの 1 枚: 差が縮んだ行 ${lc.better}・広がった行 ${lc.worse})・表 6k が PAPER_PLAN に逐語`);
+    }
+    const want = ['原仮定者の文(2026-11-29)', '原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-28)', 'R539', '物理化学の側の決まった補正', 'プランクの定数と質量だけ', '当てる数は増えない', '気体ごとに 2 つのまま', '〔第360便a〕', '〔第360便b〕',
+      'tests/exp-w360e-softgasq.mjs', 'tests/out/softgasq-360e.json', 'tests/lib-w360e-softgasq.mjs', 'tests/lib-w358bh-quantum.mjs', 'tests/data-w360e-softgasqrec.json', 'softgasq-360e',
+      '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '与えられた値は、文献の値・未照合', '柔らかい球', '仮説に固有の所は無い', '良く成った行と、悪く成った行を、両方、そのまま書く', '残る', '訳は、数えていない', '合わない所を、形の当て直しで埋めない',
+      '探索では、1e-12 の門を置いて、通らなかった', '門を、数値の作りの誤差の大きさで置き直した', '的との比べの門は置かない', '門にせず、見る所として', '漸近の級数', '数の組が 2 つ在る', '量子で当てた数で、箱を回していない', '乱数を使わない積分の方を、主に読む', '当事者時間', 'この表には入れていない', '核のスピンの数え分け', '束縛の状態',
+      'ノブの表', '何を満たすために足したか', '既定と振った範囲', '効いた量', '効かなかった量', '状態', '決断事項の候補', '推奨', '次点', '得るもの', '失うもの', '言わないこと'];
+    for (const w of want) if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第360便e〕に「' + w + '」が無い');
+    const kt = sec.indexOf('| ノブの名 |'), ktabAll = kt >= 0 ? sec.slice(kt).split('\n\n')[0].split('\n') : [], ktab = ktabAll.slice(2);
+    const states = ktab.map((l) => l.split('|').map((c) => c.trim()).filter((c, k, a) => k > 0 && k < a.length - 1).pop());
+    if (!(ktabAll.length >= 2 && ktabAll[0] === '| ノブの名 | 何を満たすために足したか | 既定と振った範囲 | 効いた量 | 効かなかった量 | 状態 |' && ktab.length >= 3
+      && ktab.every((l) => l.split('|').length === 8 && l.indexOf('\\|') < 0) && states.every((x) => ['候補', '対照', '不用の見込み'].includes(x))))
+      bad.push('③ ノブの表(6 列・縦棒の逃がしなし・状態の欄が 1 語)');
+    const a0 = AS.indexOf('\n## 431. 第360便e'), ai = a0 >= 0 ? secUntilNext329c(AS, a0, '\n## ') : '', a26 = AS.indexOf('\n## 426. 第359便f');
+    if (!(a0 >= 0 && a26 >= 0 && a26 < a0 && ai.indexOf('tests/out/softgasq-360e.json') >= 0 && ai.indexOf('SYSTEM_PROMPT には載せない') >= 0 && ai.indexOf('候補') >= 0 && ai.indexOf('R539') >= 0 && ai.indexOf('探索の走行の記録') >= 0 && ai.indexOf('物理化学の側の決まった補正') >= 0 && ai.indexOf('数の組が 2 つ在る') >= 0))
+      bad.push('③ AI_SPEC §431(§426 の後・正本・SYSTEM_PROMPT・候補・R539・探索の走行の記録・物理化学の側の決まった補正・数の組が 2 つ)');
+    const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const kz = cls.findIndex((l) => l.indexOf('**第360便e**') >= 0), clz = kz >= 0 ? cls[kz] : '';
+    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360e-softgasq.mjs') >= 0 && clz.indexOf('softgasq-360e') >= 0 && clz.indexOf('R539') >= 0))
+      bad.push('③ CHANGELOG の第360便e の行(見出しより後・器と段の名・R539)');
+    if (!(/S\('softgasq-360e', 'node tests\/exp-w360e-softgasq\.mjs', \['tests\/out\/softgasq-360e\.json'\]/.test(RT) && RT.indexOf('// ==== 第360便e の塊(ここから)====') > RT.indexOf('// ==== 第359便e の塊(ここまで)====') && RT.indexOf('// ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 softgasq-360e(第359便e の塊の後)');
+    if (!(GI.indexOf('!tests/out/softgasq-360e.json') >= 0 && GI.indexOf('# ==== 第360便e の塊(ここから)====') > GI.indexOf('# ==== 第359便e の塊(ここまで)====') && GI.indexOf('# ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第359便e の塊の後)');
+    if (!(PM.indexOf('# ==== 第360便e の塊(ここから)====') > PM.indexOf('# ==== 第359便f の塊(ここまで)====') && PM.indexOf('# ==== 第359便f の塊(ここまで)====') >= 0 && /behavior\.softgasq360e docs\.softgasq360e/.test(PM))) bad.push('③ post-merge に第360便e の塊(第359便f の塊の後)');
+    cases.push('③ 節の位置・必須の語 ' + want.length + '・ノブの表(6 列・状態の欄)・AI_SPEC §431(次の見出しまで)・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')・段の行・.gitignore・post-merge');
+    const dropOrig = (t) => (D0 ? D0.ORIGINAL.reduce((s, [, o]) => s.split(o).join(''), t) : t);   // 原文(言葉を変えずに引く)は書かない語の照合から外す
+    const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
+    const W360 = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'たし認確', 'たし致一', 'たっ乗に線の式', 'たっ乗に線'].map(rvC);   // 言い切りの文(「決まった補正」は、物理化学の側の補正の名 —— 照合から外す)
+    const NGC = [cpC([0x518d, 0x73fe]), cpC([0x5408, 0x308f, 0x305b, 0x3089, 0x308c, 0x306a, 0x3044]), cpC([0x666e, 0x904d, 0x5b9a, 0x6570]), cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb]),
+      cpC([0x30d5, 0x30a3, 0x30c3, 0x30c8]), cpC([0x8f03, 0x6b63]), cpC([0x5b8c, 0x5168, 0x306b, 0x4e00, 0x81f4]), cpC([0x8a18, 0x61b6]), cpC([0x96fb, 0x8377]), cpC([0x30af, 0x30fc, 0x30ed, 0x30f3]),
+      cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x30e9, 0x30a6, 0x30f3, 0x30c9]), cpC([0x53f0, 0x5e33]), cpC([0x4eee, 0x8aac, 0x306e, 0x5f0f])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA'].map(rvC));   // 禁句(文字で持たない)
+    const texts = [['PHYSICS〔第360便e〕', sec], ['AI_SPEC §431', ai], ['PAPER_PLAN の表 6k', s6k], ['器', rd('tests/exp-w360e-softgasq.mjs')], ['lib', rd('tests/lib-w360e-softgasq.mjs')], ['文書の lib', rd('tests/lib-w360e-softgasqdoc.mjs')], ['記録', rd('tests/data-w360e-softgasqrec.json')]];
+    if (kz >= 0) texts.push(['CHANGELOG の第360便e の行', clz]);
+    for (const [nm, tx0] of texts) {
+      const tx = dropOrig(tx0).split('決まった補正').join('');
+      for (const w of NGC.concat(W360)) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に禁句か書かない語(' + w.length + ' 字)');
+      if (/第\d+報|\bAN\d+|第 ?\d+ ?ラウンド|枝 [a-z]{1,2}\b|quantum-358bh/.test(tx)) bad.push('④ ' + nm + ' に報の番号・回答の番号か探索の中の呼び名');
+      if (/[A-Z][a-z]+(?:-[A-Z][a-z]+)? (?:ほか )?(?:19|20)\d\d|[A-Z][a-z]+ et al/.test(tx)) bad.push('④ ' + nm + ' に出典の名の型(著者 + 年)');
+    }
+    // 変異の自己試験(狙う塊を切り出してから当てる): 原文の 1 字・表の 1 字
+    { const o1 = D0 ? D0.ORIGINAL[0][1] : '', s2 = D0 ? sec.split(o1).join(o1.replace('必要な範囲', '必要な範図')) : '', T0 = J && R && D0 ? D0.tablesOf(J, R) : {}, k0 = 'BM';
+      if (D0 && s2.indexOf('「' + o1 + '」') >= 0) bad.push('④ 変異(原文の 1 字)で落ちない');
+      if (T0[k0] && sec.replace(T0[k0], T0[k0].replace('| 5 |', '| 5¦')).indexOf(T0[k0]) >= 0) bad.push('④ 変異(表の 1 字)で落ちない'); }
+    cases.push('④ 書かない語・禁句・報の番号・探索の中の呼び名・出典の名の型・言い切りの文(節・AI_SPEC・表 6k・器・lib・文書の lib・記録 —— 原文は外す)・変異 2 つ');
+    add('docs.softgasq360e', bad.length === 0,
+      `**PHYSICS〔第360便e〕(論文 5 の気体の圧力・主の候補〔力の形・冪 12〕に量子の効きを入れた段 —— 2 つの道・当て直し・粘性・水素と違う種の対・並びの 1 枚・残る差・数の組 2 つ・決断事項の候補)と PAPER_PLAN の表 6k**(第360便e・R539): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第360便e の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
