@@ -1,4 +1,4 @@
-# サンプル状況一覧(v1.49-b359・第279便a)
+# サンプル状況一覧(v1.49-b360・第279便a)
 
 > **この文書は生成物である —— 手で直さない。** 器 `tests/exp-w279a-samplestatus.mjs` が、原稿 `tests/data-w279a-samplestatus-src.json`(目的・状況・根拠 ID)と正本 `tests/out/calaudit-w249.json`(verdictLedger)・`tests/out/charonwin-w278b.json`(冥王星–カロンの同一定義の比較値)から作り、`beta/index.html` の生成領域 `sample-status` と正本 `tests/out/samplestatus-w279a.json` を同時に書く。QA `docs.sampleStatus-sync`(この表 ↔ html ↔ 正本)と `preset.statusLedger-sync`(html の較正欄 ↔ calaudit)が照合する。
 > 原仮定者の裁定(第69報)「各サンプルについて目的と状況を一覧化する(一覧の情報はサンプルの『概要』で利用する)」への対応。アプリの「説明」タブの 🔖概要(1 行 3 節「目的。状況。較正。」)と状態チップは、この表と同じ宣言から出ている。
@@ -231,10 +231,10 @@
 > **測った値の転記であって判定ではない**(第282便・原仮定者の指示 2026-09-26)。時間は html の生成領域に入れない(時間で html を変えない)。数は `tests/lib-w281a-regentable.mjs`(段の実測秒)・`tests/out/calaudit-w249.json`(各本の壁時計)・`tests/out/qa-results-full-beta.json`(試験ごとの所要 ms)の転記で、走行のたびに変わる。
 
 - **較正走行(calaudit)**: 較正母集団の各本を calaudit が走らせた壁時計(段 dt / dt/2 / dt/4 の和・`presets[].run.timeBudget[].wallSec`。第283便c: dt/8 は常時の鎖から外した —— 旧形式の記録だけ dt/8 を 1 回数える・転記した段〔再利用〕は和に入れず「元 N s」を添える)。母集団の外の本は「—」。
-- **再利用 h2/h4 の内訳**(第284便c): 転記した段は **h2**(dt/2 の同一便の再走の転記 —— h の生の走行がビット一致・`skippedBy:"reuse-dt2"`)3 段(元の走行 36.8 s)・**h4**(同一契約の dt/4 の転記 —— `skippedBy:"reuse"`)3 段(元の走行 80.5 s)。第284便c から dt/4 は常時の鎖では例外の登録簿の本だけ(登録の外の本は dt/4 の段が無い)。**転記は収束の証明ではない**。
+- **再利用 h2/h4 の内訳**(第284便c): 転記した段は **h2**(dt/2 の同一便の再走の転記 —— h の生の走行がビット一致・`skippedBy:"reuse-dt2"`)3 段(元の走行 44.3 s)・**h4**(同一契約の dt/4 の転記 —— `skippedBy:"reuse"`)3 段(元の走行 80.5 s)。第284便c から dt/4 は常時の鎖では例外の登録簿の本だけ(登録の外の本は dt/4 の段が無い)。**転記は収束の証明ではない**。
 - **再生成の段**: 下の「再生成の段の表」に段ごとの実測秒と対象の本を置いた(第318便 —— 本の表の段の列は外した)。段の所要は対象の本で共有する(本ごとに足し上げない)。
-- **宣言の無い段**(どの本に関与するかを宣言していない 168 段・実測 6599 s —— うち **html を読まない段** 160 段・実測 6391 s〔対象が lib・CSV・正本 —— html の変更では作り直さない〕・**物理の部分(htmlPhys)の段** 7 段・実測 208 s〔第325便a —— 段が読むと宣言した html の部分だけで比べる。版名・説明だけの差では作り直さない〕・**html の全文を文字列で読むと宣言した段** 1 段・実測 0.00 s〔第327便c —— 物理は読まず全文の語を数える(理由を宣言)〕・**対象 html の全体に縛られる段** 0 段・実測 0.00 s)と**常時群**(14 段・実測 1035 s・毎回走る)は下の「再生成の段の表」で区分「html を読まない」「物理の部分(htmlPhys)」「html の全文(宣言)」「宣言なし(html 全体)」「常時群」として載せる。現行の段 382 段の実測秒の和 81846 s(22.73 h・逐次の上限。履歴の段は除く)。
-- **保存 QA の来歴**(第320便d): 保存物は版名 `v1.49-b359`・commit fef7e4f・2026-11-28T17:50:33.523Z・対象 html の sha 8049f0b29279 —— 今の html(版名 `v1.49-b359`)に対して この html の QA の保存物。
+- **宣言の無い段**(どの本に関与するかを宣言していない 172 段・実測 7770 s —— うち **html を読まない段** 164 段・実測 7562 s〔対象が lib・CSV・正本 —— html の変更では作り直さない〕・**物理の部分(htmlPhys)の段** 7 段・実測 208 s〔第325便a —— 段が読むと宣言した html の部分だけで比べる。版名・説明だけの差では作り直さない〕・**html の全文を文字列で読むと宣言した段** 1 段・実測 0.00 s〔第327便c —— 物理は読まず全文の語を数える(理由を宣言)〕・**対象 html の全体に縛られる段** 0 段・実測 0.00 s)と**常時群**(14 段・実測 1035 s・毎回走る)は下の「再生成の段の表」で区分「html を読まない」「物理の部分(htmlPhys)」「html の全文(宣言)」「宣言なし(html 全体)」「常時群」として載せる。現行の段 386 段の実測秒の和 83017 s(23.06 h・逐次の上限。履歴の段は除く)。
+- **保存 QA の来歴**(第320便d): 保存物は版名 `v1.49-b359`・commit fef7e4f・2026-11-28T17:50:33.523Z・対象 html の sha 8049f0b29279 —— 今の html(版名 `v1.49-b360`)に対して **前の便のゲートの保存物**(1 便遅れる —— 鎖の常時群の段 samplestatus はゲートの QA の前に走る)。
 - **保存 QA**: `tests/out/qa-results-full-beta.json`(1938 試験・全体 11355 s・commit fef7e4f)のうち、**その本の claims が挙げる testId と、原稿 `tests/data-w279a-samplestatus-src.json` の `qaTargets` がその本を挙げた試験**(帰属 w283e-1 —— 試験の id の部分文字列では帰属させない)の所要の和と本数(1 つの試験が複数の本に数えられうる —— 本ごとの列は重なりを含む)。どちらにも無い本は「帰属なし」(6 本)。内訳は所要の上位 3。
 
 | 本 | 較正走行(s) | 段別(s) | 保存 QA(s・本数) | QA の内訳(上位 3) |
@@ -318,13 +318,13 @@
 | 📀 `shapeToyDiskCore` | — | — | 0.39・1 | `preset.shapeToyDiskCore` 0.39 |
 | 🧹 `shapeToyArmCore` | — | — | 0.18・1 | `preset.shapeToyArmCore` 0.18 |
 | 🎢 `shapeToySpiralCore` | — | — | 5.00・4 | `behavior.spiralGeometry` 4.01・`preset.shapeToySpiral` 0.91・`preset.shapeToySpiral` 0.06 |
-| 🌙 `earthMoonReal` | 101 | dt 34.3・dt/2 67.1 | 0.02・1 | `preset.earthMoonReal` 0.02 |
-| 🔆 `emAuditSolar` | 3.10 | dt 1.00・dt/2 2.09 | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
+| 🌙 `earthMoonReal` | 126 | dt 41.7・dt/2 84.4 | 0.02・1 | `preset.earthMoonReal` 0.02 |
+| 🔆 `emAuditSolar` | 3.52 | dt 1.20・dt/2 2.33 | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
 | 🌦️ `earthMoonSunInertial3d` | — | — | 36.7・10 | `behavior.gLocNull307` 28.6・`behavior.wbgDirect302` 2.08・`behavior.wbgEstimate302` 1.47 |
 | 🌔 `earthMoonOnly3d` | — | — | 2.34・3 | `behavior.wbgEstimate302` 1.47・`preset.earthReorg300` 0.80・`behavior.dragNorm301` 0.07 |
 | 📶 `qLockRadialAudit` | — | — | 1.52・2 | `behavior.qlockRadial` 1.50・`preset.qLockRadialAudit` 0.02 |
 | 📐 `qLockRadialAuditQ3` | — | — | 1.52・2 | `behavior.qlockRadial` 1.50・`preset.qLockRadialAuditQ3` 0.02 |
-| ☄️ `mercuryReal` | 6.49 | dt 2.21・dt/2 4.29 | 0.01・1 | `preset.mercuryReal` 0.01 |
+| ☄️ `mercuryReal` | 8.61 | dt 3.07・dt/2 5.54 | 0.01・1 | `preset.mercuryReal` 0.01 |
 | 🟫 `mercurySunInertialFit` | — | — | 125・8 | `ui.liveMeasure297` 116・`behavior.gLoc302` 5.64・`ui.wbgSlider302` 1.31 |
 | 🌡️ `mercurySunInertial3d` | — | — | 12.9・11 | `behavior.gLoc302` 5.64・`behavior.wbgEstimate302` 1.47・`ui.softeningFloorSlider305` 1.31 |
 | 🌋 `venusSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
@@ -335,30 +335,30 @@
 | 🔷 `uranusSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
 | 💙 `neptuneSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
 | 🗺️ `solarSystem16Inertial3d` | — | — | 6.22・3 | `behavior.solar16Builtin318c` 4.22・`preset.solarSystem16Inertial3d` 1.98・`docs.solar16Builtin318c` 0.02 |
-| 🟠 `jupiterGalilean` | 41.0 | dt 14.2・dt/2 26.8 | 0.94・2 | `behavior.jupiter` 0.92・`preset.jupiterGalilean` 0.01 |
-| 🌇 `venusReal` | 17.9 | dt 6.26・dt/2 11.6 | 10.5・2 | `behavior.venusReal` 10.5・`preset.venusReal` 0.01 |
-| 🥔 `marsMoonsReal` | 14.6 | dt 4.84・dt/2 9.81 | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
-| 🥶 `plutoCharonDiagInput` | 176 | dt 58.7・dt/2 117 | 0.02・1 | `preset.plutoCharonDiagInput` 0.02 |
+| 🟠 `jupiterGalilean` | 43.5 | dt 14.6・dt/2 28.9 | 0.94・2 | `behavior.jupiter` 0.92・`preset.jupiterGalilean` 0.01 |
+| 🌇 `venusReal` | 24.8 | dt 7.57・dt/2 17.2 | 10.5・2 | `behavior.venusReal` 10.5・`preset.venusReal` 0.01 |
+| 🥔 `marsMoonsReal` | 17.5 | dt 5.80・dt/2 11.7 | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
+| 🥶 `plutoCharonDiagInput` | 235 | dt 77.4・dt/2 158 | 0.02・1 | `preset.plutoCharonDiagInput` 0.02 |
 | 🟪 `plutoCharonInertialFit` | — | — | 7.06・8 | `behavior.wbgDirect302` 2.08・`behavior.wbgEstimate302` 1.47・`behavior.shell304` 1.22 |
-| 💠 `uranusReal` | 47.2 | dt 47.2 | 0.12・2 | `preset.uranusReal` 0.12・`behavior.uranusReal` 0.00 |
-| 🌊 `neptuneReal` | 5.38 | dt 2.06・dt/2 3.31 | 0.01・2 | `preset.neptuneReal` 0.01・`behavior.neptuneReal` 0.00 |
-| ✨ `alphaCenAB` | 8.48 | dt 8.48・dt/2 再利用〔h2〕(元 16.6)・dt/4 再利用〔h4〕(元 36.2) | 6.04・2 | `behavior.alphaCenAB` 6.03・`preset.alphaCenAB` 0.02 |
-| 🌟 `siriusAB` | 4.62 | dt 4.62・dt/2 再利用〔h2〕(元 10.2)・dt/4 再利用〔h4〕(元 22.8) | 5.35・2 | `behavior.siriusAB` 5.33・`preset.siriusAB` 0.02 |
+| 💠 `uranusReal` | 51.4 | dt 51.4 | 0.12・2 | `preset.uranusReal` 0.12・`behavior.uranusReal` 0.00 |
+| 🌊 `neptuneReal` | 6.34 | dt 2.34・dt/2 3.99 | 0.01・2 | `preset.neptuneReal` 0.01・`behavior.neptuneReal` 0.00 |
+| ✨ `alphaCenAB` | 9.94 | dt 9.94・dt/2 再利用〔h2〕(元 20.9)・dt/4 再利用〔h4〕(元 36.2) | 6.04・2 | `behavior.alphaCenAB` 6.03・`preset.alphaCenAB` 0.02 |
+| 🌟 `siriusAB` | 6.24 | dt 6.24・dt/2 再利用〔h2〕(元 12.2)・dt/4 再利用〔h4〕(元 22.8) | 5.35・2 | `behavior.siriusAB` 5.33・`preset.siriusAB` 0.02 |
 | 🌠 `siriusABInertial3d` | — | — | 0.24・2 | `behavior.binBooks322b` 0.21・`docs.binBooks322b` 0.03 |
 | 🔶 `alphaCenABInertial3d` | — | — | 0.24・2 | `behavior.binBooks322b` 0.21・`docs.binBooks322b` 0.03 |
 | 🔸 `alphaCenABInertial3dJ` | — | — | 0.73・2 | `behavior.obsSpin324b` 0.68・`docs.obsSpin324b` 0.05 |
 | 📟 `psrDoubleABInertial3d` | — | — | 0.73・2 | `behavior.obsSpin324b` 0.68・`docs.obsSpin324b` 0.05 |
-| 📻 `psrDoubleAB` | 8.51 | dt 2.79・dt/2 5.72 | 0.03・2 | `preset.psrDoubleAB` 0.03・`behavior.psrDoubleAB` 0.00 |
-| 🧮 `psrJ1757DFM` | 5.53 | dt 1.90・dt/2 3.63 | 0.02・1 | `preset.psrJ1757DFM` 0.02 |
-| 🩺 `psrJ1946DFM` | 2.64 | dt 0.94・dt/2 1.70 | 0.02・1 | `preset.psrJ1946DFM` 0.02 |
-| 📿 `psrB1534` | 39.9 | dt 12.9・dt/2 27.0 | 0.02・1 | `preset.psrB1534` 0.02 |
-| 🎐 `gw150914` | 1.42 | dt 0.47・dt/2 0.94 | 8.47・2 | `behavior.gw150914` 8.45・`preset.gw150914` 0.01 |
-| ⏰ `gw150914Merge4s` | 0.15 | dt 0.08・dt/2 0.07 | 0.02・1 | `preset.gw150914Merge4s` 0.02 |
+| 📻 `psrDoubleAB` | 10.8 | dt 3.65・dt/2 7.16 | 0.03・2 | `preset.psrDoubleAB` 0.03・`behavior.psrDoubleAB` 0.00 |
+| 🧮 `psrJ1757DFM` | 7.00 | dt 2.39・dt/2 4.61 | 0.02・1 | `preset.psrJ1757DFM` 0.02 |
+| 🩺 `psrJ1946DFM` | 3.16 | dt 1.08・dt/2 2.08 | 0.02・1 | `preset.psrJ1946DFM` 0.02 |
+| 📿 `psrB1534` | 56.1 | dt 18.1・dt/2 38.0 | 0.02・1 | `preset.psrB1534` 0.02 |
+| 🎐 `gw150914` | 1.98 | dt 0.67・dt/2 1.32 | 8.47・2 | `behavior.gw150914` 8.45・`preset.gw150914` 0.01 |
+| ⏰ `gw150914Merge4s` | 0.21 | dt 0.08・dt/2 0.13 | 0.02・1 | `preset.gw150914Merge4s` 0.02 |
 | ⚛️ `gw150914SpinDipole` | — | — | 0.02・1 | `preset.gw150914SpinDipole` 0.02 |
-| 📡 `saturnZonalD68` | 5.26 | dt 5.26・dt/2 再利用〔h2〕(元 10.00)・dt/4 再利用〔h4〕(元 21.6) | 17.0・4 | `zonal.d68-realunit` 16.9・`zonal.analytic-d68` 0.04・`preset.saturnZonalD68` 0.03 |
+| 📡 `saturnZonalD68` | 4.91 | dt 4.91・dt/2 再利用〔h2〕(元 11.1)・dt/4 再利用〔h4〕(元 21.6) | 17.0・4 | `zonal.d68-realunit` 16.9・`zonal.analytic-d68` 0.04・`preset.saturnZonalD68` 0.03 |
 | 🧷 `saturnD68Consistent` | — | — | 0.02・1 | `preset.saturnD68Consistent` 0.02 |
 | 📎 `saturnD68ObsOrbit` | — | — | 0.01・1 | `preset.saturnD68ObsOrbit` 0.01 |
-| 💍 `saturnRingReal` | 105 | dt 105 | 0.29・2 | `preset.saturnRingReal` 0.17・`wave121.ui` 0.13 |
+| 💍 `saturnRingReal` | 116 | dt 116 | 0.29・2 | `preset.saturnRingReal` 0.17・`wave121.ui` 0.13 |
 | 🍇 `tuc47` | — | — | 1.03・2 | `preset.tuc47` 1.03・`behavior.tuc47` 0.00 |
 | 🌃 `ngc3198` | — | — | 2.11・2 | `preset.ngc3198` 2.11・`behavior.ngc3198` 0.00 |
 | 🥀 `supernovaProg` | — | — | 0.01・1 | `preset.supernovaProg` 0.01 |
@@ -366,7 +366,7 @@
 
 ### 再生成の段の表
 
-> 段 382(履歴の段を除く)・実測秒の和 81846 s。実測秒は `tests/lib-w281a-regentable.mjs` の段の秒(段 1 回の実測 —— 対象の本で共有する)。区分: **常時群** = 毎回走る段・**領域の宣言** = REGEN_SCOPE の presets で対象の本を宣言した段・**物理の部分(htmlPhys)** = 領域の宣言は無いが段が読む html の部分(第325便a の宣言 —— 版名・説明の欄・注釈を外した部分)だけで刻印の html と比べる段(第326便e)・**html の全文(宣言)** = 物理を読まず html の全文を文字列で読むと理由つきで宣言した段(第327便c —— 外部名の出現数など)・**宣言なし(html 全体)** = 対象 html の全体に縛られる段・**html を読まない** = 宣言は無いが対象が lib・CSV・正本の段(第320便d —— html の変更では作り直さない)。対象: **all** = 内蔵の全本(189 本)・それ以外は宣言した本のうち掲載の本の列挙(掲載の外の本は数だけ)。並びは実測秒の大きい順。
+> 段 386(履歴の段を除く)・実測秒の和 83017 s。実測秒は `tests/lib-w281a-regentable.mjs` の段の秒(段 1 回の実測 —— 対象の本で共有する)。区分: **常時群** = 毎回走る段・**領域の宣言** = REGEN_SCOPE の presets で対象の本を宣言した段・**物理の部分(htmlPhys)** = 領域の宣言は無いが段が読む html の部分(第325便a の宣言 —— 版名・説明の欄・注釈を外した部分)だけで刻印の html と比べる段(第326便e)・**html の全文(宣言)** = 物理を読まず html の全文を文字列で読むと理由つきで宣言した段(第327便c —— 外部名の出現数など)・**宣言なし(html 全体)** = 対象 html の全体に縛られる段・**html を読まない** = 宣言は無いが対象が lib・CSV・正本の段(第320便d —— html の変更では作り直さない)。対象: **all** = 内蔵の全本(189 本)・それ以外は宣言した本のうち掲載の本の列挙(掲載の外の本は数だけ)。並びは実測秒の大きい順。
 
 | 段 | 実測(s) | 区分 | 対象の本 |
 |---|---|---|---|
@@ -418,12 +418,14 @@
 | planets3d-299c | 525 | 領域の宣言 | 17 本: 🌦️ `earthMoonSunInertial3d`・🟠 `jupiterGalilean`・🏀 `jupiterSunInertial3d`・🥔 `marsMoonsReal`・🔴 `marsSunInertial3d`・☿ `mercury`・☄️ `mercuryReal`・🌡️ `mercurySunInertial3d`・🟫 `mercurySunInertialFit`・🌊 `neptuneReal`・💙 `neptuneSunInertial3d`・💍 `saturnRingReal`・🟡 `saturnSunInertial3d`・💠 `uranusReal`・🔷 `uranusSunInertial3d`・🌇 `venusReal`・🌋 `venusSunInertial3d`(ほかに掲載の外の本 2 本) |
 | geo3-294a | 524 | 領域の宣言 | 1 本: 🌙 `earthMoonReal`(ほかに掲載の外の本 1 本) |
 | spinavg-305d | 512 | 領域の宣言 | 1 本: 🍩 `saturnRingInertial3d`(ほかに掲載の外の本 4 本) |
+| softgasq-360e | 500 | html を読まない | — |
 | compose293 | 492 | 領域の宣言 | all(内蔵の全 189 本) |
 | dragbox-356i | 480 | html を読まない | — |
 | wbgest-302c | 470 | 領域の宣言 | all(内蔵の全 189 本) |
 | galaxyproto | 467 | html を読まない | — |
 | satk1-315d | 448 | 領域の宣言 | 2 本: 🟠 `jupiterGalilean`・💍 `saturnRingReal`(ほかに掲載の外の本 1 本) |
 | timestd-297c | 430 | 領域の宣言 | all(内蔵の全 189 本) |
+| softgas-360a | 430 | html を読まない | — |
 | refit-303a | 423 | 領域の宣言 | all(内蔵の全 189 本) |
 | gasrule-359b | 380 | html を読まない | — |
 | disksum-359d | 370 | html を読まない | — |
@@ -443,6 +445,7 @@
 | galaxialrd-312b | 241 | 領域の宣言 | 21 本: 🌔 `earthMoonOnly3d`・🌦️ `earthMoonSunInertial3d`・🌌 `galaxy`・💫 `galaxyGeo2`・🎡 `galaxyStd`・🟠 `jupiterGalilean`・🏀 `jupiterSunInertial3d`・🥔 `marsMoonsReal`・🔴 `marsSunInertial3d`・☿ `mercury`・☄️ `mercuryReal`・🌡️ `mercurySunInertial3d`・🟫 `mercurySunInertialFit`・🌊 `neptuneReal`・💙 `neptuneSunInertial3d`・💍 `saturnRingReal`・🟡 `saturnSunInertial3d`・💠 `uranusReal`・🔷 `uranusSunInertial3d`・🌇 `venusReal`・🌋 `venusSunInertial3d`(ほかに掲載の外の本 2 本) |
 | pnsources291 | 240 | 領域の宣言 | all(内蔵の全 189 本) |
 | drageos-356d | 240 | html を読まない | — |
+| thermorel-360b | 240 | html を読まない | — |
 | geo2v3-321a | 233 | 領域の宣言 | 1 本: 💫 `galaxyGeo2` |
 | timing294 | 231 | 領域の宣言 | all(内蔵の全 189 本) |
 | sparc | 225 | 領域の宣言 | 2 本: 🌌 `galaxy`・🌃 `ngc3198`(ほかに掲載の外の本 1 本) |
@@ -738,6 +741,7 @@
 | obpower-353z | 1.00 | html を読まない | — |
 | kqopen-355e | 1.00 | html を読まない | — |
 | p1figs-356a | 1.00 | html を読まない | — |
+| kqbody-360d | 1.00 | html を読まない | — |
 | obsintake | 0.00 | html を読まない | — |
 | corrections | 0.00 | html を読まない | — |
 | solarsigma | 0.00 | 常時群 | — |

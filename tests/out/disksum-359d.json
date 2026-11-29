@@ -12968,186 +12968,186 @@
  "ok": true,
  "timing": {
   "gammaMatch": {
-   "wallSec": 0.056
+   "wallSec": 0.078
   },
   "formula": {
-   "wallSec": 0.422
+   "wallSec": 0.584
   },
   "grid": {
-   "wallSec": 38.33
+   "wallSec": 58.977
   },
   "dt": {
-   "wallSec": 48.867
+   "wallSec": 78.68
   }
  },
- "elapsedS": 366.498,
+ "elapsedS": 493.638,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第359便d",
   "target": "tests/lib-w359d-disksum.mjs",
   "targetSha256": "480901bd133fe8efbd2670b2aa629406f1f25d433604e38346f7bdb6bd3ac662",
-  "generatedAt": "2026-11-28T09:04:25.724Z",
+  "generatedAt": "2026-11-29T08:10:47.015Z",
   "inputs": [
    {
     "file": "tests/out/corot-356h.json",
     "bytes": 79909,
     "sha256": "9ae855b79531ede733ead8e101b2bb4c900218365d908b1522139b6afb1fc2d4",
-    "mtime": "2026-11-28T08:55:43.663Z"
+    "mtime": "2026-11-26T04:36:05.585Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w359d-disksum.mjs",
-    "bytes": 10663,
-    "sha256": "c47a31918eab7ebf0980cb7acd4d4cdfc0121f5ccdb0a14aeaec47e9b56fdc75",
-    "mtime": "2026-11-28T08:58:08.783Z"
+    "bytes": 10700,
+    "sha256": "87f8f4938e13ebee439b30924fd8194fcfe611493cb2db934d9cf1b4ca460a4d",
+    "mtime": "2026-11-29T07:01:28.818Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-28T08:55:43.387Z"
+    "mtime": "2026-11-24T05:41:45.045Z"
    },
    {
     "file": "tests/lib-w307a-sphereaxial.mjs",
     "bytes": 9620,
     "sha256": "b536fac7acc6c391b3841b0a8c8fdba86a89a56e07a5d834225bbc0e1d14e7c5",
-    "mtime": "2026-11-28T08:55:43.399Z"
+    "mtime": "2026-11-24T05:41:45.065Z"
    },
    {
     "file": "tests/lib-w309a-invsq.mjs",
     "bytes": 12684,
     "sha256": "729de95a0832192ce777f8546c97b430727c4c0df9a20ace3dfc7158637f0bf9",
-    "mtime": "2026-11-28T08:55:43.403Z"
+    "mtime": "2026-11-24T05:41:45.065Z"
    },
    {
     "file": "tests/lib-w310d-shell.mjs",
     "bytes": 20604,
     "sha256": "a34ab1789e9f2dff7b3257d3b7d5278ddb1b09136c51f60102a52255590cd63d",
-    "mtime": "2026-11-28T08:55:43.403Z"
+    "mtime": "2026-11-24T05:41:45.065Z"
    },
    {
     "file": "tests/lib-w312a-decay.mjs",
     "bytes": 26451,
     "sha256": "2869e795265356b5f751641424ea42e900e0022a19e288c18a57236e57c00734",
-    "mtime": "2026-11-28T08:55:43.403Z"
+    "mtime": "2026-11-24T05:41:45.065Z"
    },
    {
     "file": "tests/lib-w326d-axialheat.mjs",
     "bytes": 32001,
     "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
-    "mtime": "2026-11-28T08:55:43.407Z"
+    "mtime": "2026-11-24T05:41:45.077Z"
    },
    {
     "file": "tests/lib-w329b-galrot.mjs",
     "bytes": 26983,
     "sha256": "5a6ad742c267f48b9c02737e306e8d7349054d659e2f80c4226744576044ada3",
-    "mtime": "2026-11-28T08:55:43.411Z"
+    "mtime": "2026-11-24T05:41:45.081Z"
    },
    {
     "file": "tests/lib-w330b-dragweight.mjs",
     "bytes": 43091,
     "sha256": "16dc19e6e053fecf8c9dbb0a137009d99ee313575952dee677e5980c062338eb",
-    "mtime": "2026-11-28T08:55:43.411Z"
+    "mtime": "2026-11-24T05:41:45.081Z"
    },
    {
     "file": "tests/lib-w331a-coordtwist.mjs",
     "bytes": 33003,
     "sha256": "8a9efb5c6455427b2e540034f16e6956898193a93b14430922b7e26d30fb7713",
-    "mtime": "2026-11-28T08:55:43.411Z"
+    "mtime": "2026-11-24T05:41:45.081Z"
    },
    {
     "file": "tests/lib-w331b-centrifugal.mjs",
     "bytes": 36773,
     "sha256": "5048ac3dec520de47b7ca0bfc4974f12f6217dbd4ca3ee59c1319ec632a2288e",
-    "mtime": "2026-11-28T08:55:43.411Z"
+    "mtime": "2026-11-24T05:41:45.081Z"
    },
    {
     "file": "tests/lib-w331c-k1scale.mjs",
     "bytes": 37022,
     "sha256": "d43190711c382b88956c5291431c4142dc4cc3188f067f39dcfcd626cdf03ada",
-    "mtime": "2026-11-28T08:55:43.411Z"
+    "mtime": "2026-11-24T05:41:45.081Z"
    },
    {
     "file": "tests/lib-w332a-eqband.mjs",
     "bytes": 47971,
     "sha256": "9be3334518065ac9cffba8a37a9034ded7fee5dc0255876b9b3808ec23fc99e2",
-    "mtime": "2026-11-28T08:55:43.415Z"
+    "mtime": "2026-11-24T05:41:45.081Z"
    },
    {
     "file": "tests/lib-w332b-transgeo2.mjs",
     "bytes": 29461,
     "sha256": "33e427ab6695f80e8bd57f888961e8fee1b44fd6324f4e36847fe8dce910b377",
-    "mtime": "2026-11-28T08:55:43.415Z"
+    "mtime": "2026-11-24T05:41:45.085Z"
    },
    {
     "file": "tests/lib-w333a-rotdiff.mjs",
     "bytes": 28077,
     "sha256": "467f2829bf0e9d28d2c988d8b2bfa413ee9420ca9ea10f0c47e03be808ceb5ed",
-    "mtime": "2026-11-28T08:55:43.415Z"
+    "mtime": "2026-11-24T05:41:45.085Z"
    },
    {
     "file": "tests/lib-w333b-axialfield.mjs",
     "bytes": 34735,
     "sha256": "8f82bbc80cd0fa03575f50514aa8c542a2ae88c3fdab44f114e025ed6e9c4321",
-    "mtime": "2026-11-28T08:55:43.415Z"
+    "mtime": "2026-11-24T05:41:45.085Z"
    },
    {
     "file": "tests/lib-w333d-noncirc.mjs",
     "bytes": 24023,
     "sha256": "e782d828894e065a20a1fea0397879f7560b7c37667b0078f9504ecef8a3d46b",
-    "mtime": "2026-11-28T08:55:43.415Z"
+    "mtime": "2026-11-24T05:41:45.085Z"
    },
    {
     "file": "tests/lib-w334a-heightlaw.mjs",
     "bytes": 40171,
     "sha256": "cbece44a92603dd989b5fef6a0e502123274fa46fe2f876be0af96f907cedcf2",
-    "mtime": "2026-11-28T08:55:43.415Z"
+    "mtime": "2026-11-24T05:41:45.085Z"
    },
    {
     "file": "tests/lib-w334e-gridfloor.mjs",
     "bytes": 19560,
     "sha256": "2dbe2d3645fca112c2ae1296c83fef2153ab0fc3c948910a3459ddb9ab532d9b",
-    "mtime": "2026-11-28T08:55:43.415Z"
+    "mtime": "2026-11-24T05:41:45.085Z"
    },
    {
     "file": "tests/lib-w335f-elliptical.mjs",
     "bytes": 34347,
     "sha256": "f3a15402e75cfa8480601aeee342485289c68a634be049609f94de3dc7b951b8",
-    "mtime": "2026-11-28T08:55:43.419Z"
+    "mtime": "2026-11-24T05:41:45.089Z"
    },
    {
     "file": "tests/lib-w337e-fluid.mjs",
     "bytes": 57493,
     "sha256": "ec9536fc438b7869826dc361b2558bfd77d874010d22b9f9dc1c9698a0a332a9",
-    "mtime": "2026-11-28T08:55:43.419Z"
+    "mtime": "2026-11-24T05:41:45.093Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-11-28T08:55:43.423Z"
+    "mtime": "2026-11-24T05:41:45.093Z"
    },
    {
     "file": "tests/lib-w355f-g4cols.mjs",
     "bytes": 17591,
     "sha256": "b16028a93faa4aca85a7d1fb1d12976523f71349a7f5a2dd9dee96ef4bfa733e",
-    "mtime": "2026-11-28T08:55:43.527Z"
+    "mtime": "2026-11-25T23:01:26.132Z"
    },
    {
     "file": "tests/lib-w356h-corot.mjs",
     "bytes": 13109,
     "sha256": "8cad0c3dfd6bc76dee0c3416a996ea9007b8787f4a2c0c7d92ceb9190ad4f46e",
-    "mtime": "2026-11-28T08:55:43.535Z"
+    "mtime": "2026-11-26T04:36:05.585Z"
    },
    {
     "file": "tests/lib-w359d-disksum.mjs",
     "bytes": 21504,
     "sha256": "480901bd133fe8efbd2670b2aa629406f1f25d433604e38346f7bdb6bd3ac662",
-    "mtime": "2026-11-28T08:58:08.784Z"
+    "mtime": "2026-11-28T11:16:09.376Z"
    }
   ],
-  "codeSha256": "813d85a4b0d6cd0a95e732cfc99c78ede7c8cafac0531d2bc926e3ad8844f230",
+  "codeSha256": "f18b0dcc32a7e7f47085eece269f616ee457ffa9009f731e7e2ea593a58b3238",
   "harnessVersion": "w359d-disksum-1",
   "stage": "disksum",
   "engine": "Node(html を読まない —— 純関数の lib・第355便f・第356便h・第337便e・第335便f の lib を呼ぶ)・1 プロセス",

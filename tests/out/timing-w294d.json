@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第294便d",
   "target": "beta/index.html",
-  "targetSha256": "8049f0b2927979e3faa1f1c2e775e71b6daddd36e19a751c53d977587d5fc936",
-  "generatedAt": "2026-11-28T11:32:37.363Z",
+  "targetSha256": "1faaacf3ed468f3e4e2a65cb1beade567591c06b946553ca3c805972e16a3ea3",
+  "generatedAt": "2026-11-29T08:05:42.684Z",
   "inputs": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734331,
-    "sha256": "b1a115c60a2f53b246e2b3b9fe9049d2a4817bcccc51b6f86ddcd079c075a587",
-    "mtime": "2026-11-28T11:25:21.308Z"
+    "bytes": 1734319,
+    "sha256": "155ebdf55095d920c0c1eaf78ba0f43c939b52a475a9f91d4d81e00aea6bceeb",
+    "mtime": "2026-11-29T07:56:42.454Z"
    },
    {
     "file": "tests/data-w311c-regensec.json",
@@ -34,9 +34,9 @@
    },
    {
     "file": "tests/lib-w281a-regentable.mjs",
-    "bytes": 963626,
-    "sha256": "4f06f544df2bceb841833fd4a77cc04feb6685b654ccac540639fc19b08069ac",
-    "mtime": "2026-11-28T11:16:09.368Z"
+    "bytes": 971544,
+    "sha256": "ec234489f67844921f8e4dfb169f98239358dcacfa10f81757021f0718f179e7",
+    "mtime": "2026-11-29T07:01:28.826Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
@@ -45,7 +45,7 @@
     "mtime": "2026-11-24T05:41:45.045Z"
    }
   ],
-  "codeSha256": "cda2e552380713c013f745931aaf660dbe7583d5c2d1acf27045efb7b73726d8",
+  "codeSha256": "e23c42d783e6b6aade4f87f0b4fe693b063444a66a48afa37d5ee22d50f0360b",
   "harnessVersion": "w294d-timing-1",
   "ruling": "原仮定者の裁定(第84報): 較正走行と QA で時間が掛かっているサンプルについて、改善を行う",
   "reading": "統括の検証項目 R151: 先に内訳を測り、物理・入力・窓・抽出器・判定を変えずに時間を減らす(速さと判定は別の文)",
@@ -179,14 +179,14 @@
  "sources": {
   "calaudit": {
    "file": "tests/out/calaudit-w249.json",
-   "generatedAt": "2026-11-28T11:25:21.120Z"
+   "generatedAt": "2026-11-29T07:56:42.284Z"
   },
   "qa": {
    "file": "tests/out/qa-results-full-beta.json",
-   "sha256": "fe77f374ffde6221049a44874a5d3a925795dcce60c3ed1cb924939cf77c6dab",
-   "commit": "e726bd52d1933c68b89d4798e22b7bd87164b797",
-   "date": "2026-11-28T01:01:43.684Z",
-   "targetSha256": "ec710e2ad72610d17ed8d3c17cc8be834ed05ad63d7421240d9ceaad8cfdd3e8",
+   "sha256": "76b871e6d56674f376243126eef895d0506ee1fac59f25e82377107f4f93de0e",
+   "commit": "fef7e4fa177a2841927dcb257d156f13d570c361",
+   "date": "2026-11-28T17:50:33.523Z",
+   "targetSha256": "8049f0b2927979e3faa1f1c2e775e71b6daddd36e19a751c53d977587d5fc936",
    "note": "QA の記録(QA が走るたびに変わる)—— 来歴の inputs に入れず、読んだ版の sha をここに写す"
   },
   "chain": "tests/lib-w281a-regentable.mjs の REGEN_STEPS(sec —— 段の実測秒の記録。第311便c から前回の鎖の実測 tests/data-w311c-regensec.json で上書き)"
@@ -201,8 +201,8 @@
      "n": 127,
      "dt": 0.016,
      "steps": 2042988,
-     "wallSec": 105.175,
-     "rateStepsPerSec": 20619,
+     "wallSec": 115.599,
+     "rateStepsPerSec": 16064,
      "targets": [
       "C環内縁",
       "ミマス",
@@ -217,8 +217,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 40000000,
-     "wallSec": 58.731,
-     "rateStepsPerSec": 408163,
+     "wallSec": 77.432,
+     "rateStepsPerSec": 465116,
      "targets": [
       "カロン"
      ],
@@ -236,8 +236,8 @@
      "n": 94,
      "dt": 0.016,
      "steps": 1075028,
-     "wallSec": 47.185,
-     "rateStepsPerSec": 19841,
+     "wallSec": 51.391,
+     "rateStepsPerSec": 23310,
      "targets": [
       "ミランダ",
       "アリエル",
@@ -254,8 +254,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 40000000,
-     "wallSec": 34.301,
-     "rateStepsPerSec": 869565,
+     "wallSec": 41.668,
+     "rateStepsPerSec": 434783,
      "targets": [
       "月"
      ],
@@ -268,13 +268,32 @@
      "dtQuarter": null
     },
     {
+     "id": "psrB1534",
+     "emoji": "📿",
+     "n": 2,
+     "dt": 0.016,
+     "steps": 13631880,
+     "wallSec": 18.142,
+     "rateStepsPerSec": 444444,
+     "targets": [
+      "B"
+     ],
+     "dtHalf": {
+      "steps": 27263758,
+      "wallSec": null,
+      "skippedBy": null,
+      "reusedFromWallSec": null
+     },
+     "dtQuarter": null
+    },
+    {
      "id": "jupiterGalilean",
      "emoji": "🟠",
      "n": 5,
      "dt": 0.016,
      "steps": 5405815,
-     "wallSec": 14.197,
-     "rateStepsPerSec": 384615,
+     "wallSec": 14.563,
+     "rateStepsPerSec": 465116,
      "targets": [
       "イオ",
       "エウロパ",
@@ -290,32 +309,13 @@
      "dtQuarter": null
     },
     {
-     "id": "psrB1534",
-     "emoji": "📿",
-     "n": 2,
-     "dt": 0.016,
-     "steps": 13631880,
-     "wallSec": 12.864,
-     "rateStepsPerSec": 1000000,
-     "targets": [
-      "B"
-     ],
-     "dtHalf": {
-      "steps": 27263758,
-      "wallSec": null,
-      "skippedBy": null,
-      "reusedFromWallSec": null
-     },
-     "dtQuarter": null
-    },
-    {
      "id": "alphaCenAB",
      "emoji": "✨",
      "n": 2,
      "dt": 0.016,
      "steps": 9439328,
-     "wallSec": 8.485,
-     "rateStepsPerSec": 425532,
+     "wallSec": 9.94,
+     "rateStepsPerSec": 588235,
      "targets": [
       "B"
      ],
@@ -323,7 +323,7 @@
       "steps": 18878657,
       "wallSec": null,
       "skippedBy": "reuse-dt2",
-      "reusedFromWallSec": 16.611
+      "reusedFromWallSec": 20.921
      },
      "dtQuarter": {
       "steps": 37757313,
@@ -338,8 +338,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 7280208,
-     "wallSec": 6.265,
-     "rateStepsPerSec": 1176471,
+     "wallSec": 7.569,
+     "rateStepsPerSec": 487805,
      "targets": [
       "金星"
      ],
@@ -352,27 +352,27 @@
      "dtQuarter": null
     },
     {
-     "id": "saturnZonalD68",
-     "emoji": "📡",
-     "n": 11,
+     "id": "siriusAB",
+     "emoji": "🌟",
+     "n": 2,
      "dt": 0.016,
-     "steps": 668676,
-     "wallSec": 5.262,
-     "rateStepsPerSec": 112360,
+     "steps": 5932383,
+     "wallSec": 6.242,
+     "rateStepsPerSec": 526316,
      "targets": [
-      "D68"
+      "B"
      ],
      "dtHalf": {
-      "steps": 1337353,
+      "steps": 11864765,
       "wallSec": null,
       "skippedBy": "reuse-dt2",
-      "reusedFromWallSec": 9.996
+      "reusedFromWallSec": 12.248
      },
      "dtQuarter": {
-      "steps": 2674708,
+      "steps": 23729530,
       "wallSec": null,
       "skippedBy": "reuse",
-      "reusedFromWallSec": 21.581
+      "reusedFromWallSec": 22.764
      }
     },
     {
@@ -381,8 +381,8 @@
      "n": 3,
      "dt": 0.016,
      "steps": 4091814,
-     "wallSec": 4.838,
-     "rateStepsPerSec": 1428571,
+     "wallSec": 5.802,
+     "rateStepsPerSec": 1000000,
      "targets": [
       "フォボス",
       "ダイモス"
@@ -396,27 +396,27 @@
      "dtQuarter": null
     },
     {
-     "id": "siriusAB",
-     "emoji": "🌟",
-     "n": 2,
+     "id": "saturnZonalD68",
+     "emoji": "📡",
+     "n": 11,
      "dt": 0.016,
-     "steps": 5932383,
-     "wallSec": 4.619,
-     "rateStepsPerSec": 487805,
+     "steps": 668676,
+     "wallSec": 4.912,
+     "rateStepsPerSec": 93458,
      "targets": [
-      "B"
+      "D68"
      ],
      "dtHalf": {
-      "steps": 11864765,
+      "steps": 1337353,
       "wallSec": null,
       "skippedBy": "reuse-dt2",
-      "reusedFromWallSec": 10.228
+      "reusedFromWallSec": 11.127
      },
      "dtQuarter": {
-      "steps": 23729530,
+      "steps": 2674708,
       "wallSec": null,
       "skippedBy": "reuse",
-      "reusedFromWallSec": 22.764
+      "reusedFromWallSec": 21.581
      }
     },
     {
@@ -425,8 +425,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 3312950,
-     "wallSec": 2.792,
-     "rateStepsPerSec": 1111111,
+     "wallSec": 3.654,
+     "rateStepsPerSec": 952381,
      "targets": [
       "B"
      ],
@@ -444,8 +444,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 2850199,
-     "wallSec": 2.205,
-     "rateStepsPerSec": 1538462,
+     "wallSec": 3.067,
+     "rateStepsPerSec": 740741,
      "targets": [
       "水星"
      ],
@@ -458,31 +458,12 @@
      "dtQuarter": null
     },
     {
-     "id": "neptuneReal",
-     "emoji": "🌊",
-     "n": 2,
-     "dt": 0.016,
-     "steps": 1904169,
-     "wallSec": 2.065,
-     "rateStepsPerSec": 952381,
-     "targets": [
-      "トリトン"
-     ],
-     "dtHalf": {
-      "steps": 3808338,
-      "wallSec": null,
-      "skippedBy": null,
-      "reusedFromWallSec": null
-     },
-     "dtQuarter": null
-    },
-    {
      "id": "psrJ1757DFM",
      "emoji": "🧮",
      "n": 2,
      "dt": 0.016,
      "steps": 2180354,
-     "wallSec": 1.899,
+     "wallSec": 2.388,
      "rateStepsPerSec": 769231,
      "targets": [
       "B"
@@ -496,13 +477,32 @@
      "dtQuarter": null
     },
     {
+     "id": "neptuneReal",
+     "emoji": "🌊",
+     "n": 2,
+     "dt": 0.016,
+     "steps": 1904169,
+     "wallSec": 2.344,
+     "rateStepsPerSec": 1250000,
+     "targets": [
+      "トリトン"
+     ],
+     "dtHalf": {
+      "steps": 3808338,
+      "wallSec": null,
+      "skippedBy": null,
+      "reusedFromWallSec": null
+     },
+     "dtQuarter": null
+    },
+    {
      "id": "emAuditSolar",
      "emoji": "🔆",
      "n": 3,
      "dt": 0.016,
      "steps": 885179,
-     "wallSec": 1.002,
-     "rateStepsPerSec": 540541,
+     "wallSec": 1.197,
+     "rateStepsPerSec": 555556,
      "targets": [
       "月"
      ],
@@ -520,8 +520,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 932492,
-     "wallSec": 0.94,
-     "rateStepsPerSec": 1250000,
+     "wallSec": 1.08,
+     "rateStepsPerSec": 740741,
      "targets": [
       "B"
      ],
@@ -539,8 +539,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 681306,
-     "wallSec": 0.474,
-     "rateStepsPerSec": 769231,
+     "wallSec": 0.665,
+     "rateStepsPerSec": 1000000,
      "targets": [
       "B"
      ],
@@ -558,8 +558,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 34013,
-     "wallSec": 0.076,
-     "rateStepsPerSec": 392157,
+     "wallSec": 0.081,
+     "rateStepsPerSec": 625000,
      "targets": [
       "B"
      ],
@@ -577,12 +577,12 @@
     "plutoCharonDiagInput",
     "uranusReal",
     "earthMoonReal",
-    "jupiterGalilean"
+    "psrB1534"
    ],
-   "wallSecDt": 313.375,
-   "wallSecRun": 313.375,
+   "wallSecDt": 367.736,
+   "wallSecRun": 367.736,
    "transcribedSec": {
-    "dtHalf": 36.835,
+    "dtHalf": 44.296,
     "dtQuarter": 80.534
    }
   },
@@ -592,15 +592,15 @@
     "emoji": "💍",
     "n": 127,
     "steps": 2042988,
-    "wallSec": 105.175,
-    "rateStepsPerSec": 20619,
-    "usPerStepLive": 52.529,
-    "stepSecRecord": 99.083,
-    "extractShareLive": 0.041,
-    "splitFrom": "record-rate",
-    "stepSec": 99.083,
-    "extractSec": 6.092,
-    "rateProbeSec": 1.212,
+    "wallSec": 115.599,
+    "rateStepsPerSec": 16064,
+    "usPerStepLive": 56.795,
+    "stepSecRecord": 127.178,
+    "extractShareLive": 0.022,
+    "splitFrom": "live-ratio",
+    "stepSec": 113.056,
+    "extractSec": 2.543,
+    "rateProbeSec": 1.556,
     "dtHalf": null,
     "dtQuarter": null
    },
@@ -609,15 +609,15 @@
     "emoji": "🥶",
     "n": 2,
     "steps": 40000000,
-    "wallSec": 58.731,
-    "rateStepsPerSec": 408163,
-    "usPerStepLive": 1.616,
-    "stepSecRecord": 98,
-    "extractShareLive": 0,
+    "wallSec": 77.432,
+    "rateStepsPerSec": 465116,
+    "usPerStepLive": 1.643,
+    "stepSecRecord": 86,
+    "extractShareLive": 0.101,
     "splitFrom": "live-ratio",
-    "stepSec": 58.731,
-    "extractSec": 0,
-    "rateProbeSec": 0.061,
+    "stepSec": 69.611,
+    "extractSec": 7.821,
+    "rateProbeSec": 0.054,
     "dtHalf": {
      "steps": 80000000,
      "wallSec": null,
@@ -631,15 +631,15 @@
     "emoji": "💠",
     "n": 94,
     "steps": 1075028,
-    "wallSec": 47.185,
-    "rateStepsPerSec": 19841,
-    "usPerStepLive": 43.35,
-    "stepSecRecord": 54.182,
+    "wallSec": 51.391,
+    "rateStepsPerSec": 23310,
+    "usPerStepLive": 48.906,
+    "stepSecRecord": 46.119,
     "extractShareLive": 0,
-    "splitFrom": "live-ratio",
-    "stepSec": 47.185,
-    "extractSec": 0,
-    "rateProbeSec": 1.26,
+    "splitFrom": "record-rate",
+    "stepSec": 46.119,
+    "extractSec": 5.272,
+    "rateProbeSec": 1.073,
     "dtHalf": null,
     "dtQuarter": null
    },
@@ -648,15 +648,15 @@
     "emoji": "🌙",
     "n": 2,
     "steps": 40000000,
-    "wallSec": 34.301,
-    "rateStepsPerSec": 869565,
-    "usPerStepLive": 0.771,
-    "stepSecRecord": 46,
-    "extractShareLive": 0,
+    "wallSec": 41.668,
+    "rateStepsPerSec": 434783,
+    "usPerStepLive": 1.15,
+    "stepSecRecord": 92,
+    "extractShareLive": 0.041,
     "splitFrom": "live-ratio",
-    "stepSec": 34.301,
-    "extractSec": 0,
-    "rateProbeSec": 0.029,
+    "stepSec": 39.96,
+    "extractSec": 1.708,
+    "rateProbeSec": 0.057,
     "dtHalf": {
      "steps": 80000000,
      "wallSec": null,
@@ -666,21 +666,21 @@
     "dtQuarter": null
    },
    {
-    "id": "jupiterGalilean",
-    "emoji": "🟠",
-    "n": 5,
-    "steps": 5405815,
-    "wallSec": 14.197,
-    "rateStepsPerSec": 384615,
-    "usPerStepLive": 2.237,
-    "stepSecRecord": 14.055,
-    "extractShareLive": 0.018,
-    "splitFrom": "record-rate",
-    "stepSec": 14.055,
-    "extractSec": 0.142,
-    "rateProbeSec": 0.065,
+    "id": "psrB1534",
+    "emoji": "📿",
+    "n": 2,
+    "steps": 13631880,
+    "wallSec": 18.142,
+    "rateStepsPerSec": 444444,
+    "usPerStepLive": 1.288,
+    "stepSecRecord": 30.672,
+    "extractShareLive": 0.223,
+    "splitFrom": "live-ratio",
+    "stepSec": 14.096,
+    "extractSec": 4.046,
+    "rateProbeSec": 0.056,
     "dtHalf": {
-     "steps": 10811628,
+     "steps": 27263758,
      "wallSec": null,
      "skippedBy": null,
      "reusedFromWallSec": null
@@ -693,205 +693,205 @@
   "split": "step = 走った步数 / calaudit が走行の直前に同じ負荷で測った步/秒(record-rate)。それが壁時計を超える本(n=2 —— 20000 步の測定が短すぎる)は、live で同じページに交互に測った「step だけ」と「step + 抽出の代理」の比で壁時計を分ける(live-ratio)/ 抽出 = 壁時計 − step(步ごとの検出器・停止の検査)/ 前置の步/秒の測定 = 25000 步 ÷ 步/秒(壁時計の外 —— 走らせる段ごと)。live の μs/步 は別の時刻・別の負荷の値で、比だけを使う"
  },
  "qa": {
-  "total": 1924,
-  "durationMs": 9363191,
-  "wallDurationMs": 9363437,
+  "total": 1938,
+  "durationMs": 11354766,
+  "wallDurationMs": 11355465,
   "tier": "full",
   "prefixMs": {
-   "replay": 25,
+   "replay": 324,
    "changed": null
   },
-  "syntaxMs": 206,
+  "syntaxMs": 305,
   "syntaxNote": "第294便d より前の qa.mjs は前置(② 前回 FAIL の先行・③ 変更依存の先行)の時間を syntax に請求していた(lastAddAt の起点)。第294便d 以降の記録では syntax は node --check だけ",
   "top15": [
    {
     "id": "preset.roundtrip-builtins",
-    "ms": 762657
-   },
-   {
-    "id": "lint.scopeStop",
-    "ms": 498863
+    "ms": 972767
    },
    {
     "id": "behavior.formwave353ze",
-    "ms": 456055
+    "ms": 579856
+   },
+   {
+    "id": "lint.scopeStop",
+    "ms": 564105
    },
    {
     "id": "lint.regenChain",
-    "ms": 319319
+    "ms": 379531
    },
    {
     "id": "behavior.formstage353w",
-    "ms": 291496
-   },
-   {
-    "id": "behavior.heat3d355g",
-    "ms": 281374
-   },
-   {
-    "id": "lint.scopeClosureSame294",
-    "ms": 244483
+    "ms": 338809
    },
    {
     "id": "behavior.wave100c",
-    "ms": 222059
+    "ms": 317247
+   },
+   {
+    "id": "behavior.heat3d355g",
+    "ms": 316260
+   },
+   {
+    "id": "lint.scopeClosureSame294",
+    "ms": 301616
    },
    {
     "id": "lint.readyQueue311",
-    "ms": 206982
+    "ms": 221748
    },
    {
     "id": "collapse.rotation",
-    "ms": 164947
-   },
-   {
-    "id": "lint.regenScope",
-    "ms": 131166
+    "ms": 200978
    },
    {
     "id": "docs.retired",
-    "ms": 122691
+    "ms": 144527
    },
    {
-    "id": "behavior.replaw355i",
-    "ms": 114290
-   },
-   {
-    "id": "behavior.obsGeo3_357g",
-    "ms": 109951
+    "id": "lint.regenScope",
+    "ms": 136122
    },
    {
     "id": "behavior.gravityMirror346c",
-    "ms": 106416
+    "ms": 130860
+   },
+   {
+    "id": "behavior.eqthird353zi",
+    "ms": 127440
+   },
+   {
+    "id": "behavior.gasrule359b",
+    "ms": 126022
    }
   ],
   "units": [
    {
     "unit": "W5b:phasechangeSchema",
     "where": "worker",
-    "runMs": 2080119
-   },
-   {
-    "unit": "W5b:roundtripBuiltins",
-    "where": "main(stolen)",
-    "runMs": 762656
-   },
-   {
-    "unit": "W5b:galaxyStd",
-    "where": "worker",
-    "runMs": 485695
-   },
-   {
-    "unit": "W5b:phaseMultiseed",
-    "where": "worker",
-    "runMs": 433162
+    "runMs": 2632818
    },
    {
     "unit": "W5c:galaxyAB",
     "where": "worker",
-    "runMs": 420557
+    "runMs": 1863069
+   },
+   {
+    "unit": "W5b:roundtripBuiltins",
+    "where": "main(stolen)",
+    "runMs": 972767
+   },
+   {
+    "unit": "W5b:galaxyStd",
+    "where": "worker",
+    "runMs": 676046
    },
    {
     "unit": "W5b:reactionCap",
     "where": "worker",
-    "runMs": 399917
+    "runMs": 597226
    },
    {
-    "unit": "W5c:cosmicweb",
+    "unit": "W5b:phaseMultiseed",
     "where": "worker",
-    "runMs": 289343
-   },
-   {
-    "unit": "W5c:saturnLayered",
-    "where": "worker",
-    "runMs": 219015
-   },
-   {
-    "unit": "W5c:collapseCooling",
-    "where": "worker",
-    "runMs": 213976
+    "runMs": 450503
    },
    {
     "unit": "W5b:galaxyGeo2",
     "where": "worker",
-    "runMs": 202060
-   },
-   {
-    "unit": "W5c:convection24000",
-    "where": "worker",
-    "runMs": 194652
-   },
-   {
-    "unit": "W5c:saturn24000",
-    "where": "worker",
-    "runMs": 155530
-   },
-   {
-    "unit": "W5b:toyLedger",
-    "where": "worker",
-    "runMs": 155041
-   },
-   {
-    "unit": "W5c:saturnExp",
-    "where": "worker",
-    "runMs": 150366
-   },
-   {
-    "unit": "W5c:buoyancy",
-    "where": "worker",
-    "runMs": 142786
-   },
-   {
-    "unit": "W5c:fpDigests",
-    "where": "worker",
-    "runMs": 135547
-   },
-   {
-    "unit": "W5b:selfrotorMultiseed",
-    "where": "worker",
-    "runMs": 125657
+    "runMs": 322443
    },
    {
     "unit": "W5b:bhcoreSelfdrive",
     "where": "worker",
-    "runMs": 124575
+    "runMs": 188705
    },
    {
-    "unit": "W5b:gclock",
+    "unit": "W5c:cosmicweb",
     "where": "worker",
-    "runMs": 113858
+    "runMs": 170346
    },
    {
-    "unit": "W5b:mechspecZeroCost",
+    "unit": "W5c:convection24000",
     "where": "worker",
-    "runMs": 106562
+    "runMs": 132181
+   },
+   {
+    "unit": "W5b:bhcoreFree",
+    "where": "worker",
+    "runMs": 124199
+   },
+   {
+    "unit": "W5b:nsThreeStage",
+    "where": "worker",
+    "runMs": 122311
+   },
+   {
+    "unit": "W5c:saturnLayered",
+    "where": "worker",
+    "runMs": 119117
+   },
+   {
+    "unit": "W5b:selfrotorMultiseed",
+    "where": "worker",
+    "runMs": 118774
+   },
+   {
+    "unit": "W5c:collapseCooling",
+    "where": "worker",
+    "runMs": 115218
+   },
+   {
+    "unit": "W5c:saturn24000",
+    "where": "worker",
+    "runMs": 109328
+   },
+   {
+    "unit": "W5c:fpDigests",
+    "where": "worker",
+    "runMs": 94552
+   },
+   {
+    "unit": "W5c:buoyancy",
+    "where": "worker",
+    "runMs": 92712
+   },
+   {
+    "unit": "W5c:saturnExp",
+    "where": "worker",
+    "runMs": 90042
+   },
+   {
+    "unit": "W5b:ledgerNorm",
+    "where": "worker",
+    "runMs": 75827
    }
   ],
   "heavy": [
    {
     "unit": "W5b:phaseMultiseed",
     "where": "worker",
-    "runMs": 433162
+    "runMs": 450503
    },
    {
     "unit": "W5b:phasechangeSchema",
     "where": "worker",
-    "runMs": 2080119
+    "runMs": 2632818
    },
    {
     "unit": "W5b:galaxyGeo2",
     "where": "worker",
-    "runMs": 202060
+    "runMs": 322443
    },
    {
     "unit": "W5b:roundtripBuiltins",
     "where": "main(stolen)",
-    "runMs": 762656
+    "runMs": 972767
    },
    {
     "unit": "W5c:galaxyAB",
     "where": "worker",
-    "runMs": 420557
+    "runMs": 1863069
    }
   ],
   "w5": {
@@ -901,8 +901,8 @@
   }
  },
  "chain": {
-  "nCurrent": 382,
-  "secCurrent": 81846,
+  "nCurrent": 386,
+  "secCurrent": 83017,
   "nAlways": 14,
   "secAlways": 1035,
   "presetsAll": [
@@ -1523,7 +1523,7 @@
     "loops": [
      "全本(または部分集合)を loadPreset して数步 —— 基点 html と今の html の 2 回"
     ],
-    "retiredSecUpperPerHtml": 6.608
+    "retiredSecUpperPerHtml": 8.124
    },
    {
     "key": "pn1",
@@ -1531,7 +1531,7 @@
     "loops": [
      "全本(または部分集合)を loadPreset して数步 —— 基点 html と今の html の 2 回"
     ],
-    "retiredSecUpperPerHtml": 6.608
+    "retiredSecUpperPerHtml": 8.124
    },
    {
     "key": "contact285",
@@ -1539,7 +1539,7 @@
     "loops": [
      "全本を validatePreset → build して数步の状態 hash(子プロセス —— 基点と今の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 6.608
+    "retiredSecUpperPerHtml": 8.124
    },
    {
     "key": "pnsources291",
@@ -1547,7 +1547,7 @@
     "loops": [
      "全本を loadPreset して数步の状態指紋(基点 html と今の html の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 6.608
+    "retiredSecUpperPerHtml": 8.124
    },
    {
     "key": "timing294",
@@ -1555,7 +1555,7 @@
     "loops": [
      "全本を validatePreset → build して数步の状態 hash(子プロセス —— 基点と今の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 6.608
+    "retiredSecUpperPerHtml": 8.124
    },
    {
     "key": "clusterAnalogy",
@@ -1563,7 +1563,7 @@
     "loops": [
      "全本を validatePreset → build して重い天体と光線の扇(基点と今の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 6.608
+    "retiredSecUpperPerHtml": 8.124
    }
   ],
   "retiredNote": "全本段のうち本ごとの走行の印がある段だけ、退役 33 本の build と loadPreset+32 步の和(1 html あたり)を上限の目安として添える。印の無い全本段(clusterStable・compose293・clusterAnalogy の門の走行等)は、領域の宣言が全本なだけで走るのは決まった本 —— 退役を外しても時間は減らない"
@@ -1573,97 +1573,97 @@
    {
     "id": "saturnRingReal",
     "n": 127,
-    "K": 20619,
+    "K": 20000,
     "nTargets": 3,
     "usPerStep": [
-     52.99,
-     52.529,
-     47.088
+     56.035,
+     64.14,
+     56.795
     ],
-    "usMedian": 52.529,
+    "usMedian": 56.795,
     "usProxy": [
-     54.76,
-     54.295,
-     71.405
+     58.075,
+     54.715,
+     63.675
     ],
-    "usProxyMedian": 54.76,
-    "extractShare": 0.041
+    "usProxyMedian": 58.075,
+    "extractShare": 0.022
    },
    {
     "id": "plutoCharonDiagInput",
     "n": 2,
-    "K": 408163,
+    "K": 465116,
     "nTargets": 1,
     "usPerStep": [
-     1.654,
-     1.616,
-     1.533
+     1.767,
+     1.643,
+     1.568
     ],
-    "usMedian": 1.616,
+    "usMedian": 1.643,
     "usProxy": [
-     1.65,
-     1.39,
-     1.61
+     1.827,
+     1.976,
+     1.712
     ],
-    "usProxyMedian": 1.61,
-    "extractShare": 0
+    "usProxyMedian": 1.827,
+    "extractShare": 0.101
    },
    {
     "id": "uranusReal",
     "n": 94,
-    "K": 20000,
+    "K": 23310,
     "nTargets": 5,
     "usPerStep": [
-     43.35,
-     40.395,
-     44.92
+     48.906,
+     44.256,
+     58.477
     ],
-    "usMedian": 43.35,
+    "usMedian": 48.906,
     "usProxy": [
-     43.905,
-     39.915,
-     43.26
+     43.419,
+     46.881,
+     51.836
     ],
-    "usProxyMedian": 43.26,
+    "usProxyMedian": 46.881,
     "extractShare": 0
    },
    {
     "id": "earthMoonReal",
     "n": 2,
-    "K": 869565,
+    "K": 434783,
     "nTargets": 1,
     "usPerStep": [
-     0.771,
-     0.802,
-     0.671
+     0.972,
+     1.15,
+     1.527
     ],
-    "usMedian": 0.771,
+    "usMedian": 1.15,
     "usProxy": [
-     0.808,
-     0.769,
-     0.731
+     1.199,
+     1.4,
+     1.1
     ],
-    "usProxyMedian": 0.769,
-    "extractShare": 0
+    "usProxyMedian": 1.199,
+    "extractShare": 0.041
    },
    {
-    "id": "jupiterGalilean",
-    "n": 5,
-    "K": 384615,
-    "nTargets": 4,
+    "id": "psrB1534",
+    "n": 2,
+    "K": 444444,
+    "nTargets": 1,
     "usPerStep": [
-     1.861,
-     3.056,
-     2.237
+     1.691,
+     1.288,
+     1.269
     ],
-    "usMedian": 2.237,
+    "usMedian": 1.288,
     "usProxy": [
-     2.17,
-     2.635,
-     2.279
+     1.657,
+     1.707,
+     1.376
     ],
-    "usProxyMedian": 2.279,
-    "extractShare": 0.018
+    "usProxyMedian": 1.657,
+    "extractShare": 0.223
    }
   ],
   "subset": [
@@ -1671,9 +1671,9 @@
     "id": "saturnRingReal",
     "nFull": 127,
     "nStrip": 7,
-    "usFullMedian": 54.495,
-    "usStripMedian": 3.183,
-    "speedup": 17.123,
+    "usFullMedian": 59.37,
+    "usStripMedian": 3.12,
+    "speedup": 19.029,
     "singlesAfter": {
      "nSingle": 7,
      "steps": 2000,
@@ -1686,9 +1686,9 @@
     "id": "uranusReal",
     "nFull": 94,
     "nStrip": 6,
-    "usFullMedian": 45.115,
-    "usStripMedian": 3.441,
-    "speedup": 13.111,
+    "usFullMedian": 45.91,
+    "usStripMedian": 3.521,
+    "speedup": 13.041,
     "singlesAfter": {
      "nSingle": 6,
      "steps": 2000,
@@ -1703,31 +1703,31 @@
     "id": "earthMoonInertial",
     "K": 400000,
     "usPerStep": [
-     1.507,
-     1.295,
-     1.407
+     1.538,
+     1.524,
+     1.984
     ],
-    "usMedian": 1.407
+    "usMedian": 1.538
    },
    {
     "id": "inertialDragPair",
     "K": 400000,
     "usPerStep": [
-     1.228,
-     1.256,
-     1.175
+     1.614,
+     1.686,
+     1.501
     ],
-    "usMedian": 1.228
+    "usMedian": 1.614
    }
   ],
   "cost": {
    "build": {
-    "live": 393.1,
-    "retired": 456.5
+    "live": 456,
+    "retired": 457.4
    },
    "load32": {
-    "live": 12186,
-    "retired": 6151.7
+    "live": 14085.1,
+    "retired": 7666.1
    },
    "nRetired": 65,
    "nLive": 124
@@ -1744,14 +1744,14 @@
    "diffs": [],
    "digest": "dc88fc7173d23d1ac7d660846e494c05236e5afa703567de65d5e1522a4d8dad",
    "msRef": [
-    33663
+    44327
    ],
    "msNew": [
-    30966
+    52652
    ],
-   "msRefMedian": 33663,
-   "msNewMedian": 30966
+   "msRefMedian": 44327,
+   "msNewMedian": 52652
   }
  },
- "elapsedS": 131.367
+ "elapsedS": 169.34
 }
