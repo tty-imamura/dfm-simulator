@@ -11,6 +11,8 @@ export const CN = Object.freeze({ A: '(ア)', Ap: '(ア′)', I1: '(イ1)', I2: 
 export const SN = Object.freeze({ before: '入れる前', io1: '0.0109・42.5 時間', io2: '0.015・42.5 時間', io1alt: '0.0109・1.769138 日', io2alt: '0.015・1.769138 日' });
 const TN = Object.freeze({ semi: '半日周', orbit: '公転の周期' });
 const at = (a) => (a ? `${BN[a.body]}・${MN[a.mode]}` : '—');
+/** 相対の差の書き方(Node の版をまたぐ最後の桁の差で字が変わらないように、1e-12 の床)*/
+const rl = (r) => (r < 1e-12 ? '1e-12 未満' : fp(r));
 const kv = (k) => (fin(k) ? fp(k) : '記号');
 
 export const HEAD = '〔第361便h — 論文 2 の背景の大きさの範囲: イオの潮の周期を入れた k₂/Q の候補の表 —— 公転の周期の潮・42.5 時間(別の読み 1.769138 日は並べる列)〕(統括の検証項目 R547)';
@@ -49,7 +51,7 @@ export function addedTable(J) {
 export function zeroTable(J) {
   const P = J.pure, L = ['| 零試験 | 見る所 | 数 | 門 |', '|---|---|---|---|'];
   L.push(`| z1 | 元の表を渡した周期の照らし(${P.nT1} 値の印・比)と〔第360便d〕の lib の periodTable の出力 | 印と比が正本と同じ・出力が字で同じ | ${P.gates.t1 && P.gates.ptSame ? '真' : '偽'} |`);
-  for (const r of P.z1) L.push(`| z1 | 列 ${CN[r.col]} の割り当て・両端・端を決める天体・記号の条件の数 | 下の端 ${fp(r.lo)}(相対の差 ${r.relLo === 0 ? '0' : fp(r.relLo)})・上の端 ${fp(r.hi)}(相対の差 ${r.relHi === 0 ? '0' : fp(r.relHi)}) | ${r.same ? '真' : '偽'} |`);
+  for (const r of P.z1) L.push(`| z1 | 列 ${CN[r.col]} の割り当て・両端・端を決める天体・記号の条件の数 | 下の端 ${fp(r.lo)}(相対の差 ${rl(r.relLo)})・上の端 ${fp(r.hi)}(相対の差 ${rl(r.relHi)}) | ${r.same ? '真' : '偽'} |`);
   L.push(`| z2 | 周期の比(与えられた値の潮 ÷ 要る潮 ${fp(P.z2.needH)} h) | 42.5 時間 ${f6(P.z2.ratioMain)}・1.769138 日 ${f6(P.z2.ratioAlt)}(2 つの読みの比 ${f6(P.z2.altOverMain)}) | ${P.gates.z2 ? '真' : '偽'} |`);
   for (const r of P.z3) L.push(`| z3 | イオの値を 2 つとも外した列 ${CN[r.col]} | 下の端 ${fp(r.lo)}・上の端 ${fp(r.hi)}${r.changed.length ? '(割り当てでイオが記号に —— ' + r.changed.map((c) => kv(c.from) + ' → 記号').join('') + ')' : ''} | ${P.z3want.includes(r.col) ? (r.same ? '真' : '偽') : '門にしない(この列では、元の表でイオが数)'} |`);
   return L.join('\n');
@@ -69,7 +71,7 @@ export function factsOf(J) {
     why: `列 (ア)(ア′) で、イオの値の X の端(ロックの側)は ${fp(Math.min(...ad.map((q) => q.added.ioX)))}〜${fp(Math.max(...ad.map((q) => q.added.ioX)))} で、上の端(月・${MN.syncAbs} の ${fp(before('A').hi)})の ${fp(Math.min(...ad.map((q) => q.added.ioXOverHi)))}〜${fp(Math.max(...ad.map((q) => q.added.ioXOverHi)))} 倍 —— 上の端を決める天体は月のまま(表 3 —— 後から足した列)。`,
     period: `周期の比(与えられた値の潮 ÷ X の要る潮 ${fp(z2.needH)} h —— lib の公転の周期)は、42.5 時間で ${f6(z2.ratioMain)}・1.769138 日で ${f6(z2.ratioAlt)}。どちらも閾 0.9〜1.1 の内で、印(ア)(ア′)は 2 つの読みで同じ(「そろう」「周期の種類がそろう」)—— 周期の別の読みで、規則の判定は変わらなかった。`,
     syms: `記号の条件(値の無い天体の上限・下限)の両端は、入れる前と同じ。消えたのはイオの記号と、イオを含む比の条件(列 (ア) ${before('A').nCons} → ${J.t2.find((q) => q.col === 'A' && q.scen === 'io1').nCons}・列 (ア′) ${before('Ap').nCons} → ${J.t2.find((q) => q.col === 'Ap' && q.scen === 'io1').nCons})。`,
-    zero: `零試験: (z1) 元の表(イオの周期の明記なし)を渡すと、周期の照らしの印と比(${J.pure.nT1} 値)・列 5 つ(ア・ア′・イ1・イ2・イ1+イ2)の割り当てと両端が〔第360便d〕の正本と同じ(相対の差の最大 ${(() => { const m = Math.max(...J.pure.z1.flatMap((r) => [r.relLo, r.relHi])); return m === 0 ? '0' : fp(m); })()})(z2) 周期の比は上のとおり(z3) イオの値を 2 つとも外すと、列 (ア)(ア′) といまの置き方 2 つは (z1) と同じ(列 イ では、元の表でイオが数なので門にしない —— 両端は同じ数)。門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・零試験の門 ${Object.values(J.pure.gates).filter(Boolean).length}/${Object.keys(J.pure.gates).length}。`,
+    zero: `零試験: (z1) 元の表(イオの周期の明記なし)を渡すと、周期の照らしの印と比(${J.pure.nT1} 値)・列 5 つ(ア・ア′・イ1・イ2・イ1+イ2)の割り当てと両端が〔第360便d〕の正本と同じ(相対の差の最大 ${(() => { const m = Math.max(...J.pure.z1.flatMap((r) => [r.relLo, r.relHi])); return rl(m); })()})(z2) 周期の比は上のとおり(z3) イオの値を 2 つとも外すと、列 (ア)(ア′) といまの置き方 2 つは (z1) と同じ(列 イ では、元の表でイオが数なので門にしない —— 両端は同じ数)。門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・零試験の門 ${Object.values(J.pure.gates).filter(Boolean).length}/${Object.keys(J.pure.gates).length}。`,
   };
 }
 export const sayList = () => NOT_SAY.map((t, i) => `${i + 1}. ${t}`).join('\n');
