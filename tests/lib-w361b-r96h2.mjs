@@ -4,19 +4,21 @@
 //   量子の効きは、物理化学の側の決まった補正(仮説から出したものではない —— 入るのは、プランクの定数と質量だけ。当てる数は、気体ごとに 2 つのまま)。
 //   原仮定者の文(2026-11-29)「量子の効きを、計算を合わせるのに必要な範囲で入れる」。
 //   探索の lib(tests/lib-w358bk-rotlevel.mjs —— その閉包の tests/lib-w358bj-hroute.mjs・lib-w358bi-r6.mjs・lib-w358bh-quantum.mjs・lib-w358bd-refit.mjs ほか。1 字も変えない)を import して口を呼び、
-//   宣言した小さい表を、その場で数え直す。足した口(routeDphase・routeA・setups・levelSummary)は、探索の器の中に在った組み合わせを、この lib に置き直したもの(同じ入力で、探索の数と同じに成ることを零試験と、探索の走行の記録との照らし合わせで見る)。
+//   宣言した小さい表を、その場で数え直す。足した口(levelPhase・orientRoute・setups・levelSummary)は、探索の器の中に在った組み合わせを、この lib に置き直したもの(同じ入力で、探索の数と同じに成ることを零試験と、探索の走行の記録との照らし合わせで見る)。
 //   診断だけ —— アプリ・エンジン・内蔵の本・受理器・既存の lib の本文は変えない。ファイルを読まない。乱数を使わない(この lib の表は、格子の積分だけ)。
 //
 // ■ 道 4 本(何を量子で数えて、何を落としているか)
-//   道 D(回転の準位を持つ道): パラ j 0・オルト j 1 の重なった状態を、中心を結ぶ線を軸に組み直し、曲線ごとに(区別できる粒の)位相のずれの和で数える。
+//   回転の準位を持つ道: パラ j 0・オルト j 1 の重なった状態を、中心を結ぶ線を軸に組み直し、曲線ごとに(区別できる粒の)位相のずれの和で数える。
 //       通常の水素 = (1/16) パラ–パラ + (6/16) パラ–オルト + (9/16) オルト–オルト。曲線は 1・3・9 本(重なりを数えて)。
 //       落としているもの: (a) 線が回ることで曲線どうしが混ざる効き (b) 離れた準位(0 → 2・1 → 3)を経る 2 次の効き (c) 同じ粒の入れ替え (d) j 2・3 の分子。
-//   道 A(向きを止めた位相のずれの和を、向きで均す道 + 回転の 1 次): 向きを線に対して止めて中心の力にし、向きごとに位相のずれの和。回転は展開の 1 次のまま。
+//   向きを止める道(向きを止めた位相のずれの和を、向きで均す + 回転の 1 次): 向きを線に対して止めて中心の力にし、向きごとに位相のずれの和。回転は展開の 1 次のまま。
 //       落としているもの: 線に直交する並進の成分(1 次で見て 1.2〜1.5%)・回転の 2 次より上・核のスピンの数え分け。
-//   道 B(球に均した形): 向きで u を算術平均した球の形 ū の位相のずれの和(向きの分布が丸い極限)。落としているもの: 向きの相関・回転の効き。
-//   道 C(古典 + 展開の 1 次): 向きを持つ古典の B + 並進と回転の 1 次。低い温度で行き過ぎる。
-// ■ 主の列の決め(走行の前に固定): 113.15 K より下は道 D・198.15 K より上は道 A。道 B は、同じ当ての数で、曲線どうしの混ざりの幅として並べる。道 C は並べる列。
-//   当ての数(E・C)は、298.15 K の的 14.38 を道 A で・98.15 K の的 −2.98 を道 D で当てた数(探索のまま —— この lib は当て直さない)。
+//   球に均す道(球に均した形): 向きで u を算術平均した球の形 ū の位相のずれの和(向きの分布が丸い極限)。落としているもの: 向きの相関・回転の効き。
+//   展開の道(古典 + 展開の 1 次): 向きを持つ古典の B + 並進と回転の 1 次。低い温度で行き過ぎる。
+// ■ 主の列の決め(走行の前に固定): 113.15 K より下は回転の準位を持つ道・198.15 K より上は向きを止める道。球に均す道は、同じ当ての数で、曲線どうしの混ざりの幅として並べる。展開の道は並べる列。
+//   替える訳: 113.15 K では、パラの中の j 2 の重みが 4.5%(98.15 K で 2.3%)—— 準位 j 0・1 だけを持つ道の前提が保たれる。198.15 K では 25.9% に成り、その前提が外れる。
+//   向きを止める道は、低い温度で回転を 1 次で止めた分が行き過ぎる(同じ当ての数で 50 K の差 +2.90)。間(113.15〜198.15 K)に、与えられた値の行は無い。
+//   当ての数(E・C)は、298.15 K の的 14.38 を向きを止める道で・98.15 K の的 −2.98 を回転の準位を持つ道で当てた数(探索のまま —— この lib は当て直さない)。
 export const LIB_VERSION = 'w361b-r96h2-lib-1';
 import * as K from './lib-w358bk-rotlevel.mjs';
 const { J, L, Q, F } = K;
@@ -24,7 +26,7 @@ const R = L.R;
 
 /** 与えられた値(文献の値・未照合 —— 出典の名は照合の後に書く。種別だけ)—— 探索の lib の GIVEN をそのまま */
 export const GIVEN = R.GIVEN;
-/** 主の数の組(新しい主の候補 —— 298.15 K = 道 A・98.15 K = 道 D の当て。探索のまま・当て直さない) */
+/** 主の数の組(新しい主の候補 —— 298.15 K = 向きを止める道・98.15 K = 回転の準位を持つ道の当て。探索のまま・当て直さない) */
 export const MAIN = Object.freeze({ kind: 'r6', nu: 9, E: 4.7831071542376264, C: 3.8543988594244065 });
 /** 並べる列の数の組(同じ的・同じ道の当て —— 器は数えない。探索の走行の記録の行と同じ数) */
 export const SIDE = Object.freeze({
@@ -38,19 +40,19 @@ export const DECL = Object.freeze({
   q0: 0.27382570559920655,                                                   // 単位の数(探索の lib の Q0 —— CODATA 2018)
   BROT: 3.4761539198793208,                                                  // 回転の定数 B_r = q0/(2I)・I = m_H d²/2(τ —— 探索の lib の BROT)
   mass: Object.freeze({ H: Q.MASS.H }), d: F.UNITS.d,
-  targets: Object.freeze([fz([298.15, 14.38]), fz([98.15, -2.98])]), targetWay: fz(['道 A(向きを止めた位相のずれの和を、向きで均す + 回転の 1 次)', '道 D(回転の準位を持つ道)']),
+  targets: Object.freeze([fz([298.15, 14.38]), fz([98.15, -2.98])]), targetWay: fz(['向きを止める道(向きを止めた位相のずれの和を、向きで均す + 回転の 1 次)', '回転の準位を持つ道']),
   fitTol: 1e-3,                                                              // 探索の当ての止まりの規則(的の残り ≤ 1e-3 cm³/mol・量子の差の動き ≤ 1e-4)—— 宣言の数を入れたときの残りの門
-  switchK: Object.freeze({ lowBelow: 113.15, highAbove: 198.15 }),          // 主の列の替え: 113.15 K 以下は道 D・198.15 K 以上は道 A(間の 2 点は置かない)
+  switchK: Object.freeze({ lowBelow: 113.15, highAbove: 198.15 }),          // 主の列の替え: 113.15 K 以下は回転の準位を持つ道・198.15 K 以上は向きを止める道(間の 2 点は置かない)
   pairs: fz([fz([0, 0, 1 / 16, 'pp']), fz([0, 1, 6 / 16, 'po']), fz([1, 1, 9 / 16, 'oo'])]), nCurves: Object.freeze({ pp: 1, po: 3, oo: 9 }),
-  ang: Object.freeze({ nc: 12, nh: 12 }), table: Object.freeze({ Rm: 5, h: 0.0005, Rmin: 0.4 }), KMD: 113.15,   // 道 D: 角の格子 GL 12 × φ 12・曲線の表の刻み・位相の表の k の上の端の温度
-  routeA: Object.freeze({ gridF: '8x8', gridQ: '2x2', KM: 298.15 }),        // 道 A: 古典と回転の格子・量子の差の格子・位相の表の k の上の端の温度
-  TD: fz([50, 75, 80, 98.15, 100, 103.15, 113.15]),                         // 器が数える道 D の温度(位相の表は 1 枚ずつ —— 温度を足しても重くならない)
-  TA: fz([198.15, 273.15, 298.15]),                                          // 器が数える道 A の温度(位相の表は 298.15 K の上の端まで —— 400・500 K は記録)
-  line: Object.freeze({ K: fz([50, 75, 100]), lim: fz([1.5, 0.9, 0.9]), note: '走行の前に固定した線(新しい主の候補の、道 D の B の差の大きさ)—— 探索の記録として、そのまま書く(器の門には、しない)' }),
+  ang: Object.freeze({ nc: 12, nh: 12 }), table: Object.freeze({ Rm: 5, h: 0.0005, Rmin: 0.4 }), KML: 113.15,   // 回転の準位を持つ道: 角の格子 GL 12 × φ 12・曲線の表の刻み・位相の表の k の上の端の温度
+  orient: Object.freeze({ gridF: '8x8', gridQ: '2x2', KM: 298.15 }),        // 向きを止める道: 古典と回転の格子・量子の差の格子・位相の表の k の上の端の温度
+  TL: fz([50, 75, 80, 98.15, 100, 103.15, 113.15]),                         // 器が数える回転の準位を持つ道の温度(位相の表は 1 枚ずつ —— 温度を足しても重くならない)
+  TO: fz([198.15, 273.15, 298.15]),                                          // 器が数える向きを止める道の温度(位相の表は 298.15 K の上の端まで —— 400・500 K は記録)
+  line: Object.freeze({ K: fz([50, 75, 100]), lim: fz([1.5, 0.9, 0.9]), note: '走行の前に固定した線(新しい主の候補の、回転の準位を持つ道の B の差の大きさ)—— 探索の記録として、そのまま書く(器の門には、しない)' }),
   zero: Object.freeze({ z1: 1e-10, z2: 1e-8, z3: 1e-8, zFar: 0.02, zW: 1e-12, zCL: 0.05 }),
   zFarR: 4.9,                                                                // 遠くでの極限を見る距離(曲線の表の端の近く)
   zCL: Object.freeze({ K: 98.15, s: 0.5 }),                                  // 古典の極限: パラ–パラの曲線 1 本で、ħ を s 倍(s² の項と 1 次の展開の比べ)
-  reduced: '器が数えるのは、新しい主の候補の数の組だけ: 道 D 7 温度(50〜113.15 K)・道 A 3 温度(198.15・273.15・298.15 K)・的 2 つの残り・零試験。同じ当ての数の道 A・B・C の低い温度、道 A の 400・500 K、これまでの主の候補と 12 乗 + 6 乗の列、落としている効きの目安、水素の粘性(球に均した読み)、違う種の対、探索の零試験の回は、探索の走行の記録',
+  reduced: '器が数えるのは、新しい主の候補の数の組だけ: 回転の準位を持つ道 7 温度(50〜113.15 K)・向きを止める道 3 温度(198.15・273.15・298.15 K)・的 2 つの残り・零試験。同じ当ての数の向きを止める道・球に均す道・展開の道の低い温度、向きを止める道の 400・500 K、これまでの主の候補と 12 乗 + 6 乗の列、落としている効きの目安、水素の粘性(球に均した読み)、違う種の対、探索の零試験の回は、探索の走行の記録',
   notCounted: fz(['曲線どうしの混ざり(線が回る効き)', '離れた準位を経る 2 次の効き(当てには入れていない —— 目安だけ)', '同じ粒の入れ替え(核のスピンの数え分け)', 'j 2・3 の分子', '箱(粒を動かす走行)']),
 });
 
@@ -63,14 +65,14 @@ export const ang = () => K.angGrid(DECL.ang.nc, DECL.ang.nh);
 const gridOf = (s) => { const [a, b] = s.split('x').map(Number); return J.orientGrid(a, b); };
 /** 対の器(1 枚の基の表で 3 対)—— [{ name, w, PS }] */
 export function setups(fm0, g, o = {}) { const PSs = K.pairSetups(DECL.pairs.map(([j1, j2]) => [j1, j2]), fm0, g, Object.assign({ Rm: DECL.table.Rm, h: DECL.table.h, Rmin: DECL.table.Rmin }, o)); return DECL.pairs.map(([, , w, name], i) => ({ name, w, PS: PSs[i] })); }
-/** 道 D: 曲線ごとの位相のずれの和と、切った古典(探索の器と同じ組み合わせ —— 器の体積 ℓ³) */
-export function routeDphase(Ts, SU, E, c, kmax) { const res = Ts.map(() => ({ dQ: 0, Bphase: 0, Bcl: 0, pairs: {} })), info = {};
+/** 回転の準位を持つ道: 曲線ごとの位相のずれの和と、切った古典(探索の器と同じ組み合わせ —— 器の体積 ℓ³) */
+export function levelPhase(Ts, SU, E, c, kmax) { const res = Ts.map(() => ({ dQ: 0, Bphase: 0, Bcl: 0, pairs: {} })), info = {};
   for (const p of SU) { const C = K.curves(p.PS, E, c), CP = C.list.map((cv) => K.curvePhase(cv.V, C.h, C.Rm, kmax));
     info[p.name] = { N: C.N, curves: C.list.map((cv, i) => ({ M: cv.M, k: cv.k, mult: cv.mult, nb: CP[i].nb, EminK: CP[i].Emin * F.UNITS.tau, ...K.curveMin(cv.V, C.h, C.n) })) };
     Ts.forEach((T, t) => { const q = K.pairQ(T, C, CP, 'boltz'); res[t].dQ += p.w * q.dQ; res[t].Bphase += p.w * q.Bphase; res[t].Bcl += p.w * q.Bcl; res[t].pairs[p.name] = { Bphase: q.Bphase, Bcl: q.Bcl }; }); }
   return { rows: res, info }; }
-/** 道 A(古典と回転は 8x8・量子の差は 2x2 —— 探索の器と同じ組み合わせ・cm³/mol) */
-export function routeA(Ts, fm, kmax, o = {}) { const gF = gridOf(o.gridF ?? DECL.routeA.gridF), gQ = gridOf(o.gridQ ?? DECL.routeA.gridQ), OP = J.orientPhase(fm, gQ, kmax), d = J.orientDQT(Ts, OP, fm), cl = J.orientClT(Ts, fm, gF), v = V();
+/** 向きを止める道(古典と回転は 8x8・量子の差は 2x2 —— 探索の器と同じ組み合わせ・cm³/mol) */
+export function orientRoute(Ts, fm, kmax, o = {}) { const gF = gridOf(o.gridF ?? DECL.orient.gridF), gQ = gridOf(o.gridQ ?? DECL.orient.gridQ), OP = J.orientPhase(fm, gQ, kmax), d = J.orientDQT(Ts, OP, fm), cl = J.orientClT(Ts, fm, gF), v = V();
   return Ts.map((T, i) => ({ tot: (cl[i].Bc + cl[i].rot) * v + d[i].dQ * v, cl: cl[i].Bc * v, rot: cl[i].rot * v, dQ: d[i].dQ * v })); }
 /** 準位の重み(種の中 —— 探索の lib の levelWeights)の要約 */
 export function levelSummary(Kk) { const lw = K.levelWeights(Kk), p = (arr, j) => (arr.find((q) => q.j === j) || { w: 0 }).w; return { K: Kk, p0: p(lw.para, 0), p2: p(lw.para, 2), o1: p(lw.ortho, 1), o3: p(lw.ortho, 3), sumP: lw.para.reduce((a, q) => a + q.w, 0), sumO: lw.ortho.reduce((a, q) => a + q.w, 0) }; }
@@ -117,7 +119,7 @@ export function pureScenes() {
   { const PS = K.pairSetup(0, 0, fm0, g, { Rm: DECL.table.Rm, h: DECL.table.h, Rmin: DECL.table.Rmin }), C = K.curves(PS, fm.E, fm.c), Vt = C.list[0].V, T = toT(DECL.zCL.K), uf = K.curveUfun(Vt, C.h, C.Rm), mu = J.mH2 / 2, v = V();
     let c1 = 0; for (let i = 1; i < C.n; i++) { const R_ = i * C.h, u = Vt[i]; if (!Number.isFinite(u) || u / T > 700) continue; const up = (Vt[i + 1] - Vt[i - 1]) / (2 * C.h); if (!Number.isFinite(up)) continue; c1 += R_ * R_ * Math.exp(-u / T) * up * up; }
     const B1 = 2 * Math.PI * (Q.Q0 / (24 * mu * T ** 3)) * c1 * C.h, cl = K.curveCl(T, Vt, C.h, C.n);
-    const rows = [1, DECL.zCL.s].map((s) => { const tab = Q.phaseTable({ ufun: uf, rc: C.Rm }, J.mH2, { kmax: J.kmaxH(DECL.KMD, 30, s), parity: 'all', s }), uO = (r) => uf(r) / tab.A, bn = J.boundAll(uO, C.Rm, tab.A), bo = J.boundAll(uO, C.Rm, tab.A, { kmax: 6 });
+    const rows = [1, DECL.zCL.s].map((s) => { const tab = Q.phaseTable({ ufun: uf, rc: C.Rm }, J.mH2, { kmax: J.kmaxH(DECL.KML, 30, s), parity: 'all', s }), uO = (r) => uf(r) / tab.A, bn = J.boundAll(uO, C.Rm, tab.A), bo = J.boundAll(uO, C.Rm, tab.A, { kmax: 6 });
       const bp = Q.Bphase(T, tab, 'boltz', bn), bpo = Q.Bphase(T, tab, 'boltz', bo); return { s, dQ: (bp - cl) * v, s2B1: s * s * B1 * v, ratio: (bp - cl) / (s * s * B1), dQold: (bpo - cl) * v, nb: bn.map((b) => b.n), nbOld: bo.map((b) => b.n) }; });
     z.zCL = { what: '古典の極限: パラ–パラの曲線 1 本(' + DECL.zCL.K + ' K)で、ħ を ' + DECL.zCL.s + ' 倍した (位相のずれの和 − 切った古典) ÷ (s² × 展開の 1 次) − 1 の大きさ ≤ ' + Z.zCL + '・ħ そのままより 1 に近い(束縛の状態は boundMatch2 —— κ の上の端を井戸の深さから。上の端 6 の置き方の数も並べる)', K: DECL.zCL.K, rows,
       ok: Math.abs(rows[1].ratio - 1) <= Z.zCL && Math.abs(rows[1].ratio - 1) < Math.abs(rows[0].ratio - 1) }; }
@@ -127,31 +129,38 @@ export function pureGates(z) { return Object.fromEntries(Object.entries(z).map((
 export const N_PURE = 7;
 
 /* ───────── 本体の表(器の本体) ───────── */
-/** 道 D の表(同期 —— settleRun が Math の関数をずらして走らせ直す部分) */
-export function tablesD() {
+/** 回転の準位を持つ道の表(同期 —— settleRun が Math の関数をずらして走らせ直す部分) */
+export function tablesLevel() {
   const t0 = Date.now(), tm = {}, mark = (k) => { tm[k] = { wallSec: (Date.now() - t0) / 1000 }; }, v = V(), fm = formMain(), J0 = {};
   const SU = setups(J.mkForm(MAIN.kind, 1, 1, MAIN.nu), ang()); mark('setups');
-  const TsD = DECL.TD.map(toT), rr = routeDphase(TsD, SU, fm.E, fm.c, J.kmaxH(DECL.KMD));
-  J0.D = DECL.TD.map((Kk, i) => { const tl = K.tailD(TsD[i], fm), q = rr.rows[i], pr = {}; for (const [nm, x] of Object.entries(q.pairs)) pr[nm] = { B: (x.Bphase + tl) * v, cl: (x.Bcl + tl) * v };
+  const TsL = DECL.TL.map(toT), rr = levelPhase(TsL, SU, fm.E, fm.c, J.kmaxH(DECL.KML));
+  J0.level = DECL.TL.map((Kk, i) => { const tl = K.tailD(TsL[i], fm), q = rr.rows[i], pr = {}; for (const [nm, x] of Object.entries(q.pairs)) pr[nm] = { B: (x.Bphase + tl) * v, cl: (x.Bcl + tl) * v };
     return { K: Kk, B: (q.Bphase + tl) * v, cl: (q.Bcl + tl) * v, dQ: q.dQ * v, tail: tl * v, pairs: pr }; });
   J0.curves = Object.fromEntries(Object.entries(rr.info).map(([nm, x]) => [nm, { N: x.N, curves: x.curves.map((c) => ({ M: c.M, k: c.k, mult: c.mult, nb: c.nb, EminK: c.EminK, uminK: c.umin * F.UNITS.tau, rmin: c.rmin })) }]));
-  mark('routeD');
-  J0.levels = DECL.TD.concat(DECL.TA).map(levelSummary);
+  mark('level');
+  J0.levels = DECL.TL.concat(DECL.TO).map(levelSummary);
   J0.timing = tm;
   return J0;
 }
-/** 道 A の表(1 回だけ —— 向き 9 つの位相の表が重いので、尺度の走り直しはしない。値は 0 に潰す葉の無い大きさ〔B・古典・回転・量子の差 —— どれも 0.3 cm³/mol 以上〕) */
-export function tablesA() {
+/** 向きを止める道の表(1 回だけ —— 向き 9 つの位相の表が重いので、尺度の走り直しはしない。値は 0 に潰す葉の無い大きさ〔B・古典・回転・量子の差 —— どれも 0.3 cm³/mol 以上〕) */
+export function tablesOrient() {
   const t0 = Date.now(), fm = formMain();
-  const A = routeA(DECL.TA.map(toT), fm, J.kmaxH(DECL.routeA.KM)).map((r, i) => Object.assign({ K: DECL.TA[i] }, r));
-  return { A, timingA: { routeA: { wallSec: (Date.now() - t0) / 1000 } } };
+  const orient = orientRoute(DECL.TO.map(toT), fm, J.kmaxH(DECL.orient.KM)).map((r, i) => Object.assign({ K: DECL.TO[i] }, r));
+  return { orient, timingO: { orient: { wallSec: (Date.now() - t0) / 1000 } } };
+}
+/** 回転の準位を持つ道の、位相の表を作らない所(曲線の底・切った古典と尾・準位の重み —— QA の作り直しの照合に使う。器の表と同じ数) */
+export function levelClassical() {
+  const v = V(), fm = formMain(), SU = setups(J.mkForm(MAIN.kind, 1, 1, MAIN.nu), ang()), CC = SU.map((p) => ({ p, C: K.curves(p.PS, fm.E, fm.c) }));
+  const rows = DECL.TL.map((Kk) => { const T = toT(Kk), tl = K.tailD(T, fm), pr = {}; let s = 0; for (const { p, C } of CC) { const b = K.pairCl(T, C); pr[p.name] = (b + tl) * v; s += p.w * b; } return { K: Kk, cl: (s + tl) * v, tail: tl * v, pairsCl: pr }; });
+  const mins = Object.fromEntries(CC.map(({ p, C }) => [p.name, C.list.map((cv) => { const m = K.curveMin(cv.V, C.h, C.n); return { M: cv.M, k: cv.k, uminK: m.umin * F.UNITS.tau, rmin: m.rmin }; })]));
+  return { rows, mins, levels: DECL.TL.concat(DECL.TO).map(levelSummary) };
 }
 /** 本体の全部(QA や試しの走行で、1 回で数えるとき) */
-export function tablesAll() { const J0 = tablesD(), a = tablesA(); J0.A = a.A; J0.timing = Object.assign(J0.timing, a.timingA); return J0; }
+export function tablesOrientll() { const J0 = tablesLevel(), a = tablesOrient(); J0.orient = a.orient; J0.timing = Object.assign(J0.timing, a.timingO); return J0; }
 
 /* ───────── 与えられた値との差・主の列・まとめ・門 ───────── */
-/** 主の列(113.15 K 以下は道 D・198.15 K 以上は道 A) */
-export function mainCol(J0) { return J0.D.filter((r) => r.K <= DECL.switchK.lowBelow).map((r) => ({ K: r.K, route: 'D', B: r.B })).concat(J0.A.filter((r) => r.K >= DECL.switchK.highAbove).map((r) => ({ K: r.K, route: 'A', B: r.tot }))); }
+/** 主の列(113.15 K 以下は回転の準位を持つ道・198.15 K 以上は向きを止める道) */
+export function mainCol(J0) { return J0.level.filter((r) => r.K <= DECL.switchK.lowBelow).map((r) => ({ K: r.K, route: 'level', B: r.B })).concat(J0.orient.filter((r) => r.K >= DECL.switchK.highAbove).map((r) => ({ K: r.K, route: 'orient', B: r.tot }))); }
 export function givenRows(J0) {
   const g = GIVEN, out = [];
   for (const r of mainCol(J0)) { const c = g.BHn_calc.rows[r.K], m = g.BHn_meas.rows[r.K], al = g.BHall.rows[r.K];
@@ -159,7 +168,7 @@ export function givenRows(J0) {
   return out;
 }
 /** 走行の前に固定した線(探索の記録として —— 門にしない): 50・75・100 K の差の大きさが線の内か */
-export function lineRec(J0) { return DECL.line.K.map((Kk, i) => { const r = J0.D.find((q) => q.K === Kk), gv = GIVEN.BHn_calc.rows[Kk][0], d = r9(r.B - gv); return { K: Kk, B: r.B, given: gv, d, lim: DECL.line.lim[i], inside: Math.abs(d) <= DECL.line.lim[i] }; }); }
+export function lineRec(J0) { return DECL.line.K.map((Kk, i) => { const r = J0.level.find((q) => q.K === Kk), gv = GIVEN.BHn_calc.rows[Kk][0], d = r9(r.B - gv); return { K: Kk, B: r.B, given: gv, d, lim: DECL.line.lim[i], inside: Math.abs(d) <= DECL.line.lim[i] }; }); }
 /** settle の後に足す欄(零試験・与えられた値との差・線・まとめ・門)—— unstable は settleRun の尺度で構造が変わる葉の数 */
 export function finish(J0, unstable = 0) {
   J0.pure = { scenes: pureScenes() };
@@ -168,10 +177,10 @@ export function finish(J0, unstable = 0) {
   J0.main = mainCol(J0);
   J0.given = givenRows(J0);
   J0.line = lineRec(J0);
-  const a298 = J0.A.find((r) => r.K === DECL.targets[0][0]), d98 = J0.D.find((r) => r.K === DECL.targets[1][0]);
+  const a298 = J0.orient.find((r) => r.K === DECL.targets[0][0]), d98 = J0.level.find((r) => r.K === DECL.targets[1][0]);
   J0.resid = [a298.tot - DECL.targets[0][1], d98.B - DECL.targets[1][1]];
   J0.summary = { E: MAIN.E, C: MAIN.C, resid: J0.resid.map((x) => Number(x.toExponential(3))), line: J0.line.map((q) => q.d), lineInside: J0.line.every((q) => q.inside), nPure: Object.keys(J0.pure.gates).length,
-    pairs50: Object.fromEntries(Object.entries(J0.D.find((r) => r.K === 50).pairs).map(([k, x]) => [k, x.B])), deepestK: Math.min(...Object.values(J0.curves).flatMap((x) => x.curves.map((c) => c.uminK))) };
+    pairs50: Object.fromEntries(Object.entries(J0.level.find((r) => r.K === 50).pairs).map(([k, x]) => [k, x.B])), deepestK: Math.min(...Object.values(J0.curves).flatMap((x) => x.curves.map((c) => c.uminK))) };
   J0.gates = gatesOf(J0); J0.ok = Object.values(J0.gates).every(Boolean);
   return J0;
 }
@@ -182,8 +191,8 @@ export function gatesOf(J0) {
     resid: J0.resid.length === 2 && J0.resid.every((r) => Math.abs(r) <= DECL.fitTol),
     bound: Object.values(J0.curves).every((x) => x.curves.every((c) => c.nb.length >= 2 && c.nb[0] === 1 && c.nb[1] === 1 && c.nb.slice(2).every((n) => n === 0))),
     curves: Object.entries(J0.curves).every(([nm, x]) => x.N === DECL.nCurves[nm] && x.curves.reduce((a, c) => a + c.mult, 0) === x.N),
-    D: J0.D.length === DECL.TD.length && J0.D.every((r) => fin(r.B) && fin(r.cl) && Object.keys(r.pairs).length === 3),
-    A: J0.A.length === DECL.TA.length && J0.A.every((r) => fin(r.tot)),
+    level: J0.level.length === DECL.TL.length && J0.level.every((r) => fin(r.B) && fin(r.cl) && Object.keys(r.pairs).length === 3),
+    orient: J0.orient.length === DECL.TO.length && J0.orient.every((r) => fin(r.tot)),
     settle: J0.settleUnstable === 0,
   };
 }
