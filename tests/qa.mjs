@@ -139034,7 +139034,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(R.what.indexOf('作り直しの段を持たない') >= 0 && R.fixed.fixCommitAt < R.fixed.firstRunAt && R.groups.every((g) => /^tests\/lib-w358[a-z]+-[a-zA-Z0-9]+\.mjs の /.test(g.mouth) && /^v\d+\.\d+\.\d+$/.test(g.node) && g.ranBy in R.ranByLegend))) bad.push('① 記録の欄(口の名・Node の版・走らせた所の札・固定の時刻が最初の走行の前)');
       cases.push(`① 正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}・記録の組 ${R.groups.length}`);
       const want = D0.sectionText(J, R);
-      if (PH.indexOf(want + '\n\n〔第328便 — 統括') < 0) bad.push('② PHYSICS〔第361便e〕が文書の lib の字のまま無い(〔第328便 — 統括〕の直前)');
+      if (PH.indexOf(want + '\n\n〔第') < 0) bad.push('② PHYSICS〔第361便e〕が文書の lib の字のまま無い(次の節の見出しの直前 —— 統合の継ぎ目の直し: 後ろに節が足されても通る)');
       if (PH.indexOf(D0.HEAD) !== i0) bad.push('② 節の見出しが文書の lib の HEAD と違う');
       for (const [, o] of D0.ORIGINAL) { if (sec.indexOf('「' + o + '」') < 0) bad.push('② 原文が節に逐語で無い'); if (rd('tests/lib-w358an-vdw.mjs').indexOf(o) < 0) bad.push('② 原文が探索の lib の頭の注に在る字と違う'); }
       if (!(a0 >= 0 && a35 >= 0 && a35 < a0 && AS.indexOf(D0.aiSpecText(J)) === a0 + 1)) bad.push('② AI_SPEC §436 が文書の lib の字のまま無い(§435 の後)');
