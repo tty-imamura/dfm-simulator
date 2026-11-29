@@ -137819,6 +137819,79 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第360便b の塊(ここまで)====
+// ==== 第360便c の塊(ここから —— lint.exitCode360c・docs.toolfix360c の 2 ブロック。root は SKIP)====
+// ---- 第360便c(統括の検証項目 R537): **道具の直し 2 つ**(第359便の標準の形の器 6 本の終了コード・Node の版をまたぐ作り直しの添え書き —— html・判定・閾値・正本は変えない)。
+// ----   lint.exitCode360c(本体は tests/lib-w360c-toolfix.mjs の checkExitCode —— 純関数): tests/exp-w359*.mjs・tests/exp-w360*.mjs(在るものだけ)の全部が、正本を書いた後
+// ----     (最後の writeFileSync( の後)に「if (!out.ok) process.exitCode = 1」の形の行を持つ(空白の違いは許す・「!out.ok || …」で落ちの条件を足す形も同じ型)。
+// ----     第359便の 6 本は、足した 1 行が同じ字で 1 つ。第358便までの器は見ない(直していない)。変異の自己試験: 1 行を外す・正本を書く前へ動かす。
+// ----   docs.toolfix360c(本体は同じ lib の checkDocs): PHYSICS〔第360便c〕の位置と必須の語・AI_SPEC §429・post-merge の塊・書かない語。変異の自己試験 2 つ。
+{
+  await (async () => {   // 第310便c(heap)
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP lint.exitCode360c(beta 対象でない: ' + TARGET + ')'); console.log('SKIP docs.toolfix360c(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  const rd360c = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let L = null, err0 = null;
+  try { L = await import('file://' + path.join(ROOT, 'tests', 'lib-w360c-toolfix.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.exitCode360c ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w360c-toolfix-lib-\d+$/.test(L.DOC_LIB_VERSION)) bad.push('lib の版の名の型');
+      const H = {};
+      for (const n of fs.readdirSync(path.join(ROOT, 'tests'))) if (L.HARNESS_RE.test(n)) H[n] = rd360c('tests/' + n);
+      const R = L.checkExitCode(H);
+      bad.push(...R.bad); cases.push(...R.cases);
+      // 変異の自己試験(狙う 1 本を切り出してから当てる)
+      const n0 = 'exp-w359a-gasline.mjs', n1 = 'exp-w359b-gasrule.mjs', ln = L.EXIT_LINE_359 + '\n';
+      const drop = (H[n0] || '').replace(ln, ''), early = (H[n1] || '').replace(ln, '').replace('  fs.mkdirSync(', ln + '  fs.mkdirSync(');
+      const MUT = [
+        ['1 行を外す', drop === H[n0] ? null : Object.assign({}, H, { [n0]: drop }), /終了コードの行\(if \(!out\.ok\) process\.exitCode = 1\)が無い/],
+        ['正本を書く前へ動かす', early === H[n1] || early.indexOf(ln) < 0 ? null : Object.assign({}, H, { [n1]: early }), /終了コードの行が、正本を書く前に在る/],
+      ];
+      const sc = [];
+      for (const [nm, Hm, re] of MUT) {
+        if (!Hm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = L.checkExitCode(Hm).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.exitCode360c', bad.length === 0,
+      `**標準の形の器の終了コード**(第360便c・R537 —— 正本を書いた後、判定が落ちたら終了コード 1): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.toolfix360c ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const F = { physics: rd360c('docs/PHYSICS.md'), spec: rd360c('docs/AI_SPEC.md'), postmerge: rd360c('tools/post-merge-qa.sh') };
+      const R = L.checkDocs(F);
+      bad.push(...R.bad); cases.push(...R.cases);
+      const sec = L.secOf(F.physics);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join('');
+      const MUT = [
+        ['節の版の字を変える', inSec('v24.22.3', 'v24.0.0'), /^② PHYSICS〔第360便c〕に「v24\.22\.3」が無い/],
+        ['節に言い切りの語', inSec('**⑤ 言わないこと。**', '**⑤ 言わないこと。** 動きは' + w + '。'), /^② PHYSICS〔第360便c〕 に書かない語/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = L.checkDocs(Fm).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.toolfix360c', bad.length === 0,
+      `**道具の直し 2 つの文書**(第360便c・R537 —— PHYSICS〔第360便c〕・AI_SPEC §429・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第360便c の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
