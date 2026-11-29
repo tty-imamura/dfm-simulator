@@ -1,0 +1,6483 @@
+{
+ "version": "w360d-kqbody-1",
+ "libVersion": "w360d-kqbody-lib-1",
+ "generator": "tests/exp-w360d-kqbody.mjs",
+ "target": "tests/lib-w360d-kqbody.mjs",
+ "ruling": "原仮定者の指示(2026-11-25)「この結果を尊重する」・原仮定者の回答(2026-11-25)「推奨。ただし、必ず0.98 倍である必要は無い」・統括の検証項目 R538",
+ "provisional": true,
+ "provKeys": [
+  "earth.precSense",
+  "earth.psiA.rate",
+  "mars.prec.rate",
+  "venus.prec.rate",
+  "venus.spin.period"
+ ],
+ "provMark": "仮・未照合(閉包の〔第355便b〕の lib → 第353便zk の lib が仮の値の lib を import する —— 本器は値を読まない。いまの k₂/Q も仮の値・未照合)",
+ "givenValues": [
+  {
+   "key": "Earth",
+   "body": "Earth",
+   "k": 0.000937,
+   "kind": "meas",
+   "kindLabel": "測った値から",
+   "partner": "Moon",
+   "tide": "semi",
+   "mark": "与えられた値(文献の値・未照合)"
+  },
+  {
+   "key": "Moon",
+   "body": "Moon",
+   "k": 0.00064,
+   "kind": "meas",
+   "kindLabel": "測った値から",
+   "partner": "Earth",
+   "tide": "orbit",
+   "mark": "与えられた値(文献の値・未照合)"
+  },
+  {
+   "key": "Io1",
+   "body": "Io",
+   "k": 0.0109,
+   "kind": "meas",
+   "kindLabel": "測った値から",
+   "partner": "Jupiter",
+   "tide": null,
+   "mark": "与えられた値(文献の値・未照合)"
+  },
+  {
+   "key": "Io2",
+   "body": "Io",
+   "k": 0.015,
+   "kind": "meas",
+   "kindLabel": "測った値から",
+   "partner": "Jupiter",
+   "tide": null,
+   "mark": "与えられた値(文献の値・未照合)"
+  },
+  {
+   "key": "Mars",
+   "body": "Mars",
+   "k": 0.00168,
+   "kind": "meas",
+   "kindLabel": "測った値から",
+   "partner": "Phobos",
+   "tide": "semi",
+   "mark": "与えられた値(文献の値・未照合)"
+  },
+  {
+   "key": "Mercury",
+   "body": "Mercury",
+   "k": 0.003,
+   "kind": "model",
+   "kindLabel": "模型の上限",
+   "partner": "Sun",
+   "tide": null,
+   "mark": "与えられた値(文献の値・未照合)"
+  }
+ ],
+ "noValue": [
+  {
+   "body": "Venus",
+   "kind": "none",
+   "kindLabel": "値は無い"
+  },
+  {
+   "body": "Jupiter",
+   "kind": "none",
+   "kindLabel": "値は無い"
+  },
+  {
+   "body": "Saturn",
+   "kind": "none",
+   "kindLabel": "値は無い"
+  },
+  {
+   "body": "Uranus",
+   "kind": "none",
+   "kindLabel": "値は無い"
+  },
+  {
+   "body": "Neptune",
+   "kind": "none",
+   "kindLabel": "値は無い"
+  }
+ ],
+ "decl": {
+  "build": "M",
+  "ref": "obs",
+  "partAsLock": true,
+  "modes": [
+   "obs",
+   "sync",
+   "syncAbs"
+  ],
+  "k0": {
+   "c": 0.01,
+   "s": 0.003,
+   "g": 0.00001
+  },
+  "bodies": [
+   "Mercury",
+   "Venus",
+   "Earth",
+   "Mars",
+   "Jupiter",
+   "Saturn",
+   "Uranus",
+   "Neptune",
+   "Moon",
+   "Io"
+  ],
+  "matchRule": "相手が同じ・周期の種類(半日周・公転の周期)が同じ —— 両方が満たされたときだけ「そろう」。周期の明記が無いものは「そろう」に入れない",
+  "matchRuleAp": "周期の種類(半日周・公転の周期)が同じ・周期の比(与えられた値の潮 ÷ X の要る潮)が 0.9〜1.1 の内 —— 相手は問わない。周期の明記が無いものは入れない",
+  "apRatio": [
+   0.9,
+   1.1
+  ],
+  "cols": [
+   "A",
+   "Ap",
+   "I1",
+   "I2",
+   "now_c",
+   "now_s"
+  ],
+  "colLabel": {
+   "A": "(ア)相手も周期の種類もそろう値だけ",
+   "Ap": "(ア′)周期の種類がそろう値(相手は問わない・周期の比 0.9〜1.1)",
+   "I1": "(イ)その天体の値として —— イオ 0.0109",
+   "I2": "(イ)その天体の値として —— イオ 0.015",
+   "now_c": "いまの置き方: 共通 0.01(仮・未照合)",
+   "now_s": "いまの置き方: 種類ごと 固体 0.003・気体 1e-5(仮・未照合)"
+  },
+  "judge": "零試験は相対 1e-9 の床(〔第355便e〕の正本と同じ入力)・表の数は有効数字 3 桁"
+ },
+ "plan": {
+  "pure": "零試験: いまの置き方 2 つを天体ごとの k の口で渡した 6 組の端・組ごとの範囲・固体の開く下限が、〔第355便e〕〔第355便b〕の正本と相対 1e-9",
+  "t1": "表 1: 周期の照らし(X の要る潮・与えられた値の潮・そろうか)",
+  "t2": "表 2: 天体ごとの X(u 1)= a × k(置き方 3 × 入力の列)—— 値の無い天体は a だけ",
+  "t3": "表 3: 入力の列ごとの共通部分 (a) 値の在る天体だけの端 (b) 値の無い天体の条件 (c) 水星の模型の上限の位置 (d) イオの 2 つの値の違い",
+  "t4": "表 4: いまの置き方との並び(端・開く下限・地球の値の倍・下の端を決める天体)",
+  "t5": "表 5: 全体の係数で読む題と、入力の列の区間の重なり",
+  "t6": "表 6: 与えられた値の不確かさを端から端へ動かしたときの表 3 の動き",
+  "t7": "表 7: 置いた数・与えられた数・見る所・使っていない数"
+ },
+ "amend": [],
+ "notClaim": [
+  "共通部分が開く・開かないことを当否の語で書かない —— 「この入力の列では、共通部分は …」",
+  "共通部分が開くことを理由に係数(u・k₂/Q)を選ばない —— 開く条件は数として並べるだけ",
+  "与えられた値は、その天体・その周期の値としてだけ使う(ほかの天体へ流用しない・イオの 2 つの値は平均しない)",
+  "水星の模型の上限(< 0.003)は入力にしない —— 並べる線",
+  "潮汐のトルクは比べる列(DFM の式ではない)—— k₂/Q は与えられた値(文献の値・未照合)か仮の値・未照合",
+  "範囲を 1 つの値に置かない —— 「値の在る天体の区間 + 値の無い天体の条件」の形で書く",
+  "どの入力の列が良い、とは書かない(ア・ア′・イは並べる列)"
+ ],
+ "pure": {
+  "gates": {
+   "six": true,
+   "each": true,
+   "openLo": true,
+   "sameSym": true,
+   "scale": true
+  },
+  "six": {
+   "lo": 0.8424363576009333,
+   "hi": 0.8324852685348363,
+   "open": false,
+   "gap": 1.0119534716615597,
+   "loAt": {
+    "mode": "sync",
+    "body": "Earth"
+   },
+   "hiAt": {
+    "mode": "syncAbs",
+    "body": "Mercury"
+   }
+  },
+  "openLo": {
+   "lo": 0.0030358604149846786,
+   "hi": 0.03293959086735701
+  },
+  "json": {
+   "lo": 0.8424363576009333,
+   "hi": 0.8324852685348363,
+   "openLo": 0.003035860414984679
+  },
+  "relLo": 0,
+  "relHi": 0,
+  "relOpen": 0
+ },
+ "t1": [
+  {
+   "id": "Mercury",
+   "state": "part",
+   "lockSide": true,
+   "kindSG": "solid",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 7600519.800000284,
+    "periodH": 2111.255500000079,
+    "periodD": 87.96897916666995,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [
+    {
+     "key": "Mercury",
+     "k": 0.003,
+     "kind": "model",
+     "kindLabel": "模型の上限",
+     "partner": "Sun",
+     "tide": null,
+     "periodS": null,
+     "periodRatio": null,
+     "samePartner": true,
+     "sameTide": false,
+     "match": false,
+     "matchAp": false,
+     "mark": "模型の上限(入力にしない —— 並べる線)",
+     "markAp": "模型の上限(入力にしない —— 並べる線)",
+     "given": "与えられた値(文献の値・未照合)",
+     "note": "太陽の潮 —— 模型の推定で < 0.003(直の測定は無い —— 入力にせず、並べる線)",
+     "periodH": null
+    }
+   ],
+   "none": false
+  },
+  {
+   "id": "Venus",
+   "state": "part",
+   "lockSide": true,
+   "kindSG": "solid",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 5043687.745988036,
+    "periodH": 1401.0243738855654,
+    "periodD": 58.37601557856522,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [],
+   "none": true
+  },
+  {
+   "id": "Earth",
+   "state": "not",
+   "lockSide": false,
+   "kindSG": "solid",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 43200.000170163716,
+    "periodH": 12.000000047267699,
+    "periodD": 0.5000000019694875,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [
+    {
+     "key": "Earth",
+     "k": 0.000937,
+     "kind": "meas",
+     "kindLabel": "測った値から",
+     "partner": "Moon",
+     "tide": "semi",
+     "periodS": 44714.164512914445,
+     "periodRatio": 1.0350501003885757,
+     "samePartner": false,
+     "sameTide": true,
+     "match": false,
+     "matchAp": true,
+     "mark": "周期が違う(相手が違う)",
+     "markAp": "周期の種類がそろう",
+     "given": "与えられた値(文献の値・未照合)",
+     "note": "固体の地球・月の半日周潮 M₂ —— k₂ 0.3017 ± 0.0008・Q 322(288〜363)の比",
+     "periodH": 12.420601253587346
+    }
+   ],
+   "none": false
+  },
+  {
+   "id": "Mars",
+   "state": "not",
+   "lockSide": false,
+   "kindSG": "solid",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 44387.63225126439,
+    "periodH": 12.329897847573442,
+    "periodD": 0.5137457436488934,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [
+    {
+     "key": "Mars",
+     "k": 0.00168,
+     "kind": "meas",
+     "kindLabel": "測った値から",
+     "partner": "Phobos",
+     "tide": "semi",
+     "periodS": 19990.939918575335,
+     "periodRatio": 0.4503718469463054,
+     "samePartner": false,
+     "sameTide": true,
+     "match": false,
+     "matchAp": false,
+     "mark": "周期が違う(相手が違う)",
+     "markAp": "周期の比が閾の外",
+     "given": "与えられた値(文献の値・未照合)",
+     "note": "フォボスの潮 —— k₂ 0.148 ± 0.017・Q 88 ± 16 の比",
+     "periodH": 5.553038866270927
+    }
+   ],
+   "none": false
+  },
+  {
+   "id": "Jupiter",
+   "state": "not",
+   "lockSide": false,
+   "kindSG": "gas",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 17866.705341085206,
+    "periodH": 4.962973705857002,
+    "periodD": 0.20679057107737506,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [],
+   "none": true
+  },
+  {
+   "id": "Saturn",
+   "state": "not",
+   "lockSide": false,
+   "kindSG": "gas",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 19181.58605667529,
+    "periodH": 5.328218349076469,
+    "periodD": 0.2220090978781862,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [],
+   "none": true
+  },
+  {
+   "id": "Uranus",
+   "state": "not",
+   "lockSide": false,
+   "kindSG": "gas",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 31032.725940071254,
+    "periodH": 8.620201650019792,
+    "periodD": 0.3591750687508247,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [],
+   "none": true
+  },
+  {
+   "id": "Neptune",
+   "state": "not",
+   "lockSide": false,
+   "kindSG": "gas",
+   "need": {
+    "partner": "Sun",
+    "tide": "semi",
+    "periodS": 28998.32321396938,
+    "periodH": 8.055089781658161,
+    "periodD": 0.3356287409024234,
+    "text": "太陽の潮 —— 観測の自転での半日周潮(lib の自転と公転の率から)"
+   },
+   "given": [],
+   "none": true
+  },
+  {
+   "id": "Moon",
+   "state": "lock",
+   "lockSide": true,
+   "kindSG": "solid",
+   "need": {
+    "partner": "Earth",
+    "tide": "orbit",
+    "periodS": 2360591.559,
+    "periodH": 655.7198774999999,
+    "periodD": 27.321661562499997,
+    "text": "母天体の潮 —— ロックの側・公転の周期の類(lib の公転の周期)"
+   },
+   "given": [
+    {
+     "key": "Moon",
+     "k": 0.00064,
+     "kind": "meas",
+     "kindLabel": "測った値から",
+     "partner": "Earth",
+     "tide": "orbit",
+     "periodS": 2350080,
+     "periodRatio": 0.9955470657514116,
+     "samePartner": true,
+     "sameTide": true,
+     "match": true,
+     "matchAp": true,
+     "mark": "そろう",
+     "markAp": "周期の種類がそろう",
+     "given": "与えられた値(文献の値・未照合)",
+     "note": "27.2 日の潮 —— 採用の値 (6.4 ± 0.6)e-4(推定の解は 6.4 ± 1.5)",
+     "periodH": 652.8
+    }
+   ],
+   "none": false
+  },
+  {
+   "id": "Io",
+   "state": "lock",
+   "lockSide": true,
+   "kindSG": "solid",
+   "need": {
+    "partner": "Jupiter",
+    "tide": "orbit",
+    "periodS": 152300.0448,
+    "periodH": 42.305568,
+    "periodD": 1.762732,
+    "text": "母天体の潮 —— ロックの側・公転の周期の類(lib の公転の周期)"
+   },
+   "given": [
+    {
+     "key": "Io1",
+     "k": 0.0109,
+     "kind": "meas",
+     "kindLabel": "測った値から",
+     "partner": "Jupiter",
+     "tide": null,
+     "periodS": null,
+     "periodRatio": null,
+     "samePartner": true,
+     "sameTide": false,
+     "match": false,
+     "matchAp": false,
+     "mark": "周期が違う(周期の明記なし)",
+     "markAp": "周期の明記なし",
+     "given": "与えられた値(文献の値・未照合)",
+     "note": "木星の潮汐 —— 0.0109 ± 0.0054(周期は表に明記なし)",
+     "periodH": null
+    },
+    {
+     "key": "Io2",
+     "k": 0.015,
+     "kind": "meas",
+     "kindLabel": "測った値から",
+     "partner": "Jupiter",
+     "tide": null,
+     "periodS": null,
+     "periodRatio": null,
+     "samePartner": true,
+     "sameTide": false,
+     "match": false,
+     "matchAp": false,
+     "mark": "周期が違う(周期の明記なし)",
+     "markAp": "周期の明記なし",
+     "given": "与えられた値(文献の値・未照合)",
+     "note": "木星の潮汐 —— 0.015 ± 0.003(位置の観測からの解・周期は表に明記なし)",
+     "periodH": null
+    }
+   ],
+   "none": false
+  }
+ ],
+ "t2": [
+  {
+   "col": "A",
+   "mode": "obs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 4053.0060403409934,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7768.128474554922,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 0.23001275773084887,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 0.01761883246937589,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.00008915100172391196,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 5.796080649616509e-7,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 3.7211035743719112e-9,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 3.870430226255176e-10,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": null,
+     "free": true,
+     "X1": null
+    }
+   ]
+  },
+  {
+   "col": "A",
+   "mode": "sync",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 6079.509540439831,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.4143045405435,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 84.24363576009333,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 11.797556359391132,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.9340270356935126,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.014143766380592738,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015907096465898158,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000034724980140636,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": null,
+     "free": true,
+     "X1": null
+    }
+   ]
+  },
+  {
+   "col": "A",
+   "mode": "syncAbs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 277.4950895116121,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.153410080694,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 33.76741803009777,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 4.9807445946809725,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.05621646199762727,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.0064965438940697015,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015790811614347752,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000016139464733781547,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 130590.19261327456,
+     "k": 0.00064,
+     "free": false,
+     "X1": 83.57772327249572
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 3346723269.9646463,
+     "k": null,
+     "free": true,
+     "X1": null
+    }
+   ]
+  },
+  {
+   "col": "Ap",
+   "mode": "obs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 4053.0060403409934,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7768.128474554922,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 0.23001275773084887,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.00021552195399380538
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 0.01761883246937589,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.00008915100172391196,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 5.796080649616509e-7,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 3.7211035743719112e-9,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 3.870430226255176e-10,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": null,
+     "free": true,
+     "X1": null
+    }
+   ]
+  },
+  {
+   "col": "Ap",
+   "mode": "sync",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 6079.509540439831,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.4143045405435,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 84.24363576009333,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.07893628670720745
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 11.797556359391132,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.9340270356935126,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.014143766380592738,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015907096465898158,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000034724980140636,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": null,
+     "free": true,
+     "X1": null
+    }
+   ]
+  },
+  {
+   "col": "Ap",
+   "mode": "syncAbs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 277.4950895116121,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.153410080694,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 33.76741803009777,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.03164007069420161
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 4.9807445946809725,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.05621646199762727,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.0064965438940697015,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015790811614347752,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000016139464733781547,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 130590.19261327456,
+     "k": 0.00064,
+     "free": false,
+     "X1": 83.57772327249572
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 3346723269.9646463,
+     "k": null,
+     "free": true,
+     "X1": null
+    }
+   ]
+  },
+  {
+   "col": "I1",
+   "mode": "obs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 4053.0060403409934,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7768.128474554922,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 0.23001275773084887,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.00021552195399380538
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 0.01761883246937589,
+     "k": 0.00168,
+     "free": false,
+     "X1": 0.000029599638548551497
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.00008915100172391196,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 5.796080649616509e-7,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 3.7211035743719112e-9,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 3.870430226255176e-10,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.0109,
+     "free": false,
+     "X1": 53600473.674876146
+    }
+   ]
+  },
+  {
+   "col": "I1",
+   "mode": "sync",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 6079.509540439831,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.4143045405435,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 84.24363576009333,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.07893628670720745
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 11.797556359391132,
+     "k": 0.00168,
+     "free": false,
+     "X1": 0.019819894683777102
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.9340270356935126,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.014143766380592738,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015907096465898158,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000034724980140636,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.0109,
+     "free": false,
+     "X1": 53600473.674876146
+    }
+   ]
+  },
+  {
+   "col": "I1",
+   "mode": "syncAbs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 277.4950895116121,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.153410080694,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 33.76741803009777,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.03164007069420161
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 4.9807445946809725,
+     "k": 0.00168,
+     "free": false,
+     "X1": 0.008367650919064034
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.05621646199762727,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.0064965438940697015,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015790811614347752,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000016139464733781547,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 130590.19261327456,
+     "k": 0.00064,
+     "free": false,
+     "X1": 83.57772327249572
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 3346723269.9646463,
+     "k": 0.0109,
+     "free": false,
+     "X1": 36479283.64261465
+    }
+   ]
+  },
+  {
+   "col": "I2",
+   "mode": "obs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 4053.0060403409934,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7768.128474554922,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 0.23001275773084887,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.00021552195399380538
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 0.01761883246937589,
+     "k": 0.00168,
+     "free": false,
+     "X1": 0.000029599638548551497
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.00008915100172391196,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 5.796080649616509e-7,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 3.7211035743719112e-9,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 3.870430226255176e-10,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.015,
+     "free": false,
+     "X1": 73762119.73606808
+    }
+   ]
+  },
+  {
+   "col": "I2",
+   "mode": "sync",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 6079.509540439831,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.4143045405435,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 84.24363576009333,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.07893628670720745
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 11.797556359391132,
+     "k": 0.00168,
+     "free": false,
+     "X1": 0.019819894683777102
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.9340270356935126,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.014143766380592738,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015907096465898158,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000034724980140636,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.00064,
+     "free": false,
+     "X1": 1015.5580787398536
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.015,
+     "free": false,
+     "X1": 73762119.73606808
+    }
+   ]
+  },
+  {
+   "col": "I2",
+   "mode": "syncAbs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 277.4950895116121,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.153410080694,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 33.76741803009777,
+     "k": 0.000937,
+     "free": false,
+     "X1": 0.03164007069420161
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 4.9807445946809725,
+     "k": 0.00168,
+     "free": false,
+     "X1": 0.008367650919064034
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.05621646199762727,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.0064965438940697015,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015790811614347752,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000016139464733781547,
+     "k": null,
+     "free": true,
+     "X1": null
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 130590.19261327456,
+     "k": 0.00064,
+     "free": false,
+     "X1": 83.57772327249572
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 3346723269.9646463,
+     "k": 0.015,
+     "free": false,
+     "X1": 50200849.049469694
+    }
+   ]
+  },
+  {
+   "col": "now_c",
+   "mode": "obs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 4053.0060403409934,
+     "k": 0.01,
+     "free": false,
+     "X1": 40.530060403409934
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7768.128474554922,
+     "k": 0.01,
+     "free": false,
+     "X1": 77.68128474554922
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 0.23001275773084887,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.0023001275773084887
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 0.01761883246937589,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.00017618832469375891
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.00008915100172391196,
+     "k": 0.01,
+     "free": false,
+     "X1": 8.915100172391196e-7
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 5.796080649616509e-7,
+     "k": 0.01,
+     "free": false,
+     "X1": 5.796080649616509e-9
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 3.7211035743719112e-9,
+     "k": 0.01,
+     "free": false,
+     "X1": 3.721103574371911e-11
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 3.870430226255176e-10,
+     "k": 0.01,
+     "free": false,
+     "X1": 3.870430226255176e-12
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.01,
+     "free": false,
+     "X1": 15868.094980310212
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.01,
+     "free": false,
+     "X1": 49174746.49071206
+    }
+   ]
+  },
+  {
+   "col": "now_c",
+   "mode": "sync",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 6079.509540439831,
+     "k": 0.01,
+     "free": false,
+     "X1": 60.79509540439831
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.4143045405435,
+     "k": 0.01,
+     "free": false,
+     "X1": 71.82414304540544
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 84.24363576009333,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.8424363576009333
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 11.797556359391132,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.11797556359391133
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.9340270356935126,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.009340270356935127
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.014143766380592738,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.0001414376638059274
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015907096465898158,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.0000015907096465898158
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000034724980140636,
+     "k": 0.01,
+     "free": false,
+     "X1": 3.4724980140636e-7
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.01,
+     "free": false,
+     "X1": 15868.094980310212
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.01,
+     "free": false,
+     "X1": 49174746.49071206
+    }
+   ]
+  },
+  {
+   "col": "now_c",
+   "mode": "syncAbs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 277.4950895116121,
+     "k": 0.01,
+     "free": false,
+     "X1": 2.774950895116121
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.153410080694,
+     "k": 0.01,
+     "free": false,
+     "X1": 71.82153410080694
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 33.76741803009777,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.33767418030097773
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 4.9807445946809725,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.04980744594680973
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.05621646199762727,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.0005621646199762727
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.0064965438940697015,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.00006496543894069702
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015790811614347752,
+     "k": 0.01,
+     "free": false,
+     "X1": 0.0000015790811614347752
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000016139464733781547,
+     "k": 0.01,
+     "free": false,
+     "X1": 1.6139464733781547e-7
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 130590.19261327456,
+     "k": 0.01,
+     "free": false,
+     "X1": 1305.9019261327455
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 3346723269.9646463,
+     "k": 0.01,
+     "free": false,
+     "X1": 33467232.699646465
+    }
+   ]
+  },
+  {
+   "col": "now_s",
+   "mode": "obs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 4053.0060403409934,
+     "k": 0.003,
+     "free": false,
+     "X1": 12.15901812102298
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7768.128474554922,
+     "k": 0.003,
+     "free": false,
+     "X1": 23.304385423664765
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 0.23001275773084887,
+     "k": 0.003,
+     "free": false,
+     "X1": 0.0006900382731925466
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 0.01761883246937589,
+     "k": 0.003,
+     "free": false,
+     "X1": 0.00005285649740812767
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.00008915100172391196,
+     "k": 0.00001,
+     "free": false,
+     "X1": 8.915100172391197e-10
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 5.796080649616509e-7,
+     "k": 0.00001,
+     "free": false,
+     "X1": 5.796080649616509e-12
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 3.7211035743719112e-9,
+     "k": 0.00001,
+     "free": false,
+     "X1": 3.721103574371911e-14
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 3.870430226255176e-10,
+     "k": 0.00001,
+     "free": false,
+     "X1": 3.870430226255176e-15
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.003,
+     "free": false,
+     "X1": 4760.428494093064
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.003,
+     "free": false,
+     "X1": 14752423.947213618
+    }
+   ]
+  },
+  {
+   "col": "now_s",
+   "mode": "sync",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 6079.509540439831,
+     "k": 0.003,
+     "free": false,
+     "X1": 18.238528621319492
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.4143045405435,
+     "k": 0.003,
+     "free": false,
+     "X1": 21.54724291362163
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 84.24363576009333,
+     "k": 0.003,
+     "free": false,
+     "X1": 0.25273090728027997
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 11.797556359391132,
+     "k": 0.003,
+     "free": false,
+     "X1": 0.0353926690781734
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.9340270356935126,
+     "k": 0.00001,
+     "free": false,
+     "X1": 0.000009340270356935128
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.014143766380592738,
+     "k": 0.00001,
+     "free": false,
+     "X1": 1.4143766380592739e-7
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015907096465898158,
+     "k": 0.00001,
+     "free": false,
+     "X1": 1.5907096465898159e-9
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000034724980140636,
+     "k": 0.00001,
+     "free": false,
+     "X1": 3.4724980140636e-10
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 1586809.498031021,
+     "k": 0.003,
+     "free": false,
+     "X1": 4760.428494093064
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 4917474649.071206,
+     "k": 0.003,
+     "free": false,
+     "X1": 14752423.947213618
+    }
+   ]
+  },
+  {
+   "col": "now_s",
+   "mode": "syncAbs",
+   "rows": [
+    {
+     "id": "Mercury",
+     "state": "part",
+     "a": 277.4950895116121,
+     "k": 0.003,
+     "free": false,
+     "X1": 0.8324852685348363
+    },
+    {
+     "id": "Venus",
+     "state": "part",
+     "a": 7182.153410080694,
+     "k": 0.003,
+     "free": false,
+     "X1": 21.546460230242083
+    },
+    {
+     "id": "Earth",
+     "state": "not",
+     "a": 33.76741803009777,
+     "k": 0.003,
+     "free": false,
+     "X1": 0.10130225409029332
+    },
+    {
+     "id": "Mars",
+     "state": "not",
+     "a": 4.9807445946809725,
+     "k": 0.003,
+     "free": false,
+     "X1": 0.014942233784042918
+    },
+    {
+     "id": "Jupiter",
+     "state": "not",
+     "a": 0.05621646199762727,
+     "k": 0.00001,
+     "free": false,
+     "X1": 5.621646199762727e-7
+    },
+    {
+     "id": "Saturn",
+     "state": "not",
+     "a": 0.0064965438940697015,
+     "k": 0.00001,
+     "free": false,
+     "X1": 6.496543894069702e-8
+    },
+    {
+     "id": "Uranus",
+     "state": "not",
+     "a": 0.00015790811614347752,
+     "k": 0.00001,
+     "free": false,
+     "X1": 1.5790811614347753e-9
+    },
+    {
+     "id": "Neptune",
+     "state": "not",
+     "a": 0.000016139464733781547,
+     "k": 0.00001,
+     "free": false,
+     "X1": 1.613946473378155e-10
+    },
+    {
+     "id": "Moon",
+     "state": "lock",
+     "a": 130590.19261327456,
+     "k": 0.003,
+     "free": false,
+     "X1": 391.77057783982366
+    },
+    {
+     "id": "Io",
+     "state": "lock",
+     "a": 3346723269.9646463,
+     "k": 0.003,
+     "free": false,
+     "X1": 10040169.80989394
+    }
+   ]
+  }
+ ],
+ "t3": [
+  {
+   "col": "A",
+   "nSets": 3,
+   "assign": [
+    {
+     "Mercury": "k_Mercury",
+     "Venus": "k_Venus",
+     "Earth": "k_Earth",
+     "Mars": "k_Mars",
+     "Jupiter": "k_Jupiter",
+     "Saturn": "k_Saturn",
+     "Uranus": "k_Uranus",
+     "Neptune": "k_Neptune",
+     "Moon": 0.00064,
+     "Io": "k_Io"
+    }
+   ],
+   "known": {
+    "lo": 0,
+    "hi": 83.57772327249572,
+    "open": true,
+    "gap": 0,
+    "loAt": null,
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Moon"
+    }
+   },
+   "syms": [
+    {
+     "sym": "k_Earth",
+     "lo": 0,
+     "hi": 0.9920953970992661,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Mars",
+     "lo": 0,
+     "hi": 7.084324984467304,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Jupiter",
+     "lo": 0,
+     "hi": 89.48105362971584,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Saturn",
+     "lo": 0,
+     "hi": 5909.1560920559505,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Uranus",
+     "lo": 0,
+     "hi": 525411.5573616513,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Neptune",
+     "lo": 0,
+     "hi": 2406847.259062679,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    }
+   ],
+   "cons": [
+    {
+     "num": "k_Mercury",
+     "den": "k_Earth",
+     "lo": 0.30358604149846785,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Earth",
+     "lo": 0.011729578992541572,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Earth",
+     "lo": 2.51719753814552e-8,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Mars",
+     "lo": 0.04251446892323278,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Mars",
+     "lo": 0.001642621047725376,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Mars",
+     "lo": 3.5251066215330546e-9,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Jupiter",
+     "lo": 0.0033659227532184034,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Jupiter",
+     "lo": 0.00013004832706337564,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Jupiter",
+     "lo": 2.790870234405067e-10,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Saturn",
+     "lo": 0.000050969429424807446,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Saturn",
+     "lo": 0.0000019692932708372526,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Saturn",
+     "lo": 4.226153535766388e-12,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Uranus",
+     "lo": 5.73238845195223e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Uranus",
+     "lo": 2.2148087847262284e-8,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Uranus",
+     "lo": 4.753036084177403e-14,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Neptune",
+     "lo": 1.2513727793076098e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Neptune",
+     "lo": 4.834898136803493e-9,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Neptune",
+     "lo": 1.0375814592224359e-14,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    }
+   ],
+   "mercury": null,
+   "free": [
+    {
+     "id": "Mercury",
+     "sym": "k_Mercury",
+     "side": "lock",
+     "aExt": 277.4950895116121,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Venus",
+     "sym": "k_Venus",
+     "side": "lock",
+     "aExt": 7182.153410080694,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Earth",
+     "sym": "k_Earth",
+     "side": "not",
+     "aExt": 84.24363576009333,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Mars",
+     "sym": "k_Mars",
+     "side": "not",
+     "aExt": 11.797556359391132,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Jupiter",
+     "sym": "k_Jupiter",
+     "side": "not",
+     "aExt": 0.9340270356935126,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Saturn",
+     "sym": "k_Saturn",
+     "side": "not",
+     "aExt": 0.014143766380592738,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Uranus",
+     "sym": "k_Uranus",
+     "side": "not",
+     "aExt": 0.00015907096465898158,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Neptune",
+     "sym": "k_Neptune",
+     "side": "not",
+     "aExt": 0.000034724980140636,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Io",
+     "sym": "k_Io",
+     "side": "lock",
+     "aExt": 3346723269.9646463,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    }
+   ],
+   "lineCase": {
+    "kLine": 0.003,
+    "lo": 0,
+    "hi": 0.8324852685348363,
+    "hiBody": "Mercury",
+    "open": true,
+    "k098": 0.0035315940246899062,
+    "k098OverLine": 1.1771980082299687,
+    "in098AtLine": false
+   }
+  },
+  {
+   "col": "Ap",
+   "nSets": 3,
+   "assign": [
+    {
+     "Mercury": "k_Mercury",
+     "Venus": "k_Venus",
+     "Earth": 0.000937,
+     "Mars": "k_Mars",
+     "Jupiter": "k_Jupiter",
+     "Saturn": "k_Saturn",
+     "Uranus": "k_Uranus",
+     "Neptune": "k_Neptune",
+     "Moon": 0.00064,
+     "Io": "k_Io"
+    }
+   ],
+   "known": {
+    "lo": 0.07893628670720745,
+    "hi": 83.57772327249572,
+    "open": true,
+    "gap": 0.0009444656257247474,
+    "loAt": {
+     "mode": "sync",
+     "body": "Earth"
+    },
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Moon"
+    }
+   },
+   "syms": [
+    {
+     "sym": "k_Mercury",
+     "lo": 0.0002844601208840644,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Venus",
+     "lo": 0.000010990615516011454,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Io",
+     "lo": 2.3586140932423526e-11,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Mars",
+     "lo": 0,
+     "hi": 7.084324984467304,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Jupiter",
+     "lo": 0,
+     "hi": 89.48105362971584,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Saturn",
+     "lo": 0,
+     "hi": 5909.1560920559505,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Uranus",
+     "lo": 0,
+     "hi": 525411.5573616513,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Neptune",
+     "lo": 0,
+     "hi": 2406847.259062679,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    }
+   ],
+   "cons": [
+    {
+     "num": "k_Mercury",
+     "den": "k_Mars",
+     "lo": 0.04251446892323278,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Mars",
+     "lo": 0.001642621047725376,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Mars",
+     "lo": 3.5251066215330546e-9,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Mars"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Jupiter",
+     "lo": 0.0033659227532184034,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Jupiter",
+     "lo": 0.00013004832706337564,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Jupiter",
+     "lo": 2.790870234405067e-10,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Saturn",
+     "lo": 0.000050969429424807446,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Saturn",
+     "lo": 0.0000019692932708372526,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Saturn",
+     "lo": 4.226153535766388e-12,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Uranus",
+     "lo": 5.73238845195223e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Uranus",
+     "lo": 2.2148087847262284e-8,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Uranus",
+     "lo": 4.753036084177403e-14,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Neptune",
+     "lo": 1.2513727793076098e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Neptune",
+     "lo": 4.834898136803493e-9,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Io",
+     "den": "k_Neptune",
+     "lo": 1.0375814592224359e-14,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Io"
+      }
+     }
+    }
+   ],
+   "mercury": {
+    "line": 0.003,
+    "lo": 0.0002844601208840644,
+    "hi": null,
+    "loInsideLine": true,
+    "loOverLine": 0.09482004029468814,
+    "ratioCons": [
+     {
+      "num": "k_Mercury",
+      "den": "k_Mars",
+      "lo": 0.04251446892323278,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Mars"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Jupiter",
+      "lo": 0.0033659227532184034,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Jupiter"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Saturn",
+      "lo": 0.000050969429424807446,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Saturn"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Uranus",
+      "lo": 5.73238845195223e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Uranus"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Neptune",
+      "lo": 1.2513727793076098e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Neptune"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     }
+    ]
+   },
+   "free": [
+    {
+     "id": "Mercury",
+     "sym": "k_Mercury",
+     "side": "lock",
+     "aExt": 277.4950895116121,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Venus",
+     "sym": "k_Venus",
+     "side": "lock",
+     "aExt": 7182.153410080694,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Mars",
+     "sym": "k_Mars",
+     "side": "not",
+     "aExt": 11.797556359391132,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Jupiter",
+     "sym": "k_Jupiter",
+     "side": "not",
+     "aExt": 0.9340270356935126,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Saturn",
+     "sym": "k_Saturn",
+     "side": "not",
+     "aExt": 0.014143766380592738,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Uranus",
+     "sym": "k_Uranus",
+     "side": "not",
+     "aExt": 0.00015907096465898158,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Neptune",
+     "sym": "k_Neptune",
+     "side": "not",
+     "aExt": 0.000034724980140636,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Io",
+     "sym": "k_Io",
+     "side": "lock",
+     "aExt": 3346723269.9646463,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    }
+   ],
+   "lineCase": {
+    "kLine": 0.003,
+    "lo": 0.07893628670720745,
+    "hi": 0.8324852685348363,
+    "hiBody": "Mercury",
+    "open": true,
+    "k098": 0.0035315940246899062,
+    "k098OverLine": 1.1771980082299687,
+    "in098AtLine": false
+   }
+  },
+  {
+   "col": "I1",
+   "nSets": 3,
+   "assign": [
+    {
+     "Mercury": "k_Mercury",
+     "Venus": "k_Venus",
+     "Earth": 0.000937,
+     "Mars": 0.00168,
+     "Jupiter": "k_Jupiter",
+     "Saturn": "k_Saturn",
+     "Uranus": "k_Uranus",
+     "Neptune": "k_Neptune",
+     "Moon": 0.00064,
+     "Io": 0.0109
+    }
+   ],
+   "known": {
+    "lo": 0.07893628670720745,
+    "hi": 83.57772327249572,
+    "open": true,
+    "gap": 0.0009444656257247474,
+    "loAt": {
+     "mode": "sync",
+     "body": "Earth"
+    },
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Moon"
+    }
+   },
+   "syms": [
+    {
+     "sym": "k_Mercury",
+     "lo": 0.0002844601208840644,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Venus",
+     "lo": 0.000010990615516011454,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Jupiter",
+     "lo": 0,
+     "hi": 89.48105362971584,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Saturn",
+     "lo": 0,
+     "hi": 5909.1560920559505,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Uranus",
+     "lo": 0,
+     "hi": 525411.5573616513,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Neptune",
+     "lo": 0,
+     "hi": 2406847.259062679,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    }
+   ],
+   "cons": [
+    {
+     "num": "k_Mercury",
+     "den": "k_Jupiter",
+     "lo": 0.0033659227532184034,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Jupiter",
+     "lo": 0.00013004832706337564,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Saturn",
+     "lo": 0.000050969429424807446,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Saturn",
+     "lo": 0.0000019692932708372526,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Uranus",
+     "lo": 5.73238845195223e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Uranus",
+     "lo": 2.2148087847262284e-8,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Neptune",
+     "lo": 1.2513727793076098e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Neptune",
+     "lo": 4.834898136803493e-9,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    }
+   ],
+   "mercury": {
+    "line": 0.003,
+    "lo": 0.0002844601208840644,
+    "hi": null,
+    "loInsideLine": true,
+    "loOverLine": 0.09482004029468814,
+    "ratioCons": [
+     {
+      "num": "k_Mercury",
+      "den": "k_Jupiter",
+      "lo": 0.0033659227532184034,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Jupiter"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Saturn",
+      "lo": 0.000050969429424807446,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Saturn"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Uranus",
+      "lo": 5.73238845195223e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Uranus"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Neptune",
+      "lo": 1.2513727793076098e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Neptune"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     }
+    ]
+   },
+   "free": [
+    {
+     "id": "Mercury",
+     "sym": "k_Mercury",
+     "side": "lock",
+     "aExt": 277.4950895116121,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Venus",
+     "sym": "k_Venus",
+     "side": "lock",
+     "aExt": 7182.153410080694,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Jupiter",
+     "sym": "k_Jupiter",
+     "side": "not",
+     "aExt": 0.9340270356935126,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Saturn",
+     "sym": "k_Saturn",
+     "side": "not",
+     "aExt": 0.014143766380592738,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Uranus",
+     "sym": "k_Uranus",
+     "side": "not",
+     "aExt": 0.00015907096465898158,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Neptune",
+     "sym": "k_Neptune",
+     "side": "not",
+     "aExt": 0.000034724980140636,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    }
+   ],
+   "lineCase": {
+    "kLine": 0.003,
+    "lo": 0.07893628670720745,
+    "hi": 0.8324852685348363,
+    "hiBody": "Mercury",
+    "open": true,
+    "k098": 0.0035315940246899062,
+    "k098OverLine": 1.1771980082299687,
+    "in098AtLine": false
+   }
+  },
+  {
+   "col": "I2",
+   "nSets": 3,
+   "assign": [
+    {
+     "Mercury": "k_Mercury",
+     "Venus": "k_Venus",
+     "Earth": 0.000937,
+     "Mars": 0.00168,
+     "Jupiter": "k_Jupiter",
+     "Saturn": "k_Saturn",
+     "Uranus": "k_Uranus",
+     "Neptune": "k_Neptune",
+     "Moon": 0.00064,
+     "Io": 0.015
+    }
+   ],
+   "known": {
+    "lo": 0.07893628670720745,
+    "hi": 83.57772327249572,
+    "open": true,
+    "gap": 0.0009444656257247474,
+    "loAt": {
+     "mode": "sync",
+     "body": "Earth"
+    },
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Moon"
+    }
+   },
+   "syms": [
+    {
+     "sym": "k_Mercury",
+     "lo": 0.0002844601208840644,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Venus",
+     "lo": 0.000010990615516011454,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Jupiter",
+     "lo": 0,
+     "hi": 89.48105362971584,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Saturn",
+     "lo": 0,
+     "hi": 5909.1560920559505,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Uranus",
+     "lo": 0,
+     "hi": 525411.5573616513,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Neptune",
+     "lo": 0,
+     "hi": 2406847.259062679,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    }
+   ],
+   "cons": [
+    {
+     "num": "k_Mercury",
+     "den": "k_Jupiter",
+     "lo": 0.0033659227532184034,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Jupiter",
+     "lo": 0.00013004832706337564,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Saturn",
+     "lo": 0.000050969429424807446,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Saturn",
+     "lo": 0.0000019692932708372526,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Uranus",
+     "lo": 5.73238845195223e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Uranus",
+     "lo": 2.2148087847262284e-8,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Neptune",
+     "lo": 1.2513727793076098e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Neptune",
+     "lo": 4.834898136803493e-9,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    }
+   ],
+   "mercury": {
+    "line": 0.003,
+    "lo": 0.0002844601208840644,
+    "hi": null,
+    "loInsideLine": true,
+    "loOverLine": 0.09482004029468814,
+    "ratioCons": [
+     {
+      "num": "k_Mercury",
+      "den": "k_Jupiter",
+      "lo": 0.0033659227532184034,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Jupiter"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Saturn",
+      "lo": 0.000050969429424807446,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Saturn"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Uranus",
+      "lo": 5.73238845195223e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Uranus"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Neptune",
+      "lo": 1.2513727793076098e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Neptune"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     }
+    ]
+   },
+   "free": [
+    {
+     "id": "Mercury",
+     "sym": "k_Mercury",
+     "side": "lock",
+     "aExt": 277.4950895116121,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Venus",
+     "sym": "k_Venus",
+     "side": "lock",
+     "aExt": 7182.153410080694,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Jupiter",
+     "sym": "k_Jupiter",
+     "side": "not",
+     "aExt": 0.9340270356935126,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Saturn",
+     "sym": "k_Saturn",
+     "side": "not",
+     "aExt": 0.014143766380592738,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Uranus",
+     "sym": "k_Uranus",
+     "side": "not",
+     "aExt": 0.00015907096465898158,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Neptune",
+     "sym": "k_Neptune",
+     "side": "not",
+     "aExt": 0.000034724980140636,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    }
+   ],
+   "lineCase": {
+    "kLine": 0.003,
+    "lo": 0.07893628670720745,
+    "hi": 0.8324852685348363,
+    "hiBody": "Mercury",
+    "open": true,
+    "k098": 0.0035315940246899062,
+    "k098OverLine": 1.1771980082299687,
+    "in098AtLine": false
+   }
+  },
+  {
+   "col": "I12",
+   "nSets": 6,
+   "assign": [
+    {
+     "Mercury": "k_Mercury",
+     "Venus": "k_Venus",
+     "Earth": 0.000937,
+     "Mars": 0.00168,
+     "Jupiter": "k_Jupiter",
+     "Saturn": "k_Saturn",
+     "Uranus": "k_Uranus",
+     "Neptune": "k_Neptune",
+     "Moon": 0.00064,
+     "Io": 0.0109
+    },
+    {
+     "Mercury": "k_Mercury",
+     "Venus": "k_Venus",
+     "Earth": 0.000937,
+     "Mars": 0.00168,
+     "Jupiter": "k_Jupiter",
+     "Saturn": "k_Saturn",
+     "Uranus": "k_Uranus",
+     "Neptune": "k_Neptune",
+     "Moon": 0.00064,
+     "Io": 0.015
+    }
+   ],
+   "known": {
+    "lo": 0.07893628670720745,
+    "hi": 83.57772327249572,
+    "open": true,
+    "gap": 0.0009444656257247474,
+    "loAt": {
+     "mode": "sync",
+     "body": "Earth"
+    },
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Moon"
+    }
+   },
+   "syms": [
+    {
+     "sym": "k_Mercury",
+     "lo": 0.0002844601208840644,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Venus",
+     "lo": 0.000010990615516011454,
+     "hi": null,
+     "open": true,
+     "loAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     },
+     "hiAt": null
+    },
+    {
+     "sym": "k_Jupiter",
+     "lo": 0,
+     "hi": 89.48105362971584,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Saturn",
+     "lo": 0,
+     "hi": 5909.1560920559505,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Uranus",
+     "lo": 0,
+     "hi": 525411.5573616513,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    },
+    {
+     "sym": "k_Neptune",
+     "lo": 0,
+     "hi": 2406847.259062679,
+     "open": true,
+     "loAt": null,
+     "hiAt": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     }
+    }
+   ],
+   "cons": [
+    {
+     "num": "k_Mercury",
+     "den": "k_Jupiter",
+     "lo": 0.0033659227532184034,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Jupiter",
+     "lo": 0.00013004832706337564,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Jupiter"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Saturn",
+     "lo": 0.000050969429424807446,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Saturn",
+     "lo": 0.0000019692932708372526,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Saturn"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Uranus",
+     "lo": 5.73238845195223e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Uranus",
+     "lo": 2.2148087847262284e-8,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Uranus"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    },
+    {
+     "num": "k_Mercury",
+     "den": "k_Neptune",
+     "lo": 1.2513727793076098e-7,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Mercury"
+      }
+     }
+    },
+    {
+     "num": "k_Venus",
+     "den": "k_Neptune",
+     "lo": 4.834898136803493e-9,
+     "same": false,
+     "ok": null,
+     "at": {
+      "p": {
+       "mode": "sync",
+       "body": "Neptune"
+      },
+      "q": {
+       "mode": "syncAbs",
+       "body": "Venus"
+      }
+     }
+    }
+   ],
+   "mercury": {
+    "line": 0.003,
+    "lo": 0.0002844601208840644,
+    "hi": null,
+    "loInsideLine": true,
+    "loOverLine": 0.09482004029468814,
+    "ratioCons": [
+     {
+      "num": "k_Mercury",
+      "den": "k_Jupiter",
+      "lo": 0.0033659227532184034,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Jupiter"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Saturn",
+      "lo": 0.000050969429424807446,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Saturn"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Uranus",
+      "lo": 5.73238845195223e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Uranus"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     },
+     {
+      "num": "k_Mercury",
+      "den": "k_Neptune",
+      "lo": 1.2513727793076098e-7,
+      "same": false,
+      "ok": null,
+      "at": {
+       "p": {
+        "mode": "sync",
+        "body": "Neptune"
+       },
+       "q": {
+        "mode": "syncAbs",
+        "body": "Mercury"
+       }
+      }
+     }
+    ]
+   },
+   "free": [
+    {
+     "id": "Mercury",
+     "sym": "k_Mercury",
+     "side": "lock",
+     "aExt": 277.4950895116121,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Venus",
+     "sym": "k_Venus",
+     "side": "lock",
+     "aExt": 7182.153410080694,
+     "aExtMode": "syncAbs",
+     "text": "上の端 ≤ syncAbs の a × k"
+    },
+    {
+     "id": "Jupiter",
+     "sym": "k_Jupiter",
+     "side": "not",
+     "aExt": 0.9340270356935126,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Saturn",
+     "sym": "k_Saturn",
+     "side": "not",
+     "aExt": 0.014143766380592738,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Uranus",
+     "sym": "k_Uranus",
+     "side": "not",
+     "aExt": 0.00015907096465898158,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    },
+    {
+     "id": "Neptune",
+     "sym": "k_Neptune",
+     "side": "not",
+     "aExt": 0.000034724980140636,
+     "aExtMode": "sync",
+     "text": "下の端 ≥ sync の a × k"
+    }
+   ],
+   "lineCase": {
+    "kLine": 0.003,
+    "lo": 0.07893628670720745,
+    "hi": 0.8324852685348363,
+    "hiBody": "Mercury",
+    "open": true,
+    "k098": 0.0035315940246899062,
+    "k098OverLine": 1.1771980082299687,
+    "in098AtLine": false
+   }
+  }
+ ],
+ "t3d": {
+  "loSame": true,
+  "hiSame": true,
+  "hiAt1": {
+   "mode": "syncAbs",
+   "body": "Moon"
+  },
+  "hiAt2": {
+   "mode": "syncAbs",
+   "body": "Moon"
+  },
+  "ioMin1": 36479283.64261465,
+  "ioMin2": 50200849.049469694,
+  "symsSame": true
+ },
+ "t4": {
+  "now": {
+   "six": {
+    "lo": 0.8424363576009333,
+    "hi": 0.8324852685348363,
+    "open": false,
+    "gap": 1.0119534716615597,
+    "loAt": {
+     "mode": "sync",
+     "body": "Earth"
+    },
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Mercury"
+    }
+   },
+   "c": {
+    "lo": 0.8424363576009333,
+    "hi": 2.774950895116121,
+    "open": true,
+    "gap": 0.3035860414984679,
+    "loAt": {
+     "mode": "sync",
+     "body": "Earth"
+    },
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Mercury"
+    }
+   },
+   "s": {
+    "lo": 0.25273090728027997,
+    "hi": 0.8324852685348363,
+    "open": true,
+    "gap": 0.30358604149846785,
+    "loAt": {
+     "mode": "sync",
+     "body": "Earth"
+    },
+    "hiAt": {
+     "mode": "syncAbs",
+     "body": "Mercury"
+    }
+   },
+   "openLoS": 0.0030358604149846786,
+   "openHiS": 0.03293959086735701
+  },
+  "earth": {
+   "given": 0.000937,
+   "overS": 0.31233333333333335,
+   "overC": 0.0937,
+   "overOpenLo": 0.30864396642713526
+  },
+  "rows": [
+   {
+    "col": "now_c",
+    "known": {
+     "lo": 0.8424363576009333,
+     "hi": 2.774950895116121,
+     "open": true,
+     "gap": 0.3035860414984679,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Mercury"
+     }
+    },
+    "earthMax": 0.8424363576009333,
+    "marsMax": 0.11797556359391133
+   },
+   {
+    "col": "now_s",
+    "known": {
+     "lo": 0.25273090728027997,
+     "hi": 0.8324852685348363,
+     "open": true,
+     "gap": 0.30358604149846785,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Mercury"
+     }
+    },
+    "earthMax": 0.25273090728027997,
+    "marsMax": 0.0353926690781734
+   },
+   {
+    "col": "six",
+    "known": {
+     "lo": 0.8424363576009333,
+     "hi": 0.8324852685348363,
+     "open": false,
+     "gap": 1.0119534716615597,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Mercury"
+     }
+    },
+    "earthMax": 0.8424363576009333,
+    "marsMax": 0.11797556359391133
+   },
+   {
+    "col": "A",
+    "known": {
+     "lo": 0,
+     "hi": 83.57772327249572,
+     "open": true,
+     "gap": 0,
+     "loAt": null,
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Moon"
+     }
+    },
+    "earthMax": null,
+    "marsMax": null
+   },
+   {
+    "col": "Ap",
+    "known": {
+     "lo": 0.07893628670720745,
+     "hi": 83.57772327249572,
+     "open": true,
+     "gap": 0.0009444656257247474,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Moon"
+     }
+    },
+    "earthMax": 0.07893628670720745,
+    "marsMax": null
+   },
+   {
+    "col": "I1",
+    "known": {
+     "lo": 0.07893628670720745,
+     "hi": 83.57772327249572,
+     "open": true,
+     "gap": 0.0009444656257247474,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Moon"
+     }
+    },
+    "earthMax": 0.07893628670720745,
+    "marsMax": 0.019819894683777102
+   },
+   {
+    "col": "I2",
+    "known": {
+     "lo": 0.07893628670720745,
+     "hi": 83.57772327249572,
+     "open": true,
+     "gap": 0.0009444656257247474,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Moon"
+     }
+    },
+    "earthMax": 0.07893628670720745,
+    "marsMax": 0.019819894683777102
+   }
+  ]
+ },
+ "t5": {
+  "uV": 1.192823815605939e-12,
+  "uVJson": 1.192823815605939e-12,
+  "uVSame": true,
+  "rows": [
+   {
+    "id": "a",
+    "name": "0.98 倍",
+    "uLo": 0.98,
+    "uHi": 0.98,
+    "coefLo": 821579840357.3732,
+    "coefHi": 821579840357.3732
+   },
+   {
+    "id": "b",
+    "name": "線 1 で分かれる範囲(主の行)",
+    "uLo": 0.0023001275773084887,
+    "uHi": 40.530060403409934,
+    "coefLo": 1928304538.5374484,
+    "coefHi": 33978245465212.473
+   },
+   {
+    "id": "cTideInf",
+    "name": "地球の潮汐(内合)が金星に残るトルクに届く",
+    "uLo": 0,
+    "uHi": 2.236617133951574e-7,
+    "coefLo": 0,
+    "coefHi": 187506.07631147956
+   },
+   {
+    "id": "cTideMean",
+    "name": "地球の潮汐(1 会合の平均)が届く",
+    "uLo": 0,
+    "uHi": 1.3706497213063561e-8,
+    "coefLo": 0,
+    "coefHi": 11490.797747109735
+   },
+   {
+    "id": "cEg",
+    "name": "(E-g) の最大((B − A)/C 1e-5)が届く",
+    "uLo": 0,
+    "uHi": 1.0251319328209711,
+    "coefLo": 0,
+    "coefHi": 859416050726.8356
+   },
+   {
+    "id": "dCommon3",
+    "name": "共通部分(k₂/Q 共通の 3 組)",
+    "uLo": 0.8424363576009333,
+    "uHi": 2.774950895116121,
+    "coefLo": 706253804274.5118,
+    "coefHi": 2326371136131.686
+   },
+   {
+    "id": "dSixOpen",
+    "name": "共通部分(6 組 —— 固体の k₂/Q を開く下限の 1.01 倍)",
+    "uLo": 0.8424363576009333,
+    "uHi": 0.8508607211769427,
+    "coefLo": 706253804274.5118,
+    "coefHi": 713316342317.2571
+   },
+   {
+    "id": "col_A",
+    "name": "入力の列 A —— 値の在る天体だけで決まる区間(値の無い天体が条件を満たすとき)",
+    "uLo": 0,
+    "uHi": 83.57772327249572,
+    "coefLo": 0,
+    "coefHi": 70067114840458.92
+   },
+   {
+    "id": "col_Ap",
+    "name": "入力の列 Ap —— 値の在る天体だけで決まる区間(値の無い天体が条件を満たすとき)",
+    "uLo": 0.07893628670720745,
+    "uHi": 83.57772327249572,
+    "coefLo": 66175981460.52177,
+    "coefHi": 70067114840458.92
+   },
+   {
+    "id": "col_I1",
+    "name": "入力の列 I1 —— 値の在る天体だけで決まる区間(値の無い天体が条件を満たすとき)",
+    "uLo": 0.07893628670720745,
+    "uHi": 83.57772327249572,
+    "coefLo": 66175981460.52177,
+    "coefHi": 70067114840458.92
+   },
+   {
+    "id": "col_I2",
+    "name": "入力の列 I2 —— 値の在る天体だけで決まる区間(値の無い天体が条件を満たすとき)",
+    "uLo": 0.07893628670720745,
+    "uHi": 83.57772327249572,
+    "coefLo": 66175981460.52177,
+    "coefHi": 70067114840458.92
+   },
+   {
+    "id": "col_I12",
+    "name": "入力の列 I12 —— 値の在る天体だけで決まる区間(値の無い天体が条件を満たすとき)",
+    "uLo": 0.07893628670720745,
+    "uHi": 83.57772327249572,
+    "coefLo": 66175981460.52177,
+    "coefHi": 70067114840458.92
+   },
+   {
+    "id": "line_A",
+    "name": "入力の列 A —— 水星を模型の線 0.003 に置いた端の照らし",
+    "uLo": 0,
+    "uHi": 0.8324852685348363,
+    "coefLo": 0,
+    "coefHi": 697911340839.5059
+   },
+   {
+    "id": "line_Ap",
+    "name": "入力の列 Ap —— 水星を模型の線 0.003 に置いた端の照らし",
+    "uLo": 0.07893628670720745,
+    "uHi": 0.8324852685348363,
+    "coefLo": 66175981460.52177,
+    "coefHi": 697911340839.5059
+   },
+   {
+    "id": "line_I1",
+    "name": "入力の列 I1 —— 水星を模型の線 0.003 に置いた端の照らし",
+    "uLo": 0.07893628670720745,
+    "uHi": 0.8324852685348363,
+    "coefLo": 66175981460.52177,
+    "coefHi": 697911340839.5059
+   },
+   {
+    "id": "line_I2",
+    "name": "入力の列 I2 —— 水星を模型の線 0.003 に置いた端の照らし",
+    "uLo": 0.07893628670720745,
+    "uHi": 0.8324852685348363,
+    "coefLo": 66175981460.52177,
+    "coefHi": 697911340839.5059
+   },
+   {
+    "id": "line_I12",
+    "name": "入力の列 I12 —— 水星を模型の線 0.003 に置いた端の照らし",
+    "uLo": 0.07893628670720745,
+    "uHi": 0.8324852685348363,
+    "coefLo": 66175981460.52177,
+    "coefHi": 697911340839.5059
+   }
+  ],
+  "pairs": [
+   {
+    "x": "col_A",
+    "y": "a",
+    "ov": {
+     "lo": 0.98,
+     "hi": 0.98,
+     "coefLo": 821579840357.3732,
+     "coefHi": 821579840357.3732
+    }
+   },
+   {
+    "x": "col_A",
+    "y": "b",
+    "ov": {
+     "lo": 0.0023001275773084887,
+     "hi": 40.530060403409934,
+     "coefLo": 1928304538.5374484,
+     "coefHi": 33978245465212.473
+    }
+   },
+   {
+    "x": "col_A",
+    "y": "cTideInf",
+    "ov": {
+     "lo": 0,
+     "hi": 2.236617133951574e-7,
+     "coefLo": 0,
+     "coefHi": 187506.07631147956
+    }
+   },
+   {
+    "x": "col_A",
+    "y": "cTideMean",
+    "ov": {
+     "lo": 0,
+     "hi": 1.3706497213063561e-8,
+     "coefLo": 0,
+     "coefHi": 11490.797747109735
+    }
+   },
+   {
+    "x": "col_A",
+    "y": "cEg",
+    "ov": {
+     "lo": 0,
+     "hi": 1.0251319328209711,
+     "coefLo": 0,
+     "coefHi": 859416050726.8356
+    }
+   },
+   {
+    "x": "col_A",
+    "y": "dCommon3",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 2.774950895116121,
+     "coefLo": 706253804274.5118,
+     "coefHi": 2326371136131.686
+    }
+   },
+   {
+    "x": "col_A",
+    "y": "dSixOpen",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 0.8508607211769427,
+     "coefLo": 706253804274.5118,
+     "coefHi": 713316342317.2571
+    }
+   },
+   {
+    "x": "col_Ap",
+    "y": "a",
+    "ov": {
+     "lo": 0.98,
+     "hi": 0.98,
+     "coefLo": 821579840357.3732,
+     "coefHi": 821579840357.3732
+    }
+   },
+   {
+    "x": "col_Ap",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 40.530060403409934,
+     "coefLo": 66175981460.52177,
+     "coefHi": 33978245465212.473
+    }
+   },
+   {
+    "x": "col_Ap",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "col_Ap",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "col_Ap",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 1.0251319328209711,
+     "coefLo": 66175981460.52177,
+     "coefHi": 859416050726.8356
+    }
+   },
+   {
+    "x": "col_Ap",
+    "y": "dCommon3",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 2.774950895116121,
+     "coefLo": 706253804274.5118,
+     "coefHi": 2326371136131.686
+    }
+   },
+   {
+    "x": "col_Ap",
+    "y": "dSixOpen",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 0.8508607211769427,
+     "coefLo": 706253804274.5118,
+     "coefHi": 713316342317.2571
+    }
+   },
+   {
+    "x": "col_I1",
+    "y": "a",
+    "ov": {
+     "lo": 0.98,
+     "hi": 0.98,
+     "coefLo": 821579840357.3732,
+     "coefHi": 821579840357.3732
+    }
+   },
+   {
+    "x": "col_I1",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 40.530060403409934,
+     "coefLo": 66175981460.52177,
+     "coefHi": 33978245465212.473
+    }
+   },
+   {
+    "x": "col_I1",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "col_I1",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "col_I1",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 1.0251319328209711,
+     "coefLo": 66175981460.52177,
+     "coefHi": 859416050726.8356
+    }
+   },
+   {
+    "x": "col_I1",
+    "y": "dCommon3",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 2.774950895116121,
+     "coefLo": 706253804274.5118,
+     "coefHi": 2326371136131.686
+    }
+   },
+   {
+    "x": "col_I1",
+    "y": "dSixOpen",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 0.8508607211769427,
+     "coefLo": 706253804274.5118,
+     "coefHi": 713316342317.2571
+    }
+   },
+   {
+    "x": "col_I2",
+    "y": "a",
+    "ov": {
+     "lo": 0.98,
+     "hi": 0.98,
+     "coefLo": 821579840357.3732,
+     "coefHi": 821579840357.3732
+    }
+   },
+   {
+    "x": "col_I2",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 40.530060403409934,
+     "coefLo": 66175981460.52177,
+     "coefHi": 33978245465212.473
+    }
+   },
+   {
+    "x": "col_I2",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "col_I2",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "col_I2",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 1.0251319328209711,
+     "coefLo": 66175981460.52177,
+     "coefHi": 859416050726.8356
+    }
+   },
+   {
+    "x": "col_I2",
+    "y": "dCommon3",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 2.774950895116121,
+     "coefLo": 706253804274.5118,
+     "coefHi": 2326371136131.686
+    }
+   },
+   {
+    "x": "col_I2",
+    "y": "dSixOpen",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 0.8508607211769427,
+     "coefLo": 706253804274.5118,
+     "coefHi": 713316342317.2571
+    }
+   },
+   {
+    "x": "col_I12",
+    "y": "a",
+    "ov": {
+     "lo": 0.98,
+     "hi": 0.98,
+     "coefLo": 821579840357.3732,
+     "coefHi": 821579840357.3732
+    }
+   },
+   {
+    "x": "col_I12",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 40.530060403409934,
+     "coefLo": 66175981460.52177,
+     "coefHi": 33978245465212.473
+    }
+   },
+   {
+    "x": "col_I12",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "col_I12",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "col_I12",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 1.0251319328209711,
+     "coefLo": 66175981460.52177,
+     "coefHi": 859416050726.8356
+    }
+   },
+   {
+    "x": "col_I12",
+    "y": "dCommon3",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 2.774950895116121,
+     "coefLo": 706253804274.5118,
+     "coefHi": 2326371136131.686
+    }
+   },
+   {
+    "x": "col_I12",
+    "y": "dSixOpen",
+    "ov": {
+     "lo": 0.8424363576009333,
+     "hi": 0.8508607211769427,
+     "coefLo": 706253804274.5118,
+     "coefHi": 713316342317.2571
+    }
+   },
+   {
+    "x": "line_A",
+    "y": "a",
+    "ov": null
+   },
+   {
+    "x": "line_A",
+    "y": "b",
+    "ov": {
+     "lo": 0.0023001275773084887,
+     "hi": 0.8324852685348363,
+     "coefLo": 1928304538.5374484,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_A",
+    "y": "cTideInf",
+    "ov": {
+     "lo": 0,
+     "hi": 2.236617133951574e-7,
+     "coefLo": 0,
+     "coefHi": 187506.07631147956
+    }
+   },
+   {
+    "x": "line_A",
+    "y": "cTideMean",
+    "ov": {
+     "lo": 0,
+     "hi": 1.3706497213063561e-8,
+     "coefLo": 0,
+     "coefHi": 11490.797747109735
+    }
+   },
+   {
+    "x": "line_A",
+    "y": "cEg",
+    "ov": {
+     "lo": 0,
+     "hi": 0.8324852685348363,
+     "coefLo": 0,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_A",
+    "y": "dCommon3",
+    "ov": null
+   },
+   {
+    "x": "line_A",
+    "y": "dSixOpen",
+    "ov": null
+   },
+   {
+    "x": "line_Ap",
+    "y": "a",
+    "ov": null
+   },
+   {
+    "x": "line_Ap",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_Ap",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "line_Ap",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "line_Ap",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_Ap",
+    "y": "dCommon3",
+    "ov": null
+   },
+   {
+    "x": "line_Ap",
+    "y": "dSixOpen",
+    "ov": null
+   },
+   {
+    "x": "line_I1",
+    "y": "a",
+    "ov": null
+   },
+   {
+    "x": "line_I1",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_I1",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "line_I1",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "line_I1",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_I1",
+    "y": "dCommon3",
+    "ov": null
+   },
+   {
+    "x": "line_I1",
+    "y": "dSixOpen",
+    "ov": null
+   },
+   {
+    "x": "line_I2",
+    "y": "a",
+    "ov": null
+   },
+   {
+    "x": "line_I2",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_I2",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "line_I2",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "line_I2",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_I2",
+    "y": "dCommon3",
+    "ov": null
+   },
+   {
+    "x": "line_I2",
+    "y": "dSixOpen",
+    "ov": null
+   },
+   {
+    "x": "line_I12",
+    "y": "a",
+    "ov": null
+   },
+   {
+    "x": "line_I12",
+    "y": "b",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_I12",
+    "y": "cTideInf",
+    "ov": null
+   },
+   {
+    "x": "line_I12",
+    "y": "cTideMean",
+    "ov": null
+   },
+   {
+    "x": "line_I12",
+    "y": "cEg",
+    "ov": {
+     "lo": 0.07893628670720745,
+     "hi": 0.8324852685348363,
+     "coefLo": 66175981460.52177,
+     "coefHi": 697911340839.5059
+    }
+   },
+   {
+    "x": "line_I12",
+    "y": "dCommon3",
+    "ov": null
+   },
+   {
+    "x": "line_I12",
+    "y": "dSixOpen",
+    "ov": null
+   }
+  ]
+ },
+ "t6": [
+  {
+   "col": "I1",
+   "ends": [
+    {
+     "tag": "狭い端(ロックしない側を上の端・ロックの側を下の端)",
+     "k": {
+      "Earth": 0.0010503472222222225,
+      "Mars": 0.0022916666666666662,
+      "Moon": 0.00058,
+      "Io": 0.0055
+     },
+     "known": {
+      "lo": 0.08848506881051471,
+      "hi": 75.74231171569924,
+      "open": true,
+      "gap": 0.0011682382912030166,
+      "loAt": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "hiAt": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     },
+     "mercuryLo": 0.00031887075539335606,
+     "mercuryLoInsideLine": true,
+     "venusLo": 0.000012320130712652176,
+     "jupiterHi": 81.09220485192998
+    },
+    {
+     "tag": "広い端(ロックしない側を下の端・ロックの側を上の端)",
+     "k": {
+      "Earth": 0.0008289256198347108,
+      "Mars": 0.0012596153846153846,
+      "Moon": 0.0007000000000000001,
+      "Io": 0.016300000000000002
+     },
+     "known": {
+      "lo": 0.06983170798956496,
+      "hi": 91.4131348292922,
+      "open": true,
+      "gap": 0.0007639132835775835,
+      "loAt": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "hiAt": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     },
+     "mercuryLo": 0.0002516502476222837,
+     "mercuryLoInsideLine": true,
+     "venusLo": 0.000009722948536792725,
+     "jupiterHi": 97.86990240750171
+    }
+   ],
+   "moonAlt": {
+    "tag": "月の推定解の幅(6.4 ± 1.5)の下の端・ほかは狭い端",
+    "k": {
+     "Earth": 0.0010503472222222225,
+     "Mars": 0.0022916666666666662,
+     "Moon": 0.0004900000000000001,
+     "Io": 0.0055
+    },
+    "known": {
+     "lo": 0.08848506881051471,
+     "hi": 63.98919438050454,
+     "open": true,
+     "gap": 0.0013828126712198971,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Moon"
+     }
+    },
+    "mercuryLo": 0.00031887075539335606,
+    "mercuryLoInsideLine": true,
+    "venusLo": 0.000012320130712652176,
+    "jupiterHi": 68.5089316852512
+   },
+   "unc": {
+    "Earth": {
+     "lo": 0.0008289256198347108,
+     "hi": 0.0010503472222222225,
+     "loQ": 0.0008311294765840221,
+     "hiQ": 0.0010475694444444445
+    },
+    "Mars": {
+     "lo": 0.0012596153846153846,
+     "hi": 0.0022916666666666662
+    },
+    "Moon": {
+     "lo": 0.00058,
+     "hi": 0.0007000000000000001,
+     "loAlt": 0.0004900000000000001,
+     "hiAlt": 0.00079
+    },
+    "Io1": {
+     "lo": 0.0055,
+     "hi": 0.016300000000000002
+    },
+    "Io2": {
+     "lo": 0.012,
+     "hi": 0.018
+    }
+   }
+  },
+  {
+   "col": "I2",
+   "ends": [
+    {
+     "tag": "狭い端(ロックしない側を上の端・ロックの側を下の端)",
+     "k": {
+      "Earth": 0.0010503472222222225,
+      "Mars": 0.0022916666666666662,
+      "Moon": 0.00058,
+      "Io": 0.012
+     },
+     "known": {
+      "lo": 0.08848506881051471,
+      "hi": 75.74231171569924,
+      "open": true,
+      "gap": 0.0011682382912030166,
+      "loAt": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "hiAt": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     },
+     "mercuryLo": 0.00031887075539335606,
+     "mercuryLoInsideLine": true,
+     "venusLo": 0.000012320130712652176,
+     "jupiterHi": 81.09220485192998
+    },
+    {
+     "tag": "広い端(ロックしない側を下の端・ロックの側を上の端)",
+     "k": {
+      "Earth": 0.0008289256198347108,
+      "Mars": 0.0012596153846153846,
+      "Moon": 0.0007000000000000001,
+      "Io": 0.018
+     },
+     "known": {
+      "lo": 0.06983170798956496,
+      "hi": 91.4131348292922,
+      "open": true,
+      "gap": 0.0007639132835775835,
+      "loAt": {
+       "mode": "sync",
+       "body": "Earth"
+      },
+      "hiAt": {
+       "mode": "syncAbs",
+       "body": "Moon"
+      }
+     },
+     "mercuryLo": 0.0002516502476222837,
+     "mercuryLoInsideLine": true,
+     "venusLo": 0.000009722948536792725,
+     "jupiterHi": 97.86990240750171
+    }
+   ],
+   "moonAlt": {
+    "tag": "月の推定解の幅(6.4 ± 1.5)の下の端・ほかは狭い端",
+    "k": {
+     "Earth": 0.0010503472222222225,
+     "Mars": 0.0022916666666666662,
+     "Moon": 0.0004900000000000001,
+     "Io": 0.012
+    },
+    "known": {
+     "lo": 0.08848506881051471,
+     "hi": 63.98919438050454,
+     "open": true,
+     "gap": 0.0013828126712198971,
+     "loAt": {
+      "mode": "sync",
+      "body": "Earth"
+     },
+     "hiAt": {
+      "mode": "syncAbs",
+      "body": "Moon"
+     }
+    },
+    "mercuryLo": 0.00031887075539335606,
+    "mercuryLoInsideLine": true,
+    "venusLo": 0.000012320130712652176,
+    "jupiterHi": 68.5089316852512
+   },
+   "unc": {
+    "Earth": {
+     "lo": 0.0008289256198347108,
+     "hi": 0.0010503472222222225,
+     "loQ": 0.0008311294765840221,
+     "hiQ": 0.0010475694444444445
+    },
+    "Mars": {
+     "lo": 0.0012596153846153846,
+     "hi": 0.0022916666666666662
+    },
+    "Moon": {
+     "lo": 0.00058,
+     "hi": 0.0007000000000000001,
+     "loAlt": 0.0004900000000000001,
+     "hiAlt": 0.00079
+    },
+    "Io1": {
+     "lo": 0.0055,
+     "hi": 0.016300000000000002
+    },
+    "Io2": {
+     "lo": 0.012,
+     "hi": 0.018
+    }
+   }
+  }
+ ],
+ "t7": {
+  "placed": [
+   "自転の置き方 3(obs・sync・syncAbs —— 〔第353便zk〕)",
+   "ロックの状態(観測の事実として —— ある程度ロックをロックの側に)",
+   "主の作り M・物差しの半径 = 観測の半径(〔第355便b〕)",
+   "いまの k₂/Q: 共通 0.01・固体 0.003・気体 1e-5(仮・未照合)",
+   "そろうの決め(ア): 相手が同じ・周期の種類(半日周・公転の周期)が同じ —— 両方が満たされたときだけ「そろう」。周期の明記が無いものは「そろう」に入れない",
+   "周期の種類がそろうの決め(ア′): 周期の種類(半日周・公転の周期)が同じ・周期の比(与えられた値の潮 ÷ X の要る潮)が 0.9〜1.1 の内 —— 相手は問わない。周期の明記が無いものは入れない"
+  ],
+  "given": [
+   {
+    "key": "Earth",
+    "k": 0.000937,
+    "kind": "meas",
+    "kindLabel": "測った値から",
+    "mark": "与えられた値(文献の値・未照合)",
+    "note": "固体の地球・月の半日周潮 M₂ —— k₂ 0.3017 ± 0.0008・Q 322(288〜363)の比"
+   },
+   {
+    "key": "Moon",
+    "k": 0.00064,
+    "kind": "meas",
+    "kindLabel": "測った値から",
+    "mark": "与えられた値(文献の値・未照合)",
+    "note": "27.2 日の潮 —— 採用の値 (6.4 ± 0.6)e-4(推定の解は 6.4 ± 1.5)"
+   },
+   {
+    "key": "Io1",
+    "k": 0.0109,
+    "kind": "meas",
+    "kindLabel": "測った値から",
+    "mark": "与えられた値(文献の値・未照合)",
+    "note": "木星の潮汐 —— 0.0109 ± 0.0054(周期は表に明記なし)"
+   },
+   {
+    "key": "Io2",
+    "k": 0.015,
+    "kind": "meas",
+    "kindLabel": "測った値から",
+    "mark": "与えられた値(文献の値・未照合)",
+    "note": "木星の潮汐 —— 0.015 ± 0.003(位置の観測からの解・周期は表に明記なし)"
+   },
+   {
+    "key": "Mars",
+    "k": 0.00168,
+    "kind": "meas",
+    "kindLabel": "測った値から",
+    "mark": "与えられた値(文献の値・未照合)",
+    "note": "フォボスの潮 —— k₂ 0.148 ± 0.017・Q 88 ± 16 の比"
+   },
+   {
+    "key": "Mercury",
+    "k": 0.003,
+    "kind": "model",
+    "kindLabel": "模型の上限",
+    "mark": "与えられた値(文献の値・未照合)",
+    "note": "太陽の潮 —— 模型の推定で < 0.003(直の測定は無い —— 入力にせず、並べる線)"
+   }
+  ],
+  "watch": [
+   "表 3 の (a)(値の在る天体だけの端)",
+   "表 3 の (b)(値の無い天体の条件)",
+   "表 3 の (c)(水星の条件と 0.003 の線)",
+   "表 4(下の端を決める天体)"
+  ],
+  "unused": [
+   "月・イオの値を水星・金星に流用しない",
+   "イオの 2 つの値の平均",
+   "水星の < 0.003 を入力にしない",
+   "気体の惑星の値(与えられた値に無い —— 自由な数)",
+   "金星の値(与えられた値に無い —— 自由な数)"
+  ]
+ },
+ "gates": {
+  "pure": true,
+  "t1": true,
+  "t2": true,
+  "t3": true,
+  "t4": true,
+  "t5": true,
+  "t6": true,
+  "t7": true
+ },
+ "ok": true,
+ "timing": {
+  "input": {
+   "wallSec": 0.132
+  },
+  "pure": {
+   "wallSec": 0.348
+  },
+  "t1": {
+   "wallSec": 0.348
+  },
+  "t2": {
+   "wallSec": 0.348
+  },
+  "t3": {
+   "wallSec": 0.35
+  },
+  "t4": {
+   "wallSec": 0.352
+  },
+  "t5": {
+   "wallSec": 0.353
+  },
+  "t6": {
+   "wallSec": 0.358
+  },
+  "t7": {
+   "wallSec": 0.363
+  }
+ },
+ "elapsedS": 0.641,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第360便d",
+  "target": "tests/lib-w360d-kqbody.mjs",
+  "targetSha256": "0062956627b8a4a7ee3a40e26dcdcd1269a9576d6f3777a3177b8e56af898e98",
+  "generatedAt": "2026-11-29T06:16:44.050Z",
+  "inputs": [
+   {
+    "file": "tests/out/kqopen-355e.json",
+    "bytes": 43839,
+    "sha256": "cde7a1e7bd7e44e1350fdef61c0bad1f929ef354897b73a9ca133419d48da88e",
+    "mtime": "2026-11-29T03:25:29.561Z"
+   },
+   {
+    "file": "tests/out/bgrange-355b.json",
+    "bytes": 161955,
+    "sha256": "0ba61e2a8965b8800d0f17ef147d57dfe27ded44b305453e1164ef4bb0e8820a",
+    "mtime": "2026-11-29T03:25:29.417Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w360d-kqbody.mjs",
+    "bytes": 19344,
+    "sha256": "9005bfacca347f8bafe322602de14dab32f82d177a8e6c32ec9942c3285d3bf2",
+    "mtime": "2026-11-29T06:16:43.199Z"
+   },
+   {
+    "file": "tests/lib-w270b-obscsv.mjs",
+    "bytes": 14614,
+    "sha256": "a096a132d0eea0841d194dd174b1ebc96caea453e9c0bbebab0a5d9391058b77",
+    "mtime": "2026-11-29T03:25:29.305Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-11-29T03:25:29.305Z"
+   },
+   {
+    "file": "tests/lib-w277a-plutostates.mjs",
+    "bytes": 12341,
+    "sha256": "a6561a6e677a57bf8b1ba032c58c963b155b92620eaa0cdc81ba2c4cd9938df5",
+    "mtime": "2026-11-29T03:25:29.305Z"
+   },
+   {
+    "file": "tests/lib-w292d-tide.mjs",
+    "bytes": 11080,
+    "sha256": "1b51896cc55bd56d3b948e846ec64463668dc1bae77654df39a0ea561969bf9d",
+    "mtime": "2026-11-29T03:25:29.317Z"
+   },
+   {
+    "file": "tests/lib-w299c-planets3d.mjs",
+    "bytes": 16742,
+    "sha256": "2a011b455f8fa09e351f853712c37e25a6322b2c87d5ef05d51815670aad50cc",
+    "mtime": "2026-11-29T03:25:29.317Z"
+   },
+   {
+    "file": "tests/lib-w302a-wbg.mjs",
+    "bytes": 9488,
+    "sha256": "a3d9ab55b53fe0204c3cf219250eae184d812f3138b1831d94c5da2b5486f887",
+    "mtime": "2026-11-29T03:25:29.317Z"
+   },
+   {
+    "file": "tests/lib-w304e-apsis.mjs",
+    "bytes": 13145,
+    "sha256": "10a7133bcd289d70ecdd85fbcc10543b7291119ca83a5d51972d94ca216d43f8",
+    "mtime": "2026-11-29T03:25:29.317Z"
+   },
+   {
+    "file": "tests/lib-w306a-an336.mjs",
+    "bytes": 15115,
+    "sha256": "a26d12de0e5b9a4ca3e6a13df85d613103e0b6539a318deb4eaad01d9c2c3ed3",
+    "mtime": "2026-11-29T03:25:29.317Z"
+   },
+   {
+    "file": "tests/lib-w307a-sphereaxial.mjs",
+    "bytes": 9620,
+    "sha256": "b536fac7acc6c391b3841b0a8c8fdba86a89a56e07a5d834225bbc0e1d14e7c5",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w309a-invsq.mjs",
+    "bytes": 12684,
+    "sha256": "729de95a0832192ce777f8546c97b430727c4c0df9a20ace3dfc7158637f0bf9",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w310d-shell.mjs",
+    "bytes": 20604,
+    "sha256": "a34ab1789e9f2dff7b3257d3b7d5278ddb1b09136c51f60102a52255590cd63d",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w311d-planet3.mjs",
+    "bytes": 23994,
+    "sha256": "46c10ca1b5641f00e3458cb12e427ebf11402b5b1d88ecfd2cf6ab1bde97493c",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w312a-decay.mjs",
+    "bytes": 26451,
+    "sha256": "2869e795265356b5f751641424ea42e900e0022a19e288c18a57236e57c00734",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w315d-satk1.mjs",
+    "bytes": 25049,
+    "sha256": "3aebe79ebc1209fa55d66a050b73e0ceb50c0b450810b5173cbbb6b8d1ecfe30",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w317c-satcut.mjs",
+    "bytes": 16461,
+    "sha256": "025e4d3d8a7dbe5402e1a0eece2472a67a1e43b09f7be39af9e1dd5aab412376",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w318d-dragest.mjs",
+    "bytes": 30422,
+    "sha256": "5494fcbfc3028f95bce97196106af3ad96491b98164705cf3a2e8990c28ee86c",
+    "mtime": "2026-11-29T03:25:29.321Z"
+   },
+   {
+    "file": "tests/lib-w326d-axialheat.mjs",
+    "bytes": 32001,
+    "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
+    "mtime": "2026-11-29T03:25:29.329Z"
+   },
+   {
+    "file": "tests/lib-w330a-spinclass.mjs",
+    "bytes": 34905,
+    "sha256": "5d351af12e51232a7562d4e0b395f030fccf3eb8b65a92ccd1cd6534a28eb997",
+    "mtime": "2026-11-29T03:25:29.329Z"
+   },
+   {
+    "file": "tests/lib-w330b-dragweight.mjs",
+    "bytes": 43091,
+    "sha256": "16dc19e6e053fecf8c9dbb0a137009d99ee313575952dee677e5980c062338eb",
+    "mtime": "2026-11-29T03:25:29.329Z"
+   },
+   {
+    "file": "tests/lib-w331a-coordtwist.mjs",
+    "bytes": 33003,
+    "sha256": "8a9efb5c6455427b2e540034f16e6956898193a93b14430922b7e26d30fb7713",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w331b-centrifugal.mjs",
+    "bytes": 36773,
+    "sha256": "5048ac3dec520de47b7ca0bfc4974f12f6217dbd4ca3ee59c1319ec632a2288e",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w331c-k1scale.mjs",
+    "bytes": 37022,
+    "sha256": "d43190711c382b88956c5291431c4142dc4cc3188f067f39dcfcd626cdf03ada",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w332a-eqband.mjs",
+    "bytes": 47971,
+    "sha256": "9be3334518065ac9cffba8a37a9034ded7fee5dc0255876b9b3808ec23fc99e2",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w332b-transgeo2.mjs",
+    "bytes": 29461,
+    "sha256": "33e427ab6695f80e8bd57f888961e8fee1b44fd6324f4e36847fe8dce910b377",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w333a-rotdiff.mjs",
+    "bytes": 28077,
+    "sha256": "467f2829bf0e9d28d2c988d8b2bfa413ee9420ca9ea10f0c47e03be808ceb5ed",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w333b-axialfield.mjs",
+    "bytes": 34735,
+    "sha256": "8f82bbc80cd0fa03575f50514aa8c542a2ae88c3fdab44f114e025ed6e9c4321",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w333c-mercury3d.mjs",
+    "bytes": 35892,
+    "sha256": "edc9632039c3bc0c8262da12469fea888b7cb26477e0d9c6bbf620c5fbe1c5f6",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w334a-heightlaw.mjs",
+    "bytes": 40171,
+    "sha256": "cbece44a92603dd989b5fef6a0e502123274fa46fe2f876be0af96f907cedcf2",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w334b-ledger.mjs",
+    "bytes": 45562,
+    "sha256": "48f0a572c969b1b8e9c1ddb5bca469fb1f30f0dd4d5b031c393325439e2abe6e",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w334c-mercurynode.mjs",
+    "bytes": 35987,
+    "sha256": "d9075f2bbb49777f6491b35f88733a9c0945e98cd76f8935aa5c094d2b3fc777",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w334d-binarylaw.mjs",
+    "bytes": 34686,
+    "sha256": "84641661d61b854d753c2f6d648d863ac6dbeba8adec5d2b3326e7eb9eb64786",
+    "mtime": "2026-11-29T03:25:29.333Z"
+   },
+   {
+    "file": "tests/lib-w335b-carryledger.mjs",
+    "bytes": 32539,
+    "sha256": "5c0a2f7263fa6e76f840aed4e3031639b10e40219fb0312773968da22d8ccf53",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w335c-mercurycombo.mjs",
+    "bytes": 23928,
+    "sha256": "ac0fec9c61d480216a8602f5d7cb676faf240f9f563c91e16328aae707910222",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w335d-binarytilt.mjs",
+    "bytes": 37252,
+    "sha256": "b3dbef7c094d0675e6d63fdb3814741603f7feaac17349a468475f311036c765",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w335e-moonapsis.mjs",
+    "bytes": 32724,
+    "sha256": "3041a4828b7c4a1432fcbc87f2bc37a7706d2e218a0625b996b2f71b7968020a",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w337a-supply.mjs",
+    "bytes": 40434,
+    "sha256": "d937eea65840c54d89ce87d6f1ba5467fdb3a6c075d692b77b5fe340830ff583",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w337b-mercuryband.mjs",
+    "bytes": 28361,
+    "sha256": "ec069f5ae264588adeca7a749d75a90f6372994d2448263398dea30b0936df0b",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w337c-tidelock.mjs",
+    "bytes": 58274,
+    "sha256": "5dd82cbe9a97f8835a71b65e2cdb1ab24569f7704f723ed74d3f42f1dc63f382",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w337d-accelloss.mjs",
+    "bytes": 28896,
+    "sha256": "61fd3db08697b43e3140ac022552c9cbb62f4e54b028c65998b0953c785cf784",
+    "mtime": "2026-11-29T03:25:29.337Z"
+   },
+   {
+    "file": "tests/lib-w337i-rotring.mjs",
+    "bytes": 38680,
+    "sha256": "d482c4d5608db6fb070d126a6972c9be52e38989e3df86de8ff1a7a6c8fd4e20",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w337j-spinorbit.mjs",
+    "bytes": 41130,
+    "sha256": "baaf83c985bbc044080e54789eadac50186b4fca4ed76235ba313496c2ef1fb8",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w337k-gyrodrag.mjs",
+    "bytes": 33127,
+    "sha256": "24961ec05e36eacff731d2ad0db89bf1e4cd0cfa4b0f709c7ca56ee439556e11",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w337l-bevel.mjs",
+    "bytes": 37324,
+    "sha256": "58191205a9a89f4bec5c450e927253b73d3317c4939ce6c338b74d0b83185421",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w338b-bevelknob.mjs",
+    "bytes": 22798,
+    "sha256": "4361b6aea09f8313a702a57c8f9a02abf262dcbc117fe618f01ec239d0a330ae",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w338d-ringbook.mjs",
+    "bytes": 39367,
+    "sha256": "a20dd7108b188fc53bb0ebe4308de09018ea029dfffab006c9570cdf7fedf78c",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w338e-spinfield.mjs",
+    "bytes": 35580,
+    "sha256": "2c35e16b408c61f46aaef7dfc83cb8a37b9ce6dd384f78ddcc4ba266f8c34245",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w338f-heatlock.mjs",
+    "bytes": 24261,
+    "sha256": "91a2569a96de2a54e4101366a872e9ee528fa749bc2fc9326641464d8e400727",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w339a-rotvert.mjs",
+    "bytes": 13499,
+    "sha256": "fba4b0d8628e7ca572a56b4c2e9bb760f65f79c97aa31894d682fbb410c7e8e8",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w340b-axialsplit.mjs",
+    "bytes": 33647,
+    "sha256": "a447459045bbf386c8aca95cf9abca6aa72f4021c782a0d8df4b57b7af01a4a7",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w340d-gyropath.mjs",
+    "bytes": 39493,
+    "sha256": "c0bc07bfa3468b7af87de78685efbd2fdd764ffcc671b428525c5acd2056a0b8",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w340e-lightweight.mjs",
+    "bytes": 31437,
+    "sha256": "e729889328571be96845b85ded08a3b13aaefc59972eb85c546016aaeb761726",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w340f-heatsource.mjs",
+    "bytes": 19089,
+    "sha256": "9e49a25ecca888fec32506acd728f224fe8fbd30f884159c72ac4c1bfcd2e609",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w340h-thin.mjs",
+    "bytes": 7760,
+    "sha256": "5f7f0e81bd37ac92ed2f9a9037a72c76e020561d0f386dab774c54c55337399b",
+    "mtime": "2026-11-29T03:25:29.341Z"
+   },
+   {
+    "file": "tests/lib-w341b-bodycoef.mjs",
+    "bytes": 26176,
+    "sha256": "5be5b1ea96eafbd6dacc25f641adbfe450a03ef32a0db2deb7e5bb60157a579f",
+    "mtime": "2026-11-29T03:25:29.345Z"
+   },
+   {
+    "file": "tests/lib-w341f-gyroheat.mjs",
+    "bytes": 34791,
+    "sha256": "b6bbedf1528fec80e55541306c180b17ba9031b33554c6d3f66982dbd959ed92",
+    "mtime": "2026-11-29T03:25:29.345Z"
+   },
+   {
+    "file": "tests/lib-w341g-plutocontrol.mjs",
+    "bytes": 34762,
+    "sha256": "c99d680dcf0b36b9eb4d64f6afadf6e96f3021a1b8668b4f9a2340aec3fa2975",
+    "mtime": "2026-11-29T03:25:29.345Z"
+   },
+   {
+    "file": "tests/lib-w342e-powerball.mjs",
+    "bytes": 27289,
+    "sha256": "79923c13116aa6438b1ef738c1d8eb6cedc705e437cbc1402ff1fe728b946773",
+    "mtime": "2026-11-29T03:25:29.345Z"
+   },
+   {
+    "file": "tests/lib-w343e-spintransfer.mjs",
+    "bytes": 24045,
+    "sha256": "2f9e2662ee2d8059d288a03789a1e9cfbf9fb2a177cccd2fa0ff324794550fc7",
+    "mtime": "2026-11-29T03:25:29.345Z"
+   },
+   {
+    "file": "tests/lib-w343g-plutostate.mjs",
+    "bytes": 26851,
+    "sha256": "3df0b2ba8e6bb293f2c4ff7d97d77b204791cd6abe3dab8bc809f94efedf6291",
+    "mtime": "2026-11-29T03:25:29.345Z"
+   },
+   {
+    "file": "tests/lib-w344e-spincompose.mjs",
+    "bytes": 23238,
+    "sha256": "fcb156d8d80cb7064223f66ae8745768519e381ea9ac815e5212805e2cc31b4b",
+    "mtime": "2026-11-29T03:25:29.345Z"
+   },
+   {
+    "file": "tests/lib-w347e-spintorque.mjs",
+    "bytes": 26071,
+    "sha256": "75eaadc2332b9016b6ecca45114b1efbd970092955d70effe55c7c5a986e7091",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w347h-axisdiff.mjs",
+    "bytes": 38932,
+    "sha256": "d21e723feb71436a3f6fe24d7a290be92cb3b1c6f47a63731b3e507e2efbc1f7",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w347i-axisenergy.mjs",
+    "bytes": 25384,
+    "sha256": "8986a00e2dec4aeb6d5bcbbdf3de98845fa3f31a9d58c599d37c4c83e47d3820",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w348b-spinreset.mjs",
+    "bytes": 26997,
+    "sha256": "b6db4a3986b2e1756518536615ae3d41d5a522782bbbbd44d49eecb786bb8ed7",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w348c-axisbalance.mjs",
+    "bytes": 28227,
+    "sha256": "46f10a5c9f18f9eaf9c4ab3628b0465657f3694ea60b836f25b3389c49c9ed33",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w348d-diskaxis.mjs",
+    "bytes": 28793,
+    "sha256": "f1368a01c730a85ed35c8deb9d54c33332df01573342fcb02140424502c63fc6",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w348h-axisgeo3.mjs",
+    "bytes": 36918,
+    "sha256": "2581e9d1ecbbee8dba6dd50dbaba20983d4d6afca2da8bb6453104798ad7075e",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w348i-diskgeo3.mjs",
+    "bytes": 30183,
+    "sha256": "2a8c622c04cedd91fb45212f180676014b96ea789fd888d6d7e1cebf80d2760e",
+    "mtime": "2026-11-29T03:25:29.349Z"
+   },
+   {
+    "file": "tests/lib-w350b-sphereconv.mjs",
+    "bytes": 23183,
+    "sha256": "eccda6d5923021559c1807761ad424f8e3ca2ed65aa93c05085e4d31b332e0c7",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w350c-gyrostep.mjs",
+    "bytes": 29284,
+    "sha256": "00653e62a730cfbb696bf098ab8721c87cf21d70343b3c32ac38ed9077baa864",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w350d-axisheat.mjs",
+    "bytes": 26227,
+    "sha256": "66585812f4ad72ee6c7d9893cbfc1eb7c31b89a0bfecaf05a41ba08fb589f196",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w350e-bgaxial.mjs",
+    "bytes": 31133,
+    "sha256": "16945d08bb3360c988a085a592647531e4836fb50b8be80afd7444c740743043",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w350f-structfit.mjs",
+    "bytes": 28982,
+    "sha256": "baac6292d7ddeaa0921622332d75ce679d91f7acd61d77b7ecbccab102c017f1",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w350g-diskcheck.mjs",
+    "bytes": 27826,
+    "sha256": "5956d650a08f34d986a613921201a0af207a34d2f9818cb0f1cf22c64b40f1d5",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351b-c2main.mjs",
+    "bytes": 21863,
+    "sha256": "7c96856078feb728e237cb472eaa241c71eceb67fbd375956670b02a12d47a0b",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351c-srcparts.mjs",
+    "bytes": 23542,
+    "sha256": "26c9c32c01cbc30000985e3474bd684def0416ab6f9ce845fb23df6d26615002",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351d-r3step.mjs",
+    "bytes": 22313,
+    "sha256": "30a5a6905860f0f7cf4c273a47e28010ce876066e1acacfffe9ac9333ef5f087",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351e-bgbalance.mjs",
+    "bytes": 21507,
+    "sha256": "65ecd171d8079a1ef1249fc5ab5d1dd11a49285d5dad74332af66954fd7092da",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351f-satlock.mjs",
+    "bytes": 23909,
+    "sha256": "b31dd7ee49c698712aae369891932f4b02cb71bb61cb1329b1c6f6338d65d145",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351g-r3energy.mjs",
+    "bytes": 26339,
+    "sha256": "4bde20de253d5e8bcf9b3e53587fba5dcebe6ba4f52f58482af36808d201842f",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351j-ringstep.mjs",
+    "bytes": 24451,
+    "sha256": "bbb14e65bd9c54b8bc7ef11a855328369982dc0f3d5ddc811dd6b7d248302f8b",
+    "mtime": "2026-11-29T03:25:29.353Z"
+   },
+   {
+    "file": "tests/lib-w351k-knobrank.mjs",
+    "bytes": 32274,
+    "sha256": "fed3306d8da424f302ee53a923b40697cbbc43ef760d5ee239e649c88ec5d8a8",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352b-provisional.mjs",
+    "bytes": 38236,
+    "sha256": "1f3070c7d2ba3cfd653a224a177fdfb99c9e0adce6f10fafff60c70017722953",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352c-refaxis.mjs",
+    "bytes": 22834,
+    "sha256": "3bbf75d1309973d1e39d30d9da5adda3d96f69182d101cb2658e1c27ba7aad60",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352d-precsense.mjs",
+    "bytes": 17263,
+    "sha256": "dabcb71ad2ad66201899a21e22fc142b21752d1bf7db6f2c72ddc73f5191c90f",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352e-sunrecv.mjs",
+    "bytes": 24526,
+    "sha256": "36eec9a206c623f152b295fc3f23a470ec983ebb567605e570165a5e1efb2d0a",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352f-galdisk.mjs",
+    "bytes": 22386,
+    "sha256": "fa96ee32add3d56487ad9f87b0200682e668dc3a8898b3972e267ebfed5fdd8f",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352h-venusbal.mjs",
+    "bytes": 22238,
+    "sha256": "66026c408a4b34db779de3f2491aefb1ffbb833f5b4d43315b0bc96b8b69bc11",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352i-stableprec.mjs",
+    "bytes": 23435,
+    "sha256": "fb799e95727ceac3b5eebe0421f94ee026a516e79480f3e557bb8dedf0e0ecb2",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352j-maintable.mjs",
+    "bytes": 26538,
+    "sha256": "d5d6c5c470019e1159b9b1f15384485d795a76118d77567fcc69566b350e0354",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352k-spinform.mjs",
+    "bytes": 24763,
+    "sha256": "d6362934b464e9d9a8dcdf417330967b6df2ecce1c4fbb81da1a515d3c14e70f",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352l-suntilt.mjs",
+    "bytes": 23792,
+    "sha256": "ef42cfc7578bac20721924936a24ad3727c202a5e35173805a046e641b00d09b",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352n-venuslong.mjs",
+    "bytes": 25425,
+    "sha256": "b964fdbc2c93b26466d4d76ef2a7a65bfea07e67493ce9e27378baa2028a655c",
+    "mtime": "2026-11-29T03:25:29.357Z"
+   },
+   {
+    "file": "tests/lib-w352o-obsradius.mjs",
+    "bytes": 19068,
+    "sha256": "27f44ff076d17fdc0dfc9212e52223889c6dd14b52463c35677ca54c2f988112",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352p-coprec.mjs",
+    "bytes": 31753,
+    "sha256": "20333fd0b4981408a0ff673642b3022b9347201177b8956776691a9afa09e6cc",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352q-response.mjs",
+    "bytes": 27065,
+    "sha256": "8b2fa68b225644a4e9bd3c6ef4c829fc03209484fe730ccefbe6d6ab7522ea70",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352s-satring.mjs",
+    "bytes": 27009,
+    "sha256": "03deabe4cfc493543f85b6df4e3ed26dfdcb2d68e4373b1369f93398b04ce1b0",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352u-tidaldrag.mjs",
+    "bytes": 25911,
+    "sha256": "179a20bb3e047abe4c8d793edefb9be3772b672042322713e8c65daf42085f04",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352v-cancelmap.mjs",
+    "bytes": 21081,
+    "sha256": "51a9693562abc5a88e2c6e0be23aa4132eca302eccc773a2bfac646ec20816cb",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352w-keepcone.mjs",
+    "bytes": 30717,
+    "sha256": "57adb0c0b4f55dee929bb0f3c1bc693fe2d0f9e442e54ded1bb6abb53acaffc6",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352y-bgwindow.mjs",
+    "bytes": 24633,
+    "sha256": "c0b3603b790f160e34dccaebabf8e721166c6ffdc922b81e063707dd40b3ca6f",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w352za-sconseq.mjs",
+    "bytes": 25293,
+    "sha256": "19b9b7539509eab2484ae191fe14970a9385bdc076c9ba341d92032257e95ed5",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w353b-maincol.mjs",
+    "bytes": 24104,
+    "sha256": "56fc229c55e418ed7f1d61645a58af5848e5aaa556b38ff1e8fce2190de428fe",
+    "mtime": "2026-11-29T03:25:29.361Z"
+   },
+   {
+    "file": "tests/lib-w353c-recvradius.mjs",
+    "bytes": 24389,
+    "sha256": "490b44bcd27bb5223397b6082a193cba7844e2b3977d65b0b52feee87bf0874a",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353d-srcoblate.mjs",
+    "bytes": 38264,
+    "sha256": "daeb5d7ce4ac2941f3cc8d17505053f2d55db428cd9efd432ec3c6602a5ef37b",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353e-focus098.mjs",
+    "bytes": 20594,
+    "sha256": "932081452c5512c862e1fd5b238e2bfec9ef13269000b631a104b2ab4b920f2a",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353f-ratesum.mjs",
+    "bytes": 21288,
+    "sha256": "24e003450ac21b263edfa23c33a2fb671bab7f56cc498d8362a0d70a3ef15073",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353g-venuslock.mjs",
+    "bytes": 22928,
+    "sha256": "1cdcfdd7301583dd1491e014f5893e8395c03c5960f24df4df9dc59af2bc079f",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353h-ringdisk.mjs",
+    "bytes": 15195,
+    "sha256": "64ef3be5ad1c81803c855f4a4070240801a81a12fed0fa30bdde021179c3379d",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353j-venus098.mjs",
+    "bytes": 18349,
+    "sha256": "ecc1830efe394183983d0fc051d9ca12d9dada45fb743b723e522ee92151e6c5",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353k-ringstd.mjs",
+    "bytes": 23630,
+    "sha256": "8bd49bb7426adffe4e7d6cf785e293029abb802224946fdfc6dd31df8c0e3276",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353m-residsign.mjs",
+    "bytes": 22856,
+    "sha256": "4cef6f31e1b7174189bdcefc9023bfc4051b3756c135382a86d6f2db9e618d17",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353n-watch098.mjs",
+    "bytes": 26992,
+    "sha256": "22ea47ab31ac9fde56397d080aae39dd81340a183609a6f7466e65f746cbb944",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353p-cancelstd.mjs",
+    "bytes": 24520,
+    "sha256": "2dde45bf3123ddfb9dc1fe54e6641b1afdf00dfe7289e653ff602d790208051b",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353q-onek.mjs",
+    "bytes": 27248,
+    "sha256": "2acd6449dc5ac41741afb4a9cff1602fbc888f08377d5f72b3c68a2b4ec1ba1d",
+    "mtime": "2026-11-29T03:25:29.365Z"
+   },
+   {
+    "file": "tests/lib-w353u-nearrecv.mjs",
+    "bytes": 19578,
+    "sha256": "a82ebefc3e7719425b8a845487b966d873fe0e88173bc6c9188a01adaf2712f7",
+    "mtime": "2026-11-29T03:25:29.369Z"
+   },
+   {
+    "file": "tests/lib-w353x-twoaxis.mjs",
+    "bytes": 28920,
+    "sha256": "007c3d567f77e212cf0dcefd2b44718d070f5cde742d111b7f7785d41367abb1",
+    "mtime": "2026-11-29T03:25:29.369Z"
+   },
+   {
+    "file": "tests/lib-w353z-obpower.mjs",
+    "bytes": 30109,
+    "sha256": "258d0b9ceec7f7eb8d1fcfe4f6e0daa5471b865be2ffb645199abaa28ca498c3",
+    "mtime": "2026-11-29T03:25:29.369Z"
+   },
+   {
+    "file": "tests/lib-w353za-ktilt.mjs",
+    "bytes": 19739,
+    "sha256": "e862ead2b569ddcaa94240031888b92450a388252728387c712d44b342ee23b3",
+    "mtime": "2026-11-29T03:25:29.369Z"
+   },
+   {
+    "file": "tests/lib-w353zf-threecols.mjs",
+    "bytes": 28474,
+    "sha256": "ff64011515d60e86bbfe1fb5485a376c5ed91dfea1d36a706a6e7a4a0caf1dfb",
+    "mtime": "2026-11-29T03:25:29.369Z"
+   },
+   {
+    "file": "tests/lib-w353zg-equalradius.mjs",
+    "bytes": 26736,
+    "sha256": "22a5500216afcda0abed630b8327eb0fd4a0e97090d394b15accd5bb3be8307b",
+    "mtime": "2026-11-29T03:25:29.373Z"
+   },
+   {
+    "file": "tests/lib-w353zk-lockdef.mjs",
+    "bytes": 28395,
+    "sha256": "912ccbb1244c4cd9124e32c5e4e058254f38cf9ccc8be1fda09222ef319a8cf2",
+    "mtime": "2026-11-29T03:25:29.373Z"
+   },
+   {
+    "file": "tests/lib-w355b-bgrange.mjs",
+    "bytes": 16791,
+    "sha256": "11808ca3c9ba8d68cf1dd45f25b46bf6442573b25501b234c00647d758b478f8",
+    "mtime": "2026-11-29T03:25:29.373Z"
+   },
+   {
+    "file": "tests/lib-w355e-kqopen.mjs",
+    "bytes": 13321,
+    "sha256": "ea18e809eaab04c45f4617aaf9c1d810bd800d1fbaf76b50f1a68019bd7d9cf7",
+    "mtime": "2026-11-29T03:25:29.373Z"
+   },
+   {
+    "file": "tests/lib-w360d-kqbody.mjs",
+    "bytes": 14401,
+    "sha256": "0062956627b8a4a7ee3a40e26dcdcd1269a9576d6f3777a3177b8e56af898e98",
+    "mtime": "2026-11-29T06:16:04.750Z"
+   }
+  ],
+  "codeSha256": "8011bf1936f7449f7913a4bbe23100fc7a10c0280ef16eed55ab0e7248752b3d",
+  "harnessVersion": "w360d-kqbody-1",
+  "stage": "kqbody",
+  "engine": "Node(html を読まない —— 純関数の lib・〔第355便e〕〔第355便b〕の lib を呼ぶ)・1 プロセス",
+  "notClaim": [
+   "共通部分が開く・開かないことを当否の語で書かない —— 「この入力の列では、共通部分は …」",
+   "共通部分が開くことを理由に係数(u・k₂/Q)を選ばない —— 開く条件は数として並べるだけ",
+   "与えられた値は、その天体・その周期の値としてだけ使う(ほかの天体へ流用しない・イオの 2 つの値は平均しない)",
+   "水星の模型の上限(< 0.003)は入力にしない —— 並べる線",
+   "潮汐のトルクは比べる列(DFM の式ではない)—— k₂/Q は与えられた値(文献の値・未照合)か仮の値・未照合",
+   "範囲を 1 つの値に置かない —— 「値の在る天体の区間 + 値の無い天体の条件」の形で書く",
+   "どの入力の列が良い、とは書かない(ア・ア′・イは並べる列)"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 1,
+   "kept": 978,
+   "zeroPathsHead": [
+    "/pure/relOpen"
+   ],
+   "unstable": 0,
+   "unstableHead": []
+  }
+ }
+}
