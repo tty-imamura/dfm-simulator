@@ -3730,6 +3730,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/pcols-359e.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第359便e: 零試験 8/並べ方を直した・直さない × 三次元の粒 64・216・二次元の粒 64 × 種 3 本 × 3 つの列/壁の箱と壁を源にする箱の粒 64・216(比・壁に入る率・1 回あたりの力積・近くの層・3 つの冪)/3 つの列 × 3 つの冪(粒 64)' }),
   // ==== 第359便e の塊(ここまで)====
+  // ==== 第360便a の塊(ここから)====
+  // ---- 第360便a(統括の検証項目 R535): **論文 5 の気体の圧力(古典の式の版)—— 主の候補(力の形・冪 12)を与えられた値に当てて、粘性・自己拡散 × 密度 ÷ 粘性・押しの外れ・違う種の対を並べる器(隣の冪 10・11 は並べる列)**
+  //   (段 softgas-360a —— 正本 tests/out/softgas-360a.json・lib tests/lib-w360a-softgas.mjs —— 探索の lib tests/lib-w358bd-refit.mjs・tests/lib-w358ba-force.mjs・tests/lib-w358bb-forcebox.mjs を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**。
+  //   水素の粘性と自己拡散・標本 2 万の表は段に入れない(探索の走行の記録 tests/data-w360a-softgasrec.json —— 作り直しの段を持たない)
+  S('softgas-360a', 'node tests/exp-w360a-softgas.mjs', ['tests/out/softgas-360a.json'], 430, { secSource: 'w360a-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 当て直しと 2 つの粒の式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/softgas-360a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第360便a: 零試験 3/当て直し(気体 2 × 冪 3)/押しの外れ(ヘリウム 11 温度 + 223.152 K・水素 17 温度)/違う種の対(置き方 2 × 冪 3)/ヘリウムの粘性 4 温度 × 冪 3(標本 5000)と自己拡散(種 3 本)/与えられた値との差' }),
+  // ==== 第360便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
