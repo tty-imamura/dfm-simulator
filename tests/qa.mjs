@@ -139084,8 +139084,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (err0) throw new Error('lib が読めない: ' + err0);
       if (!/^w361f-unstablefix-lib-\d+$/.test(L.DOC_LIB_VERSION)) bad.push('lib の版の名の型');
       const H = {}, LB = {};
-      if (String(L.HARNESS_RE) !== String(new RegExp('^exp-w(?:359|36\\d)[a-z]+-[A-Za-z0-9]+\\.mjs$'))) bad.push('名の型の式(次の行の字)が lib の HARNESS_RE と違う: ' + String(L.HARNESS_RE));
-      for (const n of fs.readdirSync(path.join(ROOT, 'tests'))) if (/^exp-w(?:359|36\d)[a-z]+-[A-Za-z0-9]+\.mjs$/.test(n) && L.HARNESS_RE.test(n)) H[n] = rd361f('tests/' + n);   // 名の型の式は字でも書く(dot で始まる名 = 事前検査の一時の写しを受けない —— lint.qaTempCopy353i が字で読む)
+      if (String(L.HARNESS_RE) !== String(new RegExp('^exp-w(?:359|3[6-9]\\d|[4-9]\\d\\d|[1-9]\\d{3,})[a-z]+-[A-Za-z0-9]+\\.mjs$'))) bad.push('名の型の式(次の行の字)が lib の HARNESS_RE と違う: ' + String(L.HARNESS_RE));
+      for (const n of fs.readdirSync(path.join(ROOT, 'tests'))) if (/^exp-w(?:359|3[6-9]\d|[4-9]\d\d|[1-9]\d{3,})[a-z]+-[A-Za-z0-9]+\.mjs$/.test(n) && L.HARNESS_RE.test(n)) H[n] = rd361f('tests/' + n);   // 名の型の式は字でも書く(dot で始まる名 = 事前検査の一時の写しを受けない —— lint.qaTempCopy353i が字で読む)
       for (const n of Object.keys(H)) if (L.LIST[n] === 'pass') { const ln = L.libOf(H[n]); if (ln && /^lib-[A-Za-z0-9-]+\.mjs$/.test(ln)) LB[ln] = rd361f('tests/' + ln); }
       const R = L.checkUnstable(H, LB);
       bad.push(...R.bad); cases.push(...R.cases);

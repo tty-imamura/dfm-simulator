@@ -1,6 +1,6 @@
 // 第361便f(統括の検証項目 R545・AI_SPEC §437): 道具の直し —— 標準の形の器の、単独の起動の終了コード(尺度の走り直しで構造が変わる葉)の守りの検査
 // (QA lint.exitUnstable361f・docs.unstablefix361f)の本体 —— 純関数。呼び手(qa.mjs)がファイルの字を渡す(この lib はファイルを読まない・ネットへ取りに行かない)。
-// ① 終了コード: 標準の形の器(tests/exp-w359*.mjs・tests/exp-w36*.mjs —— 名の型は HARNESS_RE)が、正本を書いた後(最後の writeFileSync( の後)に、
+// ① 終了コード: 標準の形の器(tests/exp-w359*.mjs と、それより後の便の tests/exp-w<便の番号><枝>-<名>.mjs —— 名の型は HARNESS_RE)が、正本を書いた後(最後の writeFileSync( の後)に、
 //    「尺度の走り直しで構造が変わる葉(不安定)が正なら終了コード 1」を立てる。型は 3 つ:
 //    ・二行の型: 門の行「if (!out.ok) process.exitCode = 1;」(〔第360便c〕の型)と、不安定の行「if (<名>.meta.unstable > 0) { …; process.exitCode = 1; }」
 //    ・一行の型: 「if (!out.ok || <名>.meta.unstable > 0) { …; process.exitCode = 1; }」(tests/exp-w360a-softgas.mjs の型)
@@ -15,8 +15,8 @@ import { NOT_SAY, NG } from './lib-w359f-docfix.mjs';
 
 export const DOC_LIB_VERSION = 'w361f-unstablefix-lib-1';
 
-// ① 見る器の名の型(第359便から後の標準の形の器)
-export const HARNESS_RE = /^exp-w(?:359|36\d)[a-z]+-[A-Za-z0-9]+\.mjs$/;
+// ① 見る器の名の型(第359便から後の標準の形の器の全部 —— 便の番号を、1 つずつ書かない: 359 と、360 から上の全部)
+export const HARNESS_RE = /^exp-w(?:359|3[6-9]\d|[4-9]\d\d|[1-9]\d{3,})[a-z]+-[A-Za-z0-9]+\.mjs$/;
 // 器の一覧と型(この便で、二行の型の 2 行目を足した 8 本・一行の型 4 本・渡す型 3 本・宣言の型 1 本 —— 全部で 16 本)
 export const LIST = Object.freeze({
   'exp-w359a-gasline.mjs': 'two', 'exp-w359b-gasrule.mjs': 'two', 'exp-w359c-gyroadopt.mjs': 'two', 'exp-w359c-p3tables.mjs': 'two',

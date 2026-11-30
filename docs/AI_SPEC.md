@@ -6159,7 +6159,7 @@ SYSTEM_PROMPT の規則 13(逐語):
 ## 437. 第361便f —— 道具の直し: 標準の形の器の、単独の起動の終了コード(尺度の走り直しで構造が変わる葉が在っても 0 で終わる所)(原仮定者の回答(2026-11-29)を受けた統括の点検・統括の検証項目 R545・**道具と検査と文書だけ** —— アプリ・`out.ok` の作り・門・閾値・正本の中身・エンジン・内蔵の本・受理器・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
 - **何をしたか**: 第359便から後の標準の形の器 8 本(`tests/exp-w359a-gasline.mjs`・`exp-w359b-gasrule.mjs`・`exp-w359c-gyroadopt.mjs`・`exp-w359c-p3tables.mjs`・`exp-w359e-pcols.mjs`・`exp-w360b-thermorel.mjs`・`exp-w360d-kqbody.mjs`・`exp-w361c-r96box.mjs`)に、門の行の直後の 1 行「不安定(`settleRun` の unstable)が正なら process.exitCode = 1」を足した(門の行は置き換えていない)。不安定の数を finish に渡す器 3 本は、lib の門 settle で 1 が立つので直していない。`exp-w359d-disksum.mjs` は、型を決めて不安定の葉を持つ段なので直していない。8 つの段の正本は来歴が変わる —— 作り直しは統合の後の鎖。
 - **AI が読むときの要点**: 模型・観測レコードの形・アプリの動きは変わらない。単独の起動の終了コードが、全体の検査の「不安定 0」とそろう。
-- QA `lint.exitUnstable361f`(`tests/exp-w359*.mjs`・`tests/exp-w36*.mjs` の全部が、一覧の型どおりに、正本を書いた後に不安定の終了コードを立てる —— 変異の自己試験 2)・`docs.unstablefix361f`(PHYSICS〔第361便f〕・本節・post-merge の塊・書かない語 —— 変異の自己試験 2)。lib `tests/lib-w361f-unstablefix.mjs`(純関数)。
+- QA `lint.exitUnstable361f`(`tests/exp-w359*.mjs` と、それより後の便の器(`tests/exp-w<便の番号><枝>-<名>.mjs`)の全部が、一覧の型どおりに、正本を書いた後に不安定の終了コードを立てる —— 変異の自己試験 2)・`docs.unstablefix361f`(PHYSICS〔第361便f〕・本節・post-merge の塊・書かない語 —— 変異の自己試験 2)。lib `tests/lib-w361f-unstablefix.mjs`(純関数)。
 
 ## 438. 第361便g —— 論文 5 の気体の圧力: パラ水素の押しの外れ(50・80・100 K)—— 採る数と、パラ–パラの組の数(R546)
 - 正本 `tests/out/parah2-361g.json`(器 `tests/exp-w361g-parah2.mjs`・lib `tests/lib-w361g-parah2.mjs`・文書の lib `tests/lib-w361g-parah2doc.mjs`・段 parah2-361g)。診断だけ —— SYSTEM_PROMPT には載せない。
