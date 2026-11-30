@@ -100764,9 +100764,11 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
         const kap = nm === '本書' ? /κ(?!_D|_epi)/ : /(^|[^_A-Za-z`])κ(?!_D)/;
         const tk = nm === '本書' ? tx : tx.replace(/`[^`\n]*`/g, '');
         if (kap.test(tk)) bad.push('③ ' + nm + ' に裸の係数記号');
+        // 第362便b(R549): 本書の κ_D は、対応の 1 行(2026-11-30)と、κ_epi と別の量だと書く行(κ_epi を含む行)の外に置かない
+        if (nm === '本書') { const kdOut = tx.split('\n').filter((l) => l.indexOf('κ_D') >= 0 && l.indexOf('κ_epi') < 0 && !l.startsWith('**対応の 1 行(2026-11-30)**')); if (kdOut.length) bad.push('③ 本書の κ_D が対応の 1 行と κ_epi の行の外に ' + kdOut.length + ' 行(' + kdOut[0].slice(0, 30) + ')'); }
         if (/\d\s*km\/s/.test(tx)) bad.push('③ ' + nm + ' に速度の数の字列');
       }
-      cases.push('③ 禁句・外部の名・書かない語・裸の係数記号(本書は κ_D と κ_epi だけ・節と AI_SPEC と CHANGELOG は κ_D だけ —— κ_epi はコードの書式)・速度の数の字列(本書・節・AI_SPEC・CHANGELOG)');
+      cases.push('③ 禁句・外部の名・書かない語・裸の係数記号(本書は κ_D と κ_epi だけ —— κ_D は対応の 1 行と κ_epi の行だけ〔第362便b〕・節と AI_SPEC と CHANGELOG は κ_D だけ —— κ_epi はコードの書式)・速度の数の字列(本書・節・AI_SPEC・CHANGELOG)');
       // ④ 置き場所
       const iC = PH.indexOf('〔第330便c — '), iT = PH.indexOf('〔第328便 — 統括'), i7 = PH.indexOf('\n## 7. 論文');
       if (!(i0 >= 0 && iC >= 0 && iC < i0 && (iT < 0 || i0 < iT) && (i7 < 0 || i0 < i7))) bad.push('④ PHYSICS〔第331便d〕の位置(第330便c の節の後・第328便の統括の節と「## 7.」の前)');
@@ -102153,9 +102155,15 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ① 対応表
       const s1 = secUntilNext329c(EQ333e, EQ333e.indexOf('\n## 1. 記号と単位'), '\n## ');
       const rows = s1.split('\n').filter((l) => /^\| /.test(l) && !/^\|---/.test(l)).slice(1).map((l) => l.split('|').slice(1, -1).map((z) => z.trim()));
-      const WANT = ['G₀・c₀', 'X_k', 'κ_D', 'r_s', 'Y_k', 'S_k', 'C₁', 'D_j', 'D_loc', 'D₀', 'W_ij', 'W_ii', 'W_i', 'W₀', 'β_ij', 'p(p_i)', 'r(r_ij・r_j)', 'R', 'R_d', 'R_src', 's・â', 's_d', 'Ω・Ω_p', 'm'];
+      const WANT = ['G₀・c₀', 'X_k', 'r_s', 'Y_k', 'S_k', 'C₁', 'D_j', 'D_loc', 'D₀', 'W_ij', 'W_ii', 'W_i', 'W₀', 'β_ij', 'p(p_i)', 'r(r_ij・r_j)', 'R', 'R_d', 'R_src', 's・â', 's_d', 'Ω・Ω_p', 'm'];
       const have = new Map(rows.map((r) => [r[0], r]));
       for (const w of WANT) if (!have.has(w)) bad.push('① 対応表に「' + w + '」の行が無い');
+      // 第362便b(R549 —— 原仮定者の文(2026-11-30)): 対応表(いまの表)は κ_D の行を持たない・X_k の行に「実効レンズ係数」と「2X_k」・r_s の行は 2X_k m・対応の 1 行。
+      //   PHYSICS〔第333便e〕の表 1(当時の表)は κ_D の行を持つまま(書き換えていない —— ③ で見る)。両方を見る
+      if (rows.some((r) => r[0] === 'κ_D')) bad.push('① 対応表に「κ_D」の行が在る(2026-11-30 から、X_k の行に 2X_k と書く)');
+      if (!(have.get('X_k') && have.get('X_k')[1].indexOf('実効レンズ係数') >= 0 && have.get('X_k')[1].indexOf('2X_k') >= 0)) bad.push('① 対応表の X_k の行に「実効レンズ係数」と「2X_k」が無い');
+      if (!(have.get('r_s') && have.get('r_s')[1].indexOf('r_s = 2X_k m') >= 0 && have.get('r_s')[1].indexOf('κ_D') < 0)) bad.push('① 対応表の r_s の行が r_s = 2X_k m でない');
+      if (!s1.split('\n').some((l) => l.startsWith('**対応の 1 行(2026-11-30)**') && l.indexOf('κ_D') >= 0 && l.indexOf('2X_k') >= 0 && l.indexOf('2026-10-25 から 2026-11-30 まで') >= 0)) bad.push('① §1 に対応の 1 行(κ_D ↔ 2X_k・2026-10-25 から 2026-11-30 まで)が無い');
       const bad4 = rows.filter((r) => r.length !== 4 || !r[2]).map((r) => r[0]);
       if (bad4.length) bad.push('① 対応表の 4 欄の外: ' + bad4.join(' '));
       let nNames = 0; const miss = [];
@@ -102173,7 +102181,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       const fm = EQ333e.split('\n').filter((l) => l.startsWith('- **数式版**'));
       const oldF = fm.filter((l) => /(?<![A-Za-z_])d_(?:ij|j)(?![A-Za-z])|m\/d(?![A-Za-z])|W_bg|w_ij|(?<![A-Za-z_])m_d/.test(l));
       if (oldF.length) bad.push('① 数式版に旧い記号 ' + oldF.length + ' 行: ' + oldF.map((l) => l.slice(0, 40)).join(' , '));
-      cases.push(`① 対応表 ${rows.length} 行(必須の ${WANT.length} 記号・4 欄)・コードの名前 ${nNames} 個が html か tests の lib に在る・旧 W と新 W の対応の文・数式版 ${fm.length} 行に旧い記号 0`);
+      cases.push(`① 対応表 ${rows.length} 行(必須の ${WANT.length} 記号・4 欄・κ_D の行 0・X_k の行に実効レンズ係数 2X_k・r_s = 2X_k m・対応の 1 行 —— 第362便b)・コードの名前 ${nNames} 個が html か tests の lib に在る・旧 W と新 W の対応の文・数式版 ${fm.length} 行に旧い記号 0`);
       // ② 論文 10 本
       const uncom = (t) => t.split('\n').map((l) => { let i = 0; while (i < l.length) { if (l[i] === '\\') { i += 2; continue; } if (l[i] === '%') return l.slice(0, i); i++; } return l; }).join('\n');
       const FILES = ['dfm-paper.tex', 'dfm-paper-ja.tex', 'dfm-paper2.tex', 'dfm-paper2-ja.tex', 'dfm-paper3.tex', 'dfm-paper3-ja.tex', 'dfm-paper4.tex', 'dfm-paper4-ja.tex', 'dfm-paper5.tex', 'dfm-paper5-ja.tex'];
@@ -139492,7 +139500,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const H362a = fs.readFileSync(path.join(ROOT, TARGET), 'utf8');
   const SC362a = await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-scope.mjs'));
   const ROWS362A = '[["Xk",null,"stdXkDesc","stdXkFrom"],["Yk","stdYkLabel","stdYkDesc","stdYkFrom"]]';
-  const EXEMPT362A = ['I18N/physLockDesc'];   // 画面に出ない文(読む所がコードに無い —— ① で見る)
+  const EXEMPT362A = [];   // 第362便b(R549): 除く表を空にした —— 画面に出ない文 physLockDesc の句を消したので、除く鍵なしで I18N の全部を見る(⑤ に変異 2 種を足した)
   const judge362a = (html) => {
     const why = [], fx = {};
     const blk = (head, tail) => { const i = html.indexOf(head); if (i < 0) return ''; const j = html.indexOf(tail, i); return html.slice(i, j > i ? j : undefined); };
@@ -139509,7 +139517,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     fx.kd = h1x.length; fx.exempt = h1.length - h1x.length;
     if (h1x.length) why.push('① 画面の表に κ_D・決定力定数・determinacy constant ' + h1x.length + ' 件(' + [...new Set(h1x)].slice(0, 4).join(' ') + ')');
     const nPl = (html.match(/physLockDesc/g) || []).length, nPlDef = (html.match(/\n  physLockDesc:"/g) || []).length;
-    if (!(nPl === 2 && nPlDef === 2)) why.push('① 除いた鍵 physLockDesc を読む所がコードに在るか定義が 2 つでない(' + nPl + '/' + nPlDef + ')');
+    if (EXEMPT362A.includes('I18N/physLockDesc') && !(nPl === 2 && nPlDef === 2)) why.push('① 除いた鍵 physLockDesc を読む所がコードに在るか定義が 2 つでない(' + nPl + '/' + nPlDef + ')');
     // ②
     const mR = /\nconst ST_DERIVED_ROWS=(\[.*\]);\n/.exec(html);
     let rows = null; try { rows = mR ? JSON.parse(mR[1]) : null; } catch (e) { rows = null; }
@@ -139543,7 +139551,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [], cases = [];
     const r0 = judge362a(H362a);
     bad.push(...r0.why);
-    cases.push(`① 画面の表の κ_D・決定力定数・determinacy constant ${r0.fx.kd} 件(除いた 1 鍵 physLockDesc の字 ${r0.fx.exempt} 件 —— 読む所がコードに無い)`);
+    cases.push(`① 画面の表の κ_D・決定力定数・determinacy constant ${r0.fx.kd} 件(除く鍵 ${EXEMPT362A.length}・除いた字 ${r0.fx.exempt} 件)`);
     cases.push(`② 行の表 ${r0.fx.rows} 組(Xk・Yk)③ stdKd の鍵 ${r0.fx.kdKeys}・std_kappaD 0・stDerivedOf の kappaD 0・版 w362a-st-derived-2 ④ 「実効レンズ係数」/"effective lensing coefficient" ${r0.fx.lens}(kappaT の説明)`);
     // ⑤ 変異の自己試験
     const MUT = [
@@ -139551,7 +139559,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       ['I18N の鍵を 1 つ戻す', (h) => h.replace('\n  stdXkFrom:"= G_0/c_0²"', '\n  stdKdFrom:"= 2G_0/c_0²", stdXkFrom:"= G_0/c_0²"')],
       ['κ_D を説明に 1 か所戻す', (h) => h.replace('X_k = G_0/c_0² のとき Y_k = (10/C_1)X_k。', 'X_k = G_0/c_0² のとき κ_D = 2X_k・Y_k = (10/C_1)X_k。')],
       ['「実効レンズ係数」を 2 か所にする', (h) => h.replace('G_0 と c_0 から計算済みの時空係数 X_k = G_0/c_0²', 'G_0 と c_0 から計算済みの実効レンズ係数 2G_0/c_0²・時空係数 X_k = G_0/c_0²')],
-      ['determinacy constant を記号の 1 行に戻す', (h) => h.replace('Naming: DFM coefficients carry _k (', 'Naming: the determinacy constant carries _D, DFM coefficients carry _k (')] ];
+      ['determinacy constant を記号の 1 行に戻す', (h) => h.replace('Naming: DFM coefficients carry _k (', 'Naming: the determinacy constant carries _D, DFM coefficients carry _k (')],
+      // 第362便b(R549): 除く表を空にしたので、画面に出ない文 physLockDesc に句を戻しても落ちる(ja は ① と ④・en は ④)
+      ['決定力定数の句を physLockDesc(ja)に戻す', (h) => h.replace('引きずり係数も Y_k = (10/C_1)X_k になります。', '引きずり係数も Y_k = (10/C_1)X_k になり、2X_k が決定力定数(論文 1 の実効レンズ係数 2G/c²)に当たります。')],
+      ['実効レンズ係数の句を physLockDesc(en)に戻す', (h) => h.replace('Under the lock the drag coefficient becomes Y_k = (10/C_1)X_k.', "Under the lock the drag coefficient becomes Y_k = (10/C_1)X_k, and 2X_k corresponds to paper 1's effective lensing coefficient 2G/c².")] ];
     const mres = [];
     for (const [nm, f] of MUT) { const h2 = f(H362a); const caught = h2 !== H362a && judge362a(h2).why.length > r0.why.length; mres.push(nm + (caught ? ' 落ちる' : ' 落ちない'));
       if (!caught) bad.push('⑤ 変異(' + nm + ')で落ちない' + (h2 === H362a ? '(当てる字が無い)' : '')); }
@@ -139627,6 +139638,56 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第362便a の塊(ここまで)====
+// ==== 第362便b の塊(ここから —— docs.symbolTable362b の 1 ブロック。root は SKIP)====
+// ---- 第362便b(原仮定者の文(2026-11-30)・統括の検証項目 R549 —— 文書と検査だけ): 現行の記号の表(計算式の一覧 §1 の表 1 と EQ-03)から、これまで κ_D と書いた量の行を外し、
+// ----   X_k の行に「論文 1 の実効レンズ係数 2G/c² は、X_k の 2 倍(2X_k)」。純関数は tests/lib-w362b-symdoc.mjs(ファイルは読まない —— 写しを引数に)。
+// ----   docs.symbolTable362b(世代切替 = beta 対象 ∧ html の版 w362a-st-derived-2): ① §1 の κ_D の行 0・X_k の行・r_s の行・対応の 1 行 ② EQ-03 に κ_D が無い・題と一覧・数式版・
+// ----     プログラム版 2 ③ §1 の κ_epi の行と PHYSICS〔第333便e〕の表 1 が置き直す前と同じ字 ④ PHYSICS〔第362便b〕(位置・原仮定者の文 2 本・3 つの組の表・必須の語)
+// ----     ⑤ AI_SPEC §441・post-merge の塊 ⑥ 書かない語・報の番号・裸のカッパ ⑦ 変異の自己試験 8 種(どれも落ちる)。
+{
+  await (async () => {   // 第310便c(heap)
+  const H362b = fs.readFileSync(path.join(ROOT, TARGET), 'utf8');
+  if (!(TARGET.startsWith('beta/') && H362b.indexOf('const ST_DERIVED_VERSION="w362a-st-derived-2";') >= 0)) {
+    console.log('SKIP docs.symbolTable362b(第362便a の 2 行の版の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [];
+  try {
+    const L362b = await import('file://' + path.join(ROOT, 'tests', 'lib-w362b-symdoc.mjs'));
+    const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+    const S0 = { eq: rd('docs/EQUATIONS.md'), ph: rd('docs/PHYSICS.md'), ai: rd('docs/AI_SPEC.md'), pm: rd('tools/post-merge-qa.sh') };
+    const r0 = L362b.judgeSymDoc362b(S0);
+    bad.push(...r0.why);
+    const fx = r0.fx;
+    cases.push(`① §1 の表 1 の κ_D の行 ${fx.kdRows}・X_k の行に実効レンズ係数 2X_k・r_s = 2X_k m・対応の 1 行 ② EQ-03(${fx.eq03} 字)に κ_D 0・題と一覧・数式版・プログラム版 2(stDerivedOf の正の戻り)`);
+    cases.push(`③ §1 の κ_epi の行・〔第333便e〕の表 1(${fx.t1Rows} 行 —— κ_D の行を持つまま)が置き直す前と同じ字 ④ PHYSICS〔第362便b〕${fx.secLines} 行・3 つの組の表 (ア) ${fx.groups.a}・(イ) ${fx.groups.i}・(ウ) ${fx.groups.u} 行 ⑤ AI_SPEC §441 ${fx.ai} 字・post-merge ⑥ 書かない語・裸のカッパ`);
+    // ⑦ 変異の自己試験
+    const rep = (k, a, b) => ({ ...S0, [k]: S0[k].replace(a, b) });
+    const MUT = [
+      ['§1 に κ_D の行を戻す', rep('eq', '\n| r_s | ', '\n| κ_D | 決定力定数 κ_D ≡ 2G/c²(本では 2G₀/c₀² = 2X_k) | 表示 `stDerivedOf` の `kappaD` | — |\n| r_s | ')],
+      ['X_k の行から実効レンズ係数を外す', rep('eq', '。論文 1 の実効レンズ係数 2G/c² は、X_k の 2 倍(2X_k —— X_k = G₀/c₀² のとき) |', ' |')],
+      ['κ_epi の行の字を変える', rep('eq', '(銀河の円盤 —— κ_D と別の量) | tests の `kappaEpi`', '(銀河の円盤 —— 実効レンズ係数と別の量) | tests の `kappaEpi`')],
+      ['〔第333便e〕の表 1 を書き換える', rep('ph', '| κ_D | 決定力定数 2G₀/c₀² = 2X_k | `stDerivedOf` の `kappaD` | — |\n', '')],
+      ['EQ-03 の数式版に κ_D を戻す', rep('eq', '、 r_s = 2X_k m = 2G₀m/c₀²', '、 r_s = κ_D m = 2G₀m/c₀²')],
+      ['EQ-03 のプログラム版 2 を古い行に戻す', rep('eq', '```js\n' + L362b.EQ03_RET_362B + '\n```', '```js\nconst kappaD=(2*G)/(c*c);\n```')],
+      ['節から原仮定者の文(DFM 以外)を外す', rep('ph', '\n- ' + L362b.Q3_362B + '\n', '\n')],
+      ['節にコードの書式でない裸のカッパ', rep('ph', '\n〔第362便b — 現行の記号の表の置き直しと、カッパの字の残り〕(統括の検証項目 R549)\n', '\n〔第362便b — 現行の記号の表の置き直しと、カッパの字の残り〕(統括の検証項目 R549)\n係数 ' + String.fromCodePoint(0x3ba) + ' を書く。\n')],
+    ];
+    const mres = [];
+    for (const [nm, s] of MUT) {
+      const same = Object.keys(S0).every((k) => s[k] === S0[k]);
+      const caught = !same && L362b.judgeSymDoc362b(s).why.length > r0.why.length;
+      mres.push(nm + (caught ? ' 落ちる' : ' 落ちない'));
+      if (!caught) bad.push('⑦ 変異(' + nm + ')で落ちない' + (same ? '(当てる字が無い)' : ''));
+    }
+    cases.push('⑦ 変異 ' + MUT.length + ' 種: ' + mres.join('・'));
+  } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.symbolTable362b', bad.length === 0,
+    `**現行の記号の表(計算式の一覧 §1 の表 1 と EQ-03)から、これまで κ_D と書いた量の行を外す —— X_k の行に実効レンズ係数 2X_k・対応の 1 行・置き直す前と同じ字の行・PHYSICS〔第362便b〕と AI_SPEC §441**(第362便b・R549): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第362便b の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
