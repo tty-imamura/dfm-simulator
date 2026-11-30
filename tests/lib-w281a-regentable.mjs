@@ -3770,6 +3770,68 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/softgasq-360e.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
     note: '第360便e: 零試験 9/ヘリウムの押しの外れ 12 温度(展開と位相のずれの和 —— 偶の l の表 1 枚)・2 つの道の差 200〜500 K(主の門)/当て直しの確かめ(ヘリウム・水素 —— 宣言の数から)/粘性 3 温度・自己拡散 300 K・古典の出会いの積分 300 K/水素 9 温度/違う種の対 11 温度 × 置き方 2/与えられた値との差' }),
   // ==== 第360便e の塊(ここまで)====
+  // ==== 第361便a の塊(ここから)====
+  // ---- 第361便a(統括の検証項目 R540): **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の、ヘリウムの表の器(量子の効きを入れて当てた数・押しの外れ・粘性・自己拡散 × 密度 ÷ 粘性)**
+  //   (段 r96he-361a —— 正本 tests/out/r96he-361a.json・lib tests/lib-w361a-r96he.mjs —— 探索の lib tests/lib-w358bj-hroute.mjs と〔第360便e〕の lib を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**。
+  //   冪を選ぶ規則の格子の 7 点・当ての歩・零試験の探索の回は段に入れない(探索の走行の記録 tests/data-w361a-r96herec.json —— 作り直しの段を持たない)
+  S('r96he-361a', 'node tests/exp-w361a-r96he.mjs', ['tests/out/r96he-361a.json'], 540, { secSource: 'w361a-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第360便e の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 位相の表と 2 つの粒の式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/r96he-361a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第361便a: 零試験 5/ヘリウムの押しの外れ 11 温度(展開と位相のずれの和 —— 偶の l の表 2 枚)・2 つの道の差 200〜500 K/的の残り 2 つ(宣言の数で —— 解き直さない)/粘性 5 温度・4 点の傾き・自己拡散 300 K/与えられた値との差' }),
+  // ==== 第361便a の塊(ここまで)====
+  // ==== 第361便b の塊(ここから)====
+  // ---- 第361便b(統括の検証項目 R541): **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の、通常の水素の押しの外れの表(量子の効きの道 —— 低い温度は、回転の準位を持つ道をこの表の代表の列に)**
+  //   (段 r96h2-361b —— 正本 tests/out/r96h2-361b.json・lib tests/lib-w361b-r96h2.mjs —— 探索の lib tests/lib-w358bk-rotlevel.mjs を呼ぶ。入力のファイルなし)。**診断だけ**。**html を読まない**。
+  //   同じ当ての数のほかの道・並べる列・落としている効きの目安・粘性・違う種の対・零試験の探索の回は段に入れない(探索の走行の記録 tests/data-w361b-r96h2rec.json —— 作り直しの段を持たない)
+  S('r96h2-361b', 'node tests/exp-w361b-r96h2.mjs', ['tests/out/r96h2-361b.json'], 420, { secSource: 'w361b-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d・第360便e の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 曲線ごとの位相の表と、向きを止めた位相の表を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/r96h2-361b.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/timing/*/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第361便b: 零試験 7/回転の準位を持つ道 7 温度(50〜113.15 K —— 対ごとの B・曲線の底・束縛の状態の数)/向きを止めた位相のずれの和を向きで均す道 3 温度(198.15・273.15・298.15 K —— 1 回だけ)/的 2 つの残り/走行の前に固定した線の記録(門にしない)/与えられた値との差' }),
+  // ==== 第361便b の塊(ここまで)====
+  // ==== 第361便c の塊(ここから)====
+  // ---- 第361便c(統括の検証項目 R542): **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱(古典の式で当てた数)と、熱力学の関係の確かめの記録の器**
+  //   (段 r96box-361c —— 正本 tests/out/r96box-361c.json・lib tests/lib-w361c-r96box.mjs —— 探索の lib tests/lib-w358bl-box96.mjs・tests/lib-w358bm-slow.mjs を呼ぶ。
+  //   入力のファイルは探索の走行の記録 tests/data-w361c-r96boxrec.json と tests/data-w360b-gasboxrec.json —— 段の正本ではない)。**診断だけ**。**html を読まない**。
+  //   箱そのものは回さない(全部、探索の走行の記録)。所要は枝の実測(Node 22・水素の向きの表 約 7 s + 本体 1 回 約 17 s × settleRun の 4 回 —— 約 91 s)
+  S('r96box-361c', 'node tests/exp-w361c-r96box.mjs', ['tests/out/r96box-361c.json'], 150, { secSource: 'w361c-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第356便d の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 古典の当て・面の当てと断熱の積み・記録の算術を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/r96box-361c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第361便c: 零試験 z1〜z5(古典の B の積分と級数・力の数の微分・壁の押しの閉じた形と 1 次の係数・記録の面の点からの見込み・組ごとの差 ÷ σ)/古典の当て 2 気体と切ることの効き 6/見込み 4 と外れの大きさ 3・1 周/壁の分の式 3 × 2 形/圧縮の箱の組 7 と同じ種の対 4/水素・粘性の記録の平均/第360便b の記録との照らし' }),
+  // ==== 第361便c の塊(ここまで)====
+  // ==== 第361便e の塊(ここから)====
+  // ---- 第361便e(統括の検証項目 R544): **論文 5 の気体の圧力 —— 圧縮の箱で、動く壁が受ける力を直に数える列の器(記録 —— 判定に使わない)**
+  //   (段 wallforce-361e —— 正本 tests/out/wallforce-361e.json・lib tests/lib-w361e-wallforce.mjs —— 探索の lib tests/lib-w358bn-wallforce.mjs を呼ぶ。
+  //   入力のファイルは探索の走行の記録 tests/data-w361e-wallforcerec.json と tests/data-w361c-r96boxrec.json —— 段の正本ではない)。**診断だけ**。**html を読まない**。
+  //   箱そのものは回さない(全部、探索の走行の記録)。所要は枝の実測(Node 22・本体 1 回 約 0.3 s × settleRun の 4 回 —— 約 1 s)
+  S('wallforce-361e', 'node tests/exp-w361e-wallforce.mjs', ['tests/out/wallforce-361e.json'], 30, { secSource: 'w361e-branch', node: true,
+    after: ['r96box-361c'],   // 順序だけ(記録 tests/data-w361c-r96boxrec.json を読むので、同じ便の記録の器の後ろに)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 記録の算術と壁の押しの式を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/wallforce-361e.json': META_RUN.concat(['/elapsedS']) },
+    note: '第361便e: 種ごとの ρ・δ_fm・ω・λ ÷ X の数え直し/組ごとの平均と z_ア・z_イ/零試験 z2・z4・z6 の作り直しと z1・z5 の記録/〔第361便c〕の記録との T の倍率の照らし' }),
+  // ==== 第361便e の塊(ここまで)====
+  // ==== 第361便g の塊(ここから)====
+  // ---- 第361便g(統括の検証項目 R546): **論文 5 の気体の圧力 —— パラ水素の押しの外れ(50・80・100 K): 採る数と、回転の準位を持つ道のパラ–パラの組の数(見る所 —— 線は引かない)**
+  //   (段 parah2-361g —— 正本 tests/out/parah2-361g.json・lib tests/lib-w361g-parah2.mjs —— tests/lib-w361b-r96h2.mjs と探索の lib tests/lib-w358bk-rotlevel.mjs を呼ぶ。
+  //   入力のファイルは通常の水素の表の探索の走行の記録 tests/data-w361b-r96h2rec.json —— 段の正本ではない)。**診断だけ**。**html を読まない**。所要は枝の実測(Node 22・約 135 s —— settleRun の 4 回)
+  S('parah2-361g', 'node tests/exp-w361g-parah2.mjs', ['tests/out/parah2-361g.json'], 180, { secSource: 'w361g-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包の第337便e の lib —— その閉包の第331便c の lib が記録の値の出典の正本の名を書くだけ —— 第361便b の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— パラ–パラの組の位相の表を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/parah2-361g.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第361便g: 零試験 3(回転の定数と準位の重み・パラ–パラの組は曲線 1 本で重み 1/16・パラ–パラの曲線 = 向きで均した形)/パラ–パラの組の押しの外れ 形 2 つ × 50・80・100 K/採る数との差・採らない読みと並べる読みとの差/記録の B-pp の行との照らし合わせ(50・100 K は門)' }),
+  // ==== 第361便g の塊(ここまで)====
+  // ==== 第361便h の塊(ここから)====
+  // ---- 第361便h(統括の検証項目 R547): **論文 2 の背景の大きさの範囲の 6 組の共通部分の、k₂/Q の候補の表に、イオの潮の種類(公転の周期の潮)と周期(42.5 時間 —— 別の読み 1.769138 日は並べる列)を入れた版**
+  //   (段 kqio-361h —— 正本 tests/out/kqio-361h.json・lib tests/lib-w361h-kqio.mjs —— 〔第360便d〕の lib を呼ぶ。入力は〔第360便d〕の正本 1 本)。
+  //   **診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。正本は第338便c の settleRun で書く。仮の値の lib は閉包に入る(正本の最上位に provisional の印)。
+  S('kqio-361h', 'node tests/exp-w361h-kqio.mjs', ['tests/out/kqio-361h.json'], 1, { secSource: 'w361h-branch', node: true,
+    after: ['kqbody-360d'],   // 入力の正本(〔第360便d〕 —— 零試験 z1)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力は〔第360便d〕の正本 1 本)—— 全部を走らせても 1 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/kqio-361h.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第361便h: 零試験 6(周期の照らしの書き写し・列 5 の両端・周期の比・イオを外した列)/イオの周期の照らし 5 筋書き × 2 値/列 6 × 筋書き 5 の割り当てと端/後から足した列(イオの値の X の端・記号の条件)' }),
+  // ==== 第361便h の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

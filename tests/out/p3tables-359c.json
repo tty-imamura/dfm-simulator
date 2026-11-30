@@ -3455,22 +3455,22 @@
    "wallSec": 0.001
   },
   "build": {
-   "wallSec": 0.011
+   "wallSec": 0.012
   },
   "check": {
-   "wallSec": 0.013
+   "wallSec": 0.016
   },
   "mutate": {
-   "wallSec": 0.078
+   "wallSec": 0.075
   }
  },
- "elapsedS": 0.238,
+ "elapsedS": 0.231,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第359便c",
   "target": "tests/lib-w359c-p3tables.mjs",
   "targetSha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
-  "generatedAt": "2026-11-29T08:10:15.928Z",
+  "generatedAt": "2026-11-30T00:34:18.015Z",
   "inputs": [
    {
     "file": "tests/out/convbody-347b.json",
@@ -3500,9 +3500,9 @@
   "code": [
    {
     "file": "tests/exp-w359c-p3tables.mjs",
-    "bytes": 9552,
-    "sha256": "645e54c101b1618e464a2f2c8253031ba617d90528632f0d0fd1d74a428e58ca",
-    "mtime": "2026-11-29T07:01:28.818Z"
+    "bytes": 9703,
+    "sha256": "e00e394f493c002b0fdb495dcf86d1f91bbcbe5f0213d6e1f38131461561bcf3",
+    "mtime": "2026-11-29T23:38:52.758Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
@@ -3523,7 +3523,7 @@
     "mtime": "2026-11-28T11:16:09.376Z"
    }
   ],
-  "codeSha256": "c13b9e563ae799f6112cb8469e0d5df89fb0bb83ce0c8b3ac471e448f7163415",
+  "codeSha256": "2c0ec75f9ead639b26e8b73247e2b36703afcb775848b83f5d089af258a535d8",
   "harnessVersion": "w359c-p3tables-1",
   "stage": "p3tables",
   "engine": "Node(html を読まない —— 純関数の lib・既存の正本 4 つを読むだけ)・1 プロセス",
