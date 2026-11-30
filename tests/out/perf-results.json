@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-29T14:52:58.597Z",
+  "when": "2026-11-30T08:03:03.086Z",
   "threshold": 1.1,
   "reps": 2,
   "frames": 60,
@@ -11,7 +11,7 @@
     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
     "cores": 4,
     "method": "paired-alternating(SETS=3 REPS=2 FRAMES=60 WARMUP=20)",
-    "startedAt": "2026-11-29T14:46:36.894Z",
+    "startedAt": "2026-11-30T07:56:15.701Z",
     "browserLaunch": {
       "version": "w345d-browser-launch-1",
       "explicit": true,
@@ -22,7 +22,7 @@
       "product": "Chrome/158.0.8127.36",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
     },
-    "commit": "f467224195135bee64c3b7af587647ca97960925",
+    "commit": "d6dd776888b0713ef70841c7bd37e331c584268c",
     "run": {
       "githubRunId": null,
       "sha": null,
@@ -37,7 +37,7 @@
     },
     "beta": {
       "file": "beta/index.html",
-      "sha256": "1faaacf3ed468f3e4e2a65cb1beade567591c06b946553ca3c805972e16a3ea3"
+      "sha256": "eb6bfd3037950fd71f5cb71d75a73f0b27c68069dbd6f89c8f8d28838f2dc3fe"
     },
     "node": "v22.23.5",
     "nodeMajor": 22
@@ -45,11 +45,11 @@
   "results": [
     {
       "id": "galaxy",
-      "rootMs": 1962.4,
-      "betaMs": 1770.8,
-      "ratio": 0.928,
+      "rootMs": 1724.8,
+      "betaMs": 1730.9,
+      "ratio": 0.995,
       "tsNorm": 1,
-      "normRatio": 0.928,
+      "normRatio": 0.995,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -61,47 +61,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 1970.7,
-          "betaMs": 1895.1,
-          "ratio": 0.962
+          "rootMs": 1724.8,
+          "betaMs": 1987.5,
+          "ratio": 1.152
         },
         {
           "order": "beta→root",
-          "rootMs": 2136,
-          "betaMs": 1717.2,
-          "ratio": 0.804
+          "rootMs": 1930.6,
+          "betaMs": 1921.1,
+          "ratio": 0.995
         },
         {
           "order": "root→beta",
-          "rootMs": 1908.2,
-          "betaMs": 1770.8,
-          "ratio": 0.928
+          "rootMs": 1804.9,
+          "betaMs": 1692.2,
+          "ratio": 0.938
         }
       ],
       "rawRootMs": [
-        1970.7,
-        1837.6,
-        1962.4,
-        2136,
-        1685.4,
-        1908.2
+        1724.8,
+        1608.8,
+        1930.6,
+        1669.9,
+        1804.9,
+        1673.3
       ],
       "rawBetaMs": [
-        1895.1,
-        1849.5,
-        1717.2,
-        1671.5,
-        1770.8,
-        1720.7
+        1987.5,
+        1730.9,
+        1662.7,
+        1921.1,
+        1652.2,
+        1692.2
       ]
     },
     {
       "id": "darkrotor",
-      "rootMs": 1195.7,
-      "betaMs": 1174.1,
-      "ratio": 0.989,
+      "rootMs": 1210.6,
+      "betaMs": 1272.7,
+      "ratio": 1.052,
       "tsNorm": 1,
-      "normRatio": 0.989,
+      "normRatio": 1.052,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -113,47 +113,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 1187.4,
-          "betaMs": 1174.1,
-          "ratio": 0.989
+          "rootMs": 1143,
+          "betaMs": 1202.8,
+          "ratio": 1.052
         },
         {
           "order": "beta→root",
-          "rootMs": 1247.7,
-          "betaMs": 1164.1,
-          "ratio": 0.933
+          "rootMs": 1264.1,
+          "betaMs": 1393.7,
+          "ratio": 1.103
         },
         {
           "order": "root→beta",
-          "rootMs": 1242.7,
-          "betaMs": 1323.6,
-          "ratio": 1.065
+          "rootMs": 1366.8,
+          "betaMs": 1305.1,
+          "ratio": 0.955
         }
       ],
       "rawRootMs": [
-        1135.9,
-        1187.4,
-        1247.7,
-        1176.4,
-        1195.7,
-        1242.7
+        1143,
+        1125.3,
+        1264.1,
+        1210.6,
+        1366.8,
+        1194.1
       ],
       "rawBetaMs": [
-        1174.1,
-        1120.2,
-        1164.1,
-        1088.8,
-        1235.1,
-        1323.6
+        1144,
+        1202.8,
+        1393.7,
+        1194.7,
+        1272.7,
+        1305.1
       ]
     },
     {
       "id": "convection",
-      "rootMs": 589,
-      "betaMs": 569.7,
-      "ratio": 1.004,
+      "rootMs": 562.3,
+      "betaMs": 576.4,
+      "ratio": 0.957,
       "tsNorm": 1,
-      "normRatio": 1.004,
+      "normRatio": 0.957,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -165,47 +165,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 695.8,
-          "betaMs": 698.3,
-          "ratio": 1.004
+          "rootMs": 794,
+          "betaMs": 738,
+          "ratio": 0.929
         },
         {
           "order": "beta→root",
-          "rootMs": 592.1,
-          "betaMs": 511.9,
-          "ratio": 0.865
+          "rootMs": 562.3,
+          "betaMs": 571.4,
+          "ratio": 1.016
         },
         {
           "order": "root→beta",
-          "rootMs": 527.6,
-          "betaMs": 727.8,
-          "ratio": 1.379
+          "rootMs": 602.6,
+          "betaMs": 576.4,
+          "ratio": 0.957
         }
       ],
       "rawRootMs": [
-        589,
-        695.8,
-        592.1,
-        581.1,
-        503.1,
-        527.6
+        520.3,
+        794,
+        530.1,
+        562.3,
+        534.9,
+        602.6
       ],
       "rawBetaMs": [
-        547.1,
-        698.3,
-        507.3,
-        511.9,
-        569.7,
-        727.8
+        618,
+        738,
+        571.4,
+        546.1,
+        521.3,
+        576.4
       ]
     },
     {
       "id": "counterring",
-      "rootMs": 715.1,
-      "betaMs": 706.3,
-      "ratio": 0.989,
+      "rootMs": 936.1,
+      "betaMs": 795.6,
+      "ratio": 0.894,
       "tsNorm": 1,
-      "normRatio": 0.989,
+      "normRatio": 0.894,
       "genGap": false,
       "limit": 1.1,
       "frames": 240,
@@ -217,47 +217,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 681.3,
-          "betaMs": 781.7,
-          "ratio": 1.147
+          "rootMs": 1098.4,
+          "betaMs": 767.7,
+          "ratio": 0.699
         },
         {
           "order": "beta→root",
-          "rootMs": 715.1,
-          "betaMs": 705.1,
-          "ratio": 0.986
+          "rootMs": 841.4,
+          "betaMs": 1079.8,
+          "ratio": 1.283
         },
         {
           "order": "root→beta",
-          "rootMs": 722.2,
-          "betaMs": 714.4,
-          "ratio": 0.989
+          "rootMs": 999.8,
+          "betaMs": 894,
+          "ratio": 0.894
         }
       ],
       "rawRootMs": [
-        681.3,
-        662.4,
-        684.9,
-        715.1,
-        721.9,
-        722.2
+        1098.4,
+        936.1,
+        765.9,
+        841.4,
+        999.8,
+        824.2
       ],
       "rawBetaMs": [
-        681.5,
-        781.7,
-        696.3,
-        705.1,
-        714.4,
-        706.3
+        744.1,
+        767.7,
+        1079.8,
+        740.1,
+        795.6,
+        894
       ]
     },
     {
       "id": "saturnLayered",
-      "rootMs": 703.2,
-      "betaMs": 710.6,
-      "ratio": 0.988,
+      "rootMs": 855.9,
+      "betaMs": 831.8,
+      "ratio": 0.941,
       "tsNorm": 1,
-      "normRatio": 0.988,
+      "normRatio": 0.941,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -269,47 +269,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 806.8,
-          "betaMs": 797.4,
-          "ratio": 0.988
+          "rootMs": 836.8,
+          "betaMs": 845.4,
+          "ratio": 1.01
         },
         {
           "order": "beta→root",
-          "rootMs": 741.6,
-          "betaMs": 710.6,
-          "ratio": 0.958
+          "rootMs": 910.5,
+          "betaMs": 831.8,
+          "ratio": 0.914
         },
         {
           "order": "root→beta",
-          "rootMs": 627.6,
-          "betaMs": 754.5,
-          "ratio": 1.202
+          "rootMs": 889.4,
+          "betaMs": 836.5,
+          "ratio": 0.941
         }
       ],
       "rawRootMs": [
-        676.1,
-        806.8,
-        703.2,
-        741.6,
-        627.6,
-        607.7
+        721.5,
+        836.8,
+        910.5,
+        734.3,
+        855.9,
+        889.4
       ],
       "rawBetaMs": [
-        797.4,
-        704,
-        710.5,
-        710.6,
-        754.5,
-        682.6
+        685.7,
+        845.4,
+        722.2,
+        831.8,
+        836.5,
+        706.8
       ]
     },
     {
       "id": "echo",
-      "rootMs": 74.4,
-      "betaMs": 76.1,
-      "ratio": 1.023,
+      "rootMs": 137.9,
+      "betaMs": 111,
+      "ratio": 0.719,
       "tsNorm": 1,
-      "normRatio": 1.023,
+      "normRatio": 0.719,
       "genGap": false,
       "limit": 1.1,
       "frames": 720,
@@ -321,47 +321,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 106.4,
-          "betaMs": 136.5,
-          "ratio": 1.283
+          "rootMs": 154.4,
+          "betaMs": 111,
+          "ratio": 0.719
         },
         {
           "order": "beta→root",
-          "rootMs": 72.1,
-          "betaMs": 68.7,
-          "ratio": 0.953
+          "rootMs": 79.2,
+          "betaMs": 123.8,
+          "ratio": 1.563
         },
         {
           "order": "root→beta",
-          "rootMs": 74.4,
-          "betaMs": 76.1,
-          "ratio": 1.023
+          "rootMs": 137.9,
+          "betaMs": 79.3,
+          "ratio": 0.575
         }
       ],
       "rawRootMs": [
-        106.4,
-        84.3,
-        72.1,
-        68.6,
-        74.4,
-        72.3
+        154.4,
+        138.7,
+        77.4,
+        79.2,
+        107.7,
+        137.9
       ],
       "rawBetaMs": [
-        136.5,
-        85.3,
-        68.7,
-        68.2,
-        75.7,
+        111,
+        80.6,
+        123.8,
+        117.5,
+        79.3,
         76.1
       ]
     },
     {
       "id": "freebox",
-      "rootMs": 358.6,
-      "betaMs": 346.3,
-      "ratio": 1.035,
+      "rootMs": 464.4,
+      "betaMs": 476.7,
+      "ratio": 1.055,
       "tsNorm": 1,
-      "normRatio": 1.035,
+      "normRatio": 1.055,
       "genGap": false,
       "limit": 1.1,
       "frames": 480,
@@ -373,47 +373,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 403.7,
-          "betaMs": 340.6,
-          "ratio": 0.844
+          "rootMs": 480.9,
+          "betaMs": 582.8,
+          "ratio": 1.212
         },
         {
           "order": "beta→root",
-          "rootMs": 428.5,
-          "betaMs": 472.4,
-          "ratio": 1.102
+          "rootMs": 572.6,
+          "betaMs": 476.7,
+          "ratio": 0.833
         },
         {
           "order": "root→beta",
-          "rootMs": 358.6,
-          "betaMs": 371.3,
-          "ratio": 1.035
+          "rootMs": 387.4,
+          "betaMs": 408.7,
+          "ratio": 1.055
         }
       ],
       "rawRootMs": [
-        403.7,
-        331.6,
-        428.5,
-        347.8,
-        358.6,
-        353.3
+        464.4,
+        480.9,
+        455,
+        572.6,
+        376.6,
+        387.4
       ],
       "rawBetaMs": [
-        340.6,
-        329.3,
-        472.4,
-        346.3,
-        371.3,
-        336.1
+        582.8,
+        510,
+        368.8,
+        476.7,
+        394.6,
+        408.7
       ]
     },
     {
       "id": "emergent",
-      "rootMs": 171.8,
-      "betaMs": 157.9,
-      "ratio": 1.033,
+      "rootMs": 182.9,
+      "betaMs": 177.6,
+      "ratio": 1.096,
       "tsNorm": 1,
-      "normRatio": 1.033,
+      "normRatio": 1.096,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -425,47 +425,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 196.4,
-          "betaMs": 288.1,
-          "ratio": 1.467
+          "rootMs": 223.3,
+          "betaMs": 218.3,
+          "ratio": 0.978
         },
         {
           "order": "beta→root",
-          "rootMs": 214.7,
-          "betaMs": 173.6,
-          "ratio": 0.809
+          "rootMs": 182.9,
+          "betaMs": 203.8,
+          "ratio": 1.114
         },
         {
           "order": "root→beta",
-          "rootMs": 152.9,
-          "betaMs": 157.9,
-          "ratio": 1.033
+          "rootMs": 158.6,
+          "betaMs": 173.9,
+          "ratio": 1.096
         }
       ],
       "rawRootMs": [
-        196.4,
-        151.9,
-        214.7,
-        171.8,
-        152.9,
-        151.2
+        223.3,
+        210.2,
+        182.9,
+        155.7,
+        158.6,
+        154.6
       ],
       "rawBetaMs": [
-        288.1,
-        153.4,
-        173.6,
-        151.1,
-        157.9,
-        156.7
+        218.3,
+        177.6,
+        203.8,
+        174.9,
+        173.9,
+        160
       ]
     },
     {
       "id": "emergent2",
-      "rootMs": 362.7,
-      "betaMs": 342.8,
-      "ratio": 0.943,
+      "rootMs": 404.8,
+      "betaMs": 371.3,
+      "ratio": 0.924,
       "tsNorm": 1,
-      "normRatio": 0.943,
+      "normRatio": 0.924,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -477,47 +477,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 362.7,
-          "betaMs": 366.4,
-          "ratio": 1.01
+          "rootMs": 439.5,
+          "betaMs": 371.3,
+          "ratio": 0.845
         },
         {
           "order": "beta→root",
-          "rootMs": 333.5,
-          "betaMs": 314.5,
-          "ratio": 0.943
+          "rootMs": 404.8,
+          "betaMs": 374,
+          "ratio": 0.924
         },
         {
           "order": "root→beta",
-          "rootMs": 376.8,
-          "betaMs": 346.6,
-          "ratio": 0.92
+          "rootMs": 388.8,
+          "betaMs": 414.1,
+          "ratio": 1.065
         }
       ],
       "rawRootMs": [
-        362.7,
-        331.5,
-        315.5,
-        333.5,
-        363.7,
-        376.8
+        437.3,
+        439.5,
+        404.8,
+        333.1,
+        388.8,
+        329.6
       ],
       "rawBetaMs": [
-        366.4,
-        337.2,
-        311.8,
-        314.5,
-        342.8,
-        346.6
+        371.3,
+        350.5,
+        345.9,
+        374,
+        414.1,
+        367.5
       ]
     },
     {
       "id": "chain2",
-      "rootMs": 347.8,
-      "betaMs": 348.4,
-      "ratio": 0.936,
+      "rootMs": 344,
+      "betaMs": 364.5,
+      "ratio": 1.059,
       "tsNorm": 1,
-      "normRatio": 0.936,
+      "normRatio": 1.059,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -529,47 +529,92 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 383.2,
-          "betaMs": 416.8,
-          "ratio": 1.088
+          "rootMs": 655.7,
+          "betaMs": 622.9,
+          "ratio": 0.95
         },
         {
           "order": "beta→root",
-          "rootMs": 339.7,
-          "betaMs": 318.1,
-          "ratio": 0.936
+          "rootMs": 344,
+          "betaMs": 364.5,
+          "ratio": 1.06
         },
         {
           "order": "root→beta",
-          "rootMs": 377.7,
-          "betaMs": 348.4,
-          "ratio": 0.922
+          "rootMs": 326.9,
+          "betaMs": 346.3,
+          "ratio": 1.059
         }
       ],
       "rawRootMs": [
-        383.2,
-        347.8,
-        339.7,
-        309.4,
-        377.7,
-        313.5
+        426.7,
+        655.7,
+        341,
+        344,
+        316.6,
+        326.9
       ],
       "rawBetaMs": [
-        416.8,
-        355.3,
-        318.1,
-        304,
-        332.1,
-        348.4
-      ]
+        415.4,
+        622.9,
+        364.5,
+        335.8,
+        346.3,
+        318.8
+      ],
+      "retossed": true,
+      "firstRatio": 1.225,
+      "firstNormRatio": 1.225,
+      "firstPass": false,
+      "firstRootMs": 316.1,
+      "firstBetaMs": 387.1,
+      "firstPairs": [
+        {
+          "order": "root→beta",
+          "rootMs": 552,
+          "betaMs": 404.3,
+          "ratio": 0.732
+        },
+        {
+          "order": "beta→root",
+          "rootMs": 316.1,
+          "betaMs": 387.1,
+          "ratio": 1.225
+        },
+        {
+          "order": "root→beta",
+          "rootMs": 306.3,
+          "betaMs": 377.3,
+          "ratio": 1.232
+        }
+      ],
+      "firstRawRootMs": [
+        552,
+        397.6,
+        316.1,
+        315.2,
+        299.8,
+        306.3
+      ],
+      "firstRawBetaMs": [
+        404.3,
+        390.7,
+        387.1,
+        330.5,
+        377.3,
+        363.8
+      ],
+      "finalRatio": 1.059,
+      "finalPass": true,
+      "retossNote": "初回 FAILのため、fresh pages で1回だけ再測定し、その結果で判定を置き換えた(第160便・閾値/判定式は不変)"
     },
     {
       "id": "galaxyStd",
-      "rootMs": 1506.3,
-      "betaMs": 1534.6,
-      "ratio": 0.983,
+      "rootMs": 1764.9,
+      "betaMs": 1819.2,
+      "ratio": 1.031,
       "tsNorm": 1,
-      "normRatio": 0.983,
+      "normRatio": 1.031,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -582,46 +627,46 @@
         {
           "order": "root→beta",
           "rootMs": 1764.9,
-          "betaMs": 1528,
-          "ratio": 0.866
+          "betaMs": 1819.2,
+          "ratio": 1.031
         },
         {
           "order": "beta→root",
-          "rootMs": 1506.3,
-          "betaMs": 1563.4,
-          "ratio": 1.038
+          "rootMs": 2058.6,
+          "betaMs": 2018.6,
+          "ratio": 0.981
         },
         {
           "order": "root→beta",
-          "rootMs": 1567.5,
-          "betaMs": 1541,
-          "ratio": 0.983
+          "rootMs": 1647.9,
+          "betaMs": 2016,
+          "ratio": 1.223
         }
       ],
       "rawRootMs": [
+        1715.9,
         1764.9,
-        1461.9,
-        1439.1,
-        1506.3,
-        1503.2,
-        1567.5
+        1949.8,
+        2058.6,
+        1647.9,
+        1580.7
       ],
       "rawBetaMs": [
-        1528,
-        1434.3,
-        1563.4,
-        1534.6,
-        1541,
-        1470.9
+        1657.3,
+        1819.2,
+        2018.6,
+        1760,
+        2016,
+        1775
       ]
     },
     {
       "id": "galaxyGeo2",
-      "rootMs": 2199.6,
-      "betaMs": 2214.8,
-      "ratio": 1.013,
+      "rootMs": 3265.8,
+      "betaMs": 2799,
+      "ratio": 0.809,
       "tsNorm": 1,
-      "normRatio": 1.013,
+      "normRatio": 0.809,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -633,47 +678,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 2254.5,
-          "betaMs": 2081.3,
-          "ratio": 0.923
+          "rootMs": 2892,
+          "betaMs": 3095.5,
+          "ratio": 1.07
         },
         {
           "order": "beta→root",
-          "rootMs": 2221.6,
-          "betaMs": 2365,
-          "ratio": 1.065
+          "rootMs": 3606.1,
+          "betaMs": 2468.4,
+          "ratio": 0.685
         },
         {
           "order": "root→beta",
-          "rootMs": 2187.2,
-          "betaMs": 2214.8,
-          "ratio": 1.013
+          "rootMs": 3502.1,
+          "betaMs": 2831.7,
+          "ratio": 0.809
         }
       ],
       "rawRootMs": [
-        2199.6,
-        2254.5,
-        2221.6,
-        2159.2,
-        2126,
-        2187.2
+        2892,
+        2427.1,
+        3606.1,
+        2953.4,
+        3502.1,
+        3265.8
       ],
       "rawBetaMs": [
-        2081.3,
-        2016.5,
-        2365,
-        2229.8,
-        2130.4,
-        2214.8
+        3095.5,
+        2323.8,
+        2262.2,
+        2468.4,
+        2799,
+        2831.7
       ]
     },
     {
       "id": "chaincycle",
-      "rootMs": 361.4,
-      "betaMs": 359.7,
-      "ratio": 0.999,
+      "rootMs": 504.6,
+      "betaMs": 427.7,
+      "ratio": 1.024,
       "tsNorm": 1,
-      "normRatio": 0.999,
+      "normRatio": 1.024,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -685,47 +730,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 392.4,
-          "betaMs": 392.1,
-          "ratio": 0.999
+          "rootMs": 525.1,
+          "betaMs": 616.1,
+          "ratio": 1.173
         },
         {
           "order": "beta→root",
-          "rootMs": 471.8,
-          "betaMs": 352.4,
-          "ratio": 0.747
+          "rootMs": 361.4,
+          "betaMs": 370.1,
+          "ratio": 1.024
         },
         {
           "order": "root→beta",
-          "rootMs": 361.4,
-          "betaMs": 415.8,
-          "ratio": 1.151
+          "rootMs": 576,
+          "betaMs": 524,
+          "ratio": 0.91
         }
       ],
       "rawRootMs": [
-        343.6,
-        392.4,
-        471.8,
-        350.4,
-        360.7,
-        361.4
+        405,
+        525.1,
+        356.1,
+        361.4,
+        504.6,
+        576
       ],
       "rawBetaMs": [
-        392.1,
-        350.4,
-        352.4,
-        332.8,
-        359.7,
-        415.8
+        616.1,
+        427.7,
+        370.1,
+        361.1,
+        340.4,
+        524
       ]
     },
     {
       "id": "galaxyDB",
-      "rootMs": 1340.9,
-      "betaMs": 1238,
-      "ratio": 0.895,
+      "rootMs": 1597.7,
+      "betaMs": 1451.3,
+      "ratio": 0.977,
       "tsNorm": 1,
-      "normRatio": 0.895,
+      "normRatio": 0.977,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -737,47 +782,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 1215.7,
-          "betaMs": 1377.5,
-          "ratio": 1.133
+          "rootMs": 1597.7,
+          "betaMs": 1560.9,
+          "ratio": 0.977
         },
         {
           "order": "beta→root",
-          "rootMs": 1497,
-          "betaMs": 1211,
-          "ratio": 0.809
+          "rootMs": 1835.2,
+          "betaMs": 1685.1,
+          "ratio": 0.918
         },
         {
           "order": "root→beta",
-          "rootMs": 1383.9,
-          "betaMs": 1238,
-          "ratio": 0.895
+          "rootMs": 1479.5,
+          "betaMs": 1451.3,
+          "ratio": 0.981
         }
       ],
       "rawRootMs": [
-        1210.5,
-        1215.7,
-        1497,
-        1320.2,
-        1340.9,
-        1383.9
+        1523.9,
+        1597.7,
+        1835.2,
+        1647.1,
+        1479.5,
+        1288.1
       ],
       "rawBetaMs": [
-        1326.4,
-        1377.5,
-        1211,
-        1163,
-        1238,
-        1183.6
+        1328.1,
+        1560.9,
+        1378.2,
+        1685.1,
+        1451.3,
+        1252
       ]
     },
     {
       "id": "nebulaRotor",
-      "rootMs": 548.8,
-      "betaMs": 524.3,
-      "ratio": 0.972,
+      "rootMs": 631.6,
+      "betaMs": 585.9,
+      "ratio": 1.003,
       "tsNorm": 1,
-      "normRatio": 0.972,
+      "normRatio": 1.003,
       "genGap": false,
       "limit": 1.1,
       "frames": 480,
@@ -789,47 +834,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 589.1,
-          "betaMs": 572.8,
-          "ratio": 0.972
+          "rootMs": 631.6,
+          "betaMs": 990.4,
+          "ratio": 1.568
         },
         {
           "order": "beta→root",
-          "rootMs": 522,
-          "betaMs": 533.3,
-          "ratio": 1.022
+          "rootMs": 947,
+          "betaMs": 585.9,
+          "ratio": 0.619
         },
         {
           "order": "root→beta",
-          "rootMs": 548.8,
-          "betaMs": 524.3,
-          "ratio": 0.955
+          "rootMs": 618.5,
+          "betaMs": 620.4,
+          "ratio": 1.003
         }
       ],
       "rawRootMs": [
-        589.1,
-        568.7,
-        522,
-        520.7,
-        543.5,
-        548.8
+        577.3,
+        631.6,
+        943.5,
+        947,
+        618.5,
+        618.4
       ],
       "rawBetaMs": [
-        572.8,
-        501.2,
-        533.3,
-        495.5,
-        524.3,
-        505.4
+        990.4,
+        580.9,
+        585.9,
+        520.3,
+        620.4,
+        576.1
       ]
     },
     {
       "id": "nebulaShell",
-      "rootMs": 94.8,
-      "betaMs": 81.4,
-      "ratio": 0.977,
+      "rootMs": 82.4,
+      "betaMs": 94.1,
+      "ratio": 1.053,
       "tsNorm": 1,
-      "normRatio": 0.977,
+      "normRatio": 1.053,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -841,47 +886,92 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 119.7,
-          "betaMs": 116.9,
-          "ratio": 0.977
+          "rootMs": 94.1,
+          "betaMs": 121.3,
+          "ratio": 1.289
         },
         {
           "order": "beta→root",
-          "rootMs": 78.9,
-          "betaMs": 78.9,
-          "ratio": 1
+          "rootMs": 98,
+          "betaMs": 103.2,
+          "ratio": 1.053
         },
         {
           "order": "root→beta",
-          "rootMs": 101.6,
-          "betaMs": 81.4,
-          "ratio": 0.801
+          "rootMs": 79,
+          "betaMs": 78,
+          "ratio": 0.987
         }
       ],
       "rawRootMs": [
-        119.7,
-        94.8,
-        73.4,
-        78.9,
-        101.6,
-        77.1
+        94.1,
+        82.4,
+        98,
+        77.1,
+        79,
+        77
       ],
       "rawBetaMs": [
-        116.9,
-        107.8,
-        78.9,
+        121.3,
+        94.1,
+        103.2,
         76.3,
-        81.4,
-        77.9
-      ]
+        78,
+        75.7
+      ],
+      "retossed": true,
+      "firstRatio": 1.241,
+      "firstNormRatio": 1.241,
+      "firstPass": false,
+      "firstRootMs": 113.1,
+      "firstBetaMs": 115.6,
+      "firstPairs": [
+        {
+          "order": "root→beta",
+          "rootMs": 123.3,
+          "betaMs": 115.6,
+          "ratio": 0.938
+        },
+        {
+          "order": "beta→root",
+          "rootMs": 113.1,
+          "betaMs": 148.6,
+          "ratio": 1.314
+        },
+        {
+          "order": "root→beta",
+          "rootMs": 78.9,
+          "betaMs": 97.9,
+          "ratio": 1.241
+        }
+      ],
+      "firstRawRootMs": [
+        119.2,
+        123.3,
+        113.1,
+        103.3,
+        78.2,
+        78.9
+      ],
+      "firstRawBetaMs": [
+        115.6,
+        103.3,
+        148.2,
+        148.6,
+        97.9,
+        92.2
+      ],
+      "finalRatio": 1.053,
+      "finalPass": true,
+      "retossNote": "初回 FAILのため、fresh pages で1回だけ再測定し、その結果で判定を置き換えた(第160便・閾値/判定式は不変)"
     },
     {
       "id": "nebulaBipolar",
-      "rootMs": 49.1,
-      "betaMs": 50.5,
-      "ratio": 1.002,
+      "rootMs": 88.9,
+      "betaMs": 62.1,
+      "ratio": 0.639,
       "tsNorm": 1,
-      "normRatio": 1.002,
+      "normRatio": 0.639,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -893,47 +983,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 50.4,
-          "betaMs": 50.5,
-          "ratio": 1.002
+          "rootMs": 64.1,
+          "betaMs": 84.6,
+          "ratio": 1.32
         },
         {
           "order": "beta→root",
-          "rootMs": 47.7,
-          "betaMs": 49,
-          "ratio": 1.027
+          "rootMs": 94.9,
+          "betaMs": 48,
+          "ratio": 0.506
         },
         {
           "order": "root→beta",
-          "rootMs": 72.8,
-          "betaMs": 71.7,
-          "ratio": 0.985
+          "rootMs": 97.2,
+          "betaMs": 62.1,
+          "ratio": 0.639
         }
       ],
       "rawRootMs": [
-        50.4,
-        49.1,
-        47.5,
-        47.7,
-        48.6,
-        72.8
+        64.1,
+        58.9,
+        62.1,
+        94.9,
+        97.2,
+        88.9
       ],
       "rawBetaMs": [
-        50.5,
-        48.6,
-        49,
-        48.3,
-        71.7,
-        65.2
+        84.6,
+        80.6,
+        47.8,
+        48,
+        62.1,
+        48.8
       ]
     },
     {
       "id": "starSeed",
-      "rootMs": 349.8,
-      "betaMs": 416.1,
-      "ratio": 0.932,
+      "rootMs": 382.2,
+      "betaMs": 443.4,
+      "ratio": 0.972,
       "tsNorm": 1,
-      "normRatio": 0.932,
+      "normRatio": 0.972,
       "genGap": false,
       "limit": 1.1,
       "frames": 60000,
@@ -945,47 +1035,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 492.6,
-          "betaMs": 416.6,
-          "ratio": 0.846
+          "rootMs": 643.7,
+          "betaMs": 552.7,
+          "ratio": 0.859
         },
         {
           "order": "beta→root",
-          "rootMs": 446.5,
-          "betaMs": 416.1,
-          "ratio": 0.932
+          "rootMs": 378.1,
+          "betaMs": 578.2,
+          "ratio": 1.529
         },
         {
           "order": "root→beta",
-          "rootMs": 349.8,
-          "betaMs": 434.2,
-          "ratio": 1.241
+          "rootMs": 382.2,
+          "betaMs": 371.5,
+          "ratio": 0.972
         }
       ],
       "rawRootMs": [
-        492.6,
-        328.6,
-        446.5,
-        339.3,
-        340.4,
-        349.8
+        643.7,
+        609.3,
+        378.1,
+        371.4,
+        382.2,
+        358.3
       ],
       "rawBetaMs": [
-        416.6,
-        321.5,
-        351.6,
-        416.1,
-        434.2,
-        328.9
+        552.7,
+        443.4,
+        578.2,
+        370.9,
+        371.5,
+        355.4
       ]
     },
     {
       "id": "bhCore",
-      "rootMs": 1103.8,
-      "betaMs": 1080.9,
-      "ratio": 0.912,
+      "rootMs": 1068.1,
+      "betaMs": 1125.4,
+      "ratio": 0.976,
       "tsNorm": 1,
-      "normRatio": 0.912,
+      "normRatio": 0.976,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -997,47 +1087,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 1221.6,
-          "betaMs": 1114.3,
-          "ratio": 0.912
+          "rootMs": 1349.2,
+          "betaMs": 1317.3,
+          "ratio": 0.976
         },
         {
           "order": "beta→root",
-          "rootMs": 1103.8,
-          "betaMs": 1115.2,
-          "ratio": 1.01
+          "rootMs": 1035.5,
+          "betaMs": 1125.4,
+          "ratio": 1.087
         },
         {
           "order": "root→beta",
-          "rootMs": 1123.4,
-          "betaMs": 988.7,
-          "ratio": 0.88
+          "rootMs": 1242.1,
+          "betaMs": 1117.5,
+          "ratio": 0.9
         }
       ],
       "rawRootMs": [
-        1027.9,
-        1221.6,
-        1096.3,
-        1103.8,
-        1040.2,
-        1123.4
+        1349.2,
+        1068.1,
+        1005,
+        1035.5,
+        1242.1,
+        987.3
       ],
       "rawBetaMs": [
-        1114.3,
-        1080.9,
-        1059.1,
-        1115.2,
-        988.7,
-        982.4
+        1317.3,
+        1155.5,
+        1125.4,
+        1109.3,
+        1117.5,
+        1100.3
       ]
     },
     {
       "id": "frictionHeat",
-      "rootMs": 1831.7,
-      "betaMs": 1775.9,
-      "ratio": 0.958,
+      "rootMs": 1641.3,
+      "betaMs": 1723.4,
+      "ratio": 1.026,
       "tsNorm": 1,
-      "normRatio": 0.958,
+      "normRatio": 1.026,
       "genGap": false,
       "limit": 1.1,
       "frames": 480,
@@ -1049,47 +1139,47 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 1831.7,
-          "betaMs": 1829.7,
-          "ratio": 0.999
+          "rootMs": 1775.9,
+          "betaMs": 1723.4,
+          "ratio": 0.97
         },
         {
           "order": "beta→root",
-          "rootMs": 1788.1,
-          "betaMs": 1713.1,
-          "ratio": 0.958
+          "rootMs": 1734.4,
+          "betaMs": 1778.9,
+          "ratio": 1.026
         },
         {
           "order": "root→beta",
-          "rootMs": 2034.7,
-          "betaMs": 1937.9,
-          "ratio": 0.952
+          "rootMs": 1632.9,
+          "betaMs": 1736.9,
+          "ratio": 1.064
         }
       ],
       "rawRootMs": [
-        1616.5,
-        1831.7,
-        1788.1,
-        1543.4,
-        2034.7,
-        1841.6
+        1611.6,
+        1775.9,
+        1641.3,
+        1734.4,
+        1632.9,
+        1620.9
       ],
       "rawBetaMs": [
-        1775.9,
-        1829.7,
-        1713.1,
-        1639.8,
-        1937.9,
-        1660.4
+        1549.1,
+        1723.4,
+        1693,
+        1778.9,
+        1695.2,
+        1736.9
       ]
     },
     {
       "id": "cooling",
-      "rootMs": 625.3,
-      "betaMs": 653.6,
-      "ratio": 0.965,
+      "rootMs": 576.1,
+      "betaMs": 570.6,
+      "ratio": 1.012,
       "tsNorm": 1,
-      "normRatio": 0.965,
+      "normRatio": 1.012,
       "genGap": false,
       "limit": 1.1,
       "frames": 60,
@@ -1101,74 +1191,119 @@
       "pairs": [
         {
           "order": "root→beta",
-          "rootMs": 677.2,
-          "betaMs": 653.6,
-          "ratio": 0.965
+          "rootMs": 634.6,
+          "betaMs": 709.3,
+          "ratio": 1.118
         },
         {
           "order": "beta→root",
-          "rootMs": 738.9,
-          "betaMs": 649.6,
-          "ratio": 0.879
+          "rootMs": 576.1,
+          "betaMs": 582.8,
+          "ratio": 1.012
         },
         {
           "order": "root→beta",
-          "rootMs": 625.3,
-          "betaMs": 685.2,
-          "ratio": 1.096
+          "rootMs": 608.9,
+          "betaMs": 541.3,
+          "ratio": 0.889
         }
       ],
       "rawRootMs": [
-        600.6,
-        677.2,
-        738.9,
-        607.5,
-        613.5,
-        625.3
+        634.6,
+        568,
+        534.7,
+        576.1,
+        608.9,
+        540.9
       ],
       "rawBetaMs": [
-        617.6,
-        653.6,
-        620.6,
-        649.6,
-        685.2,
-        655.5
-      ]
+        570.6,
+        709.3,
+        582.8,
+        555.7,
+        541.3,
+        536.1
+      ],
+      "retossed": true,
+      "firstRatio": 1.132,
+      "firstNormRatio": 1.132,
+      "firstPass": false,
+      "firstRootMs": 567.1,
+      "firstBetaMs": 652.4,
+      "firstPairs": [
+        {
+          "order": "root→beta",
+          "rootMs": 604,
+          "betaMs": 683.7,
+          "ratio": 1.132
+        },
+        {
+          "order": "beta→root",
+          "rootMs": 554.1,
+          "betaMs": 601.6,
+          "ratio": 1.086
+        },
+        {
+          "order": "root→beta",
+          "rootMs": 567.1,
+          "betaMs": 652.4,
+          "ratio": 1.15
+        }
+      ],
+      "firstRawRootMs": [
+        570.3,
+        604,
+        551.8,
+        554.1,
+        565.1,
+        567.1
+      ],
+      "firstRawBetaMs": [
+        683.7,
+        661.3,
+        601.6,
+        580.5,
+        625.6,
+        652.4
+      ],
+      "finalRatio": 1.012,
+      "finalPass": true,
+      "retossNote": "初回 FAILのため、fresh pages で1回だけ再測定し、その結果で判定を置き換えた(第160便・閾値/判定式は不変)"
     }
   ],
   "informational": [],
   "geo2": {
     "gate": {
       "id": "geo2-overhead",
-      "ratio": 1.285,
+      "ratio": 1.319,
       "limit": 1.65,
       "pairs": [
         {
           "order": "std→geo2",
-          "stdMs": 1754,
-          "geo2Ms": 2838.7,
+          "stdMs": 1773.2,
+          "geo2Ms": 2338.3,
           "spfStd": 6,
           "spfGeo2": 6,
-          "rawRatio": 1.618,
-          "ratio": 1.618
+          "rawRatio": 1.319,
+          "ratio": 1.319
         },
         {
           "order": "geo2→std",
-          "stdMs": 1831.8,
-          "geo2Ms": 2353.3,
+          "stdMs": 1591.5,
+          "geo2Ms": 2171.6,
           "spfStd": 6,
           "spfGeo2": 6,
-          "rawRatio": 1.285,
-          "ratio": 1.285
+          "rawRatio": 1.364,
+          "ratio": 1.364
         },
         {
           "order": "std→geo2",
-          "stdMs": 1874.5,
-          "geo2Ms": 2229.1,
+          "stdMs": 1728.6,
+          "geo2Ms": 2251.4,
           "spfStd": 6,
           "spfGeo2": 6,
-          "rawRatio": 1.189,
-          "ratio": 1.189
+          "rawRatio": 1.302,
+          "ratio": 1.302
         }
       ],
       "pass": true,
@@ -1177,43 +1312,71 @@
     "sweep": [
       {
         "n": 100,
-        "geo0Ms": 299.6,
-        "geo2Ms": 484.7,
-        "ratio": 1.618,
+        "geo0Ms": 242.2,
+        "geo2Ms": 373.9,
+        "ratio": 1.544,
         "nan": false
       },
       {
         "n": 200,
-        "geo0Ms": 963.4,
-        "geo2Ms": 1706.4,
-        "ratio": 1.771,
+        "geo0Ms": 924.4,
+        "geo2Ms": 1399.1,
+        "ratio": 1.514,
         "nan": false
       },
       {
         "n": 381,
-        "geo0Ms": 3939.4,
-        "geo2Ms": 5616.8,
-        "ratio": 1.426,
+        "geo0Ms": 2896.9,
+        "geo2Ms": 4789.7,
+        "ratio": 1.653,
         "nan": false
       },
       {
         "n": 600,
-        "geo0Ms": 9341.9,
-        "geo2Ms": 14472.6,
-        "ratio": 1.549,
+        "geo0Ms": 7792.2,
+        "geo2Ms": 11830,
+        "ratio": 1.518,
         "nan": false
       }
     ]
   },
-  "firstFailures": [],
+  "firstFailures": [
+    {
+      "id": "chain2",
+      "firstNormRatio": 1.225,
+      "firstPass": false,
+      "forced": false,
+      "finalRatio": 1.059,
+      "finalPass": true,
+      "frames": 60
+    },
+    {
+      "id": "nebulaShell",
+      "firstNormRatio": 1.241,
+      "firstPass": false,
+      "forced": false,
+      "finalRatio": 1.053,
+      "finalPass": true,
+      "frames": 60
+    },
+    {
+      "id": "cooling",
+      "firstNormRatio": 1.132,
+      "firstPass": false,
+      "forced": false,
+      "finalRatio": 1.012,
+      "finalPass": true,
+      "frames": 60
+    }
+  ],
   "abJit": {
     "rows": [
       {
         "id": "galaxyGeo2",
         "arm": "self-control",
-        "msPerStep": 6.889,
-        "baseRef": 6.541,
-        "ratio": 1.053,
+        "msPerStep": 5.4795,
+        "baseRef": 7.688,
+        "ratio": 0.713,
         "warn": false,
         "warnRatio": 3,
         "failed": false,
@@ -1226,27 +1389,27 @@
         "sims": 2,
         "reps": 3,
         "perAb": [
-          6.889,
-          7.0535,
-          5.4475
+          5.679,
+          4.655,
+          5.4795
         ],
         "perPlain": [
-          8.831,
-          6.397,
-          6.541
+          8.019,
+          7.688,
+          5.885
         ],
         "nan": false,
         "prev": {
-          "ratio": 0.786
+          "ratio": 1.053
         },
         "judgement": "gate"
       },
       {
         "id": "galaxyGeo2",
         "arm": "cross-html",
-        "msPerStep": 6.0215,
-        "baseRef": 5.5315,
-        "ratio": 1.089,
+        "msPerStep": 4.716,
+        "baseRef": 5.105,
+        "ratio": 0.924,
         "warn": false,
         "warnRatio": 1.5,
         "failed": false,
@@ -1260,29 +1423,29 @@
         "sims": 2,
         "reps": 3,
         "perBeta": [
-          7.651,
-          6.0215,
-          4.448
+          5.486,
+          4.5225,
+          4.716
         ],
         "perBase": [
-          8.789,
-          5.5315,
-          4.7535
+          5.8355,
+          4.77,
+          5.105
         ],
         "nan": false,
         "prev": {
-          "msPerStep": 4.3445,
-          "baseRef": 4.426,
-          "ratio": 0.982
+          "msPerStep": 6.0215,
+          "baseRef": 5.5315,
+          "ratio": 1.089
         },
         "judgement": "informational"
       },
       {
         "id": "bhCore",
         "arm": "self-control",
-        "msPerStep": 3.0165,
-        "baseRef": 4.326,
-        "ratio": 0.697,
+        "msPerStep": 2.4455,
+        "baseRef": 3.468,
+        "ratio": 0.705,
         "warn": false,
         "warnRatio": 3,
         "failed": false,
@@ -1295,27 +1458,27 @@
         "sims": 2,
         "reps": 3,
         "perAb": [
-          3.9265,
-          2.825,
-          3.0165
+          2.4455,
+          2.4055,
+          2.862
         ],
         "perPlain": [
-          4.024,
-          4.326,
-          4.445
+          3.759,
+          2.896,
+          3.468
         ],
         "nan": false,
         "prev": {
-          "ratio": 0.921
+          "ratio": 0.697
         },
         "judgement": "gate"
       },
       {
         "id": "bhCore",
         "arm": "cross-html",
-        "msPerStep": 2.6565,
-        "baseRef": 3.064,
-        "ratio": 0.867,
+        "msPerStep": 2.426,
+        "baseRef": 2.702,
+        "ratio": 0.898,
         "warn": false,
         "warnRatio": 1.5,
         "failed": false,
@@ -1329,20 +1492,20 @@
         "sims": 2,
         "reps": 3,
         "perBeta": [
-          2.6325,
-          2.6565,
-          2.7885
+          2.382,
+          2.426,
+          2.4945
         ],
         "perBase": [
-          3.774,
-          3.064,
-          2.6275
+          2.576,
+          2.702,
+          2.9535
         ],
         "nan": false,
         "prev": {
-          "msPerStep": 2.4635,
-          "baseRef": 2.4725,
-          "ratio": 0.996
+          "msPerStep": 2.6565,
+          "baseRef": 3.064,
+          "ratio": 0.867
         },
         "judgement": "informational"
       }
