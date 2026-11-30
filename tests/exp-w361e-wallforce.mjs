@@ -52,7 +52,7 @@ export async function main() {
   const St = settleRun(() => runAll(R));
   L.finish(St.value, R.rec);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, recVersion: R.rec.version, rec361cVersion: R.rec361c.version, generator: 'tests/exp-w361e-wallforce.mjs', target: TARGET, input: [IN_REC, IN_REC361C],
-    ruling: '原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-29)・統括の検証項目 R544', decl: L.DECL, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value };
+    ruling: '原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-30)・統括の検証項目 R544', decl: L.DECL, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第361便e', target: TARGET, code: codeClosure(), inputs: [IN_REC, IN_REC361C] }), {
     harnessVersion: HARNESS_VERSION, stage: 'wallforce', engine: 'Node(html を読まない —— 純関数の lib の記録の算術と壁の押しの式)・1 プロセス', notClaim: NOT_CLAIM, recheck: St.meta });
