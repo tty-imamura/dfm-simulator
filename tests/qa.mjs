@@ -139689,6 +139689,74 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 // ==== 第362便b の塊(ここまで)====
 
+// ==== 第362便c の塊(ここから —— docs.planReplace362c の 1 ブロック。root は SKIP)====
+// ---- 第362便c(原仮定者の文(2026-11-30)・統括の検証項目 R550): **構成案の置き直し(論文 1 の ⑨・論文 3 の ⑩・論文 4 の ⑪・論文 5 の ㉕)**
+// ----   docs.planReplace362c: ① 構成案(文書の lib の checkPlan362c —— 4 つの塊が決めた論文の塊の最後の ### に在り lib の字と同じ・原仮定者の文 7 本・既存の見出しの列が基点と同じ・
+// ----     論文 4 の言い切らない字・論文 5 の対応の表が 8 行・§7〜§9 の 1 行)② PHYSICS〔第362便c〕(〔第361便h〕の後・第328便の統括の節の前・前の空行 1 つ)と AI_SPEC §442(§439 の後)が lib の字
+// ----   ③ post-merge の塊 ④ 書かない語・禁句・報の番号・コードの書式でない κ(節・項・lib)⑤ 変異の自己試験(lib の mutate362c ≥ 6 本 + 節の 1 字)
+{
+  await (async () => {   // 第310便c(heap)
+  const wDoc = path.join(ROOT, 'tests', 'lib-w362c-plandoc.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wDoc))) {
+    console.log('SKIP docs.planReplace362c(第362便c の構成案の置き直しの前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let D0 = null, err0 = null;
+  try { D0 = await import('file://' + wDoc); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  const bad = [], cases = [];
+  const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), PP = rd('docs/PAPER_PLAN.md'), PM = rd('tools/post-merge-qa.sh');
+  if (err0) bad.push('文書の lib が読めない: ' + err0);
+  else try {
+    // ① 構成案
+    const b1 = D0.checkPlan362c(PP);
+    for (const b of b1) bad.push('① ' + b);
+    cases.push(`① 構成案: 足した塊 ${Object.keys(D0.HEADS).length}・原仮定者の文 ${Object.keys(D0.QUOTES).length} 本・既存の見出し ${D0.BASE_HEADS.length} 本(基点と同じ列)・論文 5 の対応の表 ${D0.P5_TABLE.length} 行・足した行 ${D0.ADD_LINES.length}`);
+    // ② PHYSICS の節・AI_SPEC の項
+    const i0 = PH.indexOf('\n〔第362便c — '), i7 = PH.indexOf('\n## 7. 論文'), iH = PH.indexOf('\n〔第361便h — '), iu = PH.indexOf('\n〔第328便 — 統括');
+    const sec = i0 >= 0 ? secUntilNext329c(PH, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n〔第\d+便 — |\n## /).replace(/^\n/, '') : '';
+    if (!(i0 >= 0 && (i7 < 0 || i0 < i7) && iH >= 0 && iH < i0 && iu > i0 && PH.slice(0, i0 + 1).endsWith('\n\n') && !PH.slice(0, i0 + 1).endsWith('\n\n\n')))
+      bad.push('② PHYSICS〔第362便c〕が無いか〔第361便h〕の節の前か第328便の統括の節・「## 7.」の後ろか、前の空行が 1 つでない');
+    const full = D0.sectionOf(), ai = D0.aiItem();
+    if (sec.replace(/\n+$/, '') !== full) bad.push('② PHYSICS〔第362便c〕が文書の lib の節の全文(sectionOf)と逐語で同じでない');
+    const a2 = AS.indexOf('\n## 442. 第362便c'), aiSec = a2 >= 0 ? secUntilNext329c(AS, a2, '\n## ').replace(/^\n/, '').replace(/\n+$/, '') : '';
+    if (!(a2 >= 0 && aiSec === ai && AS.indexOf('\n## 439. 第361便h') >= 0 && AS.indexOf('\n## 439. 第361便h') < a2)) bad.push('② AI_SPEC §442(§439 の後)が文書の lib の字(aiItem)と同じでない');
+    for (const w of ['R550', 'tests/lib-w362c-plandoc.mjs', 'docs.planReplace362c', '原仮定者の文(2026-11-30)', '論文 1 の ⑨', '論文 3 の ⑩', '論文 4 の ⑪', '論文 5 の ㉕', '既存の行は変えていない', '原稿は変えていない', '棒渦巻銀河は扱わない', '仄めかす', 'これから伺う所', '主の候補は替えない。改めて検討する'])
+      if (sec.indexOf(w) < 0) bad.push('② PHYSICS〔第362便c〕に「' + w + '」が無い');
+    cases.push(`② PHYSICS〔第362便c〕(${full.split('\n').length} 行)・AI_SPEC §442 が文書の lib の字・必須の語`);
+    // ③ post-merge
+    if (!(PM.indexOf('# ==== 第362便c の塊(ここから)====') > PM.indexOf('# ==== 第361便h の塊(ここまで)====') && PM.indexOf('# ==== 第361便h の塊(ここまで)====') >= 0 && /DEFAULT_WAVE_IDS docs\.planReplace362c/.test(PM))) bad.push('③ post-merge に第362便c の塊(第361便h の塊の後)');
+    cases.push('③ post-merge の塊');
+    // ④ 書かない語・禁句・来歴の字・κ(節・項・lib)
+    const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
+    const W362c = ['たっ合', 'たっま決', 'たけ導', 'たきで明説', 'ためか確', 'たし認確', 'たし示', 'たし現再'].map(rvC);
+    const NGC = [cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb]), cpC([0x96fb, 0x8377]), cpC([0x30af, 0x30fc, 0x30ed, 0x30f3]), cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x53f0, 0x5e33]), cpC([0x4e0b, 0x898b])]
+      .concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA'].map(rvC));   // 禁句(文字で持たない)
+    const stripQ = (t) => String(t || '').replace(/「[^」]*」/g, '');
+    const texts = [['PHYSICS〔第362便c〕', sec], ['AI_SPEC §442', aiSec], ['文書の lib', rd('tests/lib-w362c-plandoc.mjs')]];
+    for (const [nm, tx] of texts) {
+      for (const w of NGC) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に禁句(' + w.length + ' 字)');
+      if (nm !== '文書の lib') for (const w of W362c) if (stripQ(tx).indexOf(w) >= 0) bad.push('④ ' + nm + ' に言い切りの語(' + w.length + ' 字)');
+      if (nm !== '文書の lib') for (const re of D0.NOT_DARK_362C) if (re.test(stripQ(tx))) bad.push('④ ' + nm + ' に言い切りの字 ' + re.source);
+      if (/第\d+報|\bAN\d+|dfm-simulator-private|roadmap_handoff|DECISIONS_OPEN/.test(tx)) bad.push('④ ' + nm + ' に報の番号・回答の番号か private の字');
+      if (nm !== '文書の lib' && /(^|[^_A-Za-z`])κ/.test(tx.replace(/`[^`\n]*`/g, ''))) bad.push('④ ' + nm + ' にコードの書式でない κ');
+    }
+    cases.push('④ 書かない語・禁句・報の番号・回答の番号・private の字・コードの書式でない κ(節・項・lib)');
+    // ⑤ 変異
+    const M = D0.mutate362c(PP);
+    for (const b of M.bad) bad.push('⑤ ' + b);
+    if (M.n < 6) bad.push('⑤ 変異が 6 本未満');
+    { const s3 = sec.replace('論文 3 の ⑩', '論文 3 の ⑪');
+      if (s3 === sec || s3.replace(/\n+$/, '') === full) bad.push('⑤ 変異(節の 1 字)で落ちない'); }
+    cases.push(`⑤ 変異 ${M.n + 1}(lib ${M.n}: ${M.cases.filter((c) => c.endsWith('落ちる')).length} 本が落ちる・節の 1 字)`);
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.planReplace362c', bad.length === 0,
+    `**構成案の置き直し(論文 1 の ⑨ 版と日付・論文 3 の ⑩ 恒星の連星は論文 4・論文 4 の ⑪ 目標と見る数と扱う物・論文 5 の ㉕ 章立ての対応)と PHYSICS〔第362便c〕・AI_SPEC §442**(第362便c・R550 —— 文書だけ・原稿は変えていない・既存の見出しと行は変えていない): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第362便c の塊(ここまで)====
+
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
 // ----   **背景軸引きずりの大きさの窓(条件の一覧・前提の組ごとの窓・重力の側の列の入力の感度・離心率のある軌道の (M) の歪みの平均 —— 仮の値の行は印つき)**
