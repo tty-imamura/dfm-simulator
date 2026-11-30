@@ -139146,8 +139146,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----   **論文 5 の気体の圧力 —— パラ水素の押しの外れ(50・80・100 K): 2 通りの読みのうち採る数と、回転の準位を持つ道のパラ–パラの組だけで数えた数との差(見る所 —— 線は引かない)**
 // ----   (新設 —— 器 tests/exp-w361g-parah2.mjs〔html を読まない〕・lib tests/lib-w361g-parah2.mjs(tests/lib-w361b-r96h2.mjs と探索の lib tests/lib-w358bk-rotlevel.mjs を import して口を呼ぶ)・
 // ----   文書の lib tests/lib-w361g-parah2doc.mjs・正本 tests/out/parah2-361g.json・入力のファイルは通常の水素の表の探索の走行の記録 tests/data-w361b-r96h2rec.json〔門の照らし合わせだけ〕。html・本の宣言・エンジン・受理器・既存の lib の本文は変えない)。
-// ----   behavior.parah2361g(正本と照合 —— html を読まない。新しい主の候補のパラ–パラの組の 3 温度を作り直す —— 約 15 s。零試験 3 の作り直し —— 約 2 s):
-// ----     ① 版・宣言・数の組・採る数・零試験 3 を作り直して全部真 ② 新しい主の候補のパラ–パラの組 3 温度を作り直して正本と同じ
+// ----   behavior.parah2361g(正本と照合 —— html を読まない。9 乗 + 6 乗の列のパラ–パラの組の 3 温度を作り直す —— 約 15 s。零試験 3 の作り直し —— 約 2 s):
+// ----     ① 版・宣言・数の組・採る数・零試験 3 を作り直して全部真 ② 9 乗 + 6 乗の列のパラ–パラの組 3 温度を作り直して正本と同じ
 // ----     ③ QA の中で別に書いた式: 差 = 数えた数 − 採る数(採る数・採らない読み・並べる読みを QA で別に持つ)・記録の B-pp の行(50・100 K)と FIT の行
 // ----     ④ 表と門を正本の写しで作り直して同じ・呼ぶだけ(lib は 2 本を import・文書の lib は import しない・器は 3 本・html を読まない・lib はファイルを読まない・終了コードの行)
 {
@@ -139187,10 +139187,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (Object.keys(PG).length !== 3 || L.N_PURE !== 3) bad.push('① 零試験の数 ' + Object.keys(PG).length);
         if (!(near(PS.zRot.BROT, J.pure.scenes.zRot.BROT, 1e-12) && near(PS.zP.max + 1, J.pure.scenes.zP.max + 1, 1e-12) && js(PS.zN.per) === js(J.pure.scenes.zN.per))) bad.push('① 零試験の数が正本と違う');
         cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・零試験 ${Object.values(PG).filter(Boolean).length}/${Object.keys(PG).length}(回転の定数と準位の重み・パラ–パラの組は曲線 1 本で重み 1/16・パラ–パラの曲線 = 向きで均した形)`);
-        // ② 作り直して正本と同じ(新しい主の候補のパラ–パラの組 3 温度)
+        // ② 作り直して正本と同じ(9 乗 + 6 乗の列のパラ–パラの組 3 温度)
         const pp = L.ppB('r6nu9');
         pp.forEach((r, i) => { const c = J.pp.r6nu9[i]; if (!(r.K === c.K && near(r.B, c.B, 1e-12) && near(r.cl, c.cl, 1e-12) && near(r.tail, c.tail, 1e-12) && js(r.nb) === js(c.nb))) bad.push('② 作り直しが正本と違う ' + r.K + ' K ' + r.B + ' 対 ' + c.B); });
-        cases.push(`② 新しい主の候補のパラ–パラの組 ${pp.length} 温度(B・切った古典・尾・束縛の状態の数)を作り直して正本と同じ(相対 1e-12)`);
+        cases.push(`② 9 乗 + 6 乗の列のパラ–パラの組 ${pp.length} 温度(B・切った古典・尾・束縛の状態の数)を作り直して正本と同じ(相対 1e-12)`);
         // ③ QA の中で別に書いた式
         const take = { 50: -33.39, 80: -9.88, 100: -2.52 }, nt = { 50: -33.85, 80: -10.42 }, bs = { 50: -33.49, 80: -9.96 }, r9q = (x) => Number(x.toFixed(9));
         for (const t of J.table) { const a = J.pp.r6nu9.find((q) => q.K === t.K).B, o = J.pp.old12.find((q) => q.K === t.K).B;
@@ -139265,7 +139265,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(a0 >= 0 && ai.replace(/\n+$/, '') === D0.aiSpecBlock(J))) bad.push('② AI_SPEC §438 が文書の lib の字と同じでない');
       cases.push(`② 節の全文・表 ${Object.keys(T).length} 本・数の文 ${Object.keys(F).length} つ・表 6p が PAPER_PLAN の ㉔ に逐語・AI_SPEC §438`);
     }
-    const want = ['原仮定者の回答(2026-11-29)', 'R546', '与えられた値(文献の値・未照合)', '−33.39・−9.88 を採る', '採らない読み', '並べる読み', '線は引かない', 'パラ水素には当てていない', '別の列(混ぜない)', 'ここでも落としている', '当時の字のまま(書き換えない)',
+    const want = ['原仮定者の回答(2026-11-29)', 'R546', '与えられた値(文献の値・未照合)', '−33.39・−9.88 を採る', '採らない読み', '並べる読み', '線は引かない', 'パラ水素には当てていない', '9 乗 + 6 乗の列', '主の候補(押し返し 12 乗 + これまでの引き合い)', '原仮定者の回答(2026-11-30)', '別の列(混ぜない)', 'ここでも落としている', '当時の字のまま(書き換えない)',
       'tests/exp-w361g-parah2.mjs', 'tests/out/parah2-361g.json', 'tests/lib-w361g-parah2.mjs', 'tests/lib-w358bk-rotlevel.mjs', 'tests/data-w361b-r96h2rec.json', 'parah2-361g', '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '〔第360便a〕', '〔第361便b〕', '決断事項の候補', '推奨', '次点', '得るもの', '失うもの'];
     for (const w of want) if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第361便g〕に「' + w + '」が無い');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
@@ -139287,6 +139287,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (/第\d+報|\bAN\d+|第 ?\d+ ?ラウンド|枝 [a-z]{1,2}\b|道 [A-D](?![A-Za-z0-9])|rotlevel-358bk|hroute-358bj/.test(tx)) bad.push('④ ' + nm + ' に報の番号・回答の番号か探索の中の呼び名');
       if (/[A-Z][a-z]+(?:-[A-Z][a-z]+)? (?:ほか )?(?:19|20)\d\d|[A-Z][a-z]+ et al|表 ?[0-9](?![0-9]*[a-z])/.test(tx)) bad.push('④ ' + nm + ' に出典の名の型(著者 + 年)か表の番号の型');
     }
+    // 置き直し(原仮定者の回答(2026-11-30)「主の候補は替えない。改めて検討する」): 古い呼び名が、節・AI_SPEC・表 6p・器・lib・文書の lib に残らない(CHANGELOG の行は統括が引き直す —— ここでは見ない)
+    { const OLDN = ['補候の主のい新', '補候の主ので' + 'まれこ', 'え替の補候の主', 'え替を補候の主'].map(rvC);
+      for (const [nm, tx] of texts.filter(([nm]) => nm.indexOf('CHANGELOG') < 0)) for (const w of OLDN) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に置き直す前の呼び名(' + w.length + ' 字)'); }
     // 変異の自己試験(狙う塊を切り出してから当てる): 表の 1 字・採る数の 1 字
     { const T0 = J && D0 ? D0.tablesOf(J) : {}, k0 = 'main';
       if (T0[k0] && sec.replace(T0[k0], T0[k0].replace('| 50 |', '| 50¦')).indexOf(T0[k0]) >= 0) bad.push('④ 変異(表の 1 字)で落ちない');
