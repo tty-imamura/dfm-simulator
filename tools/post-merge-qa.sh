@@ -2114,6 +2114,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.parah2361g docs.parah2361g"
 #   (behavior.kqio361h —— 零試験と表を作り直して正本と同じ・別に書いた式 / docs.kqio361h —— 正本の門・節と構成案の塊と AI_SPEC §439 が文書の lib の字・書かない語)と、新しい段 kqio-361h
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.kqio361h docs.kqio361h"
 # ==== 第361便h の塊(ここまで)====
+# ==== 第362便c の塊(ここから)====
+# 第362便c(統括の検証項目 R550 —— html は変えない: 構成案の置き直し —— 論文 1 の ⑨・論文 3 の ⑩・論文 4 の ⑪・論文 5 の ㉕): 枝 c の新設 1 本
+#   (docs.planReplace362c —— 足した塊と原仮定者の文と既存の見出しの列・PHYSICS〔第362便c〕と AI_SPEC §442 が文書の lib の字・変異)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planReplace362c"
+# ==== 第362便c の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)

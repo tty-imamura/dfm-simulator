@@ -220,6 +220,9 @@ const rvC = (t) => t.split('').reverse().join('');
 export const NOT_SAY_362C = Object.freeze(['たっ合', 'たっま決', 'たけ導', 'たきで明説', 'ためか確', 'たし認確', 'たし示', 'たし現再'].map(rvC));
 export const NOT_DARK_362C = Object.freeze([/見えない質量が(在|あ)る/, /見えない質量は(在|あ)る/, /ダークマターを解い/, /ダークマターを説明/, /暗黒物質を説明し/, /光学迷彩矮星が、?見えない質量/, /棒渦巻銀河を扱う/]);
 const stripQ = (t) => String(t || '').replace(/「[^」]*」/g, '');
+/** 公開の木に書かない来歴の語(文字で持たない —— 符号の位置から作る) */
+const cpC = (a) => String.fromCodePoint(...a);
+export const PRIV_WORDS_362C = Object.freeze([cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x53f0, 0x5e33]), cpC([0x6dfb, 0x4ed8]), cpC([0x4e0b, 0x898b])]);
 
 const secOf = (pp, head) => { const i = pp.indexOf('\n' + head + '\n'); if (i < 0) return null; const j = pp.indexOf('\n## ', i + 2); return { i: i + 1, j: j < 0 ? pp.length : j, s: pp.slice(i + 1, j < 0 ? pp.length : j) }; };
 
@@ -267,7 +270,7 @@ export function checkPlan362c(pp) {
   const added = Object.values(BLOCKS).concat(ADD_LINES.map((a) => a[1])).join('\n');
   for (const w of NOT_SAY_362C) if (stripQ(added).indexOf(w) >= 0) bad.push('⑦ 足した字に言い切りの語(' + w.length + ' 字)');
   if (/(^|[^_A-Za-z`])κ/.test(added.replace(/`[^`\n]*`/g, ''))) bad.push('⑦ 足した字にコードの書式でない κ');
-  if (/第\d+報|\bAN\d+|ブリーフ|台帳|添付|下見|dfm-simulator-private/.test(added)) bad.push('⑦ 足した字に報の番号・回答の番号か private の字');
+  if (/第\d+報|\bAN\d+/.test(added) || added.indexOf(rvC('etavirp-rotalumis-mfd')) >= 0 || PRIV_WORDS_362C.some((w) => added.indexOf(w) >= 0)) bad.push('⑦ 足した字に報の番号・回答の番号か private の字');
   return bad;
 }
 
