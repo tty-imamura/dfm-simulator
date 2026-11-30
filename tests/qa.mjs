@@ -138258,12 +138258,12 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 // ==== 第360便e の塊(ここまで)====
 // ==== 第361便a の塊(ここから —— behavior.r96he361a・docs.r96he361a の 2 ブロック。root は SKIP)====
-// ---- 第361便a(原仮定者の回答(2026-11-29)・統括の検証項目 R540):
-// ----   **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の、ヘリウムの表(量子の効きを入れて当てた数・押しの外れ・粘性・自己拡散 × 密度 ÷ 粘性)と、冪を選ぶ規則の格子**
+// ---- 第361便a(原仮定者の回答(2026-11-30)・統括の検証項目 R540):
+// ----   **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の、ヘリウムの表(量子の効きを入れて当てた数・押しの外れ・粘性・自己拡散 × 密度 ÷ 粘性)と、冪を選ぶ規則の格子**
 // ----   (新設 —— 器 tests/exp-w361a-r96he.mjs〔html を読まない〕・lib tests/lib-w361a-r96he.mjs(探索の lib tests/lib-w358bj-hroute.mjs と〔第360便e〕の lib を import して口を呼ぶ)・
 // ----   文書の lib tests/lib-w361a-r96hedoc.mjs・正本 tests/out/r96he-361a.json・入力のファイルなし・探索の走行の記録 tests/data-w361a-r96herec.json〔器は読まない —— 文書の lib が表にするだけ〕。html・本の宣言・エンジン・受理器・既存の lib の本文は変えない)。世代切替 = beta 対象 ∧ 器・lib・文書の lib がある。
 // ----   behavior.r96he361a(正本と照合 —— html を読まない。器の全部の走り直しは約 115 s × 4 なので、QA では位相の表を作らない所〔押しの外れの展開の列 11 温度・閉じた級数・的の残りの 293.153 K〕を第338便c の recheckRun で作り直す):
-// ----     ① 版・宣言・主の数の組・零試験 5 を作り直して全部真・正本の零試験の数と同じ ② 表の一部を作り直して正本と同じ
+// ----     ① 版・宣言・9 乗 + 6 乗の列の数の組・零試験 5 を作り直して全部真・正本の零試験の数と同じ ② 表の一部を作り直して正本と同じ
 // ----     ③ QA の中で別に書いた式: 古典の B のシンプソンの積分(切らない形 —— 遠い所の尾は 1 次)・粘性の 5T/(8Ω)・ln η の直線の傾き・2 つの道の差・冪を選ぶ規則(記録の傾きから)・与えられた値との差の葉
 // ----     ④ lib の finish を正本の写しで作り直して同じ・呼ぶだけ(lib は探索の lib と〔第360便e〕の lib の 2 本を import・文書の lib は import しない・器は 3 本・html を読まない・lib は記録を読まない・終了コードの行)
 {
@@ -138271,7 +138271,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const wHarn = path.join(ROOT, 'tests', 'exp-w361a-r96he.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w361a-r96he.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w361a-r96hedoc.mjs');
   const wOut = path.join(ROOT, 'tests', 'out', 'r96he-361a.json'), wRec = path.join(ROOT, 'tests', 'data-w361a-r96herec.json');
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
-    console.log('SKIP behavior.r96he361a(第361便a の気体の圧力の新しい主の候補の段の前の世代か beta 対象でない — ' + TARGET + ')');
+    console.log('SKIP behavior.r96he361a(第361便a の気体の圧力の並べる列(9 乗 + 6 乗)の段の前の世代か beta 対象でない — ' + TARGET + ')');
     return;
   }
   const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
@@ -138298,7 +138298,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           && js(DL.eta) === js({ TK: [100, 200, 300, 400, 500], kmaxK: 500, kmaxF: 32, slopeK: [100, 200, 300, 500], rDeK: 300, rDeF: 32 }) && js(DL.rule.grid) === js([9, 10, 11, 12]) && DL.rule.given === 0.675
           && js(DL.zero) === js({ z1: 1e-12, z1b: 1e-3, z2: 1e-8, zK: 0.02, zBd: 1e-9 }) && L.MAIN.kind === 'r6' && L.MAIN.nu === 9 && L.MAIN.E === 2.6327137380826313 && L.MAIN.C === 2.3416516922346493
           && L.OLD.E === 0.6916701992148127 && L.OLD.eps === 0.18257096467770964 && L.GIVEN === HJ.R.GIVEN && js(J.main) === js(L.MAIN) && js(J.old) === js(L.OLD)))
-          bad.push('① 宣言(的・止まりの規則・温度の表・表の端・門の数・質量・主の数の組・格子・与えられた値は探索の lib のまま)');
+          bad.push('① 宣言(的・止まりの規則・温度の表・表の端・門の数・質量・9 乗 + 6 乗の列の数の組・格子・与えられた値は探索の lib のまま)');
         const PS = L.pureScenes(), PG = L.pureGates(PS);
         for (const [k, v] of Object.entries(PG)) if (v !== true) bad.push('① 零試験 ' + k);
         if (Object.keys(PG).length !== 5 || L.N_PURE !== 5) bad.push('① 零試験の数 ' + Object.keys(PG).length);
@@ -138345,14 +138345,14 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.r96he361a', bad.length === 0,
-      `**論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)のヘリウムの表の作り直しと照合**(第361便a・R540 —— html を読まない): ${cases.join(' / ')}`
+      `**論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)のヘリウムの表の作り直しと照合**(第361便a・R540 —— html を読まない): ${cases.join(' / ')}`
       + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
   }
   })();   // 第310便c(heap)
 }
 // ---- 第361便a: docs.r96he361a は別の最上位のブロック。世代切替は上と同じ
 // ----   docs.r96he361a(正本 2 本と記録 2 本): ① 門(lib の gatesOf で作り直して同じ・全部真)・版・来歴(html を読まない —— target は lib・入力のファイルなし・settleRun の meta.recheck)・宣言が lib と器と同じ・記録の行の欄
-// ----     ② 原文 3 つ(lib の頭の注に在る字)と、節の全文(文書の lib の sectionOf)が PHYSICS〔第361便a〕に逐語・⑳ の塊の全文(paperBlock —— 表 6l)が PAPER_PLAN の論文 5 に逐語
+// ----     ② 原文 4 つ(lib の頭の注に在る字)と、節の全文(文書の lib の sectionOf)が PHYSICS〔第361便a〕に逐語・⑳ の塊の全文(paperBlock —— 表 6l)が PAPER_PLAN の論文 5 に逐語
 // ----     ③ 節の位置(〔第360便e〕の節の後・第328便の統括の節の前)・必須の語・ノブの表(6 列・状態の欄が 1 語)・AI_SPEC §432・CHANGELOG(第361便a の行が在れば)・段の行・.gitignore・post-merge
 // ----     ④ 書かない語・禁句・報の番号・探索の中の呼び名・出典の名の型・言い切りの文・変異 2(狙う塊を切り出してから当てる)
 {
@@ -138360,7 +138360,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const wHarn = path.join(ROOT, 'tests', 'exp-w361a-r96he.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w361a-r96he.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w361a-r96hedoc.mjs');
   const wOut = path.join(ROOT, 'tests', 'out', 'r96he-361a.json'), wRec = path.join(ROOT, 'tests', 'data-w361a-r96herec.json'), wOut0 = path.join(ROOT, 'tests', 'out', 'softgasq-360e.json'), wRec0 = path.join(ROOT, 'tests', 'data-w360e-softgasqrec.json');
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
-    console.log('SKIP docs.r96he361a(第361便a の気体の圧力の新しい主の候補の段の前の世代か beta 対象でない — ' + TARGET + ')');
+    console.log('SKIP docs.r96he361a(第361便a の気体の圧力の並べる列(9 乗 + 6 乗)の段の前の世代か beta 対象でない — ' + TARGET + ')');
     return;
   }
   const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
@@ -138378,7 +138378,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (err0) bad.push('器/lib が読めない: ' + err0);
     else if (!J) bad.push('正本 tests/out/r96he-361a.json が読めない');
     else if (!R) bad.push('探索の走行の記録 tests/data-w361a-r96herec.json が読めない');
-    else if (!J0 || !R0) bad.push('〔第360便e〕の正本か記録が読めない(これまでの主の候補の列の出どころ)');
+    else if (!J0 || !R0) bad.push('〔第360便e〕の正本か記録が読めない(主の候補の列の出どころ)');
     else {
       const G2 = L.gatesOf(J);
       if (!(JSON.stringify(G2) === JSON.stringify(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 正本の門(作り直して同じ・全部真)');
@@ -138392,18 +138392,18 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         && R.rows.some((r) => r.set === 'zero' && r.pass === false) && R.rows.some((r) => r.set === 'zero' && r.pass === true)))
         bad.push('① 記録の行の欄(組・量・気体・冪・温度・値・幅・口の名と引数・置き方・Node の版・走らせた日・走行の前に固定したか)と、格子の 8 点の量・通らなかった零試験の回');
       cases.push(`① 正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}・target ${J.target}・記録 ${R.rows.length} 行`);
-      if (!(D0.ORIGINAL.length === 3 && D0.READINGS.length === 3 && D0.ORIGINAL_SRC.length === 3)) bad.push('② 原文の数(3)・読みの数・出どころの lib の数');
+      if (!(D0.ORIGINAL.length === 4 && D0.READINGS.length === 4 && D0.ORIGINAL_SRC.length === 4)) bad.push('② 原文の数(4)・読みの数・出どころの lib の数');
       D0.ORIGINAL.forEach(([, o], k) => { if (sec.indexOf('「' + o + '」') < 0) bad.push('② 原文が節に逐語で無い: ' + o.slice(0, 20)); if (rd(D0.ORIGINAL_SRC[k]).indexOf('「' + o + '」') < 0) bad.push('② 原文が lib の頭の注に在る字と違う: ' + o.slice(0, 20)); });
       const full = D0.sectionOf(J, R, J0, R0);
       if (sec.replace(/\n+$/, '') !== full) bad.push('② PHYSICS〔第361便a〕が文書の lib の節の全文(sectionOf)と逐語で同じでない');
       const T = D0.tablesOf(J, R, J0, R0), F = D0.factsOf(J, R, J0, R0);
       for (const [k, v] of Object.entries(T)) if (sec.indexOf(v) < 0) bad.push('② 節に表 ' + k + ' が逐語で無い');
       for (const [k, v] of Object.entries(F)) if (sec.indexOf(v) < 0) bad.push('② 節に数の文 ' + k + ' が逐語で無い');
-      if (Object.keys(T).length !== 6 || Object.keys(F).length !== 7) bad.push('② 表・数の文の数 ' + Object.keys(T).length + '・' + Object.keys(F).length);
+      if (Object.keys(T).length !== 6 || Object.keys(F).length !== 8) bad.push('② 表・数の文の数 ' + Object.keys(T).length + '・' + Object.keys(F).length);
       if (!(p6 >= 0 && p19 > p6 && p20 > p19 && p7 > p20 && s6l.replace(/\n+$/, '') === D0.paperBlock(J, R, J0, R0) && s6l.indexOf(D0.table6l(J, R, J0, R0)) >= 0 && s6l.indexOf(D0.EDGE_NOTE) >= 0 && s6l.indexOf(D0.NO_RANK) >= 0)) bad.push('② PAPER_PLAN の論文 5 の ⑳ が文書の lib の塊の全文(表 6l・端の但し書き・列をまとめない)と逐語で同じでない(⑲ の後・「## 7.」の前)');
       cases.push(`② 原文 ${D0.ORIGINAL.length} つ・節の全文・表 ${Object.keys(T).length} 本・数の文 ${Object.keys(F).length} つ・⑳ の塊(表 6l)が PAPER_PLAN に逐語`);
     }
-    const want = ['原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-28)', '原仮定者の文(2026-11-29)', '原仮定者の回答(2026-11-29)', 'R540', '押し返し 9 乗 + 引き合い 6 乗', '物理化学の側の形', '仮説に固有の所は無い', '物理化学の側の決まった補正', '気体ごとに 2 つ',
+    const want = ['原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-28)', '原仮定者の文(2026-11-29)', '原仮定者の回答(2026-11-30)', '主の候補は替えない。改めて検討する', 'R540', '押し返し 9 乗 + 引き合い 6 乗', '並べる列', '9 乗 + 6 乗の列', '主の候補(押し返し 12 乗 + これまでの引き合い', '近い行', '遠い行', '物理化学の側の形', '仮説に固有の所は無い', '物理化学の側の決まった補正', '気体ごとに 2 つ',
       'tests/exp-w361a-r96he.mjs', 'tests/out/r96he-361a.json', 'tests/lib-w361a-r96he.mjs', 'tests/lib-w358bj-hroute.mjs', 'tests/data-w361a-r96herec.json', 'r96he-361a', '〔第360便e〕',
       '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '与えられた値は、文献の値・未照合', '走行の前に固定', '格子の端', '格子の外(9 より下)は数えていない', 'どの列が良い、とは書かない', '1 つの点数を作らない', '残る所', '訳は、数えていない', '合わない所を、形の当て直しで埋めない',
       '通らなかった回', 'boundMatch2', '位相のずれの和', '箱は回さない', 'ノブの表', '何を満たすために足したか', '既定と振った範囲', '効いた量', '効かなかった量', '状態', '決断事項の候補', '推奨', '次点', '得るもの', '失うもの', '言わないこと'];
@@ -138414,8 +138414,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       && ktab.every((l) => l.split('|').length === 8 && l.indexOf('\\|') < 0) && states.every((x) => ['候補', '対照', '不用の見込み'].includes(x))))
       bad.push('③ ノブの表(6 列・縦棒の逃がしなし・状態の欄が 1 語)');
     const a0 = AS.indexOf('\n## 432. 第361便a'), ai = a0 >= 0 ? secUntilNext329c(AS, a0, '\n## ') : '', a31 = AS.indexOf('\n## 431. 第360便e');
-    if (!(a0 >= 0 && a31 >= 0 && a31 < a0 && ai.indexOf('tests/out/r96he-361a.json') >= 0 && ai.indexOf('SYSTEM_PROMPT には載せない') >= 0 && ai.indexOf('候補') >= 0 && ai.indexOf('R540') >= 0 && ai.indexOf('探索の走行の記録') >= 0 && ai.indexOf('物理化学の側の形') >= 0 && ai.indexOf('格子の端') >= 0))
-      bad.push('③ AI_SPEC §432(§431 の後・正本・SYSTEM_PROMPT・候補・R540・探索の走行の記録・物理化学の側の形・格子の端)');
+    if (!(a0 >= 0 && a31 >= 0 && a31 < a0 && ai.indexOf('tests/out/r96he-361a.json') >= 0 && ai.indexOf('SYSTEM_PROMPT には載せない') >= 0 && ai.indexOf('候補') >= 0 && ai.indexOf('R540') >= 0 && ai.indexOf('探索の走行の記録') >= 0 && ai.indexOf('物理化学の側の形') >= 0 && ai.indexOf('格子の端') >= 0 && ai.indexOf('並べる列') >= 0 && ai.indexOf('原仮定者の回答(2026-11-30)') >= 0))
+      bad.push('③ AI_SPEC §432(§431 の後・正本・SYSTEM_PROMPT・候補・R540・探索の走行の記録・物理化学の側の形・格子の端・並べる列・原仮定者の回答(2026-11-30))');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第361便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
     if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361a-r96he.mjs') >= 0 && clz.indexOf('r96he-361a') >= 0 && clz.indexOf('R540') >= 0))
@@ -138426,7 +138426,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     cases.push('③ 節の位置・必須の語 ' + want.length + '・ノブの表(6 列・状態の欄)・AI_SPEC §432(次の見出しまで)・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')・段の行・.gitignore・post-merge');
     const dropOrig = (t) => (D0 ? D0.ORIGINAL.reduce((s, [, o]) => s.split(o).join(''), t) : t);   // 原文(言葉を変えずに引く)は書かない語の照合から外す
     const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
-    const W361 = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'たし認確', 'たし致一', 'たっ乗に線の式', 'たっ乗に線', '関機久永', '則法 2 第'].map(rvC);   // 言い切りの文(「決まった補正」は、物理化学の側の補正の名 —— 照合から外す)
+    const W361 = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'たし認確', 'たし致一', 'たっ乗に線の式', 'たっ乗に線', '関機久永', '則法 2 第', '補候の主いし新', '補候の主のでまれこ', 'え替の補候の主', 'え替を補候の主'].map(rvC);   // 言い切りの文(「決まった補正」は、物理化学の側の補正の名 —— 照合から外す)
     const NGC = [cpC([0x518d, 0x73fe]), cpC([0x5408, 0x308f, 0x305b, 0x3089, 0x308c, 0x306a, 0x3044]), cpC([0x666e, 0x904d, 0x5b9a, 0x6570]), cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb]),
       cpC([0x30d5, 0x30a3, 0x30c3, 0x30c8]), cpC([0x8f03, 0x6b63]), cpC([0x5b8c, 0x5168, 0x306b, 0x4e00, 0x81f4]), cpC([0x8a18, 0x61b6]), cpC([0x96fb, 0x8377]), cpC([0x30af, 0x30fc, 0x30ed, 0x30f3]),
       cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x30e9, 0x30a6, 0x30f3, 0x30c9]), cpC([0x53f0, 0x5e33]), cpC([0x4eee, 0x8aac, 0x306e, 0x5f0f]), cpC([0x899a, 0x3048])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA', 'senoJ-dranneL', 'eiM'].map(rvC));   // 禁句(文字で持たない)
@@ -138444,7 +138444,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(T0[k0] && T0[k0].indexOf('| 5 |') >= 0 && sec.replace(T0[k0], T0[k0].replace('| 5 |', '| 5¦')).indexOf(T0[k0]) < 0)) bad.push('④ 変異(表の 1 字)で落ちない'); }
     cases.push('④ 書かない語・禁句・報の番号・探索の中の呼び名・出典の名の型・言い切りの文(節・AI_SPEC・⑳・器・lib・文書の lib・記録 —— 原文は外す)・変異 2 つ');
     add('docs.r96he361a', bad.length === 0,
-      `**PHYSICS〔第361便a〕(論文 5 の気体の圧力・新しい主の候補〔押し返し 9 乗 + 引き合い 6 乗〕のヘリウムの表 —— 冪を選ぶ規則の格子・零試験・3 つの列・残る所・決断事項の候補)と PAPER_PLAN の表 6l**(第361便a・R540): ${cases.join(' / ')}`
+      `**PHYSICS〔第361便a〕(論文 5 の気体の圧力・並べる列〔押し返し 9 乗 + 引き合い 6 乗〕のヘリウムの表 —— 冪を選ぶ規則の格子・零試験・3 つの列・残る所・決断事項の候補)と PAPER_PLAN の表 6l**(第361便a・R540): ${cases.join(' / ')}`
       + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
   }
   })();   // 第310便c(heap)

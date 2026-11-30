@@ -1,6 +1,6 @@
-// 第361便a(統括の検証項目 R540): **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の、ヘリウムの表 —— 純関数の lib**
-//   新しい主の候補: 同じ種の原子の対に u(r) = E (1/r)^9 − C (1/r)^6(切らない形)。物理化学の側の形で、形そのものに、仮説に固有の所は無い。
-//   原仮定者の回答(2026-11-29)で、確かめを 2 つ済ませた後に、気体の圧力の主の候補を「押し返し 9 乗 + 引き合い 6 乗」に替えた。
+// 第361便a(統括の検証項目 R540): **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の、ヘリウムの表 —— 純関数の lib**
+//   9 乗 + 6 乗の列: 同じ種の原子の対に u(r) = E (1/r)^9 − C (1/r)^6(切らない形)。物理化学の側の形で、形そのものに、仮説に固有の所は無い。
+//   原仮定者の回答(2026-11-30)「主の候補は替えない。改めて検討する」—— 主の候補は、押し返し 12 乗 + これまでの引き合い(〔第360便e〕)のまま。この lib の形は、並べる列。
 //   量子の効きは、物理化学の側の決まった補正(入るのは、プランクの定数と質量だけ —— 当てる数は、気体ごとに 2 つのまま)。
 //   原仮定者の文(2026-11-29)「量子の効きを、計算を合わせるのに必要な範囲で入れる」。
 //   探索の lib(tests/lib-w358bj-hroute.mjs —— その閉包の tests/lib-w358bi-r6.mjs・lib-w358bh-quantum.mjs ほか。1 字も変えない)と、
@@ -14,9 +14,9 @@
 //       B の列は、束縛の状態の項 Σ(e^{−βE_b} − 1) を足す(探索の B の列と同じ)。**束縛の状態は、探索の lib tests/lib-w358bj-hroute.mjs の boundMatch2 の口で数える**
 //       (深い状態を落とさない口 —— 偶の l 0・2・4。κ の上の端は、井戸の深さから)。探索の B の列の束縛の状態(tests/lib-w358bi-r6.mjs の boundG)と同じ数に成ることを零試験 zBd に置く。
 //   (K) 粘性: 量子の断面積(ボースの Ω⁽²²⁾・区別できる粒の Ω⁽¹¹⁾ —— R_m 4・500 K の k の上の端の表 1 枚で温度の列)。η = 5T/(8Ω⁽²²⁾)・自己拡散 × 密度 ÷ 粘性 = (3/5)Ω⁽²²⁾/Ω⁽¹¹⁾。
-// ■ 宣言(走行の前に固定 —— 見た後に替えない)は DECL。主の数の組(量子の効きを入れて当てた数・冪 9)は MAIN に定数で置く —— 器は、この数を入れたときの「的の残り」を見る(解き直さない)。
+// ■ 宣言(走行の前に固定 —— 見た後に替えない)は DECL。9 乗 + 6 乗の列の数の組(量子の効きを入れて当てた数・冪 9)は MAIN に定数で置く —— 器は、この数を入れたときの「的の残り」を見る(解き直さない)。
 //   冪を選ぶ規則(走行の前に固定): ヘリウムの粘性の温度への依り方(4 点の ln η の傾き)と、与えられた値 0.6750 の差の大きさが最も小さい冪を、格子 {9・10・11・12} から選ぶ。
-//   格子の 8 点(引き合い 2 つ × 冪 4 つ)は、探索の走行の記録(器は、主の点だけを数え直す)。
+//   格子の 8 点(引き合い 2 つ × 冪 4 つ)は、探索の走行の記録(器は、9 乗 + 6 乗の列の点だけを数え直す)。
 export const LIB_VERSION = 'w361a-r96he-lib-1';
 import * as J from './lib-w358bj-hroute.mjs';
 import * as P360 from './lib-w360e-softgasq.mjs';
@@ -24,9 +24,9 @@ const L = J.L, Q = J.Q, R = J.R, F = J.F;
 
 /** 与えられた値(文献の値・未照合 —— 出典の名は照合の後に書く。種別だけ)—— 探索の lib の GIVEN をそのまま */
 export const GIVEN = R.GIVEN;
-/** 新しい主の候補の数の組(押し返し 9 乗 + 引き合い 6 乗・量子の効きを入れて当てた数 —— 的はこれまでと同じ 2 つ) */
+/** 並べる列の数の組(押し返し 9 乗 + 引き合い 6 乗・量子の効きを入れて当てた数 —— 的はこれまでと同じ 2 つ) */
 export const MAIN = Object.freeze({ kind: 'r6', nu: 9, E: 2.6327137380826313, C: 2.3416516922346493 });
-/** これまでの主の候補(押し返し 12 乗 + これまでの引き合い・量子の効きを入れて当てた数 —— 〔第360便e〕の数の組。零試験 z1 の入力) */
+/** 主の候補(押し返し 12 乗 + これまでの引き合い・量子の効きを入れて当てた数 —— 〔第360便e〕の数の組。零試験 z1 の入力) */
 export const OLD = Object.freeze({ kind: 'old', nu: 12, E: P360.MAIN_Q.M.E, eps: P360.MAIN_Q.M.eps });
 const fz = (a) => Object.freeze(a.slice());
 /** 宣言 */
@@ -45,7 +45,7 @@ export const DECL = Object.freeze({
   rule: Object.freeze({ what: 'ヘリウムの粘性の温度への依り方(4 点 100・200・300・500 K の ln η の傾き)と与えられた値の差の大きさが最も小さい冪', grid: fz([9, 10, 11, 12]), given: 0.675 }),
   zero: Object.freeze({ z1: 1e-12, z1b: 1e-3, z2: 1e-8, zK: 0.02, zBd: 1e-9 }),
   z1note: 'これまでの形を、この lib の口に渡したときの数を、〔第360便e〕の lib の口の数と比べる(展開の列・位相の表・位相のずれの和〔束縛の項なし〕・量子の断面積は相対 1e-12。束縛の状態の項を足した B は、数え方が違う〔この lib は boundMatch2・〔第360便e〕は探索の lib の boundStates〕ので、差の大きさ 1e-3 cm³/mol の門)',
-  reduced: '主の点(冪 9・6 乗)だけを数え直す: B は 11 温度(偶の l の表 2 枚 —— 23.2 K〔的の残りと共有〕と 500 K の k の上の端。探索の 50 K の行は数えない)・的の残り 2 つ・粘性 5 温度(偶の l の表は 500 K の端・奇の l の表は 300 K の端 —— R_m 4。自己拡散 × 密度 ÷ 粘性は 300 K だけ)。当ては解き直さない。格子の 7 点(冪 10・11・12 と、これまでの引き合いの側)と、当ての歩・零試験の探索の回は、探索の走行の記録',
+  reduced: '9 乗 + 6 乗の列の点(冪 9・6 乗)だけを数え直す: B は 11 温度(偶の l の表 2 枚 —— 23.2 K〔的の残りと共有〕と 500 K の k の上の端。探索の 50 K の行は数えない)・的の残り 2 つ・粘性 5 温度(偶の l の表は 500 K の端・奇の l の表は 300 K の端 —— R_m 4。自己拡散 × 密度 ÷ 粘性は 300 K だけ)。当ては解き直さない。格子の 7 点(冪 10・11・12 と、これまでの引き合いの側)と、当ての歩・零試験の探索の回は、探索の走行の記録',
   notCounted: fz(['箱(粒を動かす走行)', '水素と、違う種の対', '格子の外の冪(9 より下・12 より上)', '核のスピンの数え分け']),
 });
 
@@ -117,18 +117,18 @@ export function pureScenes() {
   { const A = Q.Q0 / m, tabStub = { Rr: Q.RC, A }, mine = boundEven(fo, tabStub, [0])[0], theirs = Q.boundStates(0, (r) => Q.potD(r, P12)[0] / A, Q.RC, A), T = toT(23.2), lam3 = Math.pow(2 * Math.PI * Q.Q0 / (m * T), 1.5);
     const sumB = (Es) => Es.reduce((s, E) => s + (Math.exp(-E / T) - 1), 0), dBb = Math.abs(Math.pow(2, 1.5) * lam3 * (sumB(mine.E) - sumB(theirs.E))) * v;
     z.z1b = { what: '束縛の状態の数え方の違い(これまでの形・l 0)—— B(23.2 K)の束縛の項の差の大きさ ≤ ' + Z.z1b + ' cm³/mol', mine: mine.E, theirs: theirs.E, ratio: (mine.E[0] ?? NaN) / (theirs.E[0] ?? NaN), dB23: dBb, ok: mine.n === theirs.n && dBb <= Z.z1b }; }
-  // z2 古典の B: 数の積分 + 尾 = 閉じた級数(主の数の組・5 温度 × R_m 3)
+  // z2 古典の B: 数の積分 + 尾 = 閉じた級数(9 乗 + 6 乗の列の数の組・5 温度 × R_m 3)
   { let d = 0; const fm = formOf(MAIN), rows = [];
     for (const K of [5, 23.2, 100, 293.153, 500]) { const T = toT(K), s = L.BseriesN(T, fm.E, fm.C, fm.nu).B; for (const Rm of [5, 6, 8]) { const e = L.BexpG(T, fm, m, { Rm }); d = Math.max(d, rel(e.Bc, s)); rows.push({ K, Rm, num: e.Bc * v, series: s * v }); } }
-    z.z2 = { what: '古典の B: 数の積分 + 尾(R_m 5・6・8)= 閉じた級数(主の数の組・5・23.2・100・293.153・500 K —— 相対 ≤ ' + Z.z2 + ')', max: d, rows, ok: d <= Z.z2 }; }
-  // zK 古典の極限: 区別できる粒の量子の Q⁽²⁾(ħ を 1・1/2・1/4 倍)÷ 古典の χ の積分(E 10 τ・主の数の組・R_m 5 で切った u)
+    z.z2 = { what: '古典の B: 数の積分 + 尾(R_m 5・6・8)= 閉じた級数(9 乗 + 6 乗の列の数の組・5・23.2・100・293.153・500 K —— 相対 ≤ ' + Z.z2 + ')', max: d, rows, ok: d <= Z.z2 }; }
+  // zK 古典の極限: 区別できる粒の量子の Q⁽²⁾(ħ を 1・1/2・1/4 倍)÷ 古典の χ の積分(E 10 τ・9 乗 + 6 乗の列の数の組・R_m 5 で切った u)
   { const fm = formOf(MAIN), Ek = 10, { Rr, ufun } = L.ufunOf(fm, DECL.Rm.phase), PP = { ufun, rc: Rr }, cl = Q.Qcl(Ek, PP, { bmax: Rr }), rows = [];
     for (const s of [1, 0.5, 0.25]) { const A = Q.Q0 * s * s / m, k = Math.sqrt(Ek / A), tab = Q.phaseTable(PP, m, { ks: [k], parity: 'all', s }), qd = Q.crossQ(tab.rows[0], 'boltz'); rows.push({ s, k, q2: qd.q2, q1: qd.q1, r2: qd.q2 / cl.q2 - 1, r1: qd.q1 / cl.q1 - 1 }); }
-    z.zK = { what: '古典の極限: 区別できる粒の量子の Q⁽²⁾(ħ を 1/4 に)÷ 古典の χ の積分 − 1 の大きさ ≤ ' + Z.zK + '(E 10 τ・主の数の組・R_m ' + DECL.Rm.phase + ' で切った u)', cl, rows, ok: Math.abs(rows[2].r2) <= Z.zK }; }
-  // zBd 束縛の状態: boundMatch2(この lib の口)= 探索の B の列の数え方(tests/lib-w358bi-r6.mjs の boundG)—— 主の数の組・偶の l 0・2・4
+    z.zK = { what: '古典の極限: 区別できる粒の量子の Q⁽²⁾(ħ を 1/4 に)÷ 古典の χ の積分 − 1 の大きさ ≤ ' + Z.zK + '(E 10 τ・9 乗 + 6 乗の列の数の組・R_m ' + DECL.Rm.phase + ' で切った u)', cl, rows, ok: Math.abs(rows[2].r2) <= Z.zK }; }
+  // zBd 束縛の状態: boundMatch2(この lib の口)= 探索の B の列の数え方(tests/lib-w358bi-r6.mjs の boundG)—— 9 乗 + 6 乗の列の数の組・偶の l 0・2・4
   { const fm = formOf(MAIN), tab = { Rr: DECL.Rm.phase, A: Q.Q0 / m }, a = boundEven(fm, tab), b = L.boundG(fm, tab, DECL.bound.ls.slice());
     let d = 0, same = a.length === b.length; a.forEach((x, i) => { if (x.n !== b[i].n) same = false; x.E.forEach((e, k) => { d = Math.max(d, rel(e, b[i].E[k])); }); });
-    z.zBd = { what: '束縛の状態: boundMatch2(この lib の口)= 探索の B の列の数え方(boundG)—— 主の数の組・偶の l 0・2・4(数が同じ・エネルギーが相対 ≤ ' + Z.zBd + ')', mine: a.map((x) => x.EK), theirs: b.map((x) => x.E.map((e) => e * F.UNITS.tau)), max: d, ok: same && d <= Z.zBd }; }
+    z.zBd = { what: '束縛の状態: boundMatch2(この lib の口)= 探索の B の列の数え方(boundG)—— 9 乗 + 6 乗の列の数の組・偶の l 0・2・4(数が同じ・エネルギーが相対 ≤ ' + Z.zBd + ')', mine: a.map((x) => x.EK), theirs: b.map((x) => x.E.map((e) => e * F.UNITS.tau)), max: d, ok: same && d <= Z.zBd }; }
   return z;
 }
 export function pureGates(z) { return Object.fromEntries(Object.entries(z).map(([k, x]) => [k, !!x.ok])); }

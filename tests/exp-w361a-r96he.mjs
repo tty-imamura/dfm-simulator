@@ -1,8 +1,8 @@
-// 第361便a(統括の検証項目 R540): **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の、ヘリウムの表の器**
-//   新しい主の候補(同じ種の原子の対に u(r) = E (1/r)^9 − C (1/r)^6 —— 切らない形。物理化学の側の形で、形そのものに、仮説に固有の所は無い)の、量子の効きを入れて当てた数
+// 第361便a(統括の検証項目 R540): **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の、ヘリウムの表の器**
+//   9 乗 + 6 乗の列(同じ種の原子の対に u(r) = E (1/r)^9 − C (1/r)^6 —— 切らない形。物理化学の側の形で、形そのものに、仮説に固有の所は無い)の、量子の効きを入れて当てた数
 //   (宣言の定数 —— 解き直さない)で、ヘリウムの押しの外れ(古典・展開の 1 次 + 2 次・位相のずれの和 —— 12 温度)・的の残り 2 つ・2 つの道の差・粘性(量子の断面積 —— 5 温度)・
 //   温度への依り方・自己拡散 × 密度 ÷ 粘性を数え直す(探索の lib tests/lib-w358bj-hroute.mjs の口を、tests/lib-w361a-r96he.mjs から呼ぶ —— 探索の lib は 1 字も変えない)。
-//   原仮定者の回答(2026-11-29)で、確かめを 2 つ済ませた後に、主の候補を「押し返し 9 乗 + 引き合い 6 乗」に替えた。原仮定者の文(2026-11-29)「量子の効きを、計算を合わせるのに必要な範囲で入れる」。
+//   原仮定者の回答(2026-11-30)「主の候補は替えない。改めて検討する」—— 主の候補は、押し返し 12 乗 + これまでの引き合い(〔第360便e〕)のまま。この器の形は、並べる列。原仮定者の文(2026-11-29)「量子の効きを、計算を合わせるのに必要な範囲で入れる」。
 //   零試験 5(z1 これまでの形 = 〔第360便e〕の lib の同じ入力の数・z1b 束縛の状態の数え方の違いの大きさ・z2 閉じた級数・zK 古典の極限・zBd 束縛の状態の口)と門
 //   (段 r96he-361a —— 正本 tests/out/r96he-361a.json・lib tests/lib-w361a-r96he.mjs)。
 //   **診断だけ** —— アプリ・エンジン・内蔵の本・受理器・既存の lib の本文は変えない。physics の鍵を足さない。箱(粒を動かす走行)は回さない。水素と、違う種の対は、扱わない。
@@ -37,7 +37,7 @@ export const NOT_CLAIM = Object.freeze([
 export const PLAN = Object.freeze({
   pure: '零試験 5(z1 これまでの形 = 〔第360便e〕の lib の同じ入力の数〔相対 1e-12〕・z1b 束縛の状態の数え方の違い〔B(23.2 K)で 1e-3 cm³/mol〕・z2 閉じた級数 = 数の積分〔相対 1e-8〕・zK 古典の極限〔ħ 1/4 で 2%〕・zBd boundMatch2 = 探索の B の列の数え方〔相対 1e-9〕)',
   B: 'ヘリウムの押しの外れ 12 温度(低い 7 温度は 50 K の、高い 5 温度は 500 K の k の上の端の偶の l の表)—— 古典・閉じた級数・展開 1 次 + 2 次・位相のずれの和(束縛の項を足す/足さない)',
-  fit: '的の残り 2 つ(解き直さない —— 主の数の組を入れて、293.153 K は展開 1 次 + 2 次・23.2 K は位相のずれの和〔束縛の項を足す〕)—— 門は探索の当ての止まりの規則 1e-4 cm³/mol',
+  fit: '的の残り 2 つ(解き直さない —— 9 乗 + 6 乗の列の数の組を入れて、293.153 K は展開 1 次 + 2 次・23.2 K は位相のずれの和〔束縛の項を足す〕)—— 門は探索の当ての止まりの規則 1e-4 cm³/mol',
   zHT: '2 つの道(展開 1 次 + 2 次・位相のずれの和)の差が 200〜500 K で 0.05 cm³/mol の内',
   eta: 'ヘリウムの粘性 5 温度(量子の断面積 —— 全部の l の表 1 枚・R_m 4)・4 点の ln η の傾き・自己拡散 × 密度 ÷ 粘性 300 K',
   given: '与えられた値との差(ヘリウムの B・粘性・傾き・自己拡散 × 密度 ÷ 粘性)—— 見る所(門にしない)',
@@ -62,7 +62,7 @@ export async function main() {
   const St = settleRun(() => { const R = runAll(); if (tm === null) tm = R.timing; delete R.timing; return R; });
   L.finish(St.value, St.meta.unstable);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w361a-r96he.mjs', target: TARGET,
-    ruling: '原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-28)・原仮定者の文(2026-11-29)・原仮定者の回答(2026-11-29)・統括の検証項目 R540', decl: L.DECL, main: L.MAIN, old: L.OLD, givenValues: L.GIVEN, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value, timing: tm };
+    ruling: '原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-28)・原仮定者の文(2026-11-29)・原仮定者の回答(2026-11-30)・統括の検証項目 R540', decl: L.DECL, main: L.MAIN, old: L.OLD, givenValues: L.GIVEN, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value, timing: tm };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第361便a', target: TARGET, code: codeClosure(), inputs: [] }), {
     harnessVersion: HARNESS_VERSION, stage: 'r96he', engine: 'Node(html を読まない —— 純関数の lib の 2 つの粒の式と量子の補正)・1 プロセス', notClaim: NOT_CLAIM, recheck: St.meta });
