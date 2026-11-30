@@ -16,7 +16,7 @@ import * as L from './lib-w360d-kqbody.mjs';
 import * as B from './lib-w355b-bgrange.mjs';
 import * as E from './lib-w347e-spintorque.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w360d-kqbody-2';
+export const HARNESS_VERSION = 'w360d-kqbody-1';
 export const OUT_MAIN = 'tests/out/kqbody-360d.json';
 export const TARGET = 'tests/lib-w360d-kqbody.mjs';
 export const INPUTS = Object.freeze(['tests/out/kqopen-355e.json', 'tests/out/bgrange-355b.json']);

@@ -15,7 +15,7 @@ import * as L from './lib-w361h-kqio.mjs';
 import * as K from './lib-w360d-kqbody.mjs';
 import * as E from './lib-w347e-spintorque.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w361h-kqio-2';
+export const HARNESS_VERSION = 'w361h-kqio-1';
 export const OUT_MAIN = 'tests/out/kqio-361h.json';
 export const TARGET = 'tests/lib-w361h-kqio.mjs';
 export const INPUTS = Object.freeze(['tests/out/kqbody-360d.json']);

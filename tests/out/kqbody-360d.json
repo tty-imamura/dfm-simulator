@@ -1,5 +1,5 @@
 {
- "version": "w360d-kqbody-2",
+ "version": "w360d-kqbody-1",
  "libVersion": "w360d-kqbody-lib-1",
  "generator": "tests/exp-w360d-kqbody.mjs",
  "target": "tests/lib-w360d-kqbody.mjs",
@@ -5611,40 +5611,40 @@
  "ok": true,
  "timing": {
   "input": {
-   "wallSec": 0.055
+   "wallSec": 0.075
   },
   "pure": {
-   "wallSec": 0.123
+   "wallSec": 0.158
   },
   "t1": {
-   "wallSec": 0.123
+   "wallSec": 0.158
   },
   "t2": {
-   "wallSec": 0.123
+   "wallSec": 0.158
   },
   "t3": {
-   "wallSec": 0.124
+   "wallSec": 0.16
   },
   "t4": {
-   "wallSec": 0.125
+   "wallSec": 0.161
   },
   "t5": {
-   "wallSec": 0.125
+   "wallSec": 0.161
   },
   "t6": {
-   "wallSec": 0.125
+   "wallSec": 0.162
   },
   "t7": {
-   "wallSec": 0.125
+   "wallSec": 0.162
   }
  },
- "elapsedS": 0.251,
+ "elapsedS": 0.316,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第360便d",
   "target": "tests/lib-w360d-kqbody.mjs",
   "targetSha256": "ab641c54a605086a1d592e7327df4adfb69ab8aa85ae39a2c6312f939a7f4d6c",
-  "generatedAt": "2026-11-30T14:03:44.733Z",
+  "generatedAt": "2026-11-30T14:17:23.068Z",
   "inputs": [
    {
     "file": "tests/out/kqopen-355e.json",
@@ -5663,8 +5663,8 @@
    {
     "file": "tests/exp-w360d-kqbody.mjs",
     "bytes": 19781,
-    "sha256": "aa8e16fa49de9ace40e0be40f5ea47422a7d83c9b6550595c8f0bd6d7163c41b",
-    "mtime": "2026-11-30T14:03:32.069Z"
+    "sha256": "187cdc021cb8f29acc912336275a1981de8ceba0127a86f5b63c469f927c8a66",
+    "mtime": "2026-11-30T14:17:22.578Z"
    },
    {
     "file": "tests/lib-w270b-obscsv.mjs",
@@ -6423,8 +6423,8 @@
     "mtime": "2026-11-30T14:01:33.299Z"
    }
   ],
-  "codeSha256": "93ac4ee03a20ab3b1e729a300672a7ca6326309eae6d19030a7b84cffcc68522",
-  "harnessVersion": "w360d-kqbody-2",
+  "codeSha256": "14273e102d1a8f917ab433cd3ddcfe7fa8059dbeed232cb1a841e7748ed275cc",
+  "harnessVersion": "w360d-kqbody-1",
   "stage": "kqbody",
   "engine": "Node(html を読まない —— 純関数の lib・〔第355便e〕〔第355便b〕の lib を呼ぶ)・1 プロセス",
   "notClaim": [

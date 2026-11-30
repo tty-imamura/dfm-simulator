@@ -11,10 +11,10 @@ import { NOT_SAY, NG } from './lib-w359f-docfix.mjs';
 
 export const DOC_LIB_VERSION = 'w362d-gatecover-lib-1';
 
-// ① 直した器と門(器の版の字は 1 つ上げた —— 正本の数の葉は変わらない)
+// ① 直した器と門(器の版の字は上げていない(前の便の同じ種の直しと同じ —— 門の条件を足しただけで、正本の数の葉は変わらない)—— version は、変えない版の字。器と正本の版が、この字のままであることを見る)
 export const FIXED = Object.freeze({
   'exp-w361h-kqio.mjs': Object.freeze({
-    out: 'tests/out/kqio-361h.json', lib: 'lib-w361h-kqio.mjs', versionBefore: 'w361h-kqio-1', version: 'w361h-kqio-2',
+    out: 'tests/out/kqio-361h.json', lib: 'lib-w361h-kqio.mjs', version: 'w361h-kqio-1',
     gates: Object.freeze(['pure', 't1', 't2']),
     added: Object.freeze({
       t1: ' && L.SCEN.every((s) => J.t1.filter((r) => r.scen === s).length === 1)',
@@ -26,7 +26,7 @@ export const FIXED = Object.freeze({
     }),
   }),
   'exp-w360d-kqbody.mjs': Object.freeze({
-    out: 'tests/out/kqbody-360d.json', lib: 'lib-w360d-kqbody.mjs', versionBefore: 'w360d-kqbody-1', version: 'w360d-kqbody-2',
+    out: 'tests/out/kqbody-360d.json', lib: 'lib-w360d-kqbody.mjs', version: 'w360d-kqbody-1',
     gates: Object.freeze(['pure', 't1', 't2', 't3', 't4', 't5', 't6', 't7']),
     added: Object.freeze({
       t1: ' && L.DECL.bodies.every((id) => J.t1.filter((r) => r.id === id).length === 1)',
@@ -177,19 +177,20 @@ export function checkHarnessText(T) {
     }
     if (t.split("export const HARNESS_VERSION = '" + f.version + "';").length !== 2) bad.push('① ' + h + ' の版の字の行が ' + f.version + ' でない');
   }
-  cases.push(`① 器 ${Object.keys(FIXED).length} 本の gatesOf に、足した条件 ${n}/${FIXED_GATES.length} が同じ字で 1 回ずつ・門の行に在る・版の字 ${Object.values(FIXED).map((f) => f.version).join('・')}`);
+  cases.push(`① 器 ${Object.keys(FIXED).length} 本の gatesOf に、足した条件 ${n}/${FIXED_GATES.length} が同じ字で 1 回ずつ・門の行に在る・版の字(変えない)${Object.values(FIXED).map((f) => f.version).join('・')}`);
   return { bad, cases };
 }
 
 // ④ 文書
+export const NO_BUMP = '器の版の字は上げていない(前の便の同じ種の直しと同じ —— 門の条件を足しただけで、正本の数の葉は変わらない)';
 export const SEC_HEAD = '\n〔第362便d — ';
 export const IMPACT = '公開した数への影響は無い';
 export const SURVEY_TEXT = `調べの表 ${SURVEY.length} 件`;
 export const SEC_WANT = Object.freeze(['R551', '**① 何が抜けていたか。**', '**② 直した器と門。**', '**③ 変えていないもの。**', '**④ 正本の作り直し。**', '**⑤ ほかの器の調べ。**', '**⑥ 守りの検査。**', '**⑦ 残る所。**',
   '統括の点検で見つけた(原仮定者の回答(2026-11-30)を受けて)', IMPACT, SURVEY_TEXT, '`tests/exp-w361h-kqio.mjs`', '`tests/exp-w360d-kqbody.mjs`', '`gatesOf`',
-  ...Object.values(FIXED).flatMap((f) => Object.values(f.condJa)), ...Object.values(FIXED).flatMap((f) => [f.versionBefore, f.version]),
+  ...Object.values(FIXED).flatMap((f) => Object.values(f.condJa)), NO_BUMP,
   'Node 22', '`lint.gateCover362d`', '`docs.gateCover362d`', '`tests/lib-w362d-gatecover.mjs`', '〔第361便f〕']);
-export const A443_WANT = Object.freeze(['R551', 'lint.gateCover362d', 'docs.gateCover362d', 'tests/exp-w361h-kqio.mjs', 'tests/exp-w360d-kqbody.mjs', 'gatesOf', IMPACT, SURVEY_TEXT, 'SYSTEM_PROMPT には載せない']);
+export const A443_WANT = Object.freeze(['R551', 'lint.gateCover362d', 'docs.gateCover362d', 'tests/exp-w361h-kqio.mjs', 'tests/exp-w360d-kqbody.mjs', 'gatesOf', IMPACT, SURVEY_TEXT, NO_BUMP, 'SYSTEM_PROMPT には載せない']);
 export function secOf(physics) {
   const t = String(physics || ''), i = t.indexOf(SEC_HEAD);
   if (i < 0) return '';
