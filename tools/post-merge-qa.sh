@@ -2114,6 +2114,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.parah2361g docs.parah2361g"
 #   (behavior.kqio361h —— 零試験と表を作り直して正本と同じ・別に書いた式 / docs.kqio361h —— 正本の門・節と構成案の塊と AI_SPEC §439 が文書の lib の字・書かない語)と、新しい段 kqio-361h
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.kqio361h docs.kqio361h"
 # ==== 第361便h の塊(ここまで)====
+# ==== 第362便a の塊(ここから)====
+# 第362便a(統括の検証項目 R548 —— アプリの表示だけ: 「時空」の群の計算済みの行から、筆頭の行〔実効レンズ係数 —— これまで κ_D と書いた量〕を消して 2 行): 枝 a の新設 2 本
+#   (lint.noLensRow362a —— 静的・beta と root の両方・変異の自己試験 / docs.noLensRow362a —— PHYSICS〔第362便a〕と AI_SPEC §440)と、2 行の版を見る形にした既存の ui.spacetimeDerived326c
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.noLensRow362a docs.noLensRow362a ui.spacetimeDerived326c"
+# ==== 第362便a の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
