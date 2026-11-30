@@ -85782,6 +85782,61 @@ B_HM = 2 B_混 − (B_HH + B_MM) ÷ 2(数の割合 1/2 —— 同じ種の対は
 - イオの潮の種類と周期は与えられた値(文献の値・未照合)。照合の後に、出典の名を書く。
 - 水星の k₂/Q の測った値は無い(模型の上限 < 0.003 は、並べる線のまま —— 入力にしない)。
 
+〔第362便d — 道具の直し: 表を持つ器の門 `gatesOf` が「行の数と行の形」だけを見ていて、表の行が 1 つ、別の行の写しに替わっても通る所(統括の検証項目 R551)(**道具と検査と文書だけ —— beta/index.html と root の index.html と sw.js は 1 byte も変えていない・門の名と数・閾値・正本の数の葉は変えていない**・lib `tests/lib-w362d-gatecover.mjs`(版 w362d-gatecover-lib-1))〕
+
+**① 何が抜けていたか。** 統括の点検で見つけた(原仮定者の回答(2026-11-30)を受けて)。〔第361便h〕の器 `tests/exp-w361h-kqio.mjs` の門 `gatesOf` は、表 1 では「行の数が筋書きの数と同じ・各行の形」、表 2 では「行の数が 列 × 筋書き の数と同じ・各行の形」だけを見ていた。正本 `tests/out/kqio-361h.json` を読んで、表 1 の末尾の行を先頭の行の写しに替えて門に渡すと、筋書きが 1 つ欠けても(before・io1・io2・io1alt・before)、門 3 つは全部通った。表 2 の末尾を先頭の写しに替えても(列 × 筋書きの組が 30 のうち 29 種)、同じだった。〔第360便d〕の器 `tests/exp-w360d-kqbody.mjs` の門も、同じ作り(表 1 は「行の数が 10」・表 2 は「行の数が 3 × 列の数・各行の中の行の数が 10」)。**公開した数への影響は無い**(いまの正本は、表 1 が筋書き 5 つ・表 2 が 6 列 × 5 筋書きの 30 組、〔第360便d〕の表 1 が天体 10 個・表 2 が 6 列 × 置き方 3 の 18 組で、そろっている —— 門の見る範囲の抜け)。
+
+**② 直した器と門。** 門の条件は消さずに、「決まった一覧の全部を、ちょうど 1 回ずつ持つ」条件を、`&&` で足した(行の順には依らない —— 一覧の名ごとに、その名を持つ行の数が 1)。
+- `tests/exp-w361h-kqio.mjs` の門 `t1`: 表 1 の行の筋書き(`scen`)が、`L.SCEN` の全部を、ちょうど 1 回ずつ持つ
+- `tests/exp-w361h-kqio.mjs` の門 `t2`: 表 2 の行の(列 `col`・筋書き `scen`)の組が、`L.COLS` × `L.SCEN` の全部を、ちょうど 1 回ずつ持つ
+- `tests/exp-w360d-kqbody.mjs` の門 `t1`: 表 1 の行の天体(`id`)が、`L.DECL.bodies` の全部を、ちょうど 1 回ずつ持つ
+- `tests/exp-w360d-kqbody.mjs` の門 `t2`: 表 2 の行の(列 `col`・置き方 `mode`)の組が、`L.DECL.cols` × `L.DECL.modes` の全部を、ちょうど 1 回ずつ持ち、各行の中の天体(`id`)が `L.DECL.bodies` の全部を、ちょうど 1 回ずつ持つ
+
+`tests/exp-w360d-kqbody.mjs` のほかの門(`t3`〜`t7`)は、照らす一覧が lib に無いので、足していない(`t3`・`t4`・`t6` の列の名の一覧は器の中だけ —— lib の `DECL.cols` には `I12`・`six` が無い。`t5`・`t7` は行が空でないことだけを見る門)。一覧は、この便では作っていない。器の版の字を 1 つ上げた: w361h-kqio-1 → w361h-kqio-2・w360d-kqbody-1 → w360d-kqbody-2(過去の節の字は書き換えていない)。
+
+**③ 変えていないもの。** 門の名と数(kqio 3・kqbody 8)・閾値・いまの条件(行の数・行の形 —— 足しただけ)・表の作り・lib・入力のファイル・アプリ。器の中で置き換えた行は、`gatesOf` の門の行 4 つと、版の字の行 2 つだけ。
+
+**④ 正本の作り直し。** 直した 2 本の器を、Node 22 で 1 回ずつ走らせて、正本 2 本を作り直した(どちらも 1 秒より下・終了コード 0・不安定 0・門は全部通る)。計時と来歴(`timing`・`elapsedS`・`meta`)と版の字を除いた葉は、`tests/out/kqio-361h.json` が 1324(うち数の葉 473)・`tests/out/kqbody-360d.json` が 3547(うち数の葉 1042)で、作り直しの前と後で違う葉は 0。
+
+**⑤ ほかの器の調べ。** 第359便から後の標準の形の器の門のうち、「行の数 + 行の形」だけを見て、行を名指ししていない門を数えた(直していない —— 一覧だけ)。調べの表 31 件(lib の一覧と照らせる「在る」23・一覧が一部だけ lib に在る「一部」3・一覧が lib に無い「無い」3・行に名の鍵が無い「鍵なし」2)。`tests/exp-w359e-pcols.mjs`・`tests/exp-w360b-thermorel.mjs`・`tests/exp-w361c-r96box.mjs`・`tests/exp-w361e-wallforce.mjs` の門は、器の中の照らしの真偽だけで、この形の門を持たない。
+| 器 | 門 | 見ている条件 | 行を名指しできる鍵 | lib の一覧 |
+|---|---|---|---|---|
+| `exp-w359a-gasline.mjs` | `B` | 数 = 2 ×(tbMult + TK)・各行の数が有限 | (gas・tag・倍率か温度) | 在る(DECL.tbMult・DECL.TK) |
+| `exp-w359a-gasline.mjs` | `ab` | 行 5・半分 2・各行の比が有限 | (name)・(half) | 無い |
+| `exp-w359a-gasline.mjs` | `boyle` | 行 2・各行が有限 | (gas) | 無い |
+| `exp-w359a-gasline.mjs` | `recPts` | 数 = recPts.H2 + recPts.He・各行が有限 | (gas・mult) | 在る(DECL.recPts) |
+| `exp-w359b-gasrule.mjs` | `B` | 数 = 2 ×(tbMult + TK)・各行が有限 | (gas・tag・倍率か温度) | 在る(DECL.tbMult・DECL.TK) |
+| `exp-w359b-gasrule.mjs` | `s` | 数 = sGrid + sH + 4・各行が有限 | (gas・col・s) | 一部(DECL.sGrid・DECL.sH(残りの 4 行は無い)) |
+| `exp-w359c-gyroadopt.mjs` | `rows` | 数 = 12 × reads × dests × reacts | (id・src・cand・read・dest・react) | 在る(DECL.reads・DECL.dests・DECL.reacts・DECL.bodyCombo) |
+| `exp-w359c-p3tables.mjs` | `shape` | 表 5・各表の行と列の数が上限の内 | (key) | 在る(TABLES) |
+| `exp-w359c-p3tables.mjs` | `mutate` | 数 = MUTATIONS + 2・全部が捕まる | (key・path) | 無い(器の MUTATIONS(lib ではない)) |
+| `exp-w359d-disksum.mjs` | `grid` | 数 = models ×(OLD × gammas + 16) | (model・col・gk) | 一部(DECL.models・DECL.gammas(器の OLD・16 の列は lib に無い)) |
+| `exp-w359d-disksum.mjs` | `gammaMatch` | 鍵の数 = NEWCOLS・各値が有限で正 | 物の鍵(同じ鍵は 2 つ持てない) | 在る(NEWCOLS) |
+| `exp-w360a-softgas.mjs` | `fitHe` | 数 = nuList・各行の残差 | (kind・nu) | 在る(DECL.nuList) |
+| `exp-w360a-softgas.mjs` | `fitH` | 数 = nuList・各行の残差 | (kind・nu) | 在る(DECL.nuList) |
+| `exp-w360a-softgas.mjs` | `inRange` | 数 = 2 × nuList・各行が範囲の内 | (kind・nu) | 在る(DECL.nuList) |
+| `exp-w360a-softgas.mjs` | `B` | 数 = 2 × nuList・各行の点の数 | (kind・nu) | 在る(DECL.nuList・DECL.TBM・DECL.TBH) |
+| `exp-w360a-softgas.mjs` | `BHM` | 数 = nuList × rules・各行の点の数 | (nu・rule) | 在る(DECL.nuList・DECL.rules) |
+| `exp-w360a-softgas.mjs` | `eta` | 数 = nuList・各行の点の数 | (kind・nu) | 在る(DECL.nuList・DECL.eta.TK) |
+| `exp-w360e-softgasq.mjs` | `zHT` | 数 = zHT.K・各行の差が閾の内 | (K) | 在る(DECL.zHT.K) |
+| `exp-w360e-softgasq.mjs` | `B` | 数 = TBM・各行が有限 | (K) | 在る(DECL.TBM) |
+| `exp-w360e-softgasq.mjs` | `BH` | 数 = TBH・各行が有限 | (K) | 在る(DECL.TBH) |
+| `exp-w360e-softgasq.mjs` | `BHM` | 数 = rules + 1・各行の点の数 = TBHM | (set・rule) | 一部(DECL.rules・DECL.TBHM(+1 の行は無い)) |
+| `exp-w360e-softgasq.mjs` | `eta` | 数 = eta.TK・cl の数 = eta.clK | (K) | 在る(DECL.eta.TK・DECL.eta.clK) |
+| `exp-w361a-r96he.mjs` | `fit` | 残差 2・閾の内 | 数の並び | 鍵なし |
+| `exp-w361a-r96he.mjs` | `zHT` | 数 = zHT.K・各行の差が閾の内 | (K) | 在る(DECL.zHT.K) |
+| `exp-w361a-r96he.mjs` | `B` | 数 = TBlo・TBhi・各行が有限 | (K) | 在る(DECL.TBlo・DECL.TBhi) |
+| `exp-w361a-r96he.mjs` | `eta` | 数 = eta.TK・各行が有限 | (K) | 在る(DECL.eta.TK) |
+| `exp-w361b-r96h2.mjs` | `resid` | 残差 2・閾の内 | 数の並び | 鍵なし |
+| `exp-w361b-r96h2.mjs` | `level` | 数 = TL・各行が有限・組の数 3 | (K) | 在る(DECL.TL) |
+| `exp-w361b-r96h2.mjs` | `orient` | 数 = TO・各行が有限 | (K) | 在る(DECL.TO) |
+| `exp-w361g-parah2.mjs` | `rec` | 門の行の数 = gateK × forms・各行が閾の内 | (form・K) | 在る(DECL.gateK・DECL.forms) |
+| `exp-w361g-parah2.mjs` | `table` | 数 = TK・各行が有限 | (K) | 在る(DECL.TK) |
+
+**⑥ 守りの検査。** `lint.gateCover362d`(Node だけ —— html を読まない。本体は `tests/lib-w362d-gatecover.mjs` の checkHarnessText・checkMutations —— 純関数): 直した器 2 本の `gatesOf` を import して、いまの正本で門が全部通る・表の末尾の行を先頭の行の写しに替えると、その門だけが落ちる(kqio の `t1`・`t2`、kqbody の `t1`・`t2` と `t2` の行の中の表)・行の順を逆にしても通る、を見る。足した条件は `gatesOf` の門の行に、同じ字で 1 回ずつ在る。検査そのものの変異として、足した条件を外した `gatesOf` の写しに、写しに替えた表を渡すと、通ってしまう(直しの前の形)ことを、鍵の中で見る。`docs.gateCover362d`: 本節・AI_SPEC §443・post-merge の塊・書かない語。〔第361便f〕と同じ形(器・段は新しく作らない)。
+
+**⑦ 残る所。** 調べの表の「在る」「一部」の門は、次の道具の便で、同じ形(一覧の全部を、ちょうど 1 回ずつ)を足せる見込み。重い器(箱・量子の効き —— `tests/exp-w360e-softgasq.mjs`・`tests/exp-w361a-r96he.mjs`・`tests/exp-w361b-r96h2.mjs`・`tests/exp-w361c-r96box.mjs`)は、正本の作り直しが長いので、この便では直していない。門の直しは、表の数と模型の主張を変えない。
+
 〔第328便 — 統括: 原仮定者の指示(第130報)「改めて残った決断事項をまとめる」・原仮定者の回答(2026-11-05 —— 第327便の残りの決断事項 17 項〔AN550〜AN557・AN559〜AN567〕を推奨どおり: AN553 = B・他は A)を受けた第328便の構成・統合・決断事項・次の便(統括の検証項目 R301〜R303)〕
 
 **① 第328便の構成。** 便の開始(統括)で beta の版名を v1.47-b328 に・段の見積りの秒を第327便の鎖 1・鎖 2 の実測で更新(a96bea2)。枝 a(場の API の opt-in の契約 —— 枠・定数の Ω_field の宣言・収束の印・由来・伝達の版と係数・帳簿の口座の参照と、直接の滑りの宣言の型 —— AN551・AN552・AN553)・枝 b(受け手の応答の演算と p の判定・源の自転を外部の口座に固定した比べる列・金星の熱潮汐の振幅の記録し直し・予言のやり直しの扱い・火星と地球の局所の尺度 —— AN559・AN561・AN562・AN563・AN550・AN566)・枝 c(第327便f の器の検査の範囲の直し・共鳴の口の仕事の契約 —— AN564)。**どの枝も `beta/index.html`・root の `index.html`・エンジン・内蔵の本・受理器を変えていない**(診断と契約と道具)。AN554(名指しの 6 段を条件で選ぶ)は次の便の道具の便へ。
