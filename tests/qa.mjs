@@ -138451,8 +138451,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 // ==== 第361便a の塊(ここまで)====
 // ==== 第361便c の塊(ここから —— behavior.r96box361c・docs.r96box361c の 2 ブロック。root は SKIP)====
-// ---- 第361便c(原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-29)・統括の検証項目 R542):
-// ----   **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の箱(古典の式で当てた数)と、熱力学の関係の確かめの記録(面・見込み・圧縮の箱 —— 壁の速さ 3 つ)・壁を有限の速さで動かす分の式**
+// ---- 第361便c(原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-30)・統括の検証項目 R542):
+// ----   **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱(古典の式で当てた数)と、熱力学の関係の確かめの記録(面・見込み・圧縮の箱 —— 壁の速さ 3 つ)・壁を有限の速さで動かす分の式**
 // ----   (新設 —— 器 tests/exp-w361c-r96box.mjs〔html を読まない〕・lib tests/lib-w361c-r96box.mjs(探索の lib tests/lib-w358bl-box96.mjs・tests/lib-w358bm-slow.mjs を import して口を呼ぶ)・
 // ----   文書の lib tests/lib-w361c-r96boxdoc.mjs・正本 tests/out/r96box-361c.json・入力のファイルは探索の走行の記録 tests/data-w361c-r96boxrec.json と tests/data-w360b-gasboxrec.json〔器が読む〕。html・本の宣言・エンジン・受理器・既存の lib の本文は変えない)。
 // ----   世代切替 = beta 対象 ∧ 器・lib・文書の lib が在る。
@@ -138466,7 +138466,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const wHarn = path.join(ROOT, 'tests', 'exp-w361c-r96box.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w361c-r96box.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w361c-r96boxdoc.mjs');
   const wOut = path.join(ROOT, 'tests', 'out', 'r96box-361c.json'), wRec = path.join(ROOT, 'tests', 'data-w361c-r96boxrec.json'), wRec3 = path.join(ROOT, 'tests', 'data-w360b-gasboxrec.json');
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
-    console.log('SKIP behavior.r96box361c(第361便c の新しい主の候補の箱の確かめの記録の前の世代か beta 対象でない — ' + TARGET + ')');
+    console.log('SKIP behavior.r96box361c(第361便c の並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱の確かめの記録の前の世代か beta 対象でない — ' + TARGET + ')');
     return;
   }
   const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
@@ -138535,7 +138535,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.r96box361c', bad.length === 0,
-      `**論文 5 の気体の圧力 —— 新しい主の候補の箱と、熱力学の関係の確かめの記録(古典の当て・切ることの効き・面からの見込み・壁の分の式・圧縮の箱の組ごとの数)の作り直しと照合**(第361便c・R542 —— html を読まない): ${cases.join(' / ')}`
+      `**論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱と、熱力学の関係の確かめの記録(古典の当て・切ることの効き・面からの見込み・壁の分の式・圧縮の箱の組ごとの数)の作り直しと照合**(第361便c・R542 —— html を読まない): ${cases.join(' / ')}`
       + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
   }
   })();   // 第310便c(heap)
@@ -138550,7 +138550,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const wHarn = path.join(ROOT, 'tests', 'exp-w361c-r96box.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w361c-r96box.mjs'), wDoc = path.join(ROOT, 'tests', 'lib-w361c-r96boxdoc.mjs');
   const wOut = path.join(ROOT, 'tests', 'out', 'r96box-361c.json'), wRec = path.join(ROOT, 'tests', 'data-w361c-r96boxrec.json');
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && fs.existsSync(wDoc))) {
-    console.log('SKIP docs.r96box361c(第361便c の新しい主の候補の箱の確かめの記録の前の世代か beta 対象でない — ' + TARGET + ')');
+    console.log('SKIP docs.r96box361c(第361便c の並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱の確かめの記録の前の世代か beta 対象でない — ' + TARGET + ')');
     return;
   }
   const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
@@ -138595,8 +138595,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(a0 >= 0 && a31 >= 0 && a31 < a0 && AS.indexOf(D0.aiSpecText(J)) === a0 + 1)) bad.push('② AI_SPEC §434 が文書の lib の字のまま無い(§431 の後)');
       cases.push(`② 原文 ${D0.ORIGINAL.length} つ・頭の段・表 ${Object.keys(T).length} 本・数の文 ${Object.keys(F).length} つ・ノブの表・決断事項の候補が節に逐語・表 6n が PAPER_PLAN に・§434 が AI_SPEC に逐語`);
     }
-    const want = ['原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-29)', 'R542', 'tests/exp-w361c-r96box.mjs', 'tests/out/r96box-361c.json', 'tests/lib-w361c-r96box.mjs', 'tests/lib-w358bl-box96.mjs', 'tests/lib-w358bm-slow.mjs', 'tests/data-w361c-r96boxrec.json', 'r96box-361c',
-      '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '新しい主の候補', 'これまでの主の候補', '押し返し 9 乗 + 引き合い 6 乗', '古典の式で当てた数', '切ることの効き', '見込み B', '外れの大きさ', '読み', '後から足した列', '〔第360便b〕',
+    const want = ['原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-30)', '「主の候補は替えない。改めて検討する」', '並べる列(押し返し 9 乗 + 引き合い 6 乗)', '主の候補(押し返し 12 乗 + これまでの引き合い)', 'R542', 'tests/exp-w361c-r96box.mjs', 'tests/out/r96box-361c.json', 'tests/lib-w361c-r96box.mjs', 'tests/lib-w358bl-box96.mjs', 'tests/lib-w358bm-slow.mjs', 'tests/data-w361c-r96boxrec.json', 'r96box-361c',
+      '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '9 乗 + 6 乗の列', '主の候補', '押し返し 9 乗 + 引き合い 6 乗', '古典の式で当てた数', '切ることの効き', '見込み B', '外れの大きさ', '読み', '後から足した列', '〔第360便b〕',
       '走行の前に固定した最初の線', '線を先に固定した回し直しは内', '速さに比例する分ひとつでは、読み切れていない', '格子の端', 'ノブの表', '何を満たすために足したか', '既定と振った範囲', '効いた量', '効かなかった量', '状態', '決断事項の候補', '推奨', '次点', '得るもの', '失うもの', '候補'];
     for (const w of want) if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第361便c〕に「' + w + '」が無い');
     for (const [nm, tx] of [['節', sec], ['AI_SPEC §434', ai], ['PAPER_PLAN の ㉒', s6n]]) if (!(/走行の前に固定した最初の線(?:\(壁の速さ 0\.01[^)]*\))?は外/.test(tx) && tx.indexOf('線を先に固定した回し直しは内') >= 0)) bad.push('③ ' + nm + ' に「最初の線は外」と「回し直しは内」の両方が無い');
@@ -138618,7 +138618,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const dropOrig = (t) => (D0 ? D0.ORIGINAL.reduce((s, [, o]) => s.split(o).join(''), t) : t);   // 原文(言葉を変えずに引く)は書かない語の照合から外す
     const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
     const W361 = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'たし認確', 'たし致一', 'たっ乗に線', 'たし現再', 'たし正較',
-      '則法 2 第', '則法二第', '関機久永'].map(rvC);   // 言い切りの文と、書かない句
+      '則法 2 第', '則法二第', '関機久永', '補候の主のいし新', '補候の主ののでまれこ', 'え替の補候の主', 'え替を補候の主'].map(rvC);   // 末尾の 4 つ: 呼び名を置き直す前の字(原仮定者の回答(2026-11-30))   // 言い切りの文と、書かない句
     const NGC = [cpC([0x518d, 0x73fe]), cpC([0x5408, 0x308f, 0x305b, 0x3089, 0x308c, 0x306a, 0x3044]), cpC([0x666e, 0x904d, 0x5b9a, 0x6570]), cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb]),
       cpC([0x30d5, 0x30a3, 0x30c3, 0x30c8]), cpC([0x8f03, 0x6b63]), cpC([0x5b8c, 0x5168, 0x306b, 0x4e00, 0x81f4]), cpC([0x8a18, 0x61b6]), cpC([0x96fb, 0x8377]), cpC([0x30af, 0x30fc, 0x30ed, 0x30f3]),
       cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x30e9, 0x30a6, 0x30f3, 0x30c9]), cpC([0x53f0, 0x5e33]), cpC([0x4eee, 0x8aac, 0x306e, 0x5f0f]), cpC([0x899a, 0x3048])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA'].map(rvC));   // 禁句(文字で持たない)
@@ -138635,7 +138635,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (T0 && sec.replace(T0, T0.replace('| 箱 − B |', '| 箱 − Β |')).indexOf(T0) >= 0) bad.push('④ 変異(表の 1 字)で落ちない'); }
     cases.push('④ 書かない語・禁句・報の番号・探索の中の呼び名・言い切りの文(節・AI_SPEC・㉒・器・lib・文書の lib・記録 —— 原文は外す)・変異 2 つ');
     add('docs.r96box361c', bad.length === 0,
-      `**PHYSICS〔第361便c〕(論文 5 の気体の圧力 —— 新しい主の候補の箱と、熱力学の関係の確かめの記録: 最初の線の外と、線を先に固定した回し直しの内・壁の分の式の読み・申告・決断事項の候補)と PAPER_PLAN の表 6n**(第361便c・R542): ${cases.join(' / ')}`
+      `**PHYSICS〔第361便c〕(論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱と、熱力学の関係の確かめの記録: 最初の線の外と、線を先に固定した回し直しの内・壁の分の式の読み・申告・決断事項の候補)と PAPER_PLAN の表 6n**(第361便c・R542): ${cases.join(' / ')}`
       + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
   }
   })();   // 第310便c(heap)

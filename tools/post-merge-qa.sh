@@ -2085,7 +2085,7 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96he361a docs.r96he361a"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96h2361b docs.r96h2361b"
 # ==== 第361便b の塊(ここまで)====
 # ==== 第361便c の塊(ここから)====
-# 第361便c(統括の検証項目 R542 —— html は変えない: 論文 5 の気体の圧力・新しい主の候補の箱と、熱力学の関係の確かめの記録を標準の形の器 1 本に): 枝 c の新設 2 本
+# 第361便c(統括の検証項目 R542 —— html は変えない: 論文 5 の気体の圧力・並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱と、熱力学の関係の確かめの記録を標準の形の器 1 本に): 枝 c の新設 2 本
 #   (behavior.r96box361c —— 見込みと記録の表を作り直して正本と同じ・別に書いた式 / docs.r96box361c —— 正本の門・頭の段と表が PHYSICS〔第361便c〕と PAPER_PLAN に逐語)と、新しい段 r96box-361c
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96box361c docs.r96box361c"
 # ==== 第361便c の塊(ここまで)====

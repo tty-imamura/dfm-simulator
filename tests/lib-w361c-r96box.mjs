@@ -1,4 +1,4 @@
-// 第361便c(統括の検証項目 R542): **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の箱(古典の式で当てた数)と、熱力学の関係の確かめの記録 —— 純関数**
+// 第361便c(統括の検証項目 R542): **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱(古典の式で当てた数)と、熱力学の関係の確かめの記録 —— 純関数**
 //   探索の lib(tests/lib-w358bl-box96.mjs —— 形を引数に取る箱・面・見込み・古典の当て/tests/lib-w358bm-slow.mjs —— 壁の分の式 w(u)・組の数の数え方 —— 1 字も変えない)を
 //   import して口を呼び、次を返す: (i) 古典の当て(切らない形 —— He・通常の水素)と、切ること(r_c 4 でずらす)の B への効き
 //   (ii) 面の点(探索の走行の記録 tests/data-w361c-r96boxrec.json の surf)からの、見込み A・A′・A″・B と、外れの大きさ Δ ÷ (nT₀)・1 周の ∮dQ/T の作り直し
@@ -24,7 +24,7 @@ export const r6 = (x) => (x === null || x === undefined || !Number.isFinite(x)) 
 export const ms = (v) => { const m = v.reduce((x, y) => x + y, 0) / v.length, sd = v.length > 1 ? Math.sqrt(v.reduce((x, y) => x + (y - m) ** 2, 0) / (v.length - 1)) : null; return { m, sd, se: sd == null ? null : sd / Math.sqrt(v.length), n: v.length }; };
 
 export const DECL = Object.freeze({
-  forms: Object.freeze({ P: '新しい主の候補(押し返し 9 乗 + 引き合い 6 乗 —— 古典の式で当てた数・箱は r_c 4 で切ってずらす)', Q: 'これまでの主の候補(押し返し 12 乗 + これまでの引き合い —— 並べる列)' }),
+  forms: Object.freeze({ P: '並べる列(押し返し 9 乗 + 引き合い 6 乗 —— 古典の式で当てた数・箱は r_c 4 で切ってずらす)', Q: '主の候補(押し返し 12 乗 + これまでの引き合い)' }),
   rel: 1e-9, absD: 1e-12, slopeAbs: 2e-6, lineK: 3,   // 傾きの葉は数の微分(T₀ と 1.02 T₀ の差)なので、Math の関数の最後の桁で 1e-9 を越えて動く —— 絶対 2e-6 で比べる
   nBoot: 200,
   walls: Object.freeze([0.01, 0.005, 0.0025]),
@@ -162,7 +162,7 @@ export function viscOf(rec) {
     eta2: r9(e.m), eta2Se: r9(e.se), nEta2: e.n, rhoDeta: r9(rd.m), diff: r9(b.m - e.m), z: r6((b.m - e.m) / Math.hypot(b.se, e.se)), pct: r6((b.m / e.m - 1) * 100) };
 }
 
-/* ───────── 公開の第360便b の記録との照らし(これまでの主の候補・壁 0.01 の行と見込み) ───────── */
+/* ───────── 公開の第360便b の記録との照らし(主の候補・壁 0.01 の行と見込み) ───────── */
 export function cross360b(rec, rec360) {
   const g = groupOf(rec, 'SQ-Q-v010-old'), t = rec360.rows.find((q) => q.id === 'C-force-dense-Tratio'), s = rec360.rows.find((q) => q.id === 'C-force-dense-Tstart'), P = rec360.pred.force;
   const seedsOk = JSON.stringify(t.seeds) === JSON.stringify(g.rows.map((r) => r.seed)), T1ok = g.rows.every((r, i) => r.T1 === t.perSeed[i]), Tsok = g.rows.every((r, i) => r.Ts === s.perSeed[i]);

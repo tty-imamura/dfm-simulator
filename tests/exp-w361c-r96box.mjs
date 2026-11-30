@@ -1,8 +1,8 @@
-// 第361便c(統括の検証項目 R542): **論文 5 の気体の圧力 —— 新しい主の候補(押し返し 9 乗 + 引き合い 6 乗)の箱と、熱力学の関係の確かめの記録の器**
+// 第361便c(統括の検証項目 R542): **論文 5 の気体の圧力 —— 並べる列(押し返し 9 乗 + 引き合い 6 乗)の箱と、熱力学の関係の確かめの記録の器**
 //   探索の走行の記録 tests/data-w361c-r96boxrec.json を読み、tests/lib-w361c-r96box.mjs(探索の lib tests/lib-w358bl-box96.mjs・tests/lib-w358bm-slow.mjs の口を呼ぶ)で、
 //   その場で数え直す: 古典の当て(切らない形 —— He・通常の水素)・切ることの B への効き・記録の面の点からの見込みと外れの大きさ・壁の分の式 w(u)・
 //   圧縮の箱の記録(種ごとの行)からの組ごとの数と同じ種の対の差・水素の圧縮の箱と箱の粘性の記録の平均。公開の第360便b の記録(tests/data-w360b-gasboxrec.json)の、
-//   これまでの主の候補の壁 0.01 の行と見込みが、この記録の数と同じことを見る。
+//   主の候補の壁 0.01 の行と見込みが、この記録の数と同じことを見る。
 //   **箱そのものは回さない**(1 本 240〜980 秒 —— 全部、探索の走行の記録)。**診断だけ** —— アプリ・エンジン・内蔵の本・受理器・既存の lib の本文は変えない。physics の鍵を足さない。
 //
 // Node だけ・**html を読まない**(来歴の対象は純関数 tests/lib-w361c-r96box.mjs —— 領域の宣言なし)。入力のファイルは記録 2 本。1 プロセス。
@@ -63,7 +63,7 @@ export async function main() {
   const St = settleRun(() => { const J = runAll(R, tabs); if (tm === null) tm = J.timing; delete J.timing; return J; });
   L.finish(St.value, R.rec);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, recVersion: R.rec.version, rec360Version: R.rec360.version, generator: 'tests/exp-w361c-r96box.mjs', target: TARGET, input: [IN_REC, IN_REC360],
-    ruling: '原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-29)・統括の検証項目 R542', decl: L.DECL, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value, timing: tm };
+    ruling: '原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-30)・統括の検証項目 R542', decl: L.DECL, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value, timing: tm };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第361便c', target: TARGET, code: codeClosure(), inputs: [IN_REC, IN_REC360] }), {
     harnessVersion: HARNESS_VERSION, stage: 'r96box', engine: 'Node(html を読まない —— 純関数の lib の古典の当て・面の当てと断熱の積み・記録の算術)・1 プロセス', notClaim: NOT_CLAIM, recheck: St.meta });
