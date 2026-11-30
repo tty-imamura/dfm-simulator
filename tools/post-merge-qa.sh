@@ -2080,7 +2080,7 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.softgasq360e docs.softgasq360e"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96he361a docs.r96he361a"
 # ==== 第361便a の塊(ここまで)====
 # ==== 第361便b の塊(ここから)====
-# 第361便b(統括の検証項目 R541 —— html は変えない: 論文 5 の気体の圧力・新しい主の候補〔押し返し 9 乗 + 引き合い 6 乗〕の通常の水素の表を標準の形の器 1 本に): 枝 b の新設 2 本
+# 第361便b(統括の検証項目 R541 —— html は変えない: 論文 5 の気体の圧力・並べる列〔押し返し 9 乗 + 引き合い 6 乗〕の通常の水素の表を標準の形の器 1 本に): 枝 b の新設 2 本
 #   (behavior.r96h2361b —— 零試験と表の一部を作り直して正本と同じ・別に書いた式 / docs.r96h2361b —— 正本の門・原文と節の全文が PHYSICS〔第361便b〕に・表 6m が PAPER_PLAN に逐語)と、新しい段 r96h2-361b
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96h2361b docs.r96h2361b"
 # ==== 第361便b の塊(ここまで)====
