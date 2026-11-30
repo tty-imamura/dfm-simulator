@@ -16,7 +16,7 @@ import * as L from './lib-w360d-kqbody.mjs';
 import * as B from './lib-w355b-bgrange.mjs';
 import * as E from './lib-w347e-spintorque.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w360d-kqbody-1';
+export const HARNESS_VERSION = 'w360d-kqbody-2';
 export const OUT_MAIN = 'tests/out/kqbody-360d.json';
 export const TARGET = 'tests/lib-w360d-kqbody.mjs';
 export const INPUTS = Object.freeze(['tests/out/kqopen-355e.json', 'tests/out/bgrange-355b.json']);
@@ -48,8 +48,8 @@ const at = (e) => (e ? { mode: e.mode, body: e.id } : null);
 export function gatesOf(J) {
   return {
     pure: Object.values(J.pure.gates).every(Boolean) && Object.keys(J.pure.gates).length === 5,
-    t1: J.t1.length === 10 && J.t1.every((r) => r.given.every((g) => typeof g.mark === "string")) && J.t1.every((r) => r.need.periodS > 0),
-    t2: J.t2.length === 3 * L.DECL.cols.length && J.t2.every((r) => r.rows.length === 10),
+    t1: J.t1.length === 10 && J.t1.every((r) => r.given.every((g) => typeof g.mark === "string")) && J.t1.every((r) => r.need.periodS > 0) && L.DECL.bodies.every((id) => J.t1.filter((r) => r.id === id).length === 1),
+    t2: J.t2.length === 3 * L.DECL.cols.length && J.t2.every((r) => r.rows.length === 10) && L.DECL.cols.every((c) => L.DECL.modes.every((m) => J.t2.filter((r) => r.col === c && r.mode === m).length === 1)) && J.t2.every((r) => L.DECL.bodies.every((id) => r.rows.filter((q) => q.id === id).length === 1)),
     t3: J.t3.length === 5 && J.t3.every((r) => r.known.open === (r.known.lo < (r.known.hi === null ? Infinity : r.known.hi)) && r.free.every((f) => f.aExt > 0)),
     t4: J.t4.rows.length >= 5 && near(J.t4.now.six.lo, J.pure.six.lo),
     t5: J.t5.uV > 0 && J.t5.rows.length > 0,

@@ -15,7 +15,7 @@ import * as L from './lib-w361h-kqio.mjs';
 import * as K from './lib-w360d-kqbody.mjs';
 import * as E from './lib-w347e-spintorque.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w361h-kqio-1';
+export const HARNESS_VERSION = 'w361h-kqio-2';
 export const OUT_MAIN = 'tests/out/kqio-361h.json';
 export const TARGET = 'tests/lib-w361h-kqio.mjs';
 export const INPUTS = Object.freeze(['tests/out/kqbody-360d.json']);
@@ -43,8 +43,8 @@ const at = (e) => (e ? { mode: e.mode, body: e.id } : null);
 export function gatesOf(J) {
   return {
     pure: Object.keys(J.pure.gates).length === 6 && Object.values(J.pure.gates).every(Boolean),
-    t1: J.t1.length === L.SCEN.length && J.t1.every((r) => r.io.length === 2 && r.io.every((g) => typeof g.mark === 'string' && typeof g.markAp === 'string')),
-    t2: J.t2.length === L.COLS.length * L.SCEN.length && J.t2.every((r) => r.open === (r.lo < (r.hi === null ? Infinity : r.hi)) && Array.isArray(r.changed)),
+    t1: J.t1.length === L.SCEN.length && J.t1.every((r) => r.io.length === 2 && r.io.every((g) => typeof g.mark === 'string' && typeof g.markAp === 'string')) && L.SCEN.every((s) => J.t1.filter((r) => r.scen === s).length === 1),
+    t2: J.t2.length === L.COLS.length * L.SCEN.length && J.t2.every((r) => r.open === (r.lo < (r.hi === null ? Infinity : r.hi)) && Array.isArray(r.changed)) && L.COLS.every((c) => L.SCEN.every((s) => J.t2.filter((r) => r.col === c && r.scen === s).length === 1)),
   };
 }
 export function runAll(Jk) {
