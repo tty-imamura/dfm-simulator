@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第285便b",
   "target": "beta/index.html",
-  "targetSha256": "aeeb6937dfe65b94cd67a890ad7d4acb2e608da2e506ed0d638a0f143f1f1c0a",
-  "generatedAt": "2026-11-26T22:33:55.162Z",
+  "targetSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
+  "generatedAt": "2026-11-30T17:13:23.678Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7759229,
-    "sha256": "aeeb6937dfe65b94cd67a890ad7d4acb2e608da2e506ed0d638a0f143f1f1c0a",
-    "mtime": "2026-11-26T22:21:42.486Z"
+    "bytes": 7759000,
+    "sha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
+    "mtime": "2026-11-30T16:55:47.535Z"
    },
    {
     "file": "tests/exp-w249b-calaudit.mjs",
@@ -20,9 +20,9 @@
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734314,
-    "sha256": "7ed61552f7675092d6595de5e0f9db90a75a348dae13e596cad3633606eb9528",
-    "mtime": "2026-11-26T22:29:51.430Z"
+    "bytes": 1734310,
+    "sha256": "badb8b44ea522b7cc34729b83ce9c995fae8de289a7acab3fa6dfd2b4320ccf8",
+    "mtime": "2026-11-30T17:05:57.091Z"
    }
   ],
   "code": [
@@ -177,7 +177,7 @@
    },
    "names": 1330,
    "segments": 1161,
-   "closureShare": 0.2799,
+   "closureShare": 0.28,
    "presetSelect": {
     "selector": "w329c-presetselect-1",
     "ok": true,
@@ -313,7 +313,7 @@
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "1a2e1da619a6a8e97cf1cd54da419661028b5e769c57163ca9a6e7fe411f508a",
+    "stableSha256": "90d2dd26897d8e13269e2ba49cc466179f71e2b2c336dd30cfe4b659f398a116",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -444,7 +444,7 @@
   "sha256": "91df05f2633203a71df60b6d4f11904b735c4e3e5e24055a3a4f33d64f0b0ca0",
   "note": "基点 html は git show の一時ファイル(終了後に削除)"
  },
- "nowSha256": "aeeb6937dfe65b94cd67a890ad7d4acb2e608da2e506ed0d638a0f143f1f1c0a",
+ "nowSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
  "note": "geoPN はアプリのモード番号(標準理論の 2PN・3PN ではない)。kF0 の 1PN は PPN(β=1・γ=α−½)の N 体 1PN(α=1.5 で EIH)—— DFM から導出した項ではない。S._core は 1 命令も変えていない(geoCoreDispatch が kF0 の役割に core=1 を渡し、差分 Δ を _core の前に当てる)。Σm·v は状態変数の和で、相対論的な全運動量ではない。",
  "A": {
   "cond": {
@@ -2354,13 +2354,13 @@
  ],
  "headless": {
   "now": {
-   "wallSec": 0.07,
+   "wallSec": 0.154,
    "errors": 0
   },
   "base": {
-   "wallSec": 0.093,
+   "wallSec": 0.185,
    "errors": 0
   }
  },
- "elapsedS": 237.146
+ "elapsedS": 437.74
 }
