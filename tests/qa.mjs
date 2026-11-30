@@ -138929,7 +138929,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 // ==== 第361便d の塊(ここまで)====
 // ==== 第361便e の塊(ここから —— behavior.wallforce361e・docs.wallforce361e の 2 ブロック。root は SKIP)====
-// ---- 第361便e(原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-29)・統括の検証項目 R544):
+// ---- 第361便e(原仮定者の文(2026-11-27)・原仮定者の回答(2026-11-30)・統括の検証項目 R544):
 // ----   **論文 5 の気体の圧力 —— 圧縮の箱で、動く壁が受ける力を直に数える列(記録 —— 判定に使わない)**
 // ----   (新設 —— 器 tests/exp-w361e-wallforce.mjs〔html を読まない〕・lib tests/lib-w361e-wallforce.mjs(探索の lib tests/lib-w358bn-wallforce.mjs を import して口を呼ぶ)・
 // ----   文書の lib tests/lib-w361e-wallforcedoc.mjs・正本 tests/out/wallforce-361e.json・入力のファイルは探索の走行の記録 tests/data-w361e-wallforcerec.json と tests/data-w361c-r96boxrec.json〔器が読む〕)。
@@ -139043,14 +139043,14 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     }
     const kt = sec.indexOf('| ノブの名 |'), ktab = kt >= 0 ? sec.slice(kt).split('\n\n')[0].split('\n').slice(2) : [];
     if (!(ktab.length >= 2 && ktab.every((l) => l.split('|').length === 10 && ['候補', '対照', '不用の見込み'].includes(l.split('|')[7].trim())))) bad.push('③ ノブの表(8 列・状態の欄が 1 語)');
-    for (const w of ['原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-29)', 'R544', '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '線は引かない', '判定に使わない', 'δ_fm', 'z_ア', 'z_イ', 'ω', '読めない事', '申告', '決断事項の候補', '推奨', '次点', '後から足した列'])
+    for (const w of ['原仮定者の文(2026-11-27)', '原仮定者の回答(2026-11-30)', '主の候補は替えない。改めて検討する', '9 乗 + 6 乗の列(並べる列)', '主の候補(押し返し 12 乗 + これまでの引き合い)', 'R544', '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '線は引かない', '判定に使わない', 'δ_fm', 'z_ア', 'z_イ', 'ω', '読めない事', '申告', '決断事項の候補', '推奨', '次点', '後から足した列'])
       if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第361便e〕に「' + w + '」が無い');
     if (!(/S\('wallforce-361e', 'node tests\/exp-w361e-wallforce\.mjs', \['tests\/out\/wallforce-361e\.json'\]/.test(RT) && RT.indexOf('// ==== 第361便e の塊(ここから)====') > RT.indexOf('// ==== 第361便c の塊(ここまで)====') && RT.indexOf('// ==== 第361便c の塊(ここまで)====') >= 0)) bad.push('③ 段の行 wallforce-361e(第361便c の塊の後)');
     if (!(GI.indexOf('!tests/out/wallforce-361e.json') >= 0 && GI.indexOf('# ==== 第361便e の塊(ここから)====') > GI.indexOf('# ==== 第361便c の塊(ここまで)====') && GI.indexOf('# ==== 第361便c の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第361便c の塊の後)');
     if (!(PM.indexOf('# ==== 第361便e の塊(ここから)====') > PM.indexOf('# ==== 第361便d の塊(ここまで)====') && PM.indexOf('# ==== 第361便d の塊(ここまで)====') >= 0 && /behavior\.wallforce361e docs\.wallforce361e/.test(PM))) bad.push('③ post-merge に第361便e の塊(第361便d の塊の後)');
     cases.push('③ ノブの表(8 列)・必須の語・段の行・.gitignore・post-merge');
     const rvC = (t) => t.split('').reverse().join('');
-    const NG = ['ためか確', 'たし示', 'たし明説', 'たっ合', 'たし認確', 'たし致一', 'たし現再', 'たし正較', 'たれらめか確', '則法 2 第', '関機久永', '付添', '荷電', 'ンローク', '帳台'].map(rvC);
+    const NG = ['ためか確', 'たし示', 'たし明説', 'たっ合', 'たし認確', 'たし致一', 'たし現再', 'たし正較', 'たれらめか確', '則法 2 第', '関機久永', '付添', '荷電', 'ンローク', '帳台', '補候の主のいし新', '補候の主ので.まれこ'.replace('.', ''), 'え替の補候の主', 'え替を補候の主'].map(rvC);   // 置き直しの後(原仮定者の回答(2026-11-30)): 古い呼び名も書かない語に
     const texts = [['PHYSICS〔第361便e〕', sec, true], ['文書の lib', rd('tests/lib-w361e-wallforcedoc.mjs'), true], ['記録', R ? JSON.stringify(R) : '', true], ['器', rd('tests/exp-w361e-wallforce.mjs'), false], ['lib', rd('tests/lib-w361e-wallforce.mjs'), false], ['探索の lib', rd('tests/lib-w358bn-wallforce.mjs'), false]];
     for (const [nm, tx, ng] of texts) {   // 器と lib の注は「言わないこと」の句を引くので、書かない語の照合は節・文書の lib・記録だけ
       if (ng) for (const w of NG) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に書かない語(' + w.length + ' 字)');
