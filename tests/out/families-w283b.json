@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第283便b",
   "target": "beta/index.html",
-  "targetSha256": "eb6bfd3037950fd71f5cb71d75a73f0b27c68069dbd6f89c8f8d28838f2dc3fe",
-  "generatedAt": "2026-11-30T02:01:16.279Z",
+  "targetSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
+  "generatedAt": "2026-11-30T17:27:20.249Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7759229,
-    "sha256": "eb6bfd3037950fd71f5cb71d75a73f0b27c68069dbd6f89c8f8d28838f2dc3fe",
-    "mtime": "2026-11-29T20:57:54.941Z"
+    "bytes": 7759000,
+    "sha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
+    "mtime": "2026-11-30T16:55:47.535Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1749443,
-    "sha256": "2b53cb3b46719e53dec2f7fade61bb0aa7bf07706440af978fb1d4b333d4f7a7",
-    "mtime": "2026-11-30T01:54:06.394Z"
+    "bytes": 1734310,
+    "sha256": "badb8b44ea522b7cc34729b83ce9c995fae8de289a7acab3fa6dfd2b4320ccf8",
+    "mtime": "2026-11-30T17:05:57.091Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -51,14 +51,14 @@
    {
     "file": "docs/FAMILIES.md",
     "bytes": 54378,
-    "sha256": "337cf2a7a0b6788f78acf76d286606cda5b25d1bb26208527ea2a29ce1bdb49b",
-    "mtime": "2026-11-30T02:01:16.218Z"
+    "sha256": "8dddeda5583bf17f1d06bc267d6386d232f7d28f07fca74934ee8b48e01f1d6d",
+    "mtime": "2026-11-30T17:27:20.200Z"
    },
    {
     "file": "tests/qa.mjs",
-    "bytes": 14949551,
-    "sha256": "3ab611045691586053ec08c1e3ab6202648dce7b238caf7b10247ed4e1c29181",
-    "mtime": "2026-11-30T01:10:36.806Z"
+    "bytes": 14992423,
+    "sha256": "a10492b8f7dd154cb1b34a3cd832a660adcbd9129dbf9873076d205f9ede7ceb",
+    "mtime": "2026-11-30T16:55:47.843Z"
    }
   ],
   "code": [
@@ -124,14 +124,14 @@
    "complete": true,
    "names": 1334,
    "segments": 1165,
-   "closureShare": 0.3086
+   "closureShare": 0.3087
   },
   "scopeSha256": "3ffb2163ae80d578fce859f497a86e0c95244ddf89379aa89d141041acf39946",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "1a2e1da619a6a8e97cf1cd54da419661028b5e769c57163ca9a6e7fe411f508a",
+    "stableSha256": "90d2dd26897d8e13269e2ba49cc466179f71e2b2c336dd30cfe4b659f398a116",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -273,7 +273,7 @@
    "畳まない組: 較正の派生値が kF0 版と DFM 版で違う組(観測版と DFM 版を 1 ID にしない)"
   ]
  },
- "betaBuild": "v1.49-b361",
+ "betaBuild": "v1.49-b362",
  "ruling": "原仮定者の裁定(第73報)④: 同一天体の似た内容のサンプルを統廃合する(内容を比較して提案)・ダークローター〔現 光学迷彩矮星〕関連の一部は廃止の方向",
  "reading": "統括の検証項目 R84(退役はフラグ・BUILTIN_PRESETS から消さない)・R85(鍵ごとの差・同じ入力/違う入力・主系列/比較/診断/履歴・候補を出すだけで畳まない)",
  "notClaim": [
@@ -5481,5 +5481,5 @@
   ]
  },
  "headlessErrors": 0,
- "elapsedS": 1.282
+ "elapsedS": 1.169
 }

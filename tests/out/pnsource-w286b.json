@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第286便b",
   "target": "beta/index.html",
-  "targetSha256": "aeeb6937dfe65b94cd67a890ad7d4acb2e608da2e506ed0d638a0f143f1f1c0a",
-  "generatedAt": "2026-11-26T22:39:56.663Z",
+  "targetSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
+  "generatedAt": "2026-11-30T17:20:45.081Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7759229,
-    "sha256": "aeeb6937dfe65b94cd67a890ad7d4acb2e608da2e506ed0d638a0f143f1f1c0a",
-    "mtime": "2026-11-26T22:21:42.486Z"
+    "bytes": 7759000,
+    "sha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
+    "mtime": "2026-11-30T16:55:47.535Z"
    },
    {
     "file": "tests/exp-w249b-calaudit.mjs",
@@ -20,15 +20,15 @@
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734314,
-    "sha256": "7ed61552f7675092d6595de5e0f9db90a75a348dae13e596cad3633606eb9528",
-    "mtime": "2026-11-26T22:29:51.430Z"
+    "bytes": 1734310,
+    "sha256": "badb8b44ea522b7cc34729b83ce9c995fae8de289a7acab3fa6dfd2b4320ccf8",
+    "mtime": "2026-11-30T17:05:57.091Z"
    },
    {
     "file": "tests/out/pn1-w285b.json",
-    "bytes": 57385,
-    "sha256": "1db6f342fb8634d10e9bf41b900b67509a0c49aa1ffe960f886c4bb0bbc3402f",
-    "mtime": "2026-11-26T22:33:55.230Z"
+    "bytes": 57383,
+    "sha256": "c1777b0e230e7c67a7ee919281e4826d556b4cc58069ba0cfad34ae2d2b463be",
+    "mtime": "2026-11-30T17:13:23.771Z"
    },
    {
     "file": "tests/data-w286b-clight.json",
@@ -117,7 +117,7 @@
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "1a2e1da619a6a8e97cf1cd54da419661028b5e769c57163ca9a6e7fe411f508a",
+    "stableSha256": "90d2dd26897d8e13269e2ba49cc466179f71e2b2c336dd30cfe4b659f398a116",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -213,7 +213,7 @@
    },
    {
     "file": "tests/out/pn1-w285b.json",
-    "stableSha256": "eb0dfcec4365d30cb5809db70996889c5a5119d695601ffa5801bd72cd902b7e",
+    "stableSha256": "ac61c739c6a98b937b5ce9625ad562b4c9596382b3af96a3f62f9db63a6404df",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -239,7 +239,7 @@
   "sha256": "1ac3c760bba646b87b882936100c36e2b00d8774c97075819da4730ceb8037f5",
   "note": "基点 html は git show の一時ファイル(終了後に削除)"
  },
- "nowSha256": "aeeb6937dfe65b94cd67a890ad7d4acb2e608da2e506ed0d638a0f143f1f1c0a",
+ "nowSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
  "note": "判定はしない(正式判定は鎖の calaudit の 3σ 門)。比は λ_PN=1 と 0 の近点増分を GR の主次数(同じ走行の c・接触要素)で割った量 —— λ 増分の一致と λ=1 の実軌道の観測一致は別。Δϖ は deg/周(ω̇ deg/年ではない)。S._core は 1 命令も変えていない。",
  "P": {
   "cond": {
@@ -2673,13 +2673,13 @@
  ],
  "headless": {
   "now": {
-   "wallSec": 0.073,
+   "wallSec": 0.082,
    "errors": 0
   },
   "base": {
-   "wallSec": 0.103,
+   "wallSec": 0.113,
    "errors": 0
   }
  },
- "elapsedS": 353.868
+ "elapsedS": 431.302
 }
