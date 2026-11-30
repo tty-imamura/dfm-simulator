@@ -2090,8 +2090,8 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96h2361b docs.r96h2361b"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.r96box361c docs.r96box361c"
 # ==== 第361便c の塊(ここまで)====
 # ==== 第361便d の塊(ここから)====
-# 第361便d(統括の検証項目 R543 —— html は変えない・器と正本と段は作らない: 論文 5 の気体の圧力の主の候補の替えの文書): 枝 d の新設 1 本
-#   (docs.maincand361d —— PHYSICS〔第361便d〕の全文が文書の lib の字・既存の 3 節と構成案の 3 塊への第361便の更新・AI_SPEC §435・基点の指紋)
+# 第361便d(統括の検証項目 R543 —— html は変えない・器と正本と段は作らない: 論文 5 の気体の圧力の、並べる列の 1 枚〔主の候補は替えない〕の文書): 枝 d の新設 1 本
+#   (docs.maincand361d —— PHYSICS〔第361便d〕の全文が文書の lib の字・〔第360便b〕と構成案の ⑱ への第361便の更新・AI_SPEC §435・基点の指紋)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.maincand361d"
 # ==== 第361便d の塊(ここまで)====
 # ==== 第361便e の塊(ここから)====
