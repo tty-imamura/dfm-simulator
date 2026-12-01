@@ -139908,7 +139908,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const Q1 = '原仮定者の文(2026-11-30)`「決定力定数κ_Dの名称は、実効レンズ係数2*G/c^2=2*X_kに戻す。理由は、使用頻度が低い為。これにより、DFMでは「κ」を使用しなくなる」`';
     const Q2 = '原仮定者の文(2026-11-30)`「DFM以外の「κ」は許容する」`';
     const Q3 = '原仮定者の回答(2026-11-30)で、K_k・C_k と書くことに成った';
-    const MAP1 = 'K_k(2026-11-30 まで、`κ` と書いていた、案 K の結合の係数)', MAP2 = 'C_k(同 —— `κ₀` と書いていた、中心つき形状トイの中心重力の係数)';
+    const MAP1 = 'K_k(2026-11-30 まで、`κ` と書いていた、案 K の結合の係数)', MAP2 = 'C_k(同 —— カッパに添字 0 の字で書いていた、中心つき形状トイの中心重力の係数)';
     const i0 = PH.indexOf('\n〔第363便a — '), iD = PH.indexOf('\n〔第362便d — ');
     const sec = i0 >= 0 ? secUntilNext329c(PH, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n〔第\d+便 — |\n## /).replace(/^\n/, '') : '';
     if (!(i0 >= 0 && iD >= 0 && iD < i0 && PH.slice(0, i0 + 1).endsWith('\n\n') && !PH.slice(0, i0 + 1).endsWith('\n\n\n'))) bad.push('① PHYSICS〔第363便a〕が無いか〔第362便d〕の節の前か、前の空行が 1 つでない');
@@ -139917,8 +139917,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(a0 >= 0 && a3 >= 0 && a3 < a0)) bad.push('③ AI_SPEC §444 が無いか §443 の後でない');
     cases.push(`① 位置(〔第362便d〕の後・次の見出しまで)・節 ${sec.split('\n').length} 行 ③ AI_SPEC §444 ${ai.length} 字`);
     const ROWS = ['| 🪗 `compactForceToy` | `κ` 15・`kappa=` 2(文の中で値を言う所) | `kappa` 15・`kappa_T` 1(旧い名の時空係数) | K_k(en の `kappa_T` は X_k) | 17・15 |',
-      '| 🎱 `shapeToyClusterCore` | `κ₀` 12 | `k0` 6 | C_k | 12・6 |', '| 📀 `shapeToyDiskCore` | `κ₀` 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |',
-      '| 🧹 `shapeToyArmCore` | `κ₀` 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |', '| 🎢 `shapeToySpiralCore` | `κ₀` 8 | `k0` 6 | C_k | 8・6 |'];
+      '| 🎱 `shapeToyClusterCore` | カッパに添字 0 12 | `k0` 6 | C_k | 12・6 |', '| 📀 `shapeToyDiskCore` | カッパに添字 0 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |',
+      '| 🧹 `shapeToyArmCore` | カッパに添字 0 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |', '| 🎢 `shapeToySpiralCore` | カッパに添字 0 8 | `k0` 6 | C_k | 8・6 |'];
     const judgeDoc = (s, a, eq) => {
       const why = [];
       for (const [nm, t] of [['PHYSICS〔第363便a〕', s], ['AI_SPEC §444', a]]) {
@@ -139934,8 +139934,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const s1 = secUntilNext329c(eq, eq.indexOf('\n## 1. 記号と単位'), '\n## ');
       const rowOf = (sym) => s1.split('\n').find((l) => l.startsWith('| ' + sym + ' | ')) || '';
       const rK = rowOf('K_k'), rC = rowOf('C_k');
-      if (!(rK && rK.indexOf('案 K の結合の係数') >= 0 && rK.indexOf('`physics.compactForce.kappa`') >= 0 && rK.indexOf('`κ`(2026-11-30 までの字') >= 0 && rK.indexOf('🪗') >= 0)) why.push('④ 計算式の一覧 §1 の表 1 に K_k の行(案 K の結合の係数・宣言の鍵・2026-11-30 までの字・🪗)が無い');
-      if (!(rC && rC.indexOf('中心重力の係数 C_k = G·M_c/r_c³') >= 0 && rC.indexOf('`S.coreFieldKappa0`') >= 0 && rC.indexOf('`κ₀`(2026-11-30 までの字') >= 0 && rC.indexOf('新しい構成仮説であり、現行 DFM から一意に導出された式ではない') >= 0 && rC.indexOf('🎱📀🧹🎢') >= 0))
+      if (/κ(?!_D|_epi)/.test(rK + rC)) why.push('④ 計算式の一覧の K_k・C_k の行にカッパの字(本書は κ_D と κ_epi だけ —— docs.equations331d)');
+      if (!(rK && rK.indexOf('案 K の結合の係数') >= 0 && rK.indexOf('`physics.compactForce.kappa`') >= 0 && rK.indexOf('カッパの字(2026-11-30 までの字') >= 0 && rK.indexOf('🪗') >= 0)) why.push('④ 計算式の一覧 §1 の表 1 に K_k の行(案 K の結合の係数・宣言の鍵・2026-11-30 までの字・🪗)が無い');
+      if (!(rC && rC.indexOf('中心重力の係数 C_k = G·M_c/r_c³') >= 0 && rC.indexOf('`S.coreFieldKappa0`') >= 0 && rC.indexOf('カッパに添字 0 の字(2026-11-30 までの字') >= 0 && rC.indexOf('新しい構成仮説であり、現行 DFM から一意に導出された式ではない') >= 0 && rC.indexOf('🎱📀🧹🎢') >= 0))
         why.push('④ 計算式の一覧 §1 の表 1 に C_k の行(中心重力の係数・内部の名・2026-11-30 までの字・構成仮説の位置づけ・4 本)が無い');
       return why;
     };

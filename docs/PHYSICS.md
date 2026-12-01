@@ -85942,21 +85942,21 @@ B_HM = 2 B_混 − (B_HH + B_MM) ÷ 2(数の割合 1/2 —— 同じ種の対は
 **② これまでの名との対応**
 
 - K_k(2026-11-30 まで、`κ` と書いていた、案 K の結合の係数)
-- C_k(同 —— `κ₀` と書いていた、中心つき形状トイの中心重力の係数)
+- C_k(同 —— カッパに添字 0 の字で書いていた、中心つき形状トイの中心重力の係数)
 
 **③ 前 → 後**(在位の本 5 本の説明の欄 —— name・obsCard・descStruct・failureFirst・parameterAudit・abBody.label の ja と en。件数は字の数)
 
 | 本 | 前(ja) | 前(en) | 後 | 後の件数(ja・en) |
 |---|---|---|---|---|
 | 🪗 `compactForceToy` | `κ` 15・`kappa=` 2(文の中で値を言う所) | `kappa` 15・`kappa_T` 1(旧い名の時空係数) | K_k(en の `kappa_T` は X_k) | 17・15 |
-| 🎱 `shapeToyClusterCore` | `κ₀` 12 | `k0` 6 | C_k | 12・6 |
-| 📀 `shapeToyDiskCore` | `κ₀` 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |
-| 🧹 `shapeToyArmCore` | `κ₀` 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |
-| 🎢 `shapeToySpiralCore` | `κ₀` 8 | `k0` 6 | C_k | 8・6 |
+| 🎱 `shapeToyClusterCore` | カッパに添字 0 12 | `k0` 6 | C_k | 12・6 |
+| 📀 `shapeToyDiskCore` | カッパに添字 0 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |
+| 🧹 `shapeToyArmCore` | カッパに添字 0 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |
+| 🎢 `shapeToySpiralCore` | カッパに添字 0 8 | `k0` 6 | C_k | 8・6 |
 
 - 計: K_k 32・C_k 50・X_k 1(html の差は 44 行 —— 5 本の説明の欄の行だけ)。
 - 画面の字と鍵の名の対応を 1 か所だけ言う: 🪗 の A 側の説明に「案K(model:"current"・K_k=6 —— 宣言の鍵は kappa)」/"proposal K (model:"current", K_k=6 — the declaration key is kappa)"。
-- 字の形: ソースの綴りは `K_k`・`C_k`。画面では既存の下付きの表示(`SYM_SUB_RE`)で Kₖ・Cₖ に成る。添字の直後に英数字が続くと下付きに成らないので、式 `½κ₀r²` は `½C_k·r²`(5 か所)。替えた 82 か所の全部が `SYM_SUB_RE` で下付きに成る。
+- 字の形: ソースの綴りは `K_k`・`C_k`。画面では既存の下付きの表示(`SYM_SUB_RE`)で Kₖ・Cₖ に成る。添字の直後に英数字が続くと下付きに成らないので、式の第 1 項は `½C_k·r²` と書いた(添字の直後に r が続くと下付きに成らないので「·」を挟んだ —— 5 か所)。替えた 82 か所の全部が `SYM_SUB_RE` で下付きに成る。
 
 **④ 〔第362便b〕の表との対応** 〔第362便b〕③ の表の、画面に出る行 30 のうち、(ア) の案 K の結合の係数 10 行と、形状トイの中心の係数 16 行 = 26 行を、この便で替えた(en の散文の `kappa`・`k0` の行は、〔第362便b〕の行の数の外)。(ア) の調和トラップの係数 1 行(🥏 `shapeToyDisk` の「Ω<√`κ`」)は、検査の許可の理由が周転円の振動数なので、DFM の外の慣用の字として残した。(イ) 3 行・(ウ) 2 行は変えていない。
 
@@ -85966,7 +85966,7 @@ B_HM = 2 B_混 − (B_HH + B_MM) ÷ 2(数の割合 1/2 —— 同じ種の対は
 
 **⑦ 文書** 計算式の一覧 §1 の表 1 に K_k・C_k の 2 行を足した(既存の行は変えていない —— C_k の行には、本の説明のとおり「新しい構成仮説であり、現行 DFM から一意に導出された式ではない」と書いた)。AI の仕様の頭の段を `**X_k lock.**` にした(鍵の名 `kappaT` はそのまま —— `docs/AI_SPEC_CORE.md` は道具 `tools/aispec-core.mjs` で作り直した)。
 
-**⑧ 世代** beta は K_k・C_k の字。root の `index.html` は、昇格まで前の字(`κ`・`κ₀`・`kappa`・`k0`)。検査の許可の表は、html の中身で世代を分けた(第362便a と同じ型 —— 分かれ目は版の名ではなく html の中身): `lint.presetText316b`(中心つき 4 本の許可を外す —— 🥏 と ⛄ の許可はそのまま)・`lint.presetText316c`(🪗 の許可を外す —— 退役の CF 4 本・🌨️☃️・📡 はそのまま)・`lint.appSymbols335a`(lib `tests/lib-w335a-appsymbols.mjs` に世代の定数 `w363a-appsym-gen-1`・許可 18 項・C_k の字の注記を足した。当時の許可 22 項〔許可 79 件〕と注記は残す —— 〔第335便a〕の「許可 N 件」は当時の数で照らす)。
+**⑧ 世代** beta は K_k・C_k の字。root の `index.html` は、昇格まで前の字(`κ`・カッパに添字 0・`kappa`・`k0`)。検査の許可の表は、html の中身で世代を分けた(第362便a と同じ型 —— 分かれ目は版の名ではなく html の中身): `lint.presetText316b`(中心つき 4 本の許可を外す —— 🥏 と ⛄ の許可はそのまま)・`lint.presetText316c`(🪗 の許可を外す —— 退役の CF 4 本・🌨️☃️・📡 はそのまま)・`lint.appSymbols335a`(lib `tests/lib-w335a-appsymbols.mjs` に世代の定数 `w363a-appsym-gen-1`・許可 18 項・C_k の字の注記を足した。当時の許可 22 項〔許可 79 件〕と注記は残す —— 〔第335便a〕の「許可 N 件」は当時の数で照らす)。
 
 **⑨ 物理の不変** 基点 `102abac3` の html と比べて、内蔵の本の指紋 189/189・署名 189/189 が同じ(600 步・Node 24)。作り直しの計画(`node tools/regen-plan.mjs`)で変わる段は、本の説明の欄を生の行で読む `d0audit2`・`selfinertia` と、`tests/qa.mjs` を入力に持つ `families`(物理の部分 code・presets・markup は同じ)。
 
