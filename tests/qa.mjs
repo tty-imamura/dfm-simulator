@@ -140169,6 +140169,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         lab.click(); const pd = g.querySelector('#std_Xk + .pdesc');
         x.xk = pd ? cnt(pd.textContent, HP.symDispText(XKS[lang])) : -1;
         x.xkSame = !!pd && pd.textContent === HP.symDispText(HP.T('stdXkDesc'));
+        { const w = HP.symDispText(XKS[lang]), at = pd ? pd.textContent.indexOf(w) : -1; x.xkTxt = at >= 0 ? pd.textContent.slice(Math.max(0, at - 30), at + w.length) : null; }   // 画面の字(当の部分 —— PASS の文に写す)
         if (pd) lab.click();
         if (!(x.xk === 1 && x.xkSame)) B(lang + ' X_k の行の説明の 1 文が 1 回でない(' + x.xk + ')か説明の字が T の文と違う');
         // ② 群の説明(ⓘ)
@@ -140177,6 +140178,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         info.click(); const gd = g.querySelector('summary + .pdesc');
         const gt = gd ? gd.textContent : null, src = HP.T('grpSpacetimeDesc');
         x.ex = cnt(gt, EX[lang]); x.exOld = cnt(gt, EXOLD[lang]);
+        { const at = gt ? gt.indexOf(EX[lang]) : -1; x.exTxt = at >= 0 ? gt.slice(Math.max(0, at - 20), at + EX[lang].length) : null; }   // 画面の字(当の部分)
         x.rest = gt === HP.symDispText(src) && HP.symDispText(src.replace('c\\_0', 'c_0')).replace(EXOLD[lang], EX[lang]) === gt;
         x.sub = gd ? gd.querySelectorAll('sub').length : -1;
         x.subWant = HP.symDispSegs(src).filter((s) => s.sub !== undefined).length;
@@ -140205,6 +140207,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const L = r.lang || {};
     cases.push('① X_k の行の説明の 1 文 ' + ['ja', 'en'].map((k) => k + ' ' + (L[k] ? L[k].xk : '—')).join('・') + '(textContent = HP.symDispText(stdXkDesc))');
     cases.push('② 群の説明の例の字 ' + ['ja', 'en'].map((k) => k + ' ' + (L[k] ? L[k].ex + '(前の字 ' + L[k].exOld + '・<sub> ' + L[k].sub + ')' : '—')).join('・') + '・例のほかは印の無い文と同じ表示');
+    cases.push('画面の字(textContent の当の部分): ' + ['ja', 'en'].map((k) => k + ' X_k の行「' + (L[k] ? L[k].xkTxt : '—') + '」・群の説明「' + (L[k] ? L[k].exTxt : '—') + '」').join(' / '));
     cases.push('③ 群の行のラベル ' + ['ja', 'en'].map((k) => k + ' ' + (L[k] ? L[k].rows + ' 行' : '—')).join('・') + '・Y_k の行の説明が印の無い文のまま');
   } catch (e) { bad.push('ページで落ちた: ' + String(e && e.message || e).slice(0, 160)); }
   add('ui.xkDescLens364a', bad.length === 0,
