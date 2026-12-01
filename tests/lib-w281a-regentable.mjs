@@ -3832,6 +3832,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/kqio-361h.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第361便h: 零試験 6(周期の照らしの書き写し・列 5 の両端・周期の比・イオを外した列)/イオの周期の照らし 5 筋書き × 2 値/列 6 × 筋書き 5 の割り当てと端/後から足した列(イオの値の X の端・記号の条件)' }),
   // ==== 第361便h の塊(ここまで)====
+  // ==== 第365便c の塊(ここから)====
+  // ---- 第365便c(統括の検証項目 R558): **論文 5 の気体の圧力 —— 2 つの形の「間の条件」: 混ぜた形(冪 ν・6 乗の引き合いの割合 a)の格子の点 (10, 0.75) のヘリウムの鍵の 4 行を、記録の当ての数から数え直す器**
+  //   (段 formgrid-365c —— 正本 tests/out/formgrid-365c.json・lib tests/lib-w365c-formgrid.mjs —— 探索の lib 3 本の口を呼ぶ。入力は探索の走行の記録 tests/data-w365c-formgridrec.json だけ)。
+  //   **診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。正本は第338便c の settleRun で書く(押しの外れ 5・10 K —— 粘性 300 K と依り方は 1 回だけ)。全部で 2.5 分の桁。
+  S('formgrid-365c', 'node tests/exp-w365c-formgrid.mjs', ['tests/out/formgrid-365c.json'], 300, { secSource: 'w365c-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 順序だけ(import する探索の lib の閉包 —— 第361便a の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— ヘリウムの位相の表と粘性の表を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/formgrid-365c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第365便c: 零試験 3(探索で通ったもの —— 同じ門)/格子の点 (10, 0.75) のヘリウムの鍵の 4 行 × 記録の数との照らし(門 1e-9)/格子 20 点の内の数と両立(記録の行から数え直して記録の数と同じ)/門の外だった零試験 1 つ(記録の行・門にしない)' }),
+  // ==== 第365便c の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

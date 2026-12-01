@@ -1,0 +1,1009 @@
+{
+ "version": "w365c-formgrid-1",
+ "libVersion": "w365c-formgrid-lib-1",
+ "generator": "tests/exp-w365c-formgrid.mjs",
+ "target": "tests/lib-w365c-formgrid.mjs",
+ "ruling": "原仮定者の文(2026-11-27)・原仮定者の文(2026-11-30)・原仮定者の回答(2026-11-30)・統括の検証項目 R558",
+ "decl": {
+  "nuGrid": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "aGrid": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ],
+  "heKeys": [
+   "He5",
+   "He10",
+   "eta300",
+   "slope"
+  ],
+  "hKeys": [
+   "H50",
+   "H500",
+   "para50"
+  ],
+  "limit": {
+   "He5": 6.03,
+   "He10": 1.73,
+   "eta300": 1.1,
+   "slope": 0.003,
+   "H50": 0.408,
+   "H500": 0.193,
+   "para50": 0.298
+  },
+  "n6": 2.50622775,
+  "r0": 1.3,
+  "rc": 4,
+  "recount": {
+   "nu": 10,
+   "a": 0.75,
+   "KB": [
+    5,
+    10
+   ]
+  },
+  "recTol": 1e-9,
+  "zero": {
+   "z1": 1e-12,
+   "z3": 0.000001,
+   "z4": 1e-14
+  },
+  "zeroList": [
+   "z1",
+   "z3",
+   "z4"
+  ],
+  "zRs": [
+   0.9,
+   1.1,
+   1.3,
+   2,
+   3.5,
+   4.5
+  ],
+  "outside": {
+   "name": "grid-z2-corner",
+   "nu": 12,
+   "a": 0,
+   "gate": 0.000001,
+   "note": "格子の、角の点 (12, 0) の数え直しの零試験(押しの外れ 5・10 K を、記録の当ての数から数え直して記録の数と同じか)は、探索で門の外だった —— 門は動かしていない。器の門には、しない"
+  },
+  "settle": "尺度の走り直し(settleRun)は格子の点 (10, 0.75) の押しの外れ 5・10 K —— 粘性 300 K と依り方は 1 回だけ(粘性の表が重い)",
+  "reduced": "器が数え直すのは、格子の点 (10, 0.75) のヘリウムの鍵の 4 行と、零試験 3 つだけ。ほかの点・水素の鍵の行・当て・後から足した点・気体ごとの点の残りの行・割合 0 の線は、探索の走行の記録(1 走行が分の桁)",
+  "notCounted": [
+   "箱(粒を動かす走行)",
+   "格子の点の間の内挿",
+   "気体ごとに形を置く読み(いまは採っていない)"
+  ]
+ },
+ "cols": {
+  "main": "主の候補(押し返し 12 乗 + これまでの引き合い)",
+  "col1": "並べる列 1(押し返し 9 乗 + 引き合い 6 乗)",
+  "given": "与えられた値(文献の値・未照合)"
+ },
+ "labels": {
+  "grid": "走行の前に決めた格子",
+  "added": "後から足した点"
+ },
+ "formAt": {
+  "main": {
+   "nu": 12,
+   "a": 0
+  },
+  "col1": {
+   "nu": 9,
+   "a": 1
+  }
+ },
+ "plan": {
+  "pure": "零試験 3(割合 0・1 の端で前の形に重なる・冪を端数にした口・n₆ の式)",
+  "recount": "格子の点 (10, 0.75) のヘリウムの鍵の 4 行 —— 記録の当ての数から数え直す",
+  "rec": "数え直した差 − 探索の走行の記録の差(門 1e-9)",
+  "grid": "格子 20 点の内の数・数えた行の数・両立を、記録の鍵の行と線から数え直して、記録の点ごとの数と同じ",
+  "outside": "門の外だった零試験(格子の、角の点 (12, 0) の数え直し —— 記録の行・門にしない)"
+ },
+ "amend": [],
+ "notClaim": [
+  "形は替えない —— 主の候補(押し返し 12 乗 + これまでの引き合い)と並べる列 1(押し返し 9 乗 + 引き合い 6 乗)は、どちらも候補。どちらが良い、とは書かない",
+  "格子 20 点は走行の前に決めた格子。冪を端数にした点・気体ごとの点・割合 0 の線の上の点は、後から足した点(選びに使わない)",
+  "当ての数は探索のまま —— この器は当て直さない。格子の点 1 つの数え直しと、記録の数の照らしだけを門で見る",
+  "「両立する点」の在る・無しは、走行の前に決めた決めのまま、記録の数から書く(器の門には、しない)",
+  "門の外だった零試験(格子の、角の点 (12, 0) の数え直し)は、門を動かさず、器の門にもせず、測った値と門の値を書く",
+  "気体ごとに形を置く読みは、いまは採っていない",
+  "アプリの積分・受理の門・内蔵の本へは入れない"
+ ],
+ "recount": {
+  "nu": 10,
+  "a": 0.75,
+  "He5": -10.878708382178402,
+  "He10": -3.0720566818421737,
+  "B5": -75.4447083821784,
+  "B10": -26.357056681842174
+ },
+ "eta": {
+  "eta300": 20.37010837512889,
+  "slopeRaw": 0.6814752333424084,
+  "eta300d": 2.2647139672116623,
+  "sloped": 0.006475233342408404
+ },
+ "recVersion": "w365c-formgridrec-1",
+ "recP": {
+  "nu": 10,
+  "a": 0.75,
+  "E": 1.4598214817488477,
+  "S": 0.4621588936365765
+ },
+ "pure": {
+  "scenes": {
+   "z1": {
+    "what": "割合 0・冪 12 → 主の候補の形・割合 1・冪 9 → 並べる列 1 の形(u・u′・u″・代表の 6 点 —— |差| ≤ 1e-12·max(1, |u|))",
+    "rows": [
+     {
+      "case": "a0-nu12",
+      "r": 0.9,
+      "d": 0
+     },
+     {
+      "case": "a0-nu12",
+      "r": 1.1,
+      "d": 0
+     },
+     {
+      "case": "a0-nu12",
+      "r": 1.3,
+      "d": 0
+     },
+     {
+      "case": "a0-nu12",
+      "r": 2,
+      "d": 0
+     },
+     {
+      "case": "a0-nu12",
+      "r": 3.5,
+      "d": 0
+     },
+     {
+      "case": "a0-nu12",
+      "r": 4.5,
+      "d": 0
+     },
+     {
+      "case": "a1-nu9",
+      "r": 0.9,
+      "d": 0
+     },
+     {
+      "case": "a1-nu9",
+      "r": 1.1,
+      "d": 7.105427357601002e-15
+     },
+     {
+      "case": "a1-nu9",
+      "r": 1.3,
+      "d": 6.661338147750939e-16
+     },
+     {
+      "case": "a1-nu9",
+      "r": 2,
+      "d": 0
+     },
+     {
+      "case": "a1-nu9",
+      "r": 3.5,
+      "d": 4.336808689942018e-19
+     },
+     {
+      "case": "a1-nu9",
+      "r": 4.5,
+      "d": 5.421010862427522e-20
+     }
+    ],
+    "max": 7.105427357601002e-15,
+    "ok": true
+   },
+   "z3": {
+    "what": "冪 9.0000001 の u が冪 9 の u に重なる(割合 1・代表の 6 点 —— 相対 ≤ 0.000001)",
+    "rows": [
+     {
+      "r": 0.9,
+      "d": 2.996642156812383e-8
+     },
+     {
+      "r": 1.1,
+      "d": 5.184124559188265e-8
+     },
+     {
+      "r": 1.3,
+      "d": 2.74983620849373e-8
+     },
+     {
+      "r": 2,
+      "d": 1.1334170040570675e-8
+     },
+     {
+      "r": 3.5,
+      "d": 3.3735443791904817e-9
+     },
+     {
+      "r": 4.5,
+      "d": 1.878908337883811e-9
+     }
+    ],
+    "max": 5.184124559188265e-8,
+    "ok": true
+   },
+   "z4": {
+    "what": "r₀ = 1.3 で S(1/r₀ − 1/r_c) = n₆ S r₀^{−6}(相対 ≤ 1e-14)",
+    "n6": 2.50622775,
+    "max": 2.138207306685487e-16,
+    "ok": true
+   }
+  },
+  "gates": {
+   "z1": true,
+   "z3": true,
+   "z4": true
+  }
+ },
+ "settleUnstable": 0,
+ "cmp": [
+  {
+   "qty": "He5",
+   "nu": 10,
+   "a": 0.75,
+   "mine": -10.878708382178402,
+   "rec": -10.878708382178402,
+   "d": 0
+  },
+  {
+   "qty": "He10",
+   "nu": 10,
+   "a": 0.75,
+   "mine": -3.0720566818421737,
+   "rec": -3.0720566818421737,
+   "d": 0
+  },
+  {
+   "qty": "eta300",
+   "nu": 10,
+   "a": 0.75,
+   "mine": 2.2647139672116623,
+   "rec": 2.2647139672116623,
+   "d": 0
+  },
+  {
+   "qty": "slope",
+   "nu": 10,
+   "a": 0.75,
+   "mine": 0.006475233342408404,
+   "rec": 0.006475233342408404,
+   "d": 0
+  }
+ ],
+ "grid": [
+  {
+   "nu": 9,
+   "a": 0,
+   "nIn": 0,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 0,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 9,
+   "a": 0.25,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 9,
+   "a": 0.5,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 9,
+   "a": 0.75,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 9,
+   "a": 1,
+   "nIn": 3,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 3,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 10,
+   "a": 0,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 10,
+   "a": 0.25,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 10,
+   "a": 0.5,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 10,
+   "a": 0.75,
+   "nIn": 1,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 1,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 10,
+   "a": 1,
+   "nIn": 3,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 3,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 11,
+   "a": 0,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 11,
+   "a": 0.25,
+   "nIn": 3,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 3,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 11,
+   "a": 0.5,
+   "nIn": 2,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 2,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 11,
+   "a": 0.75,
+   "nIn": 0,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 0,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 11,
+   "a": 1,
+   "nIn": 3,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 3,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 12,
+   "a": 0,
+   "nIn": 4,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 4,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 12,
+   "a": 0.25,
+   "nIn": 0,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 0,
+   "recNRows": 7,
+   "recCompatible": false
+  },
+  {
+   "nu": 12,
+   "a": 0.5,
+   "nIn": 0,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 0,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 12,
+   "a": 0.75,
+   "nIn": 3,
+   "nRows": 4,
+   "compatible": null,
+   "recNIn": 3,
+   "recNRows": 4,
+   "recCompatible": null
+  },
+  {
+   "nu": 12,
+   "a": 1,
+   "nIn": 2,
+   "nRows": 7,
+   "compatible": false,
+   "recNIn": 2,
+   "recNRows": 7,
+   "recCompatible": false
+  }
+ ],
+ "outside": [
+  {
+   "qty": "dB5",
+   "value": 0.013581366179678867,
+   "gate": 0.000001,
+   "inside": false
+  },
+  {
+   "qty": "dB10",
+   "value": 0.00239956115390072,
+   "gate": 0.000001,
+   "inside": false
+  }
+ ],
+ "summary": {
+  "recount": {
+   "nu": 10,
+   "a": 0.75,
+   "He5": -10.878708382178402,
+   "He10": -3.0720566818421737,
+   "eta300": 2.2647139672116623,
+   "slope": 0.006475233342408404
+  },
+  "maxRecDiff": 0,
+  "nCompatible": 0,
+  "nFull": 9,
+  "outsideInside": [
+   false,
+   false
+  ]
+ },
+ "gates": {
+  "pure": true,
+  "recount": true,
+  "rec": true,
+  "grid": true,
+  "settle": true
+ },
+ "ok": true,
+ "timing": {
+  "heRows": {
+   "wallSec": 16.048
+  },
+  "eta": {
+   "wallSec": 72.065
+  }
+ },
+ "elapsedS": 141.854,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第365便c",
+  "target": "tests/lib-w365c-formgrid.mjs",
+  "targetSha256": "883563d4499451775bbadf67fa5e0886d866fb1959256b3a2d26d3646d81d366",
+  "generatedAt": "2026-12-01T14:32:01.789Z",
+  "inputs": [
+   {
+    "file": "tests/data-w365c-formgridrec.json",
+    "bytes": 217551,
+    "sha256": "73083c1f215c2fa8787f8bfb7b61ef26d9afce2fb04fc64f31aff29414bfd5eb",
+    "mtime": "2026-12-01T14:28:56.374Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w365c-formgrid.mjs",
+    "bytes": 8485,
+    "sha256": "681a7c94f89dd375140e7c3598bfbd724d51d49cc1c2c10d15166b057e259c17",
+    "mtime": "2026-12-01T14:29:32.997Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-01T14:20:43.345Z"
+   },
+   {
+    "file": "tests/lib-w307a-sphereaxial.mjs",
+    "bytes": 9620,
+    "sha256": "b536fac7acc6c391b3841b0a8c8fdba86a89a56e07a5d834225bbc0e1d14e7c5",
+    "mtime": "2026-12-01T14:20:43.357Z"
+   },
+   {
+    "file": "tests/lib-w309a-invsq.mjs",
+    "bytes": 12684,
+    "sha256": "729de95a0832192ce777f8546c97b430727c4c0df9a20ace3dfc7158637f0bf9",
+    "mtime": "2026-12-01T14:20:43.357Z"
+   },
+   {
+    "file": "tests/lib-w310d-shell.mjs",
+    "bytes": 20604,
+    "sha256": "a34ab1789e9f2dff7b3257d3b7d5278ddb1b09136c51f60102a52255590cd63d",
+    "mtime": "2026-12-01T14:20:43.357Z"
+   },
+   {
+    "file": "tests/lib-w312a-decay.mjs",
+    "bytes": 26451,
+    "sha256": "2869e795265356b5f751641424ea42e900e0022a19e288c18a57236e57c00734",
+    "mtime": "2026-12-01T14:20:43.361Z"
+   },
+   {
+    "file": "tests/lib-w326d-axialheat.mjs",
+    "bytes": 32001,
+    "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
+    "mtime": "2026-12-01T14:20:43.365Z"
+   },
+   {
+    "file": "tests/lib-w329b-galrot.mjs",
+    "bytes": 26983,
+    "sha256": "5a6ad742c267f48b9c02737e306e8d7349054d659e2f80c4226744576044ada3",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w330b-dragweight.mjs",
+    "bytes": 43091,
+    "sha256": "16dc19e6e053fecf8c9dbb0a137009d99ee313575952dee677e5980c062338eb",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w331a-coordtwist.mjs",
+    "bytes": 33003,
+    "sha256": "8a9efb5c6455427b2e540034f16e6956898193a93b14430922b7e26d30fb7713",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w331b-centrifugal.mjs",
+    "bytes": 36773,
+    "sha256": "5048ac3dec520de47b7ca0bfc4974f12f6217dbd4ca3ee59c1319ec632a2288e",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w331c-k1scale.mjs",
+    "bytes": 37022,
+    "sha256": "d43190711c382b88956c5291431c4142dc4cc3188f067f39dcfcd626cdf03ada",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w332a-eqband.mjs",
+    "bytes": 47971,
+    "sha256": "9be3334518065ac9cffba8a37a9034ded7fee5dc0255876b9b3808ec23fc99e2",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w332b-transgeo2.mjs",
+    "bytes": 29461,
+    "sha256": "33e427ab6695f80e8bd57f888961e8fee1b44fd6324f4e36847fe8dce910b377",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w333a-rotdiff.mjs",
+    "bytes": 28077,
+    "sha256": "467f2829bf0e9d28d2c988d8b2bfa413ee9420ca9ea10f0c47e03be808ceb5ed",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w333b-axialfield.mjs",
+    "bytes": 34735,
+    "sha256": "8f82bbc80cd0fa03575f50514aa8c542a2ae88c3fdab44f114e025ed6e9c4321",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w333d-noncirc.mjs",
+    "bytes": 24023,
+    "sha256": "e782d828894e065a20a1fea0397879f7560b7c37667b0078f9504ecef8a3d46b",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w334a-heightlaw.mjs",
+    "bytes": 40171,
+    "sha256": "cbece44a92603dd989b5fef6a0e502123274fa46fe2f876be0af96f907cedcf2",
+    "mtime": "2026-12-01T14:20:43.369Z"
+   },
+   {
+    "file": "tests/lib-w334e-gridfloor.mjs",
+    "bytes": 19560,
+    "sha256": "2dbe2d3645fca112c2ae1296c83fef2153ab0fc3c948910a3459ddb9ab532d9b",
+    "mtime": "2026-12-01T14:20:43.373Z"
+   },
+   {
+    "file": "tests/lib-w335f-elliptical.mjs",
+    "bytes": 34347,
+    "sha256": "f3a15402e75cfa8480601aeee342485289c68a634be049609f94de3dc7b951b8",
+    "mtime": "2026-12-01T14:20:43.373Z"
+   },
+   {
+    "file": "tests/lib-w337e-fluid.mjs",
+    "bytes": 57493,
+    "sha256": "ec9536fc438b7869826dc361b2558bfd77d874010d22b9f9dc1c9698a0a332a9",
+    "mtime": "2026-12-01T14:20:43.373Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-01T14:20:43.377Z"
+   },
+   {
+    "file": "tests/lib-w355g-heat3d.mjs",
+    "bytes": 26286,
+    "sha256": "7f3bfa151ac961ebc2ec8dd28bb1c110973a07b7ceb87af995d2a7ebe42b72b2",
+    "mtime": "2026-12-01T14:20:43.409Z"
+   },
+   {
+    "file": "tests/lib-w355i-replaw.mjs",
+    "bytes": 21305,
+    "sha256": "fad381bc9076c6d10166cfa42fdbb59654f2c8b249986e61ca42230054611a77",
+    "mtime": "2026-12-01T14:20:43.409Z"
+   },
+   {
+    "file": "tests/lib-w356d-drageos.mjs",
+    "bytes": 24338,
+    "sha256": "f89b23c02b8877a807a009b4f1c081925d53bd1bb15d4eb12bafebf4afd0af8c",
+    "mtime": "2026-12-01T14:20:43.409Z"
+   },
+   {
+    "file": "tests/lib-w356i-dragbox.mjs",
+    "bytes": 24460,
+    "sha256": "35e5034de51b755d3d955c60015ea710d69d367cc99e2f830fd1bd4782115529",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358an-vdw.mjs",
+    "bytes": 36833,
+    "sha256": "2f202ce6290b1ae67b2f393385f5004d3b609b1845ccfb2e54346640428039a2",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358ao-fit.mjs",
+    "bytes": 34771,
+    "sha256": "46972ce9153da3e29ec7eacc734ed018c9a25844a24ef900f08be7629d27c6cf",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358ap-r6.mjs",
+    "bytes": 31745,
+    "sha256": "ae3ec0021c7768884fbeaf78f06518322b633013ff179e9370ba63addb11ea7e",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358aq-enc.mjs",
+    "bytes": 38810,
+    "sha256": "e89301f98e53edec954da679fb5fc645355118b234905040a418911320112996",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358ar-pairE.mjs",
+    "bytes": 49751,
+    "sha256": "b4683ad90556fd593374ed9111f1478c3ba8901c48265d75c913a5da005e4a01",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358as-spinT.mjs",
+    "bytes": 30095,
+    "sha256": "53a24d232beb481e0afb3b0c541bbc1afa2eb8fc0c3a94ab47b82f36c2789981",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358at-soft.mjs",
+    "bytes": 12421,
+    "sha256": "4edbbe1aa0f80de8733d311c7a38d065a40cb89078fef85716caf08bdcf2e89b",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358au-spin32.mjs",
+    "bytes": 14189,
+    "sha256": "c52193a60de8ac8f3ed925dea1a60f74642ea27194b15cf7ae5f2dd36bfda7ee",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358av-line.mjs",
+    "bytes": 18424,
+    "sha256": "ad744ca931afd31e1d55685e8654ed2d1ab60c13519eb4a566e5fd230cac770d",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358ax-squeeze.mjs",
+    "bytes": 22745,
+    "sha256": "5e7c930caea56c3393738267105c50606a8a4068db58bbde937e0f7aa93c5181",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358ay-rooms.mjs",
+    "bytes": 15719,
+    "sha256": "c284aad6364f6f3bb994ebfd256ca7104e0e4c67c36bfc2363f40a4ebde033c4",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358az-thermo.mjs",
+    "bytes": 15295,
+    "sha256": "679477b12fc8c8f99dc7ac391aab6a3a04765f50cb20be57aab7fd14a55f8bb9",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358ba-force.mjs",
+    "bytes": 38662,
+    "sha256": "9d0dbceeddcfeed9ad887853ce2d27f8f8ab531cffa93b00dd1f2f171a629af2",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358bb-forcebox.mjs",
+    "bytes": 29672,
+    "sha256": "dfa7a36f2ba8351d72e69f02a8da26c7305b5846c15cd0dd318a55095c7960df",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358bd-refit.mjs",
+    "bytes": 6573,
+    "sha256": "b0a4adec8e33b1bd0820e78136284e656549ed1136dd7f2372440cd0023113f0",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358bh-quantum.mjs",
+    "bytes": 24266,
+    "sha256": "7f32df195abd8589c1b99fa5c258c03b495e0156c65d923fef04ec8563a97b25",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358bi-r6.mjs",
+    "bytes": 32034,
+    "sha256": "86206bf95e48601540b6b10f9dfb4aa4b8b0c0249e14f25aacfadf3e309c80a3",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358bj-hroute.mjs",
+    "bytes": 24595,
+    "sha256": "f530ef1492d6c000b6236c5daf2c6f41913d4a64810c6235456d793a0644da8b",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358bk-rotlevel.mjs",
+    "bytes": 15815,
+    "sha256": "bba45c96a5fcd172aa0b019c4a3b5503bfd9dbe226b28b3c9d2496cd784a52a9",
+    "mtime": "2026-12-01T14:20:43.413Z"
+   },
+   {
+    "file": "tests/lib-w358bo-rot2.mjs",
+    "bytes": 15267,
+    "sha256": "50a86f74e85d8cf43bd20e062548de5ec090d21478150841faa5dbfe2615144a",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358bs-twoby2.mjs",
+    "bytes": 9581,
+    "sha256": "9ff88594aee7d3e06a17c28ec18f3dfd3e10ccdae9560256bbc9c23cb0b0baae",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358bt-between.mjs",
+    "bytes": 9137,
+    "sha256": "6d94dbee19afaab9643193b678e084985550e8c833bef072cf85261b35c51a64",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358bu-frac.mjs",
+    "bytes": 4907,
+    "sha256": "f1132cd39eb99a6ba13a7b54803cb8166d30ea5ad0a0e507bd087e2b265da0c8",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358bv-rest.mjs",
+    "bytes": 10903,
+    "sha256": "cd92e6dd3fbdb307d52d4977f227a6c167981db9e5474aa2c6b5807cba9ff430",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358c-realgas.mjs",
+    "bytes": 28534,
+    "sha256": "4790b006b3f73f9c25948ecc9850882a79c11c70c81ab6a9be0222407c120497",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358d-balance.mjs",
+    "bytes": 41963,
+    "sha256": "e61db805b2a34e6c277f8171ebc7dfb0a5d2750f8bfa3eeda735507124806b87",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358h-diatom2.mjs",
+    "bytes": 29285,
+    "sha256": "c498900e8ee8f01226dc6ae6e164ea04d6933f5b2eded2821bf6228d7610e763",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358i-diatom.mjs",
+    "bytes": 35493,
+    "sha256": "e89a5da3baba68b50a120a4fe3bce84520222fe3ecf25a0be858ecc4c548d870",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358n-vbox6.mjs",
+    "bytes": 45327,
+    "sha256": "6085f167e0c98cd06eb6af3274eb992e6be7f86af8e96ab7ccfa6ee241b0a7a6",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358p-vbox5.mjs",
+    "bytes": 35982,
+    "sha256": "1063756246366bedbc7aaea97470327792530c2f5d153deb5edb47fa95cbffeb",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358q-vbox4.mjs",
+    "bytes": 32703,
+    "sha256": "95db7ca74b73144903eb10fa29fb97c0754ba5031ee71481b1a0a183ef82245e",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358u-vbox3.mjs",
+    "bytes": 31750,
+    "sha256": "435c0787991e23c8dd64740c183170178a5e1841b46e49e802e69c7137f64b05",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358v-vbox2.mjs",
+    "bytes": 54442,
+    "sha256": "9b715a5be276fe2036b73b158d89c214301ef14b19c0d0800fb4ae03fbca57c0",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358w-vbox.mjs",
+    "bytes": 43133,
+    "sha256": "0b96f9b28cc2a49de97552649d44bba7a897e8b8019c0377d01c5615c9f4326f",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358x-pcols.mjs",
+    "bytes": 22974,
+    "sha256": "3da06410e2983a126c1bfa9802457abe29641c8ba419a43ef419050d01397470",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358y-spinheat.mjs",
+    "bytes": 28588,
+    "sha256": "dba85ee84a1100bf7c2fec9ed051998ec0f8d9192e1c4c03a27f57a949ba7093",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w358z-dragbox2.mjs",
+    "bytes": 20388,
+    "sha256": "56cffbfeb86e84aa05311cbf968bdb7fc239b3db38d63ecc803e10e472cce0ea",
+    "mtime": "2026-12-01T14:20:43.417Z"
+   },
+   {
+    "file": "tests/lib-w360e-softgasq.mjs",
+    "bytes": 34947,
+    "sha256": "b414688450bf289fb8bedf986bf50e66edc669cb8bcea831af9619b0e54392d2",
+    "mtime": "2026-12-01T14:20:43.421Z"
+   },
+   {
+    "file": "tests/lib-w361a-r96he.mjs",
+    "bytes": 21557,
+    "sha256": "3b796131539a6dd5787730d3d8946f2c9e6046cac7da939ef887c8ae978eb493",
+    "mtime": "2026-12-01T14:20:43.421Z"
+   },
+   {
+    "file": "tests/lib-w365c-formgrid.mjs",
+    "bytes": 15481,
+    "sha256": "883563d4499451775bbadf67fa5e0886d866fb1959256b3a2d26d3646d81d366",
+    "mtime": "2026-12-01T14:26:35.929Z"
+   }
+  ],
+  "codeSha256": "d072e3ec6e8592718e07517e33c63ccef82943dd6e333bb4246e985c7819f0b0",
+  "harnessVersion": "w365c-formgrid-1",
+  "stage": "formgrid",
+  "engine": "Node(html を読まない —— 純関数の lib の 2 つの粒の式と量子の効きの口)・1 プロセス",
+  "settleScope": "格子の点 (10, 0.75) の押しの外れ 5・10 K(settleRun)・粘性 300 K と依り方は 1 回だけ(尺度の走り直しなし)・零試験は 1 回(Math の関数をずらさない)",
+  "notClaim": [
+   "形は替えない —— 主の候補(押し返し 12 乗 + これまでの引き合い)と並べる列 1(押し返し 9 乗 + 引き合い 6 乗)は、どちらも候補。どちらが良い、とは書かない",
+   "格子 20 点は走行の前に決めた格子。冪を端数にした点・気体ごとの点・割合 0 の線の上の点は、後から足した点(選びに使わない)",
+   "当ての数は探索のまま —— この器は当て直さない。格子の点 1 つの数え直しと、記録の数の照らしだけを門で見る",
+   "「両立する点」の在る・無しは、走行の前に決めた決めのまま、記録の数から書く(器の門には、しない)",
+   "門の外だった零試験(格子の、角の点 (12, 0) の数え直し)は、門を動かさず、器の門にもせず、測った値と門の値を書く",
+   "気体ごとに形を置く読みは、いまは採っていない",
+   "アプリの積分・受理の門・内蔵の本へは入れない"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 6,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  }
+ }
+}
