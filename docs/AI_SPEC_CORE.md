@@ -254,8 +254,8 @@ A pasted or generated **preset JSON** is not adopted as it stands. It goes throu
 deterministic stabilization pass, and **every change it makes is listed on screen** — the pass
 never rewrites anything silently:
 
-1. **κ lock.** For samples that declare a real calibration (`fidelity:"real"` or `scaleExp`),
-   κ (`kappaT`) is re-derived to G/c₀² and the change is declared. Toy samples keep their κ; the
+1. **X_k lock.** For samples that declare a real calibration (`fidelity:"real"` or `scaleExp`),
+   X_k (`kappaT`) is re-derived to G/c₀² and the change is declared. Toy samples keep their X_k; the
    mismatch is reported as a note, not a change.
 2. **Scale-exponent convention.** With `scaleExp` present, L−T=4 and M+2T−3L=11 are checked
    (the one-parameter family that keeps c₀=3×10⁴ and G=6.674). A departure produces a **warning

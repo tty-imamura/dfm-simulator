@@ -139897,6 +139897,83 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
   })();   // 第310便c(heap)
 }
+{
+  await (async () => {   // 第310便c(heap)
+  if (!TARGET.startsWith('beta/')) {
+    console.log('SKIP docs.kSymbols363a(beta 対象でない — ' + TARGET + ')');
+  } else {
+    const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+    const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), EQ = rd('docs/EQUATIONS.md'), PM = rd('tools/post-merge-qa.sh'), CORE = rd('docs/AI_SPEC_CORE.md');
+    const bad = [], cases = [];
+    const Q1 = '原仮定者の文(2026-11-30)`「決定力定数κ_Dの名称は、実効レンズ係数2*G/c^2=2*X_kに戻す。理由は、使用頻度が低い為。これにより、DFMでは「κ」を使用しなくなる」`';
+    const Q2 = '原仮定者の文(2026-11-30)`「DFM以外の「κ」は許容する」`';
+    const Q3 = '原仮定者の回答(2026-11-30)で、K_k・C_k と書くことに成った';
+    const MAP1 = 'K_k(2026-11-30 まで、`κ` と書いていた、案 K の結合の係数)', MAP2 = 'C_k(同 —— `κ₀` と書いていた、中心つき形状トイの中心重力の係数)';
+    const i0 = PH.indexOf('\n〔第363便a — '), iD = PH.indexOf('\n〔第362便d — ');
+    const sec = i0 >= 0 ? secUntilNext329c(PH, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n〔第\d+便 — |\n## /).replace(/^\n/, '') : '';
+    if (!(i0 >= 0 && iD >= 0 && iD < i0 && PH.slice(0, i0 + 1).endsWith('\n\n') && !PH.slice(0, i0 + 1).endsWith('\n\n\n'))) bad.push('① PHYSICS〔第363便a〕が無いか〔第362便d〕の節の前か、前の空行が 1 つでない');
+    const a0 = AS.indexOf('\n## 444. 第363便a'), a3 = AS.indexOf('\n## 443. 第362便d');
+    const ai = a0 >= 0 ? secUntilNext329c(AS, a0, '\n## ').replace(/^\n/, '') : '';
+    if (!(a0 >= 0 && a3 >= 0 && a3 < a0)) bad.push('③ AI_SPEC §444 が無いか §443 の後でない');
+    cases.push(`① 位置(〔第362便d〕の後・次の見出しまで)・節 ${sec.split('\n').length} 行 ③ AI_SPEC §444 ${ai.length} 字`);
+    const ROWS = ['| 🪗 `compactForceToy` | `κ` 15・`kappa=` 2(文の中で値を言う所) | `kappa` 15・`kappa_T` 1(旧い名の時空係数) | K_k(en の `kappa_T` は X_k) | 17・15 |',
+      '| 🎱 `shapeToyClusterCore` | `κ₀` 12 | `k0` 6 | C_k | 12・6 |', '| 📀 `shapeToyDiskCore` | `κ₀` 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |',
+      '| 🧹 `shapeToyArmCore` | `κ₀` 5 | `k0` 3・`kappa0` 1 | C_k | 5・4 |', '| 🎢 `shapeToySpiralCore` | `κ₀` 8 | `k0` 6 | C_k | 8・6 |'];
+    const judgeDoc = (s, a, eq) => {
+      const why = [];
+      for (const [nm, t] of [['PHYSICS〔第363便a〕', s], ['AI_SPEC §444', a]]) {
+        for (const [k, w] of [['原仮定者の文(1 本目 —— 字を変えずにコードの書式で)', Q1], ['原仮定者の文(2 本目)', Q2], ['原仮定者の回答', Q3], ['対応の 1 行(K_k)', MAP1], ['対応の 1 行(C_k)', MAP2]]) if (t.indexOf(w) < 0) why.push('② ' + nm + ' に' + k + 'が無い');
+        for (const w of ['R552', '`compactForce.kappa`', '`kappaT`', '`S.coreFieldKappa0`', '`½C_k·r²`', '`κ_epi`', '`saturnZonalD68`', 'Ω<√`κ`', 'アインシュタインの重力定数', '点レンズの標準式', '論文の原稿(`paper/` の全部)', 'SYSTEM_PROMPT',
+          'root の `index.html` は、昇格まで前の字', '`lint.presetText316b`', '`lint.presetText316c`', '`lint.appSymbols335a`', '`lint.kSymbols363a`', '`docs.kSymbols363a`', '`**X_k lock.**`'])
+          if (t.indexOf(w) < 0) why.push('② ' + nm + ' に「' + w + '」が無い');
+      }
+      for (const r of ROWS) if (s.indexOf('\n' + r + '\n') < 0) why.push('② PHYSICS〔第363便a〕の前 → 後の表の行が違う: ' + r.slice(0, 30));
+      for (const w of ['`CAL_CONTRACT`', '`SIM_STATE_DERIVED`', '退役の本の説明と記録', '〔第316便b〕〔第316便c〕〔第335便a〕〔第362便b〕', '26 行', '`w363a-appsym-gen-1`', '許可 18 項', '指紋 189/189・署名 189/189', '`d0audit2`・`selfinertia`', '`families`'])
+        if (s.indexOf(w) < 0) why.push('② PHYSICS〔第363便a〕に「' + w + '」が無い');
+      // ④ 計算式の一覧 §1 の表 1 の 2 行
+      const s1 = secUntilNext329c(eq, eq.indexOf('\n## 1. 記号と単位'), '\n## ');
+      const rowOf = (sym) => s1.split('\n').find((l) => l.startsWith('| ' + sym + ' | ')) || '';
+      const rK = rowOf('K_k'), rC = rowOf('C_k');
+      if (!(rK && rK.indexOf('案 K の結合の係数') >= 0 && rK.indexOf('`physics.compactForce.kappa`') >= 0 && rK.indexOf('`κ`(2026-11-30 までの字') >= 0 && rK.indexOf('🪗') >= 0)) why.push('④ 計算式の一覧 §1 の表 1 に K_k の行(案 K の結合の係数・宣言の鍵・2026-11-30 までの字・🪗)が無い');
+      if (!(rC && rC.indexOf('中心重力の係数 C_k = G·M_c/r_c³') >= 0 && rC.indexOf('`S.coreFieldKappa0`') >= 0 && rC.indexOf('`κ₀`(2026-11-30 までの字') >= 0 && rC.indexOf('新しい構成仮説であり、現行 DFM から一意に導出された式ではない') >= 0 && rC.indexOf('🎱📀🧹🎢') >= 0))
+        why.push('④ 計算式の一覧 §1 の表 1 に C_k の行(中心重力の係数・内部の名・2026-11-30 までの字・構成仮説の位置づけ・4 本)が無い');
+      return why;
+    };
+    const w0 = judgeDoc(sec, ai, EQ);
+    bad.push(...w0);
+    cases.push('② 原仮定者の文 2 本と回答・対応の 2 行・前 → 後の表 5 行・変えないもの・残すもの・root は昇格まで前の字 ④ 計算式の一覧 §1 の表 1 の K_k・C_k の行');
+    // ⑤ AI の仕様の頭の段と写し
+    { const head = AS.slice(0, Math.max(0, AS.search(/^#{1,2} 6\.[ \d]/m)));
+      if (!(head.indexOf('1. **X_k lock.** For samples that declare a real calibration') >= 0 && head.indexOf('X_k (`kappaT`) is re-derived to G/c₀²') >= 0 && head.indexOf('Toy samples keep their X_k;') >= 0 && head.indexOf('κ lock.') < 0)) bad.push('⑤ AI の仕様の頭の段が X_k lock. の字でない');
+      let ck = null; try { const T = await import('file://' + path.join(ROOT, 'tools', 'aispec-core.mjs')); ck = T.checkCore(AS, CORE); } catch (e) { ck = { ok: false, why: ['道具が読めない'] }; }
+      if (!ck.ok) bad.push('⑤ docs/AI_SPEC_CORE.md: ' + ck.why.join(' / '));
+      cases.push('⑤ AI の仕様の頭の段 X_k lock.・AI_SPEC_CORE が頭の写し'); }
+    // ⑥ post-merge
+    if (!(PM.indexOf('# ==== 第363便a の塊(ここから)====') > PM.indexOf('# ==== 第362便d の塊(ここまで)====') && PM.indexOf('# ==== 第362便d の塊(ここまで)====') >= 0 && /lint\.kSymbols363a docs\.kSymbols363a lint\.presetText316b lint\.presetText316c lint\.appSymbols335a/.test(PM))) bad.push('⑥ post-merge に第363便a の塊(第362便d の塊の後)');
+    cases.push('⑥ post-merge の塊');
+    // ⑦ 書かない語・報の番号・カッパ・言い切り
+    const rvC = (t) => t.split('').reverse().join('');
+    const W363 = ['たし認確', 'たし示', 'たっ合', 'たっま決', 'たけ導', 'たきで明説', 'たし現再', 'ためか確', 'たし明説', '束収'].map(rvC);
+    for (const [nm, t] of [['PHYSICS〔第363便a〕', sec], ['AI_SPEC §444', ai]]) {
+      for (const w of W363) if (t.indexOf(w) >= 0) bad.push('⑦ ' + nm + ' に言い切りの文(' + w.length + ' 字)');
+      if (/第\d+報|\bAN\d+|第 ?\d+ ?ラウンド|dfm-simulator-private|roadmap_handoff|DECISIONS_OPEN|ブリーフ|台帳|下見|電荷|クーロン/.test(t)) bad.push('⑦ ' + nm + ' に報の番号・回答の番号か private の字・書かない語');
+      if (/(^|[^_A-Za-z`])κ(?!_D)/.test(t.replace(/`[^`\n]*`/g, ''))) bad.push('⑦ ' + nm + ' にコードの書式でない裸のカッパ');
+    }
+    cases.push('⑦ 書かない語・報の番号・回答の番号・コードの書式でない裸のカッパ・言い切りの文');
+    // ⑧ 変異 2
+    { const m1 = judgeDoc(sec.replace(Q2, '原仮定者の文(2026-11-30)`「DFM以外のκは許容する」`'), ai, EQ).length > w0.length;
+      const m2 = judgeDoc(sec.replace('| C_k | 12・6 |', '| C_k | 12・5 |'), ai, EQ).length > w0.length;
+      const m3 = judgeDoc(sec, ai, EQ.replace('新しい構成仮説であり、現行 DFM から一意に導出された式ではない', '新しい構成仮説')).length > w0.length;
+      if (!m1) bad.push('⑧ 変異(原仮定者の文の字を変える)で落ちない');
+      if (!m2) bad.push('⑧ 変異(表の件数の 1 字)で落ちない');
+      if (!m3) bad.push('⑧ 変異(計算式の一覧の C_k の行の位置づけを外す)で落ちない');
+      cases.push('⑧ 変異 3(原仮定者の文の字・表の件数・C_k の行の位置づけ)'); }
+    add('docs.kSymbols363a', bad.length === 0,
+      `**PHYSICS〔第363便a〕と AI_SPEC §444(在位の本 5 本の説明の字を K_k・C_k に —— 原仮定者の文と回答・前 → 後・対応の 2 行・変えないもの・残すもの・root は昇格まで前の字)・計算式の一覧の 2 行・AI の仕様の頭の段**(第363便a・R552): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
 // ==== 第363便a の塊(ここまで)====
 
 // ==== 第362便c の塊(ここから —— docs.planReplace362c の 1 ブロック。root は SKIP)====
