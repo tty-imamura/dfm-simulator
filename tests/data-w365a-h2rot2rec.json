@@ -1,0 +1,5433 @@
+{
+"what": "探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)。水素の低い温度の、離れた回転の準位を経る効きを入れた道(この表の代表の列)と、さらに、線が回る効きを入れた道(確かめの列)・パラ水素・原子 1 個の形にした水素の数を、2 つの形(主の候補・並べる列 1)について、探索の正本から台本で機械で転記した。差と和は、材料の行から台本が数えた(行に式と材料の名)。器 tests/exp-w365a-h2rot2.mjs は、数え直した数との照らしと、基底を 1 段広げた版との差と、門の外だった零試験の行を読む",
+"version": "w365a-h2rot2rec-1",
+"forms": {
+"main": "主の候補(押し返し 12 乗 + これまでの引き合い)",
+"col1": "並べる列 1(押し返し 9 乗 + 引き合い 6 乗)"
+},
+"routes": {
+"rot2": "離れた回転の準位を経る効きを入れた道",
+"cc": "さらに、線が回る効きを入れた道",
+"level": "回転の準位を持つ道(〔第361便b〕の道 —— 効きの比べにだけ)",
+"orient": "向きを止めた位相のずれの和を、向きで均す道",
+"one": "原子 1 個の形にした水素",
+"cc-rot2": "線が回る効きを入れた道 − 離れた回転の準位を経る効きを入れた道",
+"rot2-level": "離れた回転の準位を経る効きを入れた道 − 回転の準位を持つ道"
+},
+"sets": {
+"FIT": "当ての数(離れた回転の準位を経る効きを入れた道)と的の残り",
+"B-rot2": "通常の水素の B",
+"B-rot2-pair": "同・対ごと",
+"effect-rot2": "効きそのもの(前の当ての数)",
+"given": "与えられた値(文献の値・未照合)とパラ水素の採る数",
+"derived": "台本の引き算・重みつきの和",
+"line": "走行の前に固定した線(並べる列 1・道ごと)",
+"effect-cc": "線が回る効きそのもの(対ごと・50 K)",
+"FIT-cc": "線が回る効きを入れた道で当て直した数",
+"B-cc-pair": "線が回る効きを入れた道の B(対ごと)",
+"zero-rot2": "零試験(離れた回転の準位を経る効きを入れた道 —— 5 つ)",
+"conv": "基底を 1 段広げた版 − 基の版(50 K・対ごと)",
+"zero-cc": "零試験(線が回る効きを入れた道 —— 門の外の 1 つを含む)",
+"one-FIT": "原子 1 個の形にした水素の当ての数",
+"one-B": "同・B",
+"one-d": "同・与えられた値との差",
+"one-read": "同・走行の前に決めた読み方の判定"
+},
+"rows": [
+{
+"set": "FIT",
+"qty": "E",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 1.2307549814714487,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 1.2307645,
+"C": 0.2576904
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "FIT",
+"qty": "c",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 0.25769116034612893,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 1.2307645,
+"C": 0.2576904
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "FIT",
+"qty": "resid",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "orient",
+"K": 298.15,
+"pair": null,
+"value": -3.0173136522648747e-07,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 1.2307645,
+"C": 0.2576904
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "FIT",
+"qty": "resid",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 98.15,
+"pair": null,
+"value": -2.8127464046789896e-07,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 1.2307645,
+"C": 0.2576904
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"note": "当ての状態 ok"
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": -33.22897677459977,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": "pp",
+"value": -33.11854324182341,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": "po",
+"value": -33.19542449214617,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": "oo",
+"value": -33.263615355432876,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 75,
+"pair": null,
+"value": -12.282607382470756,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 75,
+"pair": "pp",
+"value": -12.228410158275741,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 75,
+"pair": "po",
+"value": -12.26766825736015,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 75,
+"pair": "oo",
+"value": -12.298588713010606,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 80,
+"pair": null,
+"value": -9.771618609305206,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 80,
+"pair": "pp",
+"value": -9.72629841110294,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 80,
+"pair": "po",
+"value": -9.759634330916654,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 80,
+"pair": "oo",
+"value": -9.784643705808937,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 98.15,
+"pair": null,
+"value": -2.9800002812746405,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 98.15,
+"pair": "pp",
+"value": -2.963301639875821,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 98.15,
+"pair": "po",
+"value": -2.9775709527891516,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 98.15,
+"pair": "oo",
+"value": -2.983475238198168,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": -2.43924223875545,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 100,
+"pair": "pp",
+"value": -2.425211360898629,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 100,
+"pair": "po",
+"value": -2.4377055172972275,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 100,
+"pair": "oo",
+"value": -2.4418257061561346,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 103.15,
+"pair": null,
+"value": -1.5679167693214098,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 103.15,
+"pair": "pp",
+"value": -1.5583413411015479,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 103.15,
+"pair": "po",
+"value": -1.5678715045491711,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 103.15,
+"pair": "oo",
+"value": -1.5690108823051092,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 113.15,
+"pair": null,
+"value": 0.842547502406953,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 113.15,
+"pair": "pp",
+"value": 0.8386309651257707,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 113.15,
+"pair": "po",
+"value": 0.8380711880249595,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 113.15,
+"pair": "oo",
+"value": 0.845966882803969,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"routes": "D2,D",
+"tag": "DB-fit-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": -34.52541266200765,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "level",
+"K": 50,
+"pair": null,
+"value": -34.04295496272584,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "effect",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2-level",
+"K": 50,
+"pair": null,
+"value": -0.4824576992818166,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B(離れた準位を経る効きを入れた道) − B(回転の準位を持つ道)・前の当ての数",
+"from": [
+"effect-rot2/B-normal-prev/rot2",
+"effect-rot2/B-normal-prev/level"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 113.15,
+"pair": null,
+"value": 0.44958711285048786,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "level",
+"K": 113.15,
+"pair": null,
+"value": 0.9607144715546764,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "old12",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "effect",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2-level",
+"K": 113.15,
+"pair": null,
+"value": -0.5111273587041885,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B(離れた準位を経る効きを入れた道) − B(回転の準位を持つ道)・前の当ての数",
+"from": [
+"effect-rot2/B-normal-prev/rot2",
+"effect-rot2/B-normal-prev/level"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "FIT",
+"qty": "E",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 4.5510547735154745,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 4.55133,
+"C": 3.70921
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "FIT",
+"qty": "c",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 3.7090685678948265,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 4.55133,
+"C": 3.70921
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "FIT",
+"qty": "resid",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "orient",
+"K": 298.15,
+"pair": null,
+"value": -4.848546852898039e-06,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 4.55133,
+"C": 3.70921
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "FIT",
+"qty": "resid",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 98.15,
+"pair": null,
+"value": -2.425605266731523e-05,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX・clX(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"離れた回転の準位を経る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"start": {
+"E": 4.55133,
+"C": 3.70921
+}
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"note": "当ての状態 ok"
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": -32.96120077842456,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": "pp",
+"value": -32.71406432526679,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": "po",
+"value": -32.882261013658784,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": "oo",
+"value": -33.04128689417484,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 75,
+"pair": null,
+"value": -12.185786128648122,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 75,
+"pair": "pp",
+"value": -12.079456316766029,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 75,
+"pair": "po",
+"value": -12.153979414624766,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 75,
+"pair": "oo",
+"value": -12.218805028206143,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 80,
+"pair": null,
+"value": -9.701469354438359,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 80,
+"pair": "pp",
+"value": -9.613072166028381,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 80,
+"pair": "po",
+"value": -9.675612792665971,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 80,
+"pair": "oo",
+"value": -9.728528972109949,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 98.15,
+"pair": null,
+"value": -2.9800242560526673,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 98.15,
+"pair": "pp",
+"value": -2.9435073709806256,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 98.15,
+"pair": "po",
+"value": -2.971361018044992,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 98.15,
+"pair": "oo",
+"value": -2.989857179732455,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": -2.4444363614446387,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": "pp",
+"value": -2.412356383721386,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": "po",
+"value": -2.4372433871854566,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": "oo",
+"value": -2.452796119586677,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 103.15,
+"pair": null,
+"value": -1.5812163838872912,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 103.15,
+"pair": "pp",
+"value": -1.556414580091754,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 103.15,
+"pair": "po",
+"value": -1.576435505029531,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 103.15,
+"pair": "oo",
+"value": -1.5871593924364134,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 113.15,
+"pair": null,
+"value": 0.8086428353675034,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 113.15,
+"pair": "pp",
+"value": 0.8123341545647637,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 113.15,
+"pair": "po",
+"value": 0.8064239398691238,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-rot2-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 113.15,
+"pair": "oo",
+"value": 0.8097119524556161,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"routes": "D2,D",
+"tag": "DB-fit-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": -34.72823211536748,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "level",
+"K": 50,
+"pair": null,
+"value": -33.87039278732769,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "effect",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2-level",
+"K": 50,
+"pair": null,
+"value": -0.8578393280397947,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B(離れた準位を経る効きを入れた道) − B(回転の準位を持つ道)・前の当ての数",
+"from": [
+"effect-rot2/B-normal-prev/rot2",
+"effect-rot2/B-normal-prev/level"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 113.15,
+"pair": null,
+"value": 0.28759488846958686,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "B-normal-prev",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "level",
+"K": 113.15,
+"pair": null,
+"value": 0.9344569556705358,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の setupsX・tablesX・curvesX・phaseX(+ tests/lib-w358bk-rotlevel.mjs の tailD)",
+"args": {
+"form": "r6nu9",
+"src": "prev",
+"routes": "D2,D",
+"tag": "DB-prev-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・位相の表の k の上の端 113.15 K",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-rot2",
+"qty": "effect",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2-level",
+"K": 113.15,
+"pair": null,
+"value": -0.6468620672009489,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B(離れた準位を経る効きを入れた道) − B(回転の準位を持つ道)・前の当ての数",
+"from": [
+"effect-rot2/B-normal-prev/rot2",
+"effect-rot2/B-normal-prev/level"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-calc",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 50,
+"pair": null,
+"value": -33.6,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bd-refit.mjs の GIVEN(種別だけの札)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-calcErr",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 50,
+"pair": null,
+"value": 0.5,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bd-refit.mjs の GIVEN(種別だけの札)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-calc",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 75,
+"pair": null,
+"value": -12.2,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bd-refit.mjs の GIVEN(種別だけの札)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-calcErr",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 75,
+"pair": null,
+"value": 0.3,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bd-refit.mjs の GIVEN(種別だけの札)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-calc",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 100,
+"pair": null,
+"value": -2.3,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bd-refit.mjs の GIVEN(種別だけの札)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-calcErr",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 100,
+"pair": null,
+"value": 0.3,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bd-refit.mjs の GIVEN(種別だけの札)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-meas",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 113.15,
+"pair": null,
+"value": 0.28,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bd-refit.mjs の GIVEN(種別だけの札)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-para-take",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 50,
+"pair": null,
+"value": -33.39,
+"unit": "cm³/mol",
+"mouth": "探索の器の採る数(与えられた値の表の、パラ水素の行)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-para-take",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 80,
+"pair": null,
+"value": -9.88,
+"unit": "cm³/mol",
+"mouth": "探索の器の採る数(与えられた値の表の、パラ水素の行)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-para-take",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 100,
+"pair": null,
+"value": -2.52,
+"unit": "cm³/mol",
+"mouth": "探索の器の採る数(与えられた値の表の、パラ水素の行)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-para-alt",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 50,
+"pair": null,
+"value": -33.85,
+"unit": "cm³/mol",
+"mouth": "与えられた値の表の、パラ水素の別の行(探索の器は採っていない)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-para-alt",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 80,
+"pair": null,
+"value": -10.42,
+"unit": "cm³/mol",
+"mouth": "与えられた値の表の、パラ水素の別の行(探索の器は採っていない)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": 0.37102322540022925,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 75,
+"pair": null,
+"value": -0.08260738247075672,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": -0.1392422387554504,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 113.15,
+"pair": null,
+"value": 0.562547502406953,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-meas"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": 0.27145675817659054,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-rot2-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": 0.11043353277636214,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − B-normal(模型の「パラ − 通常」)",
+"from": [
+"B-rot2-pair/B-pp",
+"B-rot2/B-normal"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 80,
+"pair": null,
+"value": 0.15370158889706076,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-rot2-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 80,
+"pair": null,
+"value": 0.045320198202265516,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − B-normal(模型の「パラ − 通常」)",
+"from": [
+"B-rot2-pair/B-pp",
+"B-rot2/B-normal"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": 0.09478863910137081,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-rot2-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": 0.014030877856821,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − B-normal(模型の「パラ − 通常」)",
+"from": [
+"B-rot2-pair/B-pp",
+"B-rot2/B-normal"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": 0.6387992215754394,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 75,
+"pair": null,
+"value": 0.014213871351877572,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": -0.1444363614446389,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 113.15,
+"pair": null,
+"value": 0.5286428353675033,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal − 与えられた値",
+"from": [
+"B-rot2/B-normal",
+"given/B-normal-meas"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": 0.6759356747332106,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-rot2-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": 0.247136453157772,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − B-normal(模型の「パラ − 通常」)",
+"from": [
+"B-rot2-pair/B-pp",
+"B-rot2/B-normal"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 80,
+"pair": null,
+"value": 0.2669278339716197,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-rot2-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 80,
+"pair": null,
+"value": 0.0883971884099779,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − B-normal(模型の「パラ − 通常」)",
+"from": [
+"B-rot2-pair/B-pp",
+"B-rot2/B-normal"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": 0.10764361627861385,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-rot2-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": 0.03207997772325255,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − B-normal(模型の「パラ − 通常」)",
+"from": [
+"B-rot2-pair/B-pp",
+"B-rot2/B-normal"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal-given",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 50,
+"pair": null,
+"value": 0.21000000000000085,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "採る数(パラ水素) − 与えられた値(通常の水素)",
+"from": [
+"given/B-para-take",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "paraMinusNormal-given",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 100,
+"pair": null,
+"value": -0.2200000000000002,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "採る数(パラ水素) − 与えられた値(通常の水素)",
+"from": [
+"given/B-para-take",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "line",
+"qty": "lim",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": null,
+"value": 1.5,
+"unit": "cm³/mol",
+"mouth": "探索の器の頭の行(走行の前に固定した線 —— 離れた回転の準位を経る効きを入れた道・当て直した数)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "line",
+"qty": "lim",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": 1.5,
+"unit": "cm³/mol",
+"mouth": "探索の器の頭の行(走行の前に固定した線 —— 線が回る効きを入れた道・当て直した数)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "line",
+"qty": "lim",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 75,
+"pair": null,
+"value": 0.9,
+"unit": "cm³/mol",
+"mouth": "探索の器の頭の行(走行の前に固定した線 —— 離れた回転の準位を経る効きを入れた道・当て直した数)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "line",
+"qty": "lim",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 75,
+"pair": null,
+"value": 0.9,
+"unit": "cm³/mol",
+"mouth": "探索の器の頭の行(走行の前に固定した線 —— 線が回る効きを入れた道・当て直した数)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "line",
+"qty": "lim",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 100,
+"pair": null,
+"value": 0.9,
+"unit": "cm³/mol",
+"mouth": "探索の器の頭の行(走行の前に固定した線 —— 離れた回転の準位を経る効きを入れた道・当て直した数)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "line",
+"qty": "lim",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 100,
+"pair": null,
+"value": 0.9,
+"unit": "cm³/mol",
+"mouth": "探索の器の頭の行(走行の前に固定した線 —— 線が回る効きを入れた道・当て直した数)",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-cc",
+"qty": "effect",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc-rot2",
+"K": 50,
+"pair": "po",
+"value": 0.011401074914346054,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc(と tests/lib-w358bo-rot2.mjs の phaseX)",
+"args": {
+"form": "old12",
+"src": "bofit",
+"pairs": "po,oo",
+"tag": "V0-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-cc",
+"qty": "effect",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc-rot2",
+"K": 50,
+"pair": "oo",
+"value": 0.023734459779483075,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc(と tests/lib-w358bo-rot2.mjs の phaseX)",
+"args": {
+"form": "old12",
+"src": "bofit",
+"pairs": "po,oo",
+"tag": "V0-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-cc",
+"qty": "effect",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc-rot2",
+"K": 50,
+"pair": "pp",
+"value": 2.0747847884194925e-11,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc(と tests/lib-w358bo-rot2.mjs の phaseX)",
+"args": {
+"form": "old12",
+"src": "bofit",
+"pairs": "pp",
+"tag": "V0pp-old12"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "derived",
+"qty": "effect-cc-sum",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc-rot2",
+"K": 50,
+"pair": null,
+"value": 0.01762603672013574,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) pp + (6/16) po + (9/16) oo",
+"from": [
+"effect-cc/effect"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "FIT-cc",
+"qty": "E",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": null,
+"pair": null,
+"value": 1.2318189887288336,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bp-cc.mjs の ccTable・Bcc(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"線が回る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"iters": 3
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"note": "収まり True"
+},
+{
+"set": "FIT-cc",
+"qty": "c",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": null,
+"pair": null,
+"value": 0.25779748140565867,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bp-cc.mjs の ccTable・Bcc(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"線が回る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"iters": 3
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 50,
+"pair": "pp",
+"value": -33.14204574835108,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 50,
+"pair": "po",
+"value": -33.2075387880328,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 50,
+"pair": "oo",
+"value": -33.26341071452356,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 75,
+"pair": "pp",
+"value": -12.241915344755139,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 75,
+"pair": "po",
+"value": -12.273715747830991,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 75,
+"pair": "oo",
+"value": -12.29630450231967,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 80,
+"pair": "pp",
+"value": -9.738596739413618,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 100,
+"pair": "pp",
+"value": -2.4339548020201875,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 100,
+"pair": "po",
+"value": -2.440878623573685,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 100,
+"pair": "oo",
+"value": -2.4385341638115867,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "old12",
+"src": "FIT-old12-2",
+"pairs": "pp,po,oo",
+"tag": "CC-old12-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "derived",
+"qty": "B-normal-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": -33.23487343170375,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) B-pp + (6/16) B-po + (9/16) B-oo",
+"from": [
+"B-cc-pair/B-pp",
+"B-cc-pair/B-po",
+"B-cc-pair/B-oo"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": 0.36512656829625456,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal-cc − 与えられた値",
+"from": [
+"derived/B-normal-cc",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "B-normal-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 75,
+"pair": null,
+"value": -12.284434397038632,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) B-pp + (6/16) B-po + (9/16) B-oo",
+"from": [
+"B-cc-pair/B-pp",
+"B-cc-pair/B-po",
+"B-cc-pair/B-oo"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 75,
+"pair": null,
+"value": -0.08443439703863298,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal-cc − 与えられた値",
+"from": [
+"derived/B-normal-cc",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "B-normal-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 100,
+"pair": null,
+"value": -2.439127126110411,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) B-pp + (6/16) B-po + (9/16) B-oo",
+"from": [
+"B-cc-pair/B-pp",
+"B-cc-pair/B-po",
+"B-cc-pair/B-oo"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 100,
+"pair": null,
+"value": -0.13912712611041123,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal-cc − 与えられた値",
+"from": [
+"derived/B-normal-cc",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": 0.24795425164892038,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-cc-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 80,
+"pair": null,
+"value": 0.14140326058638308,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-cc-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para-cc",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "cc",
+"K": 100,
+"pair": null,
+"value": 0.08604519797981247,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-cc-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "effect-cc",
+"qty": "effect",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc-rot2",
+"K": 50,
+"pair": "po",
+"value": 0.022850871693762542,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc(と tests/lib-w358bo-rot2.mjs の phaseX)",
+"args": {
+"form": "r6nu9",
+"src": "bofit",
+"pairs": "po,oo",
+"tag": "V0-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-cc",
+"qty": "effect",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc-rot2",
+"K": 50,
+"pair": "oo",
+"value": 0.050368484353256804,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc(と tests/lib-w358bo-rot2.mjs の phaseX)",
+"args": {
+"form": "r6nu9",
+"src": "bofit",
+"pairs": "po,oo",
+"tag": "V0-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "effect-cc",
+"qty": "effect",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc-rot2",
+"K": 50,
+"pair": "pp",
+"value": 0,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc(と tests/lib-w358bo-rot2.mjs の phaseX)",
+"args": {
+"form": "r6nu9",
+"src": "bofit",
+"pairs": "pp",
+"tag": "V0pp-r6nu9"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "derived",
+"qty": "effect-cc-sum",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc-rot2",
+"K": 50,
+"pair": null,
+"value": 0.036901349333867906,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) pp + (6/16) po + (9/16) oo",
+"from": [
+"effect-cc/effect"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "FIT-cc",
+"qty": "E",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": null,
+"pair": null,
+"value": 4.555577565415588,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bp-cc.mjs の ccTable・Bcc(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"線が回る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"iters": 3
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"note": "収まり True"
+},
+{
+"set": "FIT-cc",
+"qty": "c",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": null,
+"pair": null,
+"value": 3.7119209129926984,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bp-cc.mjs の ccTable・Bcc(+ tests/lib-w358bj-hroute.mjs の orientPhase・orientDQT・orientClT・solve2)",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"向きを止めた位相のずれの和を、向きで均す道"
+],
+[
+98.15,
+-2.98,
+"線が回る効きを入れた道"
+]
+],
+"stop": "量子の差の動き ≤ 1e-4・的の残り ≤ 1e-3 cm³/mol",
+"iters": 3
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 50,
+"pair": "pp",
+"value": -32.74881625442123,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 50,
+"pair": "po",
+"value": -32.89422638600603,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 50,
+"pair": "oo",
+"value": -33.02579879190543,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 75,
+"pair": "pp",
+"value": -12.099082398806843,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 75,
+"pair": "po",
+"value": -12.161318858545455,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 75,
+"pair": "oo",
+"value": -12.212290260278193,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 80,
+"pair": "pp",
+"value": -9.630910842001484,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-pp",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 100,
+"pair": "pp",
+"value": -2.4249763738554133,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-po",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 100,
+"pair": "po",
+"value": -2.441710420832415,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "B-cc-pair",
+"qty": "B-oo",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 100,
+"pair": "oo",
+"value": -2.4481598508120275,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・jBlocks・ccTable・Bcc",
+"args": {
+"form": "r6nu9",
+"src": "FIT-r6nu9-2",
+"pairs": "pp,po,oo",
+"tag": "CC-r6nu9-2"
+},
+"grid": "角 GL 12 × φ 12・刻み 0.0005・R 0.4〜5・l_max の足し 12・芯の奥の減り 25・刻み hmax 0.004・kh 0.08",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "derived",
+"qty": "B-normal-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": -32.959147731100394,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) B-pp + (6/16) B-po + (9/16) B-oo",
+"from": [
+"B-cc-pair/B-pp",
+"B-cc-pair/B-po",
+"B-cc-pair/B-oo"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": 0.6408522688996072,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal-cc − 与えられた値",
+"from": [
+"derived/B-normal-cc",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "B-normal-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 75,
+"pair": null,
+"value": -12.186100493286457,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) B-pp + (6/16) B-po + (9/16) B-oo",
+"from": [
+"B-cc-pair/B-pp",
+"B-cc-pair/B-po",
+"B-cc-pair/B-oo"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 75,
+"pair": null,
+"value": 0.013899506713542564,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal-cc − 与えられた値",
+"from": [
+"derived/B-normal-cc",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "B-normal-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 100,
+"pair": null,
+"value": -2.4442923472598843,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "(1/16) B-pp + (6/16) B-po + (9/16) B-oo",
+"from": [
+"B-cc-pair/B-pp",
+"B-cc-pair/B-po",
+"B-cc-pair/B-oo"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-normal-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 100,
+"pair": null,
+"value": -0.1442923472598845,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-normal-cc − 与えられた値",
+"from": [
+"derived/B-normal-cc",
+"given/B-normal-calc"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": 0.6411837455787719,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-cc-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 80,
+"pair": null,
+"value": 0.24908915799851705,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-cc-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "derived",
+"qty": "d-para-cc",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "cc",
+"K": 100,
+"pair": null,
+"value": 0.0950236261445867,
+"unit": "cm³/mol",
+"mouth": "台本の引き算・重みつきの和(材料の行から)",
+"args": {
+"formula": "B-pp − 採る数",
+"from": [
+"B-cc-pair/B-pp",
+"given/B-para-take"
+]
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": null,
+"planned": true
+},
+{
+"set": "zero-rot2",
+"qty": "z1",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 1.0302869668521453e-13,
+"unit": "相対",
+"mouth": "tests/lib-w358bo-rot2.mjs の manifoldX・tablesX・curvesX(零試験)",
+"args": {
+"gate": "1e-10·max(1,|V|)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-rot2",
+"qty": "z2",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 4.379812484911483e-13,
+"unit": "相対",
+"mouth": "tests/lib-w358bo-rot2.mjs の manifoldX・tablesX・curvesX(零試験)",
+"args": {
+"gate": "1e-12·max(1,|u|)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-rot2",
+"qty": "z3",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 4.141929740075767e-05,
+"unit": "比の外れ",
+"mouth": "tests/lib-w358bo-rot2.mjs の manifoldX・tablesX・curvesX(零試験)",
+"args": {
+"gate": "|比 − 1| ≤ 1e-3"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-rot2",
+"qty": "z5",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "rot2",
+"K": null,
+"pair": null,
+"value": 4.440892098500626e-16,
+"unit": "相対",
+"mouth": "tests/lib-w358bo-rot2.mjs の manifoldX・tablesX・curvesX(零試験)",
+"args": {
+"gate": "相対 ≤ 1e-12"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-rot2",
+"qty": "z4",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "level",
+"K": null,
+"pair": null,
+"value": 3.597122599785507e-14,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の tablesX・curvesX・phaseX(基底を最低の組だけに切った口・零試験)",
+"args": {
+"gate": "1e-6"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "conv",
+"qty": "set2-set1",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": "pp",
+"value": -0.012446319193124111,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の curvesDirect・phaseX(基底を 1 段広げた版と、同じ格子の版)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"pair": "pp",
+"Ks": "50,75,100",
+"tag": "G1-old12-pp",
+"gate": 0.05
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "conv",
+"qty": "set2-set1",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": "po",
+"value": -0.009098820331757906,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の curvesDirect・phaseX(基底を 1 段広げた版と、同じ格子の版)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"pair": "po",
+"Ks": "50,75,100",
+"tag": "G1-old12-po",
+"gate": 0.05
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "conv",
+"qty": "set2-set1",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "rot2",
+"K": 50,
+"pair": "oo",
+"value": -0.004086936250089934,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の curvesDirect・phaseX(基底を 1 段広げた版と、同じ格子の版)",
+"args": {
+"form": "old12",
+"src": "DFIT-old12b",
+"pair": "oo",
+"Ks": "50,75,100",
+"tag": "G1-old12-oo",
+"gate": 0.05
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "conv",
+"qty": "set2-set1",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": "pp",
+"value": -0.016331457845737418,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の curvesDirect・phaseX(基底を 1 段広げた版と、同じ格子の版)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"pair": "pp",
+"Ks": "50,75,100",
+"tag": "G1-r6nu9-pp",
+"gate": 0.05
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "conv",
+"qty": "set2-set1",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": "po",
+"value": -0.011411580493160045,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の curvesDirect・phaseX(基底を 1 段広げた版と、同じ格子の版)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"pair": "po",
+"Ks": "50,75,100",
+"tag": "G1-r6nu9-po",
+"gate": 0.05
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "conv",
+"qty": "set2-set1",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "rot2",
+"K": 50,
+"pair": "oo",
+"value": -0.0045551799703531515,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bo-rot2.mjs の curvesDirect・phaseX(基底を 1 段広げた版と、同じ格子の版)",
+"args": {
+"form": "r6nu9",
+"src": "DFIT-r6nu9b",
+"pair": "oo",
+"Ks": "50,75,100",
+"tag": "G1-r6nu9-oo",
+"gate": 0.05
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-cc",
+"qty": "z1",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": 50,
+"pair": "po",
+"value": 1.198539559155165e-06,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": 1e-06
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": false,
+"note": "門の外(門は動かしていない)"
+},
+{
+"set": "zero-cc",
+"qty": "z1",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": 50,
+"pair": "oo",
+"value": 2.76012678313009e-06,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": 1e-06
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": false,
+"note": "門の外(門は動かしていない)"
+},
+{
+"set": "zero-cc",
+"qty": "z3",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": null,
+"pair": null,
+"value": 2.6286758062573385e-15,
+"unit": "相対",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": "1e-10·max(1,|V|)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-cc",
+"qty": "z5",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": null,
+"pair": null,
+"value": 2.1410802020227493e-09,
+"unit": "相対",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": "1e-8"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-cc",
+"qty": "z6",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": null,
+"pair": null,
+"value": 2.8530511286817273e-12,
+"unit": "位相",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": "1e-7"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-cc",
+"qty": "z2",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": 50,
+"pair": null,
+"value": 2.0747847884194925e-11,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": 1e-06
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-cc",
+"qty": "z4",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": 50,
+"pair": "po",
+"value": 4.192040239394311,
+"unit": "比",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": "4 ± 0.4"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "zero-cc",
+"qty": "z4",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "cc",
+"K": 50,
+"pair": "oo",
+"value": 4.109779087311342,
+"unit": "比",
+"mouth": "tests/lib-w358bp-cc.mjs の effW・solveBlock・ccTable・Bcc(零試験)",
+"args": {
+"gate": "4 ± 0.4"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"pass": true
+},
+{
+"set": "one-FIT",
+"qty": "E",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": null,
+"pair": null,
+"value": 10.48378150162992,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bs-twoby2.mjs の fitOne",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"展開(古典 + 1 次 + 2 次)"
+],
+[
+98.15,
+-2.98,
+"位相のずれの和 + 束縛の項"
+]
+],
+"mass": "2 m_H",
+"stop": "的の残り ≤ 1e-7"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-FIT",
+"qty": "c",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": null,
+"pair": null,
+"value": 1.0708030717330126,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bs-twoby2.mjs の fitOne",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"展開(古典 + 1 次 + 2 次)"
+],
+[
+98.15,
+-2.98,
+"位相のずれの和 + 束縛の項"
+]
+],
+"mass": "2 m_H",
+"stop": "的の残り ≤ 1e-7"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 50,
+"pair": null,
+"value": -33.78381534807283,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 50,
+"pair": null,
+"value": -0.18381534807282662,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-para",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 50,
+"pair": null,
+"value": -0.3938153480728275,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 75,
+"pair": null,
+"value": -12.435750649312693,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 75,
+"pair": null,
+"value": -0.23575064931269374,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 80,
+"pair": null,
+"value": -9.881474163621926,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-para",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 80,
+"pair": null,
+"value": -0.0014741636219248733,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 100,
+"pair": null,
+"value": -2.4310089125483767,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 100,
+"pair": null,
+"value": -0.13100891254837688,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-para",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 100,
+"pair": null,
+"value": 0.08899108745162332,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 200,
+"pair": null,
+"value": 10.922478761948149,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 200,
+"pair": null,
+"value": -0.06752123805185128,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 400,
+"pair": null,
+"value": 15.750920766009799,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 400,
+"pair": null,
+"value": 0.06092076600979901,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 500,
+"pair": null,
+"value": 16.31780057211115,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 12,
+"form": "main",
+"route": "one",
+"K": 500,
+"pair": null,
+"value": 0.12780057211114837,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-old12",
+"tag": "AROWS-old12"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-FIT",
+"qty": "E",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": null,
+"pair": null,
+"value": 27.909725153244587,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bs-twoby2.mjs の fitOne",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"展開(古典 + 1 次 + 2 次)"
+],
+[
+98.15,
+-2.98,
+"位相のずれの和 + 束縛の項"
+]
+],
+"mass": "2 m_H",
+"stop": "的の残り ≤ 1e-7"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-FIT",
+"qty": "c",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": null,
+"pair": null,
+"value": 17.776450045946962,
+"unit": "器の単位",
+"mouth": "tests/lib-w358bs-twoby2.mjs の fitOne",
+"args": {
+"targets": [
+[
+298.15,
+14.38,
+"展開(古典 + 1 次 + 2 次)"
+],
+[
+98.15,
+-2.98,
+"位相のずれの和 + 束縛の項"
+]
+],
+"mass": "2 m_H",
+"stop": "的の残り ≤ 1e-7"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 50,
+"pair": null,
+"value": -33.39915148576706,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 50,
+"pair": null,
+"value": 0.2008485142329448,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-para",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 50,
+"pair": null,
+"value": -0.009151485767056045,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 75,
+"pair": null,
+"value": -12.321511067475369,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 75,
+"pair": null,
+"value": -0.12151106747536922,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 80,
+"pair": null,
+"value": -9.800305598091786,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-para",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 80,
+"pair": null,
+"value": 0.07969440190821508,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 100,
+"pair": null,
+"value": -2.4366491677980875,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 100,
+"pair": null,
+"value": -0.13664916779808767,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-para",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 100,
+"pair": null,
+"value": 0.08335083220191253,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 200,
+"pair": null,
+"value": 10.870676439866276,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 200,
+"pair": null,
+"value": -0.11932356013372392,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 400,
+"pair": null,
+"value": 15.793013259315504,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 400,
+"pair": null,
+"value": 0.10301325931550487,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-B",
+"qty": "B-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 500,
+"pair": null,
+"value": 16.385518287853696,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-d",
+"qty": "d-normal",
+"gas": "H2",
+"nu": 9,
+"form": "col1",
+"route": "one",
+"K": 500,
+"pair": null,
+"value": 0.19551828785369452,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {
+"src": "AFIT-r6nu9",
+"tag": "AROWS-r6nu9"
+},
+"grid": "ボース粒子・偶の l・R_m 5・表 98.15 K の端と 500 K の端",
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-one",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 50,
+"pair": null,
+"value": -33.6,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-one",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 75,
+"pair": null,
+"value": -12.2,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-one",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 100,
+"pair": null,
+"value": -2.3,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-one",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 200,
+"pair": null,
+"value": 10.99,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-one",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 400,
+"pair": null,
+"value": 15.69,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "given",
+"qty": "B-normal-one",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": null,
+"K": 500,
+"pair": null,
+"value": 16.19,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の oneRows",
+"args": {},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true
+},
+{
+"set": "one-read",
+"qty": "width",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "one",
+"K": 50,
+"pair": null,
+"value": 0.5,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の readRow・readAll",
+"args": {
+"rule": "走行の前に決めた読み方(開きが与えられた値の幅より小さい行は、2 つの形を分けない)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"verdict": "none"
+},
+{
+"set": "one-read",
+"qty": "width",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "one",
+"K": 75,
+"pair": null,
+"value": 0.3,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の readRow・readAll",
+"args": {
+"rule": "走行の前に決めた読み方(開きが与えられた値の幅より小さい行は、2 つの形を分けない)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"verdict": "none"
+},
+{
+"set": "one-read",
+"qty": "width",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "one",
+"K": 100,
+"pair": null,
+"value": 0.3,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の readRow・readAll",
+"args": {
+"rule": "走行の前に決めた読み方(開きが与えられた値の幅より小さい行は、2 つの形を分けない)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"verdict": "none"
+},
+{
+"set": "one-read",
+"qty": "width",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "one",
+"K": 200,
+"pair": null,
+"value": 0.16,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の readRow・readAll",
+"args": {
+"rule": "走行の前に決めた読み方(開きが与えられた値の幅より小さい行は、2 つの形を分けない)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"verdict": "none"
+},
+{
+"set": "one-read",
+"qty": "width",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "one",
+"K": 400,
+"pair": null,
+"value": 0.09,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の readRow・readAll",
+"args": {
+"rule": "走行の前に決めた読み方(開きが与えられた値の幅より小さい行は、2 つの形を分けない)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"verdict": "none"
+},
+{
+"set": "one-read",
+"qty": "width",
+"gas": "H2",
+"nu": null,
+"form": null,
+"route": "one",
+"K": 500,
+"pair": null,
+"value": 0.09,
+"unit": "cm³/mol",
+"mouth": "tests/lib-w358bs-twoby2.mjs の readRow・readAll",
+"args": {
+"rule": "走行の前に決めた読み方(開きが与えられた値の幅より小さい行は、2 つの形を分けない)"
+},
+"grid": null,
+"node": "v22.23.5",
+"ranAt": "2026-11-30",
+"planned": true,
+"verdict": "none"
+}
+]
+}

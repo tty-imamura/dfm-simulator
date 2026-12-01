@@ -59,6 +59,7 @@ export const DECL = Object.freeze({
   conv: Object.freeze({ K: 50, gate: 0.05 }),              // 基底を 1 段広げた版との差の門(探索の記録の行で見る —— 器は数え直さない)
   line: Object.freeze({ K: fz([50, 75, 100]), lim: fz([1.5, 0.9, 0.9]), col: 'col1', note: '走行の前に固定した線(並べる列 1 の、通常の水素の差の大きさ)—— 線を固定した道ごとに分けて、探索の記録として、そのまま書く(器の門には、しない)' }),
   outside: Object.freeze({ name: 'cc-z1', gate: 1e-6, note: '線が回る効きを入れた道の零試験のうち、門の外だった 1 つ(向きに依らない形で、この道の B − 1 本の曲線の B)—— 門は動かしていない。器の門には、しない' }),
+  settle: '尺度の走り直し(settleRun)は原子 1 個の形にした水素の 50 K —— 通常の水素の 50 K は 1 回だけ(曲線 9 本の位相の表が重い)',
   reduced: '器が数え直すのは、離れた回転の準位を経る効きを入れた道の通常の水素の 50 K(2 つの形・対ごと)と、原子 1 個の形にした水素の 50 K(2 つの形)と、零試験 5 つだけ。ほかの温度・パラ水素・線が回る効きを入れた道・当て直し・基底を 1 段広げた版は、探索の走行の記録',
   notCounted: fz(['同じ粒の入れ替え(核のスピンの数え分け)', 'j 2・3 の分子(熱の重み)', '分子の伸び縮み', '箱(粒を動かす走行)']),
 });
@@ -124,13 +125,19 @@ export function z5(canon) {
   return { what: '回転の定数と準位の差 E₂ − E₀・E₃ − E₁ が、前の lib の数から数えた数と同じ(相対 ≤ ' + DECL.zero.z5 + ')', BROT2: X.BROT2, BROT2_K: X.BROT2 * tau(), E2mE0_K: (X.Erot(2) - X.Erot(0)) * tau(), E3mE1_K: (X.Erot(3) - X.Erot(1)) * tau(), max: mx, ok: mx <= DECL.zero.z5 };
 }
 
-/* ───────── 本体(器の本体 —— settleRun が Math の関数をずらして走らせ直す) ───────── */
+/* ───────── 本体(器の本体) ───────── */
+/** 原子 1 個の形にした水素の 50 K(settleRun が Math の関数をずらして走らせ直す部分 —— 1 回 20 s の桁) */
 export function body() {
-  const t0 = Date.now(), tm = {}, mark = (k) => { tm[k] = { wallSec: (Date.now() - t0) / 1000 }; }, J0 = { recount: [], one: [] };
-  for (const key of DECL.forms) { for (const r of normalB(P[key], DECL.TK)) J0.recount.push({ form: key, K: r.K, B: r.B, pairs: { pp: r.pairs.pp.B, po: r.pairs.po.B, oo: r.pairs.oo.B } }); mark('normal-' + key); }
-  for (const key of DECL.forms) { for (const r of oneCenter(ONE[key], DECL.TK)) J0.one.push({ form: key, K: r.K, B: r.B }); mark('one-' + key); }
+  const t0 = Date.now(), tm = {}, J0 = { one: [] };
+  for (const key of DECL.forms) { for (const r of oneCenter(ONE[key], DECL.TK)) J0.one.push({ form: key, K: r.K, B: r.B }); tm['one-' + key] = { wallSec: (Date.now() - t0) / 1000 }; }
   J0.timing = tm;
   return J0;
+}
+/** 離れた回転の準位を経る効きを入れた道の通常の水素の 50 K(1 回だけ —— 曲線 9 本の位相の表が重いので、尺度の走り直しはしない。値は 0 に潰す葉の無い大きさ〔B と対ごとの B —— どれも 30 cm³/mol の桁〕) */
+export function bodyNormal() {
+  const t0 = Date.now(), tm = {}, recount = [];
+  for (const key of DECL.forms) { for (const r of normalB(P[key], DECL.TK)) recount.push({ form: key, K: r.K, B: r.B, pairs: { pp: r.pairs.pp.B, po: r.pairs.po.B, oo: r.pairs.oo.B } }); tm['normal-' + key] = { wallSec: (Date.now() - t0) / 1000 }; }
+  return { recount, timingN: tm };
 }
 /** 零試験の全部(Math の関数をずらさない走行で —— finish から)。canon は器が渡す(lib はファイルを読まない) */
 export function pureScenes(canon) { return { z1: z1(), z2: z2(), z3: z3(), z4: z4(canon.z4), z5: z5(canon.z5) }; }
