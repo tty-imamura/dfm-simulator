@@ -139841,6 +139841,73 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 // ==== 第362便c の塊(ここまで)====
 
+// ==== 第363便b の塊(ここから —— docs.planAnswers363b の 1 ブロック。root は SKIP)====
+// ---- 第363便b(原仮定者の回答(2026-11-30)・統括の検証項目 R553): **構成案に、2026-11-30 の回答 3 本を継ぐ(論文 1 の初版・論文 3 は太陽系まで・太陽系の外の天体は論文 4)**
+// ----   docs.planAnswers363b: ① 構成案(文書の lib の checkPlan363b —— 第362便c の検査が通る〔見出しを足していない〕・継いだ塊 3 つが各論文の節の内の第362便c の塊の直後に lib の字のまま 1 回・
+// ----     回答 3 本が字のまま・§7〜§9 の行が第362便c の行の直後・材料の候補の表の本が beta の html の在位の本〔絵文字も同じ・退役でない〕で「指されている所」が継ぐ前の本書と同じ・書かない語・但し書き)
+// ----   ② PHYSICS〔第363便b〕(〔第362便d〕の後・次の節の見出しの前・前の空行 1 つ —— 次の見出しまでで読む)と AI_SPEC §445(§443 の後 —— 次の見出しまで)が lib の字 ③ post-merge の塊
+// ----   ④ 書かない語・禁句・報の番号・コードの書式でない κ(節・項・lib)⑤ 変異の自己試験(lib の mutate363b ≥ 4 本 + 節の 1 字)
+{
+  await (async () => {   // 第310便c(heap)
+  const wDoc = path.join(ROOT, 'tests', 'lib-w363b-plananswers.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wDoc))) {
+    console.log('SKIP docs.planAnswers363b(第363便b の構成案の回答の継ぎの前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let D0 = null, err0 = null;
+  try { D0 = await import('file://' + wDoc); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  const bad = [], cases = [];
+  const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), PP = rd('docs/PAPER_PLAN.md'), PM = rd('tools/post-merge-qa.sh'), HT = rd(TARGET);
+  if (err0) bad.push('文書の lib が読めない: ' + err0);
+  else try {
+    // ① 構成案
+    for (const b of D0.checkPlan363b(PP, HT)) bad.push('① ' + b);
+    cases.push(`① 構成案: 継いだ塊 ${Object.keys(D0.ADDS).length}・回答 ${Object.keys(D0.ANSWERS).length} 本・継いだ行 ${D0.ADD_LINES_363B.length}・材料の候補の表 ${D0.CAND.length} 行(本 ${D0.CAND.reduce((s, r) => s + r.books.length, 0)}・指されていない ${D0.CAND_UNPOINTED})`);
+    // ② PHYSICS の節・AI_SPEC の項(次の見出しまで)
+    const i0 = PH.indexOf('\n〔第363便b — '), i7 = PH.indexOf('\n## 7. 論文'), iD = PH.indexOf('\n〔第362便d — ');
+    const sec = i0 >= 0 ? secUntilNext329c(PH, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n〔第\d+便 — |\n## /).replace(/^\n/, '') : '';
+    if (!(i0 >= 0 && (i7 < 0 || i0 < i7) && iD >= 0 && iD < i0 && PH.slice(0, i0 + 1).endsWith('\n\n') && !PH.slice(0, i0 + 1).endsWith('\n\n\n')))
+      bad.push('② PHYSICS〔第363便b〕が無いか〔第362便d〕の節の前か「## 7.」の後ろか、前の空行が 1 つでない');
+    const full = D0.sectionOf(), ai = D0.aiItem();
+    if (sec.replace(/\n+$/, '') !== full) bad.push('② PHYSICS〔第363便b〕が文書の lib の節の全文(sectionOf)と逐語で同じでない');
+    const a2 = AS.indexOf('\n## 445. 第363便b'), aiSec = a2 >= 0 ? secUntilNext329c(AS, a2, '\n## ').replace(/^\n/, '').replace(/\n+$/, '') : '';
+    if (!(a2 >= 0 && aiSec === ai && AS.indexOf('\n## 443. 第362便d') >= 0 && AS.indexOf('\n## 443. 第362便d') < a2)) bad.push('② AI_SPEC §445(§443 の後)が文書の lib の字(aiItem)と同じでない');
+    for (const w of ['R553', 'tests/lib-w363b-plananswers.mjs', 'docs.planAnswers363b', '原仮定者の回答(2026-11-30)', '論文 1', '論文 3', '論文 4', '数えていない', '論文 4 で使うと決めたものではない', '変えていないもの', 'README'])
+      if (sec.indexOf(w) < 0) bad.push('② PHYSICS〔第363便b〕に「' + w + '」が無い');
+    cases.push(`② PHYSICS〔第363便b〕(${full.split('\n').length} 行)・AI_SPEC §445 が文書の lib の字・必須の語`);
+    // ③ post-merge
+    if (!(PM.indexOf('# ==== 第363便b の塊(ここから)====') > PM.indexOf('# ==== 第362便d の塊(ここまで)====') && PM.indexOf('# ==== 第362便d の塊(ここまで)====') >= 0 && /DEFAULT_WAVE_IDS docs\.planAnswers363b/.test(PM))) bad.push('③ post-merge に第363便b の塊(第362便d の塊の後)');
+    cases.push('③ post-merge の塊');
+    // ④ 書かない語・禁句・来歴の字・κ(節・項・lib)
+    const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
+    const NGC = [cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb]), cpC([0x96fb, 0x8377]), cpC([0x30af, 0x30fc, 0x30ed, 0x30f3]), cpC([0x30d6, 0x30ea, 0x30fc, 0x30d5]), cpC([0x53f0, 0x5e33]), cpC([0x4e0b, 0x898b])]
+      .concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA'].map(rvC));   // 禁句(文字で持たない)
+    const W363b = ['たっ合', 'たっま決', 'たけ導', 'たきで明説', 'ためか確', 'たし認確', 'たし示', 'たし現再'].map(rvC);
+    const stripQ = (t) => String(t || '').replace(/「[^」]*」/g, '');
+    const texts = [['PHYSICS〔第363便b〕', sec], ['AI_SPEC §445', aiSec], ['文書の lib', rd('tests/lib-w363b-plananswers.mjs')]];
+    for (const [nm, tx] of texts) {
+      for (const w of NGC) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に禁句(' + w.length + ' 字)');
+      if (nm !== '文書の lib') for (const w of W363b) if (stripQ(tx).indexOf(w) >= 0) bad.push('④ ' + nm + ' に言い切りの語(' + w.length + ' 字)');
+      if (/第\d+報|\bAN\d+|dfm-simulator-private|roadmap_handoff|DECISIONS_OPEN/.test(tx)) bad.push('④ ' + nm + ' に報の番号・回答の番号か private の字');
+      if (nm !== '文書の lib' && /(^|[^_A-Za-z`])κ/.test(tx.replace(/`[^`\n]*`/g, ''))) bad.push('④ ' + nm + ' にコードの書式でない κ');
+    }
+    cases.push('④ 書かない語・禁句・報の番号・回答の番号・private の字・コードの書式でない κ(節・項・lib)');
+    // ⑤ 変異
+    const M = D0.mutate363b(PP, HT);
+    for (const b of M.bad) bad.push('⑤ ' + b);
+    if (M.n < 4) bad.push('⑤ 変異が 4 本未満');
+    { const s3 = sec.replace('論文 3 は太陽系まで', '論文 3 は太陽系の外まで');
+      if (s3 === sec || s3.replace(/\n+$/, '') === full) bad.push('⑤ 変異(節の 1 字)で落ちない'); }
+    cases.push(`⑤ 変異 ${M.n + 1}(lib ${M.n}: ${M.cases.filter((c) => /落ちる/.test(c)).length} 本が落ちる・節の 1 字)`);
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.planAnswers363b', bad.length === 0,
+    `**構成案に、2026-11-30 の回答 3 本を継ぐ(論文 1 の ⑨ の後ろ 初版 = v0.9・論文 3 の ⑩ の後ろ 太陽系まで・論文 4 の ⑪ の後ろ 太陽系の外の天体と材料の候補の表〔指すだけ〕・§7〜§9)と PHYSICS〔第363便b〕・AI_SPEC §445**(第363便b・R553 —— 文書だけ・原稿と README は変えていない・見出しは足していない): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第363便b の塊(ここまで)====
+
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
 // ----   **背景軸引きずりの大きさの窓(条件の一覧・前提の組ごとの窓・重力の側の列の入力の感度・離心率のある軌道の (M) の歪みの平均 —— 仮の値の行は印つき)**

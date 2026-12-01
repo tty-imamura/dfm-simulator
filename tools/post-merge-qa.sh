@@ -2134,6 +2134,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planReplace362c"
 #   決まった一覧の全部をちょうど 1 回ずつ持つことを見る〔行が別の行の写しに替わると落ちる・順には依らない〕/ docs.gateCover362d —— PHYSICS〔第362便d〕・AI_SPEC §443・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateCover362d docs.gateCover362d"
 # ==== 第362便d の塊(ここまで)====
+# ==== 第363便b の塊(ここから)====
+# 第363便b(統括の検証項目 R553 —— html は変えない: 構成案に、2026-11-30 の回答 3 本を継ぐ —— 論文 1 の ⑨・論文 3 の ⑩・論文 4 の ⑪ の後ろと §7〜§9): 枝 b の新設 1 本
+#   (docs.planAnswers363b —— 継いだ塊と回答の字と材料の候補の表の本〔在位〕・PHYSICS〔第363便b〕と AI_SPEC §445 が文書の lib の字・変異)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planAnswers363b"
+# ==== 第363便b の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
