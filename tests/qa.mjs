@@ -140464,7 +140464,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----   (新設 —— 器 tests/exp-w365b-gasrows.mjs〔html を読まない〕・lib tests/lib-w365b-gasrows.mjs(探索の lib 3 本の口を呼ぶ・酸素と水の口は写した)・文書の lib tests/lib-w365b-gasrowsdoc.mjs・正本 tests/out/gasrows-365b.json・
 // ----   探索の走行の記録 tests/data-w365b-gasrowsrec.json。html・本の宣言・エンジン・受理器・既存の lib の本文は変えない)。世代切替 = beta 対象 ∧ 器・lib・文書の lib が在る
 // ----   behavior.gasrows365b(正本と照合 —— html を読まない。器の全部の走り直しは約 2 分なので、QA では酸素(1 つの中心の粒)と水の押しの外れの残りの行〔数 s〕を第338便c の recheckRun で、零試験 3 つを作り直す):
-// ----     ① 版・宣言 ② 酸素(1 つの中心の粒)と水の 12 行と零試験 3 つを作り直して正本と同じ
+// ----     ① 版・宣言 ② 酸素(1 つの中心の粒)と水の 12 行と零試験 3 つを作り直して正本と同じ(零試験は、どちらも門の内で、差が門の値の内)
 // ----     ③ QA の中で別に書いた式: 粘性の差 %・違う種の対の差・酸素と水の差・2 × 2 の効き(角の差)・数を 1 つ足した列の線の内の数(置き方 R は記録の葉と同じ)・記録の札・記録との照らし
 // ----     ④ 門を正本の写しで作り直して同じ・変異 4(記録との差・零試験の欠け・粘性の行の欠け・不安定の葉)で、その門が落ちる・呼ぶだけ(lib は探索の lib 3 本 + 1 本を import・文書の lib は import しない・html を読まない・終了コードの行)
 {
@@ -140507,7 +140507,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (RC.diffs.o2.n > 0) bad.push('② 酸素と水の行の作り直しが正本と違う(' + RC.diffs.o2.n + ' 葉・最大 ' + RC.diffs.o2.worst + ')—— 器を走らせ直して正本を書き直す');
         if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
         const Z = L.pureScenes(CA);
-        if (!(['z1', 'z2', 'z3'].every((k) => Z[k].ok && (Z[k].max === J.pure.scenes[k].max || near(Z[k].max, J.pure.scenes[k].max, 1e-6))))) bad.push('② 零試験 z1・z2・z3 の作り直しが正本と違う');
+        if (!(['z1', 'z2', 'z3'].every((k) => Z[k].ok && J.pure.scenes[k].ok === true && Math.abs(Z[k].max - J.pure.scenes[k].max) <= L.DECL.zero[k]))) bad.push('② 零試験 z1・z2・z3 の作り直しが正本と違う(どちらも門の内で、差が門の値の内 —— Node の版で末の桁が動く)');
         cases.push(`② 酸素(1 つの中心の粒)と水の押しの外れ 12 行を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves})・零試験 z1(${Z.z1.max.toExponential(2)})・z2・z3`);
         // ③ QA の中で別に書いた式
         let n3 = 0;
