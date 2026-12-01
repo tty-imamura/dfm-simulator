@@ -2154,6 +2154,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS ui.xkDescLens364a lint.symLiteral364a docs.s
 #   各行の中の出典の並びが lib の与えられた値の表の鍵の全部をちょうど 1 回ずつ持つことを見る〔写し・知らない名・空で落ちる・順には依らない〕/ docs.gateInner364b —— PHYSICS〔第364便b〕・AI_SPEC §447・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateInner364b docs.gateInner364b"
 # ==== 第364便b の塊(ここまで)====
+# ==== 第365便b の塊(ここから)====
+# 第365便b(統括の検証項目 R557 —— html は変えない): 枝 b の新設 2 本(behavior.gasrows365b —— 零試験と酸素の行を作り直して正本と同じ・2 × 2 の効きを別に書いた式 /
+#   docs.gasrows365b —— 正本の門・記録の欄と札・PHYSICS〔第365便b〕と AI_SPEC §449 が文書の lib の字・書かない語)と、新しい段 gasrows-365b
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gasrows365b docs.gasrows365b"
+# ==== 第365便b の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)

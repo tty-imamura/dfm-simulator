@@ -203,7 +203,7 @@ export function recCompare(J0, rows) {
     const e = J0.eta[col];
     for (const q of e.rows) out.push({ part: 'eta', col, K: q.K, mine: q.dPct, rec: pick(rows, (r) => r.set === 'etaH' && r.col === col && r.qty === 'etaPct' && r.K === q.K) });
     out.push({ part: 'eta', col, K: null, mine: e.slope, rec: pick(rows, (r) => r.set === 'etaH' && r.col === col && r.qty === 'slope') });
-    for (const q of J0.cross[col].rows) out.push({ part: 'cross', col, K: q.K, mine: q.B12, rec: pick(rows, (r) => r.set === 'cross' && r.col === col && r.qty === 'B12' && r.K === q.K && r.rule === 'a') });
+    for (const q of J0.cross[col].rows) out.push({ part: 'cross', col, K: q.K, mine: q.d, rec: pick(rows, (r) => r.set === 'cross' && r.col === col && r.qty === 'dB12' && r.K === q.K && r.rule === 'a') });
   }
   for (const q of J0.o2) out.push({ part: 'o2', col: q.col, shape: q.shape, K: q.K, mine: q.d, rec: pick(rows, (r) => r.set === 'o2h2o' && r.qty === 'dB' && r.col === q.col && r.shape === q.shape && r.K === q.K) });
   for (const r of out) r.d = r.rec === null ? null : r.mine - r.rec;

@@ -3832,6 +3832,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/kqio-361h.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第361便h: 零試験 6(周期の照らしの書き写し・列 5 の両端・周期の比・イオを外した列)/イオの周期の照らし 5 筋書き × 2 値/列 6 × 筋書き 5 の割り当てと端/後から足した列(イオの値の X の端・記号の条件)' }),
   // ==== 第361便h の塊(ここまで)====
+  // ==== 第365便b の塊(ここから)====
+  // ---- 第365便b(統括の検証項目 R557): **論文 5 の気体の圧力 —— 2 列の表の残りの行: 通常の水素の粘性 5 温度 × 2 つの形・違う種の対の項 50・100 K × 2 つの形・酸素と水の押しの外れの残りの行を、記録の当ての数から数え直す器**
+  //   (段 gasrows-365b —— 正本 tests/out/gasrows-365b.json・lib tests/lib-w365b-gasrows.mjs —— 探索の lib 3 本の口を呼ぶ・酸素と水は写した口。入力は探索の走行の記録 tests/data-w365b-gasrowsrec.json と tests/out/softgasq-360e.json)。
+  //   **診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。正本は第338便c の settleRun で書く(通常の水素の粘性 —— 違う種の対と、酸素と水の行は 1 回だけ)。全部で 2 分の桁。
+  S('gasrows-365b', 'node tests/exp-w365b-gasrows.mjs', ['tests/out/gasrows-365b.json'], 240, { secSource: 'w365b-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'softgasq-360e'],   // 順序だけ(import する探索の lib の閉包・零試験 z3 が読む正本)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 水素の粘性の位相の表と、違う種の対の曲線を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/gasrows-365b.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第365便b: 零試験 3(違う種の対の置き方 3 つの戻り・単位の換算・写した口のヘリウム 300 K)/通常の水素の粘性 5 温度と依り方 × 2 つの形・違う種の対の項 50・100 K × 2 つの形・酸素と水の押しの外れの残りの行 18 × 記録の数との照らし(門 1e-9)/2 × 2 の 4 つの角は記録から(門にしない)' }),
+  // ==== 第365便b の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
