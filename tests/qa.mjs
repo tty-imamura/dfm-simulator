@@ -88986,6 +88986,11 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
             shapeToyDisk: /^(κ|kappa)$/, plutoCharonDFM: /^kappa$/ };
           const ALLOW_WHY = { shapeToyClusterCore: '中心の調和ポテンシャルの係数 κ₀', shapeToyDiskCore: '同上', shapeToyArmCore: '同上', shapeToySpiralCore: '同上',
             shapeToyDisk: '周転円の振動数 κ(Ω < √κ)', plutoCharonDFM: '宣言の鍵 relativeDrag.kappa' };
+          // ==== 第363便a の塊(ここから)====
+          // 第363便a(R552): 世代切替 —— 中心つき形状トイ 4 本の説明の欄で、中心重力の係数を C_k と書いた世代(分かれ目は html の中身 —— 🎱 の注記が C_k の字)は、
+          //   4 本の許可を外す(4 本の説明の欄に C_k が日英とも在り、旧い字が無いことは lint.kSymbols363a が見る)。🥏(周転円の振動数)・⛄ の許可は、そのまま。
+          if (H316b.indexOf('〔C_k は形状の本の中心重力の係数 [時間⁻²]') >= 0) for (const id363a of ['shapeToyClusterCore', 'shapeToyDiskCore', 'shapeToyArmCore', 'shapeToySpiralCore']) { delete ALLOW[id363a]; delete ALLOW_WHY[id363a]; }
+          // ==== 第363便a の塊(ここまで)====
           const RC3 = ['earthMoonInertial', 'earthMoonSunInertial', 'mercurySunInertialFit'];
           const seenAllow = {}, hitsProv = [], hitsSym = [];
           let nStr = 0, nKey = 0;
@@ -89106,6 +89111,11 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
     const KAPPA_ALLOW = { psrDoubleABCF: K_CF, psrJ1757CF: K_CF, psrJ1946CF: K_CF, psrB1534CF: K_CF, compactForceToy: K_CF,
       plutoCharonKF0Control: '相対すべり則の係数(鍵 relativeDrag.kappa —— pairSlip)', plutoCharonSyncZero: '相対すべり則の係数(同上)',
       saturnZonalD68: '近点の周転円の振動数(ϖ̇ = C(Ω − κ))' };
+    // ==== 第363便a の塊(ここから)====
+    // 第363便a(R552): 世代切替 —— 🪗 の説明の欄で、案 K の結合の係数を K_k と書いた世代(分かれ目は html の中身 —— 「宣言の鍵は kappa」の 1 句)は、🪗 の許可を外す
+    //   (🪗 に K_k が日英とも在り、カッパが無いことは lint.kSymbols363a が見る)。退役の CF 4 本・🌨️☃️・📡 の許可は、そのまま。
+    if (H316c.indexOf('K_k=6 —— 宣言の鍵は kappa') >= 0) delete KAPPA_ALLOW.compactForceToy;
+    // ==== 第363便a の塊(ここまで)====
     const SKIP_PATH = /^(?:physics|bodies|id|fitRecord|massCalibration|massLedger|timeRef|status|en\.status|descStruct\.brief|en\.descStruct\.brief|_[A-Za-z]\w*)(?:\.|$)|^claims\.\d+\.testId$/;
     const walk = (o, pre, out) => { if (typeof o === 'string') out.push([pre, o]); else if (o && typeof o === 'object') for (const k of Object.keys(o)) walk(o[k], pre ? pre + '.' + k : k, out); return out; };
     // ① 後半 71 本
@@ -103354,6 +103364,15 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       if (AS335a.APPSYM_VERSION_335A !== 'w335a-appsym-1' || AS335a.SYMBOLS_335A.map((s) => s.id + '→' + s.to).join('|') !== 'W_bg→W₀|D_bg→D₀|kappa0→Y_k'
         || AS335a.ALLOW_335A.length !== 22 || AS335a.CORE_FIELD_IDS_335A.length !== 4 || AS335a.STATIC_BG_IDS_335A.length !== 4 || AS335a.ALLOW_335A.some((a) => !a.why || !(a.n > 0))) bad.push('① 版と宣言');
       cases.push(`① ${AS335a.APPSYM_VERSION_335A}: 記号 ${AS335a.SYMBOLS_335A.map((s) => s.id + ' → ' + s.to).join('・')}・許可 ${AS335a.ALLOW_335A.length} 項(理由つき)・形状の本 ${AS335a.CORE_FIELD_IDS_335A.length} 本・静止背景の本 ${AS335a.STATIC_BG_IDS_335A.length} 本・注記 日英`);
+      // ==== 第363便a の塊(ここから)====
+      // 第363便a(R552): 世代で分ける —— 形状の本 4 本の中心重力の係数を C_k と書いた世代(html の注記の字で分ける)は、許可の一覧 ALLOW_363A(当時の 22 項から 4 本の許可を外した 18 項 ——
+      //   SIM_STATE_DERIVED の 1 件は、そのまま)と、C_k の字の注記(日英 1 か所ずつ)で照らす。当時の定数 ALLOW_335A(22 項)・CORE_NOTE_335A は lib に残す(過去の節の「許可 N 件」の照合)。
+      { const g363a = typeof AS335a.appSymGenOf === 'function' ? AS335a.appSymGenOf(SRC335a.html) : '335a';
+        if (g363a === '363a' && !(AS335a.APPSYM_GEN_VERSION_363A === 'w363a-appsym-gen-1' && AS335a.ALLOW_363A.length === 18
+          && AS335a.ALLOW_363A.filter((x) => x.sym === 'kappa0').map((x) => x.region + ':' + x.owner + ':' + x.n).join('|') === 'code:SIM_STATE_DERIVED:1'
+          && !AS335a.ALLOW_363A.some((x) => AS335a.CORE_FIELD_IDS_335A.includes(x.owner)))) bad.push('① 第363便a の世代の宣言(版・許可 18 項・SIM_STATE_DERIVED の 1 件・形状の本の許可 0)');
+        cases.push(g363a === '363a' ? `世代 363a(${AS335a.APPSYM_GEN_VERSION_363A} —— 形状の本 4 本の中心重力の係数は C_k の字・許可 ${AS335a.ALLOW_363A.length} 項・注記は C_k の字)` : '世代 335a(当時の許可 22 項・注記)'); }
+      // ==== 第363便a の塊(ここまで)====
       R335a = AS335a.checkAppSymbols335a(SRC335a);
       for (const b of R335a.bad) bad.push('② ' + b);
       cases.push('② ' + R335a.cases.join(' / '));
@@ -139772,6 +139791,113 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第362便d の塊(ここまで)====
+// ==== 第363便a の塊(ここから —— lint.kSymbols363a・docs.kSymbols363a の 2 ブロック。lint は beta・root の両方・docs は root は SKIP)====
+// ---- 第363便a(原仮定者の文(2026-11-30)・原仮定者の回答(2026-11-30)・統括の検証項目 R552 —— アプリの、在位の本 5 本の説明の欄の字だけ): 案 K の結合の係数を K_k
+// ----   (🪗 compactForceToy —— 宣言の鍵 compactForce.kappa は不変)・中心つき形状トイの中心重力の係数を C_k(🎱📀🧹🎢 —— 内部の名 S.coreFieldKappa0 は不変)と書いた。
+// ----   計算・既定の値・本の宣言・physics の鍵・保存の形・共有 URL・注釈・コードは不変(内蔵の本の指紋と署名は統括の比べ)。
+// ----   lint.kSymbols363a(Node だけ —— headless の写しで本の宣言を読む・ページは開かない・beta と root の両方): 新しい世代(beta)なら 5 つを見る ——
+// ----     ① 5 本の説明の欄(name・obsCard・descStruct・failureFirst・parameterAudit・abBody.label —— ja/en)にカッパ(ギリシャ字)・k0・kappa0 が 0、kappa は 🪗 の
+// ----       「宣言の鍵は kappa」/"the declaration key is kappa" の 1 句ずつだけ ② K_k(🪗)・C_k(4 本)が ja・en の両方に在り、件数が表のとおり(🪗 ja 17・en 15/
+// ----       🎱 12・6/📀 5・4/🧹 5・4/🎢 8・6)③ 替えた字の全部が html の SYM_SUB_RE で下付きに成る(添字の直後に英数字が続く所が 0)
+// ----     ④ 5 本の宣言(physics と abBody.physicsPatch)の写しの sha が基点と同じ・html の S.coreFieldKappa0 が 3 か所・🪗 の宣言の字(kappa:6・kappa:-6)が在る
+// ----     ⑤ 🥏 shapeToyDisk の「Ω<√κ」/'Omega < sqrt(kappa)'(周転円の振動数 —— DFM の外の慣用の字)が残る ⑥ 変異の自己試験 5 種(どれも落ちる)。
+// ----     前の世代(root —— 公開版は昇格まで前の字)は SKIP にせず、前の字のまま(件数ちょうど)と ④ ⑤ を見て、「公開版はまだ前の字」を PASS の文に書く
+// ----     (分かれ目は html の中身 —— 第362便a の lint.noLensRow362a の型)。beta が前の世代なら FAIL。
+// ----   docs.kSymbols363a(文書 —— root は SKIP): ① PHYSICS〔第363便a〕の位置(〔第362便d〕の後・次の見出しまで)② 原仮定者の文(κ を含む文はコードの書式)・前 → 後の表・
+// ----     対応の 2 行・変えないもの・残すもの・root は昇格まで前の字 ③ AI_SPEC §444(§443 の後)④ 計算式の一覧 §1 の表 1 の K_k・C_k の 2 行 ⑤ AI の仕様の頭の X_k lock. の段と
+// ----     AI_SPEC_CORE の写し ⑥ post-merge の塊 ⑦ 書かない語・報の番号・コードの書式でない裸のカッパ・言い切り ⑧ 変異 2。
+{
+  await (async () => {   // 第310便c(heap)
+  const H363a = fs.readFileSync(path.join(ROOT, TARGET), 'utf8');
+  const IDS363a = ['compactForceToy', 'shapeToyClusterCore', 'shapeToyDiskCore', 'shapeToyArmCore', 'shapeToySpiralCore'];
+  const DECL363a = { compactForceToy: 'c316a5983489c04b', shapeToyClusterCore: '86b856e2fd79a773', shapeToyDiskCore: '1138661204779fe8', shapeToyArmCore: '0da0fc716b144648', shapeToySpiralCore: '2dbecda55b2b0b2d' };   // 基点 102abac3 の宣言の写し(physics・abBody.physicsPatch)の sha256 の頭 16 字
+  const WANT363a = { compactForceToy: ['K_k', 17, 15], shapeToyClusterCore: ['C_k', 12, 6], shapeToyDiskCore: ['C_k', 5, 4], shapeToyArmCore: ['C_k', 5, 4], shapeToySpiralCore: ['C_k', 8, 6] };   // 新しい字・ja の件数・en の件数
+  const OLD363a = { compactForceToy: ['κ', 15], shapeToyClusterCore: ['κ₀', 12], shapeToyDiskCore: ['κ₀', 5], shapeToyArmCore: ['κ₀', 5], shapeToySpiralCore: ['κ₀', 8] };   // 前の世代の字と ja の件数(root)
+  const KEYPHRASE363a = ['宣言の鍵は kappa', 'the declaration key is kappa'];
+  const bad = [], cases = [];
+  let M = null;
+  try {
+    const { loadHtmlHeadless } = await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'));
+    const H = loadHtmlHeadless(path.join(ROOT, TARGET));
+    const arr = H.evalExpr('BUILTIN_PRESETS');
+    const mSub = /\nconst SYM_SUB_RE=\/(.+)\/g;\n/.exec(H363a);
+    const fieldsOf = (p) => {
+      const out = [];
+      const walk = (o, pre) => { if (typeof o === 'string') out.push([pre, o]); else if (o && typeof o === 'object') for (const k of Object.keys(o)) walk(o[k], pre + '.' + k); };
+      for (const k of ['name', 'obsCard', 'descStruct', 'failureFirst', 'parameterAudit']) { walk(p[k], k); walk((p.en || {})[k], 'en.' + k); }
+      walk(((p.abBody || {}).label) || {}, 'abBody.label');
+      return out.map(([k, s]) => ({ k, s, en: k.startsWith('en.') || k === 'abBody.label.en' }));
+    };
+    M = { books: {}, disk: null, subSrc: mSub ? mSub[1] : null, nCoreName: H363a.split('coreFieldKappa0').length - 1,
+      cfDecl: H363a.indexOf('    compactForce:{model:"current", kappa:6, chiGate:0.5, rc:0}},') >= 0 && H363a.indexOf('physicsPatch:{compactForce:{model:"current", kappa:-6, chiGate:0.5, rc:0}} },') >= 0 };
+    for (const id of IDS363a) { const p = arr.find((q) => q.id === id); M.books[id] = p ? { f: fieldsOf(p), decl: JSON.stringify({ physics: p.physics, patch: (p.abBody || {}).physicsPatch || null }) } : null; }
+    { const p = arr.find((q) => q.id === 'shapeToyDisk'); M.disk = p ? fieldsOf(p) : null; }
+  } catch (e) { bad.push('html が読めない: ' + String(e && e.stack || e).slice(0, 160)); }
+  const cnt = (fs2, re, en) => fs2.filter((x) => en == null || x.en === en).reduce((a, x) => a + (x.s.match(re) || []).length, 0);
+  const judge = (m, gen) => {
+    const why = [], info = {};
+    if (!m.subSrc) why.push('③ html に SYM_SUB_RE が無い');
+    const SUB = m.subSrc ? new RegExp(m.subSrc, 'g') : null;
+    for (const id of IDS363a) {
+      const b = m.books[id]; if (!b) { why.push('本が無い ' + id); continue; }
+      const [sym, nJa, nEn] = WANT363a[id];
+      const reNew = new RegExp(sym.replace('_', '_') + '(?![A-Za-z])', 'g');
+      if (gen === 'new') {
+        const nk = cnt(b.f, /κ/g), nk0 = cnt(b.f, /\bk0\b|kappa0/g);
+        const nkap = b.f.reduce((a, x) => { let t = x.s; for (const w of KEYPHRASE363a) t = t.split(w).join(''); return a + (t.match(/\bkappa\b/g) || []).length; }, 0);
+        const nph = b.f.reduce((a, x) => a + KEYPHRASE363a.reduce((c, w) => c + (x.s.split(w).length - 1), 0), 0);
+        if (nk || nk0 || nkap) why.push(`① ${id} の説明の欄にカッパ ${nk}・k0/kappa0 ${nk0}・kappa(鍵の名の 1 句の外)${nkap}`);
+        if (nph !== (id === 'compactForceToy' ? 2 : 0)) why.push(`① ${id} の「宣言の鍵は kappa」の 1 句が ${nph}(🪗 は日英 1 つずつ・ほかは 0)`);
+        const a = cnt(b.f, reNew, false), e = cnt(b.f, reNew, true);
+        if (a !== nJa || e !== nEn) why.push(`② ${id} の ${sym} が ja ${a}・en ${e}(表は ja ${nJa}・en ${nEn})`);
+        for (const other of ['K_k', 'C_k']) if (other !== sym && cnt(b.f, new RegExp(other, 'g')) > 0) why.push(`② ${id} に別の字 ${other}`);
+        let nb = 0;
+        if (SUB) for (const x of b.f) for (const mm of x.s.matchAll(/[KC]_k/g)) { SUB.lastIndex = 0; if (![...x.s.matchAll(SUB)].some((y) => y.index + y[1].length === mm.index)) { nb++; if (nb <= 2) why.push(`③ ${id}.${x.k} の「${x.s.slice(Math.max(0, mm.index - 6), mm.index + 8)}」が下付きに成らない`); } }
+        info[id] = `${sym} ja ${a}・en ${e}`;
+      } else {
+        const [osym, oJa] = OLD363a[id];
+        const o = cnt(b.f, osym === 'κ' ? /κ(?![_₀])/g : /κ₀/g, false);
+        if (o !== oJa || cnt(b.f, /[KC]_k(?![A-Za-z])/g) !== 0) why.push(`前の世代の ${id} の字が前のまま(${osym} ja ${oJa}・K_k/C_k 0)でない(${osym} ${o})`);
+        info[id] = `${osym} ja ${o}`;
+      }
+      const sha = crypto.createHash('sha256').update(b.decl).digest('hex').slice(0, 16);
+      if (sha !== DECL363a[id]) why.push(`④ ${id} の宣言(physics・physicsPatch)の写しが基点と違う(${sha})`);
+    }
+    if (m.nCoreName !== 3) why.push('④ html の S.coreFieldKappa0 が ' + m.nCoreName + ' か所(3 を期待)');
+    if (!m.cfDecl) why.push('④ 🪗 の宣言の字(compactForce の kappa:6・physicsPatch の kappa:-6)が無い');
+    if (!m.disk || !m.disk.some((x) => !x.en && x.s.indexOf('Ω<√κ') >= 0) || !m.disk.some((x) => x.en && x.s.indexOf('Omega < sqrt(kappa)') >= 0)) why.push('⑤ 🥏 の「Ω<√κ」/\'Omega < sqrt(kappa)\'(周転円の振動数 —— 残す字)が無い');
+    return { why, info };
+  };
+  if (M) {
+    const isRoot = !TARGET.startsWith('beta/');
+    const newGen = M.books.compactForceToy && M.books.compactForceToy.f.some((x) => x.s.indexOf(KEYPHRASE363a[0]) >= 0);
+    const gen = newGen ? 'new' : 'old';
+    if (gen === 'old' && !isRoot) bad.push('beta が前の世代(🪗 に「宣言の鍵は kappa」が無い —— K_k・C_k の字になっていない)');
+    const r0 = judge(M, gen);
+    bad.push(...r0.why);
+    cases.push((gen === 'new' ? '新しい世代: ' : '前の世代(公開版はまだ前の字 —— 昇格で K_k・C_k): ') + IDS363a.map((id) => r0.info[id]).join('・'));
+    cases.push('④ 宣言の写し 5 本が基点と同じ・S.coreFieldKappa0 ' + M.nCoreName + ' か所・🪗 の宣言の kappa ⑤ 🥏 の周転円の振動数の字');
+    if (gen === 'new') {
+      const clone = () => JSON.parse(JSON.stringify(M));
+      const edit = (m, id, pred, f) => { const x = m.books[id].f.find((y) => pred(y)); if (!x) return false; const s2 = f(x.s); if (s2 === x.s) return false; x.s = s2; return true; };
+      const MUT = [
+        ['🎱 の C_k を 1 か所 κ₀ に戻す', (m) => edit(m, 'shapeToyClusterCore', (y) => !y.en && y.s.indexOf('C_k') >= 0, (s) => s.replace('C_k', 'κ₀'))],
+        ['🪗 の K_k を 1 か所 kappa に戻す(en)', (m) => edit(m, 'compactForceToy', (y) => y.en && y.s.indexOf('K_k>0') >= 0, (s) => s.replace('K_k>0', 'kappa>0'))],
+        ['½C_k·r² の「·」を外す', (m) => edit(m, 'shapeToyDiskCore', (y) => y.s.indexOf('½C_k·r²') >= 0, (s) => s.replace('½C_k·r²', '½C_kr²'))],
+        ['🪗 の宣言の鍵 kappa を K_k に替える', (m) => { const b = m.books.compactForceToy; const d2 = b.decl.replace('"kappa":6', '"K_k":6'); if (d2 === b.decl) return false; b.decl = d2; return true; }],
+        ['🥏 の「Ω<√κ」を Ω<√C_k に替える', (m) => { const x = m.disk.find((y) => y.s.indexOf('Ω<√κ') >= 0); if (!x) return false; x.s = x.s.split('Ω<√κ').join('Ω<√C_k'); return true; }],
+      ];
+      const mres = [];
+      for (const [nm, f] of MUT) { const m2 = clone(); const ok = f(m2); const caught = ok && judge(m2, 'new').why.length > r0.why.length; mres.push(nm + (caught ? ' 落ちる' : ' 落ちない')); if (!caught) bad.push('⑥ 変異(' + nm + ')で落ちない' + (ok ? '' : '(当てる字が無い)')); }
+      cases.push('⑥ 変異 ' + MUT.length + ' 種: ' + mres.join(' / '));
+    }
+  }
+  add('lint.kSymbols363a', bad.length === 0,
+    `**在位の本 5 本の説明の欄の字 —— 案 K の結合の係数は K_k・中心つき形状トイの中心重力の係数は C_k**(第363便a・R552 —— 宣言の鍵 kappa・内部の名・計算は不変・DFM の外の慣用の字は残す): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第363便a の塊(ここまで)====
 
 // ==== 第362便c の塊(ここから —— docs.planReplace362c の 1 ブロック。root は SKIP)====
 // ---- 第362便c(原仮定者の文(2026-11-30)・統括の検証項目 R550): **構成案の置き直し(論文 1 の ⑨・論文 3 の ⑩・論文 4 の ⑪・論文 5 の ㉕)**
