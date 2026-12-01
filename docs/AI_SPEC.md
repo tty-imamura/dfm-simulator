@@ -251,8 +251,8 @@ A pasted or generated **preset JSON** is not adopted as it stands. It goes throu
 deterministic stabilization pass, and **every change it makes is listed on screen** — the pass
 never rewrites anything silently:
 
-1. **κ lock.** For samples that declare a real calibration (`fidelity:"real"` or `scaleExp`),
-   κ (`kappaT`) is re-derived to G/c₀² and the change is declared. Toy samples keep their κ; the
+1. **X_k lock.** For samples that declare a real calibration (`fidelity:"real"` or `scaleExp`),
+   X_k (`kappaT`) is re-derived to G/c₀² and the change is declared. Toy samples keep their X_k; the
    mismatch is reported as a note, not a change.
 2. **Scale-exponent convention.** With `scaleExp` present, L−T=4 and M+2T−3L=11 are checked
    (the one-parameter family that keeps c₀=3×10⁴ and G=6.674). A departure produces a **warning
@@ -6198,3 +6198,15 @@ SYSTEM_PROMPT の規則 13(逐語):
 - **ほかの器**: 第359便から後の標準の形の器の門を調べた(直していない —— 調べの表 31 件。PHYSICS〔第362便d〕の ⑤)。重い器(箱・量子の効き)は、次の道具の便。
 - **AI が読むときの要点**: 模型・観測レコードの形・アプリの動き・表の数は変わらない。門が、表の行が 1 つ別の行の写しに替わったときに落ちるようになった。
 - QA `lint.gateCover362d`(直した器の gatesOf を import して、写しに替えると落ちる・順を逆にしても通る・足した条件を外した写しでは通ってしまう —— 変異の自己試験 4)・`docs.gateCover362d`(PHYSICS〔第362便d〕・本節・post-merge の塊・書かない語 —— 変異の自己試験 2)。lib `tests/lib-w362d-gatecover.mjs`(純関数)。
+
+## 444. 第363便a —— DFM の中の、残っていたカッパの字を K_k・C_k に(在位の本 5 本の説明の字 —— 原仮定者の文(2026-11-30)・原仮定者の回答(2026-11-30)・統括の検証項目 R552・**アプリの説明の欄の字と検査と文書だけ** —— 計算・既定の値・本の宣言・physics の鍵・保存の形・共有 URL・受理器・コードは不変・root の index.html は昇格まで前の字・**SYSTEM_PROMPT は変えない**)
+
+- **原仮定者の文**: 原仮定者の文(2026-11-30)`「決定力定数κ_Dの名称は、実効レンズ係数2*G/c^2=2*X_kに戻す。理由は、使用頻度が低い為。これにより、DFMでは「κ」を使用しなくなる」`・原仮定者の文(2026-11-30)`「DFM以外の「κ」は許容する」`。原仮定者の回答(2026-11-30)で、K_k・C_k と書くことに成った。
+- **対応**: K_k(2026-11-30 まで、`κ` と書いていた、案 K の結合の係数)・C_k(同 —— カッパに添字 0 の字で書いていた、中心つき形状トイの中心重力の係数)。
+- **前 → 後**(在位の本 5 本の説明の欄 —— ja・en): 🪗 `compactForceToy` は K_k(ja 17・en 15 —— en の `kappa_T` 1 か所は X_k)・🎱 `shapeToyClusterCore` は C_k(12・6)・📀 `shapeToyDiskCore` は C_k(5・4)・🧹 `shapeToyArmCore` は C_k(5・4)・🎢 `shapeToySpiralCore` は C_k(8・6)。式の第 1 項は `½C_k·r²`(下付きの表示のため「·」を挟んだ)。
+- **AI が作る JSON の鍵は変わらない**: 案 K の結合の係数の鍵は `compactForce.kappa` のまま(🪗 の説明に `宣言の鍵は kappa` と 1 か所)・中心重力の係数は宣言の `coreField`(コア半径と中心質量)から計算する内部の量(`S.coreFieldKappa0`)のまま。説明の文で、この 2 つの量を K_k・C_k と書く。
+- **変えないもの**: 宣言の鍵(`compactForce.kappa`・`kappaT`・`kappaS` ほか)・内部の名・コードとコードの中の文字列・注釈・退役の本の説明と記録・過去の節と過去の項・CHANGELOG の過去の行・版の記録・正本・論文の原稿(`paper/` の全部)・SYSTEM_PROMPT。
+- **残すもの(DFM の外の慣用の字)**: 周転円の振動数(`κ_epi`・法則の一覧の E13・📡 `saturnZonalD68`・🥏 `shapeToyDisk` の「Ω<√`κ`」)・アインシュタインの重力定数・点レンズの標準式。
+- **文書**: 計算式の一覧 §1 の表 1 に K_k・C_k の 2 行。本書の頭の段は `**X_k lock.**`(鍵の名 `kappaT` はそのまま —— `docs/AI_SPEC_CORE.md` は道具で作り直した)。
+- **世代**: beta は K_k・C_k の字・root の `index.html` は、昇格まで前の字。検査の許可の表(`lint.presetText316b`・`lint.presetText316c`・`lint.appSymbols335a`)は html の中身で世代を分けた。
+- QA `lint.kSymbols363a`(5 本の説明の欄の字・件数・下付き・宣言の写しが基点と同じ・🥏 の字が残る・変異 5 —— beta と root の両方)・`docs.kSymbols363a`(PHYSICS〔第363便a〕・本節・計算式の一覧の 2 行・頭の段と写し・post-merge の塊・書かない語・変異 2)。内蔵の本 189 本の指紋と署名は基点と同じ。

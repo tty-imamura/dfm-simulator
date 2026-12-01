@@ -2134,6 +2134,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planReplace362c"
 #   決まった一覧の全部をちょうど 1 回ずつ持つことを見る〔行が別の行の写しに替わると落ちる・順には依らない〕/ docs.gateCover362d —— PHYSICS〔第362便d〕・AI_SPEC §443・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateCover362d docs.gateCover362d"
 # ==== 第362便d の塊(ここまで)====
+# ==== 第363便a の塊(ここから)====
+# 第363便a(統括の検証項目 R552 —— アプリの、在位の本 5 本の説明の欄の字だけ: 案 K の結合の係数を K_k・中心つき形状トイの中心重力の係数を C_k): 枝 a の新設 2 本
+#   (lint.kSymbols363a —— Node だけ・beta と root の両方・変異の自己試験 / docs.kSymbols363a —— PHYSICS〔第363便a〕と AI_SPEC §444)と、世代で分けた既存の lint.presetText316b・lint.presetText316c・lint.appSymbols335a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.kSymbols363a docs.kSymbols363a lint.presetText316b lint.presetText316c lint.appSymbols335a"
+# ==== 第363便a の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
