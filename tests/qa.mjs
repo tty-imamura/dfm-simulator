@@ -139807,6 +139807,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     対応の 2 行・変えないもの・残すもの・root は昇格まで前の字 ③ AI_SPEC §444(§443 の後)④ 計算式の一覧 §1 の表 1 の K_k・C_k の 2 行 ⑤ AI の仕様の頭の X_k lock. の段と
 // ----     AI_SPEC_CORE の写し ⑥ post-merge の塊 ⑦ 書かない語・報の番号・コードの書式でない裸のカッパ・言い切り ⑧ 変異 2。
 {
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   await (async () => {   // 第310便c(heap)
   const H363a = fs.readFileSync(path.join(ROOT, TARGET), 'utf8');
   const IDS363a = ['compactForceToy', 'shapeToyClusterCore', 'shapeToyDiskCore', 'shapeToyArmCore', 'shapeToySpiralCore'];
@@ -139895,6 +139896,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   add('lint.kSymbols363a', bad.length === 0,
     `**在位の本 5 本の説明の欄の字 —— 案 K の結合の係数は K_k・中心つき形状トイの中心重力の係数は C_k**(第363便a・R552 —— 宣言の鍵 kappa・内部の名・計算は不変・DFM の外の慣用の字は残す): ${cases.join(' / ')}`
     + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
   })();   // 第310便c(heap)
 }
 {
