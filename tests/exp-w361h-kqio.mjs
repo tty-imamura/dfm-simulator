@@ -43,7 +43,7 @@ const at = (e) => (e ? { mode: e.mode, body: e.id } : null);
 export function gatesOf(J) {
   return {
     pure: Object.keys(J.pure.gates).length === 6 && Object.values(J.pure.gates).every(Boolean),
-    t1: J.t1.length === L.SCEN.length && J.t1.every((r) => r.io.length === 2 && r.io.every((g) => typeof g.mark === 'string' && typeof g.markAp === 'string')) && L.SCEN.every((s) => J.t1.filter((r) => r.scen === s).length === 1),
+    t1: J.t1.length === L.SCEN.length && J.t1.every((r) => r.io.length === 2 && r.io.every((g) => typeof g.mark === 'string' && typeof g.markAp === 'string')) && L.SCEN.every((s) => J.t1.filter((r) => r.scen === s).length === 1) && J.t1.every((r) => { const ks = Object.entries(L.givenOf('before')).filter(([k, g]) => (g.body || k) === 'Io').map(([k]) => k); return ks.length > 0 && r.io.length === ks.length && ks.every((k) => r.io.filter((g) => g.key === k).length === 1); }),
     t2: J.t2.length === L.COLS.length * L.SCEN.length && J.t2.every((r) => r.open === (r.lo < (r.hi === null ? Infinity : r.hi)) && Array.isArray(r.changed)) && L.COLS.every((c) => L.SCEN.every((s) => J.t2.filter((r) => r.col === c && r.scen === s).length === 1)),
   };
 }

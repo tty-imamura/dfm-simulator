@@ -48,7 +48,7 @@ const at = (e) => (e ? { mode: e.mode, body: e.id } : null);
 export function gatesOf(J) {
   return {
     pure: Object.values(J.pure.gates).every(Boolean) && Object.keys(J.pure.gates).length === 5,
-    t1: J.t1.length === 10 && J.t1.every((r) => r.given.every((g) => typeof g.mark === "string")) && J.t1.every((r) => r.need.periodS > 0) && L.DECL.bodies.every((id) => J.t1.filter((r) => r.id === id).length === 1),
+    t1: J.t1.length === 10 && J.t1.every((r) => r.given.every((g) => typeof g.mark === "string")) && J.t1.every((r) => r.need.periodS > 0) && L.DECL.bodies.every((id) => J.t1.filter((r) => r.id === id).length === 1) && J.t1.every((r) => { const ks = Object.entries(L.GIVEN).filter(([k, g]) => (g.body || k) === r.id).map(([k]) => k); return r.given.length === ks.length && ks.every((k) => r.given.filter((g) => g.key === k).length === 1); }),
     t2: J.t2.length === 3 * L.DECL.cols.length && J.t2.every((r) => r.rows.length === 10) && L.DECL.cols.every((c) => L.DECL.modes.every((m) => J.t2.filter((r) => r.col === c && r.mode === m).length === 1)) && J.t2.every((r) => L.DECL.bodies.every((id) => r.rows.filter((q) => q.id === id).length === 1)),
     t3: J.t3.length === 5 && J.t3.every((r) => r.known.open === (r.known.lo < (r.known.hi === null ? Infinity : r.known.hi)) && r.free.every((f) => f.aExt > 0)),
     t4: J.t4.rows.length >= 5 && near(J.t4.now.six.lo, J.pure.six.lo),

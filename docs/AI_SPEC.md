@@ -6222,3 +6222,9 @@ SYSTEM_PROMPT の規則 13(逐語):
 - **前 → 後**: `stdXkDesc` に ja「このとき、2X_k は、論文 1 の実効レンズ係数 2G/c² に当たる。」・en "Then 2X_k corresponds to paper 1's effective lensing coefficient 2G/c²." を足した(`paramDescs.kappaT` の文は残した)/記号の 1 行 `DFM_SYMBOL_LINE` の例の左の字を `c\_0`(綴りのまま見せる印)で書き、下付きの表示 `symDispSegs` が `\` を外して `c_0` と出す形にした(画面の字: 「_ は下付きを表す(c_0 は c₀ と表示)。」/"An underscore marks a subscript (c_0 is shown as c₀).")。印を外すのは `SYM_SUB_RE` が拾う形の `\_` だけ(`SYM_LITERAL_RE`)・見えない字は使わない・世代の印 `SYM_LITERAL_VERSION`(`w364a-sym-literal-1`)。
 - **AI が読むときの要点**: 説明の文で、`_` の綴りそのものを見せたい所は `X\_y` と書く(下付きにしない)。ほかの文の下付きの表示は変わらない。英語の仕様に写した説明の文は無い(写しの直しは無い)。
 - QA `ui.xkDescLens364a`(ブラウザ —— beta)・`lint.symLiteral364a`(静的 —— beta と root の両方・零試験と変異)・`docs.screenFix364a`(PHYSICS〔第364便a〕とこの項 —— root は SKIP)。世代で分けた既存の検査: `lint.noLensRow362a` の ④・`docs.symbols315` の ④。
+
+## 447. 第364便b —— 道具の直し: 表を持つ器の門 gatesOf の t1 が、各行の中の出典の並びを件数と型でしか見ていなかった所(統括の検証項目 R555・**道具と検査と文書だけ** —— アプリ・門の名と数・閾値・正本の数の葉・エンジン・内蔵の本・受理器・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何をしたか**: `tests/exp-w361h-kqio.mjs` と `tests/exp-w360d-kqbody.mjs` の `gatesOf` の門 `t1` に、各行の出典の並び(`io`・`given`)が、lib の与えられた値の表から引いた出典の鍵の全部を、ちょうど 1 回ずつ持つ条件を足した(順には依らない・件数も鍵の数と同じ)。いまの条件は消していない。器の版の字は上げていない(門の条件を足しただけで、正本の数の葉は変わらない)。正本 2 本を Node 22 で作り直した(来歴と計時を除いた字は、前と後で同じ)。公開した数への影響は無い。
+- **ほかの器**: 第359便から後の表を持つ器を洗い出した(洗い出しの表 13 件 —— PHYSICS〔第364便b〕の ⑥)。門が lib に在る所は、この便では足していない。
+- **AI が読むときの要点**: 模型・観測レコードの形・アプリの動き・表の数は変わらない。門 `t1` が、行の中の出典が別の出典の写しに替わったとき・鍵が知らない名に替わったとき・出典が欠けたときに落ちるようになった。
+- QA `lint.gateInner364b`(足した器の gatesOf を import して、正本の写しに操作を当てる —— 写し・知らない名・空で落ち、順を逆にしても通る・足した条件を外した写しでは通ってしまう —— 変異の自己試験つき)・`docs.gateInner364b`(PHYSICS〔第364便b〕・本節・post-merge の塊・書かない語 —— 変異の自己試験つき)。lib `tests/lib-w364b-gateinner.mjs`(純関数)。
