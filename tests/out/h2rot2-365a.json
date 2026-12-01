@@ -114,18 +114,20 @@
    "c": 3.7090685678948265
   }
  },
- "one": [
-  {
-   "form": "main",
-   "K": 50,
-   "B": -33.78381534807283
+ "oneP": {
+  "main": {
+   "kind": "old",
+   "nu": 12,
+   "E": 10.48378150162992,
+   "c": 1.0708030717330126
   },
-  {
-   "form": "col1",
-   "K": 50,
-   "B": -33.39915148576706
+  "col1": {
+   "kind": "r6",
+   "nu": 9,
+   "E": 27.909725153244587,
+   "c": 17.776450045946962
   }
- ],
+ },
  "prev": {
   "main": {
    "kind": "old",
@@ -157,6 +159,18 @@
   "門の外だった零試験(線が回る効きを入れた道の 1 つ)は、門を動かさず、器の門にもせず、測った値と門の値を書く",
   "〔第361便b〕〔第361便d〕の水素の低い温度の数は、書き換えていない(道と当ての数が違う)",
   "アプリの積分・受理の門・内蔵の本へは入れない"
+ ],
+ "one": [
+  {
+   "form": "main",
+   "K": 50,
+   "B": -33.78381534807283
+  },
+  {
+   "form": "col1",
+   "K": 50,
+   "B": -33.39915148576706
+  }
  ],
  "recount": [
   {
@@ -497,25 +511,25 @@
  "ok": true,
  "timing": {
   "one-main": {
-   "wallSec": 5.89
+   "wallSec": 4.96
   },
   "one-col1": {
-   "wallSec": 17.876
+   "wallSec": 16.196
   },
   "normal-main": {
-   "wallSec": 67.552
+   "wallSec": 69.442
   },
   "normal-col1": {
-   "wallSec": 144.827
+   "wallSec": 136.725
   }
  },
- "elapsedS": 343.434,
+ "elapsedS": 337.155,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第365便a",
   "target": "tests/lib-w365a-h2rot2.mjs",
   "targetSha256": "ee3db67140fac3a99bc33c0072805b27b99789c41b2afe7a83e8ef35b6182aa2",
-  "generatedAt": "2026-12-01T13:23:38.110Z",
+  "generatedAt": "2026-12-01T13:36:53.268Z",
   "inputs": [
    {
     "file": "tests/data-w365a-h2rot2rec.json",
@@ -539,9 +553,9 @@
   "code": [
    {
     "file": "tests/exp-w365a-h2rot2.mjs",
-    "bytes": 9039,
-    "sha256": "ac24aa9681692622769c1ac8be913f7a8623f16237fe651f33fc7cfeb752df13",
-    "mtime": "2026-12-01T13:17:35.591Z"
+    "bytes": 9040,
+    "sha256": "caf432be94b3b3c8f64aa35d3ec2d3838f7d4375deef747bacda3bea8bd34a2e",
+    "mtime": "2026-12-01T13:29:57.338Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
@@ -916,7 +930,7 @@
     "mtime": "2026-12-01T13:17:35.590Z"
    }
   ],
-  "codeSha256": "5022dabae92ce25cad70d0913a82e2d7e2c1c9d373c51a0980b029af6654dc7e",
+  "codeSha256": "bb98a6e462a1ca5cacb2df265c1c404850c3756ec2ea3ac78c9866584ae03b53",
   "harnessVersion": "w365a-h2rot2-1",
   "stage": "h2rot2",
   "engine": "Node(html を読まない —— 純関数の lib の 2 つの粒の式と量子の効きの道)・1 プロセス",

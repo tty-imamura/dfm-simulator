@@ -73,7 +73,7 @@ export async function main() {
   St.value.recRows = R.rows; St.value.canon = await canonOf(); St.value.recVersion = R.version;
   L.finish(St.value, St.meta.unstable);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w365a-h2rot2.mjs', target: TARGET,
-    ruling: '原仮定者の文(2026-11-27)・原仮定者の文(2026-11-30)・原仮定者の回答(2026-11-30)・統括の検証項目 R556', decl: L.DECL, cols: L.COLS, P: L.P, one: L.ONE, prev: L.PREV, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value, timing: tm };
+    ruling: '原仮定者の文(2026-11-27)・原仮定者の文(2026-11-30)・原仮定者の回答(2026-11-30)・統括の検証項目 R556', decl: L.DECL, cols: L.COLS, P: L.P, oneP: L.ONE, prev: L.PREV, plan: PLAN, amend: AMEND, notClaim: NOT_CLAIM, ...St.value, timing: tm };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第365便a', target: TARGET, code: codeClosure(), inputs: [REC, ...CANON] }), {
     harnessVersion: HARNESS_VERSION, stage: 'h2rot2', engine: 'Node(html を読まない —— 純関数の lib の 2 つの粒の式と量子の効きの道)・1 プロセス', settleScope: '原子 1 個の形にした水素の 50 K(settleRun)・通常の水素の 50 K は 1 回だけ(尺度の走り直しなし)・零試験は 1 回(Math の関数をずらさない)', notClaim: NOT_CLAIM, recheck: St.meta });
