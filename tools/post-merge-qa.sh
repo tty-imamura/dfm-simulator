@@ -2144,6 +2144,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.kSymbols363a docs.kSymbols363a lint.pre
 #   (docs.planAnswers363b —— 継いだ塊と回答の字と材料の候補の表の本〔在位〕・PHYSICS〔第363便b〕と AI_SPEC §445 が文書の lib の字・変異)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planAnswers363b"
 # ==== 第363便b の塊(ここまで)====
+# ==== 第364便b の塊(ここから)====
+# 第364便b(統括の検証項目 R555 —— 道具の直し・html は変えない・器と段は作らない): 枝 b の新設 2 本(lint.gateInner364b —— 表を持つ器 2 本の門 gatesOf の t1 が、
+#   各行の中の出典の並びが lib の与えられた値の表の鍵の全部をちょうど 1 回ずつ持つことを見る〔写し・知らない名・空で落ちる・順には依らない〕/ docs.gateInner364b —— PHYSICS〔第364便b〕・AI_SPEC §447・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateInner364b docs.gateInner364b"
+# ==== 第364便b の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
