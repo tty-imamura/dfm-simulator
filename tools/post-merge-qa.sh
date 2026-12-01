@@ -2144,6 +2144,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.kSymbols363a docs.kSymbols363a lint.pre
 #   (docs.planAnswers363b —— 継いだ塊と回答の字と材料の候補の表の本〔在位〕・PHYSICS〔第363便b〕と AI_SPEC §445 が文書の lib の字・変異)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planAnswers363b"
 # ==== 第363便b の塊(ここまで)====
+# ==== 第364便a の塊(ここから)====
+# 第364便a(統括の検証項目 R554 —— アプリの表示だけ: 「時空係数 X_k」の行の説明 stdXkDesc に実効レンズ係数との対応の 1 文・記号の 1 行の例の左の字を綴りのまま見せる印 `\_`): 枝 a の新設 3 本
+#   (ui.xkDescLens364a —— ブラウザ・beta / lint.symLiteral364a —— 静的・beta と root の両方・零試験と変異 / docs.screenFix364a —— PHYSICS〔第364便a〕と AI_SPEC §446)と、世代で分けた既存の lint.noLensRow362a・docs.symbols315
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS ui.xkDescLens364a lint.symLiteral364a docs.screenFix364a lint.noLensRow362a docs.symbols315"
+# ==== 第364便a の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)

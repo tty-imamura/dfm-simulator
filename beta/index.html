@@ -1403,9 +1403,10 @@ const DFM_STANCE = Object.freeze({
   en:"DFM's stance: it aims to coexist with relativity and avoids confusion. Switching the reference from an invariant light speed to absolute time makes it intuitive and suited to learning. The calibration knobs gain freedom, so phenomena once put down to cosmic coincidence can be fitted too. Being able to fit them is not a claim that this is the real universe."});
 // 第315便a(AN414): 記号の 1 行(ja/en)—— 光速定数 c・重力定数 G(基準の定数)/基準光速 c_0・基準重力 G_0(サンプルごとの基準値)/局所光速 c_loc・局所重力 G_loc(その場の値)
 // 第316便a(原仮定者の裁定(第118報)の命名規則・統括の検証項目 R246): 命名の 1 文(定数 _D・係数 _k・dragCore の変数 _d・距離 r・半径 R・r_s は慣例)と下付きの約束を足した
+// 第364便a(R554): 下付きの約束の例の左の字は、綴りのまま見せる —— ソースの書き方は c\\_0(文字列の値は c\_0)。下付きの表示 symDispSegs が `\_` を下付きにせず `_` で出す(SYM_LITERAL_RE)
 const DFM_SYMBOL_LINE = Object.freeze({
-  ja:"記号: 光速定数 c と重力定数 G は基準の定数、基準光速 c_0 と基準重力 G_0 はサンプルごとの基準値(このパラメータ)、局所光速 c_loc と局所重力 G_loc はその場の値。長さはシュヴァルツシルト半径(重力半径)r_s = 2G_0m/c_0² を物差しにする。命名: DFM の係数は _k(時空係数 X_k・引きずり係数 Y_k・スピン拡散 S_k)、引きずり核 dragCore の変数は _d(引きずり半径 R_d・引きずり質量 m_d)。距離は r、半径は R(シュヴァルツシルト半径 r_s は慣例どおり小文字)。_ は下付きを表す(c_0 は c₀ と表示)。",
-  en:"Symbols: the light-speed constant c and the gravitational constant G are the reference constants; the reference light speed c_0 and reference gravity G_0 are each sample's reference values (these parameters); the local light speed c_loc and local gravity G_loc are the values on the spot. Lengths are measured against the Schwarzschild (gravitational) radius r_s = 2G_0m/c_0². Naming: DFM coefficients carry _k (the spacetime coefficient X_k, the drag coefficient Y_k, spin diffusion S_k), and drag-core (dragCore) variables _d (the drag radius R_d, the drag mass m_d); a distance is r and a radius is R (the Schwarzschild radius r_s stays lower-case by convention). An underscore marks a subscript (c_0 is shown as c₀)."});
+  ja:"記号: 光速定数 c と重力定数 G は基準の定数、基準光速 c_0 と基準重力 G_0 はサンプルごとの基準値(このパラメータ)、局所光速 c_loc と局所重力 G_loc はその場の値。長さはシュヴァルツシルト半径(重力半径)r_s = 2G_0m/c_0² を物差しにする。命名: DFM の係数は _k(時空係数 X_k・引きずり係数 Y_k・スピン拡散 S_k)、引きずり核 dragCore の変数は _d(引きずり半径 R_d・引きずり質量 m_d)。距離は r、半径は R(シュヴァルツシルト半径 r_s は慣例どおり小文字)。_ は下付きを表す(c\\_0 は c₀ と表示)。",
+  en:"Symbols: the light-speed constant c and the gravitational constant G are the reference constants; the reference light speed c_0 and reference gravity G_0 are each sample's reference values (these parameters); the local light speed c_loc and local gravity G_loc are the values on the spot. Lengths are measured against the Schwarzschild (gravitational) radius r_s = 2G_0m/c_0². Naming: DFM coefficients carry _k (the spacetime coefficient X_k, the drag coefficient Y_k, spin diffusion S_k), and drag-core (dragCore) variables _d (the drag radius R_d, the drag mass m_d); a distance is r and a radius is R (the Schwarzschild radius r_s stays lower-case by convention). An underscore marks a subscript (c\\_0 is shown as c₀)."});
 // 第316便a(原仮定者の裁定(第118報)・統括の検証項目 R246): 画面に出る文(I18N・LAWS・PARAM_DEFS の表示の欄・DFM_*・SYSTEM_PROMPT)から来歴の語(第N便・第N報・決断事項・AN・
 //   原仮定者・統括の検証項目・en の wave NNN / dispatch NN / the adjudicator's ruling …)を外した —— 外した来歴は git の 34c6296 以前の版と docs/PHYSICS.md〔第316便a〕に残る。
 //   記号も同じ便で直した(スピン拡散 K_s → S_k・引きずり半径 r_d → R_d・dragCore の R_c → R_d)。鍵の名と保存の鍵は不変。
@@ -1518,7 +1519,7 @@ ja: {
   xkClampIntake:(n,v,a)=>"⚠ 「"+n+"」: G_0/c_0² = "+v+" が X_k の値域 [0,1] の外 —— X_k をクランプ("+a+")。時空の群の X_k の行が赤",
   xkLockIntake:(n,k)=>"物理対応ロックの告知 "+k+" 件(「"+n+"」 —— X_k = G_0/c_0²)",
   stdReadOnly:"読むだけ —— G_0・c_0 を変えると追随する",
-  stdXkDesc:"時空係数 X_k(鍵 kappaT —— 時計と光: ψ = X_k W)は、基準重力 G_0 と基準光速 c_0 から X_k = G_0/c_0² で決まる(物理対応 —— 切り替えは無い)。表示はエンジンが使う本の値で、G_0/c_0² と違う本(読み込んだ値のまま)と、G_0/c_0² が値域 [0,1] の外でクランプした本はその旨を添える。X_k = G_0/c_0² のとき Y_k = (10/C_1)X_k。単位 [L/M]。読むだけ —— G_0・c_0 を変えると追随する。G_0/c_0² が値域の外でクランプしている間は、この行が赤字になる(⚠ の文を添える —— X_k = G_0/c_0² が成り立っていない印。G_0・c_0 を値域の内へ戻すと元の色に戻る)。",
+  stdXkDesc:"時空係数 X_k(鍵 kappaT —— 時計と光: ψ = X_k W)は、基準重力 G_0 と基準光速 c_0 から X_k = G_0/c_0² で決まる(物理対応 —— 切り替えは無い)。表示はエンジンが使う本の値で、G_0/c_0² と違う本(読み込んだ値のまま)と、G_0/c_0² が値域 [0,1] の外でクランプした本はその旨を添える。X_k = G_0/c_0² のとき Y_k = (10/C_1)X_k。このとき、2X_k は、論文 1 の実効レンズ係数 2G/c² に当たる。単位 [L/M]。読むだけ —— G_0・c_0 を変えると追随する。G_0/c_0² が値域の外でクランプしている間は、この行が赤字になる(⚠ の文を添える —— X_k = G_0/c_0² が成り立っていない印。G_0・c_0 を値域の内へ戻すと元の色に戻る)。",
   stdYkDesc:"引きずり係数 Y_k = 10G_0/(C_1c_0²)(C_1 = 6[(√3/2)ln(2+√3) − 1])。引きずり半径の規則 rdRule:\"kappaM\" を宣言した本では、引きずり半径を R_d = Y_k m で決める(天体の大きさではない)。規則を宣言しない本では力学に入らない(表示だけ)。単位 [L/M]。読むだけ —— G_0・c_0 を変えると追随する。",
   // ==== 第326便c の塊(ここまで)====
   qLockLabel:"q自動算出 qLock(有限参照正規化規約)",
@@ -2900,7 +2901,7 @@ en: {
   xkClampIntake:(n,v,a)=>"⚠ \""+n+"\": G_0/c_0² = "+v+" is outside the X_k range [0,1] — X_k clamped ("+a+"). The X_k row of the Spacetime group is red",
   xkLockIntake:(n,k)=>k+" physical-correspondence lock notice(s) (\""+n+"\" — X_k = G_0/c_0²)",
   stdReadOnly:"read-only — follows edits of G_0 and c_0",
-  stdXkDesc:"The spacetime coefficient X_k (key kappaT — clocks & light: ψ = X_k W) is fixed by the reference gravity G_0 and the reference light speed c_0 as X_k = G_0/c_0² (physical correspondence — there is no toggle). The row shows the book's value that the engine uses; a book whose X_k differs from G_0/c_0² (kept as loaded) or whose G_0/c_0² is outside the range [0,1] (clamped) says so. When X_k = G_0/c_0², Y_k = (10/C_1)X_k. Unit [L/M]. Read-only — follows edits of G_0 and c_0. While G_0/c_0² is outside the range and X_k is clamped, this row turns red (with the ⚠ note — a sign that X_k = G_0/c_0² does not hold; it returns to its normal colour once G_0 and c_0 are back in range).",
+  stdXkDesc:"The spacetime coefficient X_k (key kappaT — clocks & light: ψ = X_k W) is fixed by the reference gravity G_0 and the reference light speed c_0 as X_k = G_0/c_0² (physical correspondence — there is no toggle). The row shows the book's value that the engine uses; a book whose X_k differs from G_0/c_0² (kept as loaded) or whose G_0/c_0² is outside the range [0,1] (clamped) says so. When X_k = G_0/c_0², Y_k = (10/C_1)X_k. Then 2X_k corresponds to paper 1's effective lensing coefficient 2G/c². Unit [L/M]. Read-only — follows edits of G_0 and c_0. While G_0/c_0² is outside the range and X_k is clamped, this row turns red (with the ⚠ note — a sign that X_k = G_0/c_0² does not hold; it returns to its normal colour once G_0 and c_0 are back in range).",
   stdYkDesc:"The drag coefficient Y_k = 10G_0/(C_1c_0²) (C_1 = 6[(√3/2)ln(2+√3) − 1]). In a book that declares the drag-radius rule rdRule:\"kappaM\", the drag radius is R_d = Y_k m (not the size of the body). In a book without that rule it does not enter the dynamics (display only). Unit [L/M]. Read-only — follows edits of G_0 and c_0.",
   // ==== 第326便c の塊(ここまで)====
   qLockLabel:"Auto-derived q — qLock (finite-reference normalization rule)",
@@ -5153,9 +5154,15 @@ function reasonText(k, ...a){ const v=ACCEPT_REASONS[k]; return (typeof v==="fun
 //     (係数の数字だけは前に来てよい —— 2G_0m・10G_0)。添字の後ろ: 英字の添字は英数字・_ が続かない/数字の添字は数字・大文字・_ が続かない(r_1PN は変えない・C_1c_0 は C₁c₀)
 //   世代の印 UI_TEXT_CLEAN_VERSION(QA の世代切替)。純関数 —— HP.symDisp(s, "text"|"html")・HP.symDispSegs(s)・HP.symDispText(s)(DOM の textContent に当たる文字)
 const UI_TEXT_CLEAN_VERSION="w316a-ui-text-clean-1";
+// 第364便a(R554): **綴りのまま見せる印 `\_`**。下付きの約束の例(「c_0 は c₀ と表示」)の左の字は、下付きにせず、綴りのまま見せたい ——
+//   ソースに `c\_0`(JS の文字列では "c\\_0")と書くと、SYM_SUB_RE は英字の直後の `_` しか拾わないので下付きにせず、DOM に入れる字では `\` を外して `c_0` と出す。
+//   外すのは、`\` を外すと SYM_SUB_RE が拾う形(記号の前の字・添字の後ろの字の条件まで同じ)の `\_` だけ —— ほかの `\` は、そのまま(パスや式の文を壊さない)。
+//   見えない字は使わない。3 つの口(symDisp・symDispText・symDispSegs)は symDispSegs を通るので、同じ結果を返す。世代の印 SYM_LITERAL_VERSION(QA の世代切替)
+const SYM_LITERAL_VERSION="w364a-sym-literal-1";
 const SYM_SUB_UNI=Object.freeze({"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉",
   a:"ₐ",e:"ₑ",h:"ₕ",i:"ᵢ",j:"ⱼ",k:"ₖ",l:"ₗ",m:"ₘ",n:"ₙ",o:"ₒ",p:"ₚ",r:"ᵣ",s:"ₛ",t:"ₜ",u:"ᵤ",v:"ᵥ",x:"ₓ"});
 const SYM_SUB_RE=/(?<![A-Za-z0-9_.$\u0370-\u03FF])(\d*)([A-Za-z\u0391-\u03A9\u03B1-\u03C9])_(?:([A-Za-z])(?![A-Za-z0-9_])|(\d)(?![0-9A-Z_]))/g;
+const SYM_LITERAL_RE=/(?<![A-Za-z0-9_.$\u0370-\u03FF])(\d*)([A-Za-z\u0391-\u03A9\u03B1-\u03C9])\\_(?=[A-Za-z](?![A-Za-z0-9_])|\d(?![0-9A-Z_]))/g;   // 第364便a: 綴りのまま見せる `\_`
 function symDispSegs(s){
   // 戻り値: [{t:"文字"} | {sub:"d"}] —— Unicode に下付きのある添字は t の中で置き換え済み・無い添字は sub で返す
   const src=String(s==null? "" : s), out=[]; let buf="", last=0, prev=null;
@@ -5170,6 +5177,8 @@ function symDispSegs(s){
     buf+=t.slice(last,at); if(buf) out.push({t:buf}); buf=""; out.push({sub:c}); last=at+2;
   }
   buf+=t.slice(last); if(buf) out.push({t:buf});
+  // 3) 第364便a: 綴りのまま見せる印 `\_` を `_` へ(1) 2) の後 —— 下付きにはしない)
+  for(const g of out) if(g.t!==undefined && g.t.indexOf("\\_")>=0) g.t=g.t.replace(SYM_LITERAL_RE,"$1$2_");
   return out;
 }
 function symDisp(s, mode){
@@ -67170,6 +67179,7 @@ window.HP = { sim, loadPreset, allPresets, validatePreset, SYSTEM_PROMPT, extrac
   XK_INTAKE_OPTS, xkLockAcceptFromOf, xkLockRunFromOf, xkLockRunOf:()=>Object.assign({},xkLockRun), xkLockClampOf, xkLockIntakeNoteOf, xkLockStatusOf, stabShowReport,   // 第327便d(AN544・AN545): 出どころ・クランプの告知(QA の口)
   // ==== 第327便d の塊(ここまで)====
   UI_TEXT_CLEAN_VERSION, symDisp, symDispSegs, symDispText, paramLabel,   // 第316便a(AN422 ①・AN426): 下付きの表示の純関数・ラベルを引く関数(QA が表で照合する)
+  SYM_LITERAL_VERSION,   // 第364便a(R554): 綴りのまま見せる印 `\_` の世代の印
   stepBudget,  // v1.27: ステップ会計の純関数(P0-1 修正。QA time.step-accounting 用)
   // 第171便: 操作レスポンスの分離(QA ui.input-responsive 用の機械検査口)。
   // camPreview/captureCamSnapshot は「即時反映パス」の本体そのものを公開する(重複実装しない)
