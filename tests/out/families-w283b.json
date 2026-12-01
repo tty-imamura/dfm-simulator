@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第283便b",
   "target": "beta/index.html",
-  "targetSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
-  "generatedAt": "2026-11-30T17:27:20.249Z",
+  "targetSha256": "feef42973d8a6fca9e32ab3c8f4692436c057566cc64b0482c9474cc7c38c7b0",
+  "generatedAt": "2026-12-01T05:37:20.469Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7759000,
-    "sha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
-    "mtime": "2026-11-30T16:55:47.535Z"
+    "bytes": 7759001,
+    "sha256": "feef42973d8a6fca9e32ab3c8f4692436c057566cc64b0482c9474cc7c38c7b0",
+    "mtime": "2026-12-01T05:25:24.764Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734310,
-    "sha256": "badb8b44ea522b7cc34729b83ce9c995fae8de289a7acab3fa6dfd2b4320ccf8",
-    "mtime": "2026-11-30T17:05:57.091Z"
+    "bytes": 1734328,
+    "sha256": "7422d048addd0cde249a10de498b464bed6e8f53c60b6052510007c26cd70e9d",
+    "mtime": "2026-12-01T05:33:07.268Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -51,14 +51,14 @@
    {
     "file": "docs/FAMILIES.md",
     "bytes": 54378,
-    "sha256": "8dddeda5583bf17f1d06bc267d6386d232f7d28f07fca74934ee8b48e01f1d6d",
-    "mtime": "2026-11-30T17:27:20.200Z"
+    "sha256": "d87e69656e59c691434aa60d20bf483975c727eb871b37fef5571f4be6c19c5e",
+    "mtime": "2026-12-01T05:37:20.416Z"
    },
    {
     "file": "tests/qa.mjs",
-    "bytes": 14992423,
-    "sha256": "a10492b8f7dd154cb1b34a3cd832a660adcbd9129dbf9873076d205f9ede7ceb",
-    "mtime": "2026-11-30T16:55:47.843Z"
+    "bytes": 15024205,
+    "sha256": "9d733c46fbec706a7f6cc75983d4f9741626a586eb3f54f66fc0a3443665b488",
+    "mtime": "2026-12-01T05:25:25.080Z"
    }
   ],
   "code": [
@@ -273,7 +273,7 @@
    "畳まない組: 較正の派生値が kF0 版と DFM 版で違う組(観測版と DFM 版を 1 ID にしない)"
   ]
  },
- "betaBuild": "v1.49-b362",
+ "betaBuild": "v1.49-b363",
  "ruling": "原仮定者の裁定(第73報)④: 同一天体の似た内容のサンプルを統廃合する(内容を比較して提案)・ダークローター〔現 光学迷彩矮星〕関連の一部は廃止の方向",
  "reading": "統括の検証項目 R84(退役はフラグ・BUILTIN_PRESETS から消さない)・R85(鍵ごとの差・同じ入力/違う入力・主系列/比較/診断/履歴・候補を出すだけで畳まない)",
  "notClaim": [
@@ -5481,5 +5481,5 @@
   ]
  },
  "headlessErrors": 0,
- "elapsedS": 1.169
+ "elapsedS": 1.405
 }
