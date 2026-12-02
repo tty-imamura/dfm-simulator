@@ -140606,8 +140606,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (/\| [^|\n]*\*\*[^|\n]*\*\* \|/.test(s0)) out.push('表の中の太字');
         return out; };
       for (const x of twoColBad(sec)) bad.push('② 2 列の表の決まり: ' + x);
-      for (const w of ['形は替えない', D0.ROUTE_NOTE, D0.SEED_NOTE, D0.KRES, D0.SHALLOW, D0.ETA_NOTE, '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '与えられた値(文献の値・未照合)', '記録だけ —— 表に入れない', '形の候補ではない'])
+      for (const w of ['形は替えない', D0.ROUTE_NOTE, D0.SEED_NOTE, D0.KRES, D0.SHALLOW, D0.ETA_NOTE, '探索の走行の記録(作り直しの段を持たない —— lib の口と引数は記録に在る)', '与えられた値(文献の値・未照合)', '記録だけ —— 表に入れない', '形の候補ではない', D0.C_NOLINE])
         if (sec.indexOf(w) < 0) bad.push('② PHYSICS〔第365便b〕に「' + w.slice(0, 24) + '」が無い');
+      if (/C 倍率 [^/。]*線の内/.test(sec) || (sec.split(D0.C_NOLINE).length - 1) !== 2) bad.push('② 引き合いの強さを動かす置き方(C)に線の内外を書いている(走行の前の決め: C には線を引かない)か、その字が 2 つの形の分そろっていない');
       cases.push(`② 原文 ${D0.ORIGINAL.length} つ・節の全文が文書の lib の字・2 列の表 6 本の決まり(見出しの字・両方の列・数えた行の数 5 か所・「差が小さい方」の印なし・表の中の太字なし)・必須の語`);
       { let T1 = ''; try { T1 = D0.tableEta(R); } catch (e) { T1 = ''; }
         const m1 = T1 ? sec.replace(T1, T1.replace(/\| 200 K\(%\) \| [^|]+ \|/, '| 200 K(%) | — |')) : sec, m2 = sec.replace('**(7) 残る所。**', '| 差が小さい方 | 主の候補 |\n\n**(7) 残る所。**'), m3 = sec.replace('数えた行: 主の候補 9 行・並べる列 1 9 行', '数えた行: 主の候補 9 行・並べる列 1 8 行');

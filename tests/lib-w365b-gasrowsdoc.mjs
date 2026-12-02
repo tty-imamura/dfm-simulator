@@ -81,12 +81,14 @@ export function tableO2Eta(R) {
   for (const sh of ['O1', 'O2', 'W1']) out.push(row([SHN[sh], nm(pick(R, { set: 'o2h2o', qty: 'slope', col: 'main', shape: sh }), 4), nm(pick(R, { set: 'o2h2o', qty: 'slope', col: 'col1', shape: sh }), 4), nm(pick(R, { set: 'o2h2o', qty: 'slope', col: 'given', shape: sh }), 4)]));
   return out.join('\n') + '\n\n' + cnt(3) + '。';
 }
-/** 違う種の対に数を 1 つ足した列の数(記録だけ)—— 線の内の行の数(|差| ≤ 線 で数える。置き方 R は、記録の内外の葉と同じ数に成ることを QA が見る) */
+/** 違う種の対に数を 1 つ足した列の数(記録だけ)—— 線は、押し返しの強さを動かす置き方 R にだけ引く(走行の前の決め)。R の線の内の行の数は |差| ≤ 線 で数える(記録の内外の葉と同じ数に成ることを QA が見る)。
+ *  引き合いの強さを動かす置き方 C には、線を引かない(内外を数えない —— 数は記録に在る) */
+export const C_NOLINE = 'この置き方には、線を引かない決め(走行の前)—— 数は、記録に在る';
 export function crossKFacts(R) {
   const Ks = [50, 100, 200, 400, 500], line = (K) => pick(R, { set: 'crossK', qty: 'dB12', col: 'line', K }), o = {};
   for (const col of ['main', 'col1']) for (const mode of ['R', 'C']) {
     const k = pick(R, { set: 'crossK', qty: 'k', col, mode }), ds = Ks.map((K) => pick(R, { set: 'crossK', qty: 'dB12', col, mode, K }));
-    o[col + mode] = { k, ds, nIn: Ks.filter((K, i) => Math.abs(ds[i]) <= line(K)).length };
+    o[col + mode] = mode === 'R' ? { k, ds, nIn: Ks.filter((K, i) => Math.abs(ds[i]) <= line(K)).length } : { k, ds, nIn: null };
   }
   return { Ks, lines: Ks.map(line), o };
 }
@@ -94,14 +96,14 @@ export function crossKFacts(R) {
 export function factsOf(J, R) {
   const d50 = (col, rule) => pick(R, { set: 'cross', col, qty: 'd50rule', rule }), s0 = (col) => pick(R, { set: 'cross', col, qty: 'd50set0' });
   const tb = J.twoByTwo.effect, KF = crossKFacts(R);
-  const kl = (c) => { const x = KF.o[c]; return `倍率 ${nm(x.k, 4)}・線の内 ${x.nIn} / ${KF.Ks.length} 行`; };
+  const kl = (c) => { const x = KF.o[c]; return x.nIn === null ? `倍率 ${nm(x.k, 4)}(${C_NOLINE})` : `倍率 ${nm(x.k, 4)}・線の内 ${x.nIn} / ${KF.Ks.length} 行`; };
   return {
     cross: `置き方 3 つ(ア: 押し返しと引き合いの強さを 2 つの気体の積の平方根に/イ: 300 K の正面の折り返しの距離を 2 つの気体の算術平均に/ウ: 位置のエネルギーが 0 を横切る距離を算術平均に)の 50 K の差: 主の候補 ア ${sg(d50('main', 'a'))}・イ ${sg(d50('main', 'b'))}・ウ ${sg(d50('main', 'c'))}/並べる列 1 ア ${sg(d50('col1', 'a'))}・イ ${sg(d50('col1', 'b'))}・ウ ${sg(d50('col1', 'c'))} cm³/mol(与えられた値 7.33)。回転の準位の基底を広げる前(パラ j 0/オルト j 1)の差は、主の候補 ${sg(s0('main'))}・並べる列 1 ${sg(s0('col1'))}。置き方 3 つと基底の広げで、50 K の差は ${nm(Math.min(d50('main', 'a'), d50('main', 'b'), d50('main', 'c'), d50('col1', 'a'), d50('col1', 'b'), d50('col1', 'c'), s0('main'), s0('col1')))} 〜 ${nm(Math.max(d50('main', 'a'), d50('main', 'b'), d50('main', 'c'), d50('col1', 'a'), d50('col1', 'b'), d50('col1', 'c'), s0('main'), s0('col1')))} cm³/mol の間に在る(差は縮まない)。`,
-    crossK: `**違う種の対に、数を 1 つ足した列(記録だけ —— 表に入れない)。** 違う種の対の数を 1 つだけ倍率で動かし(R: 押し返しの強さ・C: 引き合いの強さ)、300 K の 1 点(16.59 cm³/mol)に当てた。50・100・200・400・500 K の差を、線(与えられた値の幅から —— ${KF.lines.map((x) => gv(x)).join('・')} cm³/mol)と比べると: 主の候補 R ${kl('mainR')}・C ${kl('mainC')}/並べる列 1 R ${kl('col1R')}・C ${kl('col1C')}。${KF_TAIL}`,
+    crossK: `**違う種の対に、数を 1 つ足した列(記録だけ —— 表に入れない)。** 違う種の対の数を 1 つだけ倍率で動かし(R: 押し返しの強さ・C: 引き合いの強さ)、300 K の 1 点(16.59 cm³/mol)に当てた。50・100・200・400・500 K の差を、線(与えられた値の幅から —— ${KF.lines.map((x) => gv(x)).join('・')} cm³/mol —— R にだけ引く)と比べると: 主の候補 R ${kl('mainR')}・C ${kl('mainC')}/並べる列 1 R ${kl('col1R')}・C ${kl('col1C')}。${KF_TAIL}`,
     twoBy2: `冪の効き(押し返し 9 乗 − 12 乗)は、これまでの引き合いで ${sg(tb.nuWithOld, 2)}・6 乗の引き合いで ${sg(tb.nuWith6, 2)} cm³/mol。引き合いの効き(6 乗 − これまで)は、冪 12 で ${sg(tb.attrAt12, 2)}・冪 9 で ${sg(tb.attrAt9, 2)} cm³/mol(どれもヘリウム 5 K —— 4 つの角の差の数から)。2 つの形は、この 2 × 2 の中の 2 つの角(対角)に在る。`,
   };
 }
-const KF_TAIL = '線の内の行は |差| ≤ 線 で数えた数(置き方 R は、記録の内外の葉と同じ)。5 行の全部が線の内に成る置き方は無い —— ' + KRES + '(形も、違う種の対の置き方も、替えない)。';
+const KF_TAIL = '線の内の行は |差| ≤ 線 で数えた数(記録の内外の葉と同じ)。置き方 R で 5 行の全部が線の内に成る形は無い —— ' + KRES + '(形も、違う種の対の置き方も、替えない)。';
 /** 表 7: 器の門と零試験 */
 export function tableGate(J) {
   const zl = { z1: '違う種の対の置き方 3 つ: 2 つの気体が同じ数なら、同じ種の数に戻る(2 つの形 × 2 つの気体 × 3 つの置き方)', z2: '押しの外れの換算 N_A ℓ³ を、長さの単位から数え直す', z3: '写した口 Bone で、ヘリウム(主の候補)の 300 K の古典の押しの外れ = 前の器の正本の古典の列' };
