@@ -140507,8 +140507,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const RC = R338.recheckRun(() => ({ one: L.body().one }), { one: J.one }, ['one']);
         if (RC.diffs.one.n > 0) bad.push('② 原子 1 個の形の作り直しが正本と違う(' + RC.diffs.one.n + ' 葉・最大 ' + RC.diffs.one.worst + ')—— 器を走らせ直して正本を書き直す');
         if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
+        // z3 の比の 1 からの外れは打ち消しの残り(4e-5 の桁)—— Node の版で相対 1e-3 動くので、比そのものの差(絶対 1e-6 —— 門 1e-3 の 1000 分の 1)で照らす
         const z3 = L.z3(), z5 = L.z5({ BROT: 3.4761539198793208, q0: 0.27382570559920655 });
-        if (!(z3.ok && z5.ok && near(z3.max, J.pure.scenes.z3.max, 1e-6) && near(z5.BROT2, J.pure.scenes.z5.BROT2, 1e-14))) bad.push('② 零試験 z3・z5 の作り直しが正本と違う');
+        if (!(z3.ok && z5.ok && Math.abs(z3.max - J.pure.scenes.z3.max) <= 1e-6 && near(z5.BROT2, J.pure.scenes.z5.BROT2, 1e-14))) bad.push('② 零試験 z3・z5 の作り直しが正本と違う');
         cases.push(`② 原子 1 個の形にした水素の 50 K(2 つの形)を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves})・零試験 z3(比の外れ ${z3.max.toExponential(2)})・z5`);
         // ③ QA の中で別に書いた式
         const W = { pp: 1 / 16, po: 6 / 16, oo: 9 / 16 }; let n3 = 0;
