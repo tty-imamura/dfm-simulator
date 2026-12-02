@@ -2134,6 +2134,26 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planReplace362c"
 #   決まった一覧の全部をちょうど 1 回ずつ持つことを見る〔行が別の行の写しに替わると落ちる・順には依らない〕/ docs.gateCover362d —— PHYSICS〔第362便d〕・AI_SPEC §443・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateCover362d docs.gateCover362d"
 # ==== 第362便d の塊(ここまで)====
+# ==== 第363便a の塊(ここから)====
+# 第363便a(統括の検証項目 R552 —— アプリの、在位の本 5 本の説明の欄の字だけ: 案 K の結合の係数を K_k・中心つき形状トイの中心重力の係数を C_k): 枝 a の新設 2 本
+#   (lint.kSymbols363a —— Node だけ・beta と root の両方・変異の自己試験 / docs.kSymbols363a —— PHYSICS〔第363便a〕と AI_SPEC §444)と、世代で分けた既存の lint.presetText316b・lint.presetText316c・lint.appSymbols335a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.kSymbols363a docs.kSymbols363a lint.presetText316b lint.presetText316c lint.appSymbols335a"
+# ==== 第363便a の塊(ここまで)====
+# ==== 第363便b の塊(ここから)====
+# 第363便b(統括の検証項目 R553 —— html は変えない: 構成案に、2026-11-30 の回答 3 本を継ぐ —— 論文 1 の ⑨・論文 3 の ⑩・論文 4 の ⑪ の後ろと §7〜§9): 枝 b の新設 1 本
+#   (docs.planAnswers363b —— 継いだ塊と回答の字と材料の候補の表の本〔在位〕・PHYSICS〔第363便b〕と AI_SPEC §445 が文書の lib の字・変異)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.planAnswers363b"
+# ==== 第363便b の塊(ここまで)====
+# ==== 第364便a の塊(ここから)====
+# 第364便a(統括の検証項目 R554 —— アプリの表示だけ: 「時空係数 X_k」の行の説明 stdXkDesc に実効レンズ係数との対応の 1 文・記号の 1 行の例の左の字を綴りのまま見せる印 `\_`): 枝 a の新設 3 本
+#   (ui.xkDescLens364a —— ブラウザ・beta / lint.symLiteral364a —— 静的・beta と root の両方・零試験と変異 / docs.screenFix364a —— PHYSICS〔第364便a〕と AI_SPEC §446)と、世代で分けた既存の lint.noLensRow362a・docs.symbols315
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS ui.xkDescLens364a lint.symLiteral364a docs.screenFix364a lint.noLensRow362a docs.symbols315"
+# ==== 第364便a の塊(ここまで)====
+# ==== 第364便b の塊(ここから)====
+# 第364便b(統括の検証項目 R555 —— 道具の直し・html は変えない・器と段は作らない): 枝 b の新設 2 本(lint.gateInner364b —— 表を持つ器 2 本の門 gatesOf の t1 が、
+#   各行の中の出典の並びが lib の与えられた値の表の鍵の全部をちょうど 1 回ずつ持つことを見る〔写し・知らない名・空で落ちる・順には依らない〕/ docs.gateInner364b —— PHYSICS〔第364便b〕・AI_SPEC §447・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateInner364b docs.gateInner364b"
+# ==== 第364便b の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)

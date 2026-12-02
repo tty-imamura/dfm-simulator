@@ -251,8 +251,8 @@ A pasted or generated **preset JSON** is not adopted as it stands. It goes throu
 deterministic stabilization pass, and **every change it makes is listed on screen** — the pass
 never rewrites anything silently:
 
-1. **κ lock.** For samples that declare a real calibration (`fidelity:"real"` or `scaleExp`),
-   κ (`kappaT`) is re-derived to G/c₀² and the change is declared. Toy samples keep their κ; the
+1. **X_k lock.** For samples that declare a real calibration (`fidelity:"real"` or `scaleExp`),
+   X_k (`kappaT`) is re-derived to G/c₀² and the change is declared. Toy samples keep their X_k; the
    mismatch is reported as a note, not a change.
 2. **Scale-exponent convention.** With `scaleExp` present, L−T=4 and M+2T−3L=11 are checked
    (the one-parameter family that keeps c₀=3×10⁴ and G=6.674). A departure produces a **warning
@@ -6198,3 +6198,33 @@ SYSTEM_PROMPT の規則 13(逐語):
 - **ほかの器**: 第359便から後の標準の形の器の門を調べた(直していない —— 調べの表 31 件。PHYSICS〔第362便d〕の ⑤)。重い器(箱・量子の効き)は、次の道具の便。
 - **AI が読むときの要点**: 模型・観測レコードの形・アプリの動き・表の数は変わらない。門が、表の行が 1 つ別の行の写しに替わったときに落ちるようになった。
 - QA `lint.gateCover362d`(直した器の gatesOf を import して、写しに替えると落ちる・順を逆にしても通る・足した条件を外した写しでは通ってしまう —— 変異の自己試験 4)・`docs.gateCover362d`(PHYSICS〔第362便d〕・本節・post-merge の塊・書かない語 —— 変異の自己試験 2)。lib `tests/lib-w362d-gatecover.mjs`(純関数)。
+
+## 444. 第363便a —— DFM の中の、残っていたカッパの字を K_k・C_k に(在位の本 5 本の説明の字 —— 原仮定者の文(2026-11-30)・原仮定者の回答(2026-11-30)・統括の検証項目 R552・**アプリの説明の欄の字と検査と文書だけ** —— 計算・既定の値・本の宣言・physics の鍵・保存の形・共有 URL・受理器・コードは不変・root の index.html は昇格まで前の字・**SYSTEM_PROMPT は変えない**)
+
+- **原仮定者の文**: 原仮定者の文(2026-11-30)`「決定力定数κ_Dの名称は、実効レンズ係数2*G/c^2=2*X_kに戻す。理由は、使用頻度が低い為。これにより、DFMでは「κ」を使用しなくなる」`・原仮定者の文(2026-11-30)`「DFM以外の「κ」は許容する」`。原仮定者の回答(2026-11-30)で、K_k・C_k と書くことに成った。
+- **対応**: K_k(2026-11-30 まで、`κ` と書いていた、案 K の結合の係数)・C_k(同 —— カッパに添字 0 の字で書いていた、中心つき形状トイの中心重力の係数)。
+- **前 → 後**(在位の本 5 本の説明の欄 —— ja・en): 🪗 `compactForceToy` は K_k(ja 17・en 15 —— en の `kappa_T` 1 か所は X_k)・🎱 `shapeToyClusterCore` は C_k(12・6)・📀 `shapeToyDiskCore` は C_k(5・4)・🧹 `shapeToyArmCore` は C_k(5・4)・🎢 `shapeToySpiralCore` は C_k(8・6)。式の第 1 項は `½C_k·r²`(下付きの表示のため「·」を挟んだ)。
+- **AI が作る JSON の鍵は変わらない**: 案 K の結合の係数の鍵は `compactForce.kappa` のまま(🪗 の説明に `宣言の鍵は kappa` と 1 か所)・中心重力の係数は宣言の `coreField`(コア半径と中心質量)から計算する内部の量(`S.coreFieldKappa0`)のまま。説明の文で、この 2 つの量を K_k・C_k と書く。
+- **変えないもの**: 宣言の鍵(`compactForce.kappa`・`kappaT`・`kappaS` ほか)・内部の名・コードとコードの中の文字列・注釈・退役の本の説明と記録・過去の節と過去の項・CHANGELOG の過去の行・版の記録・正本・論文の原稿(`paper/` の全部)・SYSTEM_PROMPT。
+- **残すもの(DFM の外の慣用の字)**: 周転円の振動数(`κ_epi`・法則の一覧の E13・📡 `saturnZonalD68`・🥏 `shapeToyDisk` の「Ω<√`κ`」)・アインシュタインの重力定数・点レンズの標準式。
+- **文書**: 計算式の一覧 §1 の表 1 に K_k・C_k の 2 行。本書の頭の段は `**X_k lock.**`(鍵の名 `kappaT` はそのまま —— `docs/AI_SPEC_CORE.md` は道具で作り直した)。
+- **世代**: beta は K_k・C_k の字・root の `index.html` は、昇格まで前の字。検査の許可の表(`lint.presetText316b`・`lint.presetText316c`・`lint.appSymbols335a`)は html の中身で世代を分けた。
+- QA `lint.kSymbols363a`(5 本の説明の欄の字・件数・下付き・宣言の写しが基点と同じ・🥏 の字が残る・変異 5 —— beta と root の両方)・`docs.kSymbols363a`(PHYSICS〔第363便a〕・本節・計算式の一覧の 2 行・頭の段と写し・post-merge の塊・書かない語・変異 2)。内蔵の本 189 本の指紋と署名は基点と同じ。
+
+## 445. 第363便b —— 構成案に、2026-11-30 の回答を継ぐ(論文 1 の初版・論文 3 は太陽系まで・太陽系の外の天体は論文 4 —— 原仮定者の回答(2026-11-30)・統括の検証項目 R553・**文書だけ** —— html・エンジン・内蔵の本・受理器・正本・論文の原稿・README・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何を足したか**: `docs/PAPER_PLAN.md` の論文 1 の ⑨・論文 3 の ⑩・論文 4 の ⑪ の塊の後ろと、§7〜§9 の〔第362便c〕の行の後ろに、回答 3 本の読みを継いだ(見出しは足していない)。論文 4 の ⑪ の後ろに、太陽系の外の天体の在位の本の、材料の候補の表(指すだけ)。文書の lib `tests/lib-w363b-plananswers.mjs`・PHYSICS〔第363便b〕。
+- **AI が読むときの要点**: 論文 1 の初版は v0.9(2026-07-20 —— 表紙の初版の日付の字は「Dated: July 20, 2026」)・改訂版は v2 の扱い。論文 3 は太陽系まで。パルサーの連星を含む太陽系の外の天体は論文 4。材料の候補の表は、数えていない・論文 4 で使うと決めたものではない。表紙の括弧の字と日本語版の版の名の形は、これから伺う所。README の `paper v0.8` の字は、そのまま(名がそろわない —— これから伺う所)。
+- QA `docs.planAnswers363b`(継いだ塊 3 つが第362便c の塊の直後に文書の lib の字のまま・回答 3 本が字のまま・§7〜§9 の行が第362便c の行の直後・表の本が beta の html の在位の本・書かない語・但し書き・節とこの項が文書の lib の字・変異の自己試験 —— root は SKIP)。
+
+## 446. 第364便a —— アプリの画面の字の直し 2 つ: 時空係数 X_k の行の説明・記号の説明の例の字(原仮定者の文(2026-12-01 —— 実機の確認)・統括の検証項目 R554・**アプリの表示だけ** —— 計算・既定の値・本の宣言・physics の鍵・保存の形・共有 URL・受理器・鍵の名は不変・root の index.html は昇格まで前の字・**SYSTEM_PROMPT は変えない**)
+- **原仮定者の文**: 原仮定者の文(2026-12-01 —— 実機の確認)「パラメータの「時空係数 Xₖ」の説明に、「2X_k は、論文 1 の実効レンズ係数 2G/c² に当たる」が無かった。「時空」の説明に「_ は下付きを表す(c₀ は c₀ と表示)。」が有るが、「_ は下付きを表す(c_0 は c₀ と表示)。」の誤り」
+- **何が無かったか**: 〔第362便a〕は 1 文を X_k のパラメータの説明 `paramDescs.kappaT`(「主役」の群の行)に置いた。「時空」の群の「時空係数 X_k」の行(計算済みの行)のタップで出る説明は `stdXkDesc` で、そこには無かった。
+- **前 → 後**: `stdXkDesc` に ja「このとき、2X_k は、論文 1 の実効レンズ係数 2G/c² に当たる。」・en "Then 2X_k corresponds to paper 1's effective lensing coefficient 2G/c²." を足した(`paramDescs.kappaT` の文は残した)/記号の 1 行 `DFM_SYMBOL_LINE` の例の左の字を `c\_0`(綴りのまま見せる印)で書き、下付きの表示 `symDispSegs` が `\` を外して `c_0` と出す形にした(画面の字: 「_ は下付きを表す(c_0 は c₀ と表示)。」/"An underscore marks a subscript (c_0 is shown as c₀).")。印を外すのは `SYM_SUB_RE` が拾う形の `\_` だけ(`SYM_LITERAL_RE`)・見えない字は使わない・世代の印 `SYM_LITERAL_VERSION`(`w364a-sym-literal-1`)。
+- **AI が読むときの要点**: 説明の文で、`_` の綴りそのものを見せたい所は `X\_y` と書く(下付きにしない)。ほかの文の下付きの表示は変わらない。英語の仕様に写した説明の文は無い(写しの直しは無い)。
+- QA `ui.xkDescLens364a`(ブラウザ —— beta)・`lint.symLiteral364a`(静的 —— beta と root の両方・零試験と変異)・`docs.screenFix364a`(PHYSICS〔第364便a〕とこの項 —— root は SKIP)。世代で分けた既存の検査: `lint.noLensRow362a` の ④・`docs.symbols315` の ④。
+
+## 447. 第364便b —— 道具の直し: 表を持つ器の門 gatesOf の t1 が、各行の中の出典の並びを件数と型でしか見ていなかった所(統括の検証項目 R555・**道具と検査と文書だけ** —— アプリ・門の名と数・閾値・正本の数の葉・エンジン・内蔵の本・受理器・physics の鍵は不変・**SYSTEM_PROMPT には載せない**)
+- **何をしたか**: `tests/exp-w361h-kqio.mjs` と `tests/exp-w360d-kqbody.mjs` の `gatesOf` の門 `t1` に、各行の出典の並び(`io`・`given`)が、lib の与えられた値の表から引いた出典の鍵の全部を、ちょうど 1 回ずつ持つ条件を足した(順には依らない・件数も鍵の数と同じ)。いまの条件は消していない。器の版の字は上げていない(門の条件を足しただけで、正本の数の葉は変わらない)。正本 2 本を Node 22 で作り直した(来歴と計時を除いた字は、前と後で同じ)。公開した数への影響は無い。
+- **ほかの器**: 第359便から後の表を持つ器を洗い出した(洗い出しの表 13 件 —— PHYSICS〔第364便b〕の ⑥)。門が lib に在る所は、この便では足していない。
+- **AI が読むときの要点**: 模型・観測レコードの形・アプリの動き・表の数は変わらない。門 `t1` が、行の中の出典が別の出典の写しに替わったとき・鍵が知らない名に替わったとき・出典が欠けたときに落ちるようになった。
+- QA `lint.gateInner364b`(足した器の gatesOf を import して、正本の写しに操作を当てる —— 写し・知らない名・空で落ち、順を逆にしても通る・足した条件を外した写しでは通ってしまう —— 変異の自己試験つき)・`docs.gateInner364b`(PHYSICS〔第364便b〕・本節・post-merge の塊・書かない語 —— 変異の自己試験つき)。lib `tests/lib-w364b-gateinner.mjs`(純関数)。

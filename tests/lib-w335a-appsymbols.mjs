@@ -72,6 +72,21 @@ export const ALLOW_335A = Object.freeze([
   { sym: 'kappa0', region: 'BUILTIN_PRESETS', owner: 'shapeToySpiralCore', key: '*', n: 8, why: WHY_CORE },
 ].map((x) => Object.freeze(x)));
 
+// ==== 第363便a の塊(ここから)====
+// 第363便a(統括の検証項目 R552): **世代で分ける**。在位の形状の本 4 本の説明の欄で、中心重力の係数を `C_k` と書いた世代(beta —— 2026-11-30 の原仮定者の回答で C_k)は、
+//   4 本の許可(件数 12・5・5・8)を外し、注記を C_k の字で日英 1 か所ずつ見る。**当時の定数(ALLOW_335A・CORE_NOTE_335A)は残す** —— 過去の節 PHYSICS〔第335便a〕の
+//   「許可 N 件」は当時の数で照らす(docs.appSymbols335a)。root(公開版 —— 昇格まで前の字)は lint の外(beta だけ)。世代は html の中身で分ける(注記の字)。
+export const APPSYM_GEN_VERSION_363A = 'w363a-appsym-gen-1';
+export const CORE_NOTE_363A = Object.freeze({
+  ja: '〔C_k は形状の本の中心重力の係数 [時間⁻²] —— 引きずり係数 Y_k とは別の量〕',
+  en: '[C_k is the central-gravity coefficient of the shape books, in time^-2 - a different quantity from the drag coefficient Y_k]',
+});
+/** 新しい世代の許可の一覧 = 当時の一覧から、形状の本 4 本の中心重力の係数の許可を外したもの(SIM_STATE_DERIVED の 1 件ほかは、そのまま)。 */
+export const ALLOW_363A = Object.freeze(ALLOW_335A.filter((a) => !(a.sym === 'kappa0' && a.region === 'BUILTIN_PRESETS' && CORE_FIELD_IDS_335A.includes(a.owner))));
+/** html の世代: 注記が C_k の字なら '363a'・そうでなければ '335a'。 */
+export function appSymGenOf(html) { return String(html || '').indexOf(CORE_NOTE_363A.ja) >= 0 ? '363a' : '335a'; }
+// ==== 第363便a の塊(ここまで)====
+
 const scriptOf = (html) => {
   const s = html.indexOf('<script>'), e = html.lastIndexOf('</script>');
   return s >= 0 && e > s ? { base: s + '<script>'.length, src: html.slice(s + '<script>'.length, e) } : { base: 0, src: '' };
@@ -155,6 +170,7 @@ export function srcOldSymbols335a(srcJsonText) {
  */
 export function checkAppSymbols335a(o) {
   const bad = [], cases = [];
+  const GEN = appSymGenOf(o.html), ALLOW = GEN === '363a' ? ALLOW_363A : ALLOW_335A, NOTE = GEN === '363a' ? CORE_NOTE_363A : CORE_NOTE_335A;   // 第363便a: 世代で分ける
   const R = scanAppSymbols335a(o.html);
   for (const w of R.why) bad.push('走査: ' + w);
   const srcOld = srcOldSymbols335a(o.srcJson);
@@ -185,19 +201,19 @@ export function checkAppSymbols335a(o) {
   for (const r of R.rows) {
     const k0 = r.sym + ' ' + r.region; byRegion[k0] = (byRegion[k0] || 0) + 1;
     if (r.region === 'gen:sample-status') { if (!srcOld.error && ssLag(r.owner)) { lagging++; continue; } outside.push(r); continue; }
-    const a = ALLOW_335A.find((x) => x.sym === r.sym && x.region === r.region && x.owner === r.owner && (x.region !== 'BUILTIN_PRESETS' || x.key === '*' || x.key === r.key));
+    const a = ALLOW.find((x) => x.sym === r.sym && x.region === r.region && x.owner === r.owner && (x.region !== 'BUILTIN_PRESETS' || x.key === '*' || x.key === r.key));
     if (!a) { outside.push(r); continue; }
     used.set(a, (used.get(a) || 0) + 1);
   }
   for (const r of outside.slice(0, 8)) bad.push(`許可の外: ${r.sym} ${r.region} ${r.owner}${r.key ? '.' + r.key : ''} 行 ${r.line}「${r.text}」`);
   if (outside.length > 8) bad.push('許可の外 ほか ' + (outside.length - 8) + ' 件');
-  for (const a of ALLOW_335A) { const n = used.get(a) || 0; if (n !== a.n) bad.push(`許可の件数: ${a.sym} ${a.region} ${a.owner}${a.key ? '.' + a.key : ''} が ${n}(宣言 ${a.n})`); }
-  for (const id of new Set(ALLOW_335A.filter((a) => a.sym === 'kappa0' && a.region === 'BUILTIN_PRESETS').map((a) => a.owner))) if (!CORE_FIELD_IDS_335A.includes(id)) bad.push('中心重力の係数の許可が形状の本の外: ' + id);
-  for (const a of ALLOW_335A.filter((x) => x.why === WHY_STATIC)) if (!STATIC_BG_IDS_335A.includes(a.owner)) bad.push('静止背景の許可が静止背景の本の外: ' + a.owner);
-  for (const [lang, t] of Object.entries(CORE_NOTE_335A)) { const n = o.html.split(t).length - 1; if (n !== 1) bad.push(`注記(${lang})が ${n} か所(1 か所を期待)`); }
+  for (const a of ALLOW) { const n = used.get(a) || 0; if (n !== a.n) bad.push(`許可の件数: ${a.sym} ${a.region} ${a.owner}${a.key ? '.' + a.key : ''} が ${n}(宣言 ${a.n})`); }
+  for (const id of new Set(ALLOW.filter((a) => a.sym === 'kappa0' && a.region === 'BUILTIN_PRESETS').map((a) => a.owner))) if (!CORE_FIELD_IDS_335A.includes(id)) bad.push('中心重力の係数の許可が形状の本の外: ' + id);
+  for (const a of ALLOW.filter((x) => x.why === WHY_STATIC)) if (!STATIC_BG_IDS_335A.includes(a.owner)) bad.push('静止背景の許可が静止背景の本の外: ' + a.owner);
+  for (const [lang, t] of Object.entries(NOTE)) { const n = o.html.split(t).length - 1; if (n !== 1) bad.push(`注記(${lang})が ${n} か所(1 か所を期待)`); }
   if (R.outsideScript) bad.push('script の外(マークアップ)に旧い記号 ' + R.outsideScript + ' 件');
-  const nAllow = ALLOW_335A.reduce((s, a) => s + a.n, 0);
-  cases.push(`文字列の中の旧い記号 ${R.rows.length} 件(${Object.entries(byRegion).map(([k, v]) => k + ' ' + v).join('・')})= 許可 ${[...used.values()].reduce((s, v) => s + v, 0)}/${nAllow}(${ALLOW_335A.length} 項)+ 生成領域の原稿の遅れ ${lagging} + 許可の外 ${outside.length}`);
+  const nAllow = ALLOW.reduce((s, a) => s + a.n, 0);
+  cases.push(`文字列の中の旧い記号 ${R.rows.length} 件(${Object.entries(byRegion).map(([k, v]) => k + ' ' + v).join('・')})= 許可 ${[...used.values()].reduce((s, v) => s + v, 0)}/${nAllow}(${ALLOW.length} 項 —— 世代 ${GEN})+ 生成領域の原稿の遅れ ${lagging} + 許可の外 ${outside.length}`);
   cases.push(`注記 日英 各 1 か所・原稿の表示の欄 ${srcOld.error ? '読めない' : Object.keys(srcOld).length + ' 本'}・script の外 ${R.outsideScript}`);
   return { bad, cases, rows: R.rows, lagging, outside: outside.length };
 }
@@ -219,14 +235,15 @@ export function selfTest335a(o) {
   const fitAt = H.indexOf('\n  fitRecord:{"version":"w297b-1","parent":"mercurySunInertial"');
   const fnAt = H.indexOf("err:'W_bg が未推定(null)");
   const ssAt = H.indexOf('"mercurySunInertialFit":{"purpose":"');
+  const NOTE = appSymGenOf(H) === '363a' ? CORE_NOTE_363A : CORE_NOTE_335A;   // 第363便a: 世代の注記
   const M = [
     ['I18N の文に W_bg', ins(H, firstStrAfter(i18nAt), 'W_bg '), o.srcJson, true],
     ['受理の理由に D_bg', ins(H, accAt >= 0 ? H.indexOf("'", H.indexOf('"validate', accAt) + 10) + 1 : null, 'D_bg '), o.srcJson, true],
     ['形状の本でない本の説明にカッパに添字 0', ins(H, descAt >= 0 ? descAt + 'summary:"'.length : null, 'κ₀ '), o.srcJson, true],
     ['許可した関数の文字列の件数 +1', ins(H, fnAt >= 0 ? fnAt + "err:'".length : null, 'W_bg '), o.srcJson, true],
     ['fitRecord の件数 +1', ins(H, fitAt >= 0 ? fitAt + '\n  fitRecord:{"version":"'.length : null, 'W_bg'), o.srcJson, true],
-    ['注記(日)を消す', once(H, CORE_NOTE_335A.ja, ''), o.srcJson, true],
-    ['注記(英)を 2 か所に', once(H, CORE_NOTE_335A.en, CORE_NOTE_335A.en + ' ' + CORE_NOTE_335A.en), o.srcJson, true],
+    ['注記(日)を消す', once(H, NOTE.ja, ''), o.srcJson, true],
+    ['注記(英)を 2 か所に', once(H, NOTE.en, NOTE.en + ' ' + NOTE.en), o.srcJson, true],
     ['原稿の表示の欄に W_bg', H, once(o.srcJson, '"係数移送版の写しで W₀', '"係数移送版の写しで W_bg'), true],
     ['生成領域に原稿と合わない W_bg', ins(H, ssAt >= 0 ? ssAt + '"mercurySunInertialFit":{"purpose":"'.length : null, 'W_bg '), o.srcJson, true],
     ['マークアップに W_bg', once(H, '</body>', '<p>W_bg</p></body>'), o.srcJson, true],
@@ -248,4 +265,4 @@ export function selfTest335a(o) {
   return { ok: bad.length === 0, n, bad, cases };
 }
 
-export default { APPSYM_VERSION_335A, SYMBOLS_335A, ALLOW_335A, CORE_FIELD_IDS_335A, STATIC_BG_IDS_335A, CORE_NOTE_335A, scanAppSymbols335a, srcOldSymbols335a, checkAppSymbols335a, selfTest335a };
+export default { APPSYM_VERSION_335A, APPSYM_GEN_VERSION_363A, CORE_NOTE_363A, ALLOW_363A, appSymGenOf, SYMBOLS_335A, ALLOW_335A, CORE_FIELD_IDS_335A, STATIC_BG_IDS_335A, CORE_NOTE_335A, scanAppSymbols335a, srcOldSymbols335a, checkAppSymbols335a, selfTest335a };

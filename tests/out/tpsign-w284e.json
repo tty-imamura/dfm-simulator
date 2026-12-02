@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第284便e",
   "target": "beta/index.html",
-  "targetSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
-  "generatedAt": "2026-11-30T17:12:14.737Z",
+  "targetSha256": "2b459c8f2e424131a32c7dbb05e2da8e269396dbb02d6ee126bf2524496478ad",
+  "generatedAt": "2026-12-01T12:01:57.131Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7759000,
-    "sha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
-    "mtime": "2026-11-30T16:55:47.535Z"
+    "bytes": 7760779,
+    "sha256": "2b459c8f2e424131a32c7dbb05e2da8e269396dbb02d6ee126bf2524496478ad",
+    "mtime": "2026-12-01T11:51:39.869Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734310,
-    "sha256": "badb8b44ea522b7cc34729b83ce9c995fae8de289a7acab3fa6dfd2b4320ccf8",
-    "mtime": "2026-11-30T17:05:57.091Z"
+    "bytes": 1734316,
+    "sha256": "fab4c47416189b20ae42e4e0152c2c24d198a52c28c66ab07736113c81b0d8cc",
+    "mtime": "2026-12-01T11:59:01.609Z"
    }
   ],
   "code": [
@@ -96,14 +96,14 @@
    ],
    "names": 1327,
    "segments": 1158,
-   "closureShare": 0.2795
+   "closureShare": 0.2794
   },
   "scopeSha256": "c560689fdb6ee1851bd653f2a8baa724f1569fcffddc5f3a8974fc89a2eb9a36",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "90d2dd26897d8e13269e2ba49cc466179f71e2b2c336dd30cfe4b659f398a116",
+    "stableSha256": "1a2e1da619a6a8e97cf1cd54da419661028b5e769c57163ca9a6e7fe411f508a",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -211,15 +211,15 @@
  "after": {
   "source": "canon",
   "file": "tests/out/calaudit-w249.json",
-  "targetSha256": "eaa8d4aa13577619ba8217d8279d9e10d56da8bbbfa960a47aafced149950b7b",
-  "when": "2026-11-30T17:05:56.920Z",
+  "targetSha256": "2b459c8f2e424131a32c7dbb05e2da8e269396dbb02d6ee126bf2524496478ad",
+  "when": "2026-12-01T11:59:01.420Z",
   "canonFourValues": {
    "合": 0,
    "量限定合": 2,
    "否": 1,
    "保留": 16
   },
-  "wallSec": 0.02
+  "wallSec": 0.01
  },
  "signed": {
   "solarInner": {
@@ -592,7 +592,7 @@
       "needPeriastra": 20,
       "periastraOk": false,
       "stoppedBy": "declared-max-steps",
-      "wallSec": 53.362,
+      "wallSec": 37.965,
       "tags": [
        "dt"
       ],
@@ -807,7 +807,7 @@
       "needPeriastra": 20,
       "periastraOk": false,
       "stoppedBy": "declared-max-steps",
-      "wallSec": 114.03,
+      "wallSec": 87.141,
       "tags": [
        "dt"
       ],
@@ -975,5 +975,5 @@
    "decideNext": "必要な窓(近点数)と誤差予算"
   }
  ],
- "elapsedS": 0.278
+ "elapsedS": 0.122
 }
