@@ -3832,6 +3832,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/kqio-361h.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第361便h: 零試験 6(周期の照らしの書き写し・列 5 の両端・周期の比・イオを外した列)/イオの周期の照らし 5 筋書き × 2 値/列 6 × 筋書き 5 の割り当てと端/後から足した列(イオの値の X の端・記号の条件)' }),
   // ==== 第361便h の塊(ここまで)====
+  // ==== 第365便a の塊(ここから)====
+  // ---- 第365便a(統括の検証項目 R556): **論文 5 の気体の圧力 —— 水素の低い温度: 離れた回転の準位を経る効きを入れた道の通常の水素の 50 K と、原子 1 個の形にした水素の 50 K を、2 つの形(主の候補・並べる列 1)で、記録の当ての数から数え直す器**
+  //   (段 h2rot2-365a —— 正本 tests/out/h2rot2-365a.json・lib tests/lib-w365a-h2rot2.mjs —— 探索の lib 3 本の口を呼ぶ。入力は探索の走行の記録 tests/data-w365a-h2rot2rec.json と、〔第361便b〕〔第361便g〕の正本 2 本〔零試験 z4〕)。
+  //   **診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。正本は第338便c の settleRun で書く(原子 1 個の形 —— 通常の水素の 50 K は 1 回だけ)。全部で 6 分の桁。
+  S('h2rot2-365a', 'node tests/exp-w365a-h2rot2.mjs', ['tests/out/h2rot2-365a.json'], 420, { secSource: 'w365a-branch', node: true,
+    after: ['r96h2-361b', 'parah2-361g', 'inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d'],   // 入力の正本(零試験 z4)と、順序だけ(import する探索の lib の閉包 —— 第361便b の段と同じ)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 曲線ごとの位相の表と、原子 1 個の形の位相の表を全部数えて照合する(簡易一致の窓を持たない)',
+    volatilePaths: { 'tests/out/h2rot2-365a.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第365便a: 零試験 5(探索で通ったもの —— 同じ門)/通常の水素の 50 K(離れた回転の準位を経る効きを入れた道・対ごと)と原子 1 個の形にした水素の 50 K —— 2 つの形 × 記録の数との照らし(門 1e-6)/基底を 1 段広げた版との差(記録の行・門 0.05)/門の外だった零試験 1 つ(記録の行・門にしない)' }),
+  // ==== 第365便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
