@@ -2169,6 +2169,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gasrows365b docs.gasrows365b"
 #   docs.formgrid365c —— 正本の門・記録の欄と札・PHYSICS〔第365便c〕と AI_SPEC §450 が文書の lib の字・書かない語)と、新しい段 formgrid-365c
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.formgrid365c docs.formgrid365c"
 # ==== 第365便c の塊(ここまで)====
+# ==== 第365便d の塊(ここから)====
+# 第365便d(統括の検証項目 R559 —— html は変えない・器と段は作らない): 枝 d の新設 1 本(docs.twocol365d —— PHYSICS〔第365便d〕の 2 つの形を同じ大きさの 2 列で並べる表が
+#   文書の lib の字・2 列の表の決まり・記録の葉と表の字の照らし・AI_SPEC §451・構成案の段落・書かない語)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.twocol365d"
+# ==== 第365便d の塊(ここまで)====
 # ==== 第352便m の塊(ここから)====
 # 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
 #   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
