@@ -58,7 +58,7 @@ export function heKeyAt(P, o = {}) {
 /** 粘性の 2 行だけ(器の 1 回だけの部分) */
 export function heEtaAt(P) { const e = H361.etaRows(formAt(P)), eta300 = e.rows.find((r) => r.K === 300).eta; return { eta300, slopeRaw: e.slope, eta300d: 100 * (eta300 / B.GIVEN_KEY.eta300 - 1), sloped: e.slope - B.GIVEN_KEY.slope }; }
 /** 水素の鍵の 3 行の差(通常の水素 50 K = 離れた回転の準位を経る効きを入れた道・500 K = 向きを止めた位相のずれの和を向きで均す道・パラ水素 50 K = パラ–パラの組)。
- *  探索の器の組み合わせのまま(1 点が分の桁 —— 器では回さない。記録の行の口の名) */
+ *  探索の器の組み合わせのまま(記録の行の口の名)。水素の鍵の行の口は、器と検査では回していない(1 点の所要 171 秒)—— 記録の数は、探索の走行のもの */
 export function hKeyAt(P) {
   const fm = formAt(P), r = U.routeDX([50], R.X.curvesX(U.mkSX(1, P), fm.E, fm.c), fm), a = U.routeA([500].map(B.toT), fm, B.J.kmaxH(500));
   return B.hKey(r.rows[0].B, a[0].tot, r.rows[0].pairs.pp.B);
