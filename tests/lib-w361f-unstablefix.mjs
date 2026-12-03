@@ -24,6 +24,7 @@ export const LIST = Object.freeze({
   'exp-w360d-kqbody.mjs': 'two', 'exp-w360e-softgasq.mjs': 'pass', 'exp-w361a-r96he.mjs': 'pass', 'exp-w361b-r96h2.mjs': 'pass',
   'exp-w361c-r96box.mjs': 'two',
   'exp-w361e-wallforce.mjs': 'one', 'exp-w361g-parah2.mjs': 'one', 'exp-w361h-kqio.mjs': 'one',   // 統合で足した(この便の、後から入った器)
+  'exp-w365a-h2rot2.mjs': 'pass', 'exp-w365b-gasrows.mjs': 'pass', 'exp-w365c-formgrid.mjs': 'pass',   // 統合で足した(第365便の器 —— 渡す型)
 });
 export const FIXED_361F = Object.freeze(Object.keys(LIST).filter((n) => LIST[n] === 'two'));
 export const GATE_LINE = '  if (!out.ok) process.exitCode = 1;';
