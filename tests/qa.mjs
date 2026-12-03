@@ -140507,7 +140507,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (RC.diffs.recount.n > 0) bad.push('② 押しの外れ 5・10 K の作り直しが正本と違う(' + RC.diffs.recount.n + ' 葉・最大 ' + RC.diffs.recount.worst + ')—— 器を走らせ直して正本を書き直す');
         if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
         const Z = L.pureScenes();
-        if (!(['z1', 'z3', 'z4'].every((k) => Z[k].ok && near(Z[k].max, J.pure.scenes[k].max, 1e-6)))) bad.push('② 零試験 z1・z3・z4 の作り直しが正本と違う');
+        if (!(['z1', 'z3', 'z4'].every((k) => Z[k].ok && J.pure.gates[k] === true) && ['z3', 'z4'].every((k) => near(Z[k].max, J.pure.scenes[k].max, 1e-6)) && Z.z1.max <= L.DECL.zero.z1 && J.pure.scenes.z1.max <= L.DECL.zero.z1)) bad.push('② 零試験 z1・z3・z4 の作り直しが正本と違う(z1 は丸めの桁の値 —— Node の版で動くので、門の内かだけを見る)');
         cases.push(`② 格子の点 (10, 0.75) の押しの外れ 5・10 K を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves})・零試験 z1(${Z.z1.max.toExponential(2)})・z3・z4`);
         // ③ QA の中で別に書いた式
         let n3 = 0;
