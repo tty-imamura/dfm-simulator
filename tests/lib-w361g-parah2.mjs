@@ -114,6 +114,10 @@ export function fitCheck(recRows) {
   return { r6nu9: { E: g('r6nu9', 'E'), C: g('r6nu9', 'C') }, old12: { E: g('old12', 'E'), C: g('old12', 'C') },
     same: g('r6nu9', 'E') === FORMS.r6nu9.E && g('r6nu9', 'C') === FORMS.r6nu9.c && g('old12', 'E') === FORMS.old12.E && g('old12', 'C') === FORMS.old12.c };
 }
+/** 門の行(rec の gate が真の行)の鍵の組 [form, K] の、決まった全部(第367便b —— 宣言 DECL.forms・DECL.gateK から作る。門 rec が、門の行の鍵の組とちょうど 1 対 1 で照らす) */
+export const REC_GATE_KEYS = fz(DECL.forms.flatMap((key) => DECL.gateK.map((Kk) => JSON.stringify([key, Kk]))));
+/** 行の鍵の並び ks が、決まった全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
+export const keysOnce = (ks, want) => ks.length === want.length && new Set(ks).size === ks.length && want.every((k) => ks.includes(k));
 export function finish(J0, recRows, unstable = 0) {
   J0.pure = { scenes: pureScenes() };
   J0.pure.gates = pureGates(J0.pure.scenes);
@@ -129,7 +133,7 @@ export function gatesOf(J0) {
   const fin = (x) => Number.isFinite(x);
   return {
     pure: Object.values(J0.pure.gates).every(Boolean) && Object.keys(J0.pure.gates).length === N_PURE,
-    rec: J0.rec.filter((q) => q.gate).length === DECL.gateK.length * DECL.forms.length && J0.rec.filter((q) => q.gate).every((q) => q.rel !== null && q.rel <= DECL.gateRel),
+    rec: J0.rec.filter((q) => q.gate).length === DECL.gateK.length * DECL.forms.length && J0.rec.filter((q) => q.gate).every((q) => q.rel !== null && q.rel <= DECL.gateRel) && keysOnce(J0.rec.filter((q) => q.gate).map((q) => JSON.stringify([q.form, q.K])), REC_GATE_KEYS) && J0.rec.filter((q) => q.gate).every((q) => typeof q.rel === 'number' && Number.isFinite(q.rel)),
     fit: J0.fit.same === true,
     table: J0.table.length === DECL.TK.length && J0.table.every((r) => fin(r.r6nu9) && fin(r.old12)),
     bound: DECL.forms.every((key) => J0.pp[key].every((r) => Array.isArray(r.nb) && r.nb.length >= 2)),

@@ -54,8 +54,10 @@ export function runAll(Jk) {
   /* 零試験 */
   const B = S.before, ptSame = JSON.stringify(B.PT) === JSON.stringify(K.periodTable());
   let nT1 = 0;
+  //   出典の行は、並びの順ではなく、鍵で引いて照らす(見付からなければ偽)。入力の出典の鍵が重なれば偽(第367便b —— 並びを入れ替えた入力でも、照らす相手は同じ鍵の行)
   const t1ok = B.PT.every((r) => { const q = Jk.t1.find((x) => x.id === r.id); if (!q || !near(q.need.periodS, r.need.periodS) || q.given.length !== r.given.length) return false;
-    return r.given.every((g, i) => { const h = q.given[i]; nT1++; return h.key === g.key && h.match === g.match && h.matchAp === g.matchAp && h.mark === g.mark && h.markAp === g.markAp
+    if (new Set(q.given.map((x) => x.key)).size !== q.given.length) return false;
+    return r.given.every((g) => { const h = q.given.find((x) => x.key === g.key); nT1++; if (!h) return false; return h.key === g.key && h.match === g.match && h.matchAp === g.matchAp && h.mark === g.mark && h.markAp === g.markAp
       && (g.periodRatio === null ? h.periodRatio === null : near(h.periodRatio, g.periodRatio)); }); });
   const z1cols = [['A', ['A']], ['Ap', ['Ap']], ['I1', ['I1']], ['I2', ['I2']], ['I12', ['I1', 'I2']]];
   const z1 = z1cols.map(([id, cs]) => { const as = cs.map((c) => B.A[c]), R = K.solve(as, U), q = Jk.t3.find((x) => x.col === id);

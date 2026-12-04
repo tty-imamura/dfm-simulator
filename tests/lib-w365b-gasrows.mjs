@@ -210,6 +210,14 @@ export function recCompare(J0, rows) {
   return out;
 }
 export const N_CMP = 2 * (DECL.etaKs.length + 1 + DECL.crossKs.length) + 2 * (DECL.o2Rows.O1.length + DECL.o2Rows.O2.length + DECL.o2Rows.W1.length);
+/** 記録との照らしの行(cmp)の鍵の組 [part, col, shape, K] の、決まった全部(第367便b —— 宣言 FORM_KEY・DECL.etaKs・DECL.crossKs・DECL.o2Rows から作る。粘性の依り方の行は K = null・shape の無い行は null。門 rec が、行の鍵の組とちょうど 1 対 1 で照らす) */
+export const CMP_KEYS = fz([
+  ...Object.keys(FORM_KEY).flatMap((col) => [...DECL.etaKs.map((Kk) => ['eta', col, null, Kk]), ['eta', col, null, null], ...DECL.crossKs.map((Kk) => ['cross', col, null, Kk])]),
+  ...Object.entries(DECL.o2Rows).flatMap(([shape, Ks]) => Object.keys(FORM_KEY).flatMap((col) => Ks.map((Kk) => ['o2', col, shape, Kk]))),
+].map((k) => JSON.stringify(k)));
+export const cmpKey = (r) => JSON.stringify([r.part, r.col, r.shape === undefined ? null : r.shape, r.K]);
+/** 行の鍵の並び ks が、決まった全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
+export const keysOnce = (ks, want) => ks.length === want.length && new Set(ks).size === ks.length && want.every((k) => ks.includes(k));
 /** settle の後に足す欄(零試験・記録との照らし・門)—— unstable は settleRun の尺度で構造が変わる葉の数。J0.recRows・J0.canon は器が置く */
 export function finish(J0, unstable = 0) {
   J0.pure = { scenes: pureScenes(J0.canon) };
@@ -230,7 +238,7 @@ export function gatesOf(J0) {
     pure: Object.keys(J0.pure.gates).length === DECL.zeroList.length && DECL.zeroList.every((k) => Object.keys(J0.pure.gates).filter((g) => g === k).length === 1 && J0.pure.gates[k] === true),
     recount: ['main', 'col1'].every((c) => J0.eta[c].rows.length === DECL.etaKs.length && J0.eta[c].rows.every((q) => fin(q.dPct)) && fin(J0.eta[c].slope) && J0.cross[c].rows.length === DECL.crossKs.length && J0.cross[c].rows.every((q) => fin(q.B12)))
       && J0.o2.length === N_CMP - 2 * (DECL.etaKs.length + 1 + DECL.crossKs.length) && J0.o2.every((q) => fin(q.d)),
-    rec: J0.cmp.length === N_CMP && J0.cmp.every((r) => r.d !== null && Math.abs(r.d) <= DECL.recTol),
+    rec: J0.cmp.length === N_CMP && J0.cmp.every((r) => r.d !== null && Math.abs(r.d) <= DECL.recTol) && keysOnce(J0.cmp.map(cmpKey), CMP_KEYS) && J0.cmp.every((r) => typeof r.d === 'number' && Number.isFinite(r.d)),
     settle: J0.settleUnstable === 0,
   };
 }
