@@ -511,25 +511,25 @@
  "ok": true,
  "timing": {
   "one-main": {
-   "wallSec": 5.365
+   "wallSec": 5.32
   },
   "one-col1": {
-   "wallSec": 19.005
+   "wallSec": 19.346
   },
   "normal-main": {
-   "wallSec": 64.701
+   "wallSec": 76.006
   },
   "normal-col1": {
-   "wallSec": 145.772
+   "wallSec": 147.979
   }
  },
- "elapsedS": 399.071,
+ "elapsedS": 363.767,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第365便a",
   "target": "tests/lib-w365a-h2rot2.mjs",
-  "targetSha256": "6eb925a4ff36467d0aae2b93094615db75d6067a0aa8e4cd051056f35774c487",
-  "generatedAt": "2026-12-04T16:38:02.083Z",
+  "targetSha256": "5587d71599e51a8caa2fe9eafe70106412eb35236768c563a27a7bb3a327a78c",
+  "generatedAt": "2026-12-04T17:12:27.482Z",
   "inputs": [
    {
     "file": "tests/data-w365a-h2rot2rec.json",
@@ -546,8 +546,8 @@
    {
     "file": "tests/out/parah2-361g.json",
     "bytes": 25123,
-    "sha256": "4f7a4a27587cbc23b0a5ccd2e8fc8d25a2bcb52e058fbea9c49138c49cf7e0e9",
-    "mtime": "2026-12-04T16:29:06.278Z"
+    "sha256": "91594c34f1a0b39dc6d8b72df9ae8e1ea029da2ac9bfe4a199d69ce73e7b104f",
+    "mtime": "2026-12-04T16:58:15.974Z"
    }
   ],
   "code": [
@@ -925,12 +925,12 @@
    },
    {
     "file": "tests/lib-w365a-h2rot2.mjs",
-    "bytes": 22009,
-    "sha256": "6eb925a4ff36467d0aae2b93094615db75d6067a0aa8e4cd051056f35774c487",
-    "mtime": "2026-12-04T16:26:25.379Z"
+    "bytes": 22003,
+    "sha256": "5587d71599e51a8caa2fe9eafe70106412eb35236768c563a27a7bb3a327a78c",
+    "mtime": "2026-12-04T16:53:36.322Z"
    }
   ],
-  "codeSha256": "2cfac095504be11ab23fa662a8a19413dae388cbfd63241ec0e3c8e670115160",
+  "codeSha256": "eaffe7c86946f7ffa644bcc377a228b07e6243aa6f20f0cd9b82cf20178e1136",
   "harnessVersion": "w365a-h2rot2-1",
   "stage": "h2rot2",
   "engine": "Node(html を読まない —— 純関数の lib の 2 つの粒の式と量子の効きの道)・1 プロセス",
