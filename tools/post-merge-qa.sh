@@ -2179,6 +2179,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.formgrid365c docs.formgrid365c"
 #   文書の lib の字・2 列の表の決まり・記録の葉と表の字の照らし・AI_SPEC §451・構成案の段落・書かない語)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.twocol365d"
 # ==== 第365便d の塊(ここまで)====
+# ==== 第367便e の塊(ここから)====
+# 第367便e(統括の検証項目 R564 —— html は変えない・器と段は作らない): 枝 e の新設 1 本(docs.p5progress367e —— PHYSICS〔第367便e〕の論文 5 の熱と圧力の検証の経過が
+#   文書の lib の字・原仮定者の文と引いた字が出どころにそのまま・E1 の 4 本のノブの表と検査の窓が本の宣言の字・札・AI_SPEC §456・構成案の段落・書かない語)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.p5progress367e"
+# ==== 第367便e の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
