@@ -141538,6 +141538,69 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第367便d の塊(ここまで)====
+// ==== 第367便e の塊(ここから —— docs.p5progress367e の 1 ブロック。root は SKIP)====
+// ---- 第367便e(原仮定者の文(2026-12-04)・統括の検証項目 R564): **論文 5 の熱と圧力: 検証の経過 —— 2D のエンジンに在る法則の読みと、3D へ写す時に決める事**
+// ----   (器・正本・段は作らない —— 文書と検査だけ。html・README・PHYSICS の §1〜§5 と過去の節は変えない)。字は tests/lib-w367e-p5progress.mjs が持つ —— この塊は照らすだけ:
+// ----     ① PHYSICS〔第367便e〕の位置(〔第365便d〕の後・第328便の統括の節の前 —— 次の見出しまで・前に空行 1 つ)と、節の全文が文書の lib の sectionOf(beta の本の宣言から)と同じ
+// ----     ② 中身の照らし(checkSection): 原仮定者の文が言葉を変えずに在る・前からの文が公開の木に同じ日付で在る・引いた字が出どころのファイル(この節と段落を外した残り)にそのまま在る・
+// ----       前の節の数え方の表の字が lib に在る・E1 の 4 本のノブの表が本の宣言の字と同じ・検査の窓が本の claims と同じ・札(読み・未決 —— 案・机の見積もり)が定めた所に在る・書かない語
+// ----     ③ AI_SPEC §456(次の見出しまで)・構成案(論文 5 の ㉕ の塊の中に、見出しを足さずに段落 1 つ)・post-merge の塊・CHANGELOG(第367便e の行が在れば)
+// ----     ④ 変異の自己試験 12 種(ノブの数・原仮定者の文・§5 から引いた字・札・言い切りの語・検査の窓・機構の文の「２」を半角に・機構の文を 1 字・機構の文を抜く 3 か所・構成案に見出し)
+// ----     機構の文(原仮定者の文 2026-12-04)は lib の定数 MECH_SENTENCE —— PHYSICS の節・構成案の段落・AI_SPEC §456 の 3 か所に 1 字も違わずに在ることだけを見る(置き場の条件は持たない)
+{
+  await (async () => {   // 第310便c(heap)
+  const wDoc = path.join(ROOT, 'tests', 'lib-w367e-p5progress.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wDoc))) { console.log('SKIP docs.p5progress367e(第367便e の論文 5 の検証の経過の前の世代か beta 対象でない — ' + TARGET + ')'); return; }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let L = null, err0 = null;
+  try { L = await import('file://' + wDoc); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  const bad = [], cases = [];
+  try {
+    if (err0) throw new Error('文書の lib が読めない: ' + err0);
+    if (!/^w367e-p5progress-\d+$/.test(L.DOC_VERSION)) bad.push('文書の lib の版の名の型');
+    const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), PP = rd('docs/PAPER_PLAN.md'), PM = rd('tools/post-merge-qa.sh'), CLx = rd('CHANGELOG.md'), BETA = rd('beta/index.html');
+    if (!(PH && AS && PP && PM && BETA)) throw new Error('文書かアプリが読めない');
+    // ① 節の位置と全文
+    for (const x of L.positionBad(PH)) bad.push('① ' + x);
+    const S = L.sectionIn(PH), SEC = L.sectionOf(BETA);
+    if (S.sec !== SEC) bad.push('① PHYSICS〔第367便e〕が文書の lib の節の全文(sectionOf —— beta の本の宣言から描いた字)と逐語で同じでない');
+    cases.push(`① 節〔第367便e〕(〔第365便d〕の後・空行 1・全文 ${SEC.length} 字が文書の lib と同じ)`);
+    // ② 中身の照らし(この節と段落を外した残りで、出どころを照らす)
+    const PHx = S.i0 >= 0 ? PH.slice(0, S.i0 + 1) + PH.slice(S.end) : PH, PPx = PP.split(L.PLAN_PARA).join('');
+    const LIBS = Object.fromEntries(L.METHOD_FILES.map((f) => [f, rd(f)]));
+    const ctx = { PH: PHx, DER: rd('docs/DERIVATIONS.md'), RD: rd('README.md'), BETA, SS: rd('docs/SAMPLE_STATUS.md'), EQ: rd('docs/EQUATIONS.md'), PP: PPx, LIBS };
+    for (const x of L.checkSection(S.sec, ctx)) bad.push('② ' + x);
+    cases.push(`② 原仮定者の文 ${Object.keys(L.ORIGINAL).length}・前からの文 ${L.PRIOR.length}・引いた字 ${L.CITES.length}(出どころのファイルにそのまま)・数え方の表 ${L.METHOD_ROWS.length} 行・ノブの表 4 行・検査の窓 ${L.CLAIMS.length} 行・札・書かない語`);
+    // ③ AI_SPEC・構成案・post-merge・CHANGELOG
+    const a0 = AS.indexOf('\n## 456. 第367便e'), a51 = AS.indexOf('\n## 451. 第365便d'), ai = a0 >= 0 ? secUntilNext329c(AS, a0 + 1, '\n## ').replace(/\n+$/, '') : '';
+    if (!(a51 >= 0 && a0 > a51 && ai === L.aiSpecOf())) bad.push('③ AI_SPEC §456(§451 の後・次の見出しまでが文書の lib の字)');
+    for (const x of L.planBad(PP)) bad.push('③ 構成案: ' + x);
+    for (const x of L.mechBad(S.sec, PP, ai)) bad.push('③ 機構の文: ' + x);
+    for (const [nm, tx] of [['AI_SPEC §456', ai], ['構成案の段落', L.PLAN_PARA], ['文書の lib', rd('tests/lib-w367e-p5progress.mjs')]]) for (const x of L.ngBad(tx)) bad.push('③ ' + nm + ' に書かない語: ' + x);
+    const p0 = PM.indexOf('# ==== 第367便e の塊(ここから)===='), p1 = PM.indexOf('# ==== 第367便e の塊(ここまで)===='), pc = PM.indexOf('# ==== 第365便d の塊(ここまで)===='), pw = PM.indexOf('WAVE_IDS="${POST_MERGE_WAVE_IDS-');
+    if (!(pc >= 0 && p0 > pc && p1 > p0 && pw > p1 && /DEFAULT_WAVE_IDS="\$DEFAULT_WAVE_IDS docs\.p5progress367e"/.test(PM.slice(p0, p1)))) bad.push('③ post-merge に第367便e の塊(第365便d の塊の後・WAVE_IDS の行の前・鍵 1 本)');
+    const cb = CLx.search(/^## v1\.50(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const kz = cls.findIndex((l) => l.indexOf('**第367便e**') >= 0), clz = kz >= 0 ? cls[kz] : '';
+    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/lib-w367e-p5progress.mjs') >= 0 && clz.indexOf('R564') >= 0)) bad.push('③ CHANGELOG の第367便e の行(見出しより後・文書の lib の名・R564)');
+    if (kz >= 0) for (const x of L.ngBad(clz)) bad.push('③ CHANGELOG の第367便e の行に書かない語: ' + x);
+    cases.push('③ AI_SPEC §456(次の見出しまで)・構成案(㉕ の塊の中・見出しなしの段落 1)・機構の文(lib の定数 MECH_SENTENCE —— PHYSICS の節・構成案・AI_SPEC §456 の 3 か所に同じ字)・post-merge・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
+    // ④ 変異の自己試験
+    const sc = [], MUT = L.mutations(S.sec, PP, ai);
+    for (const [nm, m, k] of MUT) {
+      const orig = k === 'pp' || k === 'mech-pp' ? PP : k === 'mech-ai' ? ai : S.sec;
+      if (!m || m === orig) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+      const hit = (k === 'pp' ? L.planBad(m) : k === 'mech-sec' ? L.mechBad(m, PP, ai) : k === 'mech-pp' ? L.mechBad(S.sec, m, ai) : k === 'mech-ai' ? L.mechBad(S.sec, PP, m) : L.checkSection(m, ctx)).length > 0;
+      if (!hit) bad.push('変異「' + nm + '」で落ちない');
+      sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+    }
+    cases.push(`④ 変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+  } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.p5progress367e', bad.length === 0,
+    `**論文 5 の熱と圧力: 検証の経過 —— 2D のエンジンに在る法則の読みと、3D へ写す時に決める事**(第367便e・R564 —— PHYSICS〔第367便e〕・AI_SPEC §456・構成案の段落): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第367便e の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
