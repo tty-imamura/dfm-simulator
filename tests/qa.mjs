@@ -141209,6 +141209,65 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第365便d の塊(ここまで)====
+// ==== 第367便a の塊(ここから —— lint.changelogRowGuard367a・docs.changelogRowGuard367a の 2 ブロック。lint は beta・root の両方で走る・docs は root で SKIP)====
+// ---- 第367便a(統括の検証項目 R560): **道具の直し**(CHANGELOG の行の検査 —— html・器・正本・閾値は変えない)。本体は tests/lib-w367a-clrow.mjs(純関数)。
+// ----   lint.changelogRowGuard367a(Node だけ): (i) tests/qa.mjs の CHANGELOG の見出しを探す式の版の部分が、固定の数字(`v\d+\.\d+`・`v1\.4\d` の様に数字を \d や字の組で受ける式は落とす
+// ----     —— lint.changelogHeadRe351i の見る形〔開発中の形だけの式〕とは別の形)(ii) 「行が在る時だけ中身を見る」型の所(変数の名に依らない —— tools/qa-clrow-guard.mjs --check と同じ読み)の
+// ----     全部に、公開版(.0)の節で行が無ければ FAIL の守りが在る・型の外が 0(iii) いまの CHANGELOG で落ちる所 0・変異の自己試験(公開版の節から行を消すと全部の所で落ちる・
+// ----     開発中の節で行が無い写しでは落ちない・式を v1\.4\d に戻すと落ちる・守りを 1 か所外すと落ちる・型の外の書き方で落ちる・--apply の冪等)。
+// ----   docs.changelogRowGuard367a: PHYSICS〔第367便a〕(〔第365便d〕の後・必須の語・直す前と後の表 —— 「後」の列を lint の結果と照らす)・AI_SPEC §452・post-merge の塊・書かない語。
+{
+  await (async () => {   // 第310便c(heap)
+  const rd367a = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let G = null, err0 = null, res367a = null;
+  try { G = await import('file://' + path.join(ROOT, 'tests', 'lib-w367a-clrow.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.changelogRowGuard367a ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w367a-clrow-\d+$/.test(G.CLROW_LIB_VERSION)) bad.push('lib の版の名の型');
+      const R = G.checkLint367a(rd367a('tests/qa.mjs'), rd367a('CHANGELOG.md'));
+      res367a = R.res; bad.push(...R.bad); cases.push(...R.cases);
+      const TL = rd367a('tools/qa-clrow-guard.mjs');
+      for (const w of ['--check', '--apply', 'scanClrow367a', 'applyClrow367a']) if (TL.indexOf(w) < 0) bad.push('道具 tools/qa-clrow-guard.mjs に「' + w + '」が無い');
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.changelogRowGuard367a', bad.length === 0,
+      `**CHANGELOG の行の検査の、公開版の節での守りと、見出しを探す式の版**(第367便a・R560 —— 公開版の節で行が無ければ FAIL・開発中の節ではいまの形のまま): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.changelogRowGuard367a(root は SKIP)─────
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP docs.changelogRowGuard367a(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const F = { physics: rd367a('docs/PHYSICS.md'), spec: rd367a('docs/AI_SPEC.md'), postmerge: rd367a('tools/post-merge-qa.sh') };
+      const R = G.checkDocs367a(F, res367a);
+      bad.push(...R.bad); cases.push(...R.cases);
+      const sec = G.secOf367a(F.physics);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join('');
+      const MUT = [
+        ['表の「後」の列の字を変える', inSec('| 全部の所で落ちる |', '| 全部の所で通る |'), /^④ PHYSICS〔第367便a〕の直す前と後の表が lib の表と違う/],
+        ['節に言い切りの語', inSec('**⑧ 変えていないもの。**', '**⑧ 変えていないもの。** 守りは' + w + '。'), /^④ PHYSICS〔第367便a〕 に書かない語/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = G.checkDocs367a(Fm, res367a).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.changelogRowGuard367a', bad.length === 0,
+      `**CHANGELOG の行の検査の守りの文書**(第367便a・R560 —— PHYSICS〔第367便a〕・AI_SPEC §452・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第367便a の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
