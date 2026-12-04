@@ -141209,6 +141209,92 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第365便d の塊(ここまで)====
+// ==== 第367便b の塊(ここから —— lint.gateRows367b・docs.gateRows367b の 2 ブロック。root は SKIP)====
+// ---- 第367便b(統括の検証項目 R561): **道具の直し**(器の零試験と、記録との照らしの行の門 —— html・門の名と数・閾値・正本の数の葉は変えない)。
+// ----   lint.gateRows367b(Node だけ —— html を読まない。本体は tests/lib-w367b-gaterows.mjs —— 純関数): ① tests/exp-w361h-kqio.mjs の runAll の零試験 t1 が、出典の行を鍵で引いて照らす
+// ----     (字の照らし + 元の入力・並びを逆にした入力・鍵が重なる入力を runAll に渡す —— 通る・通る・落ちる)② lib 3 本(tests/lib-w365a-h2rot2.mjs・tests/lib-w365b-gasrows.mjs・tests/lib-w361g-parah2.mjs)の
+// ----     gatesOf の門 rec が、行の鍵の組を lib の宣言の全部とちょうど 1 対 1 で見て、値が有限の数であることを見る(正本の写しに、行の重なり・温度の入れ替え・値 ""・false・"0" → rec だけが落ちる)。
+// ----     検査そのものの変異: 零試験の字を添字の形に戻す・足した条件を外した gatesOf の写しを lib の門として渡す・lib の字の既存の条件を緩める → 検査の側が落ちる。
+// ----   docs.gateRows367b(本体は同じ lib の checkDocs): PHYSICS〔第367便b〕の位置と必須の語と 3 つの表と段ごとの葉の数・AI_SPEC §453・post-merge の塊・書かない語。変異の自己試験 3 つ。
+{
+  await (async () => {   // 第310便c(heap)
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP lint.gateRows367b(beta 対象でない: ' + TARGET + ')'); console.log('SKIP docs.gateRows367b(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  const rd367b = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  const js367b = (f) => { try { return JSON.parse(rd367b(f)); } catch (e) { return null; } };
+  let G = null, err0 = null, kq367b = null, rr367b = null;
+  try { G = await import('file://' + path.join(ROOT, 'tests', 'lib-w367b-gaterows.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.gateRows367b ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w367b-gaterows-lib-\d+$/.test(G.DOC_LIB_VERSION)) bad.push('lib の版の名の型');
+      const X = await import('file://' + path.join(ROOT, 'tests', G.KQIO.harness)), tK = rd367b('tests/' + G.KQIO.harness);
+      const RK = G.checkKqioText(tK), RR = G.checkKqioRun(X, js367b(G.KQIO.input), js367b(G.KQIO.out));
+      kq367b = RR.rows;
+      const M = {}, J = {}, T = {};
+      for (const [l, f] of Object.entries(G.ROWS)) { M[l] = await import('file://' + path.join(ROOT, 'tests', l)); J[l] = js367b(f.out); T[l] = rd367b('tests/' + l); }
+      const RT = G.checkRowText(T), RM = G.checkRowMutations(M, J);
+      rr367b = RM.rows;
+      bad.push(...RK.bad, ...RR.bad, ...RT.bad, ...RM.bad); cases.push(...RK.cases, ...RR.cases, ...RT.cases, ...RM.cases);
+      cases.push('表: ' + RM.rows.map((r) => r.lib.replace(/^lib-|\.mjs$/g, '') + ' ' + r.op + ' → 後 ' + r.now + '・前 ' + r.old).join(' / '));
+      // 検査そのものの変異
+      const lh = 'lib-w365a-h2rot2.mjs', lg = 'lib-w365b-gasrows.mjs', old1 = G.oldGatesOf(M[lh], G.ROWS[lh].added);
+      const MUT = [
+        ['零試験の字を添字の形に戻す', tK.indexOf(G.KQIO.added[1]) >= 0 ? tK.replace(G.KQIO.added[1], G.KQIO.added[1].replace('r.given.every((g) => { const h = q.given.find((x) => x.key === g.key); nT1++; if (!h) return false; ', 'r.given.every((g, i) => { const h = q.given[i]; nT1++; ')) : null,
+          (Tm) => G.checkKqioText(Tm).bad, /^① exp-w361h-kqio\.mjs の零試験の足した字が、runAll の中に同じ字で 1 回でない/],
+        ['h2rot2 の足した条件を外した gatesOf を lib の門として渡す', old1 ? Object.assign({}, M, { [lh]: Object.assign({}, M[lh], { gatesOf: old1 }) }) : null,
+          (Mm) => G.checkRowMutations(Mm, J).bad, /^② lib-w365a-h2rot2\.mjs の rec: 「末尾の行を先頭の行の写しに/],
+        ['lib の字の gasrows の門 rec の既存の条件を緩める', T[lg].indexOf('J0.cmp.every((r) => r.d !== null && ') >= 0 ? Object.assign({}, T, { [lg]: T[lg].replace('J0.cmp.every((r) => r.d !== null && ', 'J0.cmp.every((r) => ') }) : null,
+          (Tm) => G.checkRowText(Tm).bad, /^② lib-w365b-gasrows\.mjs の門 rec の行が「足す前の行の字 \+ 足した条件」でない/],
+      ];
+      const sc = [];
+      for (const [nm, Mm, run, re] of MUT) {
+        if (!Mm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = run(Mm).some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.gateRows367b', bad.length === 0,
+      `**器の零試験を鍵で引く形と、行の門の鍵の組の網羅と有限の数を見る**(第367便b・R561 —— 並びを逆にした入力で零試験が通り、行の重なり・温度の入れ替え・値 ""・false・"0" で門 rec が落ちる): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.gateRows367b ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!kq367b || !rr367b) throw new Error('表が作れない(lint.gateRows367b の例外)');
+      const F = { physics: rd367b('docs/PHYSICS.md'), spec: rd367b('docs/AI_SPEC.md'), postmerge: rd367b('tools/post-merge-qa.sh') };
+      const Lf = Object.fromEntries(G.STAGES.map(([s, f]) => [s, G.leafCount(js367b(f) || {})]));
+      const R = G.checkDocs(F, kq367b, rr367b, Lf);
+      bad.push(...R.bad); cases.push(...R.cases);
+      const sec = G.secOf(F.physics);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join(''), s0 = G.STAGES[0][0];
+      const MUT = [
+        ['節の洗い出しの件数を変える', inSec(G.SURVEY_TEXT, '洗い出しの表 ' + (G.SURVEY.length + 1) + ' 件'), /^④ PHYSICS〔第367便b〕に「洗い出しの表 /],
+        ['節に言い切りの語', inSec('**⑧ 残る所。**', '**⑧ 残る所。** 門は' + w + '。'), /^④ PHYSICS〔第367便b〕 に書かない語/],
+        ['節の段の葉の数を変える', inSec(G.leafText(s0, Lf[s0]), G.leafText(s0, { n: Lf[s0].n + 1, nNum: Lf[s0].nNum })), new RegExp('^④ PHYSICS〔第367便b〕の ④ に、段 ' + s0 + ' の葉の数')],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = G.checkDocs(Fm, kq367b, rr367b, Lf).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.gateRows367b', bad.length === 0,
+      `**器の零試験と行の門の直しの文書**(第367便b・R561 —— PHYSICS〔第367便b〕・AI_SPEC §453・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第367便b の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):

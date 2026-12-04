@@ -2179,6 +2179,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.formgrid365c docs.formgrid365c"
 #   文書の lib の字・2 列の表の決まり・記録の葉と表の字の照らし・AI_SPEC §451・構成案の段落・書かない語)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.twocol365d"
 # ==== 第365便d の塊(ここまで)====
+# ==== 第367便b の塊(ここから)====
+# 第367便b(統括の検証項目 R561 —— 道具の直し・html は変えない・段は作らない): 枝 b の新設 2 本(lint.gateRows367b —— 器 tests/exp-w361h-kqio.mjs の零試験が出典の行を鍵で引いて照らすこと・
+#   lib 3 本の門 rec が行の鍵の組を宣言の全部とちょうど 1 対 1 で見て値が有限の数であること〔変異の自己試験つき〕/ docs.gateRows367b —— PHYSICS〔第367便b〕・AI_SPEC §453・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateRows367b docs.gateRows367b"
+# ==== 第367便b の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

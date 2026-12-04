@@ -114,9 +114,9 @@ export function fitCheck(recRows) {
   return { r6nu9: { E: g('r6nu9', 'E'), C: g('r6nu9', 'C') }, old12: { E: g('old12', 'E'), C: g('old12', 'C') },
     same: g('r6nu9', 'E') === FORMS.r6nu9.E && g('r6nu9', 'C') === FORMS.r6nu9.c && g('old12', 'E') === FORMS.old12.E && g('old12', 'C') === FORMS.old12.c };
 }
-/** 門の行(rec の gate が真の行)の鍵の組 [form, K] の、決まった全部(第367便b —— 宣言 DECL.forms・DECL.gateK から作る。門 rec が、門の行の鍵の組とちょうど 1 対 1 で照らす) */
+/** 門の行(rec の gate が真の行)の鍵の組 [form, K] の、宣言の全部(第367便b —— 宣言 DECL.forms・DECL.gateK から作る。門 rec が、門の行の鍵の組とちょうど 1 対 1 で照らす) */
 export const REC_GATE_KEYS = fz(DECL.forms.flatMap((key) => DECL.gateK.map((Kk) => JSON.stringify([key, Kk]))));
-/** 行の鍵の並び ks が、決まった全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
+/** 行の鍵の並び ks が、宣言の全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
 export const keysOnce = (ks, want) => ks.length === want.length && new Set(ks).size === ks.length && want.every((k) => ks.includes(k));
 export function finish(J0, recRows, unstable = 0) {
   J0.pure = { scenes: pureScenes() };

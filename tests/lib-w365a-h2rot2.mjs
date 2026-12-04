@@ -152,10 +152,10 @@ export function recCompare(J0, rows) {
   for (const r of J0.one) { const rv = recVal(rows, 'one-B', r.form, r.K, { qty: 'B-normal' }); out.push({ what: 'one-B', form: r.form, K: r.K, mine: r.B, rec: rv, d: rv === null ? null : r.B - rv }); }
   return out;
 }
-/** 記録との照らしの行(cmp)の鍵の組 [what, form, K] の、決まった全部(第367便b —— 宣言 DECL.pairs・DECL.forms・DECL.TK と recCompare の行の種類から作る。門 rec が、行の鍵の組とちょうど 1 対 1 で照らす) */
+/** 記録との照らしの行(cmp)の鍵の組 [what, form, K] の、宣言の全部(第367便b —— 宣言 DECL.pairs・DECL.forms・DECL.TK と recCompare の行の種類から作る。門 rec が、行の鍵の組とちょうど 1 対 1 で照らす) */
 export const CMP_WHAT = fz(['B-normal', ...DECL.pairs.map(([nm]) => 'B-' + nm), 'one-B']);
 export const CMP_KEYS = fz(CMP_WHAT.flatMap((w) => DECL.forms.flatMap((f) => DECL.TK.map((Kk) => JSON.stringify([w, f, Kk])))));
-/** 行の鍵の並び ks が、決まった全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
+/** 行の鍵の並び ks が、宣言の全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
 export const keysOnce = (ks, want) => ks.length === want.length && new Set(ks).size === ks.length && want.every((k) => ks.includes(k));
 /** 基底を 1 段広げた版との差(記録の行から —— 器は数え直さない) */
 export function convRows(rows) { return DECL.forms.flatMap((f) => DECL.pairs.map(([nm]) => { const h = rows.filter((r) => r.set === 'conv' && r.form === f && r.pair === nm && r.K === DECL.conv.K); return { form: f, pair: nm, n: h.length, d: h.length === 1 ? h[0].value : null }; })); }

@@ -210,13 +210,13 @@ export function recCompare(J0, rows) {
   return out;
 }
 export const N_CMP = 2 * (DECL.etaKs.length + 1 + DECL.crossKs.length) + 2 * (DECL.o2Rows.O1.length + DECL.o2Rows.O2.length + DECL.o2Rows.W1.length);
-/** 記録との照らしの行(cmp)の鍵の組 [part, col, shape, K] の、決まった全部(第367便b —— 宣言 FORM_KEY・DECL.etaKs・DECL.crossKs・DECL.o2Rows から作る。粘性の依り方の行は K = null・shape の無い行は null。門 rec が、行の鍵の組とちょうど 1 対 1 で照らす) */
+/** 記録との照らしの行(cmp)の鍵の組 [part, col, shape, K] の、宣言の全部(第367便b —— 宣言 FORM_KEY・DECL.etaKs・DECL.crossKs・DECL.o2Rows から作る。粘性の依り方の行は K = null・shape の無い行は null。門 rec が、行の鍵の組とちょうど 1 対 1 で照らす) */
 export const CMP_KEYS = fz([
   ...Object.keys(FORM_KEY).flatMap((col) => [...DECL.etaKs.map((Kk) => ['eta', col, null, Kk]), ['eta', col, null, null], ...DECL.crossKs.map((Kk) => ['cross', col, null, Kk])]),
   ...Object.entries(DECL.o2Rows).flatMap(([shape, Ks]) => Object.keys(FORM_KEY).flatMap((col) => Ks.map((Kk) => ['o2', col, shape, Kk]))),
 ].map((k) => JSON.stringify(k)));
 export const cmpKey = (r) => JSON.stringify([r.part, r.col, r.shape === undefined ? null : r.shape, r.K]);
-/** 行の鍵の並び ks が、決まった全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
+/** 行の鍵の並び ks が、宣言の全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
 export const keysOnce = (ks, want) => ks.length === want.length && new Set(ks).size === ks.length && want.every((k) => ks.includes(k));
 /** settle の後に足す欄(零試験・記録との照らし・門)—— unstable は settleRun の尺度で構造が変わる葉の数。J0.recRows・J0.canon は器が置く */
 export function finish(J0, unstable = 0) {
