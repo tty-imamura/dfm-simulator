@@ -119742,7 +119742,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const a0 = AS.indexOf('\n## 314. 第350便e'), ai = secUntilNext329c(AS, a0, '\n## ');
     if (!(a0 >= 0 && AS.indexOf('\n## 309. 第348便i') >= 0 && AS.indexOf('\n## 309. 第348便i') < a0 && ai.indexOf('tests/out/bgaxial-350e.json') >= 0 && ai.indexOf('SYSTEM_PROMPT には載せない') >= 0 && ai.indexOf('候補') >= 0 && ai.indexOf('R422') >= 0))
       bad.push('③ AI_SPEC §314(§309 の後・正本・SYSTEM_PROMPT・候補・R422)');
-    const cb = CLx.search(/^## v1\.4\d(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350e = cls.findIndex((l) => l.indexOf('**第350便e**') >= 0), cl350e = k350e >= 0 ? cls[k350e] : '';
     if (k350e >= 0 && !(k350e > 0 && cl350e.indexOf('tests/exp-w350e-bgaxial.mjs') >= 0 && cl350e.indexOf('bgaxial-350e') >= 0 && cl350e.indexOf('R422') >= 0))
       bad.push('③ CHANGELOG の第350便e の行(見出しより後・器と段の名・R422)');
@@ -120117,7 +120117,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const a0 = AS.indexOf('\n## 316. 第350便g'), ai = secUntilNext329c(AS, a0, '\n## ');
     if (!(a0 >= 0 && AS.indexOf('\n## 309. 第348便i') >= 0 && AS.indexOf('\n## 309. 第348便i') < a0 && ai.indexOf('tests/out/diskcheck-350g.json') >= 0 && ai.indexOf('SYSTEM_PROMPT には載せない') >= 0 && ai.indexOf('候補') >= 0 && ai.indexOf('R424') >= 0))
       bad.push('③ AI_SPEC §316(§309 の後・正本・SYSTEM_PROMPT・候補・R424)');
-    const cb = CLx.search(/^## v1\.4\d(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350g = cls.findIndex((l) => l.indexOf('**第350便g**') >= 0), cl350g = k350g >= 0 ? cls[k350g] : '';
     if (k350g >= 0 && !(k350g > 0 && cl350g.indexOf('tests/exp-w350g-diskcheck.mjs') >= 0 && cl350g.indexOf('diskcheck-350g') >= 0 && cl350g.indexOf('R424') >= 0))
       bad.push('③ CHANGELOG の第350便g の行(見出しより後・器と段の名・R424)');
