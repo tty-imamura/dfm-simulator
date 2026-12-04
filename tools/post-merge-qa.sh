@@ -2179,6 +2179,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.formgrid365c docs.formgrid365c"
 #   文書の lib の字・2 列の表の決まり・記録の葉と表の字の照らし・AI_SPEC §451・構成案の段落・書かない語)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.twocol365d"
 # ==== 第365便d の塊(ここまで)====
+# ==== 第367便f の塊(ここから)====
+# 第367便f(統括の検証項目 R565 —— 道具の直し・html は変えない・器と段は作らない): 枝 f の新設 2 本(lint.nodePin367f —— workflows の node-version の値の全部が
+#   lib の宣言 24.22.3 と同じ字・数 7・.nvmrc なし・零試験の、正本との差の幅を読む qa の 2 か所の字・変異 / docs.nodePin367f —— PHYSICS〔第367便f〕・AI_SPEC §457・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
+# ==== 第367便f の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
