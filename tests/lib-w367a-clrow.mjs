@@ -13,6 +13,7 @@ export const CLROW_LIB_VERSION = 'w367a-clrow-1';
 // 公開版の節の見出し(「## v<数>.<数>.0(」・括弧は全角と半角)を見分ける式の字(守りの字の中に、そのまま入る)
 export const REL_HEAD_SRC367A = '/^## v\\d+\\.\\d+\\.0[((]/';
 export const REL_HEAD_RE367A = /^## v\d+\.\d+\.0[((]/;
+export const DEV_HEAD_RE367A = /^## v(\d+\.\d+)-b\d+[(\uFF08]/;   // 開発中の節の見出し(統合の後に足された所は、昇格の前は、この形の節に在る)
 export const guardPrefix367a = (v, arr) => '(' + v + ' < 0 && ' + REL_HEAD_SRC367A + '.test(' + arr + "[0] || '')) || ";
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 
@@ -185,12 +186,18 @@ export function checkLint367a(QA, CL) {
   if (nErr) bad.push('(iii) いまの CHANGELOG で評価できない所 ' + nErr + '(' + now.filter((e) => e.err).slice(0, 2).map((e) => e.line + ' ' + e.err).join(' , ') + ')');
   if (nBad || gf) bad.push('(iii) いまの CHANGELOG で落ちる所 ' + nBad + '・守りで落ちる所 ' + gf);
   cases.push(`(iii) いまの CHANGELOG: 評価 ${now.length} 所・落ちる所 ${nBad}・行なし ${rm}・守りで落ちる所 ${gf}`);
-  let delRel = 0, delDev = 0, eE = 0;
+  let delRel = 0, delDev = 0, eE = 0, nDev = 0;
   for (const s of S.sites) {
-    const st = rows.find((r) => r.line === s.line); if (!st || !st.rel) { eE++; continue; }
-    const CLd = CL.split('\n').filter((l) => l.indexOf(s.row) < 0).join('\n');
+    const st = rows.find((r) => r.line === s.line); if (!st) { eE++; continue; }
+    // 所の節が、いま開発中の形の時(その便の中で足された所 —— 昇格の前)は、見出しを公開版の形(.0)に替えた写しから、行を消す
+    const dev = st.rel ? null : ((String(st.head).match(DEV_HEAD_RE367A) || [])[1] || null);
+    if (!st.rel && !dev) { eE++; continue; }
+    if (dev) nDev++;
+    const CLd0 = CL.split('\n').filter((l) => l.indexOf(s.row) < 0).join('\n');
+    const CLd = dev ? CLd0.replace(new RegExp('^## v' + esc(dev) + '-b\\d+(?=[(\\uFF08])', 'm'), '## v' + dev + '.0') : CLd0;
+    if (dev && CLd === CLd0) { eE++; continue; }
     const a = evalSites367a(QA, CLd, secUntil367a, [s])[0]; if (a.err) eE++; else if (a.bad > 0) delRel++;
-    const ver = (st.head.match(/^## v(\d+\.\d+)\.0/) || [])[1];
+    const ver = dev || (st.head.match(/^## v(\d+\.\d+)\.0/) || [])[1];
     const b = ver ? evalSites367a(QA, CLd.replace('## v' + ver + '.0(', '## v' + ver + '-b999(').replace('## v' + ver + '.0(', '## v' + ver + '-b999('), secUntil367a, [s])[0] : { err: 'ver' };
     if (b.err) eE++; else if (b.bad === 0) delDev++;
   }
@@ -221,7 +228,7 @@ export function checkLint367a(QA, CL) {
   const sc = [['reLoose', '式を v1\\.4\\d に戻す'], ['unguard', '守りを 1 か所外す'], ['outside', '型の外の書き方を 1 つ足す'], ['apply2', '--apply を 2 回・外した写しに当てる'],
     ['delRel', '公開版の節から行を消す(所ごと)'], ['delDev', '開発中の節で行が無い(所ごと)'], ['r350', '第350便e・g の行の R の字を消す'], ['now', 'いまの CHANGELOG']];
   for (const [id, nm] of sc) if (!res[id] && !['delRel', 'delDev', 'r350', 'now'].includes(id)) bad.push('(iii) 変異「' + nm + '」が期待どおりでない');
-  cases.push('(iii) 変異の自己試験 ' + sc.length + ' 種: ' + sc.map(([id, nm]) => nm + ' → ' + (res[id] ? '期待どおり' : 'NG')).join(' / ') + `(行を消した写し: 落ちる ${delRel}/${S.sites.length}・開発中の形で通る ${delDev}/${S.sites.length})`);
+  cases.push('(iii) 変異の自己試験 ' + sc.length + ' 種: ' + sc.map(([id, nm]) => nm + ' → ' + (res[id] ? '期待どおり' : 'NG')).join(' / ') + `(行を消した写し: 落ちる ${delRel}/${S.sites.length}・開発中の形で通る ${delDev}/${S.sites.length}・節がいま開発中の形の所 ${nDev})`);
   return { bad, cases, res, sites: S.sites.length };
 }
 
