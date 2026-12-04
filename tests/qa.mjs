@@ -141583,7 +141583,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(pc >= 0 && p0 > pc && p1 > p0 && pw > p1 && /DEFAULT_WAVE_IDS="\$DEFAULT_WAVE_IDS docs\.p5progress367e"/.test(PM.slice(p0, p1)))) bad.push('③ post-merge に第367便e の塊(第365便d の塊の後・WAVE_IDS の行の前・鍵 1 本)');
     const cb = CLx.search(/^## v1\.50(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第367便e**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/lib-w367e-p5progress.mjs') >= 0 && clz.indexOf('R564') >= 0)) bad.push('③ CHANGELOG の第367便e の行(見出しより後・文書の lib の名・R564)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/lib-w367e-p5progress.mjs') >= 0 && clz.indexOf('R564') >= 0)) bad.push('③ CHANGELOG の第367便e の行(見出しより後・文書の lib の名・R564)');
     if (kz >= 0) for (const x of L.ngBad(clz)) bad.push('③ CHANGELOG の第367便e の行に書かない語: ' + x);
     cases.push('③ AI_SPEC §456(次の見出しまで)・構成案(㉕ の塊の中・見出しなしの段落 1)・機構の文(lib の定数 MECH_SENTENCE —— PHYSICS の節・構成案・AI_SPEC §456 の 3 か所に同じ字)・post-merge・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     // ④ 変異の自己試験
