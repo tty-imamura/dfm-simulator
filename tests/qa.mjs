@@ -134350,8 +134350,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const DECL356F = {
     jobs: ['preflight', 'qa', 'perf'],
     before: { qa: '事前検査 → 依存の導入 → 全部の検査(直列)', perf: '性能の門' },
-    preflight: { timeout: 90, timeoutNow: 120, node: '24', run: 'npm run test:preflight', artifact: 'qa-preflight-${{ matrix.name }}' },   // 第359便f: timeout = 本枝の表 1 の当時の上限・timeoutNow = 今の ci.yml の上限(90 → 120 分)
-    qa: { timeout: 240, node: '24', run: 'npm test', artifact: 'qa-results-${{ matrix.name }}' },
+    preflight: { timeout: 90, timeoutNow: 120, node: '24.22.3', run: 'npm run test:preflight', artifact: 'qa-preflight-${{ matrix.name }}' },   // 第359便f: timeout = 本枝の表 1 の当時の上限・timeoutNow = 今の ci.yml の上限(90 → 120 分)
+    qa: { timeout: 240, node: '24.22.3', run: 'npm test', artifact: 'qa-results-${{ matrix.name }}' },
     perf: { timeout: 15 },
     matrix: [['root', 'index.html'], ['beta', 'beta/index.html']],
   };
@@ -140702,7 +140702,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (RC.diffs.o2.n > 0) bad.push('② 酸素と水の行の作り直しが正本と違う(' + RC.diffs.o2.n + ' 葉・最大 ' + RC.diffs.o2.worst + ')—— 器を走らせ直して正本を書き直す');
         if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
         const Z = L.pureScenes(CA);
-        if (!(['z1', 'z2', 'z3'].every((k) => Z[k].ok && J.pure.scenes[k].ok === true && Math.abs(Z[k].max - J.pure.scenes[k].max) <= L.DECL.zero[k]))) bad.push('② 零試験 z1・z2・z3 の作り直しが正本と違う(どちらも門の内で、差が門の値の内 —— Node の版で末の桁が動く)');
+        const NP367f = await import('file://' + path.join(ROOT, 'tests', 'lib-w367f-nodepin.mjs'));   // 第367便f: 零試験の、正本との差の幅
+        if (!(['z1', 'z2', 'z3'].every((k) => Z[k].ok && J.pure.scenes[k].ok === true && Math.abs(Z[k].max - J.pure.scenes[k].max) <= L.DECL.zero[k] && NP367f.zeroWithin(Z[k].max, J.pure.scenes[k].max, NP367f.DECL.zeroWidth['365b'][k])))) bad.push('② 零試験 z1・z2・z3 の作り直しが正本と違う(どちらも門の内で、差が門の値の内 —— Node の版で末の桁が動く)');
         cases.push(`② 酸素(1 つの中心の粒)と水の押しの外れ 12 行を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves})・零試験 z1(${Z.z1.max.toExponential(2)})・z2・z3`);
         // ③ QA の中で別に書いた式
         let n3 = 0;
@@ -140900,7 +140901,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (RC.diffs.recount.n > 0) bad.push('② 押しの外れ 5・10 K の作り直しが正本と違う(' + RC.diffs.recount.n + ' 葉・最大 ' + RC.diffs.recount.worst + ')—— 器を走らせ直して正本を書き直す');
         if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
         const Z = L.pureScenes();
-        if (!(['z1', 'z3', 'z4'].every((k) => Z[k].ok && J.pure.gates[k] === true) && ['z3', 'z4'].every((k) => near(Z[k].max, J.pure.scenes[k].max, 1e-6)) && Z.z1.max <= L.DECL.zero.z1 && J.pure.scenes.z1.max <= L.DECL.zero.z1)) bad.push('② 零試験 z1・z3・z4 の作り直しが正本と違う(z1 は丸めの桁の値 —— Node の版で動くので、門の内かだけを見る)');
+        const NP367f = await import('file://' + path.join(ROOT, 'tests', 'lib-w367f-nodepin.mjs'));   // 第367便f: 零試験の、正本との差の幅
+        if (!(['z1', 'z3', 'z4'].every((k) => Z[k].ok && J.pure.gates[k] === true) && ['z3', 'z4'].every((k) => near(Z[k].max, J.pure.scenes[k].max, 1e-6)) && Z.z1.max <= L.DECL.zero.z1 && J.pure.scenes.z1.max <= L.DECL.zero.z1 && NP367f.zeroWithin(Z.z1.max, J.pure.scenes.z1.max, NP367f.DECL.zeroWidth['365c'].z1))) bad.push('② 零試験 z1・z3・z4 の作り直しが正本と違う(z1 は丸めの桁の値 —— Node の版で動くので、門の内かだけを見る)');
         cases.push(`② 格子の点 (10, 0.75) の押しの外れ 5・10 K を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves})・零試験 z1(${Z.z1.max.toExponential(2)})・z3・z4`);
         // ③ QA の中で別に書いた式
         let n3 = 0;
@@ -141601,6 +141603,88 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第367便e の塊(ここまで)====
+// ==== 第367便f の塊(ここから —— lint.nodePin367f・docs.nodePin367f の 2 ブロック。lint は beta・root の両方・docs は root で SKIP)====
+// ---- 第367便f(統括の検証項目 R565): **道具の直し**(Node の版を小さい版まで固定する + 零試験の、正本との差の幅を、門より締める —— html・門・正本の数の葉・器・各器の lib は変えない)。
+// ----   lint.nodePin367f(Node だけ —— html を読まない。本体は tests/lib-w367f-nodepin.mjs —— 純関数): ① 宣言の幅 = 決めの式の答え ③ workflows の node-version の値の全部が
+// ----     lib の node.ci と同じ字・数 7・.nvmrc なし ④ qa の 2 か所の比べ(behavior.gasrows365b・behavior.formgrid365c の ②)が lib の幅を読む字・job ごとの宣言の Node の字
+// ----     ⑤ 変異: 正本の零試験の値を幅の 2 倍ずらす → 落ちる・半分 → 通る・文字の "0" → 落ちる(4 つの零試験)⑥ 検査そのものの変異(1 か所を 24 に戻す・別の小さい版・行を 1 つ足す・
+// ----     .nvmrc を置く・qa の足した条件を外す)。
+// ----   docs.nodePin367f(本体は同じ lib の checkDocs): PHYSICS〔第367便f〕の位置と必須の語と表の幅・AI_SPEC §457・post-merge の塊・書かない語。
+{
+  await (async () => {   // 第310便c(heap)
+  const rd367f = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let NP = null, err0 = null;
+  try { NP = await import('file://' + path.join(ROOT, 'tests', 'lib-w367f-nodepin.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.nodePin367f ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w367f-nodepin-lib-\d+$/.test(NP.LIB_VERSION)) bad.push('lib の版の名の型');
+      const wd = path.join(ROOT, '.github', 'workflows');
+      const W = {}; for (const f of fs.readdirSync(wd).filter((x) => /\.ya?ml$/.test(x)).sort()) W[f] = fs.readFileSync(path.join(wd, f), 'utf8');
+      const nv = fs.existsSync(path.join(ROOT, '.nvmrc'));
+      const QA = rd367f('tests/qa.mjs');
+      const canon = {}; for (const [w, f] of Object.entries(NP.DECL.canonFile)) { try { canon[w] = JSON.parse(rd367f(f)); } catch (e) { canon[w] = null; } }
+      const R1 = NP.checkDecl(), R3 = NP.checkWorkflows(W, nv), R4 = NP.checkQaText(QA), R5 = NP.zeroMutations(canon, NP);
+      for (const R of [R1, R3, R4, R5]) { bad.push(...R.bad); cases.push(...R.cases); }
+      // ⑥ 検査そのものの変異
+      const L0 = (t) => t.indexOf('node-version: ' + NP.DECL.node.ci);
+      const repOne = (f, z) => { const t = W[f] || '', i = L0(t); return i < 0 ? null : Object.assign({}, W, { [f]: t.slice(0, i) + z + t.slice(i + ('node-version: ' + NP.DECL.node.ci).length) }); };
+      const addLine = (() => { const t = W['paper3.yml'] || '', i = L0(t); if (i < 0) return null; const a = t.lastIndexOf('\n', i) + 1, e = t.indexOf('\n', i); return Object.assign({}, W, { 'paper3.yml': t.slice(0, e + 1) + t.slice(a, e + 1) + t.slice(e + 1) }); })();
+      const MUT = [
+        ['ci.yml の 1 か所を 24 に戻す', repOne('ci.yml', 'node-version: 24'), (Wm) => NP.checkWorkflows(Wm, nv).bad, /^③ ci\.yml の node-version 24 ≠ 宣言/],
+        ['nightly.yml の 1 か所を別の小さい版に', repOne('nightly.yml', 'node-version: 24.22.2'), (Wm) => NP.checkWorkflows(Wm, nv).bad, /^③ nightly\.yml の node-version 24\.22\.2 ≠ 宣言/],
+        ['paper3.yml に node-version を 1 行足す', addLine, (Wm) => NP.checkWorkflows(Wm, nv).bad, /^③ node-version の数 8 ≠ 宣言 7/],
+        ['.nvmrc を置く', W, (Wm) => NP.checkWorkflows(Wm, true).bad, /^③ \.nvmrc が在る/],
+        ['qa の 365b の足した条件を外す', QA.indexOf(NP.QA_EXPR['365b']) >= 0 ? QA.replace(NP.QA_EXPR['365b'], '') : null, (Q) => NP.checkQaText(Q).bad, /^④ qa の 365b の比べが/],
+        ['qa の 365c の直す前の条件を外す', QA.indexOf(NP.QA_PRE['365c']) >= 0 ? QA.replace(NP.QA_PRE['365c'] + NP.QA_EXPR['365c'], NP.QA_EXPR['365c'].replace(/^ && /, '')) : null, (Q) => NP.checkQaText(Q).bad, /^④ qa の 365c の比べが/],
+        ['job ごとの宣言の Node を 24 に戻す', QA.indexOf("qa: { timeout: 240, node: '" + NP.DECL.node.ci + "'") >= 0 ? QA.replace("qa: { timeout: 240, node: '" + NP.DECL.node.ci + "'", "qa: { timeout: 240, node: '24'") : null, (Q) => NP.checkQaText(Q).bad, /^④ job ごとの宣言/],
+      ];
+      const sc = [];
+      for (const [nm, Xm, run, re] of MUT) {
+        if (!Xm) { bad.push('⑥ 変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = run(Xm).some((b) => re.test(b));
+        if (!hit) bad.push('⑥ 変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`⑥ 検査そのものの変異 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.nodePin367f', bad.length === 0,
+      `**Node の版を小さい版まで 1 か所に宣言し、零試験の、正本との差の幅を門より締めた**(第367便f・R565 —— 門・正本の数の葉・器は変えていない・CI の Node は、いま解決されている版と同じ字): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.nodePin367f ─────
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP docs.nodePin367f(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const F = { physics: rd367f('docs/PHYSICS.md'), spec: rd367f('docs/AI_SPEC.md'), postmerge: rd367f('tools/post-merge-qa.sh') };
+      const R = NP.checkDocs(F); bad.push(...R.bad); cases.push(...R.cases);
+      const sec = NP.secOf(F.physics);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join('');
+      const MUT = [
+        ['表の 365c z1 の幅を変える', inSec('差 ≤ ' + NP.fmt(NP.DECL.zeroWidth['365c'].z1), '差 ≤ 1e-12'), /^② PHYSICS〔第367便f〕の表の行 第365便c z1/],
+        ['節に言い切りの語', inSec('**⑧ 残る所。**', '**⑧ 残る所。** 幅は' + w + '。'), /^④ PHYSICS〔第367便f〕 に書かない語/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = NP.checkDocs(Fm).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.nodePin367f', bad.length === 0,
+      `**Node の版の固定と、零試験の、正本との差の幅の文書**(第367便f・R565 —— PHYSICS〔第367便f〕・AI_SPEC §457・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第367便f の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):

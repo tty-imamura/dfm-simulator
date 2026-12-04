@@ -2205,6 +2205,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nightlyWait367d docs.nightlyWait367d"
 #   文書の lib の字・原仮定者の文と引いた字が出どころにそのまま・E1 の 4 本のノブの表と検査の窓が本の宣言の字・札・AI_SPEC §456・構成案の段落・書かない語)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.p5progress367e"
 # ==== 第367便e の塊(ここまで)====
+# ==== 第367便f の塊(ここから)====
+# 第367便f(統括の検証項目 R565 —— 道具の直し・html は変えない・器と段は作らない): 枝 f の新設 2 本(lint.nodePin367f —— workflows の node-version の値の全部が
+#   lib の宣言 24.22.3 と同じ字・数 7・.nvmrc なし・零試験の、正本との差の幅を読む qa の 2 か所の字・変異 / docs.nodePin367f —— PHYSICS〔第367便f〕・AI_SPEC §457・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
+# ==== 第367便f の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

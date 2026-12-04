@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 24
+          node-version: 24.22.3
       # 第279便b の preflight(構文・ブラウザに触れない lint/文書検査・全内蔵の受理/構築/1 歩)。依存の導入は要らない
       - name: QA preflight (${{ matrix.name }})
         run: npm run test:preflight
@@ -95,7 +95,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 24  # 第41便 41A(台帳4-84): actions の Node 20 非推奨警告に対応(QA は Node 24 で CI 実測確認)
+          node-version: 24.22.3  # 第41便 41A(台帳4-84): actions の Node 20 非推奨警告に対応(QA は Node 24 で CI 実測確認)
       # 第279便b: preflight(Chromium なしの一周)はここに在った(落ちたらここで止まる直列)。
       # 第356便f: preflight は別の仕事 preflight に移した(並べて走る)。**フル(npm test)は従来どおり必ず走る**(CI が最終裁定者)
       - name: Install Playwright
@@ -121,7 +121,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 24  # 第41便 41A(台帳4-84): actions の Node 20 非推奨警告に対応(QA は Node 24 で CI 実測確認)
+          node-version: 24.22.3  # 第41便 41A(台帳4-84): actions の Node 20 非推奨警告に対応(QA は Node 24 で CI 実測確認)
       - name: Install Playwright
         run: |
           npm ci
