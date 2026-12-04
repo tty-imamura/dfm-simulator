@@ -152,17 +152,18 @@ export function finish(J) {
   J.gates = gatesOf(J); J.ok = Object.values(J.gates).every(Boolean);
   return J;
 }
+// 第367便c: 門 fitHe・fitH・B・BHM・eta に、行の中の要素の温度(K)が宣言の温度の一覧(DECL.targets・DECL.TBM・DECL.TBH・DECL.TBHMmain・DECL.TBHMside・DECL.eta.TK)の全部を、ちょうど 1 回ずつ持つ条件を足した(既存の条件は、字を変えずに前に置いたまま)。
 export function gatesOf(J) {
   const nF = 2 * DECL.nuList.length, fM = J.fits.filter((f) => f.kind === 'M'), fH = J.fits.filter((f) => f.kind === 'H'), m12 = (k) => J.fits.find((f) => f.kind === k && f.nu === DECL.nuMain);
   const inR = (f) => f.status === 'ok' && f.onEdge === false && f.E > f.rangeE[0] && f.E < f.rangeE[1] && f.eps > f.rangeEps[0] && f.eps < f.rangeEps[1];
   return {
     pure: Object.values(J.pure.gates).every(Boolean) && Object.keys(J.pure.gates).length === N_PURE,
-    fitHe: fM.length === DECL.nuList.length && fM.every((f) => f.targets.every((t) => Math.abs(t.resid) <= 1e-9)),
-    fitH: fH.length === DECL.nuList.length && fH.every((f) => f.targets.every((t) => Math.abs(t.B - t.want) <= t.err && t.err > 0)),
+    fitHe: fM.length === DECL.nuList.length && fM.every((f) => f.targets.every((t) => Math.abs(t.resid) <= 1e-9)) && fM.every((f) => f.targets.length === DECL.targets.M.length && DECL.targets.M.every(([K]) => f.targets.filter((t) => t.K === K).length === 1)),
+    fitH: fH.length === DECL.nuList.length && fH.every((f) => f.targets.every((t) => Math.abs(t.B - t.want) <= t.err && t.err > 0)) && fH.every((f) => f.targets.length === DECL.targets.H.length && DECL.targets.H.every(([K]) => f.targets.filter((t) => t.K === K).length === 1)),
     inRange: J.fits.length === nF && J.fits.every(inR),
     main: ['M', 'H'].every((k) => rel(m12(k).E, MAIN[k].E) <= 1e-9 && rel(m12(k).eps, MAIN[k].eps) <= 1e-9),
-    B: J.B.length === nF && J.B.every((b) => b.B.length === (b.kind === 'M' ? DECL.TBM.length : DECL.TBH.length) && b.B.every((q) => Number.isFinite(q.B))) && J.B.filter((b) => b.kind === 'M' || DECL.TzeroH.includes(b.nu)).every((b) => Number.isFinite(b.Tzero)),
-    BHM: J.BHM.length === DECL.nuList.length * DECL.rules.length && J.BHM.every((h) => h.B.length === (h.nu === DECL.nuMain ? DECL.TBHMmain.length : DECL.TBHMside.length) && h.B.every((q) => Number.isFinite(q.B))),
-    eta: J.eta.length === DECL.nuList.length && J.eta.every((q) => q.pts.length === DECL.eta.TK.length && q.pts.every((p) => Number.isFinite(p.eta) && p.nGuard === 0) && Number.isFinite(q.slope) && q.rDe.n === DECL.eta.rDeSeeds.length && q.rDe.seeds.every((s) => s.nGuard === 0)),
+    B: J.B.length === nF && J.B.every((b) => b.B.length === (b.kind === 'M' ? DECL.TBM.length : DECL.TBH.length) && b.B.every((q) => Number.isFinite(q.B))) && J.B.filter((b) => b.kind === 'M' || DECL.TzeroH.includes(b.nu)).every((b) => Number.isFinite(b.Tzero)) && J.B.every((b) => (b.kind === 'M' ? DECL.TBM : DECL.TBH).every((K) => b.B.filter((q) => q.K === K).length === 1)),
+    BHM: J.BHM.length === DECL.nuList.length * DECL.rules.length && J.BHM.every((h) => h.B.length === (h.nu === DECL.nuMain ? DECL.TBHMmain.length : DECL.TBHMside.length) && h.B.every((q) => Number.isFinite(q.B))) && J.BHM.every((h) => (h.nu === DECL.nuMain ? DECL.TBHMmain : DECL.TBHMside).every((K) => h.B.filter((q) => q.K === K).length === 1)),
+    eta: J.eta.length === DECL.nuList.length && J.eta.every((q) => q.pts.length === DECL.eta.TK.length && q.pts.every((p) => Number.isFinite(p.eta) && p.nGuard === 0) && Number.isFinite(q.slope) && q.rDe.n === DECL.eta.rDeSeeds.length && q.rDe.seeds.every((s) => s.nGuard === 0)) && J.eta.every((q) => DECL.eta.TK.every((K) => q.pts.filter((p) => p.K === K).length === 1)),
   };
 }
