@@ -141216,8 +141216,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     ② 中身の照らし(checkSection): 原仮定者の文が言葉を変えずに在る・前からの文が公開の木に同じ日付で在る・引いた字が出どころのファイル(この節と段落を外した残り)にそのまま在る・
 // ----       前の節の数え方の表の字が lib に在る・E1 の 4 本のノブの表が本の宣言の字と同じ・検査の窓が本の claims と同じ・札(読み・未決 —— 案・机の見積もり)が定めた所に在る・書かない語
 // ----     ③ AI_SPEC §456(次の見出しまで)・構成案(論文 5 の ㉕ の塊の中に、見出しを足さずに段落 1 つ)・post-merge の塊・CHANGELOG(第367便e の行が在れば)
-// ----     ④ 変異の自己試験 11 種(ノブの数・原仮定者の文・§5 から引いた字・札・言い切りの語・検査の窓・機構の文の「２」を半角に・機構の文を 1 字・要点の段を抜く・節の末へ動かす・構成案に見出し)
-// ----     機構の文(原仮定者の文 2026-12-04)は lib の定数 MECH_SENTENCE —— PHYSICS の節の頭(見出しから位置づけの段まで)・構成案の段落・AI_SPEC §456 の 3 か所に 1 字も違わずに在ることを見る
+// ----     ④ 変異の自己試験 12 種(ノブの数・原仮定者の文・§5 から引いた字・札・言い切りの語・検査の窓・機構の文の「２」を半角に・機構の文を 1 字・機構の文を抜く 3 か所・構成案に見出し)
+// ----     機構の文(原仮定者の文 2026-12-04)は lib の定数 MECH_SENTENCE —— PHYSICS の節・構成案の段落・AI_SPEC §456 の 3 か所に 1 字も違わずに在ることだけを見る(置き場の条件は持たない)
 {
   await (async () => {   // 第310便c(heap)
   const wDoc = path.join(ROOT, 'tests', 'lib-w367e-p5progress.mjs');
@@ -141254,12 +141254,13 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const kz = cls.findIndex((l) => l.indexOf('**第367便e**') >= 0), clz = kz >= 0 ? cls[kz] : '';
     if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/lib-w367e-p5progress.mjs') >= 0 && clz.indexOf('R564') >= 0)) bad.push('③ CHANGELOG の第367便e の行(見出しより後・文書の lib の名・R564)');
     if (kz >= 0) for (const x of L.ngBad(clz)) bad.push('③ CHANGELOG の第367便e の行に書かない語: ' + x);
-    cases.push('③ AI_SPEC §456(次の見出しまで)・構成案(㉕ の塊の中・見出しなしの段落 1)・機構の文(lib の定数 MECH_SENTENCE —— 節の頭の要点の段・構成案・AI_SPEC §456 の 3 か所に同じ字)・post-merge・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
+    cases.push('③ AI_SPEC §456(次の見出しまで)・構成案(㉕ の塊の中・見出しなしの段落 1)・機構の文(lib の定数 MECH_SENTENCE —— PHYSICS の節・構成案・AI_SPEC §456 の 3 か所に同じ字)・post-merge・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     // ④ 変異の自己試験
-    const sc = [], MUT = L.mutations(S.sec, PP);
+    const sc = [], MUT = L.mutations(S.sec, PP, ai);
     for (const [nm, m, k] of MUT) {
-      if (!m || m === (k === 'pp' ? PP : S.sec)) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
-      const hit = (k === 'pp' ? L.planBad(m) : L.checkSection(m, ctx)).length > 0;
+      const orig = k === 'pp' || k === 'mech-pp' ? PP : k === 'mech-ai' ? ai : S.sec;
+      if (!m || m === orig) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+      const hit = (k === 'pp' ? L.planBad(m) : k === 'mech-sec' ? L.mechBad(m, PP, ai) : k === 'mech-pp' ? L.mechBad(S.sec, m, ai) : k === 'mech-ai' ? L.mechBad(S.sec, PP, m) : L.checkSection(m, ctx)).length > 0;
       if (!hit) bad.push('変異「' + nm + '」で落ちない');
       sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
     }

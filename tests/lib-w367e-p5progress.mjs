@@ -10,11 +10,8 @@ export const LIB_PATH = 'tests/lib-w367e-p5progress.mjs';
 
 /* ───────── 原仮定者の文(2026-12-04 —— 言葉を変えずに引く。行頭の項の番号は写さない) ───────── */
 const W = '原仮定者の文(2026-12-04)';
-/** 機構の文(原仮定者の文 2026-12-04 —— 1 字も変えない。「２」は全角)。節の頭の「要点」の段・構成案の段落・AI_SPEC §456 の 3 か所に、この字のまま在る */
+/** 機構の文(原仮定者の文 2026-12-04 —— 1 字も変えない。「２」は全角)。PHYSICS の節(原仮定者の文の一覧)・構成案の段落・AI_SPEC §456 の 3 か所に、この字のまま在る(置き場の条件は持たない) */
 export const MECH_SENTENCE = 'DFMでは、並進でも回転でも空間を引きずる。宇宙に天体が２つしかなかったら、相手が自転しているのか、自分が公転しているのか、区別が付かない。よって、高速スピンする相手に近付くと、直進していても遠心力が発生する。それにより、近付けない';
-/** 同じ日の原仮定者の文(機構の文を指して) */
-export const MECH_IMPORTANT = '最重要の要点の一つなので、忘れずに公開する';
-export const MECH_LEAD = '**要点(原仮定者の文 —— 2026-12-04)。** 「' + MECH_SENTENCE + '」。原仮定者は、同じ日に、この文を「' + MECH_IMPORTANT + '」と書いている。';
 export const ORIGINAL = Object.freeze({
   publish: '公開済みのDFMの仮定の検証経過なので、ドキュメントを都度更新する。第367便も同様。もし、正しい3D版サンプルが出来たら、それも公開する',
   method: '検証中のhtml版は、温度で粒子の速度が上がって直線的に進み、壁で跳ね返っている。この方式は既存の「壁の反射（弾性衝突）から気体の圧力を導出する手順」と変わらないので不採用。温度が「スピン＝熱」に由来し、相転移を創発する必要がある。温度が高くなると、相互の反発力が高まり、粒子は不規則にジグザグに動く様になる。これがブラウン運動で有り、すり抜けて壁に反射するモデルでは表現出来ない。反発力の合算が圧力として釣り合う。反発力は、スピンによる並進引きずりで互いに近付けない効果に由来する。気体分子は、電磁気に由来する分子間力で結合している。気体が対流していなくても壁に圧力が発生するのが、DFMでは正しい',
@@ -212,7 +209,6 @@ export function sectionOf(html) {
     .concat(METHOD_ROWS.map(([s, q, k, f, t]) => '| ' + [s, q, k, '`' + f + '`「' + t + '」'].join(' | ') + ' |')).join('\n');
   const map = [MAP_HEAD, '|---|---|---|'].concat(MAP_ROWS.map((r) => '| ' + r.join(' | ') + ' |')).join('\n');
   return [HEAD, '',
-    MECH_LEAD, '',
     '(**文書と検査だけ —— アプリ(beta/index.html・index.html)・エンジン・内蔵の本・受理器・README・PHYSICS の §1〜§5 と過去の節は変えていない・器・正本・段は作らない・数は新しく測っていない**・文書の lib `' + LIB_PATH + '`(版 ' + DOC_VERSION + '))',
     '',
     B(0) + ' この節は、論文 5(熱と圧力)の検証の経過の記録である(結論の節ではない)。根拠は、' + Q('publish') + '。この節は、数を新しく測っていない —— 載せる数は、公開の木に、もう在る数だけで、どの数にも出どころ(ファイルと所)を付けた。書き分け: 原仮定者の文は「」の中に原文のまま・公開の文書と本の字も、出どころを付けて「」の中にそのまま・「' + TAG_READ + '」= この節の解釈・「' + TAG_PLAN + '」= 決めていない設計の案・「' + TAG_DESK + '」= 机の上の見積もり。',
@@ -223,7 +219,7 @@ export function sectionOf(html) {
     '- 分子間力の文: ' + Q('inter') + '。',
     '- 気体の文: ' + Q('gases') + '。',
     '- 熱の補足(再掲として頂いた 4 行): ' + Q('heat0') + '・' + Q('heat1') + '・' + Q('heat2') + '・' + Q('heat3') + '。',
-    '- 機構の文(節の頭の「要点」の段と同じ文): ' + Q('mech') + '。',
+    '- 機構の文: ' + Q('mech') + '。',
     '- 創発の文: ' + Q('emerge') + '。',
     '- 優先の文: ' + Q('prio') + '。',
     '- 前からの文(公開の木に、同じ日付で引いて在る物だけ): ' + P(0) + '・' + P(1) + '・' + P(2) + '。',
@@ -293,14 +289,14 @@ export function aiSpecOf() {
   return ['## 456. 第367便e —— 論文 5 の熱と圧力: 検証の経過(2D のエンジンに在る法則の読みと、3D へ写す時に決める事 —— 文書と検査だけ・器・正本・段は作らない)', '',
     '- 統括の検証項目 R564。根拠は、' + Q('publish') + '。文書の lib `' + LIB_PATH + '`(純関数)が、PHYSICS〔第367便e〕の全文(E1 の 4 本のノブの表は `beta/index.html` の本の宣言から)・本項・構成案の段落を持つ。QA `docs.p5progress367e`。',
     '- 中身: 原仮定者の文(2026-12-04)を言葉を変えずに並べる・要件の一覧 (1)〜(10)・止めた方式と、前の節の数え方の表(読み)・2D のエンジンに在る法則の字(引いた字は、出どころのファイルにそのまま在る —— 検査が照らす)・E1 の 4 本・要件と 2D の対応・3D へ写す時に決める事 ①〜⑧(未決 —— 案)と、机の見積もり(測っていない)。',
-    '- AI が読むときの要点: ' + W + '「' + MECH_SENTENCE + '」(原仮定者は、同じ日に、この文を「' + MECH_IMPORTANT + '」と書いている)。2D のエンジンでは、公理 A10(スピン斥力)が同じ中身(読み)。',
+    '- 機構の文: ' + W + '「' + MECH_SENTENCE + '」。2D のエンジンでは、公理 A10(スピン斥力)が同じ中身(読み)。',
     '- 数は新しく測っていない。PHYSICS の §1〜§5・過去の節・README・アプリは変えていない。構成案は、論文 5 の ㉕ の塊に、見出しを足さずに段落 1 つ。',
     '- アプリ・SYSTEM_PROMPT には載せない。'].join('\n');
 }
 
 /* ───────── 構成案の段落(論文 5 の ㉕ の塊の中 —— 見出しを足さない) ───────── */
 export const PLAN_TOP = '**論文 5 の熱と圧力の、検証の経過は〔第367便e〕。方式: 壁の反射から圧力を出す手順は使わない・熱 = スピン・圧力 = 押し返しの合算。**';
-export const PLAN_PARA = PLAN_TOP + ' 機構の文: ' + W + '「' + MECH_SENTENCE + '」。' + Q('publish') + '。3D 版は、2D のエンジンに在る法則の組(スピン斥力・結合の予算ほか)を写す仕事、と読む(読み)。創発は、E 水準の E1 の本 4 本が参考(' + Q('emerge') + ')。正しい 3D 版のサンプルが出来たら公開する。論文 4 が先。㉕ の対応の表の行は増やしていない。';
+export const PLAN_PARA = PLAN_TOP + ' ' + Q('publish') + '。機構の文: ' + W + '「' + MECH_SENTENCE + '」。3D 版は、2D のエンジンに在る法則の組(スピン斥力・結合の予算ほか)を写す仕事、と読む(読み)。創発は、E 水準の E1 の本 4 本が参考(' + Q('emerge') + ')。正しい 3D 版のサンプルが出来たら公開する。論文 4 が先。㉕ の対応の表の行は増やしていない。';
 /** ㉕ の塊(論文 5 の節の最後の ###)の中に、空行で挟まれて 1 回だけ在り、後に見出しが無いか */
 export function planBad(pp) {
   const out = [], i = pp.indexOf('\n### ㉕ '), j = i >= 0 ? pp.indexOf('\n## ', i + 1) : -1;
@@ -331,7 +327,7 @@ export function positionBad(ph) {
 /* ───────── 書かない語(字で持たない —— 逆さに持つ) ───────── */
 const rv = (t) => t.split('').reverse().join('');
 const NG_RESULT = ['たっ合', 'たっま決', 'たけ導', 'たきで明説', 'たっか分', 'たし定同', 'たし致一', 'たし現再', 'たし示', 'たし認確', 'ためか確'].map(rv);   // 結果の言い切り
-const NG_PRIV = ['めとまのい備準下', 'き書え覚', '省反の括統', '題宿', '帳台', 'グーリブ', '見下', '付添', '式の説仮', '荷電', 'ンロークー', 'TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA', 'etavirp-rotalumis-mfd', 'ffodnah_pamdaor', 'NEPO_SNOISICED'].map(rv);
+const NG_PRIV = ['要重最', 'にずれ忘', 'めとまのい備準下', 'き書え覚', '省反の括統', '題宿', '帳台', 'グーリブ', '見下', '付添', '式の説仮', '荷電', 'ンロークー', 'TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF', 'ciporhtnA', 'etavirp-rotalumis-mfd', 'ffodnah_pamdaor', 'NEPO_SNOISICED'].map(rv);
 /** 書かない語の照らし(原仮定者の文と、引いた字の中は外す) */
 export function ngBad(text) {
   let t = text;
@@ -408,11 +404,7 @@ export function checkSection(sec, ctx) {
   // ⑧ 対応の表の字の型
   { const i = sec.indexOf('\n' + MAP_HEAD + '\n'), ls = i >= 0 ? sec.slice(i + 1).split('\n').slice(2, 2 + MAP_ROWS.length) : [];
     if (ls.length !== MAP_ROWS.length || ls.some((l) => { const c = l.split(' | '); return c.length !== 3 || !MAP_KINDS.some((k) => c[1].startsWith(k)); })) out.push('対応の表の行の数か、「在る/形が違う/無い」の字'); }
-  // ⑨ 機構の文が、節の頭(見出しから位置づけの段まで)に、要点の段として在る
-  { const a = sec.indexOf(HEAD), z = sec.indexOf('**' + STEP[0] + '**'), lead = a >= 0 && z > a ? sec.slice(a, z) : '';
-    if (lead.indexOf('\n\n' + MECH_LEAD + '\n\n') < 0) out.push('機構の文の要点の段が、見出しから位置づけの段までの間に、lib の字のまま無い');
-    if (sec.split(MECH_LEAD).length !== 2) out.push('要点の段が 1 回でない'); }
-  // ⑩ 書かない語
+  // ⑨ 書かない語
   for (const x of ngBad(sec)) out.push('書かない語: ' + x);
   return out;
 }
@@ -420,14 +412,14 @@ export function checkSection(sec, ctx) {
 /** 機構の文が 3 か所(PHYSICS の節・構成案・AI_SPEC §456)に 1 字も違わずに在るか */
 export function mechBad(sec, pp, ai) {
   const out = [], q = '「' + MECH_SENTENCE + '」';
-  if (sec.indexOf(MECH_LEAD) < 0) out.push('PHYSICS の節に、機構の文の要点の段が無い');
-  if (pp.indexOf(PLAN_PARA) < 0 || PLAN_PARA.split(q).length !== 2 || pp.split(q).length - 1 < 1) out.push('構成案の段落に、機構の文が 1 回無い');
-  if (ai.split(q).length !== 2 || ai.indexOf('- AI が読むときの要点: ') < 0) out.push('AI_SPEC §456 の「AI が読むときの要点」に、機構の文が 1 回無い');
+  if (sec.indexOf(W + q) < 0) out.push('PHYSICS の節に、機構の文が 1 字も違わずには無い');
+  if (pp.indexOf(W + q) < 0) out.push('構成案に、機構の文が 1 字も違わずには無い');
+  if (ai.indexOf(W + q) < 0) out.push('AI_SPEC §456 に、機構の文が 1 字も違わずには無い');
   return out;
 }
 
 /** 変異の自己試験(どれも checkSection か planBad で落ちる筈) */
-export function mutations(sec, pp) {
+export function mutations(sec, pp, ai) {
   const r1 = (a, b) => (sec.indexOf(a) >= 0 ? sec.replace(a, () => b) : null);
   const kh = sec.indexOf('\n' + KNOB_HEAD + '\n'), krow = kh >= 0 ? sec.slice(kh + 1).split('\n')[2] : '';
   return [
@@ -437,10 +429,11 @@ export function mutations(sec, pp) {
     ['札「未決 —— 案」を外す', r1('どれも、決めていない(' + TAG_PLAN + ')。', 'どれも、決めていない。'), 'sec'],
     ['結果の言い切りの語を足す', r1('この節は、論文 5(熱と圧力)の検証の経過の記録である', 'この節は、論文 5(熱と圧力)の検証の経過の記録で、密度の 1 乗を' + rv('たし認確')), 'sec'],
     ['検査の窓を 1 つ変える', r1('| 1.6〜3.0 |', '| 1.5〜3.0 |'), 'sec'],
-    ['機構の文の「２」を半角にする(要点の段)', r1(MECH_LEAD, MECH_LEAD.replace('２', '2')), 'sec'],
-    ['機構の文を 1 字変える(要点の段)', r1(MECH_LEAD, MECH_LEAD.replace('近付けない」', '近づけない」')), 'sec'],
-    ['要点の段を抜く', r1(MECH_LEAD + '\n\n', ''), 'sec'],
-    ['要点の段を節の末へ動かす', sec.indexOf(MECH_LEAD) >= 0 ? sec.replace(MECH_LEAD + '\n\n', '') + '\n\n' + MECH_LEAD : null, 'sec'],
+    ['機構の文の「２」を半角にする(PHYSICS)', r1(MECH_SENTENCE, MECH_SENTENCE.replace('２', '2')), 'mech-sec'],
+    ['機構の文を 1 字変える(PHYSICS)', r1(MECH_SENTENCE, MECH_SENTENCE.replace('近付けない', '近づけない')), 'mech-sec'],
+    ['機構の文を抜く(PHYSICS)', r1('- 機構の文: ' + Q('mech') + '。\n', ''), 'mech-sec'],
+    ['機構の文を抜く(構成案)', pp.indexOf(MECH_SENTENCE) >= 0 ? pp.split('機構の文: ' + W + '「' + MECH_SENTENCE + '」。').join('') : null, 'mech-pp'],
+    ['機構の文を抜く(AI_SPEC §456)', ai && ai.indexOf(MECH_SENTENCE) >= 0 ? ai.split(W + '「' + MECH_SENTENCE + '」').join('') : null, 'mech-ai'],
     ['構成案に見出しを足す', pp.indexOf(PLAN_PARA) >= 0 ? pp.replace(PLAN_PARA, () => PLAN_PARA + '\n\n### ㉖ 足した見出し') : null, 'pp'],
   ];
 }
