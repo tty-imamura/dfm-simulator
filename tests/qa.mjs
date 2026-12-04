@@ -141354,6 +141354,98 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第367便b の塊(ここまで)====
+// ==== 第367便c の塊(ここから —— lint.gateMut367c・docs.gateMut367c の 2 ブロック。root は SKIP)====
+// ---- 第367便c(統括の検証項目 R562): **道具の直し**(門の網羅の検査 —— html・門の名と数・閾値・正本の数の葉は変えない)。
+// ----   lint.gateMut367c(Node だけ —— html を読まない。本体は tests/lib-w367c-gatemut.mjs —— 純関数): ① 第362便d の足した条件(tests/lib-w362d-gatecover.mjs の FIXED.added)を
+// ----     条件の片 5 に分けて、片ごとに崩れ(写し・知らない名)を正本の写しに入れる → いまの門ではその門だけが落ち、その片だけを外した gatesOf の写しでは通る/行の順を逆に → 通る。
+// ----     第362便d の字の照らし(checkHarnessText)も、同じブロックで通す(字の照らしは外さない)。
+// ----     ② 第360便a の lib tests/lib-w360a-softgas.mjs の門 5 行に足した、行の中の要素の温度が宣言の温度の一覧の全部をちょうど 1 回ずつ持つ条件の、字の照らしと変異。
+// ----     検査そのものの変異: 片を外した器の門・片の一覧の欠け・足した条件を外した lib の門・lib の字から足した条件を外す・lib の字の既存の条件を緩める → 検査の側が落ちる。
+// ----   docs.gateMut367c(本体は同じ lib の checkDocs): PHYSICS〔第367便c〕の位置と必須の語と 2 つの表・AI_SPEC §454・post-merge の塊・書かない語。変異の自己試験 3 つ。
+{
+  await (async () => {   // 第310便c(heap)
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP lint.gateMut367c(beta 対象でない: ' + TARGET + ')'); console.log('SKIP docs.gateMut367c(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  const rd367c = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let G = null, C = null, err0 = null, atomRows367c = null, softRows367c = null;
+  try { G = await import('file://' + path.join(ROOT, 'tests', 'lib-w367c-gatemut.mjs')); C = await import('file://' + path.join(ROOT, 'tests', 'lib-w362d-gatecover.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.gateMut367c ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w367c-gatemut-lib-\d+$/.test(G.DOC_LIB_VERSION)) bad.push('lib の版の名の型');
+      const M = {}, J = {}, S = {}, T = {};
+      for (const [h, f] of Object.entries(C.FIXED)) {
+        M[h] = await import('file://' + path.join(ROOT, 'tests', h));
+        try { J[h] = JSON.parse(rd367c(f.out)); } catch (e) { J[h] = null; }
+        const Lh = await import('file://' + path.join(ROOT, 'tests', f.lib));
+        S[h] = { L: Lh, near: (a, b, t = 1e-9) => a === b || Lh.rel(a, b) <= t };   // 器の near と同じ式(片を外した写しが読む名)
+        T[h] = rd367c('tests/' + h);
+      }
+      const RC = G.checkAtomsCover(), RT = C.checkHarnessText(T), RA = G.checkAtomMutations(M, J, S);
+      const Ls = await import('file://' + path.join(ROOT, 'tests', G.SOFT_LIB)), tS = rd367c('tests/' + G.SOFT_LIB);
+      let Js = null; try { Js = JSON.parse(rd367c(G.SOFT_OUT)); } catch (e) { Js = null; }
+      const RS = G.checkSoftText(tS), RQ = G.checkSoftMutations(Ls, Js);
+      atomRows367c = RA.rows; softRows367c = RQ.rows;
+      for (const R of [RC, RT, RA, RS, RQ]) { bad.push(...R.bad); cases.push(...R.cases); }
+      // 検査そのものの変異
+      const hb = 'exp-w360d-kqbody.mjs', aRows = G.ATOMS.find((a) => a.id === 'kqbody.t2.rows');
+      const stM = (() => { const g = G.stripGates(M[hb].gatesOf, [aRows.atom], ['L', 'near'], [S[hb].L, S[hb].near]); return g ? Object.assign({}, M, { [hb]: { gatesOf: g } }) : null; })();
+      const oldS = G.softOldGatesOf(Ls);
+      const MUT = [
+        ['kqbody の表 2 の、行の中の天体の片を外した器の門', stM, (x) => G.checkAtomMutations(x, J, S).bad, /^① kqbody\.t2\.rows: 「末尾の行を先頭の行の写しに」で、いまの門が/],
+        ['片の一覧から kqio の表 2 の片を欠く', G.ATOMS.filter((a) => a.id !== 'kqio.t2'), (x) => G.checkAtomsCover(C.FIXED, x).bad, /^① exp-w361h-kqio\.mjs の t2: 条件の片をつないだ字が/],
+        ['足した条件を外した lib の門', oldS ? Object.assign({}, Ls, { gatesOf: oldS }) : null, (x) => G.checkSoftMutations(x, Js).bad, /^② fitHe: 「各行の 2 つめの要素を 1 つめの写しに」で、いまの門が/],
+        ['lib の字から B の足した条件を外す', tS.indexOf(G.SOFT.B.added) >= 0 ? tS.replace(G.SOFT.B.added, '') : null, (x) => G.checkSoftText(x).bad, /^② lib の門 B の足した条件が、lib の中に同じ字で 1 回でない/],
+        ['lib の字の eta の既存の条件を緩める', tS.indexOf(' && p.nGuard === 0)') >= 0 ? tS.replace(' && p.nGuard === 0)', ')') : null, (x) => G.checkSoftText(x).bad, /^② lib の門 eta の行が「足す前の行の字 \+ 足した条件」でない/],
+      ];
+      const sc = [];
+      for (const [nm, X, run, re] of MUT) {
+        if (!X) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = run(X).some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.gateMut367c', bad.length === 0,
+      `**門の網羅の検査: 足した条件ごとの変異と、lib の門の、内側の一覧**(第367便c・R562 —— 第362便d の足した条件の片ごとに、その片が見る崩れでその門だけが落ち、片だけを外すと通る・第360便a の lib の門 5 行が、行の中の要素の温度の全部をちょうど 1 回ずつ見る): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.gateMut367c ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!atomRows367c || !softRows367c) throw new Error('変異の表が作れない(lint.gateMut367c の例外)');
+      const F = { physics: rd367c('docs/PHYSICS.md'), spec: rd367c('docs/AI_SPEC.md'), postmerge: rd367c('tools/post-merge-qa.sh') };
+      const R = G.checkDocs(F, atomRows367c, softRows367c);
+      bad.push(...R.bad); cases.push(...R.cases);
+      const sec = G.secOf(F.physics);
+      // inSec: 節の中の同じ字の全部を替える
+      const inSec = (a, b) => { const z = sec.split(a).join(b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join('');
+      const MUT = [
+        ['節の「正本の数の葉は前と同じ」を全部消す', inSec(G.SAME_LEAVES, '正本の数の葉'), /^③ PHYSICS〔第367便c〕に「正本の数の葉は、前と同じ/],
+        ['節に言い切りの語', inSec('**⑧ 残る所。**', '**⑧ 残る所。** 門は' + w + '。'), /^③ PHYSICS〔第367便c〕 に書かない語/],
+        ['節の lib の門の表の 1 行を書き換える', inSec('| `eta` | 各行の要素の順を逆に | 3 | 通る | 通る |', '| `eta` | 各行の要素の順を逆に | 3 | 通る | `eta` が落ちる |'), /^③ PHYSICS〔第367便c〕の lib の門の変異の表が/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = G.checkDocs(Fm, atomRows367c, softRows367c).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.gateMut367c', bad.length === 0,
+      `**門の網羅の検査の文書**(第367便c・R562 —— PHYSICS〔第367便c〕・AI_SPEC §454・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第367便c の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
