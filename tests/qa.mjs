@@ -115896,7 +115896,7 @@ function view343aOf344a(eq) {
     // CHANGELOG の行は統合で足す(枝は木に書かない —— 共通ブリーフ)。在れば、見出しより後・第346便(統括)の行より前で、器・段・R401 を含む
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const ci = cls.findIndex((l) => l.indexOf('**第347便b**') >= 0), cu = cls.findIndex((l) => l.indexOf('**第346便(統括') >= 0), cl = ci >= 0 ? cls[ci] : '';
-    if (ci >= 0 && !(ci > 0 && (cu < 0 || ci < cu) && cl.indexOf('tests/exp-w347b-convbody.mjs') >= 0 && cl.indexOf('convbody-347b') >= 0 && cl.indexOf('AN902') >= 0 && cl.indexOf('R401') >= 0)) bad.push('③ CHANGELOG の第347便b の行(見出しより後・第346便(統括)の行より前・器・段・AN902・R401)');
+    if ((ci < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || ci >= 0 && !(ci > 0 && (cu < 0 || ci < cu) && cl.indexOf('tests/exp-w347b-convbody.mjs') >= 0 && cl.indexOf('convbody-347b') >= 0 && cl.indexOf('AN902') >= 0 && cl.indexOf('R401') >= 0)) bad.push('③ CHANGELOG の第347便b の行(見出しより後・第346便(統括)の行より前・器・段・AN902・R401)');
     if (!(/S\('convbody-347b', 'node tests\/exp-w347b-convbody\.mjs', \['tests\/out\/convbody-347b\.json'\]/.test(RT) && RT.indexOf('// ==== 第347便b の塊(ここから)====') >= 0)) bad.push('③ 段の行 convbody-347b(塊)');
     if (GI.indexOf('!tests/out/convbody-347b.json') < 0) bad.push('③ .gitignore の例外');
     if (!(PM.indexOf('# ==== 第347便b の塊(ここから)====') >= 0 && /behavior\.convbody347b docs\.convbody347b/.test(PM))) bad.push('③ post-merge に第347便b の塊');
@@ -116206,7 +116206,7 @@ function view343aOf344a(eq) {
       bad.push('③ AI_SPEC §295(正本・SYSTEM_PROMPT・D0・R403・AN909)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const ci = cls.findIndex((l) => l.indexOf('**第347便d**') >= 0), cl = ci >= 0 ? cls[ci] : '';
-    if (ci >= 0 && !(cl.indexOf('tests/exp-w347d-draglong.mjs') >= 0 && cl.indexOf('draglong-347d') >= 0 && cl.indexOf('AN909') >= 0 && cl.indexOf('R403') >= 0)) bad.push('③ CHANGELOG の第347便d の行(器・段・AN909・R403)');
+    if ((ci < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || ci >= 0 && !(cl.indexOf('tests/exp-w347d-draglong.mjs') >= 0 && cl.indexOf('draglong-347d') >= 0 && cl.indexOf('AN909') >= 0 && cl.indexOf('R403') >= 0)) bad.push('③ CHANGELOG の第347便d の行(器・段・AN909・R403)');
     if (!(/S\('draglong-347d', 'node tests\/exp-w347d-draglong\.mjs', \['tests\/out\/draglong-347d\.json'\]/.test(RT) && RT.indexOf('// ==== 第347便d の塊(ここから)====') >= 0)) bad.push('③ 段の行 draglong-347d(塊)');
     if (GI.indexOf('!tests/out/draglong-347d.json') < 0) bad.push('③ .gitignore の例外');
     if (!(PM.indexOf('# ==== 第347便d の塊(ここから)====') >= 0 && /behavior\.draglong347d docs\.draglong347d/.test(PM))) bad.push('③ post-merge に第347便d の塊');
@@ -116387,7 +116387,7 @@ function view343aOf344a(eq) {
     // CHANGELOG の行は統合で統括が書く(枝は報告に下書き)—— 在れば見出しより後・正本と段の名・R404
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k347e = cls.findIndex((l) => l.indexOf('**第347便e**') >= 0), cl347e = k347e >= 0 ? cls[k347e] : '';
-    if (k347e >= 0 && !(k347e > 0 && cl347e.indexOf('tests/exp-w347e-spintorque.mjs') >= 0 && cl347e.indexOf('spintorque-347e') >= 0 && cl347e.indexOf('R404') >= 0))
+    if ((k347e < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k347e >= 0 && !(k347e > 0 && cl347e.indexOf('tests/exp-w347e-spintorque.mjs') >= 0 && cl347e.indexOf('spintorque-347e') >= 0 && cl347e.indexOf('R404') >= 0))
       bad.push('③ CHANGELOG の第347便e の行(見出しより後・器と段の名・R404)');
     if (!(/S\('spintorque-347e', 'node tests\/exp-w347e-spintorque\.mjs', \['tests\/out\/spintorque-347e\.json'\]/.test(RT) && RT.indexOf('// ==== 第347便e の塊(ここから)====') >= 0)) bad.push('③ 段の行 spintorque-347e(塊)');
     if (GI.indexOf('!tests/out/spintorque-347e.json') < 0) bad.push('③ .gitignore の例外');
@@ -117004,7 +117004,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
       bad.push('③ AI_SPEC §299(§298 の後・正本・SYSTEM_PROMPT・候補・R407)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k347h = cls.findIndex((l) => l.indexOf('**第347便h**') >= 0), cl347h = k347h >= 0 ? cls[k347h] : '';
-    if (k347h >= 0 && !(k347h > 0 && cl347h.indexOf('tests/exp-w347h-axisdiff.mjs') >= 0 && cl347h.indexOf('axisdiff-347h') >= 0 && cl347h.indexOf('R407') >= 0))
+    if ((k347h < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k347h >= 0 && !(k347h > 0 && cl347h.indexOf('tests/exp-w347h-axisdiff.mjs') >= 0 && cl347h.indexOf('axisdiff-347h') >= 0 && cl347h.indexOf('R407') >= 0))
       bad.push('③ CHANGELOG の第347便h の行(見出しより後・器と段の名・R407)');
     if (!(/S\('axisdiff-347h', 'node tests\/exp-w347h-axisdiff\.mjs', \['tests\/out\/axisdiff-347h\.json'\]/.test(RT) && RT.indexOf('// ==== 第347便h の塊(ここから)====') > RT.indexOf('// ==== 第347便e の塊(ここまで)===='))) bad.push('③ 段の行 axisdiff-347h(第347便e の塊の後)');
     if (GI.indexOf('!tests/out/axisdiff-347h.json') < 0) bad.push('③ .gitignore の例外');
@@ -117185,7 +117185,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
       bad.push('③ AI_SPEC §300(§299 の後・正本・SYSTEM_PROMPT・候補・R408)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k347i = cls.findIndex((l) => l.indexOf('**第347便i**') >= 0), cl347i = k347i >= 0 ? cls[k347i] : '';
-    if (k347i >= 0 && !(k347i > 0 && cl347i.indexOf('tests/exp-w347i-axisenergy.mjs') >= 0 && cl347i.indexOf('axisenergy-347i') >= 0 && cl347i.indexOf('R408') >= 0))
+    if ((k347i < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k347i >= 0 && !(k347i > 0 && cl347i.indexOf('tests/exp-w347i-axisenergy.mjs') >= 0 && cl347i.indexOf('axisenergy-347i') >= 0 && cl347i.indexOf('R408') >= 0))
       bad.push('③ CHANGELOG の第347便i の行(見出しより後・器と段の名・R408)');
     if (!(/S\('axisenergy-347i', 'node tests\/exp-w347i-axisenergy\.mjs', \['tests\/out\/axisenergy-347i\.json'\]/.test(RT) && RT.indexOf('// ==== 第347便i の塊(ここから)====') > RT.indexOf('// ==== 第347便h の塊(ここまで)====') && RT.indexOf('// ==== 第347便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 axisenergy-347i(第347便h の塊の後)');
     if (GI.indexOf('!tests/out/axisenergy-347i.json') < 0) bad.push('③ .gitignore の例外');
@@ -117590,7 +117590,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
       bad.push('③ AI_SPEC §302(§300 の後・正本・SYSTEM_PROMPT・候補・R410)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k348b = cls.findIndex((l) => l.indexOf('**第348便b**') >= 0), cl348b = k348b >= 0 ? cls[k348b] : '';
-    if (k348b >= 0 && !(k348b > 0 && cl348b.indexOf('tests/exp-w348b-spinreset.mjs') >= 0 && cl348b.indexOf('spinreset-348b') >= 0 && cl348b.indexOf('R410') >= 0))
+    if ((k348b < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k348b >= 0 && !(k348b > 0 && cl348b.indexOf('tests/exp-w348b-spinreset.mjs') >= 0 && cl348b.indexOf('spinreset-348b') >= 0 && cl348b.indexOf('R410') >= 0))
       bad.push('③ CHANGELOG の第348便b の行(見出しより後・器と段の名・R410)');
     if (!(/S\('spinreset-348b', 'node tests\/exp-w348b-spinreset\.mjs', \['tests\/out\/spinreset-348b\.json'\]/.test(RT) && RT.indexOf('// ==== 第348便b の塊(ここから)====') > RT.indexOf('// ==== 第347便i の塊(ここまで)====') && RT.indexOf('// ==== 第347便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 spinreset-348b(第347便i の塊の後)');
     if (GI.indexOf('!tests/out/spinreset-348b.json') < 0) bad.push('③ .gitignore の例外');
@@ -117777,7 +117777,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
       bad.push('③ AI_SPEC §303(§300 の後・正本・SYSTEM_PROMPT・候補・R411)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k348c = cls.findIndex((l) => l.indexOf('**第348便c**') >= 0), cl348c = k348c >= 0 ? cls[k348c] : '';
-    if (k348c >= 0 && !(k348c > 0 && cl348c.indexOf('tests/exp-w348c-axisbalance.mjs') >= 0 && cl348c.indexOf('axisbalance-348c') >= 0 && cl348c.indexOf('R411') >= 0))
+    if ((k348c < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k348c >= 0 && !(k348c > 0 && cl348c.indexOf('tests/exp-w348c-axisbalance.mjs') >= 0 && cl348c.indexOf('axisbalance-348c') >= 0 && cl348c.indexOf('R411') >= 0))
       bad.push('③ CHANGELOG の第348便c の行(見出しより後・器と段の名・R411)');
     if (!(/S\('axisbalance-348c', 'node tests\/exp-w348c-axisbalance\.mjs', \['tests\/out\/axisbalance-348c\.json'\]/.test(RT) && RT.indexOf('// ==== 第348便c の塊(ここから)====') > RT.indexOf('// ==== 第347便i の塊(ここまで)====') && RT.indexOf('// ==== 第347便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 axisbalance-348c(第347便i の塊の後)');
     if (GI.indexOf('!tests/out/axisbalance-348c.json') < 0) bad.push('③ .gitignore の例外');
@@ -117967,7 +117967,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
       bad.push('③ AI_SPEC §304(§300 の後・正本・SYSTEM_PROMPT・候補・R412)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k348d = cls.findIndex((l) => l.indexOf('**第348便d**') >= 0), cl348d = k348d >= 0 ? cls[k348d] : '';
-    if (k348d >= 0 && !(k348d > 0 && cl348d.indexOf('tests/exp-w348d-diskaxis.mjs') >= 0 && cl348d.indexOf('diskaxis-348d') >= 0 && cl348d.indexOf('R412') >= 0))
+    if ((k348d < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k348d >= 0 && !(k348d > 0 && cl348d.indexOf('tests/exp-w348d-diskaxis.mjs') >= 0 && cl348d.indexOf('diskaxis-348d') >= 0 && cl348d.indexOf('R412') >= 0))
       bad.push('③ CHANGELOG の第348便d の行(見出しより後・器と段の名・R412)');
     if (!(/S\('diskaxis-348d', 'node tests\/exp-w348d-diskaxis\.mjs', \['tests\/out\/diskaxis-348d\.json'\]/.test(RT) && RT.indexOf('// ==== 第348便d の塊(ここから)====') > RT.indexOf('// ==== 第347便i の塊(ここまで)====') && RT.indexOf('// ==== 第347便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 diskaxis-348d(第347便i の塊の後)');
     if (GI.indexOf('!tests/out/diskaxis-348d.json') < 0) bad.push('③ .gitignore の例外');
@@ -118132,7 +118132,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
     // CHANGELOG の行は統合で足す(枝は木に書かない —— 共通ブリーフ)。在れば、見出しより後で、器・段・AN902・R413 を含む
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const ci = cls.findIndex((l) => l.indexOf('**第348便e**') >= 0), cl = ci >= 0 ? cls[ci] : '';
-    if (ci >= 0 && !(ci > 0 && cl.indexOf('tests/exp-w348e-moonwindow.mjs') >= 0 && cl.indexOf('moonwindow-348e') >= 0 && cl.indexOf('AN902') >= 0 && cl.indexOf('R413') >= 0)) bad.push('③ CHANGELOG の第348便e の行(見出しより後・器・段・AN902・R413)');
+    if ((ci < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || ci >= 0 && !(ci > 0 && cl.indexOf('tests/exp-w348e-moonwindow.mjs') >= 0 && cl.indexOf('moonwindow-348e') >= 0 && cl.indexOf('AN902') >= 0 && cl.indexOf('R413') >= 0)) bad.push('③ CHANGELOG の第348便e の行(見出しより後・器・段・AN902・R413)');
     if (!(/S\('moonwindow-348e', 'node tests\/exp-w348e-moonwindow\.mjs', \['tests\/out\/moonwindow-348e\.json'\]/.test(RT) && RT.indexOf('// ==== 第348便e の塊(ここから)====') > RT.indexOf('// ==== 第347便i の塊(ここまで)====') && RT.indexOf('// ==== 第347便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 moonwindow-348e(第347便i の塊の後)');
     if (GI.indexOf('!tests/out/moonwindow-348e.json') < 0) bad.push('③ .gitignore の例外');
     if (!(PM.indexOf('# ==== 第348便e の塊(ここから)====') > PM.indexOf('# ==== 第347便i の塊(ここまで)====') && PM.indexOf('# ==== 第347便i の塊(ここまで)====') >= 0 && /behavior\.moonwindow348e docs\.moonwindow348e/.test(PM))) bad.push('③ post-merge に第348便e の塊(第347便i の塊の後)');
@@ -118682,7 +118682,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §308(§307 の後・正本・SYSTEM_PROMPT・候補・R416)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k348h = cls.findIndex((l) => l.indexOf('**第348便h**') >= 0), cl348h = k348h >= 0 ? cls[k348h] : '';
-    if (k348h >= 0 && !(k348h > 0 && cl348h.indexOf('tests/exp-w348h-axisgeo3.mjs') >= 0 && cl348h.indexOf('axisgeo3-348h') >= 0 && cl348h.indexOf('R416') >= 0))
+    if ((k348h < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k348h >= 0 && !(k348h > 0 && cl348h.indexOf('tests/exp-w348h-axisgeo3.mjs') >= 0 && cl348h.indexOf('axisgeo3-348h') >= 0 && cl348h.indexOf('R416') >= 0))
       bad.push('③ CHANGELOG の第348便h の行(見出しより後・器と段の名・R416)');
     if (!(/S\('axisgeo3-348h', 'node tests\/exp-w348h-axisgeo3\.mjs', \['tests\/out\/axisgeo3-348h\.json'\]/.test(RT) && RT.indexOf('// ==== 第348便h の塊(ここから)====') > RT.indexOf('// ==== 第348便e の塊(ここまで)====') && RT.indexOf('// ==== 第348便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 axisgeo3-348h(第348便e の塊の後)');
     if (GI.indexOf('!tests/out/axisgeo3-348h.json') < 0) bad.push('③ .gitignore の例外');
@@ -118893,7 +118893,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §309(§304 の後・正本・SYSTEM_PROMPT・候補・R417)');
     const cb = CLx.search(/^## v1\.47(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k348i = cls.findIndex((l) => l.indexOf('**第348便i**') >= 0), cl348i = k348i >= 0 ? cls[k348i] : '';
-    if (k348i >= 0 && !(k348i > 0 && cl348i.indexOf('tests/exp-w348i-diskgeo3.mjs') >= 0 && cl348i.indexOf('diskgeo3-348i') >= 0 && cl348i.indexOf('R417') >= 0))
+    if ((k348i < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k348i >= 0 && !(k348i > 0 && cl348i.indexOf('tests/exp-w348i-diskgeo3.mjs') >= 0 && cl348i.indexOf('diskgeo3-348i') >= 0 && cl348i.indexOf('R417') >= 0))
       bad.push('③ CHANGELOG の第348便i の行(見出しより後・器と段の名・R417)');
     if (!(/S\('diskgeo3-348i', 'node tests\/exp-w348i-diskgeo3\.mjs', \['tests\/out\/diskgeo3-348i\.json'\]/.test(RT) && RT.indexOf('// ==== 第348便i の塊(ここから)====') > RT.indexOf('// ==== 第348便e の塊(ここまで)====') && RT.indexOf('// ==== 第348便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 diskgeo3-348i(第348便e の塊の後)');
     if (GI.indexOf('!tests/out/diskgeo3-348i.json') < 0) bad.push('③ .gitignore の例外');
@@ -119168,7 +119168,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §311(§309 の後・正本・SYSTEM_PROMPT・候補・R419)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350b = cls.findIndex((l) => l.indexOf('**第350便b**') >= 0), cl350b = k350b >= 0 ? cls[k350b] : '';
-    if (k350b >= 0 && !(k350b > 0 && cl350b.indexOf('tests/exp-w350b-sphereconv.mjs') >= 0 && cl350b.indexOf('sphereconv-350b') >= 0 && cl350b.indexOf('R419') >= 0))
+    if ((k350b < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k350b >= 0 && !(k350b > 0 && cl350b.indexOf('tests/exp-w350b-sphereconv.mjs') >= 0 && cl350b.indexOf('sphereconv-350b') >= 0 && cl350b.indexOf('R419') >= 0))
       bad.push('③ CHANGELOG の第350便b の行(見出しより後・器と段の名・R419)');
     if (!(/S\('sphereconv-350b', 'node tests\/exp-w350b-sphereconv\.mjs', \['tests\/out\/sphereconv-350b\.json'\]/.test(RT) && RT.indexOf('// ==== 第350便b の塊(ここから)====') > RT.indexOf('// ==== 第348便i の塊(ここまで)====') && RT.indexOf('// ==== 第348便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 sphereconv-350b(第348便i の塊の後)');
     if (GI.indexOf('!tests/out/sphereconv-350b.json') < 0) bad.push('③ .gitignore の例外');
@@ -119355,7 +119355,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §312(§309 の後・正本・SYSTEM_PROMPT・候補・R420)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350c = cls.findIndex((l) => l.indexOf('**第350便c**') >= 0), cl350c = k350c >= 0 ? cls[k350c] : '';
-    if (k350c >= 0 && !(k350c > 0 && cl350c.indexOf('tests/exp-w350c-gyrostep.mjs') >= 0 && cl350c.indexOf('gyrostep-350c') >= 0 && cl350c.indexOf('R420') >= 0))
+    if ((k350c < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k350c >= 0 && !(k350c > 0 && cl350c.indexOf('tests/exp-w350c-gyrostep.mjs') >= 0 && cl350c.indexOf('gyrostep-350c') >= 0 && cl350c.indexOf('R420') >= 0))
       bad.push('③ CHANGELOG の第350便c の行(見出しより後・器と段の名・R420)');
     if (!(/S\('gyrostep-350c', 'node tests\/exp-w350c-gyrostep\.mjs', \['tests\/out\/gyrostep-350c\.json'\]/.test(RT) && RT.indexOf('// ==== 第350便c の塊(ここから)====') > RT.indexOf('// ==== 第348便i の塊(ここまで)====') && RT.indexOf('// ==== 第348便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 gyrostep-350c(第348便i の塊の後)');
     if (GI.indexOf('!tests/out/gyrostep-350c.json') < 0) bad.push('③ .gitignore の例外');
@@ -119548,7 +119548,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §313(§309 の後・正本・SYSTEM_PROMPT・候補・R421)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350d = cls.findIndex((l) => l.indexOf('**第350便d**') >= 0), cl350d = k350d >= 0 ? cls[k350d] : '';
-    if (k350d >= 0 && !(k350d > 0 && cl350d.indexOf('tests/exp-w350d-axisheat.mjs') >= 0 && cl350d.indexOf('axisheat-350d') >= 0 && cl350d.indexOf('R421') >= 0))
+    if ((k350d < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k350d >= 0 && !(k350d > 0 && cl350d.indexOf('tests/exp-w350d-axisheat.mjs') >= 0 && cl350d.indexOf('axisheat-350d') >= 0 && cl350d.indexOf('R421') >= 0))
       bad.push('③ CHANGELOG の第350便d の行(見出しより後・器と段の名・R421)');
     if (!(/S\('axisheat-350d', 'node tests\/exp-w350d-axisheat\.mjs', \['tests\/out\/axisheat-350d\.json'\]/.test(RT) && RT.indexOf('// ==== 第350便d の塊(ここから)====') > RT.indexOf('// ==== 第348便i の塊(ここまで)====') && RT.indexOf('// ==== 第348便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 axisheat-350d(第348便i の塊の後)');
     if (GI.indexOf('!tests/out/axisheat-350d.json') < 0) bad.push('③ .gitignore の例外');
@@ -119742,9 +119742,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const a0 = AS.indexOf('\n## 314. 第350便e'), ai = secUntilNext329c(AS, a0, '\n## ');
     if (!(a0 >= 0 && AS.indexOf('\n## 309. 第348便i') >= 0 && AS.indexOf('\n## 309. 第348便i') < a0 && ai.indexOf('tests/out/bgaxial-350e.json') >= 0 && ai.indexOf('SYSTEM_PROMPT には載せない') >= 0 && ai.indexOf('候補') >= 0 && ai.indexOf('R422') >= 0))
       bad.push('③ AI_SPEC §314(§309 の後・正本・SYSTEM_PROMPT・候補・R422)');
-    const cb = CLx.search(/^## v1\.4\d(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350e = cls.findIndex((l) => l.indexOf('**第350便e**') >= 0), cl350e = k350e >= 0 ? cls[k350e] : '';
-    if (k350e >= 0 && !(k350e > 0 && cl350e.indexOf('tests/exp-w350e-bgaxial.mjs') >= 0 && cl350e.indexOf('bgaxial-350e') >= 0 && cl350e.indexOf('R422') >= 0))
+    if ((k350e < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k350e >= 0 && !(k350e > 0 && cl350e.indexOf('tests/exp-w350e-bgaxial.mjs') >= 0 && cl350e.indexOf('bgaxial-350e') >= 0 && cl350e.indexOf('R422') >= 0))
       bad.push('③ CHANGELOG の第350便e の行(見出しより後・器と段の名・R422)');
     if (!(/S\('bgaxial-350e', 'node tests\/exp-w350e-bgaxial\.mjs', \['tests\/out\/bgaxial-350e\.json'\]/.test(RT) && RT.indexOf('// ==== 第350便e の塊(ここから)====') > RT.indexOf('// ==== 第348便i の塊(ここまで)====') && RT.indexOf('// ==== 第348便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 bgaxial-350e(第348便i の塊の後)');
     if (GI.indexOf('!tests/out/bgaxial-350e.json') < 0) bad.push('③ .gitignore の例外');
@@ -119934,7 +119934,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §315(§309 の後・正本・SYSTEM_PROMPT・候補・R423)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350f = cls.findIndex((l) => l.indexOf('**第350便f**') >= 0), cl350f = k350f >= 0 ? cls[k350f] : '';
-    if (k350f >= 0 && !(k350f > 0 && cl350f.indexOf('tests/exp-w350f-structfit.mjs') >= 0 && cl350f.indexOf('structfit-350f') >= 0 && cl350f.indexOf('R423') >= 0))
+    if ((k350f < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k350f >= 0 && !(k350f > 0 && cl350f.indexOf('tests/exp-w350f-structfit.mjs') >= 0 && cl350f.indexOf('structfit-350f') >= 0 && cl350f.indexOf('R423') >= 0))
       bad.push('③ CHANGELOG の第350便f の行(見出しより後・器と段の名・R423)');
     if (!(/S\('structfit-350f', 'node tests\/exp-w350f-structfit\.mjs', \['tests\/out\/structfit-350f\.json'\]/.test(RT) && RT.indexOf('// ==== 第350便f の塊(ここから)====') > RT.indexOf('// ==== 第348便i の塊(ここまで)====') && RT.indexOf('// ==== 第348便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 structfit-350f(第348便i の塊の後)');
     if (GI.indexOf('!tests/out/structfit-350f.json') < 0) bad.push('③ .gitignore の例外');
@@ -120117,9 +120117,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const a0 = AS.indexOf('\n## 316. 第350便g'), ai = secUntilNext329c(AS, a0, '\n## ');
     if (!(a0 >= 0 && AS.indexOf('\n## 309. 第348便i') >= 0 && AS.indexOf('\n## 309. 第348便i') < a0 && ai.indexOf('tests/out/diskcheck-350g.json') >= 0 && ai.indexOf('SYSTEM_PROMPT には載せない') >= 0 && ai.indexOf('候補') >= 0 && ai.indexOf('R424') >= 0))
       bad.push('③ AI_SPEC §316(§309 の後・正本・SYSTEM_PROMPT・候補・R424)');
-    const cb = CLx.search(/^## v1\.4\d(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k350g = cls.findIndex((l) => l.indexOf('**第350便g**') >= 0), cl350g = k350g >= 0 ? cls[k350g] : '';
-    if (k350g >= 0 && !(k350g > 0 && cl350g.indexOf('tests/exp-w350g-diskcheck.mjs') >= 0 && cl350g.indexOf('diskcheck-350g') >= 0 && cl350g.indexOf('R424') >= 0))
+    if ((k350g < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k350g >= 0 && !(k350g > 0 && cl350g.indexOf('tests/exp-w350g-diskcheck.mjs') >= 0 && cl350g.indexOf('diskcheck-350g') >= 0 && cl350g.indexOf('R424') >= 0))
       bad.push('③ CHANGELOG の第350便g の行(見出しより後・器と段の名・R424)');
     if (!(/S\('diskcheck-350g', 'node tests\/exp-w350g-diskcheck\.mjs', \['tests\/out\/diskcheck-350g\.json'\]/.test(RT) && RT.indexOf('// ==== 第350便g の塊(ここから)====') > RT.indexOf('// ==== 第348便i の塊(ここまで)====') && RT.indexOf('// ==== 第348便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 diskcheck-350g(第348便i の塊の後)');
     if (GI.indexOf('!tests/out/diskcheck-350g.json') < 0) bad.push('③ .gitignore の例外');
@@ -120873,7 +120873,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §320(§318 の後・正本・SYSTEM_PROMPT・候補・R428)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351b = cls.findIndex((l) => l.indexOf('**第351便b**') >= 0), cl351b = k351b >= 0 ? cls[k351b] : '';
-    if (k351b >= 0 && !(k351b > 0 && cl351b.indexOf('tests/exp-w351b-c2main.mjs') >= 0 && cl351b.indexOf('c2main-351b') >= 0 && cl351b.indexOf('R428') >= 0))
+    if ((k351b < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351b >= 0 && !(k351b > 0 && cl351b.indexOf('tests/exp-w351b-c2main.mjs') >= 0 && cl351b.indexOf('c2main-351b') >= 0 && cl351b.indexOf('R428') >= 0))
       bad.push('③ CHANGELOG の第351便b の行(見出しより後・器と段の名・R428)');
     if (!(/S\('c2main-351b', 'node tests\/exp-w351b-c2main\.mjs', \['tests\/out\/c2main-351b\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便b の塊(ここから)====') > RT.indexOf('// ==== 第350便g の塊(ここまで)====') && RT.indexOf('// ==== 第350便g の塊(ここまで)====') >= 0)) bad.push('③ 段の行 c2main-351b(第350便g の塊の後)');
     if (!(GI.indexOf('!tests/out/c2main-351b.json') >= 0 && GI.indexOf('# ==== 第351便b の塊(ここから)====') > GI.indexOf('# ==== 第350便g の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第350便g の塊の後)');
@@ -121061,7 +121061,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §321(§318 の後・正本・SYSTEM_PROMPT・候補・R429)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351c = cls.findIndex((l) => l.indexOf('**第351便c**') >= 0), cl351c = k351c >= 0 ? cls[k351c] : '';
-    if (k351c >= 0 && !(k351c > 0 && cl351c.indexOf('tests/exp-w351c-srcparts.mjs') >= 0 && cl351c.indexOf('srcparts-351c') >= 0 && cl351c.indexOf('R429') >= 0))
+    if ((k351c < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351c >= 0 && !(k351c > 0 && cl351c.indexOf('tests/exp-w351c-srcparts.mjs') >= 0 && cl351c.indexOf('srcparts-351c') >= 0 && cl351c.indexOf('R429') >= 0))
       bad.push('③ CHANGELOG の第351便c の行(見出しより後・器と段の名・R429)');
     if (!(/S\('srcparts-351c', 'node tests\/exp-w351c-srcparts\.mjs', \['tests\/out\/srcparts-351c\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便c の塊(ここから)====') > RT.indexOf('// ==== 第350便g の塊(ここまで)====') && RT.indexOf('// ==== 第350便g の塊(ここまで)====') >= 0)) bad.push('③ 段の行 srcparts-351c(第350便g の塊の後)');
     if (GI.indexOf('!tests/out/srcparts-351c.json') < 0) bad.push('③ .gitignore の例外');
@@ -121243,7 +121243,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §322(§318 の後・正本・SYSTEM_PROMPT・候補・R430)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351d = cls.findIndex((l) => l.indexOf('**第351便d**') >= 0), cl351d = k351d >= 0 ? cls[k351d] : '';
-    if (k351d >= 0 && !(k351d > 0 && cl351d.indexOf('tests/exp-w351d-r3step.mjs') >= 0 && cl351d.indexOf('r3step-351d') >= 0 && cl351d.indexOf('R430') >= 0))
+    if ((k351d < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351d >= 0 && !(k351d > 0 && cl351d.indexOf('tests/exp-w351d-r3step.mjs') >= 0 && cl351d.indexOf('r3step-351d') >= 0 && cl351d.indexOf('R430') >= 0))
       bad.push('③ CHANGELOG の第351便d の行(見出しより後・器と段の名・R430)');
     if (!(/S\('r3step-351d', 'node tests\/exp-w351d-r3step\.mjs', \['tests\/out\/r3step-351d\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便d の塊(ここから)====') > RT.indexOf('// ==== 第350便g の塊(ここまで)====') && RT.indexOf('// ==== 第350便g の塊(ここまで)====') >= 0)) bad.push('③ 段の行 r3step-351d(第350便g の塊の後)');
     if (GI.indexOf('!tests/out/r3step-351d.json') < 0) bad.push('③ .gitignore の例外');
@@ -121438,7 +121438,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §323(§322 の後・正本・SYSTEM_PROMPT・候補・R431)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351e = cls.findIndex((l) => l.indexOf('**第351便e**') >= 0), cl351e = k351e >= 0 ? cls[k351e] : '';
-    if (k351e >= 0 && !(k351e > 0 && cl351e.indexOf('tests/exp-w351e-bgbalance.mjs') >= 0 && cl351e.indexOf('bgbalance-351e') >= 0 && cl351e.indexOf('R431') >= 0))
+    if ((k351e < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351e >= 0 && !(k351e > 0 && cl351e.indexOf('tests/exp-w351e-bgbalance.mjs') >= 0 && cl351e.indexOf('bgbalance-351e') >= 0 && cl351e.indexOf('R431') >= 0))
       bad.push('③ CHANGELOG の第351便e の行(見出しより後・器と段の名・R431)');
     if (!(/S\('bgbalance-351e', 'node tests\/exp-w351e-bgbalance\.mjs', \['tests\/out\/bgbalance-351e\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便e の塊(ここから)====') > RT.indexOf('// ==== 第351便d の塊(ここまで)====') && RT.indexOf('// ==== 第351便d の塊(ここまで)====') >= 0)) bad.push('③ 段の行 bgbalance-351e(第351便d の塊の後)');
     if (!(GI.indexOf('!tests/out/bgbalance-351e.json') >= 0 && GI.indexOf('# ==== 第351便e の塊(ここから)====') > GI.indexOf('# ==== 第351便d の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便d の塊の後)');
@@ -121626,7 +121626,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §324(§322 の後・正本・SYSTEM_PROMPT・候補・R432)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351f = cls.findIndex((l) => l.indexOf('**第351便f**') >= 0), cl351f = k351f >= 0 ? cls[k351f] : '';
-    if (k351f >= 0 && !(k351f > 0 && cl351f.indexOf('tests/exp-w351f-satlock.mjs') >= 0 && cl351f.indexOf('satlock-351f') >= 0 && cl351f.indexOf('R432') >= 0))
+    if ((k351f < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351f >= 0 && !(k351f > 0 && cl351f.indexOf('tests/exp-w351f-satlock.mjs') >= 0 && cl351f.indexOf('satlock-351f') >= 0 && cl351f.indexOf('R432') >= 0))
       bad.push('③ CHANGELOG の第351便f の行(見出しより後・器と段の名・R432)');
     if (!(/S\('satlock-351f', 'node tests\/exp-w351f-satlock\.mjs', \['tests\/out\/satlock-351f\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便f の塊(ここから)====') > RT.indexOf('// ==== 第351便d の塊(ここまで)====') && RT.indexOf('// ==== 第351便d の塊(ここまで)====') >= 0)) bad.push('③ 段の行 satlock-351f(第351便d の塊の後)');
     if (GI.indexOf('!tests/out/satlock-351f.json') < 0) bad.push('③ .gitignore の例外');
@@ -121808,7 +121808,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §325(§322 の後・§326 の前・正本・SYSTEM_PROMPT・候補・R433)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351g = cls.findIndex((l) => l.indexOf('**第351便g**') >= 0), cl351g = k351g >= 0 ? cls[k351g] : '';
-    if (k351g >= 0 && !(k351g > 0 && cl351g.indexOf('tests/exp-w351g-r3energy.mjs') >= 0 && cl351g.indexOf('r3energy-351g') >= 0 && cl351g.indexOf('R433') >= 0))
+    if ((k351g < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351g >= 0 && !(k351g > 0 && cl351g.indexOf('tests/exp-w351g-r3energy.mjs') >= 0 && cl351g.indexOf('r3energy-351g') >= 0 && cl351g.indexOf('R433') >= 0))
       bad.push('③ CHANGELOG の第351便g の行(見出しより後・器と段の名・R433)');
     if (!(/S\('r3energy-351g', 'node tests\/exp-w351g-r3energy\.mjs', \['tests\/out\/r3energy-351g\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便g の塊(ここから)====') > RT.indexOf('// ==== 第351便d の塊(ここまで)====') && RT.indexOf('// ==== 第351便d の塊(ここまで)====') >= 0)) bad.push('③ 段の行 r3energy-351g(第351便d の塊の後)');
     if (GI.indexOf('!tests/out/r3energy-351g.json') < 0) bad.push('③ .gitignore の例外');
@@ -122349,7 +122349,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §328(§327 の後・正本・SYSTEM_PROMPT・候補・R436)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351j = cls.findIndex((l) => l.indexOf('**第351便j**') >= 0), cl351j = k351j >= 0 ? cls[k351j] : '';
-    if (k351j >= 0 && !(k351j > 0 && cl351j.indexOf('tests/exp-w351j-ringstep.mjs') >= 0 && cl351j.indexOf('ringstep-351j') >= 0 && cl351j.indexOf('R436') >= 0))
+    if ((k351j < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351j >= 0 && !(k351j > 0 && cl351j.indexOf('tests/exp-w351j-ringstep.mjs') >= 0 && cl351j.indexOf('ringstep-351j') >= 0 && cl351j.indexOf('R436') >= 0))
       bad.push('③ CHANGELOG の第351便j の行(見出しより後・器と段の名・R436)');
     if (!(/S\('ringstep-351j', 'node tests\/exp-w351j-ringstep\.mjs', \['tests\/out\/ringstep-351j\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便j の塊(ここから)====') > RT.indexOf('// ==== 第351便d の塊(ここまで)====') && RT.indexOf('// ==== 第351便d の塊(ここまで)====') >= 0)) bad.push('③ 段の行 ringstep-351j(第351便d の塊の後)');
     if (!(GI.indexOf('!tests/out/ringstep-351j.json') >= 0 && GI.indexOf('# ==== 第351便j の塊(ここから)====') > GI.indexOf('# ==== 第351便d の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便d の塊の後)');
@@ -122543,7 +122543,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §329(§327 の後・正本・SYSTEM_PROMPT・候補・R437)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k351k = cls.findIndex((l) => l.indexOf('**第351便k**') >= 0), cl351k = k351k >= 0 ? cls[k351k] : '';
-    if (k351k >= 0 && !(k351k > 0 && cl351k.indexOf('tests/exp-w351k-knobrank.mjs') >= 0 && cl351k.indexOf('knobrank-351k') >= 0 && cl351k.indexOf('R437') >= 0))
+    if ((k351k < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k351k >= 0 && !(k351k > 0 && cl351k.indexOf('tests/exp-w351k-knobrank.mjs') >= 0 && cl351k.indexOf('knobrank-351k') >= 0 && cl351k.indexOf('R437') >= 0))
       bad.push('③ CHANGELOG の第351便k の行(見出しより後・器と段の名・R437)');
     if (!(/S\('knobrank-351k', 'node tests\/exp-w351k-knobrank\.mjs', \['tests\/out\/knobrank-351k\.json'\]/.test(RT) && RT.indexOf('// ==== 第351便k の塊(ここから)====') > RT.indexOf('// ==== 第351便d の塊(ここまで)====') && RT.indexOf('// ==== 第351便d の塊(ここまで)====') >= 0)) bad.push('③ 段の行 knobrank-351k(第351便d の塊の後)');
     if (!(GI.indexOf('!tests/out/knobrank-351k.json') >= 0 && GI.indexOf('# ==== 第351便k の塊(ここから)====') > GI.indexOf('# ==== 第351便d の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便d の塊の後)');
@@ -122881,7 +122881,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §339(§336 の後・正本・SYSTEM_PROMPT・候補・R447)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352j = cls.findIndex((l) => l.indexOf('**第352便j**') >= 0), cl352j = k352j >= 0 ? cls[k352j] : '';
-    if (k352j >= 0 && !(k352j > 0 && cl352j.indexOf('tests/exp-w352j-maintable.mjs') >= 0 && cl352j.indexOf('maintable-352j') >= 0 && cl352j.indexOf('R447') >= 0))
+    if ((k352j < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352j >= 0 && !(k352j > 0 && cl352j.indexOf('tests/exp-w352j-maintable.mjs') >= 0 && cl352j.indexOf('maintable-352j') >= 0 && cl352j.indexOf('R447') >= 0))
       bad.push('③ CHANGELOG の第352便j の行(見出しより後・器と段の名・R447)');
     if (!(/S\('maintable-352j', 'node tests\/exp-w352j-maintable\.mjs', \['tests\/out\/maintable-352j\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便j の塊(ここから)====') > RT.indexOf('// ==== 第352便f の塊(ここまで)====') && RT.indexOf('// ==== 第352便f の塊(ここまで)====') >= 0)) bad.push('③ 段の行 maintable-352j(第352便f の塊の後)');
     if (!(GI.indexOf('!tests/out/maintable-352j.json') >= 0 && GI.indexOf('# ==== 第352便j の塊(ここから)====') > GI.indexOf('# ==== 第352便f の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便f の塊の後)');
@@ -123069,7 +123069,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §341(§336 の後・正本・SYSTEM_PROMPT・候補・R449)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352l = cls.findIndex((l) => l.indexOf('**第352便l**') >= 0), cl352l = k352l >= 0 ? cls[k352l] : '';
-    if (k352l >= 0 && !(k352l > 0 && cl352l.indexOf('tests/exp-w352l-suntilt.mjs') >= 0 && cl352l.indexOf('suntilt-352l') >= 0 && cl352l.indexOf('R449') >= 0))
+    if ((k352l < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352l >= 0 && !(k352l > 0 && cl352l.indexOf('tests/exp-w352l-suntilt.mjs') >= 0 && cl352l.indexOf('suntilt-352l') >= 0 && cl352l.indexOf('R449') >= 0))
       bad.push('③ CHANGELOG の第352便l の行(見出しより後・器と段の名・R449)');
     if (!(/S\('suntilt-352l', 'node tests\/exp-w352l-suntilt\.mjs', \['tests\/out\/suntilt-352l\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便l の塊(ここから)====') > RT.indexOf('// ==== 第352便f の塊(ここまで)====') && RT.indexOf('// ==== 第352便f の塊(ここまで)====') >= 0)) bad.push('③ 段の行 suntilt-352l(第352便f の塊の後)');
     if (!(GI.indexOf('!tests/out/suntilt-352l.json') >= 0 && GI.indexOf('# ==== 第352便l の塊(ここから)====') > GI.indexOf('# ==== 第352便f の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便f の塊の後)');
@@ -123260,7 +123260,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §343(§342 の後・正本・SYSTEM_PROMPT・候補・R451)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352n = cls.findIndex((l) => l.indexOf('**第352便n**') >= 0), cl352n = k352n >= 0 ? cls[k352n] : '';
-    if (k352n >= 0 && !(k352n > 0 && cl352n.indexOf('tests/exp-w352n-venuslong.mjs') >= 0 && cl352n.indexOf('venuslong-352n') >= 0 && cl352n.indexOf('R451') >= 0))
+    if ((k352n < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352n >= 0 && !(k352n > 0 && cl352n.indexOf('tests/exp-w352n-venuslong.mjs') >= 0 && cl352n.indexOf('venuslong-352n') >= 0 && cl352n.indexOf('R451') >= 0))
       bad.push('③ CHANGELOG の第352便n の行(見出しより後・器と段の名・R451)');
     if (!(/S\('venuslong-352n', 'node tests\/exp-w352n-venuslong\.mjs', \['tests\/out\/venuslong-352n\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便n の塊(ここから)====') > RT.indexOf('// ==== 第352便l の塊(ここまで)====') && RT.indexOf('// ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ 段の行 venuslong-352n(第352便l の塊の後)');
     if (!(GI.indexOf('!tests/out/venuslong-352n.json') >= 0 && GI.indexOf('# ==== 第352便n の塊(ここから)====') > GI.indexOf('# ==== 第352便l の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便l の塊の後)');
@@ -123457,7 +123457,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §344(§342 の後・正本・SYSTEM_PROMPT・候補・R452)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352o = cls.findIndex((l) => l.indexOf('**第352便o**') >= 0), cl352o = k352o >= 0 ? cls[k352o] : '';
-    if (k352o >= 0 && !(k352o > 0 && cl352o.indexOf('tests/exp-w352o-obsradius.mjs') >= 0 && cl352o.indexOf('obsradius-352o') >= 0 && cl352o.indexOf('R452') >= 0))
+    if ((k352o < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352o >= 0 && !(k352o > 0 && cl352o.indexOf('tests/exp-w352o-obsradius.mjs') >= 0 && cl352o.indexOf('obsradius-352o') >= 0 && cl352o.indexOf('R452') >= 0))
       bad.push('③ CHANGELOG の第352便o の行(見出しより後・器と段の名・R452)');
     if (!(/S\('obsradius-352o', 'node tests\/exp-w352o-obsradius\.mjs', \['tests\/out\/obsradius-352o\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便o の塊(ここから)====') > RT.indexOf('// ==== 第352便l の塊(ここまで)====') && RT.indexOf('// ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ 段の行 obsradius-352o(第352便l の塊の後)');
     if (!(GI.indexOf('!tests/out/obsradius-352o.json') >= 0 && GI.indexOf('# ==== 第352便o の塊(ここから)====') > GI.indexOf('# ==== 第352便l の塊(ここまで)====') && GI.indexOf('# ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第352便l の塊の後)');
@@ -123658,7 +123658,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §345(§342 の後・正本・SYSTEM_PROMPT・候補・R453)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352p = cls.findIndex((l) => l.indexOf('**第352便p**') >= 0), cl352p = k352p >= 0 ? cls[k352p] : '';
-    if (k352p >= 0 && !(k352p > 0 && cl352p.indexOf('tests/exp-w352p-coprec.mjs') >= 0 && cl352p.indexOf('coprec-352p') >= 0 && cl352p.indexOf('R453') >= 0))
+    if ((k352p < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352p >= 0 && !(k352p > 0 && cl352p.indexOf('tests/exp-w352p-coprec.mjs') >= 0 && cl352p.indexOf('coprec-352p') >= 0 && cl352p.indexOf('R453') >= 0))
       bad.push('③ CHANGELOG の第352便p の行(見出しより後・器と段の名・R453)');
     if (!(/S\('coprec-352p', 'node tests\/exp-w352p-coprec\.mjs', \['tests\/out\/coprec-352p\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便p の塊(ここから)====') > RT.indexOf('// ==== 第352便l の塊(ここまで)====') && RT.indexOf('// ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ 段の行 coprec-352p(第352便l の塊の後)');
     if (!(GI.indexOf('!tests/out/coprec-352p.json') >= 0 && GI.indexOf('# ==== 第352便p の塊(ここから)====') > GI.indexOf('# ==== 第352便l の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便l の塊の後)');
@@ -123865,7 +123865,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §346(§342 の後・正本・SYSTEM_PROMPT・候補・R454)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352q = cls.findIndex((l) => l.indexOf('**第352便q**') >= 0), cl352q = k352q >= 0 ? cls[k352q] : '';
-    if (k352q >= 0 && !(k352q > 0 && cl352q.indexOf('tests/exp-w352q-response.mjs') >= 0 && cl352q.indexOf('response-352q') >= 0 && cl352q.indexOf('R454') >= 0))
+    if ((k352q < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352q >= 0 && !(k352q > 0 && cl352q.indexOf('tests/exp-w352q-response.mjs') >= 0 && cl352q.indexOf('response-352q') >= 0 && cl352q.indexOf('R454') >= 0))
       bad.push('③ CHANGELOG の第352便q の行(見出しより後・器と段の名・R454)');
     if (!(/S\('response-352q', 'node tests\/exp-w352q-response\.mjs', \['tests\/out\/response-352q\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便q の塊(ここから)====') > RT.indexOf('// ==== 第352便l の塊(ここまで)====') && RT.indexOf('// ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ 段の行 response-352q(第352便l の塊の後)');
     if (!(GI.indexOf('!tests/out/response-352q.json') >= 0 && GI.indexOf('# ==== 第352便q の塊(ここから)====') > GI.indexOf('# ==== 第352便l の塊(ここまで)====') && GI.indexOf('# ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第352便l の塊の後)');
@@ -124067,7 +124067,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §347(§342 の後・正本・SYSTEM_PROMPT・候補・R455)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352r = cls.findIndex((l) => l.indexOf('**第352便r**') >= 0), cl352r = k352r >= 0 ? cls[k352r] : '';
-    if (k352r >= 0 && !(k352r > 0 && cl352r.indexOf('tests/exp-w352r-twobg.mjs') >= 0 && cl352r.indexOf('twobg-352r') >= 0 && cl352r.indexOf('R455') >= 0))
+    if ((k352r < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352r >= 0 && !(k352r > 0 && cl352r.indexOf('tests/exp-w352r-twobg.mjs') >= 0 && cl352r.indexOf('twobg-352r') >= 0 && cl352r.indexOf('R455') >= 0))
       bad.push('③ CHANGELOG の第352便r の行(見出しより後・器と段の名・R455)');
     if (!(/S\('twobg-352r', 'node tests\/exp-w352r-twobg\.mjs', \['tests\/out\/twobg-352r\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便r の塊(ここから)====') > RT.indexOf('// ==== 第352便l の塊(ここまで)====') && RT.indexOf('// ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ 段の行 twobg-352r(第352便l の塊の後)');
     if (!(GI.indexOf('!tests/out/twobg-352r.json') >= 0 && GI.indexOf('# ==== 第352便r の塊(ここから)====') > GI.indexOf('# ==== 第352便l の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便l の塊の後)');
@@ -124261,7 +124261,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §348(§342 の後・正本・SYSTEM_PROMPT・候補・R456)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352s = cls.findIndex((l) => l.indexOf('**第352便s**') >= 0), cl352s = k352s >= 0 ? cls[k352s] : '';
-    if (k352s >= 0 && !(k352s > 0 && cl352s.indexOf('tests/exp-w352s-satring.mjs') >= 0 && cl352s.indexOf('satring-352s') >= 0 && cl352s.indexOf('R456') >= 0))
+    if ((k352s < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352s >= 0 && !(k352s > 0 && cl352s.indexOf('tests/exp-w352s-satring.mjs') >= 0 && cl352s.indexOf('satring-352s') >= 0 && cl352s.indexOf('R456') >= 0))
       bad.push('③ CHANGELOG の第352便s の行(見出しより後・器と段の名・R456)');
     if (!(/S\('satring-352s', 'node tests\/exp-w352s-satring\.mjs', \['tests\/out\/satring-352s\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便s の塊(ここから)====') > RT.indexOf('// ==== 第352便l の塊(ここまで)====') && RT.indexOf('// ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ 段の行 satring-352s(第352便l の塊の後)');
     if (!(GI.indexOf('!tests/out/satring-352s.json') >= 0 && GI.indexOf('# ==== 第352便s の塊(ここから)====') > GI.indexOf('# ==== 第352便l の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便l の塊の後)');
@@ -124454,7 +124454,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §349(§342 の後・正本・SYSTEM_PROMPT・R457)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352t = cls.findIndex((l) => l.indexOf('**第352便t**') >= 0), cl352t = k352t >= 0 ? cls[k352t] : '';
-    if (k352t >= 0 && !(k352t > 0 && cl352t.indexOf('tests/exp-w352t-paper1prep.mjs') >= 0 && cl352t.indexOf('paper1prep-352t') >= 0 && cl352t.indexOf('R457') >= 0))
+    if ((k352t < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352t >= 0 && !(k352t > 0 && cl352t.indexOf('tests/exp-w352t-paper1prep.mjs') >= 0 && cl352t.indexOf('paper1prep-352t') >= 0 && cl352t.indexOf('R457') >= 0))
       bad.push('③ CHANGELOG の第352便t の行(見出しより後・器と段の名・R457)');
     if (!(/S\('paper1prep-352t', 'node tests\/exp-w352t-paper1prep\.mjs', \['tests\/out\/paper1prep-352t\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便t の塊(ここから)====') > RT.indexOf('// ==== 第352便l の塊(ここまで)====') && RT.indexOf('// ==== 第352便l の塊(ここまで)====') >= 0)) bad.push('③ 段の行 paper1prep-352t(第352便l の塊の後)');
     if (!(GI.indexOf('!tests/out/paper1prep-352t.json') >= 0 && GI.indexOf('# ==== 第352便t の塊(ここから)====') > GI.indexOf('# ==== 第352便l の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便l の塊の後)');
@@ -124637,7 +124637,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §350(§348 の後・正本・SYSTEM_PROMPT・候補・R458)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352u = cls.findIndex((l) => l.indexOf('**第352便u**') >= 0), cl352u = k352u >= 0 ? cls[k352u] : '';
-    if (k352u >= 0 && !(k352u > 0 && cl352u.indexOf('tests/exp-w352u-tidaldrag.mjs') >= 0 && cl352u.indexOf('tidaldrag-352u') >= 0 && cl352u.indexOf('R458') >= 0))
+    if ((k352u < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352u >= 0 && !(k352u > 0 && cl352u.indexOf('tests/exp-w352u-tidaldrag.mjs') >= 0 && cl352u.indexOf('tidaldrag-352u') >= 0 && cl352u.indexOf('R458') >= 0))
       bad.push('③ CHANGELOG の第352便u の行(見出しより後・器と段の名・R458)');
     if (!(/S\('tidaldrag-352u', 'node tests\/exp-w352u-tidaldrag\.mjs', \['tests\/out\/tidaldrag-352u\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便u の塊(ここから)====') > RT.indexOf('// ==== 第352便s の塊(ここまで)====') && RT.indexOf('// ==== 第352便s の塊(ここまで)====') >= 0)) bad.push('③ 段の行 tidaldrag-352u(第352便s の塊の後)');
     if (!(GI.indexOf('!tests/out/tidaldrag-352u.json') >= 0 && GI.indexOf('# ==== 第352便u の塊(ここから)====') > GI.indexOf('# ==== 第352便s の塊(ここまで)====') && GI.indexOf('# ==== 第352便s の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第352便s の塊の後)');
@@ -124832,7 +124832,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §351(§348 の後・正本・SYSTEM_PROMPT・候補・R459)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352v = cls.findIndex((l) => l.indexOf('**第352便v**') >= 0), cl352v = k352v >= 0 ? cls[k352v] : '';
-    if (k352v >= 0 && !(k352v > 0 && cl352v.indexOf('tests/exp-w352v-cancelmap.mjs') >= 0 && cl352v.indexOf('cancelmap-352v') >= 0 && cl352v.indexOf('R459') >= 0))
+    if ((k352v < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352v >= 0 && !(k352v > 0 && cl352v.indexOf('tests/exp-w352v-cancelmap.mjs') >= 0 && cl352v.indexOf('cancelmap-352v') >= 0 && cl352v.indexOf('R459') >= 0))
       bad.push('③ CHANGELOG の第352便v の行(見出しより後・器と段の名・R459)');
     if (!(/S\('cancelmap-352v', 'node tests\/exp-w352v-cancelmap\.mjs', \['tests\/out\/cancelmap-352v\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便v の塊(ここから)====') > RT.indexOf('// ==== 第352便s の塊(ここまで)====') && RT.indexOf('// ==== 第352便s の塊(ここまで)====') >= 0)) bad.push('③ 段の行 cancelmap-352v(第352便s の塊の後)');
     if (!(GI.indexOf('!tests/out/cancelmap-352v.json') >= 0 && GI.indexOf('# ==== 第352便v の塊(ここから)====') > GI.indexOf('# ==== 第352便s の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便s の塊の後)');
@@ -125019,7 +125019,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §352(§348 の後・正本・SYSTEM_PROMPT・候補・R460)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352w = cls.findIndex((l) => l.indexOf('**第352便w**') >= 0), cl352w = k352w >= 0 ? cls[k352w] : '';
-    if (k352w >= 0 && !(k352w > 0 && cl352w.indexOf('tests/exp-w352w-keepcone.mjs') >= 0 && cl352w.indexOf('keepcone-352w') >= 0 && cl352w.indexOf('R460') >= 0))
+    if ((k352w < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352w >= 0 && !(k352w > 0 && cl352w.indexOf('tests/exp-w352w-keepcone.mjs') >= 0 && cl352w.indexOf('keepcone-352w') >= 0 && cl352w.indexOf('R460') >= 0))
       bad.push('③ CHANGELOG の第352便w の行(見出しより後・器と段の名・R460)');
     if (!(/S\('keepcone-352w', 'node tests\/exp-w352w-keepcone\.mjs', \['tests\/out\/keepcone-352w\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便w の塊(ここから)====') > RT.indexOf('// ==== 第352便s の塊(ここまで)====') && RT.indexOf('// ==== 第352便s の塊(ここまで)====') >= 0)) bad.push('③ 段の行 keepcone-352w(第352便s の塊の後)');
     if (!(GI.indexOf('!tests/out/keepcone-352w.json') >= 0 && GI.indexOf('# ==== 第352便w の塊(ここから)====') > GI.indexOf('# ==== 第352便s の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便s の塊の後)');
@@ -125211,7 +125211,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §353(§348 の後・正本・SYSTEM_PROMPT・候補・R461)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352x = cls.findIndex((l) => l.indexOf('**第352便x**') >= 0), cl352x = k352x >= 0 ? cls[k352x] : '';
-    if (k352x >= 0 && !(k352x > 0 && cl352x.indexOf('tests/exp-w352x-sunorigin.mjs') >= 0 && cl352x.indexOf('sunorigin-352x') >= 0 && cl352x.indexOf('R461') >= 0))
+    if ((k352x < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352x >= 0 && !(k352x > 0 && cl352x.indexOf('tests/exp-w352x-sunorigin.mjs') >= 0 && cl352x.indexOf('sunorigin-352x') >= 0 && cl352x.indexOf('R461') >= 0))
       bad.push('③ CHANGELOG の第352便x の行(見出しより後・器と段の名・R461)');
     if (!(/S\('sunorigin-352x', 'node tests\/exp-w352x-sunorigin\.mjs', \['tests\/out\/sunorigin-352x\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便x の塊(ここから)====') > RT.indexOf('// ==== 第352便s の塊(ここまで)====') && RT.indexOf('// ==== 第352便s の塊(ここまで)====') >= 0)) bad.push('③ 段の行 sunorigin-352x(第352便s の塊の後)');
     if (!(GI.indexOf('!tests/out/sunorigin-352x.json') >= 0 && GI.indexOf('# ==== 第352便x の塊(ここから)====') > GI.indexOf('# ==== 第352便s の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便s の塊の後)');
@@ -125656,7 +125656,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §361(§356 の後・正本・SYSTEM_PROMPT・候補・R469)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便e**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353e-focus098.mjs') >= 0 && clz.indexOf('focus098-353e') >= 0 && clz.indexOf('R469') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353e-focus098.mjs') >= 0 && clz.indexOf('focus098-353e') >= 0 && clz.indexOf('R469') >= 0))
       bad.push('③ CHANGELOG の第353便e の行(見出しより後・器と段の名・R469)');
     if (!(/S\('focus098-353e', 'node tests\/exp-w353e-focus098\.mjs', \['tests\/out\/focus098-353e\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便e の塊(ここから)====') > RT.indexOf('// ==== 第352便za の塊(ここまで)====') && RT.indexOf('// ==== 第352便za の塊(ここまで)====') >= 0)) bad.push('③ 段の行 focus098-353e(第352便za の塊の後)');
     if (!(GI.indexOf('!tests/out/focus098-353e.json') >= 0 && GI.indexOf('# ==== 第353便e の塊(ここから)====') > GI.indexOf('# ==== 第352便za の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便za の塊の後)');
@@ -126144,7 +126144,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §359(§356 の後・正本・SYSTEM_PROMPT・候補・R467)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便c**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353c-recvradius.mjs') >= 0 && clz.indexOf('recvradius-353c') >= 0 && clz.indexOf('R467') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353c-recvradius.mjs') >= 0 && clz.indexOf('recvradius-353c') >= 0 && clz.indexOf('R467') >= 0))
       bad.push('③ CHANGELOG の第353便c の行(見出しより後・器と段の名・R467)');
     if (!(/S\('recvradius-353c', 'node tests\/exp-w353c-recvradius\.mjs', \['tests\/out\/recvradius-353c\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便c の塊(ここから)====') > RT.indexOf('// ==== 第352便za の塊(ここまで)====') && RT.indexOf('// ==== 第352便za の塊(ここまで)====') >= 0)) bad.push('③ 段の行 recvradius-353c(第352便za の塊の後)');
     if (!(GI.indexOf('!tests/out/recvradius-353c.json') >= 0 && GI.indexOf('# ==== 第353便c の塊(ここから)====') > GI.indexOf('# ==== 第352便za の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便za の塊の後)');
@@ -126335,7 +126335,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §360(§356 の後・正本・SYSTEM_PROMPT・候補・R468)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便d**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353d-srcoblate.mjs') >= 0 && clz.indexOf('srcoblate-353d') >= 0 && clz.indexOf('R468') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353d-srcoblate.mjs') >= 0 && clz.indexOf('srcoblate-353d') >= 0 && clz.indexOf('R468') >= 0))
       bad.push('③ CHANGELOG の第353便d の行(見出しより後・器と段の名・R468)');
     if (!(/S\('srcoblate-353d', 'node tests\/exp-w353d-srcoblate\.mjs', \['tests\/out\/srcoblate-353d\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便d の塊(ここから)====') > RT.indexOf('// ==== 第352便za の塊(ここまで)====') && RT.indexOf('// ==== 第352便za の塊(ここまで)====') >= 0)) bad.push('③ 段の行 srcoblate-353d(第352便za の塊の後)');
     if (!(GI.indexOf('!tests/out/srcoblate-353d.json') >= 0 && GI.indexOf('# ==== 第353便d の塊(ここから)====') > GI.indexOf('# ==== 第352便za の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便za の塊の後)');
@@ -126527,7 +126527,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §363(§356 の後・正本・SYSTEM_PROMPT・候補・R471)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便g**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353g-venuslock.mjs') >= 0 && clz.indexOf('venuslock-353g') >= 0 && clz.indexOf('R471') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353g-venuslock.mjs') >= 0 && clz.indexOf('venuslock-353g') >= 0 && clz.indexOf('R471') >= 0))
       bad.push('③ CHANGELOG の第353便g の行(見出しより後・器と段の名・R471)');
     if (!(/S\('venuslock-353g', 'node tests\/exp-w353g-venuslock\.mjs', \['tests\/out\/venuslock-353g\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便g の塊(ここから)====') > RT.indexOf('// ==== 第352便za の塊(ここまで)====') && RT.indexOf('// ==== 第352便za の塊(ここまで)====') >= 0)) bad.push('③ 段の行 venuslock-353g(第352便za の塊の後)');
     if (!(GI.indexOf('!tests/out/venuslock-353g.json') >= 0 && GI.indexOf('# ==== 第353便g の塊(ここから)====') > GI.indexOf('# ==== 第352便za の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便za の塊の後)');
@@ -126708,7 +126708,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §364(§356 の後・正本・SYSTEM_PROMPT・候補・R472)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便h**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353h-ringdisk.mjs') >= 0 && clz.indexOf('ringdisk-353h') >= 0 && clz.indexOf('R472') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353h-ringdisk.mjs') >= 0 && clz.indexOf('ringdisk-353h') >= 0 && clz.indexOf('R472') >= 0))
       bad.push('③ CHANGELOG の第353便h の行(見出しより後・器と段の名・R472)');
     if (!(/S\('ringdisk-353h', 'node tests\/exp-w353h-ringdisk\.mjs', \['tests\/out\/ringdisk-353h\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便h の塊(ここから)====') > RT.indexOf('// ==== 第352便za の塊(ここまで)====') && RT.indexOf('// ==== 第352便za の塊(ここまで)====') >= 0)) bad.push('③ 段の行 ringdisk-353h(第352便za の塊の後)');
     if (!(GI.indexOf('!tests/out/ringdisk-353h.json') >= 0 && GI.indexOf('# ==== 第353便h の塊(ここから)====') > GI.indexOf('# ==== 第352便za の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便za の塊の後)');
@@ -126905,7 +126905,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §366(§364 の後・正本・SYSTEM_PROMPT・候補・R474)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便j**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353j-venus098.mjs') >= 0 && clz.indexOf('venus098-353j') >= 0 && clz.indexOf('R474') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353j-venus098.mjs') >= 0 && clz.indexOf('venus098-353j') >= 0 && clz.indexOf('R474') >= 0))
       bad.push('③ CHANGELOG の第353便j の行(見出しより後・器と段の名・R474)');
     if (!(/S\('venus098-353j', 'node tests\/exp-w353j-venus098\.mjs', \['tests\/out\/venus098-353j\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便j の塊(ここから)====') > RT.indexOf('// ==== 第353便h の塊(ここまで)====') && RT.indexOf('// ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 venus098-353j(第353便h の塊の後)');
     if (!(GI.indexOf('!tests/out/venus098-353j.json') >= 0 && GI.indexOf('# ==== 第353便j の塊(ここから)====') > GI.indexOf('# ==== 第353便h の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便h の塊の後)');
@@ -127091,7 +127091,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §367(§364 の後・正本・SYSTEM_PROMPT・候補・R475)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便k**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353k-ringstd.mjs') >= 0 && clz.indexOf('ringstd-353k') >= 0 && clz.indexOf('R475') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353k-ringstd.mjs') >= 0 && clz.indexOf('ringstd-353k') >= 0 && clz.indexOf('R475') >= 0))
       bad.push('③ CHANGELOG の第353便k の行(見出しより後・器と段の名・R475)');
     if (!(/S\('ringstd-353k', 'node tests\/exp-w353k-ringstd\.mjs', \['tests\/out\/ringstd-353k\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便k の塊(ここから)====') > RT.indexOf('// ==== 第353便h の塊(ここまで)====') && RT.indexOf('// ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 ringstd-353k(第353便h の塊の後)');
     if (!(GI.indexOf('!tests/out/ringstd-353k.json') >= 0 && GI.indexOf('# ==== 第353便k の塊(ここから)====') > GI.indexOf('# ==== 第353便h の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便h の塊の後)');
@@ -127287,7 +127287,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §368(§364 の後・正本・SYSTEM_PROMPT・候補・R476)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便l**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353l-earthonvenus.mjs') >= 0 && clz.indexOf('earthonvenus-353l') >= 0 && clz.indexOf('R476') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353l-earthonvenus.mjs') >= 0 && clz.indexOf('earthonvenus-353l') >= 0 && clz.indexOf('R476') >= 0))
       bad.push('③ CHANGELOG の第353便l の行(見出しより後・器と段の名・R476)');
     if (!(/S\('earthonvenus-353l', 'node tests\/exp-w353l-earthonvenus\.mjs', \['tests\/out\/earthonvenus-353l\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便l の塊(ここから)====') > RT.indexOf('// ==== 第353便h の塊(ここまで)====') && RT.indexOf('// ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 earthonvenus-353l(第353便h の塊の後)');
     if (!(GI.indexOf('!tests/out/earthonvenus-353l.json') >= 0 && GI.indexOf('# ==== 第353便l の塊(ここから)====') > GI.indexOf('# ==== 第353便h の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便h の塊の後)');
@@ -127483,7 +127483,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §369(§364 の後・正本・SYSTEM_PROMPT・候補・R477)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便m**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353m-residsign.mjs') >= 0 && clz.indexOf('residsign-353m') >= 0 && clz.indexOf('R477') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353m-residsign.mjs') >= 0 && clz.indexOf('residsign-353m') >= 0 && clz.indexOf('R477') >= 0))
       bad.push('③ CHANGELOG の第353便m の行(見出しより後・器と段の名・R477)');
     if (!(/S\('residsign-353m', 'node tests\/exp-w353m-residsign\.mjs', \['tests\/out\/residsign-353m\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便m の塊(ここから)====') > RT.indexOf('// ==== 第353便h の塊(ここまで)====') && RT.indexOf('// ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 residsign-353m(第353便h の塊の後)');
     if (!(GI.indexOf('!tests/out/residsign-353m.json') >= 0 && GI.indexOf('# ==== 第353便m の塊(ここから)====') > GI.indexOf('# ==== 第353便h の塊(ここまで)====') && GI.indexOf('# ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第353便h の塊の後)');
@@ -127688,7 +127688,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §370(§364 の後・正本・SYSTEM_PROMPT・候補・R478)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便n**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353n-watch098.mjs') >= 0 && clz.indexOf('watch098-353n') >= 0 && clz.indexOf('R478') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353n-watch098.mjs') >= 0 && clz.indexOf('watch098-353n') >= 0 && clz.indexOf('R478') >= 0))
       bad.push('③ CHANGELOG の第353便n の行(見出しより後・器と段の名・R478)');
     if (!(/S\('watch098-353n', 'node tests\/exp-w353n-watch098\.mjs', \['tests\/out\/watch098-353n\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便n の塊(ここから)====') > RT.indexOf('// ==== 第353便h の塊(ここまで)====') && RT.indexOf('// ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 watch098-353n(第353便h の塊の後)');
     if (!(GI.indexOf('!tests/out/watch098-353n.json') >= 0 && GI.indexOf('# ==== 第353便n の塊(ここから)====') > GI.indexOf('# ==== 第353便h の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便h の塊の後)');
@@ -127885,7 +127885,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §371(§364 の後・正本・SYSTEM_PROMPT・候補・R479)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便o**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353o-suntiltmain.mjs') >= 0 && clz.indexOf('suntiltmain-353o') >= 0 && clz.indexOf('R479') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353o-suntiltmain.mjs') >= 0 && clz.indexOf('suntiltmain-353o') >= 0 && clz.indexOf('R479') >= 0))
       bad.push('③ CHANGELOG の第353便o の行(見出しより後・器と段の名・R479)');
     if (!(/S\('suntiltmain-353o', 'node tests\/exp-w353o-suntiltmain\.mjs', \['tests\/out\/suntiltmain-353o\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便o の塊(ここから)====') > RT.indexOf('// ==== 第353便h の塊(ここまで)====') && RT.indexOf('// ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 suntiltmain-353o(第353便h の塊の後)');
     if (!(GI.indexOf('!tests/out/suntiltmain-353o.json') >= 0 && GI.indexOf('# ==== 第353便o の塊(ここから)====') > GI.indexOf('# ==== 第353便h の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便h の塊の後)');
@@ -128067,7 +128067,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §372(§364 の後・正本・SYSTEM_PROMPT・候補・R480)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便p**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353p-cancelstd.mjs') >= 0 && clz.indexOf('cancelstd-353p') >= 0 && clz.indexOf('R480') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353p-cancelstd.mjs') >= 0 && clz.indexOf('cancelstd-353p') >= 0 && clz.indexOf('R480') >= 0))
       bad.push('③ CHANGELOG の第353便p の行(見出しより後・器と段の名・R480)');
     if (!(/S\('cancelstd-353p', 'node tests\/exp-w353p-cancelstd\.mjs', \['tests\/out\/cancelstd-353p\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便p の塊(ここから)====') > RT.indexOf('// ==== 第353便h の塊(ここまで)====') && RT.indexOf('// ==== 第353便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 cancelstd-353p(第353便h の塊の後)');
     if (!(GI.indexOf('!tests/out/cancelstd-353p.json') >= 0 && GI.indexOf('# ==== 第353便p の塊(ここから)====') > GI.indexOf('# ==== 第353便h の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便h の塊の後)');
@@ -128263,7 +128263,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §374(§372 の後・正本・SYSTEM_PROMPT・候補・R482)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便r**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353r-residfit.mjs') >= 0 && clz.indexOf('residfit-353r') >= 0 && clz.indexOf('R482') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353r-residfit.mjs') >= 0 && clz.indexOf('residfit-353r') >= 0 && clz.indexOf('R482') >= 0))
       bad.push('③ CHANGELOG の第353便r の行(見出しより後・器と段の名・R482)');
     if (!(/S\('residfit-353r', 'node tests\/exp-w353r-residfit\.mjs', \['tests\/out\/residfit-353r\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便r の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 residfit-353r(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/residfit-353r.json') >= 0 && GI.indexOf('# ==== 第353便r の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)====') && GI.indexOf('# ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -128448,7 +128448,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §375(§372 の後・正本・SYSTEM_PROMPT・候補・R483)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便s**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353s-srcinterp.mjs') >= 0 && clz.indexOf('srcinterp-353s') >= 0 && clz.indexOf('R483') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353s-srcinterp.mjs') >= 0 && clz.indexOf('srcinterp-353s') >= 0 && clz.indexOf('R483') >= 0))
       bad.push('③ CHANGELOG の第353便s の行(見出しより後・器と段の名・R483)');
     if (!(/S\('srcinterp-353s', 'node tests\/exp-w353s-srcinterp\.mjs', \['tests\/out\/srcinterp-353s\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便s の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 srcinterp-353s(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/srcinterp-353s.json') >= 0 && GI.indexOf('# ==== 第353便s の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -128635,7 +128635,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §376(§372 の後・正本・SYSTEM_PROMPT・候補・R484)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便t**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353t-dirmatch.mjs') >= 0 && clz.indexOf('dirmatch-353t') >= 0 && clz.indexOf('R484') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353t-dirmatch.mjs') >= 0 && clz.indexOf('dirmatch-353t') >= 0 && clz.indexOf('R484') >= 0))
       bad.push('③ CHANGELOG の第353便t の行(見出しより後・器と段の名・R484)');
     if (!(/S\('dirmatch-353t', 'node tests\/exp-w353t-dirmatch\.mjs', \['tests\/out\/dirmatch-353t\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便t の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 dirmatch-353t(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/dirmatch-353t.json') >= 0 && GI.indexOf('# ==== 第353便t の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -128833,7 +128833,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §377(§372 の後・正本・SYSTEM_PROMPT・候補・R485)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便u**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353u-nearrecv.mjs') >= 0 && clz.indexOf('nearrecv-353u') >= 0 && clz.indexOf('R485') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353u-nearrecv.mjs') >= 0 && clz.indexOf('nearrecv-353u') >= 0 && clz.indexOf('R485') >= 0))
       bad.push('③ CHANGELOG の第353便u の行(見出しより後・器と段の名・R485)');
     if (!(/S\('nearrecv-353u', 'node tests\/exp-w353u-nearrecv\.mjs', \['tests\/out\/nearrecv-353u\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便u の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 nearrecv-353u(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/nearrecv-353u.json') >= 0 && GI.indexOf('# ==== 第353便u の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -129034,7 +129034,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §380(§372 の後・正本・SYSTEM_PROMPT・候補・R488)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便x**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353x-twoaxis.mjs') >= 0 && clz.indexOf('twoaxis-353x') >= 0 && clz.indexOf('R488') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353x-twoaxis.mjs') >= 0 && clz.indexOf('twoaxis-353x') >= 0 && clz.indexOf('R488') >= 0))
       bad.push('③ CHANGELOG の第353便x の行(見出しより後・器と段の名・R488)');
     if (!(/S\('twoaxis-353x', 'node tests\/exp-w353x-twoaxis\.mjs', \['tests\/out\/twoaxis-353x\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便x の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 twoaxis-353x(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/twoaxis-353x.json') >= 0 && GI.indexOf('# ==== 第353便x の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -129235,7 +129235,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §373(§372 の後・正本・SYSTEM_PROMPT・候補・R481)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便q**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353q-onek.mjs') >= 0 && clz.indexOf('onek-353q') >= 0 && clz.indexOf('R481') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353q-onek.mjs') >= 0 && clz.indexOf('onek-353q') >= 0 && clz.indexOf('R481') >= 0))
       bad.push('③ CHANGELOG の第353便q の行(見出しより後・器と段の名・R481)');
     if (!(/S\('onek-353q', 'node tests\/exp-w353q-onek\.mjs', \['tests\/out\/onek-353q\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便q の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 onek-353q(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/onek-353q.json') >= 0 && GI.indexOf('# ==== 第353便q の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -129425,7 +129425,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §378(§372 の後・正本・SYSTEM_PROMPT・候補・R486)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便v**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353v-recvscale.mjs') >= 0 && clz.indexOf('recvscale-353v') >= 0 && clz.indexOf('R486') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353v-recvscale.mjs') >= 0 && clz.indexOf('recvscale-353v') >= 0 && clz.indexOf('R486') >= 0))
       bad.push('③ CHANGELOG の第353便v の行(見出しより後・器と段の名・R486)');
     if (!(/S\('recvscale-353v', 'node tests\/exp-w353v-recvscale\.mjs', \['tests\/out\/recvscale-353v\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便v の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 recvscale-353v(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/recvscale-353v.json') >= 0 && GI.indexOf('# ==== 第353便v の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -129621,7 +129621,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §379(§372 の後・正本・SYSTEM_PROMPT・候補・R487)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便w**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353w-formstage.mjs') >= 0 && clz.indexOf('formstage-353w') >= 0 && clz.indexOf('R487') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353w-formstage.mjs') >= 0 && clz.indexOf('formstage-353w') >= 0 && clz.indexOf('R487') >= 0))
       bad.push('③ CHANGELOG の第353便w の行(見出しより後・器と段の名・R487)');
     if (!(/S\('formstage-353w', 'node tests\/exp-w353w-formstage\.mjs', \['tests\/out\/formstage-353w\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便w の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 formstage-353w(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/formstage-353w.json') >= 0 && GI.indexOf('# ==== 第353便w の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -129820,7 +129820,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §381(§372 の後・正本・SYSTEM_PROMPT・候補・R489)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便y**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353y-ringsurf.mjs') >= 0 && clz.indexOf('ringsurf-353y') >= 0 && clz.indexOf('R489') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353y-ringsurf.mjs') >= 0 && clz.indexOf('ringsurf-353y') >= 0 && clz.indexOf('R489') >= 0))
       bad.push('③ CHANGELOG の第353便y の行(見出しより後・器と段の名・R489)');
     if (!(/S\('ringsurf-353y', 'node tests\/exp-w353y-ringsurf\.mjs', \['tests\/out\/ringsurf-353y\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便y の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 ringsurf-353y(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/ringsurf-353y.json') >= 0 && GI.indexOf('# ==== 第353便y の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -130008,7 +130008,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §382(§372 の後・正本・SYSTEM_PROMPT・候補・R490)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便z**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353z-obpower.mjs') >= 0 && clz.indexOf('obpower-353z') >= 0 && clz.indexOf('R490') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353z-obpower.mjs') >= 0 && clz.indexOf('obpower-353z') >= 0 && clz.indexOf('R490') >= 0))
       bad.push('③ CHANGELOG の第353便z の行(見出しより後・器と段の名・R490)');
     if (!(/S\('obpower-353z', 'node tests\/exp-w353z-obpower\.mjs', \['tests\/out\/obpower-353z\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便z の塊(ここから)====') > RT.indexOf('// ==== 第353便p の塊(ここまで)====') && RT.indexOf('// ==== 第353便p の塊(ここまで)====') >= 0)) bad.push('③ 段の行 obpower-353z(第353便p の塊の後)');
     if (!(GI.indexOf('!tests/out/obpower-353z.json') >= 0 && GI.indexOf('# ==== 第353便z の塊(ここから)====') > GI.indexOf('# ==== 第353便p の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便p の塊の後)');
@@ -130197,7 +130197,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §384(§382 の後・正本・SYSTEM_PROMPT・候補・R492)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zb**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zb-massradius.mjs') >= 0 && clz.indexOf('massradius-353zb') >= 0 && clz.indexOf('R492') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zb-massradius.mjs') >= 0 && clz.indexOf('massradius-353zb') >= 0 && clz.indexOf('R492') >= 0))
       bad.push('③ CHANGELOG の第353便zb の行(見出しより後・器と段の名・R492)');
     if (!(/S\('massradius-353zb', 'node tests\/exp-w353zb-massradius\.mjs', \['tests\/out\/massradius-353zb\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zb の塊(ここから)====') > RT.indexOf('// ==== 第353便z の塊(ここまで)====') && RT.indexOf('// ==== 第353便z の塊(ここまで)====') >= 0)) bad.push('③ 段の行 massradius-353zb(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/massradius-353zb.json') >= 0 && GI.indexOf('# ==== 第353便zb の塊(ここから)====') > GI.indexOf('# ==== 第353便z の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -130381,7 +130381,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §385(§382 の後・正本・SYSTEM_PROMPT・候補・R493)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zc**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zc-dirgeo.mjs') >= 0 && clz.indexOf('dirgeo-353zc') >= 0 && clz.indexOf('R493') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zc-dirgeo.mjs') >= 0 && clz.indexOf('dirgeo-353zc') >= 0 && clz.indexOf('R493') >= 0))
       bad.push('③ CHANGELOG の第353便zc の行(見出しより後・器と段の名・R493)');
     if (!(/S\('dirgeo-353zc', 'node tests\/exp-w353zc-dirgeo\.mjs', \['tests\/out\/dirgeo-353zc\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zc の塊(ここから)====') > RT.indexOf('// ==== 第353便z の塊(ここまで)====') && RT.indexOf('// ==== 第353便z の塊(ここまで)====') >= 0)) bad.push('③ 段の行 dirgeo-353zc(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/dirgeo-353zc.json') >= 0 && GI.indexOf('# ==== 第353便zc の塊(ここから)====') > GI.indexOf('# ==== 第353便z の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -130573,7 +130573,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §387(§382 の後・正本・SYSTEM_PROMPT・候補・R495)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zg**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zg-equalradius.mjs') >= 0 && clz.indexOf('equalradius-353zg') >= 0 && clz.indexOf('R495') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zg-equalradius.mjs') >= 0 && clz.indexOf('equalradius-353zg') >= 0 && clz.indexOf('R495') >= 0))
       bad.push('③ CHANGELOG の第353便zg の行(見出しより後・器と段の名・R495)');
     if (!(/S\('equalradius-353zg', 'node tests\/exp-w353zg-equalradius\.mjs', \['tests\/out\/equalradius-353zg\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zg の塊(ここから)====') > RT.indexOf('// ==== 第353便z の塊(ここまで)====') && RT.indexOf('// ==== 第353便z の塊(ここまで)====') >= 0)) bad.push('③ 段の行 equalradius-353zg(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/equalradius-353zg.json') >= 0 && GI.indexOf('# ==== 第353便zg の塊(ここから)====') > GI.indexOf('# ==== 第353便z の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -130781,7 +130781,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §383(§382 の後・正本・SYSTEM_PROMPT・候補・R491)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便za**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353za-ktilt.mjs') >= 0 && clz.indexOf('ktilt-353za') >= 0 && clz.indexOf('R491') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353za-ktilt.mjs') >= 0 && clz.indexOf('ktilt-353za') >= 0 && clz.indexOf('R491') >= 0))
       bad.push('③ CHANGELOG の第353便za の行(見出しより後・器と段の名・R491)');
     if (!(/S\('ktilt-353za', 'node tests\/exp-w353za-ktilt\.mjs', \['tests\/out\/ktilt-353za\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便za の塊(ここから)====') > RT.indexOf('// ==== 第353便z の塊(ここまで)====') && RT.indexOf('// ==== 第353便z の塊(ここまで)====') >= 0)) bad.push('③ 段の行 ktilt-353za(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/ktilt-353za.json') >= 0 && GI.indexOf('# ==== 第353便za の塊(ここから)====') > GI.indexOf('# ==== 第353便z の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -130981,7 +130981,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §386(§382 の後・正本・SYSTEM_PROMPT・候補・R494)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便ze**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353ze-formwave.mjs') >= 0 && clz.indexOf('formwave-353ze') >= 0 && clz.indexOf('R494') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353ze-formwave.mjs') >= 0 && clz.indexOf('formwave-353ze') >= 0 && clz.indexOf('R494') >= 0))
       bad.push('③ CHANGELOG の第353便ze の行(見出しより後・器と段の名・R494)');
     if (!(/S\('formwave-353ze', 'node tests\/exp-w353ze-formwave\.mjs', \['tests\/out\/formwave-353ze\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便ze の塊(ここから)====') > RT.indexOf('// ==== 第353便z の塊(ここまで)====') && RT.indexOf('// ==== 第353便z の塊(ここまで)====') >= 0)) bad.push('③ 段の行 formwave-353ze(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/formwave-353ze.json') >= 0 && GI.indexOf('# ==== 第353便ze の塊(ここから)====') > GI.indexOf('# ==== 第353便z の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -131172,7 +131172,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §388(§387 の後・正本・SYSTEM_PROMPT・候補・R496)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zf**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zf-threecols.mjs') >= 0 && clz.indexOf('threecols-353zf') >= 0 && clz.indexOf('R496') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zf-threecols.mjs') >= 0 && clz.indexOf('threecols-353zf') >= 0 && clz.indexOf('R496') >= 0))
       bad.push('③ CHANGELOG の第353便zf の行(見出しより後・器と段の名・R496)');
     if (!(/S\('threecols-353zf', 'node tests\/exp-w353zf-threecols\.mjs', \['tests\/out\/threecols-353zf\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zf の塊(ここから)====') > RT.indexOf('// ==== 第353便zg の塊(ここまで)====') && RT.indexOf('// ==== 第353便zg の塊(ここまで)====') >= 0)) bad.push('③ 段の行 threecols-353zf(第353便zg の塊の後)');
     if (!(GI.indexOf('!tests/out/threecols-353zf.json') >= 0 && GI.indexOf('# ==== 第353便zf の塊(ここから)====') > GI.indexOf('# ==== 第353便zg の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便zg の塊の後)');
@@ -131366,7 +131366,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §389(§387 の後・正本・SYSTEM_PROMPT・候補・R497)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zh**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zh-comove.mjs') >= 0 && clz.indexOf('comove-353zh') >= 0 && clz.indexOf('R497') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zh-comove.mjs') >= 0 && clz.indexOf('comove-353zh') >= 0 && clz.indexOf('R497') >= 0))
       bad.push('③ CHANGELOG の第353便zh の行(見出しより後・器と段の名・R497)');
     if (!(/S\('comove-353zh', 'node tests\/exp-w353zh-comove\.mjs', \['tests\/out\/comove-353zh\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zh の塊(ここから)====') > RT.indexOf('// ==== 第353便z の塊(ここまで)====') && RT.indexOf('// ==== 第353便z の塊(ここまで)====') >= 0)) bad.push('③ 段の行 comove-353zh(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/comove-353zh.json') >= 0 && GI.indexOf('# ==== 第353便zh の塊(ここから)====') > GI.indexOf('# ==== 第353便z の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -131556,7 +131556,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §390(§387 の後・正本・SYSTEM_PROMPT・候補・R498)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zi**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zi-eqthird.mjs') >= 0 && clz.indexOf('eqthird-353zi') >= 0 && clz.indexOf('R498') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zi-eqthird.mjs') >= 0 && clz.indexOf('eqthird-353zi') >= 0 && clz.indexOf('R498') >= 0))
       bad.push('③ CHANGELOG の第353便zi の行(見出しより後・器と段の名・R498)');
     if (!(/S\('eqthird-353zi', 'node tests\/exp-w353zi-eqthird\.mjs', \['tests\/out\/eqthird-353zi\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zi の塊(ここから)====') > RT.indexOf('// ==== 第353便zg の塊(ここまで)====') && RT.indexOf('// ==== 第353便zg の塊(ここまで)====') >= 0)) bad.push('③ 段の行 eqthird-353zi(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/eqthird-353zi.json') >= 0 && GI.indexOf('# ==== 第353便zi の塊(ここから)====') > GI.indexOf('# ==== 第353便zg の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -131766,7 +131766,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §391(§387 の後・正本・SYSTEM_PROMPT・候補・R499)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zj**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zj-orbitk.mjs') >= 0 && clz.indexOf('orbitk-353zj') >= 0 && clz.indexOf('R499') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zj-orbitk.mjs') >= 0 && clz.indexOf('orbitk-353zj') >= 0 && clz.indexOf('R499') >= 0))
       bad.push('③ CHANGELOG の第353便zj の行(見出しより後・器と段の名・R499)');
     if (!(/S\('orbitk-353zj', 'node tests\/exp-w353zj-orbitk\.mjs', \['tests\/out\/orbitk-353zj\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zj の塊(ここから)====') > RT.indexOf('// ==== 第353便z の塊(ここまで)====') && RT.indexOf('// ==== 第353便z の塊(ここまで)====') >= 0)) bad.push('③ 段の行 orbitk-353zj(第353便z の塊の後)');
     if (!(GI.indexOf('!tests/out/orbitk-353zj.json') >= 0 && GI.indexOf('# ==== 第353便zj の塊(ここから)====') > GI.indexOf('# ==== 第353便z の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便z の塊の後)');
@@ -132247,7 +132247,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §393(§392 の後・正本・SYSTEM_PROMPT・候補・R501・比べる列)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便zk**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zk-lockdef.mjs') >= 0 && clz.indexOf('lockdef-353zk') >= 0 && clz.indexOf('R501') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353zk-lockdef.mjs') >= 0 && clz.indexOf('lockdef-353zk') >= 0 && clz.indexOf('R501') >= 0))
       bad.push('③ CHANGELOG の第353便zk の行(見出しより後・器と段の名・R501)');
     if (!(/S\('lockdef-353zk', 'node tests\/exp-w353zk-lockdef\.mjs', \['tests\/out\/lockdef-353zk\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便zk の塊(ここから)====') > RT.indexOf('// ==== 第353便zj の塊(ここまで)====') && RT.indexOf('// ==== 第353便zj の塊(ここまで)====') >= 0)) bad.push('③ 段の行 lockdef-353zk(第353便zj の塊の後)');
     if (!(GI.indexOf('!tests/out/lockdef-353zk.json') >= 0 && GI.indexOf('# ==== 第353便zk の塊(ここから)====') > GI.indexOf('# ==== 第353便zj の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便zj の塊の後)');
@@ -132781,7 +132781,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §397(§395 より後・正本・SYSTEM_PROMPT・候補・R505・比べる列・固定しない)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第355便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355b-bgrange.mjs') >= 0 && clz.indexOf('bgrange-355b') >= 0 && clz.indexOf('R505') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355b-bgrange.mjs') >= 0 && clz.indexOf('bgrange-355b') >= 0 && clz.indexOf('R505') >= 0))
       bad.push('③ CHANGELOG の第355便b の行(見出しより後・器と段の名・R505)');
     if (!(/S\('bgrange-355b', 'node tests\/exp-w355b-bgrange\.mjs', \['tests\/out\/bgrange-355b\.json'\]/.test(RT) && RT.indexOf('// ==== 第355便b の塊(ここから)====') > RT.indexOf('// ==== 第353便zk の塊(ここまで)====') && RT.indexOf('// ==== 第353便zk の塊(ここまで)====') >= 0)) bad.push('③ 段の行 bgrange-355b(第353便zk の塊より後)');
     if (!(GI.indexOf('!tests/out/bgrange-355b.json') >= 0 && GI.indexOf('# ==== 第355便b の塊(ここから)====') > GI.indexOf('# ==== 第353便zk の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便zk の塊より後)');
@@ -132992,7 +132992,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §398(§395 より後・正本・SYSTEM_PROMPT・候補・R506)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第355便c**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355c-rangecols.mjs') >= 0 && clz.indexOf('rangecols-355c') >= 0 && clz.indexOf('R506') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355c-rangecols.mjs') >= 0 && clz.indexOf('rangecols-355c') >= 0 && clz.indexOf('R506') >= 0))
       bad.push('③ CHANGELOG の第355便c の行(見出しより後・器と段の名・R506)');
     if (!(/S\('rangecols-355c', 'node tests\/exp-w355c-rangecols\.mjs', \['tests\/out\/rangecols-355c\.json'\]/.test(RT) && RT.indexOf('// ==== 第355便c の塊(ここから)====') > RT.indexOf('// ==== 第353便zk の塊(ここまで)====') && RT.indexOf('// ==== 第353便zk の塊(ここまで)====') >= 0)) bad.push('③ 段の行 rangecols-355c(第353便zk の塊より後)');
     if (!(GI.indexOf('!tests/out/rangecols-355c.json') >= 0 && GI.indexOf('# ==== 第355便c の塊(ここから)====') > GI.indexOf('# ==== 第353便zk の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便zk の塊より後)');
@@ -133504,7 +133504,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §402(§395 の後・正本・SYSTEM_PROMPT・候補・R510・比べる列)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第355便g**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355g-heat3d.mjs') >= 0 && clz.indexOf('heat3d-355g') >= 0 && clz.indexOf('R510') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355g-heat3d.mjs') >= 0 && clz.indexOf('heat3d-355g') >= 0 && clz.indexOf('R510') >= 0))
       bad.push('③ CHANGELOG の第355便g の行(見出しより後・器と段の名・R510)');
     if (!(/S\('heat3d-355g', 'node tests\/exp-w355g-heat3d\.mjs', \['tests\/out\/heat3d-355g\.json'\]/.test(RT) && RT.indexOf('// ==== 第355便g の塊(ここから)====') > RT.indexOf('// ==== 第353便zk の塊(ここまで)====') && RT.indexOf('// ==== 第353便zk の塊(ここまで)====') >= 0)) bad.push('③ 段の行 heat3d-355g(第353便zk の塊の後)');
     if (!(GI.indexOf('!tests/out/heat3d-355g.json') >= 0 && GI.indexOf('# ==== 第355便g の塊(ここから)====') > GI.indexOf('# ==== 第353便zk の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第353便zk の塊の後)');
@@ -133766,7 +133766,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §404(§403 の後・正本・SYSTEM_PROMPT・候補・R512・比べる列)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第355便i**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355i-replaw.mjs') >= 0 && clz.indexOf('replaw-355i') >= 0 && clz.indexOf('R512') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w355i-replaw.mjs') >= 0 && clz.indexOf('replaw-355i') >= 0 && clz.indexOf('R512') >= 0))
       bad.push('③ CHANGELOG の第355便i の行(見出しより後・器と段の名・R512)');
     if (!(/S\('replaw-355i', 'node tests\/exp-w355i-replaw\.mjs', \['tests\/out\/replaw-355i\.json'\]/.test(RT) && RT.indexOf('// ==== 第355便i の塊(ここから)====') > RT.indexOf('// ==== 第355便g の塊(ここまで)====') && RT.indexOf('// ==== 第355便g の塊(ここまで)====') >= 0)) bad.push('③ 段の行 replaw-355i(第355便g の塊の後)');
     if (!(GI.indexOf('!tests/out/replaw-355i.json') >= 0 && GI.indexOf('# ==== 第355便i の塊(ここから)====') > GI.indexOf('# ==== 第355便g の塊(ここまで)====') && GI.indexOf('# ==== 第355便g の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第355便g の塊の後)');
@@ -133932,7 +133932,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §405(§404 より後・正本・SYSTEM_PROMPT・候補・R513・文献の値・未照合・差は差のまま)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第356便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w356a-p1figs.mjs') >= 0 && clz.indexOf('p1figs-356a') >= 0 && clz.indexOf('R513') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w356a-p1figs.mjs') >= 0 && clz.indexOf('p1figs-356a') >= 0 && clz.indexOf('R513') >= 0))
       bad.push('③ CHANGELOG の第356便a の行(見出しより後・器と段の名・R513)');
     if (!(/S\('p1figs-356a', 'node tests\/exp-w356a-p1figs\.mjs', \['tests\/out\/p1figs-356a\.json'\]/.test(RT) && RT.indexOf('// ==== 第356便a の塊(ここから)====') > RT.indexOf('// ==== 第355便i の塊(ここまで)====') && RT.indexOf('// ==== 第355便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 p1figs-356a(第355便i の塊より後)');
     if (!(GI.indexOf('!tests/out/p1figs-356a.json') >= 0 && GI.indexOf('# ==== 第356便a の塊(ここから)====') > GI.indexOf('# ==== 第355便i の塊(ここまで)====') && GI.indexOf('# ==== 第355便i の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第355便i の塊より後)');
@@ -134856,7 +134856,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §408(§404 の後・正本・SYSTEM_PROMPT・候補・R516・座標変換)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第356便d**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w356d-drageos.mjs') >= 0 && clz.indexOf('drageos-356d') >= 0 && clz.indexOf('R516') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w356d-drageos.mjs') >= 0 && clz.indexOf('drageos-356d') >= 0 && clz.indexOf('R516') >= 0))
       bad.push('③ CHANGELOG の第356便d の行(見出しより後・器と段の名・R516)');
     if (!(/S\('drageos-356d', 'node tests\/exp-w356d-drageos\.mjs', \['tests\/out\/drageos-356d\.json'\]/.test(RT) && RT.indexOf('// ==== 第356便d の塊(ここから)====') > RT.indexOf('// ==== 第355便i の塊(ここまで)====') && RT.indexOf('// ==== 第355便i の塊(ここまで)====') >= 0)) bad.push('③ 段の行 drageos-356d(第355便i の塊の後)');
     if (!(GI.indexOf('!tests/out/drageos-356d.json') >= 0 && GI.indexOf('# ==== 第356便d の塊(ここから)====') > GI.indexOf('# ==== 第355便i の塊(ここまで)====') && GI.indexOf('# ==== 第355便i の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第355便i の塊の後)');
@@ -135050,7 +135050,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §413(§408 の後・正本・SYSTEM_PROMPT・候補・R521・周期の箱)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第356便i**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w356i-dragbox.mjs') >= 0 && clz.indexOf('dragbox-356i') >= 0 && clz.indexOf('R521') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w356i-dragbox.mjs') >= 0 && clz.indexOf('dragbox-356i') >= 0 && clz.indexOf('R521') >= 0))
       bad.push('③ CHANGELOG の第356便i の行(見出しより後・器と段の名・R521)');
     if (!(/S\('dragbox-356i', 'node tests\/exp-w356i-dragbox\.mjs', \['tests\/out\/dragbox-356i\.json'\]/.test(RT) && RT.indexOf('// ==== 第356便i の塊(ここから)====') > RT.indexOf('// ==== 第356便d の塊(ここまで)====') && RT.indexOf('// ==== 第356便d の塊(ここまで)====') >= 0)) bad.push('③ 段の行 dragbox-356i(第356便d の塊の後)');
     if (!(GI.indexOf('!tests/out/dragbox-356i.json') >= 0 && GI.indexOf('# ==== 第356便i の塊(ここから)====') > GI.indexOf('# ==== 第356便d の塊(ここまで)====') && GI.indexOf('# ==== 第356便d の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第356便d の塊の後)');
@@ -135335,7 +135335,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(ph0 >= 0 && ph1 > ph0 && phh >= 0 && phh < ph0 && /ai\.gravitySign357a behavior\.legacyViewNote357a docs\.deferred357a/.test(PM.slice(ph0, ph1)))) bad.push('④ post-merge に第357便a の塊(第356便h の塊の後・3 鍵)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第357便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('R522') >= 0)) bad.push('④ CHANGELOG の第357便a の行(見出しより後・R522)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('R522') >= 0)) bad.push('④ CHANGELOG の第357便a の行(見出しより後・R522)');
     cases.push('④ post-merge の塊・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     const dropOrig = (t) => ORIG.reduce((s, o) => s.split(o).join(''), t);
     const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
@@ -135576,7 +135576,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(ph0 >= 0 && ph1 > ph0 && pha >= 0 && pha < ph0 && /lint\.noApiRoute357b behavior\.apiKeyCleanup357b docs\.apiRemoval357b/.test(PM.slice(ph0, ph1)))) bad.push('④ post-merge に第357便b の塊(第357便a の塊の後・3 鍵)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第357便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('R523') >= 0)) bad.push('④ CHANGELOG の第357便b の行(見出しより後・R523)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('R523') >= 0)) bad.push('④ CHANGELOG の第357便b の行(見出しより後・R523)');
     cases.push('④ post-merge の塊・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     const dropOrig = (t) => ORIG.concat(['`aiAnthropicBody`']).reduce((s, o) => s.split(o).join(''), t);   // 原文と、外した関数の名(コードの字)は外して読む
     const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
@@ -135740,7 +135740,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(p0 >= 0 && p1 > p0 && pb >= 0 && pb < p0 && /ai\.chatButtons357c behavior\.intakeText357c docs\.chatButtons357c/.test(PM.slice(p0, p1)))) bad.push('④ post-merge に第357便c の塊(第357便b の塊の後・3 鍵)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? CLx.slice(cb, (CLx.indexOf('\n## ', cb + 5) + 1 || CLx.length + 1) - 1) : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第357便c**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('R524') >= 0)) bad.push('④ CHANGELOG の第357便c の行(見出しより後・R524)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('R524') >= 0)) bad.push('④ CHANGELOG の第357便c の行(見出しより後・R524)');
     cases.push('④ post-merge の塊・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
     const W = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'いなきで明説', 'たし認確', 'たし致一', 'たっ直', 'たっなに全安', 'たし保担を全安'].map(rvC);
@@ -135826,7 +135826,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(p0 >= 0 && p1 > p0 && pc >= 0 && pc < p0 && /behavior\.obsGeo3_357g docs\.obsGeo3_357g/.test(PM.slice(p0, p1)))) bad.push('③ post-merge に第357便g の塊(第357便c の塊の後・2 鍵)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? CLx.slice(cb, (CLx.indexOf('\n## ', cb + 5) + 1 || CLx.length + 1) - 1) : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第357便g**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('R527') >= 0)) bad.push('③ CHANGELOG の第357便g の行(見出しより後・R527)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('R527') >= 0)) bad.push('③ CHANGELOG の第357便g の行(見出しより後・R527)');
     cases.push('③ post-merge の塊・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     const rvG = (t) => t.split('').reverse().join(''), cpG = (a) => String.fromCodePoint(...a);
     const W = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'いなきで明説', 'たし認確', 'たし致一', 'たっ直',
@@ -135965,7 +135965,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(p0 >= 0 && p1 > p0 && pc >= 0 && pc < p0 && /ai\.chatHints357h docs\.chatHints357h/.test(PM.slice(p0, p1)))) bad.push('④ post-merge に第357便h の塊(第357便c の塊の後・2 鍵)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? CLx.slice(cb, (CLx.indexOf('\n## ', cb + 5) + 1 || CLx.length + 1) - 1) : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第357便h**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('R528') >= 0)) bad.push('④ CHANGELOG の第357便h の行(見出しより後・R528)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('R528') >= 0)) bad.push('④ CHANGELOG の第357便h の行(見出しより後・R528)');
     cases.push('④ post-merge の塊・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
     const W = ['ためか確', 'たし示', 'たし明説', 'たし定同', '束収', 'たけ導', 'たっか分', 'たきで明説', 'たっま決', 'たっ合', 'たし決解', 'たい付近', 'たっ合り釣', 'るきで明説', 'いなきで明説', 'たし認確', 'たし致一', 'たっ直', 'たっなに全安', 'たし保担を全安'].map(rvC);
@@ -136496,7 +136496,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §421(§420 の後・正本・SYSTEM_PROMPT・候補・R529・探索の走行の記録)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第359便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359a-gasline.mjs') >= 0 && clz.indexOf('gasline-359a') >= 0 && clz.indexOf('R529') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359a-gasline.mjs') >= 0 && clz.indexOf('gasline-359a') >= 0 && clz.indexOf('R529') >= 0))
       bad.push('③ CHANGELOG の第359便a の行(見出しより後・器と段の名・R529)');
     if (!(/S\('gasline-359a', 'node tests\/exp-w359a-gasline\.mjs', \['tests\/out\/gasline-359a\.json'\]/.test(RT) && RT.indexOf('// ==== 第359便a の塊(ここから)====') > RT.indexOf('// ==== 第357便e の塊(ここまで)====') && RT.indexOf('// ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 gasline-359a(第357便e の塊の後)');
     if (!(GI.indexOf('!tests/out/gasline-359a.json') >= 0 && GI.indexOf('# ==== 第359便a の塊(ここから)====') > GI.indexOf('# ==== 第357便e の塊(ここまで)====') && GI.indexOf('# ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第357便e の塊の後)');
@@ -136685,7 +136685,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §422(§420 の後・正本・SYSTEM_PROMPT・候補・R530・探索の走行の記録)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第359便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359b-gasrule.mjs') >= 0 && clz.indexOf('gasrule-359b') >= 0 && clz.indexOf('R530') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359b-gasrule.mjs') >= 0 && clz.indexOf('gasrule-359b') >= 0 && clz.indexOf('R530') >= 0))
       bad.push('③ CHANGELOG の第359便b の行(見出しより後・器と段の名・R530)');
     if (!(/S\('gasrule-359b', 'node tests\/exp-w359b-gasrule\.mjs', \['tests\/out\/gasrule-359b\.json'\]/.test(RT) && RT.indexOf('// ==== 第359便b の塊(ここから)====') > RT.indexOf('// ==== 第357便e の塊(ここまで)====') && RT.indexOf('// ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 gasrule-359b(第357便e の塊の後)');
     if (!(GI.indexOf('!tests/out/gasrule-359b.json') >= 0 && GI.indexOf('# ==== 第359便b の塊(ここから)====') > GI.indexOf('# ==== 第357便e の塊(ここまで)====') && GI.indexOf('# ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第357便e の塊の後)');
@@ -136864,7 +136864,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §423(§420 の後・正本・SYSTEM_PROMPT・候補・R531・採否は選んでいない)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第359便c**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359c-gyroadopt.mjs') >= 0 && clz.indexOf('gyroadopt-359c') >= 0 && clz.indexOf('R531') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359c-gyroadopt.mjs') >= 0 && clz.indexOf('gyroadopt-359c') >= 0 && clz.indexOf('R531') >= 0))
       bad.push('③ CHANGELOG の第359便c の行(見出しより後・器と段の名・R531)');
     if (!(/S\('gyroadopt-359c', 'node tests\/exp-w359c-gyroadopt\.mjs', \['tests\/out\/gyroadopt-359c\.json'\]/.test(RT) && RT.indexOf('// ==== 第359便c の塊(ここから)====') > RT.indexOf('// ==== 第357便e の塊(ここまで)====') && RT.indexOf('// ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 gyroadopt-359c(第357便e の塊の後)');
     if (!(GI.indexOf('!tests/out/gyroadopt-359c.json') >= 0 && GI.indexOf('# ==== 第359便c の塊(ここから)====') > GI.indexOf('# ==== 第357便e の塊(ここまで)====') && GI.indexOf('# ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第357便e の塊の後)');
@@ -137176,7 +137176,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     bad.push('③ AI_SPEC §424(§420 の後・正本・SYSTEM_PROMPT・候補・R532・列を選んでいない・鍵の名)');
   const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
   const kz = cls.findIndex((l) => l.indexOf('**第359便d**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-  if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359d-disksum.mjs') >= 0 && clz.indexOf('disksum-359d') >= 0 && clz.indexOf('R532') >= 0)) bad.push('③ CHANGELOG の第359便d の行(見出しより後・器と段の名・R532)');
+  if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359d-disksum.mjs') >= 0 && clz.indexOf('disksum-359d') >= 0 && clz.indexOf('R532') >= 0)) bad.push('③ CHANGELOG の第359便d の行(見出しより後・器と段の名・R532)');
   if (!(/S\('disksum-359d', 'node tests\/exp-w359d-disksum\.mjs', \['tests\/out\/disksum-359d\.json'\]/.test(RT) && RT.indexOf('// ==== 第359便d の塊(ここから)====') > RT.indexOf('// ==== 第357便e の塊(ここまで)====') && RT.indexOf('// ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 disksum-359d(第357便e の塊の後)');
   if (!(GI.indexOf('!tests/out/disksum-359d.json') >= 0 && GI.indexOf('# ==== 第359便d の塊(ここから)====') > GI.indexOf('# ==== 第357便e の塊(ここまで)====') && GI.indexOf('# ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第357便e の塊の後)');
   if (!(PM.indexOf('# ==== 第359便d の塊(ここから)====') > PM.indexOf('# ==== 第357便e の塊(ここまで)====') && PM.indexOf('# ==== 第357便e の塊(ここまで)====') >= 0 && /behavior\.disksum359d docs\.disksum359d/.test(PM))) bad.push('③ post-merge に第359便d の塊(第357便e の塊の後)');
@@ -137349,7 +137349,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     bad.push('③ AI_SPEC §425(§420 の後・正本・SYSTEM_PROMPT・候補・R533・選んでいない・鍵の名)');
   const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
   const kz = cls.findIndex((l) => l.indexOf('**第359便e**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-  if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359e-pcols.mjs') >= 0 && clz.indexOf('pcols-359e') >= 0 && clz.indexOf('R533') >= 0)) bad.push('③ CHANGELOG の第359便e の行(見出しより後・器と段の名・R533)');
+  if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w359e-pcols.mjs') >= 0 && clz.indexOf('pcols-359e') >= 0 && clz.indexOf('R533') >= 0)) bad.push('③ CHANGELOG の第359便e の行(見出しより後・器と段の名・R533)');
   if (!(/S\('pcols-359e', 'node tests\/exp-w359e-pcols\.mjs', \['tests\/out\/pcols-359e\.json'\]/.test(RT) && RT.indexOf('// ==== 第359便e の塊(ここから)====') > RT.indexOf('// ==== 第357便e の塊(ここまで)====') && RT.indexOf('// ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 pcols-359e(第357便e の塊の後)');
   if (!(GI.indexOf('!tests/out/pcols-359e.json') >= 0 && GI.indexOf('# ==== 第359便e の塊(ここから)====') > GI.indexOf('# ==== 第357便e の塊(ここまで)====') && GI.indexOf('# ==== 第357便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第357便e の塊の後)');
   if (!(PM.indexOf('# ==== 第359便e の塊(ここから)====') > PM.indexOf('# ==== 第357便e の塊(ここまで)====') && PM.indexOf('# ==== 第357便e の塊(ここまで)====') >= 0 && /behavior\.pcols359e docs\.pcols359e/.test(PM))) bad.push('③ post-merge に第359便e の塊(第357便e の塊の後)');
@@ -137624,7 +137624,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §427(§426 の後・正本・SYSTEM_PROMPT・候補・R535・探索の走行の記録・古典の式の版・量子の効きの但し書き)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第360便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360a-softgas.mjs') >= 0 && clz.indexOf('softgas-360a') >= 0 && clz.indexOf('R535') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360a-softgas.mjs') >= 0 && clz.indexOf('softgas-360a') >= 0 && clz.indexOf('R535') >= 0))
       bad.push('③ CHANGELOG の第360便a の行(見出しより後・器と段の名・R535)');
     if (!(/S\('softgas-360a', 'node tests\/exp-w360a-softgas\.mjs', \['tests\/out\/softgas-360a\.json'\]/.test(RT) && RT.indexOf('// ==== 第360便a の塊(ここから)====') > RT.indexOf('// ==== 第359便e の塊(ここまで)====') && RT.indexOf('// ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 softgas-360a(第359便e の塊の後)');
     if (!(GI.indexOf('!tests/out/softgas-360a.json') >= 0 && GI.indexOf('# ==== 第360便a の塊(ここから)====') > GI.indexOf('# ==== 第359便e の塊(ここまで)====') && GI.indexOf('# ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第359便e の塊の後)');
@@ -137833,7 +137833,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §428(§426 の後・正本・SYSTEM_PROMPT・候補・R536・探索の走行の記録)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第360便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360b-thermorel.mjs') >= 0 && clz.indexOf('thermorel-360b') >= 0 && clz.indexOf('R536') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360b-thermorel.mjs') >= 0 && clz.indexOf('thermorel-360b') >= 0 && clz.indexOf('R536') >= 0))
       bad.push('③ CHANGELOG の第360便b の行(見出しより後・器と段の名・R536)');
     if (!(/S\('thermorel-360b', 'node tests\/exp-w360b-thermorel\.mjs', \['tests\/out\/thermorel-360b\.json'\]/.test(RT) && RT.indexOf('// ==== 第360便b の塊(ここから)====') > RT.indexOf('// ==== 第359便e の塊(ここまで)====') && RT.indexOf('// ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 thermorel-360b(第359便e の塊の後)');
     if (!(GI.indexOf('!tests/out/thermorel-360b.json') >= 0 && GI.indexOf('# ==== 第360便b の塊(ここから)====') > GI.indexOf('# ==== 第359便e の塊(ここまで)====') && GI.indexOf('# ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第359便e の塊の後)');
@@ -138078,7 +138078,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §430(§426 の後・正本・SYSTEM_PROMPT・候補・R538・仮の値の印・与えられた値・鍵の名)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第360便d**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360d-kqbody.mjs') >= 0 && clz.indexOf('kqbody-360d') >= 0 && clz.indexOf('R538') >= 0)) bad.push('③ CHANGELOG の第360便d の行(見出しより後・器と段の名・R538)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360d-kqbody.mjs') >= 0 && clz.indexOf('kqbody-360d') >= 0 && clz.indexOf('R538') >= 0)) bad.push('③ CHANGELOG の第360便d の行(見出しより後・器と段の名・R538)');
     if (!(/S\('kqbody-360d', 'node tests\/exp-w360d-kqbody\.mjs', \['tests\/out\/kqbody-360d\.json'\]/.test(RT) && RT.indexOf('// ==== 第360便d の塊(ここから)====') > RT.indexOf('// ==== 第359便e の塊(ここまで)====') && RT.indexOf('// ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 kqbody-360d(第359便e の塊の後)');
     if (!(GI.indexOf('!tests/out/kqbody-360d.json') > GI.indexOf('# ==== 第360便d の塊(ここから)====') && GI.indexOf('# ==== 第360便d の塊(ここから)====') > GI.indexOf('# ==== 第359便e の塊(ここまで)====') && GI.indexOf('# ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第359便e の塊の後)');
     if (!(PM.indexOf('# ==== 第360便d の塊(ここから)====') > PM.indexOf('# ==== 第359便f の塊(ここまで)====') && PM.indexOf('# ==== 第359便f の塊(ここまで)====') >= 0 && /behavior\.kqbody360d docs\.kqbody360d/.test(PM))) bad.push('③ post-merge に第360便d の塊(第359便f の塊の後)');
@@ -138271,7 +138271,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §431(§426 の後・正本・SYSTEM_PROMPT・候補・R539・探索の走行の記録・物理化学の側の決まった補正・数の組が 2 つ)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第360便e**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360e-softgasq.mjs') >= 0 && clz.indexOf('softgasq-360e') >= 0 && clz.indexOf('R539') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w360e-softgasq.mjs') >= 0 && clz.indexOf('softgasq-360e') >= 0 && clz.indexOf('R539') >= 0))
       bad.push('③ CHANGELOG の第360便e の行(見出しより後・器と段の名・R539)');
     if (!(/S\('softgasq-360e', 'node tests\/exp-w360e-softgasq\.mjs', \['tests\/out\/softgasq-360e\.json'\]/.test(RT) && RT.indexOf('// ==== 第360便e の塊(ここから)====') > RT.indexOf('// ==== 第359便e の塊(ここまで)====') && RT.indexOf('// ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 softgasq-360e(第359便e の塊の後)');
     if (!(GI.indexOf('!tests/out/softgasq-360e.json') >= 0 && GI.indexOf('# ==== 第360便e の塊(ここから)====') > GI.indexOf('# ==== 第359便e の塊(ここまで)====') && GI.indexOf('# ==== 第359便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第359便e の塊の後)');
@@ -138464,7 +138464,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §432(§431 の後・正本・SYSTEM_PROMPT・候補・R540・探索の走行の記録・物理化学の側の形・格子の端・並べる列・原仮定者の回答(2026-11-30))');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第361便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361a-r96he.mjs') >= 0 && clz.indexOf('r96he-361a') >= 0 && clz.indexOf('R540') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361a-r96he.mjs') >= 0 && clz.indexOf('r96he-361a') >= 0 && clz.indexOf('R540') >= 0))
       bad.push('③ CHANGELOG の第361便a の行(見出しより後・器と段の名・R540)');
     if (!(/S\('r96he-361a', 'node tests\/exp-w361a-r96he\.mjs', \['tests\/out\/r96he-361a\.json'\]/.test(RT) && RT.indexOf('// ==== 第361便a の塊(ここから)====') > RT.indexOf('// ==== 第360便e の塊(ここまで)====') && RT.indexOf('// ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 r96he-361a(第360便e の塊の後)');
     if (!(GI.indexOf('!tests/out/r96he-361a.json') >= 0 && GI.indexOf('# ==== 第361便a の塊(ここから)====') > GI.indexOf('# ==== 第360便e の塊(ここまで)====') && GI.indexOf('# ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第360便e の塊の後)');
@@ -138655,7 +138655,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §434(正本・SYSTEM_PROMPT・候補・R542・探索の走行の記録)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第361便c**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361c-r96box.mjs') >= 0 && clz.indexOf('r96box-361c') >= 0 && clz.indexOf('R542') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361c-r96box.mjs') >= 0 && clz.indexOf('r96box-361c') >= 0 && clz.indexOf('R542') >= 0))
       bad.push('③ CHANGELOG の第361便c の行(見出しより後・器と段の名・R542)');
     if (!(/S\('r96box-361c', 'node tests\/exp-w361c-r96box\.mjs', \['tests\/out\/r96box-361c\.json'\]/.test(RT) && RT.indexOf('// ==== 第361便c の塊(ここから)====') > RT.indexOf('// ==== 第360便e の塊(ここまで)====') && RT.indexOf('// ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 r96box-361c(第360便e の塊の後)');
     if (!(GI.indexOf('!tests/out/r96box-361c.json') >= 0 && GI.indexOf('# ==== 第361便c の塊(ここから)====') > GI.indexOf('# ==== 第360便e の塊(ここまで)====') && GI.indexOf('# ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第360便e の塊の後)');
@@ -138845,7 +138845,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §433(§431 の後・正本・SYSTEM_PROMPT・候補・R541・探索の走行の記録・物理化学の側の決まった補正・回転の準位を持つ道・数の組が 2 つ)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第361便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361b-r96h2.mjs') >= 0 && clz.indexOf('r96h2-361b') >= 0 && clz.indexOf('R541') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361b-r96h2.mjs') >= 0 && clz.indexOf('r96h2-361b') >= 0 && clz.indexOf('R541') >= 0))
       bad.push('③ CHANGELOG の第361便b の行(見出しより後・器と段の名・R541)');
     if (!(/S\('r96h2-361b', 'node tests\/exp-w361b-r96h2\.mjs', \['tests\/out\/r96h2-361b\.json'\]/.test(RT) && RT.indexOf('// ==== 第361便b の塊(ここから)====') > RT.indexOf('// ==== 第360便e の塊(ここまで)====') && RT.indexOf('// ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 r96h2-361b(第360便e の塊の後)');
     if (!(GI.indexOf('!tests/out/r96h2-361b.json') >= 0 && GI.indexOf('# ==== 第361便b の塊(ここから)====') > GI.indexOf('# ==== 第360便e の塊(ここまで)====') && GI.indexOf('# ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第360便e の塊の後)');
@@ -139317,7 +139317,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     for (const w of want) if (sec.indexOf(w) < 0) bad.push('③ PHYSICS〔第361便g〕に「' + w + '」が無い');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第361便g**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361g-parah2.mjs') >= 0 && clz.indexOf('parah2-361g') >= 0 && clz.indexOf('R546') >= 0)) bad.push('③ CHANGELOG の第361便g の行(見出しより後・器と段の名・R546)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w361g-parah2.mjs') >= 0 && clz.indexOf('parah2-361g') >= 0 && clz.indexOf('R546') >= 0)) bad.push('③ CHANGELOG の第361便g の行(見出しより後・器と段の名・R546)');
     if (!(/S\('parah2-361g', 'node tests\/exp-w361g-parah2\.mjs', \['tests\/out\/parah2-361g\.json'\]/.test(RT) && RT.indexOf('// ==== 第361便g の塊(ここから)====') > RT.indexOf('// ==== 第360便e の塊(ここまで)====') && RT.indexOf('// ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ 段の行 parah2-361g(第360便e の塊の後)');
     if (!(GI.indexOf('!tests/out/parah2-361g.json') >= 0 && GI.indexOf('# ==== 第361便g の塊(ここから)====') > GI.indexOf('# ==== 第360便e の塊(ここまで)====') && GI.indexOf('# ==== 第360便e の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第360便e の塊の後)');
     if (!(PM.indexOf('# ==== 第361便g の塊(ここから)====') > PM.indexOf('# ==== 第360便e の塊(ここまで)====') && PM.indexOf('# ==== 第360便e の塊(ここまで)====') >= 0 && /behavior\.parah2361g docs\.parah2361g/.test(PM))) bad.push('③ post-merge に第361便g の塊(第360便e の塊の後)');
@@ -140619,7 +140619,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(a0 >= 0 && a47 >= 0 && a47 < a0 && D0 && ai === D0.aiSpecOf())) bad.push('③ AI_SPEC §448(§447 の後・次の見出しまでが文書の lib の字)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365a-h2rot2.mjs') >= 0 && clz.indexOf('h2rot2-365a') >= 0 && clz.indexOf('R556') >= 0)) bad.push('③ CHANGELOG の第365便a の行(見出しより後・器と段の名・R556)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365a-h2rot2.mjs') >= 0 && clz.indexOf('h2rot2-365a') >= 0 && clz.indexOf('R556') >= 0)) bad.push('③ CHANGELOG の第365便a の行(見出しより後・器と段の名・R556)');
     if (!(/S\('h2rot2-365a', 'node tests\/exp-w365a-h2rot2\.mjs', \['tests\/out\/h2rot2-365a\.json'\]/.test(RT) && RT.indexOf('// ==== 第365便a の塊(ここから)====') > RT.indexOf('// ==== 第361便h の塊(ここまで)====') && RT.indexOf('// ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 h2rot2-365a(第361便h の塊の後)');
     if (!(GI.indexOf('!tests/out/h2rot2-365a.json') >= 0 && GI.indexOf('# ==== 第365便a の塊(ここから)====') > GI.indexOf('# ==== 第361便h の塊(ここまで)====') && GI.indexOf('# ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第361便h の塊の後)');
     if (!(PM.indexOf('# ==== 第365便a の塊(ここから)====') > PM.indexOf('# ==== 第364便b の塊(ここまで)====') && PM.indexOf('# ==== 第364便b の塊(ここまで)====') >= 0 && /behavior\.h2rot2365a docs\.h2rot2365a/.test(PM))) bad.push('③ post-merge に第365便a の塊(第364便b の塊の後)');
@@ -140817,7 +140817,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(a0 >= 0 && a47 >= 0 && a47 < a0 && D0 && ai === D0.aiSpecOf())) bad.push('③ AI_SPEC §449(§447 の後・次の見出しまでが文書の lib の字)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365b-gasrows.mjs') >= 0 && clz.indexOf('gasrows-365b') >= 0 && clz.indexOf('R557') >= 0)) bad.push('③ CHANGELOG の第365便b の行(見出しより後・器と段の名・R557)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365b-gasrows.mjs') >= 0 && clz.indexOf('gasrows-365b') >= 0 && clz.indexOf('R557') >= 0)) bad.push('③ CHANGELOG の第365便b の行(見出しより後・器と段の名・R557)');
     if (!(/S\('gasrows-365b', 'node tests\/exp-w365b-gasrows\.mjs', \['tests\/out\/gasrows-365b\.json'\]/.test(RT) && RT.indexOf('// ==== 第365便b の塊(ここから)====') > RT.indexOf('// ==== 第361便h の塊(ここまで)====') && RT.indexOf('// ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行(第361便h の塊の後)');
     if (!(GI.indexOf('!tests/out/gasrows-365b.json') >= 0 && GI.indexOf('# ==== 第365便b の塊(ここから)====') > GI.indexOf('# ==== 第361便h の塊(ここまで)====') && GI.indexOf('# ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第361便h の塊の後)');
     if (!(PM.indexOf('# ==== 第365便b の塊(ここから)====') > PM.indexOf('# ==== 第364便b の塊(ここまで)====') && PM.indexOf('# ==== 第364便b の塊(ここまで)====') >= 0 && /behavior\.gasrows365b docs\.gasrows365b/.test(PM))) bad.push('③ post-merge に第365便b の塊(第364便b の塊の後)');
@@ -141034,7 +141034,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(a0 >= 0 && a47 >= 0 && a47 < a0 && D0 && ai === D0.aiSpecOf())) bad.push('③ AI_SPEC §450(§447 の後・次の見出しまでが文書の lib の字)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便c**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365c-formgrid.mjs') >= 0 && clz.indexOf('formgrid-365c') >= 0 && clz.indexOf('R558') >= 0)) bad.push('③ CHANGELOG の第365便c の行(見出しより後・器と段の名・R558)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365c-formgrid.mjs') >= 0 && clz.indexOf('formgrid-365c') >= 0 && clz.indexOf('R558') >= 0)) bad.push('③ CHANGELOG の第365便c の行(見出しより後・器と段の名・R558)');
     if (!(/S\('formgrid-365c', 'node tests\/exp-w365c-formgrid\.mjs', \['tests\/out\/formgrid-365c\.json'\]/.test(RT) && RT.indexOf('// ==== 第365便c の塊(ここから)====') > RT.indexOf('// ==== 第361便h の塊(ここまで)====') && RT.indexOf('// ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 formgrid-365c(第361便h の塊の後)');
     if (!(GI.indexOf('!tests/out/formgrid-365c.json') >= 0 && GI.indexOf('# ==== 第365便c の塊(ここから)====') > GI.indexOf('# ==== 第361便h の塊(ここまで)====') && GI.indexOf('# ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第361便h の塊の後)');
     if (!(PM.indexOf('# ==== 第365便c の塊(ここから)====') > PM.indexOf('# ==== 第364便b の塊(ここまで)====') && PM.indexOf('# ==== 第364便b の塊(ここまで)====') >= 0 && /behavior\.formgrid365c docs\.formgrid365c/.test(PM))) bad.push('③ post-merge に第365便c の塊(第364便b の塊の後)');
@@ -141160,7 +141160,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(pc >= 0 && p0 > pc && p1 > p0 && /DEFAULT_WAVE_IDS="\$DEFAULT_WAVE_IDS docs\.twocol365d"/.test(PM.slice(p0, p1)))) bad.push('④ post-merge に第365便d の塊(第365便c の塊の後・鍵 1 本)');
     const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便d**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/lib-w365d-twocoldoc.mjs') >= 0 && clz.indexOf('R559') >= 0)) bad.push('④ CHANGELOG の第365便d の行(見出しより後・文書の lib の名・R559)');
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/lib-w365d-twocoldoc.mjs') >= 0 && clz.indexOf('R559') >= 0)) bad.push('④ CHANGELOG の第365便d の行(見出しより後・文書の lib の名・R559)');
     cases.push('④ AI_SPEC §451(次の見出しまで)・構成案(㉕ の塊の後ろ・見出しなしの段落 1)・post-merge・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
     // ⑤ 書かない語
     const dropOrig = (t) => L.ORIGINAL.reduce((s, [, o]) => s.split(o).join(''), t);
@@ -141209,6 +141209,65 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第365便d の塊(ここまで)====
+// ==== 第367便a の塊(ここから —— lint.changelogRowGuard367a・docs.changelogRowGuard367a の 2 ブロック。lint は beta・root の両方で走る・docs は root で SKIP)====
+// ---- 第367便a(統括の検証項目 R560): **道具の直し**(CHANGELOG の行の検査 —— html・器・正本・閾値は変えない)。本体は tests/lib-w367a-clrow.mjs(純関数)。
+// ----   lint.changelogRowGuard367a(Node だけ): (i) tests/qa.mjs の CHANGELOG の見出しを探す式の版の部分が、固定の数字(`v\d+\.\d+`・`v1\.4\d` の様に数字を \d や字の組で受ける式は落とす
+// ----     —— lint.changelogHeadRe351i の見る形〔開発中の形だけの式〕とは別の形)(ii) 「行が在る時だけ中身を見る」型の所(変数の名に依らない —— tools/qa-clrow-guard.mjs --check と同じ読み)の
+// ----     全部に、公開版(.0)の節で行が無ければ FAIL の守りが在る・型の外が 0(iii) いまの CHANGELOG で落ちる所 0・変異の自己試験(公開版の節から行を消すと全部の所で落ちる・
+// ----     開発中の節で行が無い写しでは落ちない・式を v1\.4\d に戻すと落ちる・守りを 1 か所外すと落ちる・型の外の書き方で落ちる・--apply の冪等)。
+// ----   docs.changelogRowGuard367a: PHYSICS〔第367便a〕(〔第365便d〕の後・必須の語・直す前と後の表 —— 「後」の列を lint の結果と照らす)・AI_SPEC §452・post-merge の塊・書かない語。
+{
+  await (async () => {   // 第310便c(heap)
+  const rd367a = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let G = null, err0 = null, res367a = null;
+  try { G = await import('file://' + path.join(ROOT, 'tests', 'lib-w367a-clrow.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.changelogRowGuard367a ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w367a-clrow-\d+$/.test(G.CLROW_LIB_VERSION)) bad.push('lib の版の名の型');
+      const R = G.checkLint367a(rd367a('tests/qa.mjs'), rd367a('CHANGELOG.md'));
+      res367a = R.res; bad.push(...R.bad); cases.push(...R.cases);
+      const TL = rd367a('tools/qa-clrow-guard.mjs');
+      for (const w of ['--check', '--apply', 'scanClrow367a', 'applyClrow367a']) if (TL.indexOf(w) < 0) bad.push('道具 tools/qa-clrow-guard.mjs に「' + w + '」が無い');
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.changelogRowGuard367a', bad.length === 0,
+      `**CHANGELOG の行の検査の、公開版の節での守りと、見出しを探す式の版**(第367便a・R560 —— 公開版の節で行が無ければ FAIL・開発中の節ではいまの形のまま): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.changelogRowGuard367a(root は SKIP)─────
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP docs.changelogRowGuard367a(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const F = { physics: rd367a('docs/PHYSICS.md'), spec: rd367a('docs/AI_SPEC.md'), postmerge: rd367a('tools/post-merge-qa.sh') };
+      const R = G.checkDocs367a(F, res367a);
+      bad.push(...R.bad); cases.push(...R.cases);
+      const sec = G.secOf367a(F.physics);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join('');
+      const MUT = [
+        ['表の「後」の列の字を変える', inSec('| 全部の所で落ちる |', '| 全部の所で通る |'), /^④ PHYSICS〔第367便a〕の直す前と後の表が lib の表と違う/],
+        ['節に言い切りの語', inSec('**⑧ 変えていないもの。**', '**⑧ 変えていないもの。** 守りは' + w + '。'), /^④ PHYSICS〔第367便a〕 に書かない語/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = G.checkDocs367a(Fm, res367a).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.changelogRowGuard367a', bad.length === 0,
+      `**CHANGELOG の行の検査の守りの文書**(第367便a・R560 —— PHYSICS〔第367便a〕・AI_SPEC §452・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第367便a の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
@@ -141367,7 +141426,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §354(§353 の後・正本・SYSTEM_PROMPT・候補・R462)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352y = cls.findIndex((l) => l.indexOf('**第352便y**') >= 0), cl352y = k352y >= 0 ? cls[k352y] : '';
-    if (k352y >= 0 && !(k352y > 0 && cl352y.indexOf('tests/exp-w352y-bgwindow.mjs') >= 0 && cl352y.indexOf('bgwindow-352y') >= 0 && cl352y.indexOf('R462') >= 0))
+    if ((k352y < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352y >= 0 && !(k352y > 0 && cl352y.indexOf('tests/exp-w352y-bgwindow.mjs') >= 0 && cl352y.indexOf('bgwindow-352y') >= 0 && cl352y.indexOf('R462') >= 0))
       bad.push('③ CHANGELOG の第352便y の行(見出しより後・器と段の名・R462)');
     if (!(/S\('bgwindow-352y', 'node tests\/exp-w352y-bgwindow\.mjs', \['tests\/out\/bgwindow-352y\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便y の塊(ここから)====') > RT.indexOf('// ==== 第352便x の塊(ここまで)====') && RT.indexOf('// ==== 第352便x の塊(ここまで)====') >= 0)) bad.push('③ 段の行 bgwindow-352y(第352便x の塊の後)');
     if (!(GI.indexOf('!tests/out/bgwindow-352y.json') >= 0 && GI.indexOf('# ==== 第352便y の塊(ここから)====') > GI.indexOf('# ==== 第352便x の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便x の塊の後)');
@@ -141557,7 +141616,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §355(§353 の後・正本・SYSTEM_PROMPT・候補・R463)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第352便za**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w352za-sconseq.mjs') >= 0 && clz.indexOf('sconseq-352za') >= 0 && clz.indexOf('R463') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w352za-sconseq.mjs') >= 0 && clz.indexOf('sconseq-352za') >= 0 && clz.indexOf('R463') >= 0))
       bad.push('③ CHANGELOG の第352便za の行(見出しより後・器と段の名・R463)');
     if (!(/S\('sconseq-352za', 'node tests\/exp-w352za-sconseq\.mjs', \['tests\/out\/sconseq-352za\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便za の塊(ここから)====') > RT.indexOf('// ==== 第352便x の塊(ここまで)====') && RT.indexOf('// ==== 第352便x の塊(ここまで)====') >= 0)) bad.push('③ 段の行 sconseq-352za(第352便x の塊の後)');
     if (!(GI.indexOf('!tests/out/sconseq-352za.json') >= 0 && GI.indexOf('# ==== 第352便za の塊(ここから)====') > GI.indexOf('# ==== 第352便x の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便x の塊の後)');
@@ -141745,7 +141804,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §358(§356 の後・正本・SYSTEM_PROMPT・候補・R466)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353b-maincol.mjs') >= 0 && clz.indexOf('maincol-353b') >= 0 && clz.indexOf('R466') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353b-maincol.mjs') >= 0 && clz.indexOf('maincol-353b') >= 0 && clz.indexOf('R466') >= 0))
       bad.push('③ CHANGELOG の第353便b の行(見出しより後・器と段の名・R466)');
     if (!(/S\('maincol-353b', 'node tests\/exp-w353b-maincol\.mjs', \['tests\/out\/maincol-353b\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便b の塊(ここから)====') > RT.indexOf('// ==== 第352便za の塊(ここまで)====') && RT.indexOf('// ==== 第352便za の塊(ここまで)====') >= 0)) bad.push('③ 段の行 maincol-353b(第352便za の塊の後)');
     if (!(GI.indexOf('!tests/out/maincol-353b.json') >= 0 && GI.indexOf('# ==== 第353便b の塊(ここから)====') > GI.indexOf('# ==== 第352便za の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便za の塊の後)');
@@ -141934,7 +141993,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §362(§356 の後・正本・SYSTEM_PROMPT・候補・R470)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第353便f**') >= 0), clz = kz >= 0 ? cls[kz] : '';
-    if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353f-ratesum.mjs') >= 0 && clz.indexOf('ratesum-353f') >= 0 && clz.indexOf('R470') >= 0))
+    if ((kz < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w353f-ratesum.mjs') >= 0 && clz.indexOf('ratesum-353f') >= 0 && clz.indexOf('R470') >= 0))
       bad.push('③ CHANGELOG の第353便f の行(見出しより後・器と段の名・R470)');
     if (!(/S\('ratesum-353f', 'node tests\/exp-w353f-ratesum\.mjs', \['tests\/out\/ratesum-353f\.json'\]/.test(RT) && RT.indexOf('// ==== 第353便f の塊(ここから)====') > RT.indexOf('// ==== 第352便za の塊(ここまで)====') && RT.indexOf('// ==== 第352便za の塊(ここまで)====') >= 0)) bad.push('③ 段の行 ratesum-353f(第352便za の塊の後)');
     if (!(GI.indexOf('!tests/out/ratesum-353f.json') >= 0 && GI.indexOf('# ==== 第353便f の塊(ここから)====') > GI.indexOf('# ==== 第352便za の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便za の塊の後)');
@@ -142441,7 +142500,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §331(§329 の後・正本・SYSTEM_PROMPT・候補・R439)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352b = cls.findIndex((l) => l.indexOf('**第352便b**') >= 0), cl352b = k352b >= 0 ? cls[k352b] : '';
-    if (k352b >= 0 && !(k352b > 0 && cl352b.indexOf('tests/exp-w352b-provisional.mjs') >= 0 && cl352b.indexOf('provisional-352b') >= 0 && cl352b.indexOf('R439') >= 0))
+    if ((k352b < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352b >= 0 && !(k352b > 0 && cl352b.indexOf('tests/exp-w352b-provisional.mjs') >= 0 && cl352b.indexOf('provisional-352b') >= 0 && cl352b.indexOf('R439') >= 0))
       bad.push('③ CHANGELOG の第352便b の行(見出しより後・器と段の名・R439)');
     if (!(/S\('provisional-352b', 'node tests\/exp-w352b-provisional\.mjs', \['tests\/out\/provisional-352b\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便b の塊(ここから)====') > RT.indexOf('// ==== 第351便k の塊(ここまで)====') && RT.indexOf('// ==== 第351便k の塊(ここまで)====') >= 0)) bad.push('③ 段の行 provisional-352b(第351便k の塊の後)');
     if (!(GI.indexOf('!tests/out/provisional-352b.json') >= 0 && GI.indexOf('# ==== 第352便b の塊(ここから)====') > GI.indexOf('# ==== 第351便k の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便k の塊の後)');
@@ -142679,7 +142738,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §332(§329 の後・正本・SYSTEM_PROMPT・候補・R440)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352c = cls.findIndex((l) => l.indexOf('**第352便c**') >= 0), cl352c = k352c >= 0 ? cls[k352c] : '';
-    if (k352c >= 0 && !(k352c > 0 && cl352c.indexOf('tests/exp-w352c-refaxis.mjs') >= 0 && cl352c.indexOf('refaxis-352c') >= 0 && cl352c.indexOf('R440') >= 0))
+    if ((k352c < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352c >= 0 && !(k352c > 0 && cl352c.indexOf('tests/exp-w352c-refaxis.mjs') >= 0 && cl352c.indexOf('refaxis-352c') >= 0 && cl352c.indexOf('R440') >= 0))
       bad.push('③ CHANGELOG の第352便c の行(見出しより後・器と段の名・R440)');
     if (!(/S\('refaxis-352c', 'node tests\/exp-w352c-refaxis\.mjs', \['tests\/out\/refaxis-352c\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便c の塊(ここから)====') > RT.indexOf('// ==== 第351便k の塊(ここまで)====') && RT.indexOf('// ==== 第351便k の塊(ここまで)====') >= 0)) bad.push('③ 段の行 refaxis-352c(第351便k の塊の後)');
     if (!(GI.indexOf('!tests/out/refaxis-352c.json') >= 0 && GI.indexOf('# ==== 第352便c の塊(ここから)====') > GI.indexOf('# ==== 第351便k の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便k の塊の後)');
@@ -142872,7 +142931,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §333(§329 の後・正本・SYSTEM_PROMPT・候補・R441)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352d = cls.findIndex((l) => l.indexOf('**第352便d**') >= 0), cl352d = k352d >= 0 ? cls[k352d] : '';
-    if (k352d >= 0 && !(k352d > 0 && cl352d.indexOf('tests/exp-w352d-precsense.mjs') >= 0 && cl352d.indexOf('precsense-352d') >= 0 && cl352d.indexOf('R441') >= 0))
+    if ((k352d < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352d >= 0 && !(k352d > 0 && cl352d.indexOf('tests/exp-w352d-precsense.mjs') >= 0 && cl352d.indexOf('precsense-352d') >= 0 && cl352d.indexOf('R441') >= 0))
       bad.push('③ CHANGELOG の第352便d の行(見出しより後・器と段の名・R441)');
     if (!(/S\('precsense-352d', 'node tests\/exp-w352d-precsense\.mjs', \['tests\/out\/precsense-352d\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便d の塊(ここから)====') > RT.indexOf('// ==== 第351便k の塊(ここまで)====') && RT.indexOf('// ==== 第351便k の塊(ここまで)====') >= 0)) bad.push('③ 段の行 precsense-352d(第351便k の塊の後)');
     if (!(GI.indexOf('!tests/out/precsense-352d.json') >= 0 && GI.indexOf('# ==== 第352便d の塊(ここから)====') > GI.indexOf('# ==== 第351便k の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便k の塊の後)');
@@ -143054,7 +143113,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §334(§329 の後・正本・SYSTEM_PROMPT・候補・R442)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352e = cls.findIndex((l) => l.indexOf('**第352便e**') >= 0), cl352e = k352e >= 0 ? cls[k352e] : '';
-    if (k352e >= 0 && !(k352e > 0 && cl352e.indexOf('tests/exp-w352e-sunrecv.mjs') >= 0 && cl352e.indexOf('sunrecv-352e') >= 0 && cl352e.indexOf('R442') >= 0))
+    if ((k352e < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352e >= 0 && !(k352e > 0 && cl352e.indexOf('tests/exp-w352e-sunrecv.mjs') >= 0 && cl352e.indexOf('sunrecv-352e') >= 0 && cl352e.indexOf('R442') >= 0))
       bad.push('③ CHANGELOG の第352便e の行(見出しより後・器と段の名・R442)');
     if (!(/S\('sunrecv-352e', 'node tests\/exp-w352e-sunrecv\.mjs', \['tests\/out\/sunrecv-352e\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便e の塊(ここから)====') > RT.indexOf('// ==== 第351便k の塊(ここまで)====') && RT.indexOf('// ==== 第351便k の塊(ここまで)====') >= 0)) bad.push('③ 段の行 sunrecv-352e(第351便k の塊の後)');
     if (!(GI.indexOf('!tests/out/sunrecv-352e.json') >= 0 && GI.indexOf('# ==== 第352便e の塊(ここから)====') > GI.indexOf('# ==== 第351便k の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便k の塊の後)');
@@ -143234,7 +143293,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §335(§329 の後・正本・SYSTEM_PROMPT・候補・R443)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352f = cls.findIndex((l) => l.indexOf('**第352便f**') >= 0), cl352f = k352f >= 0 ? cls[k352f] : '';
-    if (k352f >= 0 && !(k352f > 0 && cl352f.indexOf('tests/exp-w352f-galdisk.mjs') >= 0 && cl352f.indexOf('galdisk-352f') >= 0 && cl352f.indexOf('R443') >= 0))
+    if ((k352f < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352f >= 0 && !(k352f > 0 && cl352f.indexOf('tests/exp-w352f-galdisk.mjs') >= 0 && cl352f.indexOf('galdisk-352f') >= 0 && cl352f.indexOf('R443') >= 0))
       bad.push('③ CHANGELOG の第352便f の行(見出しより後・器と段の名・R443)');
     if (!(/S\('galdisk-352f', 'node tests\/exp-w352f-galdisk\.mjs', \['tests\/out\/galdisk-352f\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便f の塊(ここから)====') > RT.indexOf('// ==== 第351便k の塊(ここまで)====') && RT.indexOf('// ==== 第351便k の塊(ここまで)====') >= 0)) bad.push('③ 段の行 galdisk-352f(第351便k の塊の後)');
     if (!(GI.indexOf('!tests/out/galdisk-352f.json') >= 0 && GI.indexOf('# ==== 第352便f の塊(ここから)====') > GI.indexOf('# ==== 第351便k の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第351便k の塊の後)');
@@ -143421,7 +143480,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §337(§336 の後・正本・SYSTEM_PROMPT・候補・R445)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352h = cls.findIndex((l) => l.indexOf('**第352便h**') >= 0), cl352h = k352h >= 0 ? cls[k352h] : '';
-    if (k352h >= 0 && !(k352h > 0 && cl352h.indexOf('tests/exp-w352h-venusbal.mjs') >= 0 && cl352h.indexOf('venusbal-352h') >= 0 && cl352h.indexOf('R445') >= 0))
+    if ((k352h < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352h >= 0 && !(k352h > 0 && cl352h.indexOf('tests/exp-w352h-venusbal.mjs') >= 0 && cl352h.indexOf('venusbal-352h') >= 0 && cl352h.indexOf('R445') >= 0))
       bad.push('③ CHANGELOG の第352便h の行(見出しより後・器と段の名・R445)');
     if (!(/S\('venusbal-352h', 'node tests\/exp-w352h-venusbal\.mjs', \['tests\/out\/venusbal-352h\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便h の塊(ここから)====') > RT.indexOf('// ==== 第352便f の塊(ここまで)====') && RT.indexOf('// ==== 第352便f の塊(ここまで)====') >= 0)) bad.push('③ 段の行 venusbal-352h(第352便f の塊の後)');
     if (!(GI.indexOf('!tests/out/venusbal-352h.json') >= 0 && GI.indexOf('# ==== 第352便h の塊(ここから)====') > GI.indexOf('# ==== 第352便f の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便f の塊の後)');
@@ -143612,7 +143671,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §338(§336 の後・正本・SYSTEM_PROMPT・候補・R446)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352i = cls.findIndex((l) => l.indexOf('**第352便i**') >= 0), cl352i = k352i >= 0 ? cls[k352i] : '';
-    if (k352i >= 0 && !(k352i > 0 && cl352i.indexOf('tests/exp-w352i-stableprec.mjs') >= 0 && cl352i.indexOf('stableprec-352i') >= 0 && cl352i.indexOf('R446') >= 0))
+    if ((k352i < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352i >= 0 && !(k352i > 0 && cl352i.indexOf('tests/exp-w352i-stableprec.mjs') >= 0 && cl352i.indexOf('stableprec-352i') >= 0 && cl352i.indexOf('R446') >= 0))
       bad.push('③ CHANGELOG の第352便i の行(見出しより後・器と段の名・R446)');
     if (!(/S\('stableprec-352i', 'node tests\/exp-w352i-stableprec\.mjs', \['tests\/out\/stableprec-352i\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便i の塊(ここから)====') > RT.indexOf('// ==== 第352便f の塊(ここまで)====') && RT.indexOf('// ==== 第352便f の塊(ここまで)====') >= 0)) bad.push('③ 段の行 stableprec-352i(第352便f の塊の後)');
     if (!(GI.indexOf('!tests/out/stableprec-352i.json') >= 0 && GI.indexOf('# ==== 第352便i の塊(ここから)====') > GI.indexOf('# ==== 第352便f の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第352便f の塊の後)');
@@ -143803,7 +143862,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       bad.push('③ AI_SPEC §340(§336 の後・正本・SYSTEM_PROMPT・候補・R448)');
     const cb = CLx.search(/^## v1\.48(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const k352k = cls.findIndex((l) => l.indexOf('**第352便k**') >= 0), cl352k = k352k >= 0 ? cls[k352k] : '';
-    if (k352k >= 0 && !(k352k > 0 && cl352k.indexOf('tests/exp-w352k-spinform.mjs') >= 0 && cl352k.indexOf('spinform-352k') >= 0 && cl352k.indexOf('R448') >= 0))
+    if ((k352k < 0 && /^## v\d+\.\d+\.0[((]/.test(cls[0] || '')) || k352k >= 0 && !(k352k > 0 && cl352k.indexOf('tests/exp-w352k-spinform.mjs') >= 0 && cl352k.indexOf('spinform-352k') >= 0 && cl352k.indexOf('R448') >= 0))
       bad.push('③ CHANGELOG の第352便k の行(見出しより後・器と段の名・R448)');
     if (!(/S\('spinform-352k', 'node tests\/exp-w352k-spinform\.mjs', \['tests\/out\/spinform-352k\.json'\]/.test(RT) && RT.indexOf('// ==== 第352便k の塊(ここから)====') > RT.indexOf('// ==== 第352便f の塊(ここまで)====') && RT.indexOf('// ==== 第352便f の塊(ここまで)====') >= 0)) bad.push('③ 段の行 spinform-352k(第352便f の塊の後)');
     if (!(GI.indexOf('!tests/out/spinform-352k.json') >= 0 && GI.indexOf('# ==== 第352便k の塊(ここから)====') > GI.indexOf('# ==== 第352便f の塊(ここまで)====') && GI.indexOf('# ==== 第352便f の塊(ここまで)====') >= 0)) bad.push('③ .gitignore の例外(第352便f の塊の後)');
