@@ -86504,7 +86504,7 @@ B_HM = 2 B_混 − (B_HH + B_MM) ÷ 2(数の割合 1/2 —— 同じ種の対は
 
 〔第367便d — 夜の照合: 配信の走行の終わりを待つ段と、post-merge の塊の並び〕(統括の検証項目 R563)
 
-(**道具と検査と文書だけ —— beta/index.html と root の index.html と sw.js は 1 byte も変えていない・照合の 2 段と判定の段の字・閾値・正本の数の葉は変えていない**・道具 `tools/nightly-wait-pages.sh`・lib `tests/lib-w367d-nightlywait.mjs`(版 w367d-nightlywait-lib-1))。原仮定者の指示(2026-12-04)「添付ファイルを参考に改善する」を受けた、夜の照合と post-merge の道具の読み直し。
+(**道具と検査と文書だけ —— beta/index.html と root の index.html と sw.js は 1 byte も変えていない・照合の 2 段と判定の段の字・閾値・正本の数の葉は変えていない**・道具 `tools/nightly-wait-pages.sh`・lib `tests/lib-w367d-nightlywait.mjs`(版 w367d-nightlywait-lib-1))。原仮定者の指示(2026-12-04)を受けた、夜の照合と post-merge の道具の読み直し。
 
 **① 何が起きる型か。** `.github/workflows/nightly.yml` の job `pages-collate` は、GitHub Pages が配っている html と、git の html を照合する(取得できなかった時は informational・取得できて不一致の時は FAIL)。main に入った直後に、配信の走行(`pages build and deployment`)が終わる前に照合が走ると、配られているのは前のコミットの html なので、照合は「取得できて不一致」に成り、FAIL に数えられる。配信物と git の食い違いではなく、照合の時刻が配信より早いことから来る型である。
 
