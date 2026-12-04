@@ -134350,8 +134350,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   const DECL356F = {
     jobs: ['preflight', 'qa', 'perf'],
     before: { qa: '事前検査 → 依存の導入 → 全部の検査(直列)', perf: '性能の門' },
-    preflight: { timeout: 90, timeoutNow: 120, node: '24', run: 'npm run test:preflight', artifact: 'qa-preflight-${{ matrix.name }}' },   // 第359便f: timeout = 本枝の表 1 の当時の上限・timeoutNow = 今の ci.yml の上限(90 → 120 分)
-    qa: { timeout: 240, node: '24', run: 'npm test', artifact: 'qa-results-${{ matrix.name }}' },
+    preflight: { timeout: 90, timeoutNow: 120, node: '24.22.3', run: 'npm run test:preflight', artifact: 'qa-preflight-${{ matrix.name }}' },   // 第359便f: timeout = 本枝の表 1 の当時の上限・timeoutNow = 今の ci.yml の上限(90 → 120 分)
+    qa: { timeout: 240, node: '24.22.3', run: 'npm test', artifact: 'qa-results-${{ matrix.name }}' },
     perf: { timeout: 15 },
     matrix: [['root', 'index.html'], ['beta', 'beta/index.html']],
   };
@@ -140702,7 +140702,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (RC.diffs.o2.n > 0) bad.push('② 酸素と水の行の作り直しが正本と違う(' + RC.diffs.o2.n + ' 葉・最大 ' + RC.diffs.o2.worst + ')—— 器を走らせ直して正本を書き直す');
         if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
         const Z = L.pureScenes(CA);
-        if (!(['z1', 'z2', 'z3'].every((k) => Z[k].ok && J.pure.scenes[k].ok === true && Math.abs(Z[k].max - J.pure.scenes[k].max) <= L.DECL.zero[k]))) bad.push('② 零試験 z1・z2・z3 の作り直しが正本と違う(どちらも門の内で、差が門の値の内 —— Node の版で末の桁が動く)');
+        const NP367f = await import('file://' + path.join(ROOT, 'tests', 'lib-w367f-nodepin.mjs'));   // 第367便f: 零試験の、正本との差の幅
+        if (!(['z1', 'z2', 'z3'].every((k) => Z[k].ok && J.pure.scenes[k].ok === true && Math.abs(Z[k].max - J.pure.scenes[k].max) <= L.DECL.zero[k] && NP367f.zeroWithin(Z[k].max, J.pure.scenes[k].max, NP367f.DECL.zeroWidth['365b'][k])))) bad.push('② 零試験 z1・z2・z3 の作り直しが正本と違う(どちらも門の内で、差が門の値の内 —— Node の版で末の桁が動く)');
         cases.push(`② 酸素(1 つの中心の粒)と水の押しの外れ 12 行を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves})・零試験 z1(${Z.z1.max.toExponential(2)})・z2・z3`);
         // ③ QA の中で別に書いた式
         let n3 = 0;
@@ -140900,7 +140901,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (RC.diffs.recount.n > 0) bad.push('② 押しの外れ 5・10 K の作り直しが正本と違う(' + RC.diffs.recount.n + ' 葉・最大 ' + RC.diffs.recount.worst + ')—— 器を走らせ直して正本を書き直す');
         if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length);
         const Z = L.pureScenes();
-        if (!(['z1', 'z3', 'z4'].every((k) => Z[k].ok && J.pure.gates[k] === true) && ['z3', 'z4'].every((k) => near(Z[k].max, J.pure.scenes[k].max, 1e-6)) && Z.z1.max <= L.DECL.zero.z1 && J.pure.scenes.z1.max <= L.DECL.zero.z1)) bad.push('② 零試験 z1・z3・z4 の作り直しが正本と違う(z1 は丸めの桁の値 —— Node の版で動くので、門の内かだけを見る)');
+        const NP367f = await import('file://' + path.join(ROOT, 'tests', 'lib-w367f-nodepin.mjs'));   // 第367便f: 零試験の、正本との差の幅
+        if (!(['z1', 'z3', 'z4'].every((k) => Z[k].ok && J.pure.gates[k] === true) && ['z3', 'z4'].every((k) => near(Z[k].max, J.pure.scenes[k].max, 1e-6)) && Z.z1.max <= L.DECL.zero.z1 && J.pure.scenes.z1.max <= L.DECL.zero.z1 && NP367f.zeroWithin(Z.z1.max, J.pure.scenes.z1.max, NP367f.DECL.zeroWidth['365c'].z1))) bad.push('② 零試験 z1・z3・z4 の作り直しが正本と違う(z1 は丸めの桁の値 —— Node の版で動くので、門の内かだけを見る)');
         cases.push(`② 格子の点 (10, 0.75) の押しの外れ 5・10 K を作り直して正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves})・零試験 z1(${Z.z1.max.toExponential(2)})・z3・z4`);
         // ③ QA の中で別に書いた式
         let n3 = 0;
