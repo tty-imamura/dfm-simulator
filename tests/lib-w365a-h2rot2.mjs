@@ -152,6 +152,11 @@ export function recCompare(J0, rows) {
   for (const r of J0.one) { const rv = recVal(rows, 'one-B', r.form, r.K, { qty: 'B-normal' }); out.push({ what: 'one-B', form: r.form, K: r.K, mine: r.B, rec: rv, d: rv === null ? null : r.B - rv }); }
   return out;
 }
+/** 記録との照らしの行(cmp)の鍵の組 [what, form, K] の、宣言の全部(第367便b —— 宣言 DECL.pairs・DECL.forms・DECL.TK と recCompare の行の種類から作る。門 rec が、行の鍵の組とちょうど 1 対 1 で照らす) */
+export const CMP_WHAT = fz(['B-normal', ...DECL.pairs.map(([nm]) => 'B-' + nm), 'one-B']);
+export const CMP_KEYS = fz(CMP_WHAT.flatMap((w) => DECL.forms.flatMap((f) => DECL.TK.map((Kk) => JSON.stringify([w, f, Kk])))));
+/** 行の鍵の並び ks が、宣言の全部 want と、ちょうど 1 対 1(件数が同じ・重なりなし・全部が在る) */
+export const keysOnce = (ks, want) => ks.length === want.length && new Set(ks).size === ks.length && want.every((k) => ks.includes(k));
 /** 基底を 1 段広げた版との差(記録の行から —— 器は数え直さない) */
 export function convRows(rows) { return DECL.forms.flatMap((f) => DECL.pairs.map(([nm]) => { const h = rows.filter((r) => r.set === 'conv' && r.form === f && r.pair === nm && r.K === DECL.conv.K); return { form: f, pair: nm, n: h.length, d: h.length === 1 ? h[0].value : null }; })); }
 /** 門の外だった零試験(記録の行から —— 門にしない) */
@@ -175,7 +180,7 @@ export function gatesOf(J0) {
     pure: Object.keys(J0.pure.gates).length === DECL.zeroList.length && DECL.zeroList.every((k) => Object.keys(J0.pure.gates).filter((g) => g === k).length === 1 && J0.pure.gates[k] === true),
     recount: J0.recount.length === DECL.forms.length * DECL.TK.length && DECL.forms.every((f) => DECL.TK.every((Kk) => J0.recount.filter((r) => r.form === f && r.K === Kk).length === 1)) && J0.recount.every((r) => fin(r.B) && ['pp', 'po', 'oo'].every((nm) => fin(r.pairs[nm]))),
     one: J0.one.length === DECL.forms.length * DECL.TK.length && DECL.forms.every((f) => DECL.TK.every((Kk) => J0.one.filter((r) => r.form === f && r.K === Kk).length === 1)) && J0.one.every((r) => fin(r.B)),
-    rec: J0.cmp.length === DECL.forms.length * DECL.TK.length * 5 && J0.cmp.every((r) => r.d !== null && Math.abs(r.d) <= DECL.recTol),
+    rec: J0.cmp.length === DECL.forms.length * DECL.TK.length * 5 && J0.cmp.every((r) => r.d !== null && Math.abs(r.d) <= DECL.recTol) && keysOnce(J0.cmp.map((r) => JSON.stringify([r.what, r.form, r.K])), CMP_KEYS) && J0.cmp.every((r) => typeof r.d === 'number' && Number.isFinite(r.d)),
     conv: J0.conv.length === DECL.forms.length * DECL.pairs.length && DECL.forms.every((f) => DECL.pairs.every(([nm]) => J0.conv.filter((r) => r.form === f && r.pair === nm).length === 1)) && J0.conv.every((r) => r.n === 1 && fin(r.d) && Math.abs(r.d) <= DECL.conv.gate),
     settle: J0.settleUnstable === 0,
   };
