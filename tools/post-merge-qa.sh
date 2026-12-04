@@ -2179,6 +2179,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.formgrid365c docs.formgrid365c"
 #   文書の lib の字・2 列の表の決まり・記録の葉と表の字の照らし・AI_SPEC §451・構成案の段落・書かない語)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.twocol365d"
 # ==== 第365便d の塊(ここまで)====
+# ==== 第367便d の塊(ここから)====
+# 第367便d(統括の検証項目 R563 —— 道具の直し・html は変えない・器と段は作らない): 枝 d の新設 2 本(lint.nightlyWait367d —— 夜の照合の、照合の前に配信の走行の終わりを待つ段
+#   〔道具 tools/nightly-wait-pages.sh を偽の gh で 6 通り・nightly.yml の照合の 2 段と判定の段の字は基点と同じ・権限は actions: read だけを足した〕と、post-merge の塊の並び
+#   〔WAVE_IDS= の行の直前の塊がいちばん新しい便の塊〕/ docs.nightlyWait367d —— PHYSICS〔第367便d〕・AI_SPEC §455・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nightlyWait367d docs.nightlyWait367d"
+# ==== 第367便d の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

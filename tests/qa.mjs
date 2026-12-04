@@ -141209,6 +141209,98 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第365便d の塊(ここまで)====
+// ==== 第367便d の塊(ここから —— lint.nightlyWait367d・docs.nightlyWait367d の 2 ブロック。root は SKIP)====
+// ---- 第367便d(原仮定者の指示(2026-12-04)・統括の検証項目 R563): **道具の直し**(夜の照合の、照合の前に「配信の走行の終わりを待つ」段 —— 照合の 2 段と判定の段は 1 字も変えない・
+// ----   html・正本・段は変えない)と、post-merge の塊の並び。
+// ----   lint.nightlyWait367d(Node と bash だけ —— html を読まない。本体は tests/lib-w367d-nightlywait.mjs): ① 道具 tools/nightly-wait-pages.sh を、偽の gh(一時のディレクトリの
+// ----     PATH の頭 —— GitHub へは出ない)で 6 通り回す —— どれも終了コード 0・最後の 1 行の型が場合ごとに違う・道具の字(既定 30 秒・900 秒・短くする向きだけ・exit は 0 だけ)
+// ----     ② nightly.yml の job pages-collate: 待つ段が checkout の後・照合の段の前・照合の 2 段と判定の段の字が基点と同じ(sha256)・足した字を外すと基点の job の本文・
+// ----     権限は contents: read と actions: read だけ・GH_TOKEN は待つ段だけ・秘密の値なし・外の action は基点と同じ・照合の呼び出し 2
+// ----     ③ post-merge: `WAVE_IDS=` の行の直前の塊がいちばん新しい便の塊・qa の中の塊の前後を見る比べが全部通る・第352便の塊を読む口が移す前と同じ鍵の集合。
+// ----     変異の自己試験 8 種(待つ段を判定の段の後ろへ・判定の段を 1 字・権限を足す・末尾に古い便の塊・読み直しの段・GH_TOKEN を秘密の値に・道具の exit を 1 に〔走らせる〕・第352便m の塊を末尾へ)。
+// ----   docs.nightlyWait367d(本体は同じ lib の checkDocs): PHYSICS〔第367便d〕の位置と必須の語と試しの表・AI_SPEC §455・post-merge の塊・書かない語。変異の自己試験 3 種。
+{
+  await (async () => {   // 第310便c(heap)
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP lint.nightlyWait367d(beta 対象でない: ' + TARGET + ')'); console.log('SKIP docs.nightlyWait367d(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  const rd367d = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let G = null, err0 = null, rows367d = null;
+  try { G = await import('file://' + path.join(ROOT, 'tests', 'lib-w367d-nightlywait.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── lint.nightlyWait367d ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w367d-nightlywait-lib-\d+$/.test(G.DOC_LIB_VERSION)) bad.push('lib の版の名の型');
+      const os367d = (await import('node:os')).default, { spawnSync: sp367d } = await import('node:child_process');
+      const dep = { fs, path, os: os367d, spawnSync: sp367d, root: ROOT };
+      rows367d = G.runToolCases(dep);
+      const F = { tool: rd367d(G.TOOL), ny: rd367d(G.NIGHTLY), pm: rd367d('tools/post-merge-qa.sh'), qa: rd367d('tests/qa.mjs') };
+      for (const R of [G.checkToolRows(rows367d), G.checkToolText(F.tool), G.checkNightly(F.ny), G.checkPostMergeTail(F.pm), G.checkOrderRelations(F.qa, F.pm), G.checkWave352(F.pm)]) { bad.push(...R.bad); cases.push(...R.cases); }
+      // 変異の自己試験(種が無い変異は空振りとして落とす)
+      const rep = (t, a, b) => (String(t).indexOf(a) >= 0 ? String(t).replace(a, b) : null);
+      const mvWait = (() => { const z = rep(F.ny, G.ADDED_STEP, ''); return z && z.indexOf(G.KEEP_TO) >= 0 ? z.replace(G.KEEP_TO, G.KEEP_TO + G.ADDED_STEP) : null; })();
+      const oldBlock = '# ==== 第352便m の塊(ここから)====';
+      const pmTail = (blk) => rep(F.pm, G.WAVE_IDS_LINE, '\n' + blk + G.WAVE_IDS_LINE);
+      const pmMoveM = (() => { const a = F.pm.indexOf(oldBlock), e0 = '# ==== 第352便m の塊(ここまで)====\n', b = F.pm.indexOf(e0); if (!(a >= 0 && b > a)) return null; const blk = F.pm.slice(a, b + e0.length); const z = F.pm.slice(0, a) + F.pm.slice(b + e0.length); return z.replace(G.WAVE_IDS_LINE, '\n' + blk + G.WAVE_IDS_LINE.slice(1)); })();   // blk は改行で終わる
+      const tool1 = (() => { const z = rep(F.tool, 'echo "nightly-wait-pages: wait=$1 $2 —— $TAIL"; exit 0; }', 'echo "nightly-wait-pages: wait=$1 $2 —— $TAIL"; exit 1; }'); if (!z) return null; const p = path.join(os367d.tmpdir(), 'w367d-mut-' + process.pid + '.sh'); fs.writeFileSync(p, z); return p; })();
+      const MUT = [
+        ['待つ段を、判定の段の後ろへ動かす', mvWait, (x) => G.checkNightly(x).bad, /^② 待つ段が、checkout の後・照合の段の前に無い/],
+        ['判定の段を 1 字変える(不一致の fail=1 を fail=0 に)', rep(F.ny, 'git が不一致(取得できているので再現可能): $j"; fail=1 ;;', 'git が不一致(取得できているので再現可能): $j"; fail=0 ;;'), (x) => G.checkNightly(x).bad, /^② 照合の 2 段と判定の段の字が、基点と同じでない/],
+        ['job の権限を足す(pull-requests: write)', rep(F.ny, '      actions: read\n', '      actions: read\n      pull-requests: write\n'), (x) => G.checkNightly(x).bad, /^② job pages-collate の権限が/],
+        ['末尾に古い便の塊を置く(第300便z)', pmTail('# ==== 第300便z の塊(ここから)====\nDEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.qaOrder"\n# ==== 第300便z の塊(ここまで)===='), (x) => G.checkPostMergeTail(x).bad, /^③ `WAVE_IDS=` の行の直前の塊/],
+        ['不一致の後の読み直しの段を足す', rep(F.ny, G.KEEP_TO, G.KEEP_TO + '      - name: root の読み直し\n        run: tests/ci-pages-collate.sh --path index.html --scan 20 | tee root.json\n'), (x) => G.checkNightly(x).bad, /^② 照合の呼び出しの数が/],
+        ['GH_TOKEN を秘密の値に', rep(F.ny, 'GH_TOKEN: ${{ github.token }}', 'GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}'), (x) => G.checkNightly(x).bad, /^② GH_TOKEN が/],
+        ['道具の 1 行の後の exit を 1 にした写しを走らせる', tool1, (p) => G.checkToolRows(G.runToolCases(Object.assign({}, dep, { tool: p }))).bad, /^① 道具の試し「すぐ completed.名で見分ける.」の終了コードが 0 でない/],
+        ['第352便m の塊を末尾へ戻す', pmMoveM, (x) => G.checkWave352(x).bad.concat(G.checkPostMergeTail(x).bad), /^③ 第352便m の塊が、第352便l と n の間に無い/],
+      ];
+      const sc = [];
+      try {
+        for (const [nm, Fm, runM, re] of MUT) {
+          if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+          const hit = runM(Fm).some((b) => re.test(b));
+          if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+          sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+        }
+      } finally { if (tool1) { try { fs.unlinkSync(tool1); } catch (e) { /* 一時のファイル */ } } }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.nightlyWait367d', bad.length === 0,
+      `**夜の照合の、照合の前に配信の走行の終わりを待つ段と、post-merge の塊の並び**(第367便d・R563 —— 待ちは判定に関わらない・照合の 2 段と判定の段は基点と同じ・権限は actions: read だけを足した): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.nightlyWait367d ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!rows367d) throw new Error('道具の試しの行が無い(lint.nightlyWait367d の例外)');
+      const F = { physics: rd367d('docs/PHYSICS.md'), spec: rd367d('docs/AI_SPEC.md'), postmerge: rd367d('tools/post-merge-qa.sh') };
+      const R = G.checkDocs(F, rows367d);
+      bad.push(...R.bad); cases.push(...R.cases);
+      const sec = G.secOf(F.physics), A = G.a455Of(F.spec);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '認', '確'].reverse().join('');
+      const MUT = [
+        ['試しの表の 1 行の型を変える', inSec('| 0 | `wait=timeout` |', '| 0 | `wait=done-now` |'), /^④ PHYSICS〔第367便d〕の試しの表に「ずっと in_progress/],
+        ['節に言い切りの語', inSec('**⑨ 言わないこと。**', '**⑨ 言わないこと。** 待つ段は' + w + '。'), /^④ PHYSICS〔第367便d〕 に書かない語/],
+        ['AI_SPEC §455 の見出しを消す', A ? Object.assign({}, F, { spec: F.spec.replace('\n## 455. 第367便d', '\n## 第367便d') }) : null, /^④ AI_SPEC §455/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = G.checkDocs(Fm, rows367d).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.nightlyWait367d', bad.length === 0,
+      `**夜の照合の待つ段と post-merge の塊の並びの文書**(第367便d・R563 —— PHYSICS〔第367便d〕・AI_SPEC §455・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第367便d の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
