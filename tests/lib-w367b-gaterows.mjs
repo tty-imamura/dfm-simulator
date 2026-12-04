@@ -16,6 +16,14 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const allPass = (G) => !!G && Object.values(G).every(Boolean);
 const safe = (fn, ...a) => { try { return fn(...a); } catch (e) { return null; } };
+/** 形と字と真偽は同じ・数は |a − b| ≤ 1e-9·max(1, |a|, |b|)(正本は尺度の走り直しの後の数 —— Node の版で末の桁が揺れる)。 */
+export function nearDeep(a, b, t = 1e-9) {
+  if (typeof a === 'number' && typeof b === 'number') return Object.is(a, b) || (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= t * Math.max(1, Math.abs(a), Math.abs(b)));
+  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return a === b;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every((k, i) => k === kb[i] && nearDeep(a[k], b[k], t));
+}
 
 // ───────── ① 零試験(器 tests/exp-w361h-kqio.mjs の runAll)─────────
 export const KQIO = Object.freeze({
@@ -61,12 +69,12 @@ export function checkKqioRun(X, Jk, C) {
     rows.push({ op: op.id, ja: op.ja, applied: true, before: op.before, now });
     if (now !== op.after) bad.push('① 「' + op.ja + '」で、零試験 t1 が ' + op.after + ' でない(' + now + ')');
     if (op.id === 'orig' && R) {
-      if (!same(R.pure, C.pure)) bad.push('① 元の入力の零試験の葉(pure)が、正本と違う');
-      if (!(same(R.t1, C.t1) && same(R.t2, C.t2) && same(R.gates, C.gates) && R.ok === C.ok)) bad.push('① 元の入力の表 1・表 2・門が、正本と違う');
+      if (!(nearDeep(R.pure, C.pure) && same(R.pure.gates, C.pure.gates) && R.pure.nT1 === C.pure.nT1)) bad.push('① 元の入力の零試験の葉(pure)が、正本と違う(数は相対 1e-9)');
+      if (!(nearDeep(R.t1, C.t1) && nearDeep(R.t2, C.t2) && same(R.gates, C.gates) && R.ok === C.ok)) bad.push('① 元の入力の表 1・表 2・門が、正本と違う(数は相対 1e-9)');
     }
     if (op.id === 'reverse' && R && !(R.ok === true && same(R.pure.gates, C.pure.gates) && R.pure.nT1 === C.pure.nT1)) bad.push('① 並びを逆にした入力で、零試験の門と照らした数が、元の入力と同じに成らない');
   }
-  cases.push(`① 零試験 t1 の振る舞い ${rows.filter((r) => r.applied).length} 入力: ` + rows.map((r) => r.op + ' 前 ' + r.before + '・後 ' + r.now).join(' / ') + `(元の入力の葉は正本と同じ・照らした数 nT1 = ${C.pure ? C.pure.nT1 : '?'})`);
+  cases.push(`① 零試験 t1 の振る舞い ${rows.filter((r) => r.applied).length} 入力: ` + rows.map((r) => r.op + ' 前 ' + r.before + '・後 ' + r.now).join(' / ') + `(元の入力の葉は正本と同じ —— 数は相対 1e-9・照らした数 nT1 = ${C.pure ? C.pure.nT1 : '?'})`);
   return { bad, cases, rows };
 }
 
