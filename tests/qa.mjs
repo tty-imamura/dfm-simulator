@@ -140617,7 +140617,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     }
     const a0 = AS.indexOf('\n## 448. 第365便a'), ai = a0 >= 0 ? secUntilNext329c(AS, a0 + 1, '\n## ').replace(/\n+$/, '') : '', a47 = AS.indexOf('\n## 447. 第364便b');
     if (!(a0 >= 0 && a47 >= 0 && a47 < a0 && D0 && ai === D0.aiSpecOf())) bad.push('③ AI_SPEC §448(§447 の後・次の見出しまでが文書の lib の字)');
-    const cb = CLx.search(/^## v\d+\.\d+(?:-b\d+|\.\d+)?[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便a**') >= 0), clz = kz >= 0 ? cls[kz] : '';
     if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365a-h2rot2.mjs') >= 0 && clz.indexOf('h2rot2-365a') >= 0 && clz.indexOf('R556') >= 0)) bad.push('③ CHANGELOG の第365便a の行(見出しより後・器と段の名・R556)');
     if (!(/S\('h2rot2-365a', 'node tests\/exp-w365a-h2rot2\.mjs', \['tests\/out\/h2rot2-365a\.json'\]/.test(RT) && RT.indexOf('// ==== 第365便a の塊(ここから)====') > RT.indexOf('// ==== 第361便h の塊(ここまで)====') && RT.indexOf('// ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 h2rot2-365a(第361便h の塊の後)');
@@ -140815,7 +140815,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     }
     const a0 = AS.indexOf('\n## 449. 第365便b'), ai = a0 >= 0 ? secUntilNext329c(AS, a0 + 1, '\n## ').replace(/\n+$/, '') : '', a47 = AS.indexOf('\n## 447. 第364便b');
     if (!(a0 >= 0 && a47 >= 0 && a47 < a0 && D0 && ai === D0.aiSpecOf())) bad.push('③ AI_SPEC §449(§447 の後・次の見出しまでが文書の lib の字)');
-    const cb = CLx.search(/^## v\d+\.\d+(?:-b\d+|\.\d+)?[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便b**') >= 0), clz = kz >= 0 ? cls[kz] : '';
     if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365b-gasrows.mjs') >= 0 && clz.indexOf('gasrows-365b') >= 0 && clz.indexOf('R557') >= 0)) bad.push('③ CHANGELOG の第365便b の行(見出しより後・器と段の名・R557)');
     if (!(/S\('gasrows-365b', 'node tests\/exp-w365b-gasrows\.mjs', \['tests\/out\/gasrows-365b\.json'\]/.test(RT) && RT.indexOf('// ==== 第365便b の塊(ここから)====') > RT.indexOf('// ==== 第361便h の塊(ここまで)====') && RT.indexOf('// ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行(第361便h の塊の後)');
@@ -141032,7 +141032,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     }
     const a0 = AS.indexOf('\n## 450. 第365便c'), ai = a0 >= 0 ? secUntilNext329c(AS, a0 + 1, '\n## ').replace(/\n+$/, '') : '', a47 = AS.indexOf('\n## 447. 第364便b');
     if (!(a0 >= 0 && a47 >= 0 && a47 < a0 && D0 && ai === D0.aiSpecOf())) bad.push('③ AI_SPEC §450(§447 の後・次の見出しまでが文書の lib の字)');
-    const cb = CLx.search(/^## v\d+\.\d+(?:-b\d+|\.\d+)?[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便c**') >= 0), clz = kz >= 0 ? cls[kz] : '';
     if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/exp-w365c-formgrid.mjs') >= 0 && clz.indexOf('formgrid-365c') >= 0 && clz.indexOf('R558') >= 0)) bad.push('③ CHANGELOG の第365便c の行(見出しより後・器と段の名・R558)');
     if (!(/S\('formgrid-365c', 'node tests\/exp-w365c-formgrid\.mjs', \['tests\/out\/formgrid-365c\.json'\]/.test(RT) && RT.indexOf('// ==== 第365便c の塊(ここから)====') > RT.indexOf('// ==== 第361便h の塊(ここまで)====') && RT.indexOf('// ==== 第361便h の塊(ここまで)====') >= 0)) bad.push('③ 段の行 formgrid-365c(第361便h の塊の後)');
@@ -141158,7 +141158,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     for (const x of L.planBad(PP)) bad.push('④ 構成案: ' + x);
     const p0 = PM.indexOf('# ==== 第365便d の塊(ここから)===='), p1 = PM.indexOf('# ==== 第365便d の塊(ここまで)===='), pc = PM.indexOf('# ==== 第365便c の塊(ここまで)====');
     if (!(pc >= 0 && p0 > pc && p1 > p0 && /DEFAULT_WAVE_IDS="\$DEFAULT_WAVE_IDS docs\.twocol365d"/.test(PM.slice(p0, p1)))) bad.push('④ post-merge に第365便d の塊(第365便c の塊の後・鍵 1 本)');
-    const cb = CLx.search(/^## v\d+\.\d+(?:-b\d+|\.\d+)?[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
+    const cb = CLx.search(/^## v1\.49(?:-b\d+|\.0)[((]/m), clg = cb >= 0 ? secUntilNext329c(CLx, cb, '\n## ') : '', cls = clg.split('\n');
     const kz = cls.findIndex((l) => l.indexOf('**第365便d**') >= 0), clz = kz >= 0 ? cls[kz] : '';
     if (kz >= 0 && !(kz > 0 && clz.indexOf('tests/lib-w365d-twocoldoc.mjs') >= 0 && clz.indexOf('R559') >= 0)) bad.push('④ CHANGELOG の第365便d の行(見出しより後・文書の lib の名・R559)');
     cases.push('④ AI_SPEC §451(次の見出しまで)・構成案(㉕ の塊の後ろ・見出しなしの段落 1)・post-merge・CHANGELOG(' + (kz >= 0 ? '行あり' : '統合の前 —— 行なし') + ')');
