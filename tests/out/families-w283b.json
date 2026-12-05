@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第283便b",
   "target": "beta/index.html",
-  "targetSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-  "generatedAt": "2026-12-03T22:26:37.572Z",
+  "targetSha256": "ecb429d04d6851b7b53f2c3b1bfcd1d12ab7769bb7691936bb2fb528093ec798",
+  "generatedAt": "2026-12-04T19:58:32.053Z",
   "inputs": [
    {
     "file": "beta/index.html",
     "bytes": 7760779,
-    "sha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-    "mtime": "2026-12-03T18:09:35.567Z"
+    "sha256": "ecb429d04d6851b7b53f2c3b1bfcd1d12ab7769bb7691936bb2fb528093ec798",
+    "mtime": "2026-12-04T19:46:32.010Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734321,
-    "sha256": "9660e7535c590ce37628f4e07d256f44f9bc5539ada66b44f74d161155d96f0a",
-    "mtime": "2026-12-03T22:18:23.824Z"
+    "bytes": 1734330,
+    "sha256": "4cf5da0a6d2e696b4da129712683080935036a0696718424931ea54eb04c7387",
+    "mtime": "2026-12-04T19:53:56.554Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -51,14 +51,14 @@
    {
     "file": "docs/FAMILIES.md",
     "bytes": 54378,
-    "sha256": "e9cfaf295bae3826a52570af4b7c07bb64768f6cf84126b43eefa7b71f748080",
-    "mtime": "2026-12-03T22:26:37.532Z"
+    "sha256": "a138aabb2ce6b24b9db2a87acbf39faad59b9c177200596a1d98192668665eab",
+    "mtime": "2026-12-04T19:58:32.010Z"
    },
    {
     "file": "tests/qa.mjs",
-    "bytes": 15170627,
-    "sha256": "a60f3bd715bb16766813bfa8f47d35431d0ceeb621c06d0e57762e6cd67a9273",
-    "mtime": "2026-12-03T18:10:26.307Z"
+    "bytes": 15225683,
+    "sha256": "9bf02bd586b79ee6619e6057dd50da1dd2fc0ca2242c69ab30ffde4a1fa2d72f",
+    "mtime": "2026-12-04T19:46:32.162Z"
    }
   ],
   "code": [
@@ -273,7 +273,7 @@
    "畳まない組: 較正の派生値が kF0 版と DFM 版で違う組(観測版と DFM 版を 1 ID にしない)"
   ]
  },
- "betaBuild": "v1.50-b366",
+ "betaBuild": "v1.50-b367",
  "ruling": "原仮定者の裁定(第73報)④: 同一天体の似た内容のサンプルを統廃合する(内容を比較して提案)・ダークローター〔現 光学迷彩矮星〕関連の一部は廃止の方向",
  "reading": "統括の検証項目 R84(退役はフラグ・BUILTIN_PRESETS から消さない)・R85(鍵ごとの差・同じ入力/違う入力・主系列/比較/診断/履歴・候補を出すだけで畳まない)",
  "notClaim": [
@@ -5481,5 +5481,5 @@
   ]
  },
  "headlessErrors": 0,
- "elapsedS": 1.293
+ "elapsedS": 0.729
 }

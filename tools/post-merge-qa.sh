@@ -1553,6 +1553,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.spinform352k docs.spinform352k"
 #   docs.suntilt352l —— 原文と表と数の文が PHYSICS〔第352便l〕に逐語・文書)と、新しい段 suntilt-352l
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.suntilt352l docs.suntilt352l"
 # ==== 第352便l の塊(ここまで)====
+# ==== 第352便m の塊(ここから)====
+# 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
+#   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.equations352m docs.equations351h docs.equations350h lint.eqReader350h docs.equations348g docs.equations347f"
+# ==== 第352便m の塊(ここまで)====
 # ==== 第352便n の塊(ここから)====
 # 第352便n(原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R451 —— 診断だけ・html は変えない): 枝 n の新設 2 本
 #   (behavior.venuslong352n —— 零試験 14・器を走らせ直して第338便c の recheckRun で正本と照合・閉じた形の步と行き着く向きを QA の中で別に照合・第352便h の lib と同じ数・呼ぶだけ /
@@ -2174,11 +2179,37 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.formgrid365c docs.formgrid365c"
 #   文書の lib の字・2 列の表の決まり・記録の葉と表の字の照らし・AI_SPEC §451・構成案の段落・書かない語)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.twocol365d"
 # ==== 第365便d の塊(ここまで)====
-# ==== 第352便m の塊(ここから)====
-# 第352便m(統括の検証項目 R450 —— 文書と照合の鍵だけ・html は変えない): 枝 m の新設 1 本(docs.equations352m —— 計算式の一覧の EQ-118〜EQ-129 と表)と、
-#   EQ-117 までの写しで読む形にした既存の照合(docs.equations351h)・一覧を読む既存の照合(docs.equations350h・lint.eqReader350h・docs.equations348g・docs.equations347f)
-DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.equations352m docs.equations351h docs.equations350h lint.eqReader350h docs.equations348g docs.equations347f"
-# ==== 第352便m の塊(ここまで)====
+# ==== 第367便a の塊(ここから)====
+# 第367便a(統括の検証項目 R560 —— 道具の直し・html は変えない・器と段は作らない): 枝 a の新設 2 本(lint.changelogRowGuard367a —— tests/qa.mjs の CHANGELOG の行の検査の全部に、
+#   公開版の節で行が無ければ FAIL の守り〔tools/qa-clrow-guard.mjs --check と同じ読み〕・見出しを探す式の版が固定の数字・変異の自己試験 / docs.changelogRowGuard367a —— PHYSICS〔第367便a〕・AI_SPEC §452・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.changelogRowGuard367a docs.changelogRowGuard367a"
+# ==== 第367便a の塊(ここまで)====
+# ==== 第367便b の塊(ここから)====
+# 第367便b(統括の検証項目 R561 —— 道具の直し・html は変えない・段は作らない): 枝 b の新設 2 本(lint.gateRows367b —— 器 tests/exp-w361h-kqio.mjs の零試験が出典の行を鍵で引いて照らすこと・
+#   lib 3 本の門 rec が行の鍵の組を宣言の全部とちょうど 1 対 1 で見て値が有限の数であること〔変異の自己試験つき〕/ docs.gateRows367b —— PHYSICS〔第367便b〕・AI_SPEC §453・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateRows367b docs.gateRows367b"
+# ==== 第367便b の塊(ここまで)====
+# ==== 第367便c の塊(ここから)====
+# 第367便c(統括の検証項目 R562 —— 道具の直し・html は変えない・器と段は作らない): 枝 c の新設 2 本(lint.gateMut367c —— 第362便d の足した条件の片ごとの振る舞いの変異〔字の照らしは残す〕と、
+#   第360便a の lib の門 5 行の、行の中の要素の温度が宣言の温度の一覧の全部をちょうど 1 回ずつ持つ条件 / docs.gateMut367c —— PHYSICS〔第367便c〕・AI_SPEC §454・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.gateMut367c docs.gateMut367c"
+# ==== 第367便c の塊(ここまで)====
+# ==== 第367便d の塊(ここから)====
+# 第367便d(統括の検証項目 R563 —— 道具の直し・html は変えない・器と段は作らない): 枝 d の新設 2 本(lint.nightlyWait367d —— 夜の照合の、照合の前に配信の走行の終わりを待つ段
+#   〔道具 tools/nightly-wait-pages.sh を偽の gh で 6 通り・nightly.yml の照合の 2 段と判定の段の字は基点と同じ・権限は actions: read だけを足した〕と、post-merge の塊の並び
+#   〔WAVE_IDS= の行の直前の塊がいちばん新しい便の塊〕/ docs.nightlyWait367d —— PHYSICS〔第367便d〕・AI_SPEC §455・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nightlyWait367d docs.nightlyWait367d"
+# ==== 第367便d の塊(ここまで)====
+# ==== 第367便e の塊(ここから)====
+# 第367便e(統括の検証項目 R564 —— html は変えない・器と段は作らない): 枝 e の新設 1 本(docs.p5progress367e —— PHYSICS〔第367便e〕の論文 5 の熱と圧力の検証の経過が
+#   文書の lib の字・原仮定者の文と引いた字が出どころにそのまま・E1 の 4 本のノブの表と検査の窓が本の宣言の字・札・AI_SPEC §456・構成案の段落・書かない語)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.p5progress367e"
+# ==== 第367便e の塊(ここまで)====
+# ==== 第367便f の塊(ここから)====
+# 第367便f(統括の検証項目 R565 —— 道具の直し・html は変えない・器と段は作らない): 枝 f の新設 2 本(lint.nodePin367f —— workflows の node-version の値の全部が
+#   lib の宣言 24.22.3 と同じ字・数 7・.nvmrc なし・零試験の、正本との差の幅を読む qa の 2 か所の字・変異 / docs.nodePin367f —— PHYSICS〔第367便f〕・AI_SPEC §457・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
+# ==== 第367便f の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

@@ -48,11 +48,23 @@ jobs:
   pages-collate:
     name: Pages の配信物と git の照合(取得失敗は informational)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
+    # 第367便d(R563): 下の待つ段が、同じコミットの走行の一覧を読むために actions: read だけを足した(contents: read は、上の既定と同じ)。
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 50   # --scan で直近コミットを総当たりするため(PR ゲートではないので許容)
+      # 第367便d(R563): 照合の前に、同じコミットの配信の走行(pages build and deployment)が終わるまで待つ(最長 15 分)。
+      #   走行が見付からない・待ち切れない・gh が失敗のどれでも、1 行出して終了コード 0 —— 下の照合の 2 段と判定の段は変えていない(待ちは判定に関わらない・読み直しの段は置かない)。
+      - name: 配信の走行の終わりを待つ(最長 15 分 —— 判定には関わらない)
+        run: bash tools/nightly-wait-pages.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        timeout-minutes: 16
+        continue-on-error: true
       # 第359便f(R534): 判定は root.json・beta.json を読む下の段がする(前に在った終了コードを段の出力へ書く行は、読む所が無いので外した)。
       - name: root(index.html)の配信物を照合
         id: collate-root
@@ -105,7 +117,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 24
+          node-version: 24.22.3
       - name: 凍結基準 html を取り出す(失敗しても続ける)
         id: frozen
         run: |
@@ -134,7 +146,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 24
+          node-version: 24.22.3
       - name: Install Playwright
         run: |
           npm ci
