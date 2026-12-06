@@ -2,6 +2,8 @@
 
 *このページは、AI チャットに最初に読んでもらうためのページです。人が読んでも構いません。English summary: see the last section.*
 
+*DFM の全体像(全体方針・論文 1〜5 の計画・概念)は、原仮定者の言葉でまとめた `docs/DFM_SUMMARY.md` に在ります(<https://tty-imamura.github.io/dfm-simulator/docs/DFM_SUMMARY.md>・描いた頁は <https://tty-imamura.github.io/dfm-simulator/docs/DFM_SUMMARY.html>)。DFM そのものについて尋ねられたら、まずそれを読んでください。The originator's own summary of DFM is `docs/DFM_SUMMARY.md`; read it first when asked about DFM itself.*
+
 ## 人が使うとき
 
 AI チャットに、次の文をそのまま貼って始めてください。
