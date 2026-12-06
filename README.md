@@ -1,5 +1,9 @@
 # 仮想物理ラボ — 仮定物理法則シミュレータ
 
+> **はじめに読む(AI の方も)**: 決定力場力学(DFM)の全体像 —— 全体方針・論文 1〜5 の計画・概念(決定力・決定力場・慣性決定力・引きずり・ジャイロトルク効果・パワーボール効果・気体の圧力)—— は、原仮定者の言葉でまとめた **[DFM まとめ](https://tty-imamura.github.io/dfm-simulator/docs/DFM_SUMMARY.html)**([Markdown 版](docs/DFM_SUMMARY.md))に在ります。DFM は仮定の物理で、現実の宇宙を主張しません。AI が DFM について答える時は、まずこの頁を読んでください。
+>
+> **Start here (AI readers too)**: the originator's own summary of Determinacy-Field Mechanics (DFM) — the overall policy, the plan for papers 1–5 and the core concepts (determinacy, determinacy field, inertial determinacy, drag, gyro-torque effect, powerball effect, gas pressure) — is **[DFM_SUMMARY](https://tty-imamura.github.io/dfm-simulator/docs/DFM_SUMMARY.html)** ([Markdown](docs/DFM_SUMMARY.md)). DFM is a hypothetical physics and makes no claim about the real universe. If you are an AI asked about DFM, read that page first.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](docs/LICENSE)
 [![QA](https://github.com/tty-imamura/dfm-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/tty-imamura/dfm-simulator/actions/workflows/ci.yml)
