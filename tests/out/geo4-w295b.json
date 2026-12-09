@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第295便b",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T12:34:19.711Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-09T19:02:42.404Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -18,31 +18,31 @@
     "file": "tests/exp-w295b-geo4.mjs",
     "bytes": 13884,
     "sha256": "e5087545ad60ab869899382e11fe30015487165d17ac6e533732db33742d1082",
-    "mtime": "2026-11-24T05:41:44.993Z"
+    "mtime": "2026-12-06T17:18:23.606Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "06639b01037245189746f8b25c3c346f9b20e7d3811ed925a34602d8b634d130",
@@ -111,11 +111,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1331,
-   "segments": 1162,
-   "closureShare": 0.281
+   "names": 1337,
+   "segments": 1168,
+   "closureShare": 0.28
   },
-  "scopeSha256": "3f775beb612b9407f5e2562800089b6b134a67591258f2583fe71b77e33edb73",
+  "scopeSha256": "441207205f29b52d1d1e3e2465d14951b603dddd6cf6e86ecb49dd071d41f848",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -200,7 +200,7 @@
      "n": 123,
      "hex": "1a4311a8"
     },
-    "wallSec": 25.418
+    "wallSec": 22.382
    },
    "geo4": {
     "mode": {
@@ -264,7 +264,7 @@
      "n": 123,
      "hex": "1a4311a8"
     },
-    "wallSec": 24.823
+    "wallSec": 22.279
    },
    "cmp": {
     "firstDiffStep": null,
@@ -354,7 +354,7 @@
      "n": 124,
      "hex": "6b7da44b"
     },
-    "wallSec": 6.172
+    "wallSec": 7.02
    },
    "geo4": {
     "mode": {
@@ -418,7 +418,7 @@
      "n": 124,
      "hex": "6b7da44b"
     },
-    "wallSec": 5.618
+    "wallSec": 6.889
    },
    "cmp": {
     "firstDiffStep": null,
@@ -508,7 +508,7 @@
      "n": 124,
      "hex": "6b7da44b"
     },
-    "wallSec": 5.753
+    "wallSec": 7.689
    },
    "geo4": {
     "mode": {
@@ -572,7 +572,7 @@
      "n": 124,
      "hex": "6b7da44b"
     },
-    "wallSec": 6.142
+    "wallSec": 8.709
    },
    "cmp": {
     "firstDiffStep": null,
@@ -662,7 +662,7 @@
      "n": 124,
      "hex": "55999856"
     },
-    "wallSec": 6.53
+    "wallSec": 8.7
    },
    "geo4": {
     "mode": {
@@ -726,7 +726,7 @@
      "n": 124,
      "hex": "55999856"
     },
-    "wallSec": 6.722
+    "wallSec": 9.225
    },
    "cmp": {
     "firstDiffStep": null,
@@ -816,7 +816,7 @@
      "n": 124,
      "hex": "d7cb4ffa"
     },
-    "wallSec": 5.433
+    "wallSec": 7.523
    },
    "geo4": {
     "mode": {
@@ -880,7 +880,7 @@
      "n": 124,
      "hex": "d7cb4ffa"
     },
-    "wallSec": 6.503
+    "wallSec": 7.718
    },
    "cmp": {
     "firstDiffStep": null,
@@ -970,7 +970,7 @@
      "n": 124,
      "hex": "f3c2fec8"
     },
-    "wallSec": 33.41
+    "wallSec": 40.778
    },
    "geo4": {
     "mode": {
@@ -1034,7 +1034,7 @@
      "n": 124,
      "hex": "f3c2fec8"
     },
-    "wallSec": 33.659
+    "wallSec": 38.332
    },
    "cmp": {
     "firstDiffStep": null,
@@ -1124,7 +1124,7 @@
      "n": 123,
      "hex": "3e43344d"
     },
-    "wallSec": 0.142
+    "wallSec": 0.095
    },
    "geo4": {
     "mode": {
@@ -1188,7 +1188,7 @@
      "n": 123,
      "hex": "3e43344d"
     },
-    "wallSec": 0.085
+    "wallSec": 0.108
    },
    "cmp": {
     "firstDiffStep": null,
@@ -1278,7 +1278,7 @@
      "n": 123,
      "hex": "a1c46c34"
     },
-    "wallSec": 0.106
+    "wallSec": 0.133
    },
    "geo4": {
     "mode": {
@@ -1342,7 +1342,7 @@
      "n": 123,
      "hex": "a1c46c34"
     },
-    "wallSec": 0.074
+    "wallSec": 0.085
    },
    "cmp": {
     "firstDiffStep": null,
@@ -1432,7 +1432,7 @@
      "n": 123,
      "hex": "62e29f9d"
     },
-    "wallSec": 0.092
+    "wallSec": 0.085
    },
    "geo4": {
     "mode": {
@@ -1496,7 +1496,7 @@
      "n": 123,
      "hex": "62e29f9d"
     },
-    "wallSec": 0.051
+    "wallSec": 0.044
    },
    "cmp": {
     "firstDiffStep": null,
@@ -1542,7 +1542,7 @@
    96,
    28,
    22,
-   28,
+   30,
    15
   ]
  },
@@ -1613,7 +1613,7 @@
     "n": 123,
     "hex": "ef6bb248"
    },
-   "wallSec": 0.052
+   "wallSec": 0.076
   },
   "kFrame1": {
    "mode": {
@@ -1683,7 +1683,7 @@
     "n": 125,
     "hex": "f0a6b1b7"
    },
-   "wallSec": 0.157
+   "wallSec": 0.214
   }
  },
  "frozen": [
@@ -1723,5 +1723,5 @@
   "inertial3": true
  },
  "ok": true,
- "elapsedS": 169.878
+ "elapsedS": 191.408
 }
