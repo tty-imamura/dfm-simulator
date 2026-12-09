@@ -2,7 +2,7 @@
  "meta": {
   "wave": "第279便a",
   "statusVersion": "w279a-1",
-  "betaBuild": "v1.50-b367",
+  "betaBuild": "v1.50-b368",
   "rule": "較正の語・合わない量・見込みは正本(calaudit verdictLedger / charonwin grid)から機械で作る。状況の語は根拠 ID(保存 QA で PASS・正本の存在)で裏づくものだけ。",
   "doNotWrite": [
    "較正した",
@@ -13,62 +13,62 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "ecb429d04d6851b7b53f2c3b1bfcd1d12ab7769bb7691936bb2fb528093ec798",
-  "generatedAt": "2026-12-05T00:47:49.619Z",
+  "targetSha256": "10cb08c1fc28dc18287069d090e67c9b89fc1aa646a8397e0d1b4ab66115cb11",
+  "generatedAt": "2026-12-09T16:11:41.340Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
-    "bytes": 130111,
-    "sha256": "0b9118577da80357e070fd877017be59c6a50c47810d0ee121f653c0a5b9cbc5",
-    "mtime": "2026-11-26T11:58:33.135Z"
+    "bytes": 131561,
+    "sha256": "99c32d958012400f85557ff0fc2b512773da9a8fee175e3212a177aa45d21e77",
+    "mtime": "2026-12-09T11:48:51.219Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
     "bytes": 1734330,
     "sha256": "4cf5da0a6d2e696b4da129712683080935036a0696718424931ea54eb04c7387",
-    "mtime": "2026-12-04T19:53:56.554Z"
+    "mtime": "2026-12-09T08:20:05.584Z"
    },
    {
     "file": "tests/out/charonwin-w278b.json",
     "bytes": 90730,
     "sha256": "610166b5941bb00ac4fcc842c020ed22b93f684896e750800b8e6362f5cdffe6",
-    "mtime": "2026-11-26T12:01:57.627Z"
+    "mtime": "2026-12-09T08:20:05.600Z"
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 121456,
-    "sha256": "e826ddb43776721d573b676900ba6d3ac013d7ddb8bc4740d00ae43edf9026f1",
-    "mtime": "2026-12-05T00:47:49.607Z"
+    "bytes": 124374,
+    "sha256": "58edd6fbc032b5925c1d555326472449c2481a583f8da2cc69e7f228e10a8041",
+    "mtime": "2026-12-09T16:11:41.318Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
     "bytes": 140346,
     "sha256": "fb3f123dd3f5e3587976f83bfc14892b1119f29cc20494f063ecfccd52ae8712",
-    "mtime": "2026-11-24T05:41:45.035Z"
+    "mtime": "2026-12-09T08:20:05.448Z"
    },
    {
     "file": "tests/fixtures/retired-w284b.json",
     "bytes": 244564,
     "sha256": "1fffd3f45fe2e8625b16e6243f9888ad74a32637a8f40bc43564c452ff92fb29",
-    "mtime": "2026-11-24T05:41:45.037Z"
+    "mtime": "2026-12-09T08:20:05.448Z"
    },
    {
     "file": "tests/fixtures/retired-w285f.json",
     "bytes": 64583,
     "sha256": "a23e52fca2c5b01b9f311c695f7c4982ff0d76518585c3f50c04da4495d197bc",
-    "mtime": "2026-11-24T05:41:45.037Z"
+    "mtime": "2026-12-09T08:20:05.448Z"
    },
    {
     "file": "tests/fixtures/retired-w286f.json",
     "bytes": 71553,
     "sha256": "a6f60d47cbbcb3b7c7c6d2d1d4243df40128d0504daba449e6a3c23381c738e2",
-    "mtime": "2026-11-24T05:41:45.037Z"
+    "mtime": "2026-12-09T08:20:05.448Z"
    },
    {
     "file": "tests/fixtures/retired-w287b.json",
     "bytes": 56177,
     "sha256": "ae12f0fdfa73e2d98ec7293e46113325c8de8fd2218bb03c2d91330c4b0c33f0",
-    "mtime": "2026-11-24T05:41:45.037Z"
+    "mtime": "2026-12-09T08:20:05.448Z"
    }
   ],
   "code": [
@@ -76,37 +76,37 @@
     "file": "tests/exp-w279a-samplestatus.mjs",
     "bytes": 43934,
     "sha256": "48997d8eb54cabb6fdfb008f0aaba1418ea4aaedfd8d6a7025bb2e6393d80d20",
-    "mtime": "2026-11-24T05:41:44.977Z"
+    "mtime": "2026-12-09T08:20:05.392Z"
    },
    {
     "file": "tests/lib-w279a-samplestatus.mjs",
     "bytes": 31458,
     "sha256": "16a147e300ca0dfcf28c055b791689f434a1e2fdf9a86d8dadef8eaf8c89891b",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-09T08:20:05.460Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-09T08:20:05.456Z"
    },
    {
     "file": "tests/lib-w283c-calstages.mjs",
     "bytes": 39201,
     "sha256": "c6e9b7ef66592b357bc0931831642147d75072bbc73ef16e99cb8ef0b4376c79",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-09T08:20:05.464Z"
    },
    {
     "file": "tests/lib-w288f-htmlstage.mjs",
     "bytes": 10343,
     "sha256": "c6425fa01e5360716b3e98872f9d0ac3c56cc75f79875bb4abb12d74e16160e1",
-    "mtime": "2026-11-24T05:41:45.061Z"
+    "mtime": "2026-12-09T08:20:05.468Z"
    },
    {
     "file": "tests/lib-w323d-recheck.mjs",
     "bytes": 15693,
     "sha256": "1e1564a63f02875f307f20e6a061413665af7af53381ecbe52a11316b740cd46",
-    "mtime": "2026-11-24T05:41:45.073Z"
+    "mtime": "2026-12-09T08:20:05.476Z"
    }
   ],
   "codeSha256": "fd485c9c33b0ac9b2ddd4e326949679abf7a9deb8bbdbff4c0f2fb296b0b8946",
@@ -120,7 +120,7 @@
  "tally": {
   "objective": {
    "met": 87,
-   "partial": 35,
+   "partial": 37,
    "unmet": 2,
    "n/a": 0
   },
@@ -130,7 +130,7 @@
    "fail": 1,
    "hold": 16,
    "hold-definition": 0,
-   "out-of-scope": 105
+   "out-of-scope": 107
   },
   "four": {
    "合": 0,
@@ -142,7 +142,7 @@
    {
     "group": "運動と時空",
     "icon": "🧭",
-    "n": 10
+    "n": 11
    },
    {
     "group": "銀河の力学",
@@ -187,7 +187,7 @@
    {
     "group": "現実較正",
     "icon": "🎯",
-    "n": 41
+    "n": 42
    },
    {
     "group": "実在天体のアナロジー",
@@ -210,14 +210,14 @@
     "n": 0
    }
   ],
-  "n": 124,
+  "n": 126,
   "scope": "listed",
   "predictionEligible": 0,
   "builtin": {
-   "n": 189,
+   "n": 191,
    "objective": {
     "met": 121,
-    "partial": 60,
+    "partial": 62,
     "unmet": 8,
     "n/a": 0
    },
@@ -227,7 +227,7 @@
     "fail": 1,
     "hold": 16,
     "hold-definition": 2,
-    "out-of-scope": 168
+    "out-of-scope": 170
    },
    "four": {
     "合": 0,
@@ -6757,6 +6757,18 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "heatbudget-368b",
+      "sec": 95,
+      "share": 3,
       "always": false
      },
      {
@@ -21302,6 +21314,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -25374,6 +25392,12 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -29728,6 +29752,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -30197,6 +30233,12 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -31797,6 +31839,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -32307,6 +32361,18 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
       "always": false
      },
      {
@@ -33780,6 +33846,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -34439,6 +34517,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -35035,6 +35125,18 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
       "always": false
      },
      {
@@ -35649,6 +35751,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -36215,6 +36329,18 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
       "always": false
      },
      {
@@ -37157,6 +37283,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -37714,6 +37852,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -38167,6 +38317,24 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "heatbudget-368b",
+      "sec": 95,
+      "share": 3,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -38197,6 +38365,332 @@
        "via": "targetIds"
       }
      ]
+    }
+   }
+  },
+  {
+   "id": "internalHeatBudget3d",
+   "emoji": "📒",
+   "name": "内部熱の収支 —— 金星・地球・木星・イオ(背景から駆動し背景へ放射する帳簿・札〈未解決 —— エネルギーの収支が合えば良い〉)",
+   "group": "現実較正",
+   "sampleClass": "principle",
+   "status": {
+    "purpose": "太陽系 16 体の入力の 5 体で、内部熱の収支の帳簿(背景からの駆動・潮汐・放射)が合うかを見る",
+    "objective": "partial",
+    "state": "帳簿の閉じ 2.3e-13(門 1e-12)・門 13 が全部 真・内部熱は未解決 —— 観測の値とは合わせない",
+    "calibration": "out-of-scope",
+    "mismatch": null,
+    "outlook": null,
+    "evidence": [
+     "tests/out/heatbudget-w368b.json"
+    ],
+    "en": {
+     "purpose": "Five solar bodies: does the internal-heat ledger close",
+     "state": "closure 2.3e-13 (gate 1e-12); 13 gates true; internal heat unresolved, only the budget closing is checked",
+     "mismatch": null,
+     "outlook": null,
+     "brief": "Five solar bodies: does the internal-heat ledger close. Partial: closure 2.3e-13 (gate 1e-12); 13 gates true; internal heat unresolved, only the budget closing is checked. Out of calibration scope."
+    },
+    "brief": "太陽系 16 体の入力の 5 体で、内部熱の収支の帳簿(背景からの駆動・潮汐・放射)が合うかを見る。部分・帳簿の閉じ 2.3e-13(門 1e-12)・門 13 が全部 真・内部熱は未解決 —— 観測の値とは合わせない。較正対象外。"
+   },
+   "ledgerSource": null,
+   "timing": {
+    "calaudit": {
+     "wallSec": 0,
+     "stages": [],
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
+     "reusedH4Sec": 0
+    },
+    "regenSteps": [
+     {
+      "key": "d0audit",
+      "sec": 28,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "qsplit",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "nslockledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "shapecrit",
+      "sec": 85,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "presetaxes",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgpredict",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "d68",
+      "sec": 152,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rotorledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "calcontract",
+      "sec": 4,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "clusterAnalogy",
+      "sec": 159,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1",
+      "sec": 560,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsource286",
+      "sec": 612,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "eihdiag287",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "families",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "tpsign",
+      "sec": 153,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgfield284",
+      "sec": 16,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contact285",
+      "sec": 365,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgdiff286",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgtime287",
+      "sec": 53,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgrange288",
+      "sec": 20,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsources291",
+      "sec": 240,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "weakfield289",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contractrange289",
+      "sec": 10,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "corecensus293",
+      "sec": 7,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "compose293",
+      "sec": 492,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo4-295b",
+      "sec": 165,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "fit-297b",
+      "sec": 534,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "chain-296c",
+      "sec": 17,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-297a",
+      "sec": 1926,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "timestd-297c",
+      "sec": 430,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "dragnorm-301a",
+      "sec": 129,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "approxmany-301b",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "clone-301f",
+      "sec": 258,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "statecontract-302e",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbglaw-301g",
+      "sec": 264,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "semic-302d",
+      "sec": 741,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbgest-302c",
+      "sec": 470,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-303a",
+      "sec": 423,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-309a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-310a",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1x3d-314d",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "symbols-315a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rsexcess-315b",
+      "sec": 14,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo3bin-321b",
+      "sec": 40,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rotvert-339a",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "heatbudget-368b",
+      "sec": 95,
+      "share": 3,
+      "always": false
+     },
+     {
+      "key": "timing294",
+      "sec": 231,
+      "share": "all",
+      "always": false
+     }
+    ],
+    "qa": {
+     "attributed": true,
+     "n": 0,
+     "ms": 0,
+     "tests": []
     }
    }
   },
@@ -40154,6 +40648,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -40690,6 +41196,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -41187,6 +41705,18 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
       "always": false
      },
      {
@@ -42838,6 +43368,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -43640,6 +44176,12 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -44830,6 +45372,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -45363,6 +45917,18 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
       "always": false
      },
      {
@@ -47339,6 +47905,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -47699,6 +48271,12 @@
       "key": "twobody-357e",
       "sec": 65,
       "share": 20,
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -48401,6 +48979,12 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -50360,6 +50944,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -50810,6 +51400,12 @@
       "key": "twobody-357e",
       "sec": 65,
       "share": 20,
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -53291,6 +53887,12 @@
       "key": "twobody-357e",
       "sec": 65,
       "share": 20,
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -55933,6 +56535,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -57386,6 +57994,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -57404,6 +58018,332 @@
        "via": "targetIds"
       }
      ]
+    }
+   }
+  },
+  {
+   "id": "twoBodyGyro3d",
+   "emoji": "🔄",
+   "name": "ジャイロトルク効果 —— 天体が 2 つ(起こす/倒すと歳差の 2 つの経路・比率のノブ・三次元)",
+   "group": "運動と時空",
+   "sampleClass": "principle",
+   "status": {
+    "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
+    "objective": "partial",
+    "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・共回転の受け手が倒れる —— 読みは 2 つ・未決",
+    "calibration": "out-of-scope",
+    "mismatch": null,
+    "outlook": null,
+    "evidence": [
+     "tests/out/gyro-w368a.json"
+    ],
+    "en": {
+     "purpose": "Two bodies: both gyro-torque routes in the motion",
+     "state": "precession +25.31 deg/orbit; tilt 167.56 deg after 8 orbits; co-rotating receiver tilts over (two readings open)",
+     "mismatch": null,
+     "outlook": null,
+     "brief": "Two bodies: both gyro-torque routes in the motion. Partial: precession +25.31 deg/orbit; tilt 167.56 deg after 8 orbits; co-rotating receiver tilts over (two readings open). Out of calibration scope."
+    },
+    "brief": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。部分・歳差 +25.31°/周・8 周の後の傾き 167.56°・共回転の受け手が倒れる —— 読みは 2 つ・未決。較正対象外。"
+   },
+   "ledgerSource": null,
+   "timing": {
+    "calaudit": {
+     "wallSec": 0,
+     "stages": [],
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
+     "reusedH4Sec": 0
+    },
+    "regenSteps": [
+     {
+      "key": "d0audit",
+      "sec": 28,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "qsplit",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "nslockledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "shapecrit",
+      "sec": 85,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "presetaxes",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgpredict",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "d68",
+      "sec": 152,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rotorledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "calcontract",
+      "sec": 4,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "clusterAnalogy",
+      "sec": 159,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1",
+      "sec": 560,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsource286",
+      "sec": 612,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "eihdiag287",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "families",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "tpsign",
+      "sec": 153,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgfield284",
+      "sec": 16,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contact285",
+      "sec": 365,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgdiff286",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgtime287",
+      "sec": 53,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgrange288",
+      "sec": 20,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsources291",
+      "sec": 240,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "weakfield289",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contractrange289",
+      "sec": 10,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "corecensus293",
+      "sec": 7,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "compose293",
+      "sec": 492,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo4-295b",
+      "sec": 165,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "fit-297b",
+      "sec": 534,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "chain-296c",
+      "sec": 17,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-297a",
+      "sec": 1926,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "timestd-297c",
+      "sec": 430,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "dragnorm-301a",
+      "sec": 129,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "approxmany-301b",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "clone-301f",
+      "sec": 258,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "statecontract-302e",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbglaw-301g",
+      "sec": 264,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "semic-302d",
+      "sec": 741,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbgest-302c",
+      "sec": 470,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-303a",
+      "sec": 423,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-309a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-310a",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1x3d-314d",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "symbols-315a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rsexcess-315b",
+      "sec": 14,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo3bin-321b",
+      "sec": 40,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rotvert-339a",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "timing294",
+      "sec": 231,
+      "share": "all",
+      "always": false
+     }
+    ],
+    "qa": {
+     "attributed": true,
+     "n": 0,
+     "ms": 0,
+     "tests": []
     }
    }
   },
@@ -57716,6 +58656,12 @@
       "key": "twobody-357e",
       "sec": 65,
       "share": 20,
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -58076,6 +59022,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -58430,6 +59382,12 @@
       "key": "twobody-357e",
       "sec": 65,
       "share": 20,
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
       "always": false
      },
      {
@@ -63532,6 +64490,18 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
+      "always": false
+     },
+     {
       "key": "an336-306a",
       "sec": 718,
       "share": 29,
@@ -65564,6 +66534,18 @@
       "key": "rotvert-339a",
       "sec": 15,
       "share": "all",
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "solar16table-368b",
+      "sec": 208,
+      "share": 18,
       "always": false
      },
      {
@@ -71274,6 +72256,12 @@
       "always": false
      },
      {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -71305,8 +72293,8 @@
  "timingNote": {
   "since": "第282便(原仮定者の指示 2026-09-26)",
   "what": "各本の較正走行の壁時計(calaudit の段別)・関与する再生成の段(実測秒/宣言本数・共有)・保存 QA の所要(claims の testId+原稿の qaTargets —— 第283便e・重なりあり)。判定ではない",
-  "regenSteps": 395,
-  "regenSecSum": 85298,
+  "regenSteps": 398,
+  "regenSecSum": 86156,
   "alwaysSec": 1035,
   "undeclaredSteps": 181,
   "undeclaredSec": 10051,
@@ -71319,8 +72307,8 @@
    "date": "2026-12-04T23:54:40.941Z",
    "betaBuild": "v1.50-b367",
    "targetSha256": "ecb429d04d6851b7b53f2c3b1bfcd1d12ab7769bb7691936bb2fb528093ec798",
-   "sameBuild": true,
-   "sameHtml": true,
+   "sameBuild": false,
+   "sameHtml": false,
    "rule": "鎖の常時群の段 samplestatus はゲートの QA の前に走る —— 保存 QA の時間は前の便のゲートの保存物(1 便遅れる)。版名が同じでも html の sha が違えば同じ便の中の前の html の QA"
   },
   "noHtmlSteps": {
@@ -72332,6 +73320,50 @@
      "presets": "all"
     },
     {
+     "key": "gyro-368a",
+     "sec": 555,
+     "kind": "領域の宣言",
+     "presets": [
+      "alphaCenABInertial3d",
+      "binaryCheckEqualInertial3d",
+      "binaryCheckRatio3Inertial3d",
+      "chainDiskToy3dTilt",
+      "coord3dSpinPrecess",
+      "earthMoon",
+      "earthMoonOnly3d",
+      "earthMoonSunInertial3d",
+      "galaxy",
+      "gas",
+      "jupiterGalilean",
+      "jupiterSunInertial3d",
+      "marsMoonsReal",
+      "marsSunInertial3d",
+      "mercury",
+      "mercuryReal",
+      "mercurySunInertial3d",
+      "neptuneReal",
+      "neptuneSunInertial3d",
+      "plutoCharonDiagInput",
+      "plutoCharonInertialFit",
+      "psrB1534",
+      "psrDoubleABInertial3d",
+      "psrJ1757DFM",
+      "psrJ1946DFM",
+      "saturn",
+      "saturnRingReal",
+      "saturnRotVertExplore3d",
+      "saturnSunInertial3d",
+      "siriusABInertial3d",
+      "solarSystem16Inertial3d",
+      "twoBodyGyro3d",
+      "twoBodyOnly3d",
+      "uranusReal",
+      "uranusSunInertial3d",
+      "venusReal",
+      "venusSunInertial3d"
+     ]
+    },
+    {
      "key": "calaudit",
      "sec": 541,
      "kind": "常時群",
@@ -72712,6 +73744,31 @@
      ]
     },
     {
+     "key": "solar16table-368b",
+     "sec": 208,
+     "kind": "領域の宣言",
+     "presets": [
+      "earthMoonSunInertial3d",
+      "jupiterGalilean",
+      "jupiterSunInertial3d",
+      "marsMoonsReal",
+      "marsSunInertial3d",
+      "mercury",
+      "mercuryReal",
+      "mercurySunInertial3d",
+      "neptuneReal",
+      "neptuneSunInertial3d",
+      "saturn",
+      "saturnRingReal",
+      "saturnSunInertial3d",
+      "solarSystem16Inertial3d",
+      "uranusReal",
+      "uranusSunInertial3d",
+      "venusReal",
+      "venusSunInertial3d"
+     ]
+    },
+    {
      "key": "galaxial-311b",
      "sec": 201,
      "kind": "領域の宣言",
@@ -73017,6 +74074,16 @@
       "galaxyAnalogyBH",
       "galaxyAnalogyBHTilt90",
       "psrDoubleAB"
+     ]
+    },
+    {
+     "key": "heatbudget-368b",
+     "sec": 95,
+     "kind": "領域の宣言",
+     "presets": [
+      "galaxy",
+      "internalHeatBudget3d",
+      "solarSystem16Inertial3d"
      ]
     },
     {
