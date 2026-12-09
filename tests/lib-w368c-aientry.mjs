@@ -3,7 +3,7 @@
 // ① checkHtml: html の 2 行めが AI 向けのコメント(`<html` の前)—— 日本語と英語・DFM まとめの raw の道と描いた頁の道・現実の宇宙を主張しない旨・コメントの中に
 //    ASCII の二重のハイフンが無い・禁句と製品の名が無い。`theme-color` の直後に `<meta name="description">` と `<link rel="alternate" type="text/markdown">`(href = raw の道)。
 //    道が指す `docs/DFM_SUMMARY.md` が実在する。前の名(決定力場モデル・英語の前の名)が 0 か所・新しい名が og の 2 行に在る。
-// ② checkDocs: PHYSICS〔第368便c〕の位置(〔第367便 — 統括〕の後・「## 7.」の前)と、引いた原仮定者の文(原文のまま)と、必須の数・AI_SPEC §460・構成案の論文 3 の ⑪・
+// ② checkDocs: PHYSICS〔第368便c〕の位置(〔第367便 — 統括〕の後・「## 7.」の前)と、引いた原仮定者の文(原文のまま)と、必須の数・AI_SPEC §460・構成案の論文 3 の円盤引きずりの段・
 //    post-merge の塊・書かない語(言い切りの語は鉤括弧の外・禁句は引用も含めて —— ただし語「フィット」は、原仮定者の文(2026-12-07)と節の題に在るので、この 2 つの検査の禁句から外す)。
 // 計算・エンジン・内蔵の本・受理器・🛟 は、変えていない。
 
@@ -98,9 +98,9 @@ export function specOf(spec) {
 export function planOf(plan) {
   const s = String(plan || ''), a = s.indexOf('\n## 4. 論文3\n'), b = s.indexOf('\n## 5. 論文4\n');
   if (!(a >= 0 && b > a)) return '';
-  const p3 = s.slice(a, b), i = p3.indexOf('\n### ⑪ 円盤引きずりの段');
+  const p3 = s.slice(a, b), i = p3.indexOf('\n**円盤引きずりの段 —— ');
   if (i < 0) return '';
-  const r = p3.slice(i + 1), z = r.search(/\n### /); return z < 0 ? r : r.slice(0, z);
+  const r = p3.slice(i + 1), z = r.search(/\n### |\n\*\*[^\n]*\*\*\n/); return z < 0 ? r : r.slice(0, z);
 }
 
 export function checkDocs(F) {
@@ -112,14 +112,14 @@ export function checkDocs(F) {
   for (const [d, q] of QUOTES) if (sec.indexOf('(' + d + ')「' + q + '」') < 0) bad.push('② PHYSICS〔第368便c〕に原仮定者の文(' + d + ')「' + q.slice(0, 16) + '…」が原文のまま無い');
   cases.push(`① PHYSICS〔第368便c〕${sec.length} 字(位置・必須の語 ${SEC_WANT.length})/ ② 引いた原仮定者の文 ${QUOTES.length}(日付と原文のまま)`);
   if (!(ai && ['R568', 'docs.aiEntry368c', 'docs.diskdrag368c', 'lib-w368c-aientry.mjs', '10.36 m', '6.560e-7', '528 倍', 'SYSTEM_PROMPT には載せない'].every((x) => ai.indexOf(x) >= 0))) bad.push('③ AI_SPEC §460(必須の語)');
-  if (!(pl && ['**強い区間**', '**環の形へのフィット**', '**未解決**', '10.36 m', '6.560e-7', '528 倍', '論文 4', '(' + QUOTES[3][0] + ')「' + QUOTES[3][1] + '」'].every((x) => pl.indexOf(x) >= 0))) bad.push('③ 構成案の論文 3 の ⑪(3 段と数と補足の文)');
+  if (!(pl && ['**強い区間**', '**環の形へのフィット**', '**未解決**', '10.36 m', '6.560e-7', '528 倍', '論文 4', '(' + QUOTES[3][0] + ')「' + QUOTES[3][1] + '」'].every((x) => pl.indexOf(x) >= 0))) bad.push('③ 構成案の論文 3 の円盤引きずりの段(3 段と数と補足の文)');
   const iSt = pl.indexOf('**強い区間**'), iFi = pl.indexOf('**環の形へのフィット**'), iUn = pl.indexOf('**未解決**');
-  if (!(iSt >= 0 && iSt < iFi && iFi < iUn)) bad.push('③ 構成案の ⑪ の 3 段の順(強い区間 → 環の形へのフィット → 未解決)');
+  if (!(iSt >= 0 && iSt < iFi && iFi < iUn)) bad.push('③ 構成案の円盤引きずりの段 の 3 段の順(強い区間 → 環の形へのフィット → 未解決)');
   const p0 = pm.indexOf('# ==== 第368便c の塊(ここから)===='), p1 = pm.indexOf('# ==== 第368便c の塊(ここまで)===='), pw = pm.indexOf('WAVE_IDS="${POST_MERGE_WAVE_IDS-');
   if (!(p0 >= 0 && p1 > p0 && pw > p1 && /DEFAULT_WAVE_IDS="\$DEFAULT_WAVE_IDS docs\.aiEntry368c docs\.diskdrag368c"/.test(pm.slice(p0, p1)))) bad.push('③ post-merge に第368便c の塊(WAVE_IDS の前)');
-  cases.push('③ AI_SPEC §460・構成案の ⑪(3 段の順)・post-merge の塊');
+  cases.push('③ AI_SPEC §460・構成案の円盤引きずりの段(3 段の順)・post-merge の塊');
   const stripQ = (t) => String(t || '').replace(/「[^」]*」/g, '');
-  for (const [nm, tx] of [['PHYSICS〔第368便c〕', sec], ['AI_SPEC §460', ai], ['構成案の ⑪', pl]]) {
+  for (const [nm, tx] of [['PHYSICS〔第368便c〕', sec], ['AI_SPEC §460', ai], ['構成案の円盤引きずりの段', pl]]) {
     for (const w of NG368C) if (String(tx).indexOf(w) >= 0) bad.push('④ ' + nm + ' に禁句(' + w.length + ' 字)');
     for (const w of NOT_SAY) if (stripQ(tx).indexOf(w) >= 0) bad.push('④ ' + nm + ' に書かない語');
     for (const w of SEC_NOT) if (String(tx).indexOf(w) >= 0) bad.push('④ ' + nm + ' に書かない字(' + w.length + ' 字)');

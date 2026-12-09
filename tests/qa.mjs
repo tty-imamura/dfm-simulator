@@ -140051,7 +140051,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const M = D0.mutate362c(PP);
     for (const b of M.bad) bad.push('⑤ ' + b);
     if (M.n < 6) bad.push('⑤ 変異が 6 本未満');
-    { const s3 = sec.replace('論文 3 の ⑩', '論文 3 の ⑪');
+    { const s3 = sec.replace('論文 3 の ⑩', '論文 3 の円盤引きずりの段');
       if (s3 === sec || s3.replace(/\n+$/, '') === full) bad.push('⑤ 変異(節の 1 字)で落ちない'); }
     cases.push(`⑤ 変異 ${M.n + 1}(lib ${M.n}: ${M.cases.filter((c) => c.endsWith('落ちる')).length} 本が落ちる・節の 1 字)`);
   } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
@@ -141692,7 +141692,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----   docs.aiEntry368c(Node だけ —— html の字を読む。本体は tests/lib-w368c-aientry.mjs —— 純関数): ① 2 行めのコメント(<html の前・日英・道 2・二重のハイフン無し)
 // ----     ② theme-color の直後の meta description と link alternate ③ 指す docs/DFM_SUMMARY.md と描いた頁が実在 ④ 前の名 0 か所 ⑤ 変異(コメントを消した写し・道を壊した写し・
 // ----     meta を消した写し・コメントに二重のハイフン・前の名を戻した写し → 落ちる)。root は、昇格の後(beta と byte 同一)だけ見る。
-// ----   docs.diskdrag368c(本体は同じ lib の checkDocs): PHYSICS〔第368便c〕の位置と引いた原仮定者の文と必須の数・AI_SPEC §460・構成案の論文 3 の ⑪・post-merge の塊・書かない語。
+// ----   docs.diskdrag368c(本体は同じ lib の checkDocs): PHYSICS〔第368便c〕の位置と引いた原仮定者の文と必須の数・AI_SPEC §460・構成案の論文 3 の円盤引きずりの段・post-merge の塊・書かない語。
 {
   await (async () => {   // 第310便c(heap)
   const rd368c = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
@@ -141750,7 +141750,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         ['引いた文の 1 字を変える', inSec('急激に減衰する。ただし', '急に減衰する。ただし'), /^② PHYSICS〔第368便c〕に原仮定者の文/],
         ['帯の全幅の数を変える', inSec('2R_eq = 10.36 m', '2R_eq = 10.4 m'), /^① PHYSICS〔第368便c〕に「2R_eq = 10\.36 m」が無い/],
         ['節に言い切りの語', inSec('**⑧ 変えていないもの・言わないこと。**', '**⑧ 変えていないもの・言わないこと。** 引き付ける力は' + w + '。'), /^④ PHYSICS〔第368便c〕 に書かない語/],
-        ['構成案の ⑪ の段の順を入れ替える', F.plan.indexOf('1. **強い区間**') >= 0 ? Object.assign({}, F, { plan: F.plan.replace('1. **強い区間**', '1. **強イ区間**').replace('3. **未解決**', '3. **強い区間** **未解決**') }) : null, /^③ 構成案の ⑪ の 3 段の順/],
+        ['構成案の円盤引きずりの段 の段の順を入れ替える', F.plan.indexOf('1. **強い区間**') >= 0 ? Object.assign({}, F, { plan: F.plan.replace('1. **強い区間**', '1. **強イ区間**').replace('3. **未解決**', '3. **強い区間** **未解決**') }) : null, /^③ 構成案の円盤引きずりの段 の 3 段の順/],
       ];
       const sc = [];
       for (const [nm, Fm, re] of MUT) {
@@ -141762,7 +141762,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
     } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
     add('docs.diskdrag368c', bad.length === 0,
-      `**円盤引きずりの検証の経過の文書**(第368便c・R568 —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の ⑪・post-merge の塊): ${cases.join(' / ')}`
+      `**円盤引きずりの検証の経過の文書**(第368便c・R568 —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の円盤引きずりの段・post-merge の塊): ${cases.join(' / ')}`
       + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
   }
   })();   // 第310便c(heap)
