@@ -63229,9 +63229,10 @@ function inertialDragInitObsState(S){
 //   tideDJ[i]=Στ_i h(自転へ)・tideSubsteps=Σ(n−1)・tideN(步)。恒等式 tideWork−tideWorkCons+tideHeat−tideMix=0・tideDL+ΣtideDJ=0 は丸め床まで。
 //   **全系の保存は主張しない**(慣性引きずりの u の移送は別の帳簿 inertialDragWork/DL)。
 function tideInertiaOf(S,i){ return TIDE_INERTIA_FACTOR[S.tide.inertia]*S.m[i]*S.R[i]*S.R[i]; }
+// 第368便(統合の後の直し 2): 片付けの値を undefined に(simBuildReset と同じ決まり —— 新しく組んだ sim の「鍵が無い」と同じに振る舞う)。在位の本 📒 が tide を宣言して、状態の契約の lint が見つけた
 function tideClear(S){
-  S.hasTide=false; S.tide=null; S.tideOff=null;
-  S.tideK2=S.tideLag=S.tideJh=S.tideJl=S.tideOmW=S.tideDJ=S._tdFX=S._tdFY=S._tdTQ=null; S.tideRecv=null;
+  S.hasTide=undefined; S.tide=undefined; S.tideOff=undefined;
+  S.tideK2=S.tideLag=S.tideJh=S.tideJl=S.tideOmW=S.tideDJ=S._tdFX=S._tdFY=S._tdTQ=undefined; S.tideRecv=undefined;
   tideClear3(S);   // 第307便b: 三次元と内部熱の配列(前の本が持っていたときだけ null へ —— 鍵を足さない)
 }
 // 第307便b(R210): 三次元の配列・内部熱の配列を外す(前の本が持っていた鍵だけ null へ —— 持っていない本には鍵を足さない)
