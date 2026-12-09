@@ -85004,7 +85004,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ⑦
       { const A = X.partA(H), B = X.partB(H), Gt = X.gatesOf({ A, B });
         if (Gt.acceptance !== true || Gt.confirm !== true) bad.push('⑦ 器の段 A・B の門が真でない ' + JSON.stringify(Gt));
-        const nD = HP.allPresets().filter((p) => p.physics && p.physics.relativeDrag && p.physics.relativeDrag.galaxyAxial !== undefined).length;
+        const nD = HP.allPresets().filter((p) => p.physics && p.physics.relativeDrag && p.physics.relativeDrag.galaxyAxial !== undefined && p.id !== 'internalHeatBudget3d').length;   // 第368便b(R567): 📒 は galaxyAxial を宣言する新しい本(在位の本は今も 1 本も宣言しない)—— behavior.heatBudget368b が照合
         if (nD) bad.push('⑦ 内蔵の本で galaxyAxial を宣言する本 ' + nD);
         cases.push(`⑦ 器の段 A(${A.nPass}/${A.nCases})・B の門・内蔵の本の宣言 ${nD}`); }
     } catch (e) { bad.push('走らない: ' + String(e && e.stack || e).slice(0, 200)); }
@@ -85123,7 +85123,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
 // ----   ③ 孤立の受け手: R_d 2 倍 → 2 倍・質量 10 倍 → 0.1 倍(器と同じ式でビット)④ 位置の不変(受け手を 2 か所へ)・R_d と質量を 2 倍にした双子は同じ係数(ビット)
 // ----   ⑤ 同じ状態の build で β・並進の右辺・回転の係数がビット同一・軸の ω = 銀河なし + ω_G (R_d,i/R_ref)(m_ref/m_i)・2 步の並進がビット同一
 // ----   ⑥ 全天体 κ₀m の太陽系の写し(K1): 係数が共通(相対 1e-15)・30 步の天体どうしの軸の角の変化(銀河の分)は丸めの床・地球だけ 2κ₀m の写しで地球と太陽の対は一次の見積りの比 1
-// ----   ⑦ 器の段 A・B の門が全部真・内蔵の本で massPow・refMass を宣言する本 0
+// ----   ⑦ 器の段 A・B の門が全部真・内蔵の本で massPow・refMass を宣言する本 0(第368便b の 📒 internalHeatBudget3d は名指しで外す —— behavior.heatBudget368b が照合)
 {
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const grm313Harn = path.join(ROOT, 'tests', 'exp-w313b-galaxialrdm.mjs');
@@ -85223,7 +85223,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ⑦
       { const A = X.partA(H), B = X.partB(H), Gt = X.gatesOf({ A, B });
         if (Gt.acceptance !== true || Gt.confirm !== true || Gt.rd2Ratio2 !== true || Gt.mass10Ratio01 !== true) bad.push('⑦ 器の段 A・B の門が真でない ' + JSON.stringify(Gt));
-        const nD = HP.allPresets().filter((p) => p.physics && p.physics.relativeDrag && p.physics.relativeDrag.galaxyAxial && (p.physics.relativeDrag.galaxyAxial.massPow !== undefined || p.physics.relativeDrag.galaxyAxial.refMass !== undefined)).length;
+        const nD = HP.allPresets().filter((p) => p.physics && p.physics.relativeDrag && p.physics.relativeDrag.galaxyAxial && (p.physics.relativeDrag.galaxyAxial.massPow !== undefined || p.physics.relativeDrag.galaxyAxial.refMass !== undefined) && p.id !== 'internalHeatBudget3d').length;   // 第368便b(R567): 📒 は galaxyAxial の massPow・refMass を宣言する新しい本(在位の本は今も 1 本も宣言しない)—— behavior.heatBudget368b が照合
         if (nD) bad.push('⑦ 内蔵の本で massPow・refMass を宣言する本 ' + nD);
         cases.push(`⑦ 器の段 A(${A.nPass}/${A.nCases})・B の門・内蔵の本の宣言 ${nD}`); }
     } catch (e) { bad.push('走らない: ' + String(e && e.stack || e).slice(0, 200)); }
@@ -141714,6 +141714,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     金星の比・λ の出どころ)④ html の本の字が lib の定数から作った字(札・原文の 2 文・背景の見出し・お答えの 3 文・λ)⑤ 変異 4(門の偽・表の数・札の字・λ)で落ちる。
 // ----     ⑥ 宣言の守り(名指しで外した本の照合 —— 第324便b・第368便a の作法。統合の後の直し): (ア) 📒 の axisHold・physics.tide・天体の tide が lib の作り方(🗺️ から作る)と字のとおり
 // ----     (イ) axisHold・balance:"background" を宣言する内蔵の本 = [📒]・physics.tide と天体の tide を宣言する内蔵の本 = [🌜, 📒](内蔵の並びの順)(ウ) 変異の写し(外す・値を変える・別の本に足す)で落ちる。
+// ----     galaxyAxial(wx・wy・wz・rdPow・refRadius・massPow・refMass)も同じ形 —— (ア) 器と同じ作り方(5 体の素の写しの太陽の R_d とエンジンの質量)で作った値と字のとおり (イ) 宣言する内蔵の本 = [📒](massPow・refMass も)。
 // ----   behavior.solar16Table368b: 正本の門・行 15・周期が有限・逆の自転の 3 つ・観測の周期は惑星 7 つだけ(〈合う〉の列が無い)。
 // ----   docs.heatBudget368b: PHYSICS〔第368便b〕(「## 7.」の前・札の 1 行と〈捻れ〉の検証の経過の段落が lib の字のまま・原文の 2 文・お答え)・AI_SPEC §459・構成案の表 4e の隣・
 // ----     post-merge の塊・書かない語(鉤括弧と山括弧の中は除く)と禁句。
@@ -141782,6 +141783,15 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           const P6 = HH.HP.allPresets(), src6 = P6.find((q) => q.id === L.SRC_ID), bk6 = P6.find((q) => q.id === L.BOOK_ID);
           if (!(src6 && bk6)) throw new Error('⑥ 🗺️ か 📒 が内蔵に無い');
           const wantPh = L.physicsOf(cl6(src6), null), wantBk = L.bookOf(cl6(src6), null);
+          // galaxyAxial の材料(器 tests/exp-w368b-heatbudget.mjs の runAll と同じ作り方 —— 5 体の写しを素の新則で build して太陽の R_d とエンジンの質量を読み、lib の galaxyDeclOf で作る)
+          const wantGal = await (async () => {
+            const { galaxyAxis, unitsOf } = await import('file://' + path.join(ROOT, 'tests', 'lib-w319a-axisheat.mjs'));
+            const q = cl6(src6); q.bodies = L.bodiesOf(src6); q.physics = Object.assign(cl6(src6.physics), { relativeDrag: { law: 'inertial', invSq: { kernel: 'k1', rdRule: 'kappaM' }, pairs: 'all', history: 'positions' } });
+            const v = HH.HP.validatePreset(cl6(q)); if (!v.ok) throw new Error('⑥ galaxyAxial の素の写しが受理されない');
+            const Sq = HH.HP.coord3d.makeSim(); Sq.build(cl6(v.preset));
+            const isq = HH.HP.inertialDragIsqState(Sq), gA = galaxyAxis(), U = unitsOf(v.preset.scaleExp);
+            return L.galaxyDeclOf({ g0: gA.g, OmRefTime: gA.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: Sq.m[0] }, { lambda: L.LAMBDA_BAL, sign: -1 });
+          })();
           const wantHold = wantPh.relativeDrag.spinDrag.axisHold, wantTide = wantPh.tide;
           const wantBodyTide = wantBk.bodies.map((b, i) => [i, b && b.tide]).filter(([, t]) => t);
           const sdOf = (q) => q && q.physics && q.physics.relativeDrag && q.physics.relativeDrag.spinDrag;
@@ -141796,6 +141806,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             if (!tp || js(Object.keys(tp).sort()) !== js(Object.keys(wantTide).sort()) || js(tp) !== js(wantTide)) r.push('physics.tide ' + js(tp).slice(0, 60));
             const bt = ((bk && bk.bodies) || []).map((b, i) => [i, b && b.tide]).filter(([, t]) => t);
             if (js(bt) !== js(wantBodyTide)) r.push('天体の tide ' + js(bt).slice(0, 60));
+            const ga = bk && bk.physics && bk.physics.relativeDrag && bk.physics.relativeDrag.galaxyAxial;
+            if (!ga || js(Object.keys(ga).sort()) !== js(['wx', 'wy', 'wz', 'rdPow', 'refRadius', 'massPow', 'refMass'].sort()) || js(ga) !== js(wantGal)) r.push('galaxyAxial ' + js(ga).slice(0, 80));
             return r;
           };
           const ids = (PP, f) => PP.filter(f).map((q) => q.id);
@@ -141804,8 +141816,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             bal: ids(PP, (q) => !!(sdOf(q) && sdOf(q).axisHold && sdOf(q).axisHold.balance === 'background')),
             tide: ids(PP, (q) => !!(q.physics && q.physics.tide)),
             bodyTide: ids(PP, (q) => (q.bodies || []).some((b) => b && b.tide)),
+            gal: ids(PP, (q) => !!(q.physics && q.physics.relativeDrag && q.physics.relativeDrag.galaxyAxial !== undefined)),
+            galMass: ids(PP, (q) => { const g = q.physics && q.physics.relativeDrag && q.physics.relativeDrag.galaxyAxial; return !!g && (g.massPow !== undefined || g.refMass !== undefined); }),
           });
-          const WANT_SETS = { hold: [L.BOOK_ID], bal: [L.BOOK_ID], tide: ['earthMoonTide', L.BOOK_ID], bodyTide: ['earthMoonTide', L.BOOK_ID] };
+          const WANT_SETS = { hold: [L.BOOK_ID], bal: [L.BOOK_ID], tide: ['earthMoonTide', L.BOOK_ID], bodyTide: ['earthMoonTide', L.BOOK_ID], gal: [L.BOOK_ID], galMass: [L.BOOK_ID] };
           const setsBad = (PP) => { const S6 = setsOf(PP); return Object.keys(WANT_SETS).filter((k) => js(S6[k]) !== js(WANT_SETS[k])).map((k) => k + ' ' + S6[k].join(',')); };
           const dA = declBad(bk6), dB = setsBad(P6);
           if (dA.length) bad.push('⑥(ア) 📒 の宣言が字のとおりでない: ' + dA.join(' ; '));
@@ -141824,6 +141838,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             ['physics.tide の鍵を足す', m((q) => { q.physics.tide.extra = 1; })],
             ['天体の tide を外す', m((q) => { q.bodies.forEach((b) => { delete b.tide; }); })],
             ['天体の tide を別の天体へ', m((q) => { q.bodies[3].tide = q.bodies[4].tide; delete q.bodies[4].tide; })],
+            ['galaxyAxial を外す', m((q) => { delete q.physics.relativeDrag.galaxyAxial; })],
+            ['galaxyAxial の wz を変える', m((q) => { q.physics.relativeDrag.galaxyAxial.wz *= 1.001; })],
+            ['galaxyAxial の massPow を外す', m((q) => { delete q.physics.relativeDrag.galaxyAxial.massPow; })],
+            ['galaxyAxial の refRadius を変える', m((q) => { q.physics.relativeDrag.galaxyAxial.refRadius *= 2; })],
           ];
           const res6 = [];
           for (const [nm, q] of MUT6) { const hit = declBad(q).length > 0 || setsBad(swap(q)).length > 0; res6.push(nm + (hit ? ' → 落ちる' : ' → 落ちない')); if (!hit) bad.push('⑥(ウ) 変異「' + nm + '」で落ちない'); }
@@ -141831,9 +141849,11 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             ['別の本に axisHold を足す', addTo((q) => { q.physics.relativeDrag.spinDrag.axisHold = cl6(wantHold); })],
             ['別の本に physics.tide を足す', addTo((q) => { q.physics.tide = cl6(wantTide); })],
             ['別の本の天体に tide を足す', addTo((q) => { q.bodies[0].tide = { k2: 0.015, lag: 1 }; })],
+            ['別の本に galaxyAxial を足す', addTo((q) => { q.physics.relativeDrag.galaxyAxial = cl6(wantGal); })],
+            ['別の本に rdPow だけの galaxyAxial を足す', addTo((q) => { const g = cl6(wantGal); delete g.massPow; delete g.refMass; q.physics.relativeDrag.galaxyAxial = g; })],
           ];
           for (const [nm, PP] of ADD6) { const hit = !!PP && setsBad(PP).length > 0; res6.push(nm + (hit ? ' → 落ちる' : ' → 落ちない')); if (!hit) bad.push('⑥(ウ) 変異「' + nm + '」で落ちない'); }
-          cases.push(`⑥ 宣言の守り: (ア) 📒 の axisHold ${js(Object.keys(sdOf(bk6).axisHold || {}))}・physics.tide ${js(Object.keys(bk6.physics.tide || {}))}・天体の tide ${wantBodyTide.map(([i]) => i).join(',')} 番 —— lib の作り方と ${dA.length ? '違う' : '同じ'} / (イ) axisHold ${setsOf(P6).hold.join('・')}・background ${setsOf(P6).bal.join('・')}・physics.tide ${setsOf(P6).tide.join('・')}・天体の tide ${setsOf(P6).bodyTide.join('・')} / (ウ) 変異 ${res6.filter((z) => z.endsWith('落ちる')).length}/${res6.length} で落ちる(別の本 ${other6 ? other6.id : '—'})`);
+          cases.push(`⑥ 宣言の守り: (ア) 📒 の axisHold ${js(Object.keys(sdOf(bk6).axisHold || {}))}・physics.tide ${js(Object.keys(bk6.physics.tide || {}))}・天体の tide ${wantBodyTide.map(([i]) => i).join(',')} 番・galaxyAxial ${js(Object.keys(bk6.physics.relativeDrag.galaxyAxial || {}))} —— lib の作り方と ${dA.length ? '違う' : '同じ'} / (イ) axisHold ${setsOf(P6).hold.join('・')}・background ${setsOf(P6).bal.join('・')}・physics.tide ${setsOf(P6).tide.join('・')}・天体の tide ${setsOf(P6).bodyTide.join('・')}・galaxyAxial ${setsOf(P6).gal.join('・')}・massPow/refMass ${setsOf(P6).galMass.join('・')} / (ウ) 変異 ${res6.filter((z) => z.endsWith('落ちる')).length}/${res6.length} で落ちる(別の本 ${other6 ? other6.id : '—'})`);
         }
         // ==== 第368便(統合の後の直し)の塊(ここまで)====
       } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
