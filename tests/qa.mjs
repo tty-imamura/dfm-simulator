@@ -42597,6 +42597,7 @@ await w5bRun('framePull', true); async function W5B_framePull(page, add, fpRun, 
       // ==== 第324便b の塊(ここまで)====
       // ==== 第357便e の塊(統括の統合 —— ここから)====
       MIG.push('twoBodyOnly3d');   // 第357便e(R526): 👥 は ⚖️ の pull 世代の宣言の写し(引きずりの宣言が同じ JSON —— frameWeight "pull"・kFrame 0 で走行に効かない)
+      MIG.push('twoBodyGyro3d');   // 第368便a(R566): 🔄 は 👥 の pull 世代の宣言の写し(frameWeight "pull"・kFrame 0 で走行に効かない —— 第357便e と同じ作法)
       // ==== 第357便e の塊(ここまで)====
       const all = HP.allPresets(); let nShare = 0, nOther = 0; const wrong = [];
       for (const q of all) { const fw = q.physics && q.physics.frameWeight; if (MIG.indexOf(q.id) >= 0) { if (fw !== undefined && fw !== 'pull') wrong.push(q.id); } else if (fw === 'share') nShare++; else { nOther++; wrong.push(q.id); } }
@@ -89137,6 +89138,9 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ==== 第357便e の塊(ここから)====
       NEW322B.push('twoBodyOnly3d');   // 第357便e(R526): 後半(♊ の直前)に足した本 👥 も並びの照合の外(表示の欄の検査は同じ規則で見る —— 下の走査に足す)
       // ==== 第357便e の塊(ここまで)====
+      // ==== 第368便a の塊(ここから)====
+      NEW322B.push('twoBodyGyro3d');   // 第368便a(R566): 後半(👥 の直前)に足した本 🔄 も並びの照合の外(表示の欄の検査は同じ規則で見る —— 第357便e と同じ作法)
+      // ==== 第368便a の塊(ここまで)====
       const all = HP.allPresets(), ids = all.map((p) => p.id).filter((id) => !NEW322B.includes(id));
       const i0 = ids.indexOf('plutoCharonKF0Control');
       if (i0 < 0 || ids.slice(i0).join(',') !== C_IDS.join(',')) bad.push('後半の本の並びが固定の一覧と違う(' + (i0 < 0 ? '先頭が無い' : ids.length - i0 + ' 本') + ')');
@@ -91426,6 +91430,8 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
     // 第357便e(R526): 後に入った 👥 twoBodyOnly3d も宣言の条件に当たる(♊⚖️ と同じ invSq の rdRule "kappaM" —— 器 4 本と QA 6 本は宣言の条件で外す・正本の欄と値は不変)。
     //   〔第322便b〕の表 1・表 2 はその便の本の列のまま(履歴 —— 第324便b と同じ作法)なので、照合は 👥 を除いた集合で
     { const k357 = ruleIds.indexOf('twoBodyOnly3d'); if (k357 >= 0) ruleIds.splice(k357, 1); }
+    // 第368便a(R566): 後に入った 🔄 twoBodyGyro3d も宣言の条件に当たる(👥 の写し —— invSq の rdRule "kappaM")。〔第322便b〕の表はその便の本の列のまま(第357便e と同じ作法)
+    { const k368 = ruleIds.indexOf('twoBodyGyro3d'); if (k368 >= 0) ruleIds.splice(k368, 1); }
     // ==== 第357便(統合の後の直し)の塊(ここまで)====
     const nmRe = new RegExp('\\bLATER_' + 'BOOKS_[A-Za-z0-9_]+');
     const useRe = new RegExp('\\bisRuleBookW322\\(', 'g');
@@ -92223,7 +92229,8 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ==== 第324便b の塊(ここまで)====
       // ==== 第357便(統合の後の直し・3)の塊(ここから)====
       // 第357便e(R526): 👥 twoBodyOnly3d も K1 の規則の宣言で生まれた本(⚖️ の宣言の写し —— invSq の rdRule "kappaM"・移行の前の写しが無い)—— 第324便b と同じく、在れば期待の集合に足す(内蔵の並び)
-      { const w357 = ['twoBodyOnly3d'], keep = new Set(want320.concat(w357)); if ((hit || []).some((id) => w357.includes(id))) want320.splice(0, want320.length, ...(hit || []).filter((id) => keep.has(id))); }
+      { const w357 = ['twoBodyOnly3d', 'twoBodyGyro3d'], keep = new Set(want320.concat(w357));   // 第368便a(R566): 🔄 も 👥 の写し(K1 の規則の宣言で生まれた本 —— 同じ作法)
+        if ((hit || []).some((id) => w357.includes(id))) want320.splice(0, want320.length, ...(hit || []).filter((id) => keep.has(id))); }
       // ==== 第357便(統合の後の直し・3)の塊(ここまで)====
       if (hit && (JSON.stringify(hit) !== JSON.stringify(want320) || hit.indexOf('solarSystem16Inertial3d') < 0)) bad.push('⑤ 条件 isRuleBookNoCopy に当たる本が 🗺️(と第322便b の 4 本)だけでない: ' + hit.join(','));
       cases.push(`⑤ AN477: invsq-309a・invsq-310a の名指しの除外を宣言の条件 isRuleBookNoCopy(K1 の規則の宣言 relativeDrag.invSq.rdRule の本のうち移行の前の写しが無い本 —— 今の html で ${hit ? hit.length : '?'} 本 = 🗺️)へ —— 外した本は ruleBooks に数える・既存の欄と値は不変`); }
