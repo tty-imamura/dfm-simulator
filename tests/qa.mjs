@@ -140051,7 +140051,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const M = D0.mutate362c(PP);
     for (const b of M.bad) bad.push('⑤ ' + b);
     if (M.n < 6) bad.push('⑤ 変異が 6 本未満');
-    { const s3 = sec.replace('論文 3 の ⑩', '論文 3 の円盤引きずりの段');
+    { const s3 = sec.replace('論文 3 の ⑩', '論文 3 の ⑪');
       if (s3 === sec || s3.replace(/\n+$/, '') === full) bad.push('⑤ 変異(節の 1 字)で落ちない'); }
     cases.push(`⑤ 変異 ${M.n + 1}(lib ${M.n}: ${M.cases.filter((c) => c.endsWith('落ちる')).length} 本が落ちる・節の 1 字)`);
   } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
