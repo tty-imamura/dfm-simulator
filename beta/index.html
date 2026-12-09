@@ -622,7 +622,6 @@
     font-variant-numeric:tabular-nums;padding:4px 6px;box-sizing:border-box;border:1px dashed var(--line);border-radius:var(--rS);}
   /* ==== 第326便c の塊(ここから)==== 原仮定者の指示(第128報): 「時空」の群の筆頭の計算済みの 3 行(読むだけ —— 決定力定数 κ_D・時空係数 X_k・引きずり係数 Y_k)。
      値は右(数値欄と同じ幅・点線の枠 —— 読むだけの印)・出所の式はその下(右寄せ・淡色)・換算の副表示。見出しは淡色の 1 行 */
-  /* 第362便a: 筆頭の行(実効レンズ係数 —— これまで κ_D と書いた量)を消して 2 行(X_k・Y_k) */
   .stDerived .stdHead{font-size:calc(11px*var(--uz,1));color:var(--dim);padding:2px 0 0;}
   .prow.stDerivedRow .stdFrom{flex:1 0 100%;order:3;text-align:right;font-size:calc(11px*var(--uz,1));color:var(--dim);margin:-3px 0 0;overflow-wrap:anywhere;}
   .prow.stDerivedRow .convVal{order:4;}
@@ -1216,7 +1215,6 @@
         <p class="note" id="aiChatNote"></p>
         <div class="rowBtns"><button class="btn primary" id="btnChatCopy">対話を始めるプロンプトをコピー</button></div>
         <p class="note"><a id="aiChatLink" href="https://tty-imamura.github.io/dfm-simulator/docs/AI_CHAT.md" target="_blank" rel="noopener">対話の入口のページを開く(新しいタブ)</a></p>
-        <p class="note" id="aiChatUnread">AIが「ページを読めない」と言ったら、下の「1回で生成するプロンプト」を使う(仕様を全部含むので、ページを読まなくてよい)。</p>
         <textarea id="aiPasteArea" placeholder="AIの返答をそのままここへ貼り付け(プリセットJSON / 観測レコード配列のどちらでも可)"></textarea>
         <div class="prow"><label id="aiKeplerLabel" style="flex:1">円軌道はケプラー速度で再導出する</label>
           <input type="checkbox" id="aiKeplerFix" checked></div>
@@ -1403,10 +1401,9 @@ const DFM_STANCE = Object.freeze({
   en:"DFM's stance: it aims to coexist with relativity and avoids confusion. Switching the reference from an invariant light speed to absolute time makes it intuitive and suited to learning. The calibration knobs gain freedom, so phenomena once put down to cosmic coincidence can be fitted too. Being able to fit them is not a claim that this is the real universe."});
 // 第315便a(AN414): 記号の 1 行(ja/en)—— 光速定数 c・重力定数 G(基準の定数)/基準光速 c_0・基準重力 G_0(サンプルごとの基準値)/局所光速 c_loc・局所重力 G_loc(その場の値)
 // 第316便a(原仮定者の裁定(第118報)の命名規則・統括の検証項目 R246): 命名の 1 文(定数 _D・係数 _k・dragCore の変数 _d・距離 r・半径 R・r_s は慣例)と下付きの約束を足した
-// 第364便a(R554): 下付きの約束の例の左の字は、綴りのまま見せる —— ソースの書き方は c\\_0(文字列の値は c\_0)。下付きの表示 symDispSegs が `\_` を下付きにせず `_` で出す(SYM_LITERAL_RE)
 const DFM_SYMBOL_LINE = Object.freeze({
-  ja:"記号: 光速定数 c と重力定数 G は基準の定数、基準光速 c_0 と基準重力 G_0 はサンプルごとの基準値(このパラメータ)、局所光速 c_loc と局所重力 G_loc はその場の値。長さはシュヴァルツシルト半径(重力半径)r_s = 2G_0m/c_0² を物差しにする。命名: DFM の係数は _k(時空係数 X_k・引きずり係数 Y_k・スピン拡散 S_k)、引きずり核 dragCore の変数は _d(引きずり半径 R_d・引きずり質量 m_d)。距離は r、半径は R(シュヴァルツシルト半径 r_s は慣例どおり小文字)。_ は下付きを表す(c\\_0 は c₀ と表示)。",
-  en:"Symbols: the light-speed constant c and the gravitational constant G are the reference constants; the reference light speed c_0 and reference gravity G_0 are each sample's reference values (these parameters); the local light speed c_loc and local gravity G_loc are the values on the spot. Lengths are measured against the Schwarzschild (gravitational) radius r_s = 2G_0m/c_0². Naming: DFM coefficients carry _k (the spacetime coefficient X_k, the drag coefficient Y_k, spin diffusion S_k), and drag-core (dragCore) variables _d (the drag radius R_d, the drag mass m_d); a distance is r and a radius is R (the Schwarzschild radius r_s stays lower-case by convention). An underscore marks a subscript (c\\_0 is shown as c₀)."});
+  ja:"記号: 光速定数 c と重力定数 G は基準の定数、基準光速 c_0 と基準重力 G_0 はサンプルごとの基準値(このパラメータ)、局所光速 c_loc と局所重力 G_loc はその場の値。長さはシュヴァルツシルト半径(重力半径)r_s = 2G_0m/c_0² を物差しにする。命名: DFM の定数は _D(κ_D)、DFM の係数は _k(時空係数 X_k・引きずり係数 Y_k・スピン拡散 S_k)、引きずり核 dragCore の変数は _d(引きずり半径 R_d・引きずり質量 m_d)。距離は r、半径は R(シュヴァルツシルト半径 r_s は慣例どおり小文字)。_ は下付きを表す(c_0 は c₀ と表示)。",
+  en:"Symbols: the light-speed constant c and the gravitational constant G are the reference constants; the reference light speed c_0 and reference gravity G_0 are each sample's reference values (these parameters); the local light speed c_loc and local gravity G_loc are the values on the spot. Lengths are measured against the Schwarzschild (gravitational) radius r_s = 2G_0m/c_0². Naming: DFM constants carry _D (κ_D), DFM coefficients _k (the spacetime coefficient X_k, the drag coefficient Y_k, spin diffusion S_k), and drag-core (dragCore) variables _d (the drag radius R_d, the drag mass m_d); a distance is r and a radius is R (the Schwarzschild radius r_s stays lower-case by convention). An underscore marks a subscript (c_0 is shown as c₀)."});
 // 第316便a(原仮定者の裁定(第118報)・統括の検証項目 R246): 画面に出る文(I18N・LAWS・PARAM_DEFS の表示の欄・DFM_*・SYSTEM_PROMPT)から来歴の語(第N便・第N報・決断事項・AN・
 //   原仮定者・統括の検証項目・en の wave NNN / dispatch NN / the adjudicator's ruling …)を外した —— 外した来歴は git の 34c6296 以前の版と docs/PHYSICS.md〔第316便a〕に残る。
 //   記号も同じ便で直した(スピン拡散 K_s → S_k・引きずり半径 r_d → R_d・dragCore の R_c → R_d)。鍵の名と保存の鍵は不変。
@@ -1492,7 +1489,7 @@ ja: {
   grpSpacetime:"時空", grpSpinHeat:"スピン・熱", grpDrag:"引きずり・測地線", grpLabBox:"実験箱",
   grpActive:"このサンプルの主役", grpAdvanced:"詳細設定(全パラメータ)",
   // 第95便(原仮定者指示): カテゴリの説明(ⓘ)を全カテゴリに用意
-  grpSpacetimeDesc:"時空の骨格を決める法則群 — 基準光速 c_0・基準重力 G_0・一様重力 g_x/g_y。群の先頭には、G_0 と c_0 から計算済みの時空係数 X_k = G_0/c_0²(時計と光 —— ψ = X_k W)・引きずり係数 Y_k = 10G_0/(C_1c_0²) を読むだけの行で出す(G_0・c_0 を変えると追随する)。この宇宙の「舞台」を作るパラメータ。"+DFM_SYMBOL_LINE.ja+DFM_STANCE.ja,   // 第315便a(AN414): 新しい記号・記号の 1 行・スタンス / 第326便c(第128報・AN530): 物理対応ロックの切替を外し、計算済みの 3 行
+  grpSpacetimeDesc:"時空の骨格を決める法則群 — 基準光速 c_0・基準重力 G_0・一様重力 g_x/g_y。群の先頭には、G_0 と c_0 から計算済みの決定力定数 κ_D = 2G_0/c_0²・時空係数 X_k = G_0/c_0²(時計と光 —— ψ = X_k W)・引きずり係数 Y_k = 10G_0/(C_1c_0²) を読むだけの行で出す(G_0・c_0 を変えると追随する)。この宇宙の「舞台」を作るパラメータ。"+DFM_SYMBOL_LINE.ja+DFM_STANCE.ja,   // 第315便a(AN414): 新しい記号・記号の 1 行・スタンス / 第326便c(第128報・AN530): 物理対応ロックの切替を外し、計算済みの 3 行
   grpSpinHeatDesc:"スピン=熱のセクター(A9〜A12系)— 圧力の正体であるスピン斥力 kRep・摩擦 muF・衝突減衰 γn・熱伝導(スピン拡散 S_k)・放射冷却 η_rad・ウィーン定数 b_m・熱容量 C。熱・温度・光のスペクトルに関わる法則。",
   grpDragDesc:"決定フレームの引きずりと測地線(A4/A5/E3/E6′/E12)— 背景決定力 D₀・空間引きずり kFrame・減衰指数 q・測地線モード geoPN・1PN補正。「空間が物質と光を運ぶ」効果の法則群。**geoPN(目的の組)**: 0=汎用 / 1=1PN準拠(観測再現の組 —— 1PN の測地線・kFrame=0 専用・有限質量比の N 体 1PN〔EIH 型 —— 反作用は式に内在〕)/ 2=引きずり近似(kFrame=1 —— q を使った引きずりの近似・較正母集団の外)/ 3=慣性決定力(引きずりを慣性決定力で計算 —— 旧法則版 spaceMesh.lawVersion を宣言した本はその版で走る) / 4=空間メッシュ(旧法則版 spaceMesh.lawVersion の可視化と零試験の置き場 —— 新しい物理モードではない)。**在位の旧メッシュは 4 に移った(3 の旧法則版は旧 JSON だけ)**。0/1/2 の違いは λ_PN(1PN の有無)と kFrame の 2 フラグだけ。**追従比 χ の分母は D₀(share)/D0pull(pull)であって、q は χ に入らない**(q は引きずり核の距離減衰)。kFrame は E6′/E12 の追従の結合で、opt-in の座標変換慣性(physics.spaceMesh の inertia:coordinate)ではその追従を置換するので**実効強度は η_eff=kFrame×inertiaGain** になる。その慣性は**非頂点の粒子だけ**に当たるので、**2 体だけの系では作用対象が 0** で何も起こらない(読み口 S.meshCoordStop=noTargets)。「背景決定力 D₀」の次の行だった**静止背景相当 Wbg**(読み取り専用 —— 場の契約に渡る背景の重み。出所は spaceMesh.D0 の宣言/D0pull/D₀。背景相当の値で kFrame=0 では力に入らない)と「背景慣性決定力 W₀・A₀(宣言)」の欄は削除し、慣性決定力の引きずりの強さは geoPN 行の直後の「背景慣性決定力 W₀」の行(スライダー・数値欄・ON/OFF —— 単位 [M/L³])で調整する(gain の欄は廃止 —— 以前の gain は 1/W₀ に相当)。",
   grpLabBoxDesc:"箱境界のサンプル専用の実験条件 — 伝熱壁の壁温/壁レート(tint 箱のみ)と壁別の反発係数。箱を「ビーカーの壁」として外部環境を与える。箱境界のサンプルでのみ表示される。",
@@ -1501,7 +1498,7 @@ ja: {
   grpDisplayDesc:"画面表示の切替(粒子表示倍率・線の軌跡と表示時間・決定力マップ・空間メッシュと引きずりの度合・光線と基準波長)。数値はどれも行の中で直接編集できる。空間メッシュを ON にすると、その下に診断の「τ 固定」行が出る。すべて表示のみで物理には影響しない。チェックボックスは「⏮ 初めから」では保持され、「プリセット既定値に戻す」でサンプルの既定へ戻る。末尾の「コア軸の投影線を表示」だけは端末に永続する設定で、どちらでも変わらない。",   /* 第254便c / 第258便c: 1 行化 */
   physLockHead:"物理対応(GR較正)",
   physLockLabel:"物理対応ロック X_k = G_0/c_0²",
-  physLockDesc:"ONの間、時計・光の時空係数 X_k を基準重力 G_0 と基準光速 c_0 から X_k = G_0/c_0² に保ちます(SI の対応 X_k = G/c² のシミュレータ内の対応条件 — PHYSICS §5 物理対応条件)。G_0 か c_0 を編集すると X_k は導出値へ追随します(ロック中は X_k のスライダー・直値入力はグレーアウトされ編集できません)。OFFでは3つを独立に編集できる「一般化トイ設定」で、GR較正の主張域外です。G_0=0 のときは X_k=0(時空効果なし)が導出値そのものです。導出値が X_k の値域[0,1]の外になる場合はクランプされ、対応は近似になります。物理対応ロックの本では引きずり係数も Y_k = (10/C_1)X_k になります。【読込時の自動 ON】サンプル・セーブを読み込んだとき、その値が条件(相対 1e-6 の内・G_0=0 は X_k=0 だけ・導出値がクランプされない)を満たしていればロックを自動で ON にします。このとき値は読み込んだまま 1 bit も書き換えません(以後 G_0・c_0 を編集すると導出値へ)。満たさない本は OFF のまま値を保ちます。セーブの古いロックのフラグより今の値で判定します。同じサンプルの「⏮ 初めから」は手動の ON/OFF を保ちます。",
+  physLockDesc:"ONの間、時計・光の時空係数 X_k を基準重力 G_0 と基準光速 c_0 から X_k = G_0/c_0² に保ちます(SI の対応 X_k = G/c² のシミュレータ内の対応条件 — PHYSICS §5 物理対応条件)。G_0 か c_0 を編集すると X_k は導出値へ追随します(ロック中は X_k のスライダー・直値入力はグレーアウトされ編集できません)。OFFでは3つを独立に編集できる「一般化トイ設定」で、GR較正の主張域外です。G_0=0 のときは X_k=0(時空効果なし)が導出値そのものです。導出値が X_k の値域[0,1]の外になる場合はクランプされ、対応は近似になります。物理対応ロックの本では引きずり係数も Y_k = (10/C_1)X_k になり、2X_k が決定力定数(論文 1 の実効レンズ係数 2G/c²)に当たります。【読込時の自動 ON】サンプル・セーブを読み込んだとき、その値が条件(相対 1e-6 の内・G_0=0 は X_k=0 だけ・導出値がクランプされない)を満たしていればロックを自動で ON にします。このとき値は読み込んだまま 1 bit も書き換えません(以後 G_0・c_0 を編集すると導出値へ)。満たさない本は OFF のまま値を保ちます。セーブの古いロックのフラグより今の値で判定します。同じサンプルの「⏮ 初めから」は手動の ON/OFF を保ちます。",
   physLockOn:"✓ ロック中: X_k = G_0/c_0² を自動維持(X_k は導出値)",
   physLockOnClamped:"⚠ ロック中: 導出値が値域外のため X_k をクランプ(対応は近似)",
   physLockOnHeld:"✓ ロック中: 読み込んだ X_k が条件 X_k = G_0/c_0² を満たすので値をそのまま保持(G_0・c_0 を編集すると導出値へ自動維持)",   // 第315便a(AN414): 読込時の自動 ON —— 値は書き直さない
@@ -1509,17 +1506,17 @@ ja: {
   physLockOffNg:"⚠ 一般化トイ設定 — GR較正条件外(X_k ≠ G_0/c_0²)",
   // ==== 第326便c の塊(ここから)====
   // 第326便c(原仮定者の指示(第128報)「「パラメータ」の「時空」から、「物理対応ロック」を外す。計算済みの「κ_D」「Xₖ」「Yₖ」を表示する」・原仮定者の回答(2026-11-03 —— AN530)「ロックする」):
-  //   第362便a: 筆頭の行(実効レンズ係数 —— これまで κ_D と書いた量)を消して 2 行(X_k・Y_k)(鍵 stdKdLabel・stdKdDesc・stdKdFrom を ja/en とも外した)
   //   時空の群の先頭の読むだけの 3 行(値は stDerivedOf —— 式は第315便a の記号の表)。上の physLock* の 7 文は画面に出なくなった(updatePhysLockBadge と道具の目印が読むので残す)
   stdHead:"計算済み(読むだけ —— G_0・c_0 から)",
-  stdXkFrom:"= G_0/c_0²", stdYkLabel:"引きずり係数 Y_k", stdYkFrom:"= 10G_0/(C_1c_0²)",
+  stdKdLabel:"決定力定数 κ_D", stdKdFrom:"= 2G_0/c_0²", stdXkFrom:"= G_0/c_0²", stdYkLabel:"引きずり係数 Y_k", stdYkFrom:"= 10G_0/(C_1c_0²)",
   stdXkOff:(v)=>"⚠ 本の値 —— G_0/c_0² = "+v+" と違う(読み込んだ値のまま)",
   stdXkClamped:(v)=>"⚠ G_0/c_0² = "+v+" が値域 [0,1] の外 —— X_k はクランプした値",
   // 第327便d(原仮定者の回答(2026-11-05 —— AN544)): 取り込み・貼り付け・AI 生成の画面の 1 文(クランプ ⚠・物理対応ロックの告知の件数)
   xkClampIntake:(n,v,a)=>"⚠ 「"+n+"」: G_0/c_0² = "+v+" が X_k の値域 [0,1] の外 —— X_k をクランプ("+a+")。時空の群の X_k の行が赤",
   xkLockIntake:(n,k)=>"物理対応ロックの告知 "+k+" 件(「"+n+"」 —— X_k = G_0/c_0²)",
   stdReadOnly:"読むだけ —— G_0・c_0 を変えると追随する",
-  stdXkDesc:"時空係数 X_k(鍵 kappaT —— 時計と光: ψ = X_k W)は、基準重力 G_0 と基準光速 c_0 から X_k = G_0/c_0² で決まる(物理対応 —— 切り替えは無い)。表示はエンジンが使う本の値で、G_0/c_0² と違う本(読み込んだ値のまま)と、G_0/c_0² が値域 [0,1] の外でクランプした本はその旨を添える。X_k = G_0/c_0² のとき Y_k = (10/C_1)X_k。このとき、2X_k は、論文 1 の実効レンズ係数 2G/c² に当たる。単位 [L/M]。読むだけ —— G_0・c_0 を変えると追随する。G_0/c_0² が値域の外でクランプしている間は、この行が赤字になる(⚠ の文を添える —— X_k = G_0/c_0² が成り立っていない印。G_0・c_0 を値域の内へ戻すと元の色に戻る)。",
+  stdKdDesc:"決定力定数 κ_D(定義 κ_D ≡ 2G/c² —— 論文 1 の実効レンズ係数)を、この本の基準重力 G_0 と基準光速 c_0 で計算した値 κ_D = 2G_0/c_0²。単位は本の長さ/本の質量 [L/M](換算の表示が ON のときは m/kg を添える)。シュヴァルツシルト半径の物差し r_s = κ_D m(長さの物差し)。読むだけ —— G_0・c_0 を変えると追随する。",
+  stdXkDesc:"時空係数 X_k(鍵 kappaT —— 時計と光: ψ = X_k W)は、基準重力 G_0 と基準光速 c_0 から X_k = G_0/c_0² で決まる(物理対応 —— 切り替えは無い)。表示はエンジンが使う本の値で、G_0/c_0² と違う本(読み込んだ値のまま)と、G_0/c_0² が値域 [0,1] の外でクランプした本はその旨を添える。X_k = G_0/c_0² のとき κ_D = 2X_k・Y_k = (10/C_1)X_k。単位 [L/M]。読むだけ —— G_0・c_0 を変えると追随する。G_0/c_0² が値域の外でクランプしている間は、この行が赤字になる(⚠ の文を添える —— X_k = G_0/c_0² が成り立っていない印。G_0・c_0 を値域の内へ戻すと元の色に戻る)。",
   stdYkDesc:"引きずり係数 Y_k = 10G_0/(C_1c_0²)(C_1 = 6[(√3/2)ln(2+√3) − 1])。引きずり半径の規則 rdRule:\"kappaM\" を宣言した本では、引きずり半径を R_d = Y_k m で決める(天体の大きさではない)。規則を宣言しない本では力学に入らない(表示だけ)。単位 [L/M]。読むだけ —— G_0・c_0 を変えると追随する。",
   // ==== 第326便c の塊(ここまで)====
   qLockLabel:"q自動算出 qLock(有限参照正規化規約)",
@@ -2222,8 +2219,7 @@ ja: {
   btnExtCopyShort:"短縮版をコピー",
   // 第357便c(R524): 対話式の入口(AI のタブの先頭のグループ)と、取り込みの結果を AI チャットへ伝える文。aiChatPrompt の字は README の節「AI チャットと対話しながら使う」のプロンプトと同じ(QA ai.chatButtons357c)
   aiChatHead:"AIチャットと対話して作る",
-  aiChatNote:"①「対話を始めるプロンプトをコピー」を押し、ページを読めるAIチャットに貼って送る ②案内役のAIが、DFMとこのアプリについての質問に答え、要望を聞いてシミュレーションの設定(JSON)を作る ③返ってきた答えをそのまま下の欄に貼り、まず「検証のみ」、通ったら「貼り付けた内容を取り込む」 ④「この結果をAIに伝える文をコピー」で、結果(取り込めなかった理由も)をAIチャットへ返す。",
-  aiChatUnread:"AIが「ページを読めない」と言ったら、下の「1回で生成するプロンプト」を使う(仕様を全部含むので、ページを読まなくてよい)。",   // 第357便(統合の後の直し): 手順の段から外に出した 1 文(コピーのボタンとリンクの後ろの短い段)
+  aiChatNote:"①「対話を始めるプロンプトをコピー」を押し、ページを読めるAIチャットに貼って送る ②案内役のAIが、DFMとこのアプリについての質問に答え、要望を聞いてシミュレーションの設定(JSON)を作る ③返ってきた答えをそのまま下の欄に貼り、まず「検証のみ」、通ったら「貼り付けた内容を取り込む」 ④「この結果をAIに伝える文をコピー」で、結果(取り込めなかった理由も)をAIチャットへ返す。AIが「ページを読めない」と言ったら、下の「1回で生成するプロンプト」を使う(仕様を全部含むので、ページを読まなくてよい)。",
   btnChatCopy:"対話を始めるプロンプトをコピー",
   aiChatLink:"対話の入口のページを開く(新しいタブ)",
   aiChatPrompt:"あなたはこれから、ブラウザで動く教育用のトイ模型「仮想物理ラボ(DFM シミュレータ)」の案内役として、私と対話します。\nまず次の 2 つのページを読んでください。\n1. 対話の入口(全部): https://tty-imamura.github.io/dfm-simulator/docs/AI_CHAT.md\n2. シミュレーションを作るときの仕様: https://tty-imamura.github.io/dfm-simulator/docs/AI_SPEC_CORE.md\n読めないときは、同じ内容が https://raw.githubusercontent.com/tty-imamura/dfm-simulator/main/docs/ の下に在ります(AI_CHAT.md・AI_SPEC_CORE.md)。\nどちらも読めないページが在れば、最初にその旨を言ってください(読めないまま、中身を推測して答えないでください)。\n読んだら、最初の返答で、この模型の立場(実行できるトイ模型で、現実の宇宙は主張しないこと)を 1 文で言い、「対話の入口」の進め方に従って、私に最初の問いを 1 つ返してください。",
@@ -2235,7 +2231,6 @@ ja: {
   aiResChanges:"変更した点:",
   aiResNoChange:"変更した点: なし",
   aiResBuilt:(g,kind)=>"出来た本: geoPN="+g+"("+(kind==="records"? "観測レコードから組み立てた実単位の本" : kind==="real"? "プリセットをそのまま —— 実単位の宣言あり" : "プリセットをそのまま —— 実単位ではありません")+")",   // 第357便h: 値は出来た本から読むだけ
-  aiResBuiltWhy:(f,names,why)=>f==="g3k1"? " —— 全部の天体に自転の行が在る" : f==="g1kf0"? " —— 自転の行が無い天体: "+names+" —— 全部の天体に自転の行が在れば geoPN=3 の形になる" : " —— 新しい形は採らなかった —— "+why,
   aiExtHead:"あなたはこれから、ブラウザで動く『仮想物理ラボ』へ読み込ませるデータを作ります。下記の仕様に従い、最後の要望に合う出力を1つだけ返してください(出力の選び方は「# 出力の使い分け」に従うこと)。",
   aiExtHeadShort:(u)=>"あなたはこれから、ブラウザで動く『仮想物理ラボ』へ読み込ませるデータを作ります。まず仕様書 "+u+" を読んでください(取得できない場合は、同じ内容がリポジトリ https://github.com/tty-imamura/dfm-simulator/blob/main/docs/AI_SPEC.md にあります。どちらも読めなければ、その旨だけを答えて中断してください)。その仕様と下記に従い、最後の要望に合う出力を1つだけ返してください(出力の選び方は「# 出力の使い分け」に従うこと)。",
   aiExtReqHead:"# 要望",
@@ -2778,7 +2773,7 @@ ja: {
     muF:"接触した粒子のすべり(相対速度)をスピン=熱へ変換する摩擦の効率(A9/E9)。0にすると衝突しても加熱されない(💥で対照実験ができる)。",
     gammaN:"衝突の法線方向の減衰(跳ね返りの失われやすさ)。0=よく弾む、1=ぶつかると速度が失われやすい。失われたエネルギーは帳簿に記録される(T7)。",
     kappaS:"スピン拡散 S_k(鍵 kappaS)—— スピン=熱が近くの粒子へ飛び移って均される熱伝導(E10′)。接触は不要で、近いほど強く伝わる(📏)。0にすると熱が伝わらない。",
-    kappaT:"時空係数 X_k(鍵 kappaT)—— 時計の遅れと光の屈折を1本で決める係数(G_0/c_0² と同次元 [L/M])。大きいほど時空効果が強い — ψ = X_k W で時計はより遅れ、光はより曲がる。X_k → 0 が「時空効果なし」の自然極限。現実との対応は X_k = G_0/c_0²(物理対応ロックの導出値)で、このとき X_k·m はシュヴァルツシルト半径 r_s = 2G_0m/c_0² の半分、2X_k は、論文 1 の実効レンズ係数 2G/c² に当たる(ロックの本だけ)。内部エンジン・セーブ・AIプリセットの宣言層はすべて鍵 kappaT。旧 Kt=1/X_k キーはセーブ・AIプリセットの後方互換として受理する。※記号: DFM は GR のアインシュタインの重力定数(8πG/c⁴)の文字を譲り、この係数を X_k と書く(G/c² と同次元 [m/kg])。",
+    kappaT:"時空係数 X_k(鍵 kappaT)—— 時計の遅れと光の屈折を1本で決める係数(G_0/c_0² と同次元 [L/M])。大きいほど時空効果が強い — ψ = X_k W で時計はより遅れ、光はより曲がる。X_k → 0 が「時空効果なし」の自然極限。現実との対応は X_k = G_0/c_0²(物理対応ロックの導出値)で、このとき X_k·m はシュヴァルツシルト半径 r_s = 2G_0m/c_0² の半分、2X_k は決定力定数 κ_D = 2G/c²(論文 1 の実効レンズ係数)に当たる(ロックの本だけ)。内部エンジン・セーブ・AIプリセットの宣言層はすべて鍵 kappaT。旧 Kt=1/X_k キーはセーブ・AIプリセットの後方互換として受理する。※記号: DFM は GR のアインシュタインの重力定数(8πG/c⁴)の文字を譲り、この係数を X_k と書く(G/c² と同次元 [m/kg])。",
     cLight:"基準光速 c_0(サンプルごとの基準値。光速定数 c を写した本もある)—— 光線の速さと、運動による時計の遅れの基準(E7R: 共動フレームに対する速さが c_0 に近いほど固有時計が遅れる)。下げると相対論的効果が見えやすくなる。【c_0 の三層】①基準光速 c_0=このパラメータ(可視化サンプルは c₀=30 の一律規約。観測較正サンプル〔☄️水星実不変量など〕はティア別の実c値規約 c₀=3×10⁸×10^(−(x−eT)))②局所光速 c_loc=c_0·e^(−2ψ)(重力ポテンシャルの井戸で局所的に遅くなる — 減光・光掃引の auto が使う)③表示較正指数 eC(換算表示専用 — 物理には入らない。**ティア別 x−eT 固定** — c₀=30 をそのティアの次元的光速として正直表示する〔🏠「≈30 m/s」・☀️🪐「≈3×10⁵ m/s」など〕。これを既定とし、手動上書き〔旧「光速 c₀ 表示較正指数」スライダー〕は廃止した〔さらに旧規約は一律 eC=7 の「30→3×10⁸ m/s」— 歴史記述〕。実c値サンプルは表示が実光速と厳密一致)。現実較正(実c値規約)のサンプルが要求する「eC=x−eT」は、この固定により常に成立する。換算値はアナロジーの目安であり、実c値規約のサンプルのみ実定数と換算が厳密一致する。",
     G:"基準重力 G_0(鍵 G —— サンプルごとの基準値。重力定数 G を写した本もある)—— 粒子同士の万有引力の強さ。この宇宙では決定力Wの勾配が重力になる(A6/E4: a=G_0∇W)。0にすると自己重力が消える(一様重力g_x/g_yとは別)。",
     bM:"温度Tの粒子が放つ光のピーク波長を λ=b_m/T で決める定数(A12)。スペクトル表示(🌈)の横軸の較正に使う。",
@@ -2875,7 +2870,7 @@ en: {
   grpSpacetime:"Spacetime", grpSpinHeat:"Spin & Heat", grpDrag:"Dragging & Geodesics", grpLabBox:"Lab Box",
   grpActive:"Key settings of this sample", grpAdvanced:"Advanced (all parameters)",
   // wave 95: category descriptions (ⓘ) for every category
-  grpSpacetimeDesc:"The laws that set the stage of this universe — reference light speed c_0, reference gravity G_0 and uniform gravity g_x/g_y. At the top of the group, read-only rows show the values computed from G_0 and c_0: the spacetime coefficient X_k = G_0/c_0² (clocks & light — ψ = X_k W) and the drag coefficient Y_k = 10G_0/(C_1c_0²) (they follow edits of G_0 and c_0). "+DFM_SYMBOL_LINE.en+" "+DFM_STANCE.en,   // wave 315a (AN414) / wave 326c (report 128, AN530): the lock toggle removed, three computed rows
+  grpSpacetimeDesc:"The laws that set the stage of this universe — reference light speed c_0, reference gravity G_0 and uniform gravity g_x/g_y. At the top of the group, read-only rows show the values computed from G_0 and c_0: the determinacy constant κ_D = 2G_0/c_0², the spacetime coefficient X_k = G_0/c_0² (clocks & light — ψ = X_k W) and the drag coefficient Y_k = 10G_0/(C_1c_0²) (they follow edits of G_0 and c_0). "+DFM_SYMBOL_LINE.en+" "+DFM_STANCE.en,   // wave 315a (AN414) / wave 326c (report 128, AN530): the lock toggle removed, three computed rows
   grpSpinHeatDesc:"The spin=heat sector (A9–A12) — spin repulsion kRep (the origin of pressure), friction muF, collision damping γn, conduction (spin diffusion S_k), radiative cooling η_rad, Wien constant b_m and heat capacity C. Everything about heat, temperature and spectra.",
   grpDragDesc:"Determinacy-frame dragging and geodesics (A4/A5/E3/E6′/E12) — background determinacy D₀, frame dragging kFrame, falloff q, geodesic mode geoPN and the 1PN correction. The laws by which space carries matter and light. GEOPN (A PURPOSE SET): 0 = general / 1 = 1PN-compliant (the observation-reproduction set — 1PN geodesic, kFrame=0 only; the finite-mass-ratio N-body 1PN in EIH form, with the reaction built into the equations) / 2 = drag approximation (kFrame=1 — the drag approximation using q, outside the calibration population) / 3 = inertial determinacy (dragging computed from the inertial determinacy — a sample that declares a legacy spaceMesh.lawVersion runs that legacy law) / 4 = space mesh (the home of the legacy spaceMesh law versions for visualisation and null tests - not a new physics mode). THE LISTED LEGACY-MESH SAMPLES HAVE MOVED TO 4 (a legacy law under 3 now comes only from old JSON). Modes 0/1/2 differ only in two flags, lambda_PN (1PN on/off) and kFrame. THE DENOMINATOR OF THE FOLLOW RATIO chi IS D0 (share) or D0pull (pull); q DOES NOT ENTER chi (q is the distance falloff of the dragging kernel). kFrame is the coupling of the E6-prime/E12 follow kick, and the opt-in coordinate inertia (physics.spaceMesh with inertia set to coordinate) REPLACES that kick, so its effective strength is eta_eff = kFrame x inertiaGain. That inertia is applied to NON-VERTEX particles only, so A TWO-BODY SYSTEM HAS ZERO TARGETS and nothing happens (read S.meshCoordStop = noTargets). the row that followed 'Background determinacy D0', the STATIC-BACKGROUND EQUIVALENT Wbg (read-only - the background weight handed to the field contract; source: the spaceMesh.D0 declaration / D0pull / D0. It is a background-equivalent value and does not enter the force when kFrame=0), and the 'Background inertial determinacy W0 / A0 (declaration)' panel are gone; the strength of the inertial-determinacy drag is set in the 'Background inertial determinacy W₀' row right after the geoPN row (slider, number box, on/off - unit [M/L^3]); the gain input is gone (the former gain corresponds to 1/W₀).",
   grpLabBoxDesc:"Experimental conditions specific to box-bounded samples — thermal-wall temperature/rate (tint boxes only) and per-wall restitution. The box acts as a beaker wall providing an external environment. Shown only for box-bounded samples.",
@@ -2884,24 +2879,24 @@ en: {
   grpDisplayDesc:"Display controls (particle display magnification, line trails and their lifetime, determinacy map, space mesh and its amount of dragging, light rays and their base wavelength). Every number is editable in place on its own row. Switching the space mesh on reveals the diagnostic FIX TAU row below it. Display only — no effect on physics. The checkboxes are kept by \"⏮ Restart\" and returned to the sample defaults by \"Restore preset defaults\". Only the last row, \"Show the core axis projection\", is a device-persistent setting that neither changes.",   /* wave 254c / 258c: one-row merge */
   physLockHead:"Physical correspondence (GR calibration)",
   physLockLabel:"Correspondence lock X_k = G_0/c_0²",
-  physLockDesc:"While ON, the spacetime coefficient X_k (clocks & light) is kept at X_k = G_0/c_0² from the reference gravity G_0 and the reference light speed c_0 — the in-simulator correspondence condition of the SI mapping X_k = G/c² (PHYSICS §5). Editing G_0 or c_0 makes X_k follow its derived value (while locked, X_k's slider and value box are greyed out and cannot be edited). While OFF, the three parameters are independent — a 'generalized toy setting' outside the GR-calibration claim domain. With G_0=0 the derived value is exactly X_k=0 (no spacetime effect). If the derived value falls outside X_k's range [0,1] it is clamped and the correspondence becomes approximate. Under the lock the drag coefficient becomes Y_k = (10/C_1)X_k. [Auto-ON on load] When a sample or a save is loaded and its values satisfy the condition (within relative 1e-6; with G_0=0 only X_k=0; the derived value not clamped), the lock is switched ON automatically. The values are kept exactly as loaded — not a single bit is rewritten (later edits of G_0 or c_0 move X_k to the derived value). A sample that does not satisfy it stays OFF with its values kept. The current values decide, not an old lock flag in the save. Restarting the same sample (⏮) keeps the manual ON/OFF.",
+  physLockDesc:"While ON, the spacetime coefficient X_k (clocks & light) is kept at X_k = G_0/c_0² from the reference gravity G_0 and the reference light speed c_0 — the in-simulator correspondence condition of the SI mapping X_k = G/c² (PHYSICS §5). Editing G_0 or c_0 makes X_k follow its derived value (while locked, X_k's slider and value box are greyed out and cannot be edited). While OFF, the three parameters are independent — a 'generalized toy setting' outside the GR-calibration claim domain. With G_0=0 the derived value is exactly X_k=0 (no spacetime effect). If the derived value falls outside X_k's range [0,1] it is clamped and the correspondence becomes approximate. Under the lock the drag coefficient becomes Y_k = (10/C_1)X_k, and 2X_k corresponds to the determinacy constant (paper 1's effective lensing coefficient 2G/c²). [Auto-ON on load] When a sample or a save is loaded and its values satisfy the condition (within relative 1e-6; with G_0=0 only X_k=0; the derived value not clamped), the lock is switched ON automatically. The values are kept exactly as loaded — not a single bit is rewritten (later edits of G_0 or c_0 move X_k to the derived value). A sample that does not satisfy it stays OFF with its values kept. The current values decide, not an old lock flag in the save. Restarting the same sample (⏮) keeps the manual ON/OFF.",
   physLockOn:"✓ Locked: X_k = G_0/c_0² maintained automatically (X_k is derived)",
   physLockOnClamped:"⚠ Locked: derived value out of range — X_k clamped (approximate correspondence)",
   physLockOnHeld:"✓ Locked: the loaded X_k satisfies X_k = G_0/c_0², so the value is kept as loaded (editing G_0 or c_0 moves it to the derived value)",   // wave 315a (AN414)
   physLockOffOk:"✓ Unlocked (current values happen to satisfy X_k = G_0/c_0²)",
   physLockOffNg:"⚠ Generalized toy setting — outside GR calibration (X_k ≠ G_0/c_0²)",
   // ==== 第326便c の塊(ここから)====
-  // wave 362a: the first computed row was removed — two rows remain (X_k and Y_k); the keys stdKdLabel, stdKdDesc and stdKdFrom were removed
   // wave 326c: the read-only computed rows at the top of the Spacetime group (values from stDerivedOf). The physLock* texts above are no longer shown
   stdHead:"Computed (read-only — from G_0 and c_0)",
-  stdXkFrom:"= G_0/c_0²", stdYkLabel:"Drag coefficient Y_k", stdYkFrom:"= 10G_0/(C_1c_0²)",
+  stdKdLabel:"Determinacy constant κ_D", stdKdFrom:"= 2G_0/c_0²", stdXkFrom:"= G_0/c_0²", stdYkLabel:"Drag coefficient Y_k", stdYkFrom:"= 10G_0/(C_1c_0²)",
   stdXkOff:(v)=>"⚠ the book's value — differs from G_0/c_0² = "+v+" (kept as loaded)",
   stdXkClamped:(v)=>"⚠ G_0/c_0² = "+v+" is outside the range [0,1] — X_k is the clamped value",
   // wave 327d (AN544): one line on the import / paste / AI-generation screens (clamp ⚠ · count of lock notices)
   xkClampIntake:(n,v,a)=>"⚠ \""+n+"\": G_0/c_0² = "+v+" is outside the X_k range [0,1] — X_k clamped ("+a+"). The X_k row of the Spacetime group is red",
   xkLockIntake:(n,k)=>k+" physical-correspondence lock notice(s) (\""+n+"\" — X_k = G_0/c_0²)",
   stdReadOnly:"read-only — follows edits of G_0 and c_0",
-  stdXkDesc:"The spacetime coefficient X_k (key kappaT — clocks & light: ψ = X_k W) is fixed by the reference gravity G_0 and the reference light speed c_0 as X_k = G_0/c_0² (physical correspondence — there is no toggle). The row shows the book's value that the engine uses; a book whose X_k differs from G_0/c_0² (kept as loaded) or whose G_0/c_0² is outside the range [0,1] (clamped) says so. When X_k = G_0/c_0², Y_k = (10/C_1)X_k. Then 2X_k corresponds to paper 1's effective lensing coefficient 2G/c². Unit [L/M]. Read-only — follows edits of G_0 and c_0. While G_0/c_0² is outside the range and X_k is clamped, this row turns red (with the ⚠ note — a sign that X_k = G_0/c_0² does not hold; it returns to its normal colour once G_0 and c_0 are back in range).",
+  stdKdDesc:"The determinacy constant κ_D (defined as κ_D ≡ 2G/c² — the effective lensing coefficient of paper 1), computed with this book's reference gravity G_0 and reference light speed c_0: κ_D = 2G_0/c_0². Unit: book length per book mass [L/M] (m/kg is added when the unit conversion display is on). The Schwarzschild-radius yardstick is r_s = κ_D m (a length yardstick). Read-only — follows edits of G_0 and c_0.",
+  stdXkDesc:"The spacetime coefficient X_k (key kappaT — clocks & light: ψ = X_k W) is fixed by the reference gravity G_0 and the reference light speed c_0 as X_k = G_0/c_0² (physical correspondence — there is no toggle). The row shows the book's value that the engine uses; a book whose X_k differs from G_0/c_0² (kept as loaded) or whose G_0/c_0² is outside the range [0,1] (clamped) says so. When X_k = G_0/c_0², κ_D = 2X_k and Y_k = (10/C_1)X_k. Unit [L/M]. Read-only — follows edits of G_0 and c_0. While G_0/c_0² is outside the range and X_k is clamped, this row turns red (with the ⚠ note — a sign that X_k = G_0/c_0² does not hold; it returns to its normal colour once G_0 and c_0 are back in range).",
   stdYkDesc:"The drag coefficient Y_k = 10G_0/(C_1c_0²) (C_1 = 6[(√3/2)ln(2+√3) − 1]). In a book that declares the drag-radius rule rdRule:\"kappaM\", the drag radius is R_d = Y_k m (not the size of the body). In a book without that rule it does not enter the dynamics (display only). Unit [L/M]. Read-only — follows edits of G_0 and c_0.",
   // ==== 第326便c の塊(ここまで)====
   qLockLabel:"Auto-derived q — qLock (finite-reference normalization rule)",
@@ -3538,8 +3533,7 @@ en: {
   btnExtCopy:"Copy generation prompt",
   btnExtCopyShort:"Copy short version",
   aiChatHead:"Build it in a dialogue with an AI chat",
-  aiChatNote:"1) Press \"Copy the prompt to start a dialogue\" and send it to an AI chat that can read web pages. 2) The guide AI answers questions about DFM and this app, and builds simulation settings (JSON) from your requests. 3) Paste its reply as it is into the box below, press \"Validate only\" first, and if it passes, \"Import what you pasted\". 4) \"Copy a message telling the AI this result\" sends the result (including why it was not imported) back to the AI chat.",
-  aiChatUnread:"If the AI says it cannot read the pages, use \"One-shot generation prompt\" below (it contains the whole specification, so no page needs to be read).",
+  aiChatNote:"1) Press \"Copy the prompt to start a dialogue\" and send it to an AI chat that can read web pages. 2) The guide AI answers questions about DFM and this app, and builds simulation settings (JSON) from your requests. 3) Paste its reply as it is into the box below, press \"Validate only\" first, and if it passes, \"Import what you pasted\". 4) \"Copy a message telling the AI this result\" sends the result (including why it was not imported) back to the AI chat. If the AI says it cannot read the pages, use \"One-shot generation prompt\" below (it contains the whole specification, so no page needs to be read).",
   btnChatCopy:"Copy the prompt to start a dialogue",
   aiChatLink:"Open the dialogue entry page (new tab)",
   aiChatPrompt:"From now on, you will hold a dialogue with me as the guide for \"Virtual Physics Lab (DFM simulator)\", an educational toy model that runs in a browser.\nFirst read the following 2 pages.\n1. The dialogue entry page (all of it): https://tty-imamura.github.io/dfm-simulator/docs/AI_CHAT.md\n2. The specification for building a simulation: https://tty-imamura.github.io/dfm-simulator/docs/AI_SPEC_CORE.md\nIf you cannot read them, the same content is under https://raw.githubusercontent.com/tty-imamura/dfm-simulator/main/docs/ (AI_CHAT.md, AI_SPEC_CORE.md).\nIf there is a page you cannot read at either address, say so first (do not answer by guessing what it says).\nAfter reading, in your first reply, state the stance of this model in one sentence (an executable toy model that makes no claim about the real universe), then follow the way of proceeding in the dialogue entry page and ask me one first question.",
@@ -3551,7 +3545,6 @@ en: {
   aiResChanges:"What was changed:",
   aiResNoChange:"What was changed: nothing",
   aiResBuilt:(g,kind)=>"Built preset: geoPN="+g+" ("+(kind==="records"? "a real-unit preset built from the ObservationRecords" : kind==="real"? "the preset as pasted — it declares real units" : "the preset as pasted — not in real units")+")",
-  aiResBuiltWhy:(f,names,why)=>f==="g3k1"? " - every body has a rotation row" : f==="g1kf0"? " - bodies without a rotation row: "+names+" - with a rotation row for every body it becomes the geoPN=3 form" : " - the new form was not adopted - "+why,
   aiExtHead:"You are about to produce data to be loaded into the browser app \"Virtual Physics Lab\". Follow the specification below and return exactly ONE output that fulfils the request at the end (choose which kind of output per \"# WHICH OUTPUT TO RETURN\").",
   aiExtHeadShort:(u)=>"You are about to produce data to be loaded into the browser app \"Virtual Physics Lab\". First read the specification at "+u+" (if you cannot fetch it, the same file is in the repository at https://github.com/tty-imamura/dfm-simulator/blob/main/docs/AI_SPEC.md; if neither is readable, just say so and stop). Then follow that specification and the rules below, and return exactly ONE output for the request at the end (choose which kind of output per \"# WHICH OUTPUT TO RETURN\"). Write the \"name\" and \"description\" fields in English.",
   aiExtReqHead:"# Request",
@@ -4113,7 +4106,7 @@ en: {
     muF:"Efficiency of converting sliding contact (relative velocity) into spin = heat (A9/E9). At 0, collisions no longer heat anything (try the 💥 contrast experiment).",
     gammaN:"Normal-direction damping of collisions (how easily bounce is lost). 0 = bouncy, 1 = collisions absorb velocity. The lost energy is ledgered (T7).",
     kappaS:"Spin diffusion S_k (key kappaS) — heat conduction by spin diffusion (E10′): spin = heat hops to nearby particles, no contact needed, stronger when closer (📏). At 0 heat does not spread.",
-    kappaT:"Spacetime coefficient X_k (key kappaT): one coefficient governing both time dilation and light refraction (A7′/E7R/E8R: ψ = X_k W). Larger = stronger spacetime effects — clocks slow more and light bends more. X_k has the same dimension as G_0/c_0² ([L/M]), and X_k → 0 is the natural limit of \"no spacetime effect\". The real-world correspondence is X_k = G_0/c_0² (the derived value of the correspondence lock 🛰); then X_k·m is half the Schwarzschild radius r_s = 2G_0m/c_0², and 2X_k corresponds to paper 1's effective lensing coefficient 2G/c² — only under the lock. Engine, saves and the AI preset schema all use the key kappaT; the legacy key Kt=1/X_k is still accepted for backward compatibility. Notation: DFM leaves the letter for Einstein's gravitational constant of GR (8πG/c⁴) and writes this coefficient X_k (it has the dimension of G/c², [m/kg]).",
+    kappaT:"Spacetime coefficient X_k (key kappaT): one coefficient governing both time dilation and light refraction (A7′/E7R/E8R: ψ = X_k W). Larger = stronger spacetime effects — clocks slow more and light bends more. X_k has the same dimension as G_0/c_0² ([L/M]), and X_k → 0 is the natural limit of \"no spacetime effect\". The real-world correspondence is X_k = G_0/c_0² (the derived value of the correspondence lock 🛰); then X_k·m is half the Schwarzschild radius r_s = 2G_0m/c_0², and 2X_k corresponds to the determinacy constant κ_D = 2G/c² (paper 1's effective lensing coefficient) — only under the lock. Engine, saves and the AI preset schema all use the key kappaT; the legacy key Kt=1/X_k is still accepted for backward compatibility. Notation: DFM leaves the letter for Einstein's gravitational constant of GR (8πG/c⁴) and writes this coefficient X_k (it has the dimension of G/c², [m/kg]).",
     cLight:"Reference light speed c_0: this sample's reference value — the speed of light rays and the reference for motion time dilation (E7R: clocks moving near c_0 relative to the comoving frame run slow; some samples copy the light-speed constant c). Lower it to exaggerate relativistic effects. [Three layers of c_0] ① reference light speed c_0 = this parameter (visualization samples use the uniform convention c₀=30; observation-calibration samples — e.g. ☄️ real-invariant Mercury — use the tier real-c convention c₀=3×10⁸×10^(−(x−eT))); ② local light speed c_loc = c_0·e^(−2ψ) (slows locally in gravity wells — used by reddening and auto light sweep); ③ display-calibration exponent eC (on-screen conversion only — never enters the physics; **fixed to the per-tier x−eT**, showing c₀=30 honestly as that tier's dimensional light speed — e.g. 🏠 \"≈30 m/s\", ☀️🪐 \"≈3×10⁵ m/s\". This is the default, and the manual override is retired (the former \"c₀ display-calibration exponent\" slider); the older convention was a uniform eC=7 \"30 → 3×10⁸ m/s\" — historical note. Real-c samples display the real light speed exactly). The \"eC = x−eT\" requirement of real-calibration samples (the real-c convention) therefore always holds. Converted values are analogy guides; only real-c-convention samples convert exactly to real constants.",
     bM:"Wien constant: a particle at temperature T radiates at peak wavelength λ=b_m/T (A12). Calibrates the spectrum overlay (🌈).",
     etaRad:"Strength of radiative cooling (E11: cooling rate Λ∝T^p). 0 = no radiation. Hotter particles cool faster (🌈). Radiated energy and angular momentum are ledgered.",
@@ -5154,15 +5147,9 @@ function reasonText(k, ...a){ const v=ACCEPT_REASONS[k]; return (typeof v==="fun
 //     (係数の数字だけは前に来てよい —— 2G_0m・10G_0)。添字の後ろ: 英字の添字は英数字・_ が続かない/数字の添字は数字・大文字・_ が続かない(r_1PN は変えない・C_1c_0 は C₁c₀)
 //   世代の印 UI_TEXT_CLEAN_VERSION(QA の世代切替)。純関数 —— HP.symDisp(s, "text"|"html")・HP.symDispSegs(s)・HP.symDispText(s)(DOM の textContent に当たる文字)
 const UI_TEXT_CLEAN_VERSION="w316a-ui-text-clean-1";
-// 第364便a(R554): **綴りのまま見せる印 `\_`**。下付きの約束の例(「c_0 は c₀ と表示」)の左の字は、下付きにせず、綴りのまま見せたい ——
-//   ソースに `c\_0`(JS の文字列では "c\\_0")と書くと、SYM_SUB_RE は英字の直後の `_` しか拾わないので下付きにせず、DOM に入れる字では `\` を外して `c_0` と出す。
-//   外すのは、`\` を外すと SYM_SUB_RE が拾う形(記号の前の字・添字の後ろの字の条件まで同じ)の `\_` だけ —— ほかの `\` は、そのまま(パスや式の文を壊さない)。
-//   見えない字は使わない。3 つの口(symDisp・symDispText・symDispSegs)は symDispSegs を通るので、同じ結果を返す。世代の印 SYM_LITERAL_VERSION(QA の世代切替)
-const SYM_LITERAL_VERSION="w364a-sym-literal-1";
 const SYM_SUB_UNI=Object.freeze({"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉",
   a:"ₐ",e:"ₑ",h:"ₕ",i:"ᵢ",j:"ⱼ",k:"ₖ",l:"ₗ",m:"ₘ",n:"ₙ",o:"ₒ",p:"ₚ",r:"ᵣ",s:"ₛ",t:"ₜ",u:"ᵤ",v:"ᵥ",x:"ₓ"});
 const SYM_SUB_RE=/(?<![A-Za-z0-9_.$\u0370-\u03FF])(\d*)([A-Za-z\u0391-\u03A9\u03B1-\u03C9])_(?:([A-Za-z])(?![A-Za-z0-9_])|(\d)(?![0-9A-Z_]))/g;
-const SYM_LITERAL_RE=/(?<![A-Za-z0-9_.$\u0370-\u03FF])(\d*)([A-Za-z\u0391-\u03A9\u03B1-\u03C9])\\_(?=[A-Za-z](?![A-Za-z0-9_])|\d(?![0-9A-Z_]))/g;   // 第364便a: 綴りのまま見せる `\_`
 function symDispSegs(s){
   // 戻り値: [{t:"文字"} | {sub:"d"}] —— Unicode に下付きのある添字は t の中で置き換え済み・無い添字は sub で返す
   const src=String(s==null? "" : s), out=[]; let buf="", last=0, prev=null;
@@ -5177,8 +5164,6 @@ function symDispSegs(s){
     buf+=t.slice(last,at); if(buf) out.push({t:buf}); buf=""; out.push({sub:c}); last=at+2;
   }
   buf+=t.slice(last); if(buf) out.push({t:buf});
-  // 3) 第364便a: 綴りのまま見せる印 `\_` を `_` へ(1) 2) の後 —— 下付きにはしない)
-  for(const g of out) if(g.t!==undefined && g.t.indexOf("\\_")>=0) g.t=g.t.replace(SYM_LITERAL_RE,"$1$2_");
   return out;
 }
 function symDisp(s, mode){
@@ -7012,7 +6997,7 @@ function fastParams(o){
   return {...__PARAM_TMPL, ...o};
 }
 // v1.7: kLens は廃止(E8R で屈折率は n=e^{2W/Kt} に統一。旧セーブの kLens は受理して無視)
-const APP_VERSION = "1.49";            // エクスポートの appVersion に記録(package.json と QA で同期検査)
+const APP_VERSION = "1.47";            // エクスポートの appVersion に記録(package.json と QA で同期検査)
 // 第36便 B1(原仮定者指示): タイトル下に表示するbeta配信時のビルド番号。beta/sw.js の
 // CACHE 接尾辞と同期させる(QA: version.beta-label)。ルート昇格後は使わない("v"+APP_VERSION 表示に戻る)
 // 第300便d(原仮定者の裁定(第90報)⑦「beta 版の名前に便名 —— v1.45 の beta で第300便なら v1.45-b300」・統括の検証項目 R178):
@@ -7021,7 +7006,7 @@ const APP_VERSION = "1.49";            // エクスポートの appVersion に�
 //   BETA_BUILD・beta/sw.js の CACHE 接尾辞・CHANGELOG の beta 節の見出しの 3 か所を同じ値へ書き換える
 //   (QA lint.betaBuild300 が形・beta 線・CHANGELOG の便・SW・見出し・生成文書の見出しの一致を見る)。
 //   第219便〜第299便は "v1.4x-b1" の固定だった(v1.43.0 昇格に伴う次期プレビュー線の 1 番)。
-const BETA_BUILD = "v1.50-b367";   // 第219便: v1.43.0 昇格に伴い次期プレビュー線へ —— 第300便d: 便名(上の注記)
+const BETA_BUILD = "v1.48-b357";   // 第219便: v1.43.0 昇格に伴い次期プレビュー線へ —— 第300便d: 便名(上の注記)
 const DT = 0.016, SUBSTEPS = 2;          // dt/substeps はアプリ管理(LLMへは非公開)
 // 第297便c(原仮定者の裁定(第87報)「時間経過倍率 1 倍で、1 公転 360 ステップ程度を標準として、時間スケールを見直す」・統括の検証項目 R163):
 // **画面の時間の標準**。物理の入力(G・c・質量・速度・scaleExp)は 1 つも動かさず、本ごとに**画面の積分刻み** `physics.stepDt` を宣言する
@@ -16413,31 +16398,31 @@ const BUILTIN_PRESETS = [
   notClaim:["cluster","galaxy","dm","bh"],
   obsCard:[
     {q:"何を置いたか", model:"中心天体のスピンが作る速度場 u=ω_m(s×r)を読む力学(`physics.shapeToy.law:\"coreField\"`)。規定運動の上書きではない", obs:"—(原理サンプル)"},
-    {q:"**新しい構成仮説である**", model:"Φ=½C_k·r²+½ω_m²{αr⊥²+βr∥²} は現行 DFM から一意に導出された式ではない。**検証可能な仮説**として宣言した", obs:"—"},
-    {q:"中心スピンが束ねている", model:"ω_m=W_c/(W_c+W₀)·ω_c なので、中心スピン ω_c=0 では力が 1 つも残らない(G=0 では C_k=0)。指紋も変わる", obs:"—"},
+    {q:"**新しい構成仮説である**", model:"Φ=½κ₀r²+½ω_m²{αr⊥²+βr∥²} は現行 DFM から一意に導出された式ではない。**検証可能な仮説**として宣言した", obs:"—"},
+    {q:"中心スピンが束ねている", model:"ω_m=W_c/(W_c+W₀)·ω_c なので、中心スピン ω_c=0 では力が 1 つも残らない(G=0 では κ₀=0)。指紋も変わる", obs:"—"},
     {q:"保存量と帳簿", model:"h=½|v|²+½K⊥r⊥²+½K∥r∥²(K⊥=K∥=0.025)。伝播子は厳密で、P/L/E の厳密な負を外部支持へ記帳する", obs:"—"},
     {q:"**外部支持版**", model:"中心は pinned のまま。反作用は帳簿に書くだけで中心へ返していない(**閉じた系ではない**)。中心の自由化は次段", obs:"—"},
     {q:"局所模型の範囲", model:"力学的コア半径 r_c=125 を表示半径 5 と分けて宣言し、雲(σ=36)が 3σ<r_c に収まる側へ置いた", obs:"—"},
     {q:"ω Cen は参照であって入力ではない", model:"観測された中心質量を 1 つも入力していない。参照: Noyola+2008 / van der Marel & Anderson 2010 / Häberle+2024", obs:"—(参照のみ)"},
     {q:"言わないこと", model:"**星団を較正した/中心 BH を実装した/銀河が安定した**とは書かない。宣言した構成仮説の帰結を測っただけである", obs:"—"}],
   descStruct:{
-    summary:"**🔮 球状星団トイの中心天体つき版を、規定運動から「中心スピンに依存する力学」へ替えた本**。以前の本は `coupling:\"prescribed\"` の**規定運動**で、G を 0→8 にしても中心スピンを 0→1 にしても 600 步の状態がビット同一だった(= 中心スピンの影響を受けた力学ではなかった)。この本は法則そのものを宣言で切り替える: `law:\"coreField\"` では、粒子は**同じ速度場 u=ω_m(s×r) を読むラグランジアン** L=½m|v−u|²−mΦ の流れで進む(Φ=½C_k·r²+½ω_m²{αr⊥²+βr∥²}・C_k=G·M_c/r_c³〔C_k は形状の本の中心重力の係数 [時間⁻²] —— 引きずり係数 Y_k とは別の量〕・W_c=M_c/r_c²・**ω_m=W_c/(W_c+W₀)·ω_c**)。物理速度で書くと v̇=2ω_m(s×v)−K⊥r⊥−K∥r∥ で、**保存量は h=½|v|²+½K⊥r⊥²+½K∥r∥²**(K⊥=C_k+(α−1)ω_m²>0・K∥=C_k+βω_m²>0 が受理の門)。**この追加ポテンシャルは新しい構成仮説であって、現行 DFM から一意に導出された法則ではない** —— 「中心スピンがメッシュ(慣性決定力場の重み W)を通して集団の形を変える」という**検証可能な仮説**を宣言し、その帰結だけを測る立て方である。**中心は `center:\"pinned\"` のままの外部支持版**で、反作用(P/L/E)は帳簿へ負号で記帳するだけ、**閉じた系ではない**。交換・散逸は共回転する速度への厳密 OU(`exchange.mode:\"rotating-bath\"`)で、**供給は有限のコア熱容量から出て、尽きれば止まる**。**これは較正ではない**: 観測された星団の密度・速度分散・中心質量を 1 つも入力していない(ω Cen の IMBH は参照であって入力ではない)。**言わないこと**: 星団を較正した・中心ブラックホールを実装した・銀河が安定した・腕が創発した。",
-    observe:"中心天体のまわりで等温定常(exp{−m(K⊥r⊥²+K∥r∥²)/2T})を保ったまま揺れる。**中心スピンを 0 にすると力が消えて散る**(G=0 では C_k=0 なので、束ねているのは中心スピンだけである)。数は docs/PHYSICS.md の表(器 tests/exp-w276d-corefield.mjs)。",
-    control:"**パラメータ行に Core 力学のノブは無い**(宣言は physics.shapeToy.law と coreField)。中心天体の**スピン**が ω_m の入力なので、そこを変えると形と指紋が変わる。G を上げると中心重力が E4 と C_k で二重になるため、中心が engine 質量を持ったままの G≠0 は**門で止まる**。"},
+    summary:"**🔮 球状星団トイの中心天体つき版を、規定運動から「中心スピンに依存する力学」へ替えた本**。以前の本は `coupling:\"prescribed\"` の**規定運動**で、G を 0→8 にしても中心スピンを 0→1 にしても 600 步の状態がビット同一だった(= 中心スピンの影響を受けた力学ではなかった)。この本は法則そのものを宣言で切り替える: `law:\"coreField\"` では、粒子は**同じ速度場 u=ω_m(s×r) を読むラグランジアン** L=½m|v−u|²−mΦ の流れで進む(Φ=½κ₀r²+½ω_m²{αr⊥²+βr∥²}・κ₀=G·M_c/r_c³〔κ₀ は形状の本の中心重力の係数 [時間⁻²] —— 引きずり係数 Y_k とは別の量〕・W_c=M_c/r_c²・**ω_m=W_c/(W_c+W₀)·ω_c**)。物理速度で書くと v̇=2ω_m(s×v)−K⊥r⊥−K∥r∥ で、**保存量は h=½|v|²+½K⊥r⊥²+½K∥r∥²**(K⊥=κ₀+(α−1)ω_m²>0・K∥=κ₀+βω_m²>0 が受理の門)。**この追加ポテンシャルは新しい構成仮説であって、現行 DFM から一意に導出された法則ではない** —— 「中心スピンがメッシュ(慣性決定力場の重み W)を通して集団の形を変える」という**検証可能な仮説**を宣言し、その帰結だけを測る立て方である。**中心は `center:\"pinned\"` のままの外部支持版**で、反作用(P/L/E)は帳簿へ負号で記帳するだけ、**閉じた系ではない**。交換・散逸は共回転する速度への厳密 OU(`exchange.mode:\"rotating-bath\"`)で、**供給は有限のコア熱容量から出て、尽きれば止まる**。**これは較正ではない**: 観測された星団の密度・速度分散・中心質量を 1 つも入力していない(ω Cen の IMBH は参照であって入力ではない)。**言わないこと**: 星団を較正した・中心ブラックホールを実装した・銀河が安定した・腕が創発した。",
+    observe:"中心天体のまわりで等温定常(exp{−m(K⊥r⊥²+K∥r∥²)/2T})を保ったまま揺れる。**中心スピンを 0 にすると力が消えて散る**(G=0 では κ₀=0 なので、束ねているのは中心スピンだけである)。数は docs/PHYSICS.md の表(器 tests/exp-w276d-corefield.mjs)。",
+    control:"**パラメータ行に Core 力学のノブは無い**(宣言は physics.shapeToy.law と coreField)。中心天体の**スピン**が ω_m の入力なので、そこを変えると形と指紋が変わる。G を上げると中心重力が E4 と κ₀ で二重になるため、中心が engine 質量を持ったままの G≠0 は**門で止まる**。"},
   en:{name:"Globular-cluster toy with a central object - a CONSTRUCTIVE HYPOTHESIS in which the central spin binds it (NOT a calibration)",
     obsCard:[
       {q:"What is placed here", model:"A law that reads the velocity field u = omega_m (s x r) made by the central spin (physics.shapeToy.law = coreField). Not a prescribed overwrite", obs:"- (principle sample)"},
-      {q:"THIS IS A NEW CONSTRUCTIVE HYPOTHESIS", model:"Phi = C_k r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2 is NOT uniquely derived from the current DFM. It is declared as a TESTABLE hypothesis", obs:"-"},
-      {q:"The central spin is what binds it", model:"omega_m = W_c/(W_c+W0) omega_c, so with omega_c = 0 not one force survives (C_k = 0 at G = 0) and the fingerprint changes", obs:"-"},
+      {q:"THIS IS A NEW CONSTRUCTIVE HYPOTHESIS", model:"Phi = k0 r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2 is NOT uniquely derived from the current DFM. It is declared as a TESTABLE hypothesis", obs:"-"},
+      {q:"The central spin is what binds it", model:"omega_m = W_c/(W_c+W0) omega_c, so with omega_c = 0 not one force survives (k0 = 0 at G = 0) and the fingerprint changes", obs:"-"},
       {q:"Invariant and ledger", model:"h = |v|^2/2 + K_perp r_perp^2/2 + K_par r_par^2/2 (K_perp = K_par = 0.025). The propagator is exact and the exact negative of P/L/E is booked", obs:"-"},
       {q:"EXTERNALLY SUPPORTED VERSION", model:"The centre stays pinned. The reaction is only booked, never returned to the centre. THE SYSTEM IS NOT CLOSED. Freeing the centre comes later", obs:"-"},
       {q:"Range of the local model", model:"The dynamical core radius r_c = 125 is declared separately from the display radius 5, and the cloud (sigma = 36) sits inside 3 sigma < r_c", obs:"-"},
       {q:"Omega Cen is a reference, not an input", model:"No observed central mass is fed in. References: Noyola+2008, van der Marel & Anderson 2010, Haeberle+2024", obs:"- (reference only)"},
       {q:"What this does not claim", model:"NOT a calibrated cluster, NOT an implemented central black hole, NOT 'the galaxy became stable'. Only the consequences of a declared hypothesis are measured", obs:"-"}],
     descStruct:{
-      summary:"THE CENTRAL-OBJECT VERSION OF THE 🔮 GLOBULAR-CLUSTER TOY, MOVED FROM PRESCRIBED MOTION TO A LAW THAT DEPENDS ON THE CENTRAL SPIN. Previously these samples were coupling = prescribed, and the 600-step state was bit-identical whether G went 0 -> 8 or the central spin went 0 -> 1, so the central spin played no part. This book switches THE LAW ITSELF by declaration: under law = coreField each particle follows the Lagrangian L = m|v - u|^2/2 - m Phi that reads the SAME velocity field u = omega_m (s x r), with Phi = C_k r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2, C_k = G M_c / r_c^3 [C_k is the central-gravity coefficient of the shape books, in time^-2 - a different quantity from the drag coefficient Y_k], W_c = M_c / r_c^2 and omega_m = W_c/(W_c+W0) omega_c. In physical velocity this reads v-dot = 2 omega_m (s x v) - K_perp r_perp - K_par r_par, whose INVARIANT is h = |v|^2/2 + K_perp r_perp^2/2 + K_par r_par^2/2; K_perp > 0 and K_par > 0 are the acceptance gate. THIS ADDED POTENTIAL IS A NEW CONSTRUCTIVE HYPOTHESIS AND IS NOT UNIQUELY DERIVED FROM THE CURRENT DFM - it declares the testable proposition that the central spin reshapes the group through the mesh weight W, and measures only its consequences. The centre stays center = pinned, i.e. AN EXTERNALLY SUPPORTED VERSION: the reaction in P/L/E is booked with a negative sign and never returned, so THE SYSTEM IS NOT CLOSED. Exchange and dissipation are an exact OU process on the co-rotating velocity (exchange.mode = rotating-bath) whose SUPPLY COMES FROM A FINITE CORE HEAT CAPACITY AND STOPS WHEN IT IS EXHAUSTED. THIS IS NOT A CALIBRATION: no observed cluster density, velocity dispersion or central mass is fed in (the omega Cen IMBH is a reference, not an input). WHAT THIS DOES NOT CLAIM: a calibrated cluster, an implemented central black hole, a stabilised galaxy, or an emergent arm.",
+      summary:"THE CENTRAL-OBJECT VERSION OF THE 🔮 GLOBULAR-CLUSTER TOY, MOVED FROM PRESCRIBED MOTION TO A LAW THAT DEPENDS ON THE CENTRAL SPIN. Previously these samples were coupling = prescribed, and the 600-step state was bit-identical whether G went 0 -> 8 or the central spin went 0 -> 1, so the central spin played no part. This book switches THE LAW ITSELF by declaration: under law = coreField each particle follows the Lagrangian L = m|v - u|^2/2 - m Phi that reads the SAME velocity field u = omega_m (s x r), with Phi = k0 r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2, k0 = G M_c / r_c^3 [k0 is the central-gravity coefficient of the shape books, in time^-2 - a different quantity from the drag coefficient Y_k], W_c = M_c / r_c^2 and omega_m = W_c/(W_c+W0) omega_c. In physical velocity this reads v-dot = 2 omega_m (s x v) - K_perp r_perp - K_par r_par, whose INVARIANT is h = |v|^2/2 + K_perp r_perp^2/2 + K_par r_par^2/2; K_perp > 0 and K_par > 0 are the acceptance gate. THIS ADDED POTENTIAL IS A NEW CONSTRUCTIVE HYPOTHESIS AND IS NOT UNIQUELY DERIVED FROM THE CURRENT DFM - it declares the testable proposition that the central spin reshapes the group through the mesh weight W, and measures only its consequences. The centre stays center = pinned, i.e. AN EXTERNALLY SUPPORTED VERSION: the reaction in P/L/E is booked with a negative sign and never returned, so THE SYSTEM IS NOT CLOSED. Exchange and dissipation are an exact OU process on the co-rotating velocity (exchange.mode = rotating-bath) whose SUPPLY COMES FROM A FINITE CORE HEAT CAPACITY AND STOPS WHEN IT IS EXHAUSTED. THIS IS NOT A CALIBRATION: no observed cluster density, velocity dispersion or central mass is fed in (the omega Cen IMBH is a reference, not an input). WHAT THIS DOES NOT CLAIM: a calibrated cluster, an implemented central black hole, a stabilised galaxy, or an emergent arm.",
       observe:"The cloud keeps the declared isothermal stationary law exp(m(K_perp r_perp^2 + K_par r_par^2)/2T) about the central object. SET THE CENTRAL SPIN TO ZERO AND THE FORCE VANISHES so the cloud disperses: at G = 0 the only thing binding it is the central spin. The numbers live in docs/PHYSICS.md (harness tests/exp-w276d-corefield.mjs).",
-      control:"THERE IS NO SLIDER FOR THE CORE LAW (it is declared in physics.shapeToy.law and coreField). The SPIN of the central object is the input of omega_m, so changing it changes both the shape and the fingerprint. Raising G while the centre still carries engine mass would count the central gravity twice in E4 and C_k, so that combination IS STOPPED BY A GATE."}},
+      control:"THERE IS NO SLIDER FOR THE CORE LAW (it is declared in physics.shapeToy.law and coreField). The SPIN of the central object is the input of omega_m, so changing it changes both the shape and the fingerprint. Raising G while the centre still carries engine mass would count the central gravity twice in E4 and k0, so that combination IS STOPPED BY A GATE."}},
   parameterAudit:{
     observedInputs:["**無い。** 観測された星団の密度・速度分散・中心質量を 1 つも入力していない(ω Cen の IMBH は**参照**であって入力ではない)"],
     fixedConventions:["**三次元の本**(physics.coord:\"3d\"・stateCarry:\"double\"): 面外 z は**座標** S.z・S.vz(Core 力学の自前の状態 cfZ・cfVz を同期 —— 中心の重力の二重計上の門は二次元と同じ)。xy は二次元の宣言の写し(QA の凍結の写し)と同じ式・同じ乱数の順でビット同一",
@@ -16447,9 +16432,9 @@ const BUILTIN_PRESETS = [
       "α=1.1・β=0.1(K⊥=K∥=0.025 の等方)・軸 s=(0,0,1)・Ω_p=0",
       "T=19.44(等温定常の幅が初期配置 R=72 の σ=36 と一致する側)",
       "交換 rotating-bath(γ=0.02・有限容量 20000)",
-      "G=0(重力を切ってある — C_k=0)","cLight=30(組込みプリセットの規約)"],
+      "G=0(重力を切ってある — κ₀=0)","cLight=30(組込みプリセットの規約)"],
     fitted:["**無い。**"],
-    derived:["W_c=M_c/r_c²=0.00064・ω_m=W_c/(W_c+W₀)·ω_c=0.5","K⊥=C_k+(α−1)ω_m²・K∥=C_k+βω_m²(受理の門)",
+    derived:["W_c=M_c/r_c²=0.00064・ω_m=W_c/(W_c+W₀)·ω_c=0.5","K⊥=κ₀+(α−1)ω_m²・K∥=κ₀+βω_m²(受理の門)",
       "定常の幅 σ⊥²=T/(m(K⊥−Ω_p²))・σ∥²=T/(mK∥)・σ_v²=T/m"],
     numerical:["ソフトニング ε=2","時間倍率 timeScale=3","**厳密伝播子**(λ±=ω_m±√(ω_m²+K⊥) の 2 モード + 調和)",
       "測定: dt=0.25・T=200・seed 20260920(器 tests/exp-w276d-corefield.mjs)"]},
@@ -16487,7 +16472,7 @@ const BUILTIN_PRESETS = [
     {q:"局所模型の範囲", model:"力学的コア半径 r_c=160 を表示半径 5 と分けて宣言し、円盤(σ_R=44)が 3σ<r_c に収まる側へ置いた", obs:"—"},
     {q:"言わないこと", model:"**銀河を較正した/平坦回転曲線を再現した/腕が創発した**とは書かない。宣言した構成仮説の帰結である", obs:"—"}],
   descStruct:{
-    summary:"**📀 腕なし回転円盤トイを、規定運動から「中心スピンに依存する力学」へ替えた本**。🎱 と同じ Core 力学(`law:\"coreField\"`・L=½m|v−u|²−mΦ・u=ω_m(s×r)・Φ=½C_k·r²+½ω_m²{αr⊥²+βr∥²})で、違うのは**軸 s を円盤の法線(面外)に取ったこと**と、共回転する熱浴の角速度 Ω_p を宣言したことである。面外の復元 K∥=C_k+βω_m² を面内の K⊥=C_k+(α−1)ω_m² より強くすると円盤は薄くなり、**薄さ σ_z/σ_R=√(K_eff/K∥)(K_eff=K⊥+2ω_mΩ_p−Ω_p²)は β の宣言の帰結**である(観測された軸比は 1 つも入力していない)。回転は共回転熱浴 exp{−(H−Ω_p L_s)/T} の Ω_p が決め、**逆行の割合は Ω_p/√K_eff だけで決まる**(Ω_p が円軌道角速度 λ±=ω_m±√(ω_m²+K⊥) の外へ出る宣言は門で落ちる)。**否定結果は以前と同じく残る**: 則が線形なので平均流は**剛体回転**であり、**外側で平坦な回転曲線は出ない**。**この追加ポテンシャルは新しい構成仮説であって、現行 DFM から一意に導出された法則ではない**。**中心は pinned のままの外部支持版**で、反作用は帳簿へ負号で記帳するだけ(**閉じた系ではない**)。**これは較正ではない**: 観測された銀河の軸比・回転曲線・中心質量を 1 つも入力していない。**言わないこと**: 銀河を較正した・平坦回転曲線を再現した・腕が創発した・銀河が安定した。中心の重力は Φ の C_k 項として 1 度だけ入り、粒子間の重力 E4 は既定の G で別に効く(centreGravity が二重加算を拒否する)。",
+    summary:"**📀 腕なし回転円盤トイを、規定運動から「中心スピンに依存する力学」へ替えた本**。🎱 と同じ Core 力学(`law:\"coreField\"`・L=½m|v−u|²−mΦ・u=ω_m(s×r)・Φ=½κ₀r²+½ω_m²{αr⊥²+βr∥²})で、違うのは**軸 s を円盤の法線(面外)に取ったこと**と、共回転する熱浴の角速度 Ω_p を宣言したことである。面外の復元 K∥=κ₀+βω_m² を面内の K⊥=κ₀+(α−1)ω_m² より強くすると円盤は薄くなり、**薄さ σ_z/σ_R=√(K_eff/K∥)(K_eff=K⊥+2ω_mΩ_p−Ω_p²)は β の宣言の帰結**である(観測された軸比は 1 つも入力していない)。回転は共回転熱浴 exp{−(H−Ω_p L_s)/T} の Ω_p が決め、**逆行の割合は Ω_p/√K_eff だけで決まる**(Ω_p が円軌道角速度 λ±=ω_m±√(ω_m²+K⊥) の外へ出る宣言は門で落ちる)。**否定結果は以前と同じく残る**: 則が線形なので平均流は**剛体回転**であり、**外側で平坦な回転曲線は出ない**。**この追加ポテンシャルは新しい構成仮説であって、現行 DFM から一意に導出された法則ではない**。**中心は pinned のままの外部支持版**で、反作用は帳簿へ負号で記帳するだけ(**閉じた系ではない**)。**これは較正ではない**: 観測された銀河の軸比・回転曲線・中心質量を 1 つも入力していない。**言わないこと**: 銀河を較正した・平坦回転曲線を再現した・腕が創発した・銀河が安定した。中心の重力は Φ の κ₀ 項として 1 度だけ入り、粒子間の重力 E4 は既定の G で別に効く(centreGravity が二重加算を拒否する)。",
     observe:"中心天体のまわりで薄い円盤が同じ向きに回り続ける(σ_z/σ_R と逆行の割合は宣言の帰結)。**中心スピンを 0 にすると力が消えて散る**。数は docs/PHYSICS.md の表(器 tests/exp-w276d-corefield.mjs)。",
     control:"**パラメータ行に Core 力学のノブは無い**(宣言は physics.shapeToy.law と coreField)。β を上げると薄く、Ω_p を上げると逆行が減るが、Ω_p が λ± の外へ出ると**定常が無いので門で落ちる**。"},
   en:{name:"Rotating disc toy without arms, with a central object - the thinness and the rotation both follow from the central spin (NOT a calibration)",
@@ -16501,7 +16486,7 @@ const BUILTIN_PRESETS = [
       {q:"Range of the local model", model:"The dynamical core radius r_c = 160 is declared separately from the display radius 5, and the disc (sigma_R = 44) sits inside 3 sigma < r_c", obs:"-"},
       {q:"What this does not claim", model:"NOT a calibrated galaxy, NOT a reproduced flat rotation curve, NOT an emergent arm. These are the consequences of a declared hypothesis", obs:"-"}],
     descStruct:{
-      summary:"THE ROTATING-DISC TOY MOVED FROM PRESCRIBED MOTION TO A LAW THAT DEPENDS ON THE CENTRAL SPIN. The law is the same as 🎱 (law = coreField, L = m|v-u|^2/2 - m Phi, u = omega_m (s x r), Phi = C_k r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2); what differs is that THE AXIS s IS THE DISC NORMAL and that a co-rotating bath angular velocity Omega_p is declared. Making the out-of-plane restoring K_par = C_k + beta omega_m^2 stronger than the in-plane K_perp = C_k + (alpha-1) omega_m^2 flattens the disc, so THE THINNESS sigma_z/sigma_R = sqrt(K_eff/K_par), K_eff = K_perp + 2 omega_m Omega_p - Omega_p^2, IS A CONSEQUENCE OF THE DECLARED beta (no observed axis ratio is fed in). The rotation is set by Omega_p of the co-rotating stationary law exp((H - Omega_p L_s)/T), and THE RETROGRADE FRACTION IS FIXED BY Omega_p / sqrt(K_eff) ALONE (a declaration that puts Omega_p outside the circular-orbit rates lambda_pm is rejected by the gate). THE EARLIER NEGATIVE RESULT SURVIVES: the law is linear, the mean flow is RIGID-BODY ROTATION, and NO FLAT OUTER ROTATION CURVE COMES OUT. This added potential is a NEW CONSTRUCTIVE HYPOTHESIS and is not uniquely derived from the current DFM. The centre stays pinned, i.e. an EXTERNALLY SUPPORTED VERSION whose reaction is only booked - THE SYSTEM IS NOT CLOSED. THIS IS NOT A CALIBRATION: no observed axis ratio, rotation curve or central mass is fed in. WHAT THIS DOES NOT CLAIM: a calibrated galaxy, a reproduced flat rotation curve, an emergent arm, or a stabilised galaxy. The central gravity enters once through the C_k term of Phi; the pairwise gravity E4 acts separately with the default G (centreGravity refuses double counting).",
+      summary:"THE ROTATING-DISC TOY MOVED FROM PRESCRIBED MOTION TO A LAW THAT DEPENDS ON THE CENTRAL SPIN. The law is the same as 🎱 (law = coreField, L = m|v-u|^2/2 - m Phi, u = omega_m (s x r), Phi = k0 r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2); what differs is that THE AXIS s IS THE DISC NORMAL and that a co-rotating bath angular velocity Omega_p is declared. Making the out-of-plane restoring K_par = k0 + beta omega_m^2 stronger than the in-plane K_perp = k0 + (alpha-1) omega_m^2 flattens the disc, so THE THINNESS sigma_z/sigma_R = sqrt(K_eff/K_par), K_eff = K_perp + 2 omega_m Omega_p - Omega_p^2, IS A CONSEQUENCE OF THE DECLARED beta (no observed axis ratio is fed in). The rotation is set by Omega_p of the co-rotating stationary law exp((H - Omega_p L_s)/T), and THE RETROGRADE FRACTION IS FIXED BY Omega_p / sqrt(K_eff) ALONE (a declaration that puts Omega_p outside the circular-orbit rates lambda_pm is rejected by the gate). THE EARLIER NEGATIVE RESULT SURVIVES: the law is linear, the mean flow is RIGID-BODY ROTATION, and NO FLAT OUTER ROTATION CURVE COMES OUT. This added potential is a NEW CONSTRUCTIVE HYPOTHESIS and is not uniquely derived from the current DFM. The centre stays pinned, i.e. an EXTERNALLY SUPPORTED VERSION whose reaction is only booked - THE SYSTEM IS NOT CLOSED. THIS IS NOT A CALIBRATION: no observed axis ratio, rotation curve or central mass is fed in. WHAT THIS DOES NOT CLAIM: a calibrated galaxy, a reproduced flat rotation curve, an emergent arm, or a stabilised galaxy. The central gravity enters once through the kappa0 term of Phi; the pairwise gravity E4 acts separately with the default G (centreGravity refuses double counting).",
       observe:"A thin disc keeps turning the same way about the central object; sigma_z/sigma_R and the retrograde fraction are consequences of the declaration. SET THE CENTRAL SPIN TO ZERO AND THE FORCE VANISHES so the disc disperses. The numbers live in docs/PHYSICS.md (harness tests/exp-w276d-corefield.mjs).",
       control:"THERE IS NO SLIDER FOR THE CORE LAW (it is declared in physics.shapeToy.law and coreField). Raising beta makes it thinner and raising Omega_p cuts the retrograde fraction, but once Omega_p leaves the range of the circular-orbit rates lambda_pm THERE IS NO STATIONARY LAW AND THE GATE REJECTS IT."}},
   parameterAudit:{
@@ -16513,7 +16498,7 @@ const BUILTIN_PRESETS = [
       "α=1.05(K⊥=0.00032)・β=7.8(K∥=0.04992)・Ω_p=0.14(円軌道角速度 λ± の内側・Ω_p/√K_eff=2.51)",
       "T=3.624(等温定常の幅が初期配置 R=88 の σ_R=44 と一致する側)",
       "交換 rotating-bath(γ=0.02・有限容量 20000)",
-      "G=0(重力を切ってある — C_k=0)","cLight=30(組込みプリセットの規約)"],
+      "G=0(重力を切ってある — κ₀=0)","cLight=30(組込みプリセットの規約)"],
     fitted:["**無い。**"],
     derived:["W_c=M_c/r_c²=0.000390625・ω_m=W_c/(W_c+W₀)·ω_c=0.08","σ_z/σ_R=√(K_eff/K∥)(**薄さは宣言の帰結**)",
       "**K_eff=K⊥+2ω_mΩ_p−Ω_p²**(共回転熱浴の定常は正準角運動量で決まる — 実測で判明した)",
@@ -16555,7 +16540,7 @@ const BUILTIN_PRESETS = [
     {q:"**渦巻・棒渦巻ではない**", model:"棒を回転円盤へ載せる結合(パターン腕・棒渦巻)はまだ 1 行も実装していない。次段である", obs:"—"},
     {q:"言わないこと", model:"**腕が創発した/渦巻銀河を較正した/銀河が安定した**とは書かない。宣言した構成仮説の帰結である", obs:"—"}],
   descStruct:{
-    summary:"**🧹 腕単体トイを、規定運動から「中心スピンに依存する力学」へ替えた本**。🎱 と同じ Core 力学(`law:\"coreField\"`・L=½m|v−u|²−mΦ・u=ω_m(s×r)・Φ=½C_k·r²+½ω_m²{αr⊥²+βr∥²})で、違うのは**軸 s を面内に取ったこと**である。軸方向の復元 K∥=C_k+βω_m² を面内横断の K⊥=C_k+(α−1)ω_m² よりずっと弱くすると、集団は軸に沿って細長くなり、**細長さ σ∥/σ⊥=√(K⊥/K∥) は α・β の宣言の帰結**である(観測された渦状腕のピッチ角・幅は 1 つも入力していない)。**の変更点**: 則が中心対称なので**片側だけの腕は定常ではない** —— 初期配置を中心を通る対称な棒(±120)へ置き換えた。これは「棒渦巻銀河に発展させる」方向に向いた形であるが、**棒を回転円盤へ載せる結合(パターン腕・棒渦巻)はまだ 1 行も実装していない**。**この追加ポテンシャルは新しい構成仮説であって、現行 DFM から一意に導出された法則ではない**。**中心は pinned のままの外部支持版**で、反作用は帳簿へ負号で記帳するだけ(**閉じた系ではない**)。**これは較正ではない**。**言わないこと**: 腕が創発した・渦巻銀河を較正した・棒渦巻を実装した・銀河が安定した。中心の重力は Φ の C_k 項として 1 度だけ入り、粒子間の重力 E4 は既定の G で別に効く(centreGravity が二重加算を拒否する)。",
+    summary:"**🧹 腕単体トイを、規定運動から「中心スピンに依存する力学」へ替えた本**。🎱 と同じ Core 力学(`law:\"coreField\"`・L=½m|v−u|²−mΦ・u=ω_m(s×r)・Φ=½κ₀r²+½ω_m²{αr⊥²+βr∥²})で、違うのは**軸 s を面内に取ったこと**である。軸方向の復元 K∥=κ₀+βω_m² を面内横断の K⊥=κ₀+(α−1)ω_m² よりずっと弱くすると、集団は軸に沿って細長くなり、**細長さ σ∥/σ⊥=√(K⊥/K∥) は α・β の宣言の帰結**である(観測された渦状腕のピッチ角・幅は 1 つも入力していない)。**の変更点**: 則が中心対称なので**片側だけの腕は定常ではない** —— 初期配置を中心を通る対称な棒(±120)へ置き換えた。これは「棒渦巻銀河に発展させる」方向に向いた形であるが、**棒を回転円盤へ載せる結合(パターン腕・棒渦巻)はまだ 1 行も実装していない**。**この追加ポテンシャルは新しい構成仮説であって、現行 DFM から一意に導出された法則ではない**。**中心は pinned のままの外部支持版**で、反作用は帳簿へ負号で記帳するだけ(**閉じた系ではない**)。**これは較正ではない**。**言わないこと**: 腕が創発した・渦巻銀河を較正した・棒渦巻を実装した・銀河が安定した。中心の重力は Φ の κ₀ 項として 1 度だけ入り、粒子間の重力 E4 は既定の G で別に効く(centreGravity が二重加算を拒否する)。",
     observe:"中心天体を通る細い棒が、面内の自転軸の向きに保たれる(横断の揺れは軸のまわりを回る 2 モードである)。**中心スピンを 0 にすると力が消えて散る**。数は docs/PHYSICS.md の表(器 tests/exp-w276d-corefield.mjs)。",
     control:"**パラメータ行に Core 力学のノブは無い**(宣言は physics.shapeToy.law と coreField)。β を下げると棒は長く、α を上げると細くなる。軸 s を面外へ倒すと同じ宣言が円盤になる(📀 がその本である)。"},
   en:{name:"Bar toy with a central object - it stretches along the in-plane spin axis (NOT a calibration)",
@@ -16569,7 +16554,7 @@ const BUILTIN_PRESETS = [
       {q:"THIS IS NOT A SPIRAL OR A BARRED SPIRAL", model:"Coupling the bar onto a rotating disc (pattern arms, barred spiral) IS NOT IMPLEMENTED HERE - not one line. That is the next step", obs:"-"},
       {q:"What this does not claim", model:"NOT an emergent arm, NOT a calibrated spiral galaxy, NOT a stabilised galaxy. These are the consequences of a declared hypothesis", obs:"-"}],
     descStruct:{
-      summary:"THE SINGLE-ARM TOY MOVED FROM PRESCRIBED MOTION TO A LAW THAT DEPENDS ON THE CENTRAL SPIN. The law is the same as 🎱 (law = coreField, L = m|v-u|^2/2 - m Phi, u = omega_m (s x r), Phi = C_k r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2); what differs is that THE AXIS s LIES IN THE PLANE. Making the restoring along that axis, K_par = C_k + beta omega_m^2, much weaker than the transverse K_perp = C_k + (alpha-1) omega_m^2 stretches the group along the axis, so THE ELONGATION sigma_par/sigma_perp = sqrt(K_perp/K_par) IS A CONSEQUENCE OF THE DECLARED alpha and beta (no observed pitch angle or arm width is fed in). CHANGED FROM THE EARLIER VERSION: the law is centrally symmetric, so A ONE-SIDED ARM IS NOT STATIONARY - the initial layout was replaced by a symmetric bar of +-120 through the centre. That shape points toward 'develop it into a barred spiral', but COUPLING THE BAR ONTO A ROTATING DISC (PATTERN ARMS, BARRED SPIRAL) IS NOT IMPLEMENTED YET - not one line. This added potential is a NEW CONSTRUCTIVE HYPOTHESIS and is not uniquely derived from the current DFM. The centre stays pinned, i.e. an EXTERNALLY SUPPORTED VERSION whose reaction is only booked - THE SYSTEM IS NOT CLOSED. THIS IS NOT A CALIBRATION. WHAT THIS DOES NOT CLAIM: an emergent arm, a calibrated spiral galaxy, an implemented barred spiral, or a stabilised galaxy. The central gravity enters once through the C_k term of Phi; the pairwise gravity E4 acts separately with the default G (centreGravity refuses double counting).",
+      summary:"THE SINGLE-ARM TOY MOVED FROM PRESCRIBED MOTION TO A LAW THAT DEPENDS ON THE CENTRAL SPIN. The law is the same as 🎱 (law = coreField, L = m|v-u|^2/2 - m Phi, u = omega_m (s x r), Phi = k0 r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2); what differs is that THE AXIS s LIES IN THE PLANE. Making the restoring along that axis, K_par = k0 + beta omega_m^2, much weaker than the transverse K_perp = k0 + (alpha-1) omega_m^2 stretches the group along the axis, so THE ELONGATION sigma_par/sigma_perp = sqrt(K_perp/K_par) IS A CONSEQUENCE OF THE DECLARED alpha and beta (no observed pitch angle or arm width is fed in). CHANGED FROM THE EARLIER VERSION: the law is centrally symmetric, so A ONE-SIDED ARM IS NOT STATIONARY - the initial layout was replaced by a symmetric bar of +-120 through the centre. That shape points toward 'develop it into a barred spiral', but COUPLING THE BAR ONTO A ROTATING DISC (PATTERN ARMS, BARRED SPIRAL) IS NOT IMPLEMENTED YET - not one line. This added potential is a NEW CONSTRUCTIVE HYPOTHESIS and is not uniquely derived from the current DFM. The centre stays pinned, i.e. an EXTERNALLY SUPPORTED VERSION whose reaction is only booked - THE SYSTEM IS NOT CLOSED. THIS IS NOT A CALIBRATION. WHAT THIS DOES NOT CLAIM: an emergent arm, a calibrated spiral galaxy, an implemented barred spiral, or a stabilised galaxy. The central gravity enters once through the kappa0 term of Phi; the pairwise gravity E4 acts separately with the default G (centreGravity refuses double counting).",
       observe:"A thin bar through the central object keeps its direction along the in-plane spin axis; the transverse wobble is the pair of modes circling that axis. SET THE CENTRAL SPIN TO ZERO AND THE FORCE VANISHES so the bar disperses. The numbers live in docs/PHYSICS.md (harness tests/exp-w276d-corefield.mjs).",
       control:"THERE IS NO SLIDER FOR THE CORE LAW (it is declared in physics.shapeToy.law and coreField). Lowering beta lengthens the bar and raising alpha thins it. Tipping the axis s out of the plane turns the same declaration into a disc, which is what 📀 is."}},
   parameterAudit:{
@@ -16581,7 +16566,7 @@ const BUILTIN_PRESETS = [
       "α=2(K⊥=0.25)・β=0.0108(K∥=0.0027)・Ω_p=0",
       "T=7.776(等温定常の幅が初期配置(±120 の棒・h=25)の σ∥=69.3・σ⊥=7.2 と一致する側)",
       "交換 rotating-bath(γ=0.02・有限容量 20000)",
-      "G=0(重力を切ってある — C_k=0)","cLight=30(組込みプリセットの規約)"],
+      "G=0(重力を切ってある — κ₀=0)","cLight=30(組込みプリセットの規約)"],
     fitted:["**無い。**"],
     derived:["W_c=M_c/r_c²=0.00016・ω_m=0.5","σ∥/σ⊥=√(K⊥/K∥)=9.6(**細長さは宣言の帰結**)",
       "横断は軸のまわりの 2 モード λ±=ω_m±√(ω_m²+K⊥)"],
@@ -16621,29 +16606,29 @@ const BUILTIN_PRESETS = [
     {q:"何を置いたか", model:"📀 と同じ中心天体(m=10・spin=1・pinned)と Core 力学の円盤成分(`law:\"coreField\"`・軸=円盤の法線)に、🍭 と同じ対数螺旋の 2 本腕(ピッチ角 20° の宣言)を**規定運動**で載せた本", obs:"—(原理サンプル)"},
     {q:"中心つき幾何参照", model:"中心スピンが束ねるのは**円盤成分だけ**。腕成分は宣言の幾何を規定運動で保つ(中心は腕の中心線の原点になるだけ)。腕の中心線への復元 k_arm の構成則は**まだ実装していない**", obs:"—"},
     {q:"なぜ合成できないか", model:"📀(軸 (0,0,1))と 🧹(軸 (1,0,0))の二次形式を足しても曲がった腕は定義されない。腕の幾何を宣言した", obs:"—"},
-    {q:"中心スピン 0", model:"📀 と同じ契約: ω_c=0 なら ω_m=0・K⊥=C_k=0 の門で**円盤成分の力が消える**(腕成分は規定運動なので変わらない)", obs:"—"},
+    {q:"中心スピン 0", model:"📀 と同じ契約: ω_c=0 なら ω_m=0・K⊥=κ₀=0 の門で**円盤成分の力が消える**(腕成分は規定運動なので変わらない)", obs:"—"},
     {q:"回転", model:"円盤は共回転熱浴 Ω_p=0.14(📀 と同じ)、腕のパターンも同じ Ω_p=0.14 で剛体回転する。差動回転・巻き込みは作らない", obs:"—"},
     {q:"較正ではない", model:"観測された渦巻銀河のピッチ角・軸比・中心質量を**1 つも入力していない**", obs:"—"},
     {q:"外部支持・外部熱浴", model:"中心は pinned の外部支持版(反作用は記帳するだけ)・腕の供給は外部熱浴。**閉じた系ではない**", obs:"—"},
     {q:"言わないこと", model:"「渦巻が創発した」「中心が腕を束ねる」「銀河を較正した」「腕が力学的に安定した」「平坦回転曲線」とは書かない", obs:"—"}],
   descStruct:{
-    summary:"**中心天体つき渦巻の幾何参照**。Core 系列の 2 本は `law:\"coreField\"` の二次形式(📀 は軸 (0,0,1)・🧹 は (1,0,0))で、**2 つを足しても曲がった腕は定義されない**。そこで 🍭 と同じ shape:\"spiral\" で腕の幾何(ピッチ角 20°・r=24〜144・2 本)を宣言し、粒子を**円盤成分**(300 個)と**腕成分**(150 個)に分けた(重複所属なし・質量比 円盤/腕=2)。**円盤成分は 📀 と同じ Core 力学**: L=½m|v−u|²−mΦ・u=ω_m(s×r)・Φ=½C_k·r²+½ω_m²{αr⊥²+βr∥²}・軸 s=円盤の法線・共回転熱浴 Ω_p=0.14(式は 📀 と同じ —— 腕成分を外した写しは 📀 とビット同一)。**腕成分は規定運動**(🍭 と同じ対数螺旋の中心線・横断と面外にだけ 2 階 OU・幅は 🧹 の軸のまわりの定常幅 σ⊥=7.2 を横断と面外の両方に継ぐ・パターンは Ω_p=0.14 で剛体回転)で、中心天体は腕の中心線の原点になるだけである。**位置づけ —— 中心つき幾何参照**: 腕の中心線への復元 Φ_arm=½k_arm d⊥² の追加構成則は**まだ実装していない**ので、「中心が腕を束ねる」とは書かない。中心スピン 0 なら 📀 と同じく K⊥=C_k=0 の門で円盤成分の力が消え、腕成分は変わらない(腕は中心スピンに依存しない —— 器で実測)。**この追加ポテンシャル(円盤成分の Φ)は新しい構成仮説であって、現行 DFM から一意に導出された法則ではない**。中心は pinned のままの**外部支持版**で、反作用は帳簿へ負号で記帳するだけ・腕の供給は外部熱浴(**閉じた系ではない**)。**これは較正ではない**: 観測された銀河のピッチ角・軸比・中心質量を 1 つも入力していない。中心の重力は Φ の C_k 項として 1 度だけ入り(G=0 の本では C_k=0)、粒子間の重力 E4 は既定の G で別に効く(centreGravity が二重加算を拒否する)。**言わないこと**: 渦巻が創発した・中心が腕を束ねる・銀河を較正した・腕が力学的に安定した・平坦回転曲線。",
+    summary:"**中心天体つき渦巻の幾何参照**。Core 系列の 2 本は `law:\"coreField\"` の二次形式(📀 は軸 (0,0,1)・🧹 は (1,0,0))で、**2 つを足しても曲がった腕は定義されない**。そこで 🍭 と同じ shape:\"spiral\" で腕の幾何(ピッチ角 20°・r=24〜144・2 本)を宣言し、粒子を**円盤成分**(300 個)と**腕成分**(150 個)に分けた(重複所属なし・質量比 円盤/腕=2)。**円盤成分は 📀 と同じ Core 力学**: L=½m|v−u|²−mΦ・u=ω_m(s×r)・Φ=½κ₀r²+½ω_m²{αr⊥²+βr∥²}・軸 s=円盤の法線・共回転熱浴 Ω_p=0.14(式は 📀 と同じ —— 腕成分を外した写しは 📀 とビット同一)。**腕成分は規定運動**(🍭 と同じ対数螺旋の中心線・横断と面外にだけ 2 階 OU・幅は 🧹 の軸のまわりの定常幅 σ⊥=7.2 を横断と面外の両方に継ぐ・パターンは Ω_p=0.14 で剛体回転)で、中心天体は腕の中心線の原点になるだけである。**位置づけ —— 中心つき幾何参照**: 腕の中心線への復元 Φ_arm=½k_arm d⊥² の追加構成則は**まだ実装していない**ので、「中心が腕を束ねる」とは書かない。中心スピン 0 なら 📀 と同じく K⊥=κ₀=0 の門で円盤成分の力が消え、腕成分は変わらない(腕は中心スピンに依存しない —— 器で実測)。**この追加ポテンシャル(円盤成分の Φ)は新しい構成仮説であって、現行 DFM から一意に導出された法則ではない**。中心は pinned のままの**外部支持版**で、反作用は帳簿へ負号で記帳するだけ・腕の供給は外部熱浴(**閉じた系ではない**)。**これは較正ではない**: 観測された銀河のピッチ角・軸比・中心質量を 1 つも入力していない。中心の重力は Φ の κ₀ 項として 1 度だけ入り(G=0 の本では κ₀=0)、粒子間の重力 E4 は既定の G で別に効く(centreGravity が二重加算を拒否する)。**言わないこと**: 渦巻が創発した・中心が腕を束ねる・銀河を較正した・腕が力学的に安定した・平坦回転曲線。",
     observe:"円盤成分は 📀 と同じく薄い(σ_z/σ_R は β の宣言の帰結)回転円盤へ緩和し、2 本の腕は宣言した対数螺旋の上に横断 7.2・厚さ 7.2(🧹 の軸のまわりの定常幅 σ⊥ を継ぐ)で並んで Ω_p=0.14 で回る。ピッチ角は φ−Ω_p t と ln r の回帰で測る。数は docs/PHYSICS.md の表(器 tests/exp-w290e-spiral.mjs)。",
-    control:"**パラメータ行に Core 力学・形状トイのノブは無い**(宣言は physics.shapeToy の law・coreField・spiral)。中心天体の**スピン**を 0 にすると円盤成分の力が消える(腕は変わらない)。G を上げると中心重力が E4 と C_k で二重になるため、中心が engine 質量を持ったままの G≠0 は**門で止まる**(円盤成分)。"},
+    control:"**パラメータ行に Core 力学・形状トイのノブは無い**(宣言は physics.shapeToy の law・coreField・spiral)。中心天体の**スピン**を 0 にすると円盤成分の力が消える(腕は変わらない)。G を上げると中心重力が E4 と κ₀ で二重になるため、中心が engine 質量を持ったままの G≠0 は**門で止まる**(円盤成分)。"},
   en:{name:"Geometric spiral reference with a centre - core-law disc + prescribed arms (NOT a calibration)",
     obsCard:[
       {q:"What is placed here", model:"The 📀 central object (m = 10, spin = 1, pinned) and its core-law disc component (law = coreField, axis = disc normal), carrying the two logarithmic-spiral arms of 🍭 (declared pitch 20 deg) as PRESCRIBED MOTION", obs:"- (principle sample)"},
       {q:"A geometric reference with a centre", model:"The central spin binds ONLY THE DISC COMPONENT. The arms keep the declared geometry by prescribed motion (the centre is only the origin of the centrelines). A restoring law k_arm toward the arm centreline is NOT IMPLEMENTED YET", obs:"-"},
       {q:"Why they cannot be combined", model:"Adding the quadratic forms of 📀 (axis (0,0,1)) and 🧹 (axis (1,0,0)) does not define a curved arm, so the arm geometry is declared", obs:"-"},
-      {q:"Central spin 0", model:"The same contract as 📀: omega_c = 0 gives omega_m = 0 and K_perp = C_k = 0, so THE DISC FORCE VANISHES at the gate (the prescribed arms do not change)", obs:"-"},
+      {q:"Central spin 0", model:"The same contract as 📀: omega_c = 0 gives omega_m = 0 and K_perp = k0 = 0, so THE DISC FORCE VANISHES at the gate (the prescribed arms do not change)", obs:"-"},
       {q:"Rotation", model:"The disc has the co-rotating bath Omega_p = 0.14 (as 📀) and the arm pattern turns rigidly at the same Omega_p = 0.14. No differential rotation or winding is made", obs:"-"},
       {q:"This is not a calibration", model:"NOT ONE observed pitch angle, axis ratio or central mass of a spiral galaxy is fed in", obs:"-"},
       {q:"External support, external bath", model:"The centre is the pinned externally supported version (the reaction is only booked) and the arm supply is an external bath. THE SYSTEM IS NOT CLOSED", obs:"-"},
       {q:"What this does not claim", model:"NOT 'a spiral emerged', NOT 'the centre binds the arms', NOT a calibrated galaxy, NOT 'the arms are dynamically stable', NOT a flat rotation curve", obs:"-"}],
     descStruct:{
-      summary:"A GEOMETRIC SPIRAL REFERENCE WITH A CENTRAL OBJECT. The two core-law samples are quadratic forms of law = coreField (📀 with axis (0,0,1), 🧹 with (1,0,0)), and ADDING THE TWO DOES NOT DEFINE A CURVED ARM. The same shape = spiral as 🍭 therefore declares the arm geometry (pitch 20 deg, r = 24 to 144, two arms), and the particles split into a DISC COMPONENT (300) and an ARM COMPONENT (150) with no shared membership (mass ratio disc/arm = 2). THE DISC COMPONENT RUNS THE SAME CORE LAW AS 📀: L = m|v - u|^2/2 - m Phi, u = omega_m (s x r), Phi = C_k r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2, axis s = disc normal, co-rotating bath Omega_p = 0.14 (the formulas are those of 📀 - a copy without the arm component is bit-identical to 📀). THE ARM COMPONENT IS PRESCRIBED MOTION (the logarithmic-spiral centrelines of 🍭, second-order OU only on the transverse and out-of-plane directions with the 🧹 stationary width sigma_perp = 7.2 inherited in both, the pattern turning rigidly at Omega_p = 0.14), and the central object is only the origin of the centrelines. POSITION - A GEOMETRIC REFERENCE WITH A CENTRE: the additional constructive law Phi_arm = k_arm d_perp^2/2 toward the arm centreline is NOT IMPLEMENTED YET, so binding of the arms by the centre is NOT CLAIMED. With central spin 0 the disc force vanishes at the K_perp = C_k = 0 gate exactly as for 📀, and the arms do not change (they do not depend on the central spin - measured by the harness). THE ADDED POTENTIAL OF THE DISC COMPONENT IS A NEW CONSTRUCTIVE HYPOTHESIS and is not uniquely derived from the current DFM. The centre stays pinned (an EXTERNALLY SUPPORTED VERSION whose reaction is only booked) and the arm supply is an external bath - THE SYSTEM IS NOT CLOSED. THIS IS NOT A CALIBRATION: no observed pitch angle, axis ratio or central mass is fed in. The central gravity enters once through the C_k term of Phi (C_k = 0 at G = 0), and the pairwise gravity E4 acts separately with the default G (centreGravity refuses double counting). WHAT THIS DOES NOT CLAIM: an emergent spiral, a centre that binds the arms, a calibrated galaxy, dynamically stable arms, or a flat rotation curve.",
+      summary:"A GEOMETRIC SPIRAL REFERENCE WITH A CENTRAL OBJECT. The two core-law samples are quadratic forms of law = coreField (📀 with axis (0,0,1), 🧹 with (1,0,0)), and ADDING THE TWO DOES NOT DEFINE A CURVED ARM. The same shape = spiral as 🍭 therefore declares the arm geometry (pitch 20 deg, r = 24 to 144, two arms), and the particles split into a DISC COMPONENT (300) and an ARM COMPONENT (150) with no shared membership (mass ratio disc/arm = 2). THE DISC COMPONENT RUNS THE SAME CORE LAW AS 📀: L = m|v - u|^2/2 - m Phi, u = omega_m (s x r), Phi = k0 r^2/2 + omega_m^2 (alpha r_perp^2 + beta r_par^2)/2, axis s = disc normal, co-rotating bath Omega_p = 0.14 (the formulas are those of 📀 - a copy without the arm component is bit-identical to 📀). THE ARM COMPONENT IS PRESCRIBED MOTION (the logarithmic-spiral centrelines of 🍭, second-order OU only on the transverse and out-of-plane directions with the 🧹 stationary width sigma_perp = 7.2 inherited in both, the pattern turning rigidly at Omega_p = 0.14), and the central object is only the origin of the centrelines. POSITION - A GEOMETRIC REFERENCE WITH A CENTRE: the additional constructive law Phi_arm = k_arm d_perp^2/2 toward the arm centreline is NOT IMPLEMENTED YET, so binding of the arms by the centre is NOT CLAIMED. With central spin 0 the disc force vanishes at the K_perp = k0 = 0 gate exactly as for 📀, and the arms do not change (they do not depend on the central spin - measured by the harness). THE ADDED POTENTIAL OF THE DISC COMPONENT IS A NEW CONSTRUCTIVE HYPOTHESIS and is not uniquely derived from the current DFM. The centre stays pinned (an EXTERNALLY SUPPORTED VERSION whose reaction is only booked) and the arm supply is an external bath - THE SYSTEM IS NOT CLOSED. THIS IS NOT A CALIBRATION: no observed pitch angle, axis ratio or central mass is fed in. The central gravity enters once through the k0 term of Phi (k0 = 0 at G = 0), and the pairwise gravity E4 acts separately with the default G (centreGravity refuses double counting). WHAT THIS DOES NOT CLAIM: an emergent spiral, a centre that binds the arms, a calibrated galaxy, dynamically stable arms, or a flat rotation curve.",
       observe:"The disc component relaxes to the thin rotating disc of 📀 (sigma_z/sigma_R is a consequence of the declared beta), and the two arms lie along the declared logarithmic spirals with a transverse spread of 7.2 and thickness 7.2 (inheriting the 🧹 stationary width sigma_perp about its axis), turning at Omega_p = 0.14. The pitch angle is measured by regressing phi - Omega_p t against ln r. The numbers live in docs/PHYSICS.md (harness tests/exp-w290e-spiral.mjs).",
-      control:"THERE IS NO SLIDER FOR THE CORE LAW OR THE SHAPE TOY (declared in physics.shapeToy law, coreField and spiral). Setting the SPIN of the central object to 0 removes the disc force (the arms do not change). Raising G while the centre still carries engine mass would count the central gravity twice in E4 and C_k, so that combination IS STOPPED BY A GATE (disc component)."}},
+      control:"THERE IS NO SLIDER FOR THE CORE LAW OR THE SHAPE TOY (declared in physics.shapeToy law, coreField and spiral). Setting the SPIN of the central object to 0 removes the disc force (the arms do not change). Raising G while the centre still carries engine mass would count the central gravity twice in E4 and k0, so that combination IS STOPPED BY A GATE (disc component)."}},
   parameterAudit:{
     observedInputs:["**無い。** 観測された渦巻銀河のピッチ角・軸比・回転曲線・中心質量を 1 つも入力していない"],
     fixedConventions:["**三次元の本**(physics.coord:\"3d\"・stateCarry:\"double\"): 面外 z は**座標** S.z・S.vz(Core 力学の自前の状態 cfZ・cfVz を同期 —— 中心の重力の二重計上の門は二次元と同じ)。xy は二次元の宣言の写し(QA の凍結の写し)と同じ式・同じ乱数の順でビット同一",
@@ -16651,10 +16636,10 @@ const BUILTIN_PRESETS = [
       "円盤成分 300 個: 📀 と同じ `law:\"coreField\"`・軸 s=(0,0,1)・r_c=160・M_c=10・α=1.05・β=7.8・W₀=0.0044921875・T=3.624・Ω_p=0.14・交換 rotating-bath(γ=0.02・有限容量 20000)",
       "腕成分 150 個(2 本 × 75): 🍭 と同じ対数螺旋 p=20°・r=24〜144・横断 7.2・面外 7.2(🧹 の軸のまわりの定常幅 σ⊥ —— 横断と面外が等しい)・ω₀=0.12・γ=0.24・**規定運動**",
       "腕のパターン回転 Ω_p=0.14(円盤の共回転熱浴と同じ宣言値)","質量比 円盤/腕=2(宣言)",
-      "**腕の中心線への復元 k_arm は実装していない**(中心つき幾何参照)","G=0(重力を切ってある — C_k=0)","cLight=30(組込みプリセットの規約)"],
+      "**腕の中心線への復元 k_arm は実装していない**(中心つき幾何参照)","G=0(重力を切ってある — κ₀=0)","cLight=30(組込みプリセットの規約)"],
     fitted:["**無い。**"],
     derived:["円盤成分の導出値は 📀 と同じ(ω_m=W_c/(W_c+W₀)·ω_c・σ_z/σ_R=√(K_eff/K∥))","腕の横断 RMS=7.2・面外 7.2(OU の定常解)",
-      "中心スピン 0 で円盤成分の力が消える(K⊥=C_k=0 の門 —— 📀 と同じ契約)","平均流は**剛体回転**(則が線形 — 否定結果)"],
+      "中心スピン 0 で円盤成分の力が消える(K⊥=κ₀=0 の門 —— 📀 と同じ契約)","平均流は**剛体回転**(則が線形 — 否定結果)"],
     numerical:["ソフトニング ε=2","時間倍率 timeScale=3","円盤成分は**厳密伝播子**(λ± の 2 モード + 調和)・腕成分は厳密離散化 F=e^{Bh}",
       "測定: dt=0.25・seed 20260920(器 tests/exp-w290e-spiral.mjs)"]},
   activeParams:["G","softening"],
@@ -23834,59 +23819,59 @@ const BUILTIN_PRESETS = [
   obsCard:[
     {q:"何を見るか", model:"1PN も引きずりも切った(geoPN=0・kFrame=0)**純ケプラー楕円**に、compactForce だけを足す。動くのは近点の向きだけ", obs:"—(玩具・観測較正ではない)"},
     {q:"足さなければ閉じる(正対照)", model:"compactForce なしの近点移動 −6.9×10⁻⁵ °/周(数値床)・周期 489.2102(ケプラー解析値 489.2102)", obs:"—"},
-    {q:"案K K_k>0 は**後退**", model:"K_k=6 で **−2.5277°/周**(近点で最強の斥力)。周期 490.70(力なしの 489.21 から +0.30%)", obs:"—"},
-    {q:"案K K_k<0 は**前進**", model:"K_k=−6 で **+2.6230°/周**(周期 487.72)。符号を反転すると向きが反転する", obs:"—"},
+    {q:"案K κ>0 は**後退**", model:"kappa=6 で **−2.5277°/周**(近点で最強の斥力)。周期 490.70(力なしの 489.21 から +0.30%)", obs:"—"},
+    {q:"案K κ<0 は**前進**", model:"kappa=−6 で **+2.6230°/周**(周期 487.72)。符号を反転すると向きが反転する", obs:"—"},
     {q:"ゲート下はビット 0", model:"chiGate を実行時 χ(0.999976)より上に上げると、近点移動は compactForce なしと**同じ値**に戻る", obs:"—"},
     {q:"Manev 型は**前進**", model:"model:\"manev\"・alphaK=3 で **+5.2616°/周**(弱場一次 6πμ/(pc²)=5.148°。**係数 3 は GR の答えを入れた対照**)", obs:"—"},
     {q:"LJ 型は C₈/C₆ で符号が変わる", model:"C₈=0(引力のみ)で **+2.8346°/周**(前進)・C₈/(C₆s_p)=2 で **−4.2602°/周**(後退)", obs:"—"},
     {q:"帳簿", model:"案K は速度依存なので compactWorkE≠0(8.83)・Manev と LJ は保存力で **compactWorkE はビット 0**。P と L は 3 モデルとも厳密", obs:"—"}],
   failureFirst:{
-    fail:"**これは玩具であって観測較正ではない。** ①1PN も引きずりも切ってある(geoPN=0・kFrame=0)ので、ここで見える近点移動は**足した力だけ**の帰結である。実系の判定はこの本の主張の外である。②**c₀=30 の一律規約に合わせて縮尺してある**(c 100→30・速度 ×0.3・G ×0.09 で v/c と K_kχ² を保存)。その v/c≈0.048 は現実の連星より 1 桁強く、Manev の一次式 6πμ/(pc²)=5.148° と実測 5.2616° の 2.2% 差はその高次項である。③案K の力は速度依存ポテンシャルの v 固定勾配で、作用原理からの力ではない — エネルギーは閉じない(compactWorkE=98.1 を記帳)。④LJ 型の C₆・C₈ は 2 自由度なので、実系では連星ごとの個別 fit になりやすい。⑤**claim 窓(regression window)は 1 つも張っていない**。",
-    pass:"**結論「引力は前進」と、結論「近点で強い斥力は後退」が、1 画面で並ぶ。** 同じ純ケプラー楕円に、3 つの候補を physicsPatch で差し替えて掛けるだけで、Δϖ の符号が **案K K_k>0 → 後退(−2.528°/周)/ 案K K_k<0 → 前進(+2.623°)/ Manev → 前進(+5.262°)/ LJ の引力側 → 前進(+2.835°)/ LJ の斥力優勢側 → 後退(−4.260°)** と読める。ゲートを実行時 χ より上へ上げると近点移動が**素通り時とビット同じ値**へ戻るので、「ゲート下は厳密 0」も同じ画面で確かめられる。",
+    fail:"**これは玩具であって観測較正ではない。** ①1PN も引きずりも切ってある(geoPN=0・kFrame=0)ので、ここで見える近点移動は**足した力だけ**の帰結である。実系の判定はこの本の主張の外である。②**c₀=30 の一律規約に合わせて縮尺してある**(c 100→30・速度 ×0.3・G ×0.09 で v/c と κχ² を保存)。その v/c≈0.048 は現実の連星より 1 桁強く、Manev の一次式 6πμ/(pc²)=5.148° と実測 5.2616° の 2.2% 差はその高次項である。③案K の力は速度依存ポテンシャルの v 固定勾配で、作用原理からの力ではない — エネルギーは閉じない(compactWorkE=98.1 を記帳)。④LJ 型の C₆・C₈ は 2 自由度なので、実系では連星ごとの個別 fit になりやすい。⑤**claim 窓(regression window)は 1 つも張っていない**。",
+    pass:"**結論「引力は前進」と、結論「近点で強い斥力は後退」が、1 画面で並ぶ。** 同じ純ケプラー楕円に、3 つの候補を physicsPatch で差し替えて掛けるだけで、Δϖ の符号が **案K κ>0 → 後退(−2.528°/周)/ 案K κ<0 → 前進(+2.623°)/ Manev → 前進(+5.262°)/ LJ の引力側 → 前進(+2.835°)/ LJ の斥力優勢側 → 後退(−4.260°)** と読める。ゲートを実行時 χ より上へ上げると近点移動が**素通り時とビット同じ値**へ戻るので、「ゲート下は厳密 0」も同じ画面で確かめられる。",
   },
   descStruct:{
-    summary:"**コンパクト連星に足す 3 候補の力が、近点をどちら向きに回すかだけを見る原理サンプル**。等質量 2 体(m=500・R=1)の e=0.3 の楕円で、**測地線1PN(E12)も引きずり(A8/E6′)も切ってある**(geoPN=0・kFrame=0)ので、compactForce を足さなければ軌道は閉じたケプラー楕円である。A 側は **案K(model:\"current\"・K_k=6 —— 宣言の鍵は kappa)** で、近点で最も強い斥力が近点を**後退**させる。ワンタップ対照や physicsPatch で **K_k の符号反転・Manev 型・LJ 型・ゲート下**へ切り替えると、同じ器で 5 通りの符号が読める。**較正なし・claim 窓なし**。",
-    observe:"実測(6 近点窓・dt=0.004・独立 RK4 ではなくエンジン本体): compactForce なしで **−6.9×10⁻⁵ °/周**(数値床)・周期 489.2102(ケプラー解析値 489.2102 — 閉じた楕円の正対照)。**案K K_k=6 で −2.5277°/周(後退・周期 490.70)・K_k=−6 で +2.6230°/周(前進・周期 487.72)**。chiGate を実行時 χ=0.999976 より上げると **compactForce なしとビット同じ値**へ戻る(ゲートは厳密 0)。**Manev 型(alphaK=3)で +5.2616°/周(前進・周期 478.12)** — 弱場一次の 6πμ/(pc²)=5.148° に対し +2.2%(v/c≈0.048 の高次項)。**LJ 型は C₈=0 で +2.8346°(前進)・C₈/(C₆·s_p)=2 で −4.2602°(後退)**。帳簿: 案K は compactWorkE=8.83(速度依存の外部仕事)、Manev と LJ は **compactWorkE がビット 0**(保存力)。NaN 0・安全クランプ 0。",
-    control:"ワンタップ対照A/B: B側 **案K の K_k を符号反転**(K_k=−6)— 近点移動が後退から前進へ反転する。粒子編集や physicsPatch で model を \"manev\"・\"lj\" に差し替えれば、同じ楕円の上で 3 候補を並べられる。chiGate を 0.99999999 に上げると力がビット 0 になり、素通りと同じ軌道に戻る。timeScale=1(1 公転≈360步)・dispMag=3(表示専用)・トレイルで近点の回り方を見る。"},
+    summary:"**コンパクト連星に足す 3 候補の力が、近点をどちら向きに回すかだけを見る原理サンプル**。等質量 2 体(m=500・R=1)の e=0.3 の楕円で、**測地線1PN(E12)も引きずり(A8/E6′)も切ってある**(geoPN=0・kFrame=0)ので、compactForce を足さなければ軌道は閉じたケプラー楕円である。A 側は **案K(model:\"current\"・κ=6)** で、近点で最も強い斥力が近点を**後退**させる。ワンタップ対照や physicsPatch で **κ の符号反転・Manev 型・LJ 型・ゲート下**へ切り替えると、同じ器で 5 通りの符号が読める。**較正なし・claim 窓なし**。",
+    observe:"実測(6 近点窓・dt=0.004・独立 RK4 ではなくエンジン本体): compactForce なしで **−6.9×10⁻⁵ °/周**(数値床)・周期 489.2102(ケプラー解析値 489.2102 — 閉じた楕円の正対照)。**案K κ=6 で −2.5277°/周(後退・周期 490.70)・κ=−6 で +2.6230°/周(前進・周期 487.72)**。chiGate を実行時 χ=0.999976 より上げると **compactForce なしとビット同じ値**へ戻る(ゲートは厳密 0)。**Manev 型(alphaK=3)で +5.2616°/周(前進・周期 478.12)** — 弱場一次の 6πμ/(pc²)=5.148° に対し +2.2%(v/c≈0.048 の高次項)。**LJ 型は C₈=0 で +2.8346°(前進)・C₈/(C₆·s_p)=2 で −4.2602°(後退)**。帳簿: 案K は compactWorkE=8.83(速度依存の外部仕事)、Manev と LJ は **compactWorkE がビット 0**(保存力)。NaN 0・安全クランプ 0。",
+    control:"ワンタップ対照A/B: B側 **案K の κ を符号反転**(κ=−6)— 近点移動が後退から前進へ反転する。粒子編集や physicsPatch で model を \"manev\"・\"lj\" に差し替えれば、同じ楕円の上で 3 候補を並べられる。chiGate を 0.99999999 に上げると力がビット 0 になり、素通りと同じ軌道に戻る。timeScale=1(1 公転≈360步)・dispMag=3(表示専用)・トレイルで近点の回り方を見る。"},
   en:{name:"The sign of a compact force — do the apsides run forward or backward?",
     obsCard:[
       {q:"What to look at", model:"a PURE KEPLER ELLIPSE with 1PN and dragging switched off (geoPN=0, kFrame=0), with only compactForce added; the one thing that moves is the direction of periastron", obs:"— (a toy; not an observational calibration)"},
       {q:"Without it the ellipse closes (positive control)", model:"advance −6.9e-5 °/orbit (the numerical floor) and period 489.2102 against the Kepler analytic 489.2102", obs:"—"},
-      {q:"Proposal K with K_k>0 runs BACKWARD", model:"K_k=6 gives −2.5277°/orbit (the repulsion is strongest at periastron); period 490.70, i.e. +0.30% of the force-free 489.21", obs:"—"},
-      {q:"Proposal K with K_k<0 runs FORWARD", model:"K_k=−6 gives +2.6230°/orbit (period 487.72) — flipping the sign flips the direction", obs:"—"},
+      {q:"Proposal K with kappa>0 runs BACKWARD", model:"kappa=6 gives −2.5277°/orbit (the repulsion is strongest at periastron); period 490.70, i.e. +0.30% of the force-free 489.21", obs:"—"},
+      {q:"Proposal K with kappa<0 runs FORWARD", model:"kappa=−6 gives +2.6230°/orbit (period 487.72) — flipping the sign flips the direction", obs:"—"},
       {q:"Below the gate it is BIT-ZERO", model:"raising chiGate above the run-time chi (0.999976) returns the advance to EXACTLY the value with no compactForce at all", obs:"—"},
       {q:"The Manev form runs FORWARD", model:"model:\"manev\" with alphaK=3 gives +5.2616°/orbit (the weak-field first order 6πμ/(pc²) is 5.148°). THE COEFFICIENT 3 PUTS GR'S ANSWER IN BY HAND — it is a control, not a DFM prediction", obs:"—"},
       {q:"The LJ form changes sign with C8/C6", model:"C8=0 (attraction only) gives +2.8346°/orbit (forward); C8/(C6 s_p)=2 gives −4.2602°/orbit (backward)", obs:"—"},
       {q:"Ledger", model:"proposal K is velocity dependent so compactWorkE is non-zero (8.83); Manev and LJ are conservative and compactWorkE stays BIT-ZERO. All three close momentum and angular momentum exactly", obs:"—"}],
     failureFirst:{
-      fail:"THIS IS A TOY, NOT AN OBSERVATIONAL CALIBRATION. (1) 1PN and dragging are switched off (geoPN=0, kFrame=0), so the advance seen here is the consequence of the ADDED FORCE ALONE; verdicts on real systems are outside this sample's claims. (2) THE SAMPLE IS SCALED TO THE PROJECT-WIDE c0=30 CONVENTION: c goes 100→30 with the speeds x0.3 and G x0.09, which holds v/c and K_k*chi^2 fixed. The resulting v/c≈0.048 is still an order of magnitude more relativistic than a real binary, which is why the Manev measurement (5.2616°) sits 2.2% above the first-order 6πμ/(pc²)=5.148°. (3) Proposal K's force is the v-fixed gradient of a velocity-dependent potential, not a force from an action principle; energy does not close (compactWorkE=98.1 is booked). (4) The LJ form has two free coefficients and therefore invites per-binary fitting on real systems. (5) NO CLAIMS (regression) WINDOW IS DECLARED.",
-      pass:"The earlier CONCLUSION ('attraction runs the apsides forward') AND the earlier ('a repulsion strongest at periastron runs them backward') SIT SIDE BY SIDE ON ONE SCREEN. On one and the same closed Kepler ellipse, swapping the candidate through physicsPatch reads: proposal K with K_k>0 → backward (−2.528°/orbit); K_k<0 → forward (+2.623°); Manev → forward (+5.262°); the attractive side of LJ → forward (+2.835°); the repulsion-dominated side of LJ → backward (−4.260°). Raising the gate above the run-time chi returns the advance to BIT-IDENTICALLY the pass-through value, so 'bit-zero below the gate' can be checked on the same screen.",
+      fail:"THIS IS A TOY, NOT AN OBSERVATIONAL CALIBRATION. (1) 1PN and dragging are switched off (geoPN=0, kFrame=0), so the advance seen here is the consequence of the ADDED FORCE ALONE; verdicts on real systems are outside this sample's claims. (2) THE SAMPLE IS SCALED TO THE PROJECT-WIDE c0=30 CONVENTION: c goes 100→30 with the speeds x0.3 and G x0.09, which holds v/c and kappa*chi^2 fixed. The resulting v/c≈0.048 is still an order of magnitude more relativistic than a real binary, which is why the Manev measurement (5.2616°) sits 2.2% above the first-order 6πμ/(pc²)=5.148°. (3) Proposal K's force is the v-fixed gradient of a velocity-dependent potential, not a force from an action principle; energy does not close (compactWorkE=98.1 is booked). (4) The LJ form has two free coefficients and therefore invites per-binary fitting on real systems. (5) NO CLAIMS (regression) WINDOW IS DECLARED.",
+      pass:"The earlier CONCLUSION ('attraction runs the apsides forward') AND the earlier ('a repulsion strongest at periastron runs them backward') SIT SIDE BY SIDE ON ONE SCREEN. On one and the same closed Kepler ellipse, swapping the candidate through physicsPatch reads: proposal K with kappa>0 → backward (−2.528°/orbit); kappa<0 → forward (+2.623°); Manev → forward (+5.262°); the attractive side of LJ → forward (+2.835°); the repulsion-dominated side of LJ → backward (−4.260°). Raising the gate above the run-time chi returns the advance to BIT-IDENTICALLY the pass-through value, so 'bit-zero below the gate' can be checked on the same screen.",
     },
     descStruct:{
-      summary:"A PRINCIPLE SAMPLE THAT SHOWS ONLY ONE THING: WHICH WAY EACH OF THE THREE CANDIDATE FORCES TURNS THE APSIDES (W1). Two equal bodies (m=500, R=1) on an e=0.3 ellipse with 1PN AND DRAGGING SWITCHED OFF (geoPN=0, kFrame=0), so with no compactForce the orbit is a closed Kepler ellipse. Side A is proposal K (model:\"current\", K_k=6 — the declaration key is kappa), whose repulsion — strongest at periastron — drives the apsides BACKWARD. The one-tap control and physicsPatch switch to the flipped sign, the Manev form, the LJ form and the below-gate case, giving five signs in one apparatus. NO CALIBRATION AND NO CLAIMS WINDOW.",
-      observe:"Measured over a six-periastron window at dt=0.004 (the engine itself, not the independent RK4): with no compactForce, −6.9e-5 °/orbit (the numerical floor) and period 489.2102 against the Kepler analytic 489.2102 — the closed-ellipse positive control. PROPOSAL K: K_k=6 gives −2.5277°/orbit (backward, period 490.70) and K_k=−6 gives +2.6230°/orbit (forward, period 487.72). Raising chiGate above the run-time chi=0.999976 returns BIT-IDENTICALLY the no-force value. THE MANEV FORM (alphaK=3) gives +5.2616°/orbit (forward, period 478.12), 2.2% above the first-order 6πμ/(pc²)=5.148° (higher orders at v/c≈0.048). THE LJ FORM gives +2.8346° (forward) at C8=0 and −4.2602° (backward) at C8/(C6 s_p)=2. Ledger: proposal K books compactWorkE=8.83 (the external work of the velocity dependence); Manev and LJ leave compactWorkE BIT-ZERO (conservative). Zero NaN, zero clamps.",
-      control:"One-tap A/B: side B flips proposal K's sign (K_k=−6) and the advance reverses from backward to forward. Switching model to \"manev\" or \"lj\" through physicsPatch puts all three candidates on the same ellipse. Raising chiGate to 0.99999999 makes the force bit-zero and the orbit returns to the pass-through one. timeScale=1 (≈360 steps/orbit), dispMag=3 (display only); use trails to watch the apsides turn."},
+      summary:"A PRINCIPLE SAMPLE THAT SHOWS ONLY ONE THING: WHICH WAY EACH OF THE THREE CANDIDATE FORCES TURNS THE APSIDES (W1). Two equal bodies (m=500, R=1) on an e=0.3 ellipse with 1PN AND DRAGGING SWITCHED OFF (geoPN=0, kFrame=0), so with no compactForce the orbit is a closed Kepler ellipse. Side A is proposal K (model:\"current\", kappa=6), whose repulsion — strongest at periastron — drives the apsides BACKWARD. The one-tap control and physicsPatch switch to the flipped sign, the Manev form, the LJ form and the below-gate case, giving five signs in one apparatus. NO CALIBRATION AND NO CLAIMS WINDOW.",
+      observe:"Measured over a six-periastron window at dt=0.004 (the engine itself, not the independent RK4): with no compactForce, −6.9e-5 °/orbit (the numerical floor) and period 489.2102 against the Kepler analytic 489.2102 — the closed-ellipse positive control. PROPOSAL K: kappa=6 gives −2.5277°/orbit (backward, period 490.70) and kappa=−6 gives +2.6230°/orbit (forward, period 487.72). Raising chiGate above the run-time chi=0.999976 returns BIT-IDENTICALLY the no-force value. THE MANEV FORM (alphaK=3) gives +5.2616°/orbit (forward, period 478.12), 2.2% above the first-order 6πμ/(pc²)=5.148° (higher orders at v/c≈0.048). THE LJ FORM gives +2.8346° (forward) at C8=0 and −4.2602° (backward) at C8/(C6 s_p)=2. Ledger: proposal K books compactWorkE=8.83 (the external work of the velocity dependence); Manev and LJ leave compactWorkE BIT-ZERO (conservative). Zero NaN, zero clamps.",
+      control:"One-tap A/B: side B flips proposal K's sign (kappa=−6) and the advance reverses from backward to forward. Switching model to \"manev\" or \"lj\" through physicsPatch puts all three candidates on the same ellipse. Raising chiGate to 0.99999999 makes the force bit-zero and the orbit returns to the pass-through one. timeScale=1 (≈360 steps/orbit), dispMag=3 (display only); use trails to watch the apsides turn."},
     parameterAudit:{
       observedInputs:["NONE — this sample transcribes no observation"],
-      fixedConventions:["SCALED TO THE PROJECT-WIDE c0=30 CONVENTION WITH v/c AND K_k*chi^2 HELD FIXED: cLight 100→30, speeds x0.3, G 6.674→0.60066 (x0.09); X_k = G/c² = 0.0006674 is unchanged",
+      fixedConventions:["SCALED TO THE PROJECT-WIDE c0=30 CONVENTION WITH v/c AND kappa*chi^2 HELD FIXED: cLight 100→30, speeds x0.3, G 6.674→0.60066 (x0.09); kappa_T = G/c² = 0.0006674 is unchanged",
         "G=0.60066, cLight=30, geoPN=0, kFrame=0, frameWeight:\"pull\", D0pull=1e-6 (so the run-time chi is ≈1 and the gate opens)",
         "two equal bodies m=500, radius=1, an e=0.3 ellipse with apoapsis separation 200"],
       fitted:["NOTHING"],
       derived:["a = 153.846, p = 140, periastron distance 107.692, relative apoapsis speed 1.4499344812783782, Kepler period 489.2102 (v/c≈0.048)",
-        "K_k=6 was chosen only to make the effect legible on screen, not to match anything"],
+        "kappa=6 was chosen only to make the effect legible on screen, not to match anything"],
       numerical:["softening ε=0.05","time multiplier timeScale=1, screen step stepDt=1.35892 (≈360 steps/orbit)","display magnification dispMag=3 (display only)",
         "measurement dt=0.004 (six periastra, three-point parabola detector)"]}},
   parameterAudit:{
     observedInputs:["**無し** — 本サンプルは観測を 1 つも転写していない"],
-    fixedConventions:["**c₀=30 一律規約に合わせ、v/c と K_kχ² を保ったまま縮尺**: cLight 100→30・速度 ×0.3・G 6.674→0.60066(×0.09)。X_k=G/c²=0.0006674 は不変",
+    fixedConventions:["**c₀=30 一律規約に合わせ、v/c と κχ² を保ったまま縮尺**: cLight 100→30・速度 ×0.3・G 6.674→0.60066(×0.09)。X_k=G/c²=0.0006674 は不変",
       "G=0.60066・cLight=30・geoPN=0・kFrame=0・frameWeight:\"pull\"・D0pull=1e-6(実行時 χ≈1 でゲートが開く)",
       "等質量 2 体 m=500・radius=1・遠点分離 200 の e=0.3 楕円"],
     fitted:["**無し**"],
     derived:["a=153.846・p=140・近点距離 107.692・遠点相対速度 1.4499344812783782・ケプラー周期 489.2102(v/c≈0.048)",
-      "K_k=6 は画面で見えるように選んだだけで、何かに合わせた値ではない"],
+      "κ=6 は画面で見えるように選んだだけで、何かに合わせた値ではない"],
     numerical:["ソフトニング ε=0.05","時間倍率 timeScale=1・画面の刻み stepDt=1.35892(1 公転≈360 步)","粒子表示倍率 dispMag=3(表示専用)",
       "測定 dt=0.004(6 近点・3 点放物線頂点の検出器)"]},
-  abBody:{ label:{ja:"K_k の符号反転(K_k=−6 — 前進へ反転)", en:"K_k sign flipped (K_k=−6 — the apsides run forward)"},
+  abBody:{ label:{ja:"κ の符号反転(κ=−6 — 前進へ反転)", en:"kappa sign flipped (kappa=−6 — the apsides run forward)"},
     physicsPatch:{compactForce:{model:"current", kappa:-6, chiGate:0.5, rc:0}} },
   activeParams:["G","cLight","geoPN"],
   camera:{scale:130}, world:{boundary:"none",size:0},
@@ -46055,16 +46040,16 @@ function bgcApply(S,cand){
 //     X_k = 本の値 physics.kappaT(エンジンが使う値 —— 物理対応の判定 physLockAutoOnOf を満たせば「= G_0/c_0²」・クランプした本・違う本はその旨)・
 //     Y_k = invSqKappa0(G_0, c_0) = 10G_0/(C_1c_0²)(引きずりの規則 rdRule:"kappaM" と同じ関数)。
 //   **表示だけ** —— params・状態・保存・署名に 1 bit も書かない。X_k の導出の経路(受理・読み込み・編集)は別の枝(本枝は触らない)—— ここは今の値を読むだけなので、導出の前後どちらでも正しい
-// 第362便a: 筆頭の行(実効レンズ係数 —— これまで κ_D と書いた量)を消して 2 行(X_k・Y_k) —— 戻り値から kappaD を外し、版を上げた(Xk・Yk・XkDerived・clamped・state・reason の値と計算は不変)
-const ST_DERIVED_VERSION="w362a-st-derived-2";
+const ST_DERIVED_VERSION="w326c-st-derived-1";
 function stDerivedOf(S){
   const p=(S && S.params) || {};
   const G=p.G, c=p.cLight, x=p.kappaT;
   const fin=(v)=> typeof v==="number" && isFinite(v);
-  if(!fin(G) || !fin(c) || !(c>0) || !(G>=0)) return {version:ST_DERIVED_VERSION, ok:false, Xk:fin(x)? x : null, Yk:null, XkDerived:null, clamped:false, state:"invalid"};
+  if(!fin(G) || !fin(c) || !(c>0) || !(G>=0)) return {version:ST_DERIVED_VERSION, ok:false, kappaD:null, Xk:fin(x)? x : null, Yk:null, XkDerived:null, clamped:false, state:"invalid"};
+  const kappaD=(2*G)/(c*c);
   const pc=physLockCalc(S), j=physLockAutoOnOf(S);
   const state=j.ok? "derived" : ((pc.clamped && x===pc.applied)? "clamped" : "book");
-  return {version:ST_DERIVED_VERSION, ok:true, Xk:fin(x)? x : null, Yk:invSqKappa0(G,c), XkDerived:pc.tgt, clamped:pc.clamped, state, reason:j.reason};
+  return {version:ST_DERIVED_VERSION, ok:true, kappaD, Xk:fin(x)? x : null, Yk:invSqKappa0(G,c), XkDerived:pc.tgt, clamped:pc.clamped, state, reason:j.reason};
 }
 // 表示の書式(0 は "0"・|v| < 1e-3 と ≥ 1e5 は指数 4 桁・他は有効 4 桁)
 function stDerivedFmt(v){
@@ -46073,8 +46058,7 @@ function stDerivedFmt(v){
   const a=Math.abs(v);
   return (a<1e-3 || a>=1e5)? v.toExponential(3) : String(Number(v.toPrecision(4)));
 }
-// 第362便a: 筆頭の行(実効レンズ係数 —— これまで κ_D と書いた量)を消して 2 行(X_k・Y_k)
-const ST_DERIVED_ROWS=[["Xk",null,"stdXkDesc","stdXkFrom"],["Yk","stdYkLabel","stdYkDesc","stdYkFrom"]];
+const ST_DERIVED_ROWS=[["kappaD","stdKdLabel","stdKdDesc","stdKdFrom"],["Xk",null,"stdXkDesc","stdXkFrom"],["Yk","stdYkLabel","stdYkDesc","stdYkFrom"]];
 function buildStDerivedRows(parent){
   const box=document.createElement("div"); box.id="stDerived"; box.className="stDerived";
   const hd=document.createElement("div"); hd.className="stdHead"; symDispSet(hd, T("stdHead")); box.appendChild(hd);
@@ -46117,7 +46101,6 @@ function stDerivedRowSync(){
     o.title=(typeof val==="number")? String(val) : "";
     symDispSet(f, fs);
     const s0=(scaleDispOn && typeof val==="number" && isFinite(val))? scaleConvStr("kappaT", val) : null;   // κ_D・X_k・Y_k は同じ次元 [L/M](m/kg)
-    // 第362便a: 筆頭の行(実効レンズ係数 —— これまで κ_D と書いた量)を消して 2 行(X_k・Y_k) —— 換算は残る 2 行に同じ式で付く
     const t0=s0||""; if(c.textContent!==t0) c.textContent=t0; c.style.display=s0? "" : "none";
   }
 }
@@ -46294,7 +46277,6 @@ function buildParamRows(){
   // 時空(物理対応ロックを筆頭に — 原仮定者指定の並び)
   // 第326便c(原仮定者の指示(第128報)「「パラメータ」の「時空」から、「物理対応ロック」を外す。計算済みの「κ_D」「Xₖ」「Yₖ」を表示する」・原仮定者の回答(2026-11-03 —— AN530)「ロックする」):
   //   筆頭の「物理対応ロック」の切替(#physLockCb)と状態のバッジ(#physLockBadge)と X_k のスライダーの行を外し、計算済みの 3 行(読むだけ —— buildStDerivedRows)を筆頭に置いた
-  //   第362便a: 筆頭の行(実効レンズ係数 —— これまで κ_D と書いた量)を消して 2 行(X_k・Y_k)
   //   (ロックのフラグ physLock と setPhysLock・updatePhysLockBadge の本文は不変 —— 要素が無ければ何もしない)
   {
     const g=mkCat(T("grpSpacetime"),T("grpSpacetimeDesc"));
@@ -48631,13 +48613,8 @@ function buildAstroFromRecords(input, opts){
   // 変種 g3k1 の本(三次元・初期状態は平面 z = v_z = 0)を、受理器と同じ自己診断(周期 ±1%・同じ targets・同じ近点の複製)に掛ける。
   // 通れば採用する。通らなければ(受理器の拒否・自己診断の外れ)今の形(変種 kf1 —— 観測安定則を含む前の版の道)のまま組み立て、
   // 新しい形が通らなかった理由を説明の文と注記に書く(黙って変えない・合わせ込みを足さない)。opts.form:"kf1" は前の版の道だけを走らせる(比べる道具と経路等価の検査)
-  // 第357便(統合の後の直し・枝 g 2 —— 原仮定者の報告(2026-11-26)「自転無しはgeoPN=1、自転有りはgeoPN=3が良い」): 形は自転の行の有無で選ぶ。
-  //   中心の天体と衛星の全部に自転の行(rotation_period か spin)が在れば g3k1(geoPN=3)。1 つでも欠ければ g1kf0(geoPN=1・kFrame=0 ——
-  //   観測入力のまま照合する基準の形。実天体の表の kf0・在位の geoPN=1 の実単位の本と同じ形)。どちらも通らなければ前の形 kf1。g3Why は「新しい形を採らなかった理由」(どちらの形でも)
-  const spinRowOf=(b)=>(b.q.rotation_period!==undefined || b.q.spin!==undefined);
-  const spinMissing=[rec.center].concat(rec.sats).filter(b=>!spinRowOf(b)).map(b=>b.name);
-  let g3Adopt=null, g1Adopt=null, g3Why=null;
-  if(o.form!=="kf1" && !spinMissing.length){
+  let g3Adopt=null, g3Why=null;
+  if(o.form!=="kf1"){
     const gp=pG3;
     for(const gb of gp.bodies){ gb.z=0; gb.vz=0; }
     const gIdealJa=rec.ideal.ja.map((s,k)=>k===0? "平面の初期状態(三次元の本・z = v_z = 0 —— 軌道傾斜と第三体の面外の摂動は置かない)" : s.replace(/2D 理想化/g,"平面の初期状態"));
@@ -48651,14 +48628,12 @@ function buildAstroFromRecords(input, opts){
       ? "Built deterministically from SOURCED OBSERVATION RECORDS (observation-transcription path). No number here was invented by an AI: every value is transcribed from the source table below, and the unit conversion, the scale exponents, the placement, the initial speeds and the physics declaration are all computed by the app's deterministic functions.\n"
         +"Units: "+M.unitEn+(relFam? " (the relativistic-binary family L−T=5, c₀=3×10³)" : "")+". Centre: "+rec.center.name+"; satellites: "+satNames+". Placement: "+gPlaceEn+".\n"
         +"Physics: built in the SAME RULE FORM AS THE IN-PLACE PLANET BOOKS - geoPN=3, kFrame=0, λ_PN=0; inertial drag relativeDrag {law \"inertial\", invSq {kernel \"k1\", rdRule \"kappaM\"}, pairs \"all\", history \"positions\", initMotion \"observed\"} (translation only); local gravity gLoc {law \"kappaC2\"} (n = 2); coord \"3d\" with a planar initial state. Every body's drag radius is set by the rule R_d = Y_k m (Y_k = 10G_0/(C_1c_0²)) - NO value is matched in this system (no q_exact, no shared correction D₀). camera.scale="+M.camScale+", timeScale="+M.timeScale+", dispMag="+M.dispMag+" (display only).\n"
-        +"Choice of form: every body has a rotation row (rotation_period) - built in the geoPN=3 form (geoPN=1 when a body has no rotation row).\n"
         +"Declared idealizations: "+gIdealEn.join("; ")+".\n"
         +"Self-check (a short "+OBS_DIAG_STEPS+"-step trial run on a duplicate state): each satellite's estimated period is compared against the transcribed observed period; the system is NOT adopted unless every one lands within ±1%. Nothing is fitted to make it land. The self-check looks at the periods only - it is not an observational 3-sigma, and this book is outside the calibration population.\n"
         +"SOURCE TABLE\n"+rows.join("\n")
       : "**出典つき観測レコード**から決定的に生成(観測採取経路)。ここに AI が作った数値は1つも無い — 各値は下の出典表からの転写で、単位換算・スケール指数・配置・初速・物理の宣言はすべてアプリの決定的関数が決めた。\n"
         +"単位規約: "+M.unitJa+(relFam? "(相対論的連星族 L−T=5・c₀=3×10³)" : "")+"。中心: "+rec.center.name+"、衛星: "+satNames+"。配置は"+gPlaceJa+"。\n"
         +"物理: **在位の惑星の本と同じ規則の形**で組み立てた —— geoPN=3・kFrame=0・λ_PN=0・慣性引きずり relativeDrag {law \"inertial\", invSq {kernel \"k1\", rdRule \"kappaM\"}, pairs \"all\", history \"positions\", initMotion \"observed\"}(並進だけ)・局所重力 gLoc {law \"kappaC2\"}(n = 2)・coord \"3d\"(初期状態は平面)。全天体の引きずりの半径は規則 R_d = Y_k m(Y_k = 10G_0/(C_1c_0²))で、**この系で合わせた値は無い**(q_exact も共有補正 D₀ も使わない)。camera.scale="+M.camScale+"、timeScale="+M.timeScale+"、dispMag="+M.dispMag+"(表示専用)。\n"
-        +"形の選び方: 全部の天体に自転の行(rotation_period)が在る —— geoPN=3 の形で組み立てた(自転の行が無い天体が在れば geoPN=1 の形)。\n"
         +"宣言する理想化: "+gIdealJa.join("・")+"。\n"
         +"自己診断(複製状態で "+OBS_DIAG_STEPS+" 步の試走): 各衛星の推定周期を転写した観測周期と照合し、**全衛星が ±1% に入らなければ採用しない**。合わせ込みのフィットは一切しない。自己診断が見るのは周期だけで、観測の 3σ ではない(この本は較正母集団の外)。\n"
         +"出典表\n"+rows.join("\n"));
@@ -48711,79 +48686,10 @@ function buildAstroFromRecords(input, opts){
         : "\n新しい形は採用しなかった: 在位の惑星の本と同じ規則の形(geoPN=3・kFrame=0・R_d = Y_k m・三次元)を先に試し、採用しなかった —— "+g3Why+"。そのため、この系は前の形(kFrame=1・q の規約 —— 下の文)で組み立てた。新しい形の二次元の版は無い(G_loc は三次元の本だけ)。");
       v.notes.push(en? "new form (geoPN=3) not adopted — "+g3Why : "新しい形(geoPN=3)は採用しなかった —— "+g3Why);
     }
-  } else if(o.form!=="kf1"){
-    // 自転の行が無い天体が在る → 変種 g1kf0(二次元・geoPN=1・kFrame=0・λ_PN=1)。physics は obsMakeSys が返した系に、ここで足す
-    //   (obsMakeSys の本文は変えない —— 値は kf1 の本の physics から写す: G・刻み・表示・時間・相対論的連星族の c₀ と X_k と coupleSink)
-    const k1=p.physics;
-    const ph1={G:k1.G, D0:0.1, kFrame:0, q:3, geoPN:1, lambdaPN:1, softening:0.05, timeScale:k1.timeScale, stepDt:k1.stepDt, dispMag:k1.dispMag, frameWeight:"share"};
-    if(relFam){ ph1.cLight=k1.cLight; ph1.kappaT=k1.kappaT; if(k1.coupleSink) ph1.coupleSink=k1.coupleSink; }
-    built.sys.variants.g1kf0={ src:"observation-records",
-      name:{ja:"観測入力のまま照合する基準の形(geoPN=1・kFrame=0 —— 合わせる値なし)", en:"the reference form checked against the observed inputs as they are (geoPN=1, kFrame=0 - no matched value)"},
-      physics:astroPh(ph1) };
-    const hp=buildAstroPreset({system:"__observation__", variant:"g1kf0"}, built.sys);
-    const hPlaceEn=(apoAdopt? "APHELION alignment (the stellar two-body convention; the self-check probes the PERIHELION phase)" : "perihelion alignment")
-      +" with the real tangential Kepler speed, phases "+sys.phaseStep+"° apart"+(twoBody? " (two-body barycentric, both bodies free)" : " (the central body pinned)");
-    const hPlaceJa=(apoAdopt? "**遠点整列**(恒星二体の規約。自己診断は**近点位相の複製**で行う)" : "近点整列")
-      +"・初速は実ケプラー接線速度・位相は "+sys.phaseStep+"° 刻み"+(twoBody? "(二体は重心系・両方 free)" : "(中心の天体は pinned)");
-    const hMiss=spinMissing.join(en? ", " : "・");
-    hp.description=userDesc+(en
-      ? "Built deterministically from SOURCED OBSERVATION RECORDS (observation-transcription path). No number here was invented by an AI: every value is transcribed from the source table below, and the unit conversion, the scale exponents, the placement, the initial speeds and the physics declaration are all computed by the app's deterministic functions.\n"
-        +"Units: "+M.unitEn+(relFam? " (the relativistic-binary family L−T=5, c₀=3×10³)" : "")+". Centre: "+rec.center.name+"; satellites: "+satNames+". Placement: "+hPlaceEn+".\n"
-        +"Physics: built in THE REFERENCE FORM CHECKED AGAINST THE OBSERVED INPUTS AS THEY ARE (the same form as the real-body table's kf0 and the in-place geoPN=1 real-unit books) - geoPN=1, kFrame=0, λ_PN=1 (the 1PN term), two-dimensional. No drag (kFrame=0). NO value is matched in this system (no q_exact, no shared correction D₀; q=3, D0=0.1 and frameWeight \"share\" are the in-place books' values and do not act at kFrame 0). camera.scale="+M.camScale+", timeScale="+M.timeScale+", dispMag="+M.dispMag+" (display only).\n"
-        +"Choice of form: bodies without a rotation row: "+hMiss+" - built in the geoPN=1 form (the geoPN=3 form when every body has a rotation row). The rotation values that are present are transcribed.\n"
-        +"Declared idealizations: "+rec.ideal.en.join("; ")+".\n"
-        +"Self-check (a short "+OBS_DIAG_STEPS+"-step trial run on a duplicate state): each satellite's estimated period is compared against the transcribed observed period; the system is NOT adopted unless every one lands within ±1%. Nothing is fitted to make it land. The self-check looks at the periods only - it is not an observational 3-sigma.\n"
-        +"SOURCE TABLE\n"+rows.join("\n")
-      : "**出典つき観測レコード**から決定的に生成(観測採取経路)。ここに AI が作った数値は1つも無い — 各値は下の出典表からの転写で、単位換算・スケール指数・配置・初速・物理の宣言はすべてアプリの決定的関数が決めた。\n"
-        +"単位規約: "+M.unitJa+(relFam? "(相対論的連星族 L−T=5・c₀=3×10³)" : "")+"。中心: "+rec.center.name+"、衛星: "+satNames+"。配置は"+hPlaceJa+"。\n"
-        +"物理: **観測入力のまま照合する基準の形**(実天体の表の変種 kf0・在位の geoPN=1 の実単位の本と同じ形)で組み立てた —— geoPN=1・kFrame=0・λ_PN=1(1PN の項)・二次元。引きずりは使わない(kFrame=0)。**この系で合わせた値は無い**(q_exact も共有補正 D₀ も使わない —— q=3・D0=0.1・frameWeight \"share\" は在位の本と同じ値で、kFrame 0 では走行に効かない)。camera.scale="+M.camScale+"、timeScale="+M.timeScale+"、dispMag="+M.dispMag+"(表示専用)。\n"
-        +"形の選び方: 自転の行が無い天体: "+hMiss+" —— geoPN=1 の形で組み立てた(全部の天体に自転の行が在れば geoPN=3 の形)。在る自転の値は転写した。\n"
-        +"宣言する理想化: "+rec.ideal.ja.join("・")+"。\n"
-        +"自己診断(複製状態で "+OBS_DIAG_STEPS+" 步の試走): 各衛星の推定周期を転写した観測周期と照合し、**全衛星が ±1% に入らなければ採用しない**。合わせ込みのフィットは一切しない。自己診断が見るのは周期だけで、観測の 3σ ではない。\n"
-        +"出典表\n"+rows.join("\n"));
-    if(typeof o.name==="string" && o.name.trim()) hp.name=o.name.trim().slice(0,30);
-    hp.fidelity="real";
-    hp.sampleClass="calibration";
-    hp.notClaim=["solar_cal"];
-    hp.abBody={ label:{ja:"1PN の項を切る(λ_PN=0 —— ニュートンの重力だけの基線)", en:"1PN term off (λ_PN=0 - the Newtonian-gravity baseline)"}, physicsPatch:{lambdaPN:0} };
-    const hFix=en
-      ? ["scale exponents: "+M.unitEn+(relFam? " (the L−T=5 relativistic-binary family)" : ""), "geoPN=1, kFrame=0, λ_PN=1 (the reference form: observed inputs as they are)",
-        "q=3, D0=0.1, frameWeight share: in-place book values (no effect at kFrame 0)",
-        "kRep=muF=γN=S_k=0 / pnα=1.5 / stateCarry:\"double\"", "speed calibration f=1.000 (the real Kepler speed itself — no multiplier)",
-        "initial phases "+sys.phaseStep+"° apart (resonance angles are NOT set as initial conditions)", "no rotation row: "+hMiss.slice(0,60)]
-        .concat(apoAdopt? ["stellar two-body adopted at APHELION; the self-check probes the perihelion phase (maximum sensitivity)"] : [])
-        .concat(rec.ideal.en.map(s=>s.slice(0,80)))
-      : ["スケール指数 "+M.unitJa+(relFam? "(L−T=5 相対論的連星族)" : ""), "geoPN=1・kFrame=0・λ_PN=1(観測入力のまま照合する基準の形)",
-        "q=3・D0=0.1・frameWeight share は在位の本の値(kFrame 0 では走行に効かない)",
-        "kRep=muF=γN=S_k=0 / pnα=1.5 / stateCarry:\"double\"", "初速較正 f=1.000(実ケプラー速度そのもの — 掛け算なし)",
-        "初期位相は "+sys.phaseStep+"° 刻みの理想化配置(共鳴角は初期条件に入れない)", "自転の行が無い天体: "+hMiss.slice(0,60)]
-        .concat(apoAdopt? ["恒星二体は**遠点整列**で採用。自己診断は近点位相の複製(感度最大)で実施"] : [])
-        .concat(rec.ideal.ja.map(s=>s.slice(0,80)));
-    const pa1=p.parameterAudit;
-    hp.parameterAudit={ observedInputs:pa1.observedInputs.slice(), fixedConventions:hFix, fitted:[],   // 合わせた値 0 件
-      derived:en
-        ? [relFam? "X_k=G/c₀²=7.4258×10⁻⁷" : "X_k=G/c₀²=7.4258×10⁻⁹", "camera.scale="+M.camScale+", timeScale="+M.timeScale+", dispMag="+M.dispMag+" (derived from the stated rules)"]
-        : [relFam? "X_k=G/c₀²=7.4258×10⁻⁷" : "X_k=G/c₀²=7.4258×10⁻⁹", "camera.scale="+M.camScale+"・timeScale="+M.timeScale+"・dispMag="+M.dispMag+"(規約から決定的に算出)"],
-      numerical:pa1.numerical.slice() };
-    const vh=validatePreset(hp, XK_INTAKE_OPTS);
-    if(!vh.ok) g3Why=(en? "the receiver rejected the geoPN=1 form: " : "受理器が geoPN=1 の形を断った: ")+vh.errors.slice(0,2).join(" / ");
-    else {
-      const dh=diagProbe(hp);
-      if(dh.ok) g1Adopt={preset:hp, diag:dh};
-      else g3Why=(en? "the self-check did not pass the geoPN=1 form: " : "geoPN=1 の形が自己診断を通らなかった: ")+dh.errors.slice(0,2).join(" / ");
-    }
-    if(g3Why){
-      p.description+=(en
-        ? "\nNEW FORM NOT ADOPTED: the reference form (geoPN=1, kFrame=0) was tried first (bodies without a rotation row: "+hMiss+") and not adopted - "+g3Why+". This system is therefore built in the earlier form (kFrame=1, the q convention, below)."
-        : "\n新しい形は採用しなかった: 観測入力のまま照合する基準の形(geoPN=1・kFrame=0)を先に試し(自転の行が無い天体: "+hMiss+")、採用しなかった —— "+g3Why+"。そのため、この系は前の形(kFrame=1・q の規約 —— 下の文)で組み立てた。");
-      v.notes.push(en? "new form (geoPN=1) not adopted — "+g3Why : "新しい形(geoPN=1)は採用しなかった —— "+g3Why);
-    }
   }
-  M.form=g3Adopt? "g3k1" : g1Adopt? "g1kf0" : "kf1";
+  M.form=g3Adopt? "g3k1" : "kf1";
   M.g3Why=g3Why;
-  M.spinMissing=spinMissing;
-  const newAdopt=g3Adopt||g1Adopt;
-  let pAdopt=newAdopt? newAdopt.preset : p, diag=newAdopt? newAdopt.diag : diagProbe(p), stabilized=null;
+  let pAdopt=g3Adopt? g3Adopt.preset : p, diag=g3Adopt? g3Adopt.diag : diagProbe(p), stabilized=null;
   if(!diag.ok){
     // 第199便: 観測安定則(2026-08-25 裁定 —「観測値再現版は、観測値で安定する計算式を採用する。
     // 観測値自体が計算式で算出されている為」)。差し戻しが**永年不安定クラスのみ**(初期状態は
@@ -49020,7 +48926,7 @@ function buildRecordsClause(lang){
 **In either output, never fill a number from memory.** Every OUTPUT A row needs the source "url" you actually opened and the "retrieved" date; omit any row you cannot source (omitting is always correct, guessing never is). OUTPUT B numbers follow the style of "# EXAMPLE" and claim no real-body accuracy. Return exactly ONE JSON — no prose, no code fences, no alternative candidates, never a sentence pointing at some other sample instead of JSON.
 
 # OUTPUT A: an array of ObservationRecords
-One object per measured quantity. Unit conversion, scale exponents, placement, initial speeds and the physics declaration are computed by the app's deterministic functions — you never touch them (every body has a rotation row -> geoPN=3, the same rule form as the in-place planet books; a body without a rotation row -> geoPN=1, the reference form checked against the observed inputs as they are; no matched value either way).
+One object per measured quantity. Unit conversion, scale exponents, placement, initial speeds and the physics declaration (the same rule form as the in-place planet books: geoPN=3, the drag radius by the rule R_d = Y_k m, no matched value) are computed by the app's deterministic functions — you never touch them.
 {"body":"<name>","quantity":"<one of below>","value":<number>,"unit":"<SI unit>","source":"<publication or archive>","url":"<the page you actually read>","retrieved":"YYYY-MM-DD","note":"<optional>"}
 quantity [unit]: ${q}
 - The central body (the one WITHOUT semi_major_axis) must be exactly one and the heaviest; it needs mass and radius.
@@ -49093,7 +48999,7 @@ ${scaleTierTable(true)}
 **どちらの出力でも、数値を記憶で埋めてはいけません。** 出力Aは行ごとに、実際に開いた出典の url と取得日 retrieved が必須です — 出典を持てない行は書かずに省略してください(省略は常に正解・推測は常に不正解)。出力Bの数値は「# 例」の流儀(桁・キー構成)に合わせて構成し、実在天体の精度は主張しないでください。出力は JSON を1つだけ(説明文・コードフェンス・複数案を付けない。JSON の代わりに「別のサンプルを使ってください」等の案内文を返さない)。
 
 # 出力A: 観測レコード(ObservationRecord)配列
-観測量1つにつき1オブジェクトの JSON 配列。単位換算・スケール指数・配置・初速・物理の宣言は**アプリの決定的関数**が決めます(あなたは触りません —— 全部の天体に自転の行が在れば geoPN=3〔在位の惑星の本と同じ規則の形〕・自転の行が無い天体が在れば geoPN=1〔観測入力のまま照合する基準の形〕。どちらも合わせる値なし)。
+観測量1つにつき1オブジェクトの JSON 配列。単位換算・スケール指数・配置・初速・物理の宣言(在位の惑星の本と同じ規則の形 —— geoPN=3・引きずりの半径は規則 R_d = Y_k m・合わせる値なし)は**アプリの決定的関数**が決めます(あなたは触りません)。
 {"body":"<天体名>","quantity":"<下記のいずれか>","value":<数値>,"unit":"<SI単位>","source":"<出典(刊行物・アーカイブ)>","url":"<実際に読んだページ>","retrieved":"YYYY-MM-DD","note":"<任意>"}
 quantity [単位]: ${q}
 - 中心天体(semi_major_axis を**持たない**天体)はちょうど1つ・かつ最重量。中心には mass と radius が必須。
@@ -49714,8 +49620,6 @@ function obsShowDiag(res){
     [T("obsScaleRow")(LANG==="en"? res.meta.unitEn : res.meta.unitJa, res.meta.camScale, res.meta.dispMag, res.meta.timeScale),
      (res.meta.form==="g3k1")   // 第357便g: 新しい形には合わせる値が無い(q_exact・D₀ を使わない)
        ? (LANG==="en"? "geoPN=3, kFrame=0, R_d = Y_k m (rule - no matched value)" : "geoPN=3・kFrame=0・R_d = Y_k m(規則 —— 合わせる値なし)")
-       : (res.meta.form==="g1kf0")   // 第357便(統合の後の直し・枝 g 2): 自転の行が無い天体が在る系
-       ? (LANG==="en"? "geoPN=1, kFrame=0 (the reference form: observed inputs as they are - no matched value)" : "geoPN=1・kFrame=0(観測入力のまま照合する基準の形 —— 合わせる値なし)")
        : "q_exact="+res.meta.q+" (a_ref="+res.meta.aRef+")"]);
 }
 // 整形・安定化パスの結果表示(変更点は**必ず全部**出す — 黙って書き換えないことの担保)
@@ -49735,20 +49639,12 @@ function stabShowReport(r, mode){
 }
 function aiKeplerOn(){ const c=$("#aiKeplerFix"); return !c || c.checked; }
 function aiPasteOpts(){ return {kepler:aiKeplerOn()}; }
-// 統合の後の直し: 検証・取り込みの後に、状態の行と報告の先頭の段(出来た本の行・拒否の段)を見える所へ運ぶ
-//   (block:"nearest" —— すでに見えていれば動かない。scrollIntoView が無い所では何もしない)
-function aiResultReveal(){
-  const tg=document.querySelector("#aiPasteReport > *") || document.getElementById("aiStatus");
-  if(tg && typeof tg.scrollIntoView==="function"){ try{ tg.scrollIntoView({block:"nearest"}); }catch(e){ /* */ } }
-}
 // 貼り付け内容を取り込む(save=false なら検証のみ — 保存しない)
 function aiPasteRun(save){
   obsReportClear();
   aiResultMsgSet("");   // 第357便c: 前の結果の文を消す(押せないへ)
   const el=$("#aiPasteArea");
   const r=aiIntakeText(el? el.value : "", aiPasteOpts());
-  // 第357便h(R528)・統合の後の直し: 出来た本の geoPN と実単位かの 1 行を、報告の先頭に(状態の行のすぐ下 —— 観測レコードの出典表より前。検証のみ・取り込むの両方)
-  if(r.ok && r.preset) obsReportBlock(aiBuiltLineOf(r), []);
   if(r.corrected && r.fixes && r.fixes.length) obsReportBlock(T("pasteCorrected")(r.fixes.join("・")), []);
   if(r.kind==="records") obsShowTable(r.table, r.notes);
   if(r.kind==="preset") stabShowReport(r, !r.ok? "rejected" : (save? "saved" : "check"));
@@ -49757,20 +49653,19 @@ function aiPasteRun(save){
     obsShowDiag(r);
     setAiStatus((r.errors&&r.errors[0])? String(r.errors[0]).slice(0,160) : T("obsBuildNg"),"err");
     if(r.kind!=="empty") aiResultMsgSet(aiResultMsgOf(r, save));   // 空の貼り付けは伝える結果が無い
-    aiResultReveal();
     return null;
   }
   if(r.kind==="records"){
     obsShowDiag(r);
     setAiStatus(T("pasteKindRecords")((r.meta? 1+r.diag.rows.length : 0), r.table? r.table.length : 0),"ok");
   } else setAiStatus(T("pasteKindPreset"),"ok");
-  if(!save){ setAiStatus(T("pasteCheckOk"),"ok"); aiResultMsgSet(aiResultMsgOf(r, false)); aiResultReveal(); return r; }
+  obsReportBlock(aiBuiltLineOf(r), []);   // 第357便h(R528): 出来た本の geoPN と実単位かの 1 行(検証のみ・取り込むの両方)
+  if(!save){ setAiStatus(T("pasteCheckOk"),"ok"); aiResultMsgSet(aiResultMsgOf(r, false)); return r; }
   aiResultMsgSet(aiResultMsgOf(r, true));   // 名は取り込む前の字(aiAdoptPreset は id だけを付ける)
   aiAdoptPreset(r.preset);
   setAiStatus(T("pasteSavedOk")(r.preset.name)
     +((r.warnings&&r.warnings.length)? T("autofix")(r.warnings.join("、")) : "")
     +xkLockStatusOf(r),"ok");   // 第327便d(AN544): クランプの ⚠ を状態の行にも
-  aiResultReveal();
   return r;
 }
 // 生成物の採用(AI生成・貼付の共通経路)— 保存 → 一覧再構築 → 読み込み
@@ -49799,13 +49694,7 @@ function aiBuiltLineOf(r){
   if(!r || !r.ok || !r.preset) return "";
   const gp=(r.preset.physics && r.preset.physics.geoPN!==undefined)? r.preset.physics.geoPN : "?";
   const kd=(r.kind==="records")? "records" : ((r.preset.fidelity==="real" || r.preset.scaleExp)? "real" : "preset");
-  // 統合の後の直し・枝 g 2: 観測レコードの道だけ、形を選んだ理由の句を足す(値は読むだけ —— 判定・取り込む値は変えない)
-  let line=T("aiResBuilt")(String(gp), kd);
-  if(r.kind==="records" && r.meta && r.meta.form){
-    const nm=(r.meta.spinMissing||[]).join(LANG==="en"? ", " : "・");
-    line+=T("aiResBuiltWhy")(r.meta.form, nm.length>60? nm.slice(0,60)+"…" : nm, String(r.meta.g3Why||"").slice(0,80));
-  }
-  return line;
+  return T("aiResBuilt")(String(gp), kd);
 }
 function aiResultMsgOf(r, save){
   if(!r) return "";
@@ -49824,10 +49713,6 @@ function aiResultMsgOf(r, save){
   return rows.join("\n");
 }
 $("#btnChatCopy").addEventListener("click",()=>copyJSON(T("aiChatPrompt")));
-// 統合の後の直し: 「ページを読めない」の短い段(#aiChatUnread)の字は、言語の印(html の lang —— applyLang が書く)の変化で替える
-//   (applyLang の本文に足さない —— 領域の閉包を動かさないため。観察の口が無い所〔vm の検査〕では html の ja の字のまま)
-function aiChatUnreadSync(){ const ue=document.getElementById("aiChatUnread"); if(ue) ue.textContent=T("aiChatUnread"); }
-if(typeof MutationObserver==="function"){ try{ new MutationObserver(aiChatUnreadSync).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]}); }catch(e){ /* */ } }
 $("#btnResultCopy").addEventListener("click",(ev)=>{ const rb=ev.currentTarget; if(AI_RESULT_MSG.text && !(rb && rb.disabled)) copyJSON(AI_RESULT_MSG.text); });
 // 第103便(原仮定者指示): テキスト入力はフォーカスで全選択 — 貼り付け上書き・全文コピーの
 // 手数を減らす(インポート欄・AI要望欄・保存名など)。iOS Safari 対策で選択は次tickに行う
@@ -67179,7 +67064,6 @@ window.HP = { sim, loadPreset, allPresets, validatePreset, SYSTEM_PROMPT, extrac
   XK_INTAKE_OPTS, xkLockAcceptFromOf, xkLockRunFromOf, xkLockRunOf:()=>Object.assign({},xkLockRun), xkLockClampOf, xkLockIntakeNoteOf, xkLockStatusOf, stabShowReport,   // 第327便d(AN544・AN545): 出どころ・クランプの告知(QA の口)
   // ==== 第327便d の塊(ここまで)====
   UI_TEXT_CLEAN_VERSION, symDisp, symDispSegs, symDispText, paramLabel,   // 第316便a(AN422 ①・AN426): 下付きの表示の純関数・ラベルを引く関数(QA が表で照合する)
-  SYM_LITERAL_VERSION,   // 第364便a(R554): 綴りのまま見せる印 `\_` の世代の印
   stepBudget,  // v1.27: ステップ会計の純関数(P0-1 修正。QA time.step-accounting 用)
   // 第171便: 操作レスポンスの分離(QA ui.input-responsive 用の機械検査口)。
   // camPreview/captureCamSnapshot は「即時反映パス」の本体そのものを公開する(重複実装しない)
@@ -67203,7 +67087,6 @@ window.HP = { sim, loadPreset, allPresets, validatePreset, SYSTEM_PROMPT, extrac
   selEditVisOf, coord3dSpinAxisEdit, coreAxisEdit, dragCoreEdit, coordSwitchPlanOf, coordSwitchTo, coordSwitchState:coordSwitchStateOf, coord2dZNonzeroOf,
   // ==== 第326便c の塊(ここから)====
   ST_DERIVED_VERSION, stDerivedOf, stDerivedFmt,   // 第326便c(第128報・R292): 「時空」の群の計算済みの 3 行(κ_D・X_k・Y_k —— 表示だけ)の値と書式(QA が読む)
-  // 第362便a: 筆頭の行(実効レンズ係数 —— これまで κ_D と書いた量)を消して 2 行(X_k・Y_k)
   PROC_TAG_VERSION, PROC_TAGS, procsOf,   // 第326便c(原仮定者の指示(2026-11-04)): 固有の処理の規則表と本ごとの鍵(サンプルの選択のチップと「その他」の 6 段目)
   // ==== 第326便c の塊(ここまで)====
   familyFoldMin:()=>familyFoldMinNow,
