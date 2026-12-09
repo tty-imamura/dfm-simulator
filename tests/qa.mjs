@@ -92235,6 +92235,10 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       { const w357 = ['twoBodyOnly3d', 'twoBodyGyro3d'], keep = new Set(want320.concat(w357));   // 第368便a(R566): 🔄 も 👥 の写し(K1 の規則の宣言で生まれた本 —— 同じ作法)
         if ((hit || []).some((id) => w357.includes(id))) want320.splice(0, want320.length, ...(hit || []).filter((id) => keep.has(id))); }
       // ==== 第357便(統合の後の直し・3)の塊(ここまで)====
+      // ==== 第368便b の塊(ここから)====
+      // 第368便b(R567): 📒 internalHeatBudget3d も K1 の規則の宣言で生まれた本(🗺️ の宣言の写し —— 移行の前の写しが無い)—— 第324便b・第357便e と同じく、在れば期待の集合に足す(内蔵の並び)
+      { const w368 = ['internalHeatBudget3d'], keep = new Set(want320.concat(w368)); if ((hit || []).some((id) => w368.includes(id))) want320.splice(0, want320.length, ...(hit || []).filter((id) => keep.has(id))); }
+      // ==== 第368便b の塊(ここまで)====
       if (hit && (JSON.stringify(hit) !== JSON.stringify(want320) || hit.indexOf('solarSystem16Inertial3d') < 0)) bad.push('⑤ 条件 isRuleBookNoCopy に当たる本が 🗺️(と第322便b の 4 本)だけでない: ' + hit.join(','));
       cases.push(`⑤ AN477: invsq-309a・invsq-310a の名指しの除外を宣言の条件 isRuleBookNoCopy(K1 の規則の宣言 relativeDrag.invSq.rdRule の本のうち移行の前の写しが無い本 —— 今の html で ${hit ? hit.length : '?'} 本 = 🗺️)へ —— 外した本は ruleBooks に数える・既存の欄と値は不変`); }
     // ⑥ 文書
@@ -141695,6 +141699,130 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第367便f の塊(ここまで)====
+// ==== 第368便b の塊(ここから —— behavior.heatBudget368b・behavior.solar16Table368b・docs.heatBudget368b の 3 ブロック。root は SKIP)====
+// ---- 第368便b(原仮定者の文(2026-12-07)「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。
+// ----   内部熱は未解決なので、エネルギーの収支が合えば良い」・2026-12-07 のお答え・統括の検証項目 R567): **内部熱の収支の本 📒 internalHeatBudget3d と、太陽系 16 体の照合の表の器**
+// ----   (新設 —— 本 1 本・器 tests/exp-w368b-heatbudget.mjs・tests/exp-w368b-solar16table.mjs・lib tests/lib-w368b-heatbudget.mjs・正本 tests/out/heatbudget-w368b.json・tests/out/solar16table-w368b.json)。
+// ----   behavior.heatBudget368b(正本と html の字を読む —— 器は走らせない): ① 版 ② 正本の門 ①〜⑫ と builtin が全部 真・ok ③ QA の中で別に書いた式(表の比 = 熱 ÷ 地球・閉じの最大・
+// ----     金星の比・λ の出どころ)④ html の本の字が lib の定数から作った字(札・原文の 2 文・背景の見出し・お答えの 3 文・λ)⑤ 変異 4(門の偽・表の数・札の字・λ)で落ちる。
+// ----   behavior.solar16Table368b: 正本の門・行 15・周期が有限・逆の自転の 3 つ・観測の周期は惑星 7 つだけ(〈合う〉の列が無い)。
+// ----   docs.heatBudget368b: PHYSICS〔第368便b〕(「## 7.」の前・札の 1 行と〈捻れ〉の検証の経過の段落が lib の字のまま・原文の 2 文・お答え)・AI_SPEC §459・構成案の表 4e の隣・
+// ----     post-merge の塊・書かない語(鉤括弧と山括弧の中は除く)と禁句。
+{
+  await (async () => {   // 第310便c(heap)
+  const rd368b = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  const wLib = path.join(ROOT, 'tests', 'lib-w368b-heatbudget.mjs'), wHarn = path.join(ROOT, 'tests', 'exp-w368b-heatbudget.mjs'), wHarn2 = path.join(ROOT, 'tests', 'exp-w368b-solar16table.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wLib) && fs.existsSync(wHarn) && fs.existsSync(wHarn2))) {
+    console.log('SKIP behavior.heatBudget368b / behavior.solar16Table368b / docs.heatBudget368b(第368便b の内部熱の収支の本の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  let L = null, X = null, X2 = null, err0 = null;
+  try { L = await import('file://' + wLib); X = await import('file://' + wHarn); X2 = await import('file://' + wHarn2); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  let J = null, J2 = null;
+  try { J = JSON.parse(rd368b('tests/out/heatbudget-w368b.json')); } catch (e) { J = null; }
+  try { J2 = JSON.parse(rd368b('tests/out/solar16table-w368b.json')); } catch (e) { J2 = null; }
+  const H = rd368b(TARGET);
+  // ───── behavior.heatBudget368b ─────
+  const check = (J, H) => {
+    const bad = [];
+    const near = (a, b, t) => (a === b) || Math.abs(a - b) <= t * Math.max(Math.abs(a), Math.abs(b));
+    if (!(J.version === X.HARNESS_VERSION && /^w368b-heatbudget-\d+$/.test(X.HARNESS_VERSION) && J.libVersion === L.LIB_VERSION && /^w368b-heatbudget-lib-\d+$/.test(L.LIB_VERSION))) bad.push('① 版(器・lib)');
+    const G = J.gates || {}, GK = ['g01_close', 'g02_bitSame', 'g03_zero', 'g04_tau', 'g05_flip', 'g06_finite', 'g07_accept', 'g08_venusRatio', 'g09_oneBody', 'g10_axisCost', 'g11_bgLabel', 'g12_status', 'builtin'];
+    for (const k of GK) if (G[k] !== true) bad.push('② 正本の門 ' + k + ' が真でない');
+    if (J.ok !== true) bad.push('② 正本の ok が真でない');
+    for (const k of ['main', 'ext', 'dir']) {
+      const R = J.runs[k], T = J.tables[k], E = R.bodies[L.EARTH];
+      T.rows.forEach((r) => { const b = R.bodies.find((q) => q.name === r.name);
+        if (!(b && r.heat === b.heat && near(r.overEarth, b.heat / E.heat, 1e-15) && near(r.axisCostOverEarth, b.axisCost / E.axisCost, 1e-15))) bad.push('③ 表の比(' + k + '・' + r.name + ')'); });
+      const cm = Math.max(R.balance.closeRel, ...[1, 2, 3, 4].map((i) => R.bodies[i].resNoTide));
+      if (!(cm <= L.GATE_TOL.close && cm <= J.nums.closeMax)) bad.push('③ 閉じ(' + k + ')' + cm);
+    }
+    if (!(Math.abs(J.nums.venusRatio - 1) <= L.GATE_TOL.venusRatio && J.nums.lamDeclared === L.LAMBDA_BAL && near(J.nums.lamFromExt, L.LAMBDA_BAL, 1e-9))) bad.push('③ 金星の比と λ の出どころ');
+    const i0 = H.indexOf('{ id:"internalHeatBudget3d"'), i1 = H.indexOf('overlays:', i0), blk = i0 >= 0 && i1 > i0 ? H.slice(i0, i1) : '';
+    const T0 = L.textsOf(), S = L.HEAT_STATUS368B, B = L.BG_LABEL368B;
+    const need = ['札〈' + T0.label + '〉', '「' + S.src1 + '」(' + S.date + ')', '「' + S.src2 + '」(' + S.date + ')', T0.bgHead, B.ctrlA, B.ctrlB, L.ANSWER_1207, String(L.LAMBDA_BAL), 'emoji:"📒"', S.en];
+    for (const w of need) if (blk.indexOf(w) < 0) bad.push('④ html の本に lib の字が無い: ' + w.slice(0, 30));
+    if (/gyro:/.test(blk)) bad.push('④ 本に gyro の宣言');
+    return bad;
+  };
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/heatbudget-w368b.json が読めない');
+    else {
+      try {
+        bad.push(...check(J, H));
+        cases.push(`① 器 ${X.HARNESS_VERSION}・lib ${L.LIB_VERSION} / ② 門 13(${Object.entries(J.gates).filter(([, v]) => v !== true).map(([k]) => k).join('・') || '全部 真'}) / ③ 表の比 3 列・閉じ ${J.nums.closeMax.toExponential(2)}・金星 ${J.nums.venusRatio} / ④ html の本の字`);
+        const cl = (x) => JSON.parse(JSON.stringify(x));
+        const MUT = [
+          ['門の偽', (j) => { j.gates.g08_venusRatio = false; }, /^② 正本の門 g08/],
+          ['表の数', (j) => { j.tables.main.rows[0].overEarth *= 1.001; }, /^③ 表の比\(main/],
+          ['λ', (j) => { j.nums.lamDeclared = 4.5e-12; }, /^③ 金星の比/],
+        ];
+        const sc = [];
+        for (const [nm, f, re] of MUT) { const j = cl(J); f(j); const hit = check(j, H).some((b) => re.test(b)); if (!hit) bad.push('⑤ 変異「' + nm + '」で落ちない'); sc.push(nm + (hit ? ' → 落ちる' : ' → 落ちない')); }
+        { const h2 = H.split('札〈' + L.textsOf().label + '〉').join('札〈仮〉'); const hit = h2 !== H && check(J, h2).some((b) => /^④/.test(b)); if (!hit) bad.push('⑤ 変異「札の字」で落ちない'); sc.push('札の字' + (hit ? ' → 落ちる' : ' → 落ちない')); }
+        cases.push('⑤ 変異 ' + sc.join(' / '));
+      } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.heatBudget368b', bad.length === 0,
+      `**内部熱の収支の本 📒**(第368便b・R567 —— 札〈未解決 —— エネルギーの収支が合えば良い〉・帳簿の閉じだけを見る): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── behavior.solar16Table368b ─────
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J2) bad.push('正本 tests/out/solar16table-w368b.json が読めない');
+    else {
+      try {
+        if (!(J2.version === X2.HARNESS_VERSION && /^w368b-solar16table-\d+$/.test(X2.HARNESS_VERSION))) bad.push('① 版');
+        if (!(J2.ok === true && Object.values(J2.gates).every((v) => v === true))) bad.push('② 正本の門');
+        if (J2.rows.length !== 15) bad.push('② 行 ' + J2.rows.length);
+        if (!J2.rows.every((r) => [r.a0, r.e0, r.P0day, r.P1day].every(Number.isFinite))) bad.push('③ 周期が有限でない');
+        if (J2.rows.filter((r) => r.spinDir === '逆').map((r) => r.name).join('・') !== '金星・天王星・トリトン') bad.push('③ 逆の自転');
+        if (J2.rows.filter((r) => r.obsDay !== null).map((r) => r.name).join('・') !== '水星・金星・火星・木星・土星・天王星・海王星') bad.push('③ 観測の周期の行');
+        if (J2.rows.some((r) => Object.keys(r).some((k) => /match|agree|pass/i.test(k)))) bad.push('③ 〈合う〉の列');
+        cases.push(`行 ${J2.rows.length}・弧 ${J2.arcSteps} 步(${J2.arcDays.toFixed(3)} 日)・逆の自転 3・観測の周期 7`);
+      } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.solar16Table368b', bad.length === 0,
+      `**太陽系 16 体の照合の表の器**(第368便b・R567 —— tests だけ): ${cases.join(' / ')}` + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.heatBudget368b ─────
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const P = rd368b('docs/PHYSICS.md'), A = rd368b('docs/AI_SPEC.md'), PP = rd368b('docs/PAPER_PLAN.md'), PM = rd368b('tools/post-merge-qa.sh');
+      const p0 = P.indexOf(L.PHYSICS_HEAD), p7 = P.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表'), sec = p0 >= 0 && p7 > p0 ? P.slice(p0, p7) : '';
+      if (!sec) bad.push('① PHYSICS〔第368便b〕が「## 7.」の前に無い');
+      const S = L.HEAT_STATUS368B, T0 = L.textsOf();
+      for (const w of [T0.physicsLine, L.TWIST_PARA, L.ANSWER_1207, '「' + S.src1 + '」', '「' + S.src2 + '」', '(統括の検証項目 R567)', '原仮定者の指示(2026-12-07)を受けた']) if (sec.indexOf(w) < 0) bad.push('① PHYSICS〔第368便b〕に lib の字が無い: ' + w.slice(0, 24));
+      const a0 = A.indexOf('\n## 459. 第368便b —— '), sA = a0 >= 0 ? A.slice(a0, (A.indexOf('\n## 460.', a0) + 1 || A.length + 1) - 1) : '';
+      if (!sA) bad.push('② AI_SPEC §459 が無い');
+      for (const w of ['behavior.heatBudget368b', 'behavior.solar16Table368b', 'docs.heatBudget368b', '〈未解決 —— エネルギーの収支が合えば良い〉', 'R567']) if (sA.indexOf(w) < 0) bad.push('② AI_SPEC §459 に ' + w + ' が無い');
+      const q0 = PP.indexOf('**表 4e の隣 —— 内部熱の収支の本 📒'), sP = q0 >= 0 ? PP.slice(q0, PP.indexOf('\n**表 4f', q0)) : '';
+      for (const w of ['札〈' + T0.label + '〉', '「' + S.src1 + '」', S.src2, L.ANSWER_1207]) if (sP.indexOf(w) < 0) bad.push('③ 構成案の表 4e の隣に ' + w.slice(0, 20) + ' が無い');
+      const m0 = PM.indexOf('# ==== 第368便b の塊(ここから)'), m1 = PM.indexOf('# ==== 第368便b の塊(ここまで)'), sM = m0 >= 0 && m1 > m0 ? PM.slice(m0, m1) : '';
+      for (const w of ['behavior.heatBudget368b', 'behavior.solar16Table368b', 'docs.heatBudget368b']) if (sM.indexOf(w) < 0) bad.push('④ post-merge の第368便b の塊に ' + w + ' が無い');
+      const strip = (x) => x.replace(/「[^」]*」/g, '').replace(/〈[^〉]*〉/g, '');
+      const cp = (a) => String.fromCodePoint(...a), rv = (x) => x.split('').reverse().join('');
+      const NG = [cp([0x79c1, 0x4fe1]), cp([0x6dfb, 0x4ed8]), cp([0x5be9, 0x67fb]), cp([0x518d, 0x73fe, 0x3057, 0x305f]), cp([0x518d, 0x73fe, 0x3057, 0x306a, 0x3044])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', 'supO', 'tennoS', 'ukiaH', 'elbaF'].map(rv));
+      const NOTV = ['直した', '確かめた', '確認した', '示した', '電荷', 'クーロン'];
+      for (const [nm, tx] of [['PHYSICS〔第368便b〕', sec], ['AI_SPEC §459', sA], ['構成案の表 4e の隣', sP]]) {
+        for (const w of L.NOT_WORDS.concat(NOTV)) if (strip(tx).indexOf(w) >= 0) bad.push('⑤ ' + nm + ' に書かない語 ' + w);
+        for (const w of NG) if (tx.indexOf(w) >= 0) bad.push('⑤ ' + nm + ' に禁句(' + w.length + ' 字)');
+      }
+      cases.push(`① PHYSICS〔第368便b〕${sec.length} 字(札の 1 行・〈捻れ〉の段落 ${L.TWIST_PARA.length} 字が lib の字のまま) / ② AI_SPEC §459 / ③ 構成案の表 4e の隣 / ④ post-merge の塊 / ⑤ 書かない語 ${L.NOT_WORDS.length + NOTV.length}・禁句 ${NG.length}`);
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.heatBudget368b', bad.length === 0,
+      `**内部熱の収支の本の文書**(第368便b・R567 —— PHYSICS〔第368便b〕・AI_SPEC §459・構成案の表 4e の隣・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第368便b の塊(ここまで)====
 
 // ==== 第368便a の塊(ここから —— behavior.gyro368a・docs.gyro368a の 2 ブロック。root は SKIP)====
 // ---- 第368便a(原仮定者の文(2026-11-24)「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」・(2026-12-06)「ジャイロトルク効果のノブは、効き具合そのものであり、

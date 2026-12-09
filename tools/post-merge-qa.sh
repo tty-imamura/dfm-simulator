@@ -2216,6 +2216,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
 #   docs.gyro368a —— PHYSICS〔第368便a〕・AI_SPEC §458・構成案の訂正の行・段の行・この塊)と、新しい段 gyro-368a
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyro368a docs.gyro368a"
 # ==== 第368便a の塊(ここまで)====
+# ==== 第368便b の塊(ここから)====
+# 第368便b(統括の検証項目 R567 —— 本 1 本〔📒 internalHeatBudget3d〕・器 2 本・段 2 つ〔heatbudget-368b・solar16table-368b〕): 新設 3 本(behavior.heatBudget368b —— 内部熱の収支の本の正本の門と
+#   html の字 / behavior.solar16Table368b —— 太陽系 16 体の照合の表 / docs.heatBudget368b —— PHYSICS〔第368便b〕・AI_SPEC §459・構成案の表 4e の隣・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.heatBudget368b behavior.solar16Table368b docs.heatBudget368b"
+# ==== 第368便b の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
