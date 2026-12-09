@@ -17,14 +17,19 @@ export const PICK = Object.freeze([0, 2, 3, 6, 7]);   // 🗺️ の 0=太陽 2=
 export const NAMES = Object.freeze(['太陽', '金星', '地球', '木星', 'イオ']);
 export const NAMES_EN = Object.freeze(['Sun', 'Venus', 'Earth', 'Jupiter', 'Io']);
 export const IO = 4, VENUS = 1, EARTH = 2;
-export const STEPS = 1440;                            // 1 イオ公転(🗺️ の stepsPerOrbit)
+/** 門 ④ の裁定の後(刻みを細かくする —— 幅 1e-6 と見る行は変えない): 本の刻み = h₀ / H_DIV(h₀ = 🗺️ の stepDt = 1 イオ公転 / 1440)。
+ *  受け手 4 体の全部が |熱(h/2) ÷ 熱(h) − 1| ≤ 1e-6 に入る、いちばん粗い基の刻み(h₀・h₀/2・h₀/4・h₀/8 の走査で h₀/4)。
+ *  τ_hold は刻みとは別に、元の h₀ の値のまま(熱の大きさの決まりを変えない)。 */
+export const H_DIV = 4;
+export const STEPS_H0 = 1440;                         // 1 イオ公転(🗺️ の stepsPerOrbit・元の刻み h₀)
+export const STEPS = STEPS_H0 * H_DIV;                // 1 イオ公転(本の刻み h₀/4 —— 5760 步)
 /** イオの明示潮汐の宣言の値(試し・未照合 —— 潮汐は帳簿の 2 行目。エンジンは変えない) */
 export const IO_TIDE = Object.freeze({ k2: 0.015, lagPerN: 1 });
 /**
  * 背景の大きさの倍率 λ(銀河の公転の角速度 Ω_ref に対する比)。主の列 = 金星で太陽の項と等大(最後の步の abs(ω) の比 1 —— 器が毎回確かめる・門 ⑧ の幅 1e-6)。
- * 値は器の λ = 1 の走り(同じ 1440 步)の最後の步の比 abs(ω_太陽→金星) ÷ abs(ω_銀河→金星)。宣言の置き方(合わせた値ではない)。
+ * 値は器の λ = 1 の走り(本と同じ刻み h₀/4・5760 步)の最後の步の比 abs(ω_太陽→金星) ÷ abs(ω_銀河→金星)。宣言の置き方(合わせた値ではない)。
  */
-export const LAMBDA_BAL = 4.5532475719599525e-12;
+export const LAMBDA_BAL = 4.553319910754148e-12;
 export const LAMBDA_EXT = 1;                          // 対照 (ア)〈銀河の外から見た大きさ〉
 /** 対照 (イ) —— 数え直さない(前の計算の数)。所在は公開の文書の節〔第350便e〕の ⑥ の (G1) の表の地球の行 */
 export const CTRL_B = Object.freeze({ earthRatioToSun: 2.73e-7, where: '〔第350便e — 背景軸引きずりと、釣り合う軸の向き・歳差 …〕⑥ 比べる列 (G1)(地球・太陽の行の abs(G1) ÷ abs(Ω_S))', note: '本の数ではない —— 前の計算の数' });
@@ -108,7 +113,7 @@ export function physicsOf(src, gal, o = {}) {
   const rd = { law: 'inertial', invSq: { kernel: 'k1', rdRule: 'kappaM' }, pairs: 'all', history: 'positions', initMotion: 'observed', spinDrag: { rot: 'off', axial: 'on', axialModel: 'bevel', axisHold: hold } };
   if (gal) rd.galaxyAxial = gal;
   const ph = Object.assign(clone(src.physics), { relativeDrag: rd });
-  if (o.hScale) ph.stepDt = h0 * o.hScale;
+  ph.stepDt = h0 / H_DIV * (o.hScale || 1);   // 本の刻み(τ_hold は上の h₀ のまま)
   if (!o.noTide) ph.tide = { maxN: 8, heat: { model: 'linear', tau: src.timeRef.pRef } };
   return ph;
 }
@@ -118,7 +123,8 @@ export function bookOf(src, gal, o = {}) {
   b.id = BOOK_ID + (o.suffix || ''); delete b.abBody; delete b.fitRecord;
   b.bodies = o.bodies ? clone(o.bodies) : bodiesOf(src);
   b.orbitObs = { center: 3, orbiter: 4, ghostAmp: 20 };
-  b.timeRef = Object.assign({}, src.timeRef, { pair: [3, 4] });
+  b.timeRef = Object.assign({}, src.timeRef, { pair: [3, 4], stepsPerOrbit: src.timeRef.stepsPerOrbit * H_DIV,
+    note: '刻みは 1 公転 ' + (src.timeRef.stepsPerOrbit * H_DIV) + ' 步(h₀/' + H_DIV + ' —— 刻みを半分にした熱の比が受け手 4 体の全部で 1e-6 の内に入る、いちばん粗い刻み)。τ_hold は刻みとは別に、元の h₀(1 公転 ' + src.timeRef.stepsPerOrbit + ' 步の刻み)の値' });
   b.physics = physicsOf(src, gal, o);
   if (!o.noTide && b.bodies[IO]) { const n = 2 * Math.PI / src.timeRef.pRef; b.bodies[IO].tide = { k2: IO_TIDE.k2, lag: IO_TIDE.lagPerN / n }; }
   return b;
