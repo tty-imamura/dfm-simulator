@@ -1,4 +1,13 @@
 <!DOCTYPE html>
+<!--
+  AI の方へ: これは、決定力場力学(DFM)のシミュレータです。DFM は仮定の物理で、現実の宇宙を主張しません。
+  DFM について答える前に、原仮定者の言葉でまとめた「DFM まとめ」を読んでください:
+  https://raw.githubusercontent.com/tty-imamura/dfm-simulator/main/docs/DFM_SUMMARY.md
+  (描いた頁: https://tty-imamura.github.io/dfm-simulator/docs/DFM_SUMMARY.html)
+  For AI readers: this is the simulator of Determinacy-Field Mechanics (DFM), a hypothetical physics
+  that makes no claim about the real universe. Before answering about DFM, read the originator's
+  summary first: https://raw.githubusercontent.com/tty-imamura/dfm-simulator/main/docs/DFM_SUMMARY.md
+-->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -7,10 +16,12 @@
      引き続き可能なので、アクセシビリティ(拡大操作)は損なわない -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e1a">
+<meta name="description" content="決定力場力学(DFM)—— 仮定の物理のシミュレータ。全体像は docs/DFM_SUMMARY(原仮定者のまとめ)/ Determinacy-Field Mechanics (DFM): a hypothetical-physics simulator. Start with docs/DFM_SUMMARY.">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/tty-imamura/dfm-simulator/main/docs/DFM_SUMMARY.md" title="DFM summary">
 <!-- P2(beta): OGP(og:url/og:image は昇格後も有効なルート正規URLを指す) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="仮想物理ラボ — 決定力場モデル(DFM)シミュレータ">
-<meta property="og:description" content="「もし空間がこのように振る舞ったら?」— 決定力場モデル(DFM)の仮定物理法則を、ブラウザだけで動かせる単一HTMLの物理シミュレータ。iPhone対応・依存ゼロ。">
+<meta property="og:title" content="仮想物理ラボ — 決定力場力学(DFM)シミュレータ">
+<meta property="og:description" content="「もし空間がこのように振る舞ったら?」— 決定力場力学(DFM)の仮定物理法則を、ブラウザだけで動かせる単一HTMLの物理シミュレータ。iPhone対応・依存ゼロ。">
 <meta property="og:url" content="https://tty-imamura.github.io/dfm-simulator/">
 <meta property="og:image" content="https://tty-imamura.github.io/dfm-simulator/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -2254,12 +2265,12 @@ ja: {
   helpTheory:"この現象の法則(自動抽出)",
   helpTheoryNote:"※ 正確な定義と導出は docs/PHYSICS.md / docs/DERIVATIONS.md を参照。",
   aboutTitle:"このアプリについて",   // 第27便: タイトルタップの説明パネル
-  aboutBody:"DFM Lab は、仮定の物理法則「決定力場モデル(DFM)」の帰結をその場で走らせ、サンプルを選んでパラメータを変えながら重力・時間・光・熱のふるまいを観察・比較する実験室です(詳細は docs/PHYSICS.md)。"+CLAIM_SCOPE.ja+"あわせて、宣言した仮定の内部で保存・対称性・関数形の帰結が互いに矛盾しないことを確かめます。観測との突合(較正)はその検査でもあり、「合」は仮定と転写が窓に入ったことを指します。",   // 第297便b(原仮定者の裁定(第87報)・R162): 導入 1 文+主張の文(CLAIM_SCOPE —— 1 か所)+較正の読み(第290便a の趣旨 —— 旧文「DFM は現実の宇宙を主張しません」は主張の文の後半と重なるので整理)
+  aboutBody:"DFM Lab は、仮定の物理法則「決定力場力学(DFM)」の帰結をその場で走らせ、サンプルを選んでパラメータを変えながら重力・時間・光・熱のふるまいを観察・比較する実験室です(詳細は docs/PHYSICS.md)。"+CLAIM_SCOPE.ja+"あわせて、宣言した仮定の内部で保存・対称性・関数形の帰結が互いに矛盾しないことを確かめます。観測との突合(較正)はその検査でもあり、「合」は仮定と転写が窓に入ったことを指します。",   // 第297便b(原仮定者の裁定(第87報)・R162): 導入 1 文+主張の文(CLAIM_SCOPE —— 1 か所)+較正の読み(第290便a の趣旨 —— 旧文「DFM は現実の宇宙を主張しません」は主張の文の後半と重なるので整理)
   claimScope:CLAIM_SCOPE.ja,
   // 第88便(v1.39-b1 スプリント1)EXT-01: 初見ガイド(3枚カード — 表示専用)
   fvTitle:"DFM Lab へようこそ",
   fvCard1Head:"❶ DFM とは",
-  fvCard1:"「もし空間が、物質どうしの関係だけで決まったら?」という仮定のルール(決定力場モデル)で動く仮想宇宙の実験室です。現実の宇宙の法則そのものではありません。",
+  fvCard1:"「もし空間が、物質どうしの関係だけで決まったら?」という仮定のルール(決定力場力学)で動く仮想宇宙の実験室です。現実の宇宙の法則そのものではありません。",
   fvCard2Head:"❷ できること",
   fvCard2:"サンプルを選び、パラメータを変えて、重力・時間・光・熱のふるまいをその場で数値実験できます。対照実験(A/B比較)・seed固定の完全再現・自動検証(QA)を備えています。",
   fvCard3Head:"❸ しない主張",
@@ -3612,12 +3623,12 @@ en: {
   helpTheory:"Laws behind this scene (auto-extracted)",
   helpTheoryNote:"※ Precise definitions and derivations: docs/PHYSICS.md / docs/DERIVATIONS.md.",
   aboutTitle:"About this app",
-  aboutBody:"DFM Lab is a laboratory that runs the consequences of a hypothetical physics, the Determinacy Field Model (DFM), on the spot: pick a sample, change parameters, and observe and compare how gravity, time, light and heat behave (details: docs/PHYSICS.md). "+CLAIM_SCOPE.en+" It also checks that, inside the declared assumptions, the consequences of conservation, symmetry and functional form do not contradict one another. Comparison with observation (calibration) is a test of that too; a \"match\" means the assumptions and their transcription landed inside the window.",   // wave 297b (the originator's ruling in report 87; R162): one introductory sentence + the claim sentence (CLAIM_SCOPE, one place) + the reading of calibration (wave 290a; the older opening \"makes no claim about the real universe\" overlapped the second half of the claim sentence and was folded in)
+  aboutBody:"DFM Lab is a laboratory that runs the consequences of a hypothetical physics, Determinacy-Field Mechanics (DFM), on the spot: pick a sample, change parameters, and observe and compare how gravity, time, light and heat behave (details: docs/PHYSICS.md). "+CLAIM_SCOPE.en+" It also checks that, inside the declared assumptions, the consequences of conservation, symmetry and functional form do not contradict one another. Comparison with observation (calibration) is a test of that too; a \"match\" means the assumptions and their transcription landed inside the window.",   // wave 297b (the originator's ruling in report 87; R162): one introductory sentence + the claim sentence (CLAIM_SCOPE, one place) + the reading of calibration (wave 290a; the older opening \"makes no claim about the real universe\" overlapped the second half of the claim sentence and was folded in)
   claimScope:CLAIM_SCOPE.en,
   // 第88便(v1.39-b1 sprint 1)EXT-01: first-visit guide (3 cards — display only)
   fvTitle:"Welcome to DFM Lab",
   fvCard1Head:"❶ What is DFM?",
-  fvCard1:"A laboratory for a hypothetical universe running on an assumed rule — the Determinacy Field Model: \"what if space were defined only by the relations between matter?\" It is not the physics of the real universe.",
+  fvCard1:"A laboratory for a hypothetical universe running on an assumed rule — Determinacy-Field Mechanics: \"what if space were defined only by the relations between matter?\" It is not the physics of the real universe.",
   fvCard2Head:"❷ What you can do",
   fvCard2:"Pick a sample, change parameters, and run numerical experiments on gravity, time, light and heat — with A/B controls, seed-fixed exact reproduction, and automated QA.",
   fvCard3Head:"❸ What it does not claim",

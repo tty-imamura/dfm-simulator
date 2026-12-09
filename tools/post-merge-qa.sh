@@ -2210,6 +2210,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.p5progress367e"
 #   lib の宣言 24.22.3 と同じ字・数 7・.nvmrc なし・零試験の、正本との差の幅を読む qa の 2 か所の字・変異 / docs.nodePin367f —— PHYSICS〔第367便f〕・AI_SPEC §457・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
 # ==== 第367便f の塊(ここまで)====
+# ==== 第368便c の塊(ここから)====
+# 第368便c(統括の検証項目 R568 —— 文書と検査と head の字だけ・器と段は作らない): 枝 c の新設 2 本(docs.aiEntry368c —— beta の html の 2 行めのコメント・meta description・
+#   link alternate が docs/DFM_SUMMARY.md を指す・前の名 0 か所・変異 / docs.diskdrag368c —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の ⑪・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.aiEntry368c docs.diskdrag368c"
+# ==== 第368便c の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
