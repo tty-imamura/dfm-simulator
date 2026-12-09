@@ -141748,7 +141748,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 
 // ---- 第368便a: docs.gyro368a は別の最上位のブロック。世代切替は上と同じ
-// ----   docs.gyro368a: ① PHYSICS〔第368便a〕の位置(〔第367便f〕の後・第328便の統括の節の前)と必須の語(式・原仮定者の文 2 つ・零試験の表・行き先の表・言わないこと)
+// ----   docs.gyro368a: ① PHYSICS〔第368便a〕の位置(第367便の統括の節の後・§7 の前)と必須の語(式・原仮定者の文 2 つ・零試験の表・行き先の表・言わないこと)
 // ----     ② AI_SPEC §458・構成案の訂正の行 3 つ・段の行・post-merge の塊 ③ 足した節に、来歴の番号の語(報の番号・回答の番号)を書かない
 {
   await (async () => {   // 第310便c(heap)
@@ -141764,9 +141764,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     try {
       const q1 = '「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」', q2 = '「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」';
       // ① PHYSICS
-      const ph = rd('docs/PHYSICS.md'), i0 = ph.indexOf('\n〔第368便a — '), iF = ph.indexOf('\n〔第367便f — '), iN = ph.indexOf('\n〔第328便 — 統括');
-      const sec = i0 >= 0 ? ph.slice(i0, ph.indexOf('\n〔', i0 + 2)) : '';
-      if (!(i0 > iF && iF >= 0 && iN > i0)) bad.push('① PHYSICS〔第368便a〕の位置(〔第367便f〕の後・第328便の統括の節の前)');
+      const ph = rd('docs/PHYSICS.md'), i0 = ph.indexOf('\n〔第368便a — '), iF = ph.indexOf('\n〔第367便 — 統括'), iN = ph.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表');
+      const sec = i0 >= 0 ? ph.slice(i0, Math.min(...[ph.indexOf('\n〔', i0 + 2), iN].filter((x) => x > i0))) : '';
+      if (!(i0 > iF && iF >= 0 && iN > i0)) bad.push('① PHYSICS〔第368便a〕の位置(第367便の統括の節の後・§7 の前)');
       const need = ['dŝ/dt = g [ ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ ]', q1 + '・(2026-12-06)' + q2, '(2026-11-24)' + q1, '**③ 零試験', '**⑤ 行き先の表', '**⑥ 止めた形', '**⑦ 開いている問い', '**⑧ 言わないこと', '統括の検証項目 R566', 'twoBodyGyro3d', '`spinDrag.gyro`'];
       const miss = need.filter((w) => sec.indexOf(w) < 0);
       if (miss.length) bad.push('① PHYSICS〔第368便a〕の必須の語: ' + miss.join('・').slice(0, 160));
