@@ -2,7 +2,7 @@
  "version": "w302e-axialsign-1",
  "generator": "tests/exp-w302e-axialsign.mjs",
  "target": "beta/index.html",
- "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
+ "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
  "base": null,
  "ruling": "原仮定者の裁定(第92報)・統括の検証項目 R189(AN298 ①⑤ —— 源の軸を上半球へ正規化して符号を Ω へ移す・赤道は y → x の順)",
  "signVersion": "w302e-axial-sign-1",
@@ -298,19 +298,19 @@
   "probeReady": true
  },
  "ok": true,
- "elapsedS": 29.989,
+ "elapsedS": 22.876,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第302便e",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T21:51:28.176Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-09T21:21:09.321Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -318,25 +318,25 @@
     "file": "tests/exp-w302e-axialsign.mjs",
     "bytes": 14411,
     "sha256": "b63b19a101b7fc87f8f6009f6107d053a1b9d5d0bf514103c78415908446d1bb",
-    "mtime": "2026-11-24T05:41:44.997Z"
+    "mtime": "2026-12-06T17:18:23.614Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "ecb77be8a22cd10ef151a455ba931965de50d3e8e90bca8f9175d4be455bfb35",
@@ -372,11 +372,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1363,
-   "segments": 1192,
-   "closureShare": 0.2859
+   "names": 1369,
+   "segments": 1198,
+   "closureShare": 0.2848
   },
-  "scopeSha256": "79d582733cd8c2222f871ab546705b62190f721cbdbb68ed0d072582aabb5481",
+  "scopeSha256": "d1eb65c1293ba2662e7263f946927f6ab41507a4ddea40c4adcb1129015b54e4",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

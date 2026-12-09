@@ -5,7 +5,7 @@
  "transferVersion": "w328a-directslip-1",
  "generator": "tests/exp-w328a-fieldcontract.mjs",
  "target": "beta/index.html",
- "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
+ "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
  "reuseFrom": null,
  "ruling": "原仮定者の回答(2026-11-05 —— AN551・AN552・AN553 —— 推奨の案で閉じた: AN551 = A 直接の滑りを本の宣言の型・剛体/半渦度/シア/K1 の幾何は対照・AN552 = A 定数の Ω_field〔太陽系近傍の局所〕・AN553 = B 枠・Ω_field・収束の印だけを場の API に足し、帳簿は第326便d の lib に残す)・統括の検証項目 R301",
  "decl": {
@@ -1077,25 +1077,25 @@
  },
  "timing": {
   "base327b": {
-   "wallSec": 7.612
+   "wallSec": 7.469
   },
   "old": {
-   "wallSec": 13.52
+   "wallSec": 13.576
   },
   "contract": {
-   "wallSec": 14.979
+   "wallSec": 14.939
   },
   "directControls": {
-   "wallSec": 14.98
+   "wallSec": 14.939
   },
   "dual": {
-   "wallSec": 15.152
+   "wallSec": 15.083
   },
   "convDegHand": {
-   "wallSec": 15.153
+   "wallSec": 15.084
   },
   "pure": {
-   "wallSec": 18.2
+   "wallSec": 17.924
   }
  },
  "gates": {
@@ -1115,19 +1115,19 @@
   "handoff": true
  },
  "ok": true,
- "elapsedS": 19.995,
+ "elapsedS": 19.73,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第328便a",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T16:36:54.634Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-09T21:20:44.265Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -1135,85 +1135,85 @@
     "file": "tests/exp-w328a-fieldcontract.mjs",
     "bytes": 26108,
     "sha256": "35095dde19fb488f8602739a5a8f56cb1524450dd4c03e70b33c4cb95c3649a5",
-    "mtime": "2026-11-24T05:41:45.017Z"
+    "mtime": "2026-12-06T17:18:23.630Z"
    },
    {
     "file": "tests/lib-w328a-fieldcontract.mjs",
     "bytes": 34662,
     "sha256": "c7907ae81e2192005d440c57066b4d6894e59c6b35f0de9eeff0cbfb8c2e1604",
-    "mtime": "2026-11-24T05:41:45.077Z"
+    "mtime": "2026-12-06T17:18:23.678Z"
    },
    {
     "file": "tests/exp-w327b-galaxis.mjs",
     "bytes": 21335,
     "sha256": "49c16fe50ff06ac7b5be5c308f77bb6a86a769d4dfb136e4f365a6f9b0dff915",
-    "mtime": "2026-11-24T05:41:45.017Z"
+    "mtime": "2026-12-06T17:18:23.630Z"
    },
    {
     "file": "tests/lib-w327b-galaxis.mjs",
     "bytes": 23613,
     "sha256": "c332f4c60d2ea6f0228a7e995ed99a3e1af6418c550680e19f6ff23be01dd054",
-    "mtime": "2026-11-24T05:41:45.077Z"
+    "mtime": "2026-12-06T17:18:23.678Z"
    },
    {
     "file": "tests/lib-w321c-galfield.mjs",
     "bytes": 29045,
     "sha256": "88c79fb3873c9c46b1949017d3ab2531109f647458816de3dac04924afdb0108",
-    "mtime": "2026-11-24T05:41:45.073Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w320c-nbcompose.mjs",
     "bytes": 25953,
     "sha256": "21f1ceba1d96e85fcbd92dbb6b1f6ffa47f130d1d02880ed23c221971dddd1f4",
-    "mtime": "2026-11-24T05:41:45.069Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w319b-srcradius.mjs",
     "bytes": 30288,
     "sha256": "6bf633cc248c1c2ac02e1d29fa964058436b8d609577116cad38c271406842be",
-    "mtime": "2026-11-24T05:41:45.069Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w319a-axisheat.mjs",
     "bytes": 14679,
     "sha256": "8e9e99edcfe249d94ff151b0cd8d4cd6d7df50050aaeb618781e33aef5f9f70b",
-    "mtime": "2026-11-24T05:41:45.069Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/exp-w326d-axialheat.mjs",
     "bytes": 38720,
     "sha256": "c1dc3ade3425c332b8c5c4a2665b7d81467eeefdda857905de4b4d9f17f564bb",
-    "mtime": "2026-11-24T05:41:45.017Z"
+    "mtime": "2026-12-06T17:18:23.630Z"
    },
    {
     "file": "tests/lib-w326d-axialheat.mjs",
     "bytes": 32001,
     "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
-    "mtime": "2026-11-24T05:41:45.077Z"
+    "mtime": "2026-12-06T17:18:23.678Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "417c628a37582e8c2484ec0423edb11e0d4ad02686fe0f644e5903c5acff59a1",
@@ -1268,11 +1268,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1352,
-   "segments": 1183,
-   "closureShare": 0.286
+   "names": 1358,
+   "segments": 1189,
+   "closureShare": 0.2849
   },
-  "scopeSha256": "9ca816067325552f262b7515c93d6af89bd78f37b1d5a0860a5d11913127aa91",
+  "scopeSha256": "221f16b3d9c4fb0f9c5fa38963f01a00a85c5e1c6faaf6292a97b586d65b48a7",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
