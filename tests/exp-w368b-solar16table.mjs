@@ -17,7 +17,7 @@ import { elementsOf, INPUT_FILE } from './lib-w318c-solar16.mjs';
 import { PLANETS } from './lib-w299c-planets3d.mjs';
 import { BODY16, unitsOf } from './lib-w319a-axisheat.mjs';
 // 第281便a の領域 hash の宣言(器と lib から deriveScope で引いた下限)
-const REGEN_SCOPE = {"presets":["earthMoonSunInertial3d","jupiterGalilean","jupiterSunInertial3d","marsMoonsReal","marsSunInertial3d","mercury","mercuryReal","mercurySunInertial3d","neptuneReal","neptuneSunInertial3d","saturn","saturnRingReal","saturnSunInertial3d","solarSystem16Inertial3d","uranusReal","uranusSunInertial3d","venusReal","venusSunInertial3d"],"roots":["HP.allPresets","HP.coord3d","HP.dfmMeshVelocityFieldAt","HP.inertialDragIsqState","HP.sim","HP.validatePreset","T","ctx","cw","pnSource"]};
+const REGEN_SCOPE = {"presets":["earthMoonSunInertial3d","jupiterGalilean","jupiterSunInertial3d","marsMoonsReal","marsSunInertial3d","mercury","mercuryReal","mercurySunInertial3d","neptuneReal","neptuneSunInertial3d","saturn","saturnRingReal","saturnSunInertial3d","solarSystem16Inertial3d","uranusReal","uranusSunInertial3d","venusReal","venusSunInertial3d"],"roots":["HP.allPresets","HP.coord3d","HP.dfmMeshVelocityFieldAt","HP.inertialDragIsqState","HP.sim","HP.validatePreset","T","ctx","cw","pnSource"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const HARNESS_VERSION = 'w368b-solar16table-1';
@@ -60,7 +60,7 @@ export function runAll(HP) {
   });
   const finite = rows.every((r) => [r.a0, r.e0, r.P0day, r.P1day].every(Number.isFinite));
   const gates = { inputCount: p.bodies.length === 16 && inp.bodies.length === 16, periodsFinite: finite, retroSet: rows.filter((r) => r.spinDir === '逆').map((r) => r.name).join('・') === '金星・天王星・トリトン' };
-  return { ok: Object.values(gates).every(Boolean), gates, arcSteps: ARC_STEPS, arcDays: ARC_STEPS * h * U.time / 86400, rows, runSec: (Date.now() - t0) / 1000 };
+  return { ok: Object.values(gates).every(Boolean), gates, arcSteps: ARC_STEPS, arcDays: ARC_STEPS * h * U.time / 86400, rows, wallSec: (Date.now() - t0) / 1000 };
 }
 export const CODE = ['tests/exp-w368b-solar16table.mjs', 'tests/lib-w318c-solar16.mjs', 'tests/lib-w299c-planets3d.mjs', 'tests/lib-w319a-axisheat.mjs', 'tests/lib-w280b-emgrid.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs'];
 export async function main() {

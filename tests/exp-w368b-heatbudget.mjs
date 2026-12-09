@@ -17,7 +17,7 @@ import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from
 import { galaxyAxis, unitsOf } from './lib-w319a-axisheat.mjs';
 import * as L from './lib-w368b-heatbudget.mjs';
 // 第281便a の領域 hash の宣言(器と lib から deriveScope で引いた下限)
-const REGEN_SCOPE = {"presets":["galaxy","internalHeatBudget3d","solarSystem16Inertial3d"],"roots":["HP.allPresets","HP.axisHoldSourceSum","HP.coord3d","HP.dfmMeshVelocityFieldAt","HP.inertialDrag3MaintCell","HP.inertialDrag3MaintStateOf","HP.inertialDragIsqState","HP.sim","HP.tideState","HP.validatePreset","T","ctx","cw"]};
+const REGEN_SCOPE = {"presets":["galaxy","internalHeatBudget3d","solarSystem16Inertial3d"],"roots":["HP.allPresets","HP.axisHoldSourceSum","HP.coord3d","HP.dfmMeshVelocityFieldAt","HP.inertialDrag3MaintCell","HP.inertialDrag3MaintStateOf","HP.inertialDragIsqState","HP.sim","HP.tideState","HP.validatePreset","T","ctx","cw"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const HARNESS_VERSION = 'w368b-heatbudget-1';
@@ -100,7 +100,7 @@ export function zeroPure(HP) {
 
 /* ───────── 全部 ───────── */
 export function runAll(HP) {
-  const t = {}; let tA = Date.now(); const tick = (k) => { t[k] = (Date.now() - tA) / 1000; tA = Date.now(); };
+  const t = {}; let tA = Date.now(); const tick = (k) => { t[k] = { wallSec: (Date.now() - tA) / 1000 }; tA = Date.now(); };
   const src = clone(HP.allPresets().find((p) => p.id === L.SRC_ID));
   // galaxyAxial の宣言の材料(第320便a の galaxyDeclOf と同じ型 —— 5 体の写しを素の新則で build して太陽の R_d とエンジンの質量を読む)
   const q = clone(src); q.bodies = L.bodiesOf(src); q.physics = Object.assign(clone(src.physics), { relativeDrag: { law: 'inertial', invSq: { kernel: 'k1', rdRule: 'kappaM' }, pairs: 'all', history: 'positions' } });

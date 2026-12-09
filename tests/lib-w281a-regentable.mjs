@@ -3868,13 +3868,13 @@ export const REGEN_STEPS = [
   //   と記録の写し 2 本〔潮汐なし h・h/2〕の 1440 步・門 ①〜⑫)。html だけを読む・1 プロセス。所要は第368便b の枝の実測 22 s(枝 3 本の並走の箱)。
   S('heatbudget-368b', 'node tests/exp-w368b-heatbudget.mjs', ['tests/out/heatbudget-w368b.json'], 22, { secSource: 'w368b-branch', node: true, after: ['obscompare', 'samplestatus'],
     quickVerify: false, quickVerifyWhy: '1 イオ公転(1440 步)の帳簿の閉じ・刻みの比・銀河の向きの入れ替えを全部数えて門にする(短い窓を持たない —— 全部で 22 s の桁)',
-    volatilePaths: { 'tests/out/heatbudget-w368b.json': META_RUN.concat(['/elapsedS', '/timing/*']) },
+    volatilePaths: { 'tests/out/heatbudget-w368b.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第368便b: 内部熱の収支の本(札〈未解決 —— エネルギーの収支が合えば良い〉・背景の主 = 金星で等大・対照 2 本・〈向き〉の比べる列・熱の 2 列)—— 計算の本体は変えない・〈捻れ〉の式・量・列は作らない・観測の熱流との比は並べるだけ' }),
   // ---- 第368便b: **太陽系 16 体の照合の表の器**(段 solar16table-368b —— 正本 tests/out/solar16table-w368b.json。🗺️ の t = 0 と 1440 步の後の接触要素の周期・自転の向き・観測の周期〔惑星 7 —— 文献の値・未照合〕)。
   //   html と tests/data-w318c-solar16-input.json を読む・1 プロセス。所要は第368便b の枝の実測 11 s。
   S('solar16table-368b', 'node tests/exp-w368b-solar16table.mjs', ['tests/out/solar16table-w368b.json'], 12, { secSource: 'w368b-branch', node: true, after: ['obscompare', 'samplestatus'],
     quickVerify: false, quickVerifyWhy: '16 体の 1440 步の後の接触要素を全部数える(短い窓を持たない —— 全部で 11 s の桁)',
-    volatilePaths: { 'tests/out/solar16table-w368b.json': META_RUN.concat(['/elapsedS', '/runSec']) },
+    volatilePaths: { 'tests/out/solar16table-w368b.json': META_RUN.concat(['/elapsedS', '/wallSec']) },
     note: '第368便b: 太陽系 16 体の照合の表(接触要素の周期・自転の向き・観測の周期 —— 〈合う〉の列を作らない・アプリは変えない)' }),
   // ==== 第368便b の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
