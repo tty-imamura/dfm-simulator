@@ -9,7 +9,7 @@
  "emxVersion": "w303c-emx4-1",
  "generator": "tests/exp-w313d-k1confirm.mjs",
  "target": "beta/index.html",
- "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
+ "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
  "ruling": "原仮定者の裁定(第115報)AN399(K1 を採用)・AN402(太陽を含む全天体に R_d = κm —— 重力半径に比例する長さ)・補足(小さい係数は背景宇宙由来か太陽の構造由来かを候補・6.5e6 m は K2 の未宣言の上限 —— K1 は無視)・決断事項 AN401(比例定数は 1PN だけ・A1 は暦表ごとの列)・AN405(有限質量比は既知の寄与)・AN396′(ε_fit・ε_num)・AN336・統括の検証項目 R237。κ は一次の値 κ₀ = 10G/(C₁c²) に固定(合わせない)。確認の材料(在位へ入れない)",
  "invSqVersion": "w310a-invsq-wbg0-1",
  "quick": false,
@@ -658,47 +658,6 @@
    ]
   },
   "rows": {
-   "confirm:earthmoon|q10|-|div=2|N=118": {
-    "key": "confirm:earthmoon|q10|-|div=2|N=118",
-    "spec": {
-     "via": "confirm",
-     "system": "earthmoon",
-     "kind": "q10",
-     "div": 2,
-     "N": 118,
-     "ruleKey": "kappa0",
-     "kernel": "k1",
-     "nEarth": 8
-    },
-    "h": 0.016,
-    "dt": 0.008,
-    "warnings": 0,
-    "status": "run",
-    "steps": 3481719,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "emb": 3.9533072727599365,
-    "earth": 413.22436647665205,
-    "embE": 0.01670853903626874,
-    "nEarth": 8,
-    "tEarth": 25246.584131091306,
-    "moon": {
-     "sidH": 27.321514862352124,
-     "T4p": 8.861418933213914,
-     "node": 18.59914914125834,
-     "sid": 27.31380940232177,
-     "anom": 27.55359399584125,
-     "T1": 8.884452861467219,
-     "T2": 8.861831996689387,
-     "eMean": 0.0548465186309698,
-     "incMean": 5.144121934934663,
-     "nPeri": 118
-    },
-    "betaMax": null,
-    "isqSteps": null,
-    "wallSec": 9.727
-   },
    "confirm:earthmoon|q00|-|div=2|N=118": {
     "key": "confirm:earthmoon|q00|-|div=2|N=118",
     "spec": {
@@ -738,7 +697,48 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 9.7
+    "wallSec": 9.334
+   },
+   "confirm:earthmoon|q10|-|div=2|N=118": {
+    "key": "confirm:earthmoon|q10|-|div=2|N=118",
+    "spec": {
+     "via": "confirm",
+     "system": "earthmoon",
+     "kind": "q10",
+     "div": 2,
+     "N": 118,
+     "ruleKey": "kappa0",
+     "kernel": "k1",
+     "nEarth": 8
+    },
+    "h": 0.016,
+    "dt": 0.008,
+    "warnings": 0,
+    "status": "run",
+    "steps": 3481719,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "emb": 3.9533072727599365,
+    "earth": 413.22436647665205,
+    "embE": 0.01670853903626874,
+    "nEarth": 8,
+    "tEarth": 25246.584131091306,
+    "moon": {
+     "sidH": 27.321514862352124,
+     "T4p": 8.861418933213914,
+     "node": 18.59914914125834,
+     "sid": 27.31380940232177,
+     "anom": 27.55359399584125,
+     "T1": 8.884452861467219,
+     "T2": 8.861831996689387,
+     "eMean": 0.0548465186309698,
+     "incMean": 5.144121934934663,
+     "nPeri": 118
+    },
+    "betaMax": null,
+    "isqSteps": null,
+    "wallSec": 10.486
    },
    "planet3:mercury|q00|-|div=1|N=8": {
     "key": "planet3:mercury|q00|-|div=1|N=8",
@@ -764,7 +764,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.361
+    "wallSec": 1.217
    },
    "planet3:mercury|q10|-|div=1|N=8": {
     "key": "planet3:mercury|q10|-|div=1|N=8",
@@ -790,7 +790,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.369
+    "wallSec": 1.248
    },
    "planet3:mercury|q00|-|div=2|N=8": {
     "key": "planet3:mercury|q00|-|div=2|N=8",
@@ -816,7 +816,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 2.185
+    "wallSec": 2.172
    },
    "planet3:mercury|q10|-|div=2|N=8": {
     "key": "planet3:mercury|q10|-|div=2|N=8",
@@ -842,7 +842,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 2.297
+    "wallSec": 2.238
    },
    "planet3:mercury|q00|-|div=4|N=8": {
     "key": "planet3:mercury|q00|-|div=4|N=8",
@@ -868,7 +868,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 3.977
+    "wallSec": 4.275
    },
    "planet3:mercury|q10|-|div=4|N=8": {
     "key": "planet3:mercury|q10|-|div=4|N=8",
@@ -894,7 +894,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 4.477
+    "wallSec": 4.512
    },
    "planet3:mercury|q11|rd=1.1915914187674497e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=4|N=8": {
     "key": "planet3:mercury|q11|rd=1.1915914187674497e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=4|N=8",
@@ -928,7 +928,7 @@
     "betaMax": 3.209980967844365e-7,
     "isqSteps": 1520112,
     "overlap": 0,
-    "wallSec": 345.669
+    "wallSec": 369.914
    },
    "planet3:venus|q00|-|div=1|N=8": {
     "key": "planet3:venus|q00|-|div=1|N=8",
@@ -954,7 +954,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.129
+    "wallSec": 1.347
    },
    "planet3:mercury|q11|rd=1.191591299608308e-9|md=1|sun=1|rule=kappa0|kf=0.9999999|kernel=k1|div=4|N=8": {
     "key": "planet3:mercury|q11|rd=1.191591299608308e-9|md=1|sun=1|rule=kappa0|kf=0.9999999|kernel=k1|div=4|N=8",
@@ -988,7 +988,7 @@
     "betaMax": 3.209980646846485e-7,
     "isqSteps": 1520112,
     "overlap": 0,
-    "wallSec": 398.276
+    "wallSec": 362.023
    },
    "planet3:mercury|q11|rd=1.191591299608308e-9|md=1|sun=1|rule=kappa0|kf=0.9999999|kernel=k1|div=1|N=8": {
     "key": "planet3:mercury|q11|rd=1.191591299608308e-9|md=1|sun=1|rule=kappa0|kf=0.9999999|kernel=k1|div=1|N=8",
@@ -1022,7 +1022,7 @@
     "betaMax": 3.209975186740265e-7,
     "isqSteps": 380028,
     "overlap": 0,
-    "wallSec": 106.469
+    "wallSec": 95.074
    },
    "planet3:mercury|q11|rd=1.191591299608308e-9|md=1|sun=1|rule=kappa0|kf=0.9999999|kernel=k1|div=2|N=8": {
     "key": "planet3:mercury|q11|rd=1.191591299608308e-9|md=1|sun=1|rule=kappa0|kf=0.9999999|kernel=k1|div=2|N=8",
@@ -1056,7 +1056,7 @@
     "betaMax": 3.2099788288422163e-7,
     "isqSteps": 760056,
     "overlap": 0,
-    "wallSec": 223.811
+    "wallSec": 208.996
    },
    "planet3:venus|q10|-|div=1|N=8": {
     "key": "planet3:venus|q10|-|div=1|N=8",
@@ -1082,7 +1082,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.857
+    "wallSec": 1.833
    },
    "planet3:venus|q00|-|div=2|N=8": {
     "key": "planet3:venus|q00|-|div=2|N=8",
@@ -1108,7 +1108,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 2.71
+    "wallSec": 2.387
    },
    "planet3:venus|q10|-|div=2|N=8": {
     "key": "planet3:venus|q10|-|div=2|N=8",
@@ -1134,7 +1134,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 2.921
+    "wallSec": 2.494
    },
    "planet3:venus|q00|-|div=4|N=8": {
     "key": "planet3:venus|q00|-|div=4|N=8",
@@ -1160,7 +1160,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 6.915
+    "wallSec": 5.049
    },
    "planet3:venus|q10|-|div=4|N=8": {
     "key": "planet3:venus|q10|-|div=4|N=8",
@@ -1186,7 +1186,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 6.203
+    "wallSec": 5.758
    },
    "confirm:earthmoon|q11|kappa0|kernel=k1|div=2|N=118": {
     "key": "confirm:earthmoon|q11|kappa0|kernel=k1|div=2|N=118",
@@ -1230,7 +1230,7 @@
     },
     "betaMax": 1.0076159691889976e-7,
     "isqSteps": 3481719,
-    "wallSec": 1365.156
+    "wallSec": 1266.221
    },
    "planet3:mars|q00|-|div=1|N=8": {
     "key": "planet3:mars|q00|-|div=1|N=8",
@@ -1256,7 +1256,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.226
+    "wallSec": 1.413
    },
    "planet3:mars|q10|-|div=1|N=8": {
     "key": "planet3:mars|q10|-|div=1|N=8",
@@ -1282,7 +1282,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.341
+    "wallSec": 1.421
    },
    "planet3:mars|q00|-|div=2|N=8": {
     "key": "planet3:mars|q00|-|div=2|N=8",
@@ -1308,7 +1308,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 2.243
+    "wallSec": 2.481
    },
    "planet3:mars|q10|-|div=2|N=8": {
     "key": "planet3:mars|q10|-|div=2|N=8",
@@ -1334,7 +1334,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 2.306
+    "wallSec": 2.325
    },
    "planet3:mars|q00|-|div=4|N=8": {
     "key": "planet3:mars|q00|-|div=4|N=8",
@@ -1360,7 +1360,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 4.131
+    "wallSec": 4.415
    },
    "planet3:mars|q10|-|div=4|N=8": {
     "key": "planet3:mars|q10|-|div=4|N=8",
@@ -1386,7 +1386,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 4.641
+    "wallSec": 4.708
    },
    "planet3:venus|q11|rd=7.086129718981915e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=4|N=8": {
     "key": "planet3:venus|q11|rd=7.086129718981915e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=4|N=8",
@@ -1420,7 +1420,7 @@
     "betaMax": 1.3738917663792057e-7,
     "isqSteps": 1520082,
     "overlap": 0,
-    "wallSec": 418.294
+    "wallSec": 401.165
    },
    "planet3:mars|q11|rd=1.6674840237472056e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=4|N=8": {
     "key": "planet3:mars|q11|rd=1.6674840237472056e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=4|N=8",
@@ -1454,7 +1454,7 @@
     "betaMax": 7.145306651096303e-8,
     "isqSteps": 1520731,
     "overlap": 0,
-    "wallSec": 407.512
+    "wallSec": 399.546
    },
    "planet3:venus|q11|rd=7.0861376838625795e-9|md=1|sun=1|rule=kappa0|kf=1.00000112401|kernel=k1|div=4|N=8": {
     "key": "planet3:venus|q11|rd=7.0861376838625795e-9|md=1|sun=1|rule=kappa0|kf=1.00000112401|kernel=k1|div=4|N=8",
@@ -1488,7 +1488,7 @@
     "betaMax": 1.3738933106470275e-7,
     "isqSteps": 1520082,
     "overlap": 0,
-    "wallSec": 461.115
+    "wallSec": 389.744
    },
    "confirm:earthmoon|q11|kappa0|kernel=k1|div=1|N=118": {
     "key": "confirm:earthmoon|q11|kappa0|kernel=k1|div=1|N=118",
@@ -1532,7 +1532,7 @@
     },
     "betaMax": 1.007616337262405e-7,
     "isqSteps": 1740860,
-    "wallSec": 753.58
+    "wallSec": 649.348
    },
    "planet3:venus|q11|rd=7.0861376838625795e-9|md=1|sun=1|rule=kappa0|kf=1.00000112401|kernel=k1|div=1|N=8": {
     "key": "planet3:venus|q11|rd=7.0861376838625795e-9|md=1|sun=1|rule=kappa0|kf=1.00000112401|kernel=k1|div=1|N=8",
@@ -1566,7 +1566,7 @@
     "betaMax": 1.3738404358990226e-7,
     "isqSteps": 380020,
     "overlap": 0,
-    "wallSec": 99.483
+    "wallSec": 96.517
    },
    "planet3:venus|q11|rd=7.0861376838625795e-9|md=1|sun=1|rule=kappa0|kf=1.00000112401|kernel=k1|div=2|N=8": {
     "key": "planet3:venus|q11|rd=7.0861376838625795e-9|md=1|sun=1|rule=kappa0|kf=1.00000112401|kernel=k1|div=2|N=8",
@@ -1600,7 +1600,7 @@
     "betaMax": 1.3738756635095825e-7,
     "isqSteps": 760041,
     "overlap": 0,
-    "wallSec": 229.083
+    "wallSec": 207.841
    },
    "planet3:mars|q11|rd=1.6674817613715814e-9|md=1|sun=1|rule=kappa0|kf=0.99999864324|kernel=k1|div=4|N=8": {
     "key": "planet3:mars|q11|rd=1.6674817613715814e-9|md=1|sun=1|rule=kappa0|kf=0.99999864324|kernel=k1|div=4|N=8",
@@ -1634,7 +1634,7 @@
     "betaMax": 7.145296956631353e-8,
     "isqSteps": 1520731,
     "overlap": 0,
-    "wallSec": 440.253
+    "wallSec": 388.635
    },
    "planet3:mars|q11|rd=1.6674817613715814e-9|md=1|sun=1|rule=kappa0|kf=0.99999864324|kernel=k1|div=1|N=8": {
     "key": "planet3:mars|q11|rd=1.6674817613715814e-9|md=1|sun=1|rule=kappa0|kf=0.99999864324|kernel=k1|div=1|N=8",
@@ -1668,7 +1668,7 @@
     "betaMax": 7.145143572820247e-8,
     "isqSteps": 380181,
     "overlap": 0,
-    "wallSec": 121.946
+    "wallSec": 100.658
    },
    "planet3:mars|q11|rd=1.6674817613715814e-9|md=1|sun=1|rule=kappa0|kf=0.99999864324|kernel=k1|div=2|N=8": {
     "key": "planet3:mars|q11|rd=1.6674817613715814e-9|md=1|sun=1|rule=kappa0|kf=0.99999864324|kernel=k1|div=2|N=8",
@@ -1702,7 +1702,7 @@
     "betaMax": 7.145245806257978e-8,
     "isqSteps": 760364,
     "overlap": 0,
-    "wallSec": 230.934
+    "wallSec": 191.228
    },
    "confirm:jupiter|q01|kappa0|kernel=k1|div=4|N=8": {
     "key": "confirm:jupiter|q01|kappa0|kernel=k1|div=4|N=8",
@@ -1732,7 +1732,7 @@
     "betaMax": 1.9935958559602402e-8,
     "isqSteps": 1520180,
     "overlap": 0,
-    "wallSec": 455.965,
+    "wallSec": 397.422,
     "status": "run"
    },
    "confirm:jupiter|q11|kappa0|kernel=k1|div=4|N=8": {
@@ -1763,7 +1763,7 @@
     "betaMax": 1.9935958548954473e-8,
     "isqSteps": 1520180,
     "overlap": 0,
-    "wallSec": 432.731,
+    "wallSec": 388.999,
     "status": "run"
    },
    "confirm:jupiter|q01|kappa0|kernel=k1|div=2|N=8": {
@@ -1794,7 +1794,7 @@
     "betaMax": 1.993583164511306e-8,
     "isqSteps": 760089,
     "overlap": 0,
-    "wallSec": 202,
+    "wallSec": 212.147,
     "status": "run"
    },
    "confirm:jupiter|q11|kappa0|kernel=k1|div=2|N=8": {
@@ -1825,7 +1825,7 @@
     "betaMax": 1.993583163448671e-8,
     "isqSteps": 760089,
     "overlap": 0,
-    "wallSec": 181.843,
+    "wallSec": 220.222,
     "status": "run"
    },
    "planet3:mercury|q11|rd=1.1915914187674497e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=2|N=8": {
@@ -1860,7 +1860,7 @@
     "betaMax": 3.2099791498396126e-7,
     "isqSteps": 760056,
     "overlap": 0,
-    "wallSec": 184.858
+    "wallSec": 211.567
    },
    "planet3:venus|q11|rd=7.086129718981915e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=2|N=8": {
     "key": "planet3:venus|q11|rd=7.086129718981915e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=2|N=8",
@@ -1894,7 +1894,7 @@
     "betaMax": 1.3738741192615196e-7,
     "isqSteps": 760041,
     "overlap": 0,
-    "wallSec": 175.168
+    "wallSec": 200.216
    },
    "planet3:mars|q11|rd=1.6674840237472056e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=2|N=8": {
     "key": "planet3:mars|q11|rd=1.6674840237472056e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=2|N=8",
@@ -1928,7 +1928,7 @@
     "betaMax": 7.145255500654371e-8,
     "isqSteps": 760364,
     "overlap": 0,
-    "wallSec": 176.221
+    "wallSec": 212.706
    },
    "confirm:jupiter|q01|kappa0|kernel=k1|div=1|N=8": {
     "key": "confirm:jupiter|q01|kappa0|kernel=k1|div=1|N=8",
@@ -1958,7 +1958,7 @@
     "betaMax": 1.9935578147920902e-8,
     "isqSteps": 380044,
     "overlap": 0,
-    "wallSec": 86.473,
+    "wallSec": 111.784,
     "status": "run"
    },
    "confirm:jupiter|q11|kappa0|kernel=k1|div=1|N=8": {
@@ -1989,7 +1989,7 @@
     "betaMax": 1.9935578137334324e-8,
     "isqSteps": 380044,
     "overlap": 0,
-    "wallSec": 86.103,
+    "wallSec": 111.325,
     "status": "run"
    },
    "planet3:mercury|q11|rd=1.1915914187674497e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=1|N=8": {
@@ -2024,7 +2024,7 @@
     "betaMax": 3.209975507737516e-7,
     "isqSteps": 380028,
     "overlap": 0,
-    "wallSec": 86.474
+    "wallSec": 114.934
    },
    "planet3:venus|q11|rd=7.086129718981915e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=1|N=8": {
     "key": "planet3:venus|q11|rd=7.086129718981915e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=1|N=8",
@@ -2058,7 +2058,7 @@
     "betaMax": 1.373838891690662e-7,
     "isqSteps": 380020,
     "overlap": 0,
-    "wallSec": 85.685
+    "wallSec": 117.781
    },
    "confirm:earthmoon|q00|-|div=1|N=118": {
     "key": "confirm:earthmoon|q00|-|div=1|N=118",
@@ -2099,7 +2099,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 4.585
+    "wallSec": 6.035
    },
    "confirm:earthmoon|q10|-|div=1|N=118": {
     "key": "confirm:earthmoon|q10|-|div=1|N=118",
@@ -2140,175 +2140,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 4.9
-   },
-   "confirm:jupiter|q00|-|div=4|N=8": {
-    "key": "confirm:jupiter|q00|-|div=4|N=8",
-    "spec": {
-     "via": "confirm",
-     "system": "jupiter",
-     "kind": "q00",
-     "div": 4,
-     "N": 8,
-     "ruleKey": "kappa0",
-     "kernel": "k1"
-    },
-    "h": 0.0788,
-    "dt": 0.0197,
-    "warnings": 0,
-    "detB": -0.0709518932993011,
-    "apsNew": -0.07095534982467942,
-    "periodDays": 4332.687090641033,
-    "ecc": 0.04837953646376436,
-    "nPeri": 8,
-    "complete": true,
-    "steps": 1520180,
-    "nan": false,
-    "betaMax": 0,
-    "isqSteps": 0,
-    "overlap": 0,
-    "wallSec": 4.502,
-    "status": "run"
-   },
-   "confirm:jupiter|q10|-|div=4|N=8": {
-    "key": "confirm:jupiter|q10|-|div=4|N=8",
-    "spec": {
-     "via": "confirm",
-     "system": "jupiter",
-     "kind": "q10",
-     "div": 4,
-     "N": 8,
-     "ruleKey": "kappa0",
-     "kernel": "k1"
-    },
-    "h": 0.0788,
-    "dt": 0.0197,
-    "warnings": 0,
-    "detB": -0.11248912576588577,
-    "apsNew": -0.11246734252998038,
-    "periodDays": 4332.68715971961,
-    "ecc": 0.048379543870674335,
-    "nPeri": 8,
-    "complete": true,
-    "steps": 1520180,
-    "nan": false,
-    "betaMax": 0,
-    "isqSteps": 0,
-    "overlap": 0,
-    "wallSec": 4.459,
-    "status": "run"
-   },
-   "confirm:jupiter|q00|-|div=2|N=8": {
-    "key": "confirm:jupiter|q00|-|div=2|N=8",
-    "spec": {
-     "via": "confirm",
-     "system": "jupiter",
-     "kind": "q00",
-     "div": 2,
-     "N": 8,
-     "ruleKey": "kappa0",
-     "kernel": "k1"
-    },
-    "h": 0.0788,
-    "dt": 0.0394,
-    "warnings": 0,
-    "detB": -0.07997845846857217,
-    "apsNew": -0.07998265466871898,
-    "periodDays": 4332.682889192641,
-    "ecc": 0.04837286323368799,
-    "nPeri": 8,
-    "complete": true,
-    "steps": 760089,
-    "nan": false,
-    "betaMax": 0,
-    "isqSteps": 0,
-    "overlap": 0,
-    "wallSec": 2.252,
-    "status": "run"
-   },
-   "confirm:jupiter|q10|-|div=2|N=8": {
-    "key": "confirm:jupiter|q10|-|div=2|N=8",
-    "spec": {
-     "via": "confirm",
-     "system": "jupiter",
-     "kind": "q10",
-     "div": 2,
-     "N": 8,
-     "ruleKey": "kappa0",
-     "kernel": "k1"
-    },
-    "h": 0.0788,
-    "dt": 0.0394,
-    "warnings": 0,
-    "detB": -0.12150592907551708,
-    "apsNew": -0.12149469775600306,
-    "periodDays": 4332.682958271979,
-    "ecc": 0.04837287064166436,
-    "nPeri": 8,
-    "complete": true,
-    "steps": 760089,
-    "nan": false,
-    "betaMax": 0,
-    "isqSteps": 0,
-    "overlap": 0,
-    "wallSec": 2.601,
-    "status": "run"
-   },
-   "confirm:jupiter|q00|-|div=1|N=8": {
-    "key": "confirm:jupiter|q00|-|div=1|N=8",
-    "spec": {
-     "via": "confirm",
-     "system": "jupiter",
-     "kind": "q00",
-     "div": 1,
-     "N": 8,
-     "ruleKey": "kappa0",
-     "kernel": "k1"
-    },
-    "h": 0.0788,
-    "dt": 0.0788,
-    "warnings": 0,
-    "detB": -0.11608803980932397,
-    "apsNew": -0.11609195261241287,
-    "periodDays": 4332.674509147152,
-    "ecc": 0.04835953596345825,
-    "nPeri": 8,
-    "complete": true,
-    "steps": 380044,
-    "nan": false,
-    "betaMax": 0,
-    "isqSteps": 0,
-    "overlap": 0,
-    "wallSec": 1.216,
-    "status": "run"
-   },
-   "confirm:jupiter|q10|-|div=1|N=8": {
-    "key": "confirm:jupiter|q10|-|div=1|N=8",
-    "spec": {
-     "via": "confirm",
-     "system": "jupiter",
-     "kind": "q10",
-     "div": 1,
-     "N": 8,
-     "ruleKey": "kappa0",
-     "kernel": "k1"
-    },
-    "h": 0.0788,
-    "dt": 0.0788,
-    "warnings": 0,
-    "detB": -0.1576086453823951,
-    "apsNew": -0.1576040078715522,
-    "periodDays": 4332.674578225342,
-    "ecc": 0.04835954337350122,
-    "nPeri": 8,
-    "complete": true,
-    "steps": 380044,
-    "nan": false,
-    "betaMax": 0,
-    "isqSteps": 0,
-    "overlap": 0,
-    "wallSec": 1.283,
-    "status": "run"
+    "wallSec": 6.266
    },
    "planet3:mars|q11|rd=1.6674840237472056e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=1|N=8": {
     "key": "planet3:mars|q11|rd=1.6674840237472056e-9|md=1|sun=1|rule=kappa0|kf=1|kernel=k1|div=1|N=8",
@@ -2342,7 +2174,175 @@
     "betaMax": 7.145153267077229e-8,
     "isqSteps": 380181,
     "overlap": 0,
-    "wallSec": 90.936
+    "wallSec": 121.57
+   },
+   "confirm:jupiter|q00|-|div=4|N=8": {
+    "key": "confirm:jupiter|q00|-|div=4|N=8",
+    "spec": {
+     "via": "confirm",
+     "system": "jupiter",
+     "kind": "q00",
+     "div": 4,
+     "N": 8,
+     "ruleKey": "kappa0",
+     "kernel": "k1"
+    },
+    "h": 0.0788,
+    "dt": 0.0197,
+    "warnings": 0,
+    "detB": -0.0709518932993011,
+    "apsNew": -0.07095534982467942,
+    "periodDays": 4332.687090641033,
+    "ecc": 0.04837953646376436,
+    "nPeri": 8,
+    "complete": true,
+    "steps": 1520180,
+    "nan": false,
+    "betaMax": 0,
+    "isqSteps": 0,
+    "overlap": 0,
+    "wallSec": 5.178,
+    "status": "run"
+   },
+   "confirm:jupiter|q00|-|div=2|N=8": {
+    "key": "confirm:jupiter|q00|-|div=2|N=8",
+    "spec": {
+     "via": "confirm",
+     "system": "jupiter",
+     "kind": "q00",
+     "div": 2,
+     "N": 8,
+     "ruleKey": "kappa0",
+     "kernel": "k1"
+    },
+    "h": 0.0788,
+    "dt": 0.0394,
+    "warnings": 0,
+    "detB": -0.07997845846857217,
+    "apsNew": -0.07998265466871898,
+    "periodDays": 4332.682889192641,
+    "ecc": 0.04837286323368799,
+    "nPeri": 8,
+    "complete": true,
+    "steps": 760089,
+    "nan": false,
+    "betaMax": 0,
+    "isqSteps": 0,
+    "overlap": 0,
+    "wallSec": 3.05,
+    "status": "run"
+   },
+   "confirm:jupiter|q10|-|div=4|N=8": {
+    "key": "confirm:jupiter|q10|-|div=4|N=8",
+    "spec": {
+     "via": "confirm",
+     "system": "jupiter",
+     "kind": "q10",
+     "div": 4,
+     "N": 8,
+     "ruleKey": "kappa0",
+     "kernel": "k1"
+    },
+    "h": 0.0788,
+    "dt": 0.0197,
+    "warnings": 0,
+    "detB": -0.11248912576588577,
+    "apsNew": -0.11246734252998038,
+    "periodDays": 4332.68715971961,
+    "ecc": 0.048379543870674335,
+    "nPeri": 8,
+    "complete": true,
+    "steps": 1520180,
+    "nan": false,
+    "betaMax": 0,
+    "isqSteps": 0,
+    "overlap": 0,
+    "wallSec": 6.106,
+    "status": "run"
+   },
+   "confirm:jupiter|q00|-|div=1|N=8": {
+    "key": "confirm:jupiter|q00|-|div=1|N=8",
+    "spec": {
+     "via": "confirm",
+     "system": "jupiter",
+     "kind": "q00",
+     "div": 1,
+     "N": 8,
+     "ruleKey": "kappa0",
+     "kernel": "k1"
+    },
+    "h": 0.0788,
+    "dt": 0.0788,
+    "warnings": 0,
+    "detB": -0.11608803980932397,
+    "apsNew": -0.11609195261241287,
+    "periodDays": 4332.674509147152,
+    "ecc": 0.04835953596345825,
+    "nPeri": 8,
+    "complete": true,
+    "steps": 380044,
+    "nan": false,
+    "betaMax": 0,
+    "isqSteps": 0,
+    "overlap": 0,
+    "wallSec": 1.41,
+    "status": "run"
+   },
+   "confirm:jupiter|q10|-|div=2|N=8": {
+    "key": "confirm:jupiter|q10|-|div=2|N=8",
+    "spec": {
+     "via": "confirm",
+     "system": "jupiter",
+     "kind": "q10",
+     "div": 2,
+     "N": 8,
+     "ruleKey": "kappa0",
+     "kernel": "k1"
+    },
+    "h": 0.0788,
+    "dt": 0.0394,
+    "warnings": 0,
+    "detB": -0.12150592907551708,
+    "apsNew": -0.12149469775600306,
+    "periodDays": 4332.682958271979,
+    "ecc": 0.04837287064166436,
+    "nPeri": 8,
+    "complete": true,
+    "steps": 760089,
+    "nan": false,
+    "betaMax": 0,
+    "isqSteps": 0,
+    "overlap": 0,
+    "wallSec": 3.45,
+    "status": "run"
+   },
+   "confirm:jupiter|q10|-|div=1|N=8": {
+    "key": "confirm:jupiter|q10|-|div=1|N=8",
+    "spec": {
+     "via": "confirm",
+     "system": "jupiter",
+     "kind": "q10",
+     "div": 1,
+     "N": 8,
+     "ruleKey": "kappa0",
+     "kernel": "k1"
+    },
+    "h": 0.0788,
+    "dt": 0.0788,
+    "warnings": 0,
+    "detB": -0.1576086453823951,
+    "apsNew": -0.1576040078715522,
+    "periodDays": 4332.674578225342,
+    "ecc": 0.04835954337350122,
+    "nPeri": 8,
+    "complete": true,
+    "steps": 380044,
+    "nan": false,
+    "betaMax": 0,
+    "isqSteps": 0,
+    "overlap": 0,
+    "wallSec": 1.946,
+    "status": "run"
    }
   }
  },
@@ -3166,7 +3166,7 @@
      "div": 2,
      "n": 2,
      "steps": 6963437,
-     "wallSec": 19.427
+     "wallSec": 19.82
     },
     "earthmoon|drag|h/2": {
      "system": "earthmoon",
@@ -3174,7 +3174,7 @@
      "div": 2,
      "n": 1,
      "steps": 3481719,
-     "wallSec": 1365.156
+     "wallSec": 1266.221
     },
     "earthmoon|drag|h/1": {
      "system": "earthmoon",
@@ -3182,7 +3182,7 @@
      "div": 1,
      "n": 1,
      "steps": 1740860,
-     "wallSec": 753.58
+     "wallSec": 649.348
     },
     "jupiter|drag|h/4": {
      "system": "jupiter",
@@ -3190,7 +3190,7 @@
      "div": 4,
      "n": 2,
      "steps": 3040360,
-     "wallSec": 888.6959999999999
+     "wallSec": 786.421
     },
     "jupiter|drag|h/2": {
      "system": "jupiter",
@@ -3198,7 +3198,7 @@
      "div": 2,
      "n": 2,
      "steps": 1520178,
-     "wallSec": 383.84299999999996
+     "wallSec": 432.369
     },
     "jupiter|drag|h/1": {
      "system": "jupiter",
@@ -3206,7 +3206,7 @@
      "div": 1,
      "n": 2,
      "steps": 760088,
-     "wallSec": 172.576
+     "wallSec": 223.109
     },
     "earthmoon|nodrag|h/1": {
      "system": "earthmoon",
@@ -3214,7 +3214,7 @@
      "div": 1,
      "n": 2,
      "steps": 3481720,
-     "wallSec": 9.485
+     "wallSec": 12.301
     },
     "jupiter|nodrag|h/4": {
      "system": "jupiter",
@@ -3222,7 +3222,7 @@
      "div": 4,
      "n": 2,
      "steps": 3040360,
-     "wallSec": 8.960999999999999
+     "wallSec": 11.283999999999999
     },
     "jupiter|nodrag|h/2": {
      "system": "jupiter",
@@ -3230,7 +3230,7 @@
      "div": 2,
      "n": 2,
      "steps": 1520178,
-     "wallSec": 4.853
+     "wallSec": 6.5
     },
     "jupiter|nodrag|h/1": {
      "system": "jupiter",
@@ -3238,15 +3238,15 @@
      "div": 1,
      "n": 2,
      "steps": 760088,
-     "wallSec": 2.4989999999999997
+     "wallSec": 3.356
     }
    },
    "rate": {
     "jupiter": {
-     "rateStepsPerSec": 3681.801102334417
+     "rateStepsPerSec": 3690.012962072933
     },
     "earthmoon": {
-     "rateStepsPerSec": 2464.9503288753294
+     "rateStepsPerSec": 2726.3852150457647
     }
    },
    "stage2": {
@@ -3262,29 +3262,29 @@
      },
      "h4": {
       "steps": 1520176,
-      "spentSec": 413
+      "spentSec": 412
      }
     },
     "earthmoon": {
      "h": {
       "steps": 1740860,
-      "spentSec": 706
+      "spentSec": 639
      },
      "h2": {
       "steps": 3481720,
-      "spentSec": 1412
+      "spentSec": 1277
      },
      "h4": {
       "steps": 6963440,
-      "spentSec": 2825
+      "spentSec": 2554
      },
      "long354": {
       "steps": 5222580,
-      "spentSec": 2119
+      "spentSec": 1916
      },
      "long1062": {
       "steps": 15667740,
-      "spentSec": 6356
+      "spentSec": 5747
      }
     }
    }
@@ -3293,92 +3293,92 @@
    "mercury|nodrag|h/1": {
     "n": 2,
     "steps": 760056,
-    "wallSec": 2.73
+    "wallSec": 2.465
    },
    "mercury|nodrag|h/2": {
     "n": 2,
     "steps": 1520112,
-    "wallSec": 4.482
+    "wallSec": 4.41
    },
    "mercury|nodrag|h/4": {
     "n": 2,
     "steps": 3040224,
-    "wallSec": 8.454
+    "wallSec": 8.786999999999999
    },
    "mercury|drag|h/4": {
     "n": 2,
     "steps": 3040224,
-    "wallSec": 743.9449999999999
+    "wallSec": 731.937
    },
    "venus|nodrag|h/1": {
     "n": 2,
     "steps": 760040,
-    "wallSec": 2.9859999999999998
+    "wallSec": 3.1799999999999997
    },
    "mercury|drag|h/1": {
     "n": 2,
     "steps": 760056,
-    "wallSec": 192.94299999999998
+    "wallSec": 210.00799999999998
    },
    "mercury|drag|h/2": {
     "n": 2,
     "steps": 1520112,
-    "wallSec": 408.669
+    "wallSec": 420.563
    },
    "venus|nodrag|h/2": {
     "n": 2,
     "steps": 1520082,
-    "wallSec": 5.631
+    "wallSec": 4.881
    },
    "venus|nodrag|h/4": {
     "n": 2,
     "steps": 3040162,
-    "wallSec": 13.118
+    "wallSec": 10.807
    },
    "mars|nodrag|h/1": {
     "n": 2,
     "steps": 760362,
-    "wallSec": 2.567
+    "wallSec": 2.834
    },
    "mars|nodrag|h/2": {
     "n": 2,
     "steps": 1520728,
-    "wallSec": 4.5489999999999995
+    "wallSec": 4.806
    },
    "mars|nodrag|h/4": {
     "n": 2,
     "steps": 3041462,
-    "wallSec": 8.772
+    "wallSec": 9.123000000000001
    },
    "venus|drag|h/4": {
     "n": 2,
     "steps": 3040164,
-    "wallSec": 879.409
+    "wallSec": 790.9090000000001
    },
    "mars|drag|h/4": {
     "n": 2,
     "steps": 3041462,
-    "wallSec": 847.765
+    "wallSec": 788.181
    },
    "venus|drag|h/1": {
     "n": 2,
     "steps": 760040,
-    "wallSec": 185.168
+    "wallSec": 214.298
    },
    "venus|drag|h/2": {
     "n": 2,
     "steps": 1520082,
-    "wallSec": 404.251
+    "wallSec": 408.057
    },
    "mars|drag|h/1": {
     "n": 2,
     "steps": 760362,
-    "wallSec": 212.882
+    "wallSec": 222.228
    },
    "mars|drag|h/2": {
     "n": 2,
     "steps": 1520728,
-    "wallSec": 407.155
+    "wallSec": 403.93399999999997
    }
   },
   "moonPinnedSun": true,
@@ -3396,74 +3396,74 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0.065
+   "wallSec": 0.063
   },
   "T": {
-   "wallSec": 0.007
+   "wallSec": 0.009
   },
   "E": {
-   "wallSec": 3990.262
+   "wallSec": 3836.085
   },
   "K": {
-   "wallSec": 0.001
+   "wallSec": 0.002
   },
   "R": {
-   "wallSec": 0.001
+   "wallSec": 0.004
   },
   "D": {
-   "wallSec": 0.001
+   "wallSec": 0.002
   },
   "M": {
-   "wallSec": 0
+   "wallSec": 0.002
   }
  },
  "stats": {
   "runs": 54,
   "steps": 58235446
  },
- "elapsedS": 3991.838,
+ "elapsedS": 3838.094,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第313便d",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T18:21:31.942Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-09T22:27:26.233Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
     "bytes": 194518,
     "sha256": "e724f91935066ce8205f01ad755e0e9c8eef957202c25ffbe72bdf82d19f060a",
-    "mtime": "2026-11-24T05:41:44.929Z"
+    "mtime": "2026-12-06T17:18:23.555Z"
    },
    {
     "file": "tests/data-w306a-decl305.json",
     "bytes": 25529,
     "sha256": "ed22f3e086bac8c11a09145953e46a7d0f02d2344a1f806f3a37d89d5b2e1f1a",
-    "mtime": "2026-11-24T05:41:44.929Z"
+    "mtime": "2026-12-06T17:18:23.555Z"
    },
    {
     "file": "tests/out/an336-w306a.json",
     "bytes": 89979,
-    "sha256": "9eddeea81fc3b486bf91333b976d442f7fa86249cc561b97becffb5538e64704",
-    "mtime": "2026-11-26T17:14:57.958Z"
+    "sha256": "686b601f6eb9cad94896f04b11af33245a71471f7bc800335c57a0eae5fbd37f",
+    "mtime": "2026-12-09T21:23:25.831Z"
    },
    {
     "file": "paper/data/pn1-ephemeris-candidates.csv",
     "bytes": 21528,
     "sha256": "970fe0843da886e28e789fe10ad10bc26f9939ad5a826a7353016c01fe8beba8",
-    "mtime": "2026-11-24T05:41:44.906Z"
+    "mtime": "2026-12-06T17:18:23.539Z"
    },
    {
     "file": "paper/data/pn1-primary-audit-20261015.csv",
     "bytes": 4489,
     "sha256": "d07e8f91249e11dd70ebe666e5691f69ad1be78d06761b0d3d760f9263844446",
-    "mtime": "2026-11-24T05:41:44.906Z"
+    "mtime": "2026-12-06T17:18:23.539Z"
    }
   ],
   "code": [
@@ -3471,91 +3471,91 @@
     "file": "tests/exp-w313d-k1confirm.mjs",
     "bytes": 37140,
     "sha256": "2c70ad05268b59f30506eaa77f28f41991411ec2d44b790ed557510b97702523",
-    "mtime": "2026-11-24T05:41:45.009Z"
+    "mtime": "2026-12-06T17:18:23.622Z"
    },
    {
     "file": "tests/lib-w315c-legacy7.mjs",
     "bytes": 6556,
     "sha256": "a375d959d4f13ff833938bb0b3c63b1c059428f616b69d95bfb1a6f0140072fe",
-    "mtime": "2026-11-24T05:41:45.069Z"
+    "mtime": "2026-12-06T17:18:23.670Z"
    },
    {
     "file": "tests/exp-w312d-confirm.mjs",
     "bytes": 52144,
     "sha256": "9ada64437dca1d0b0a9dbd5a799c30b8ba670019b184b7dd8088dd6ad8178f9e",
-    "mtime": "2026-11-24T05:41:45.005Z"
+    "mtime": "2026-12-06T17:18:23.622Z"
    },
    {
     "file": "tests/lib-w312d-confirm.mjs",
     "bytes": 19950,
     "sha256": "3da97537c3c0e9feda171b17a68dde2960adbb38f02b657bda30c7cfa844ee63",
-    "mtime": "2026-11-24T05:41:45.065Z"
+    "mtime": "2026-12-06T17:18:23.670Z"
    },
    {
     "file": "tests/exp-w311d-planet3.mjs",
     "bytes": 66373,
     "sha256": "1e643e00f24f926a75fa9e311f08a0de5235cfccb6c4a009697b8a15ca4f7c13",
-    "mtime": "2026-11-24T05:41:45.005Z"
+    "mtime": "2026-12-06T17:18:23.622Z"
    },
    {
     "file": "tests/lib-w311d-planet3.mjs",
     "bytes": 23994,
     "sha256": "46c10ca1b5641f00e3458cb12e427ebf11402b5b1d88ecfd2cf6ab1bde97493c",
-    "mtime": "2026-11-24T05:41:45.065Z"
+    "mtime": "2026-12-06T17:18:23.670Z"
    },
    {
     "file": "tests/exp-w303c-earthmoon.mjs",
     "bytes": 73463,
     "sha256": "11b93ede35632be26dbe4fc9050fafd7ea4d688c723c028c5af861d3187cd7da",
-    "mtime": "2026-11-24T05:41:44.997Z"
+    "mtime": "2026-12-06T17:18:23.614Z"
    },
    {
     "file": "tests/lib-w306a-an336.mjs",
     "bytes": 15115,
     "sha256": "a26d12de0e5b9a4ca3e6a13df85d613103e0b6539a318deb4eaad01d9c2c3ed3",
-    "mtime": "2026-11-24T05:41:45.065Z"
+    "mtime": "2026-12-06T17:18:23.670Z"
    },
    {
     "file": "tests/lib-w304e-apsis.mjs",
     "bytes": 13145,
     "sha256": "10a7133bcd289d70ecdd85fbcc10543b7291119ca83a5d51972d94ca216d43f8",
-    "mtime": "2026-11-24T05:41:45.065Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    },
    {
     "file": "tests/exp-w299c-planets3d.mjs",
     "bytes": 52888,
     "sha256": "33bc2b4c801d143a33bd5dea5491fc37773a826c4454e684e77432248a1a6b5b",
-    "mtime": "2026-11-24T05:41:44.993Z"
+    "mtime": "2026-12-06T17:18:23.610Z"
    },
    {
     "file": "tests/lib-w299c-planets3d.mjs",
     "bytes": 16742,
     "sha256": "2a011b455f8fa09e351f853712c37e25a6322b2c87d5ef05d51815670aad50cc",
-    "mtime": "2026-11-24T05:41:45.061Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    },
    {
     "file": "tests/lib-w337f-jsonread.mjs",
     "bytes": 26506,
     "sha256": "2c2cf9533fac811574b301b5a2a8107a3f4de2345a0b7578b168e58f56d882a5",
-    "mtime": "2026-11-24T05:41:45.093Z"
+    "mtime": "2026-12-06T17:18:23.690Z"
    }
   ],
   "codeSha256": "d031c79e83fa01ebbafed9e0bdcc788798bdd7438f4077621063631cec534577",
@@ -3642,11 +3642,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1389,
-   "segments": 1220,
-   "closureShare": 0.2936
+   "names": 1395,
+   "segments": 1226,
+   "closureShare": 0.2925
   },
-  "scopeSha256": "e7ef8f14a14992fc34d5232aee223175e66aa1fc96000758defed10056b35248",
+  "scopeSha256": "8fa76e154b612af11a656346cee531a606204c3699696c6bfa8eb7a5a381dfff",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -3663,7 +3663,7 @@
    },
    {
     "file": "tests/out/an336-w306a.json",
-    "stableSha256": "4ef6c64c752c3c95c300cd61b0a0985edc7ba66b087ae806dbaa8fd39c1c15f1",
+    "stableSha256": "bfabc6f34b7a1c8e936a9e75eb7f7a5693df2282e6792a04a0a50faefa2d40ae",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
