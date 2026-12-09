@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第291便b",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T12:31:26.850Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-09T18:57:58.308Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -18,55 +18,55 @@
     "file": "tests/exp-w291b-pnsources.mjs",
     "bytes": 34724,
     "sha256": "0846a1d9f26ad540219c860498f073816e05ebb63cfd7263278e37ed2726dcfd",
-    "mtime": "2026-11-24T05:41:44.989Z"
+    "mtime": "2026-12-06T17:18:23.606Z"
    },
    {
     "file": "tests/lib-w285b-gr1pn.mjs",
     "bytes": 19554,
     "sha256": "167900af9fbcc8b980111c665d7beeab263560da063614263772e878aa05ea88",
-    "mtime": "2026-11-24T05:41:45.061Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    },
    {
     "file": "tests/lib-w282b-geo1.mjs",
     "bytes": 19581,
     "sha256": "b58a324fdfcd66c83f9f64540fe0235a204f1892574905675013e9b256a05c1a",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    },
    {
     "file": "tests/lib-w280d-charoninput.mjs",
     "bytes": 22952,
     "sha256": "53d308ce7d3f14067cb8dc8f038d1b5faad5b80dec087c7fe0835de6cad3150d",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w277b-charondfm.mjs",
     "bytes": 12728,
     "sha256": "4e9be37415c45969b4a4904fedd5bf791ee37efb82e6a2c80295c57bf95d205b",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    },
    {
     "file": "tests/lib-w302a-wbg.mjs",
     "bytes": 9488,
     "sha256": "a3d9ab55b53fe0204c3cf219250eae184d812f3138b1831d94c5da2b5486f887",
-    "mtime": "2026-11-24T05:41:45.065Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    }
   ],
   "codeSha256": "9c740d664b10713b88f07455b1fa201403189740b896cbb7dab3455edc6de2f2",
@@ -122,11 +122,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1335,
-   "segments": 1166,
-   "closureShare": 0.2822
+   "names": 1341,
+   "segments": 1172,
+   "closureShare": 0.2812
   },
-  "scopeSha256": "7280e44547015dc31f21bcef70aa2515c8d268836b966a1ab827215bc168fe87",
+  "scopeSha256": "f5586ab66b5ca146815cb80d52c0839e4cdf3949eaa0f213c89c3218beabecbd",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -177,9 +177,9 @@
   "pn1Version": "w285b-eih-1",
   "note": "基点 html は git show の一時ファイル(終了後に削除)"
  },
- "nowSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
+ "nowSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
  "A": {
-  "n": 189,
+  "n": 191,
   "kf0Books": 28,
   "increased": [
    "gclock",
@@ -266,6 +266,7 @@
    "uranusSunInertial3d",
    "neptuneSunInertial3d",
    "solarSystem16Inertial3d",
+   "internalHeatBudget3d",
    "mercuryMeshMigrate3d",
    "plutoCharonInertial",
    "plutoCharonInertialFit",
@@ -280,6 +281,7 @@
    "chainBurstShell3d",
    "coord3dKeplerTilt",
    "coord3dSpinPrecess",
+   "twoBodyGyro3d",
    "twoBodyOnly3d",
    "binaryCheckEqualInertial3d",
    "binaryCheckRatio3Inertial3d",
@@ -3814,6 +3816,35 @@
    "xkLock326": false
   },
   {
+   "id": "internalHeatBudget3d",
+   "emoji": "📒",
+   "role": null,
+   "cls": "principle",
+   "n": 5,
+   "geoPN": 3,
+   "kFrame": 0,
+   "lambdaPN": 0,
+   "G": 6.674,
+   "kf0": false,
+   "srcBase": null,
+   "srcNow": 5,
+   "srcIncreased": false,
+   "inBase": false,
+   "inertialLaw": true,
+   "geo4Migrated": false,
+   "bitSame": false,
+   "sigSame": null,
+   "nan": false,
+   "conf": null,
+   "err": null,
+   "lambdaBase": null,
+   "lam297": false,
+   "timeStdOnly": false,
+   "coord3d299": false,
+   "realMass325": false,
+   "xkLock326": false
+  },
+  {
    "id": "mercuryGeoToy3",
    "emoji": "🔁",
    "role": "retired",
@@ -5293,6 +5324,35 @@
    "xkLock326": false
   },
   {
+   "id": "twoBodyGyro3d",
+   "emoji": "🔄",
+   "role": null,
+   "cls": "principle",
+   "n": 2,
+   "geoPN": 3,
+   "kFrame": 0,
+   "lambdaPN": 0,
+   "G": 1,
+   "kf0": false,
+   "srcBase": null,
+   "srcNow": 2,
+   "srcIncreased": false,
+   "inBase": false,
+   "inertialLaw": true,
+   "geo4Migrated": false,
+   "bitSame": false,
+   "sigSame": null,
+   "nan": false,
+   "conf": null,
+   "err": null,
+   "lambdaBase": null,
+   "lam297": false,
+   "timeStdOnly": false,
+   "coord3d299": false,
+   "realMass325": false,
+   "xkLock326": false
+  },
+  {
    "id": "twoBodyOnly3d",
    "emoji": "👥",
    "role": null,
@@ -6478,13 +6538,13 @@
  ],
  "headless": {
   "now": {
-   "wallSec": 0.065,
+   "wallSec": 0.094,
    "errors": 0
   },
   "base": {
-   "wallSec": 0.106,
+   "wallSec": 0.144,
    "errors": 0
   }
  },
- "elapsedS": 129.302
+ "elapsedS": 133.677
 }
