@@ -24,7 +24,8 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
 import * as G359 from './lib-w359c-gyroadopt.mjs';
 import * as L from './lib-w368a-gyro.mjs';
-const REGEN_SCOPE = null;   // 統合の時に統括が deriveScope で引いて置く(枝では null —— scopeStamp は宣言の無い器を全体の hash で数える)
+// 第281便a の領域 hash の宣言(器と lib と import の閉包から deriveScope で引いた下限 —— roots に import した lib の閉包の名が入る)
+const REGEN_SCOPE = {"presets":["alphaCenABInertial3d","binaryCheckEqualInertial3d","binaryCheckRatio3Inertial3d","chainDiskToy3dTilt","coord3dSpinPrecess","earthMoon","earthMoonOnly3d","earthMoonSunInertial3d","galaxy","gas","jupiterGalilean","jupiterSunInertial3d","marsMoonsReal","marsSunInertial3d","mercury","mercuryReal","mercurySunInertial3d","neptuneReal","neptuneSunInertial3d","plutoCharonDiagInput","plutoCharonInertialFit","psrB1534","psrDoubleABInertial3d","psrJ1757DFM","psrJ1946DFM","saturn","saturnRingReal","saturnRotVertExplore3d","saturnSunInertial3d","siriusABInertial3d","solarSystem16Inertial3d","twoBodyGyro3d","twoBodyOnly3d","uranusReal","uranusSunInertial3d","venusReal","venusSunInertial3d"],"roots":["DT","HP.allPresets","HP.coord3d","HP.validatePreset","T","TL","ab","ch","ctx","cv","cw","pnSource"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const HARNESS_VERSION = 'w368a-gyro-1';

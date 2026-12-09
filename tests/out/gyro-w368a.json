@@ -544,7 +544,7 @@
  "pageErrors": [],
  "timing": {
   "measure": {
-   "wallSec": 158.274
+   "wallSec": 171.172
   }
  },
  "gates": {
@@ -578,13 +578,13 @@
   "nan": true
  },
  "ok": true,
- "elapsedS": 158.5,
+ "elapsedS": 173.026,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便a",
   "target": "beta/index.html",
   "targetSha256": "e2702def6e5ca3539594954208f2e68db5a0ec7466035414262115550bbf73e0",
-  "generatedAt": "2026-12-09T07:47:48.490Z",
+  "generatedAt": "2026-12-09T08:13:12.962Z",
   "inputs": [
    {
     "file": "beta/index.html",
@@ -596,9 +596,9 @@
   "code": [
    {
     "file": "tests/exp-w368a-gyro.mjs",
-    "bytes": 23556,
-    "sha256": "8309fa84156c58b57e98813496250fca1822e807f9a697fd3ce0328ba7167bc8",
-    "mtime": "2026-12-09T07:05:10.278Z"
+    "bytes": 24399,
+    "sha256": "011d3c043b5678885449874dedd967c23f4c77706cac5189461a34fa042b1e41",
+    "mtime": "2026-12-09T08:10:12.440Z"
    },
    {
     "file": "tests/lib-w368a-gyro.mjs",
@@ -631,7 +631,7 @@
     "mtime": "2026-12-09T06:40:30.724Z"
    }
   ],
-  "codeSha256": "875b72c18b8649e2a9ca51e8c459a3f8ca7d29012b6b17f5f27076abbbad77dc",
+  "codeSha256": "9923712fd2aa7c08e9199e574fcf80aa1b16e71ae90ca3213228b28ee5dd0804",
   "harnessVersion": "w368a-gyro-1",
   "stage": "gyro-368a",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)",
@@ -641,6 +641,70 @@
    "〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない",
    "軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)"
   ],
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "alphaCenABInertial3d",
+    "binaryCheckEqualInertial3d",
+    "binaryCheckRatio3Inertial3d",
+    "chainDiskToy3dTilt",
+    "coord3dSpinPrecess",
+    "earthMoon",
+    "earthMoonOnly3d",
+    "earthMoonSunInertial3d",
+    "galaxy",
+    "gas",
+    "jupiterGalilean",
+    "jupiterSunInertial3d",
+    "marsMoonsReal",
+    "marsSunInertial3d",
+    "mercury",
+    "mercuryReal",
+    "mercurySunInertial3d",
+    "neptuneReal",
+    "neptuneSunInertial3d",
+    "plutoCharonDiagInput",
+    "plutoCharonInertialFit",
+    "psrB1534",
+    "psrDoubleABInertial3d",
+    "psrJ1757DFM",
+    "psrJ1946DFM",
+    "saturn",
+    "saturnRingReal",
+    "saturnRotVertExplore3d",
+    "saturnSunInertial3d",
+    "siriusABInertial3d",
+    "solarSystem16Inertial3d",
+    "twoBodyGyro3d",
+    "twoBodyOnly3d",
+    "uranusReal",
+    "uranusSunInertial3d",
+    "venusReal",
+    "venusSunInertial3d"
+   ],
+   "roots": [
+    "DT",
+    "HP.allPresets",
+    "HP.coord3d",
+    "HP.validatePreset",
+    "T",
+    "TL",
+    "ab",
+    "ch",
+    "ctx",
+    "cv",
+    "cw",
+    "pnSource"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "names": 1350,
+   "segments": 1181,
+   "closureShare": 0.2826
+  },
+  "scopeSha256": "3a4a9d1b91cdccebfdbfb9f6bd2a13dc559d4a22c3f8ee87c3915f3419fd35b8",
+  "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
  }

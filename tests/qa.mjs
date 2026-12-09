@@ -91661,7 +91661,8 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
         for (const p of all) {
           if (p.physics && p.physics.coord === '3d') n3++;
           const rdq = p.physics && p.physics.relativeDrag, iv = rdq && rdq.invSq, sd = rdq && rdq.spinDrag;
-          if (iv && iv.sourceMoment && !(p.id === 'alphaCenABInertial3dJ' || p.id === 'psrDoubleABInertial3d')) nSm++;   // 第324便b(AN514・AN515・R280): 🔸(kind J)と 📟(kind obsSpin)は sourceMoment を宣言する新しい本(在位の本は今も 1 本も宣言しない —— behavior.obsSpin324b が 2 本を照合)
+          if (iv && iv.sourceMoment && !(p.id === 'alphaCenABInertial3dJ' || p.id === 'psrDoubleABInertial3d' || p.id === 'twoBodyGyro3d')) nSm++;   // 第324便b(AN514・AN515・R280): 🔸(kind J)と 📟(kind obsSpin)は sourceMoment を宣言する新しい本(在位の本は今も 1 本も宣言しない —— behavior.obsSpin324b が 2 本を照合)
+          //   第368便a(R566): 🔄 は sourceMoment {kind:"obs"} を宣言する新しい本(在位の本は今も 1 本も宣言しない)—— behavior.gyro368a が照合
           if (sd && sd.axisHold && sd.axisHold.balance === 'background') nBal++;
         }
         if (nSm !== 0 || nBal !== 0) bad.push('① 内蔵の本に sourceMoment・balance:"background" を宣言した本がある: ' + nSm + '・' + nBal);
@@ -141743,6 +141744,24 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const okDecl = !!bk && bk.emoji === '🔄' && sd && sd.gyro === 'on' && sd.axial === 'on' && !sd.axisHold && bk.bodies.length === 2
           && js(bk.bodies[0].gyro) === js({ g: 1, rho: 0.5 }) && !bk.bodies[1].gyro && !bk.claims && !bk.fitRecord;
         if (!okDecl) bad.push('③ 本の宣言(🔄・本の鍵 gyro:"on" と axial:"on"・axisHold なし・2 体・受け手の gyro {g 1, rho 0.5}・源に gyro なし・claims と fitRecord なし)');
+        // ③′ 源のモーメントの宣言(名指しで外した本の照合 —— 第324便b の作法): (ア) 🔄 の sourceMoment は字のとおり {kind:"obs"}(鍵は kind だけ)
+        //   (イ) 内蔵の本で sourceMoment を宣言する本の id の集合は字のとおり 3 本 —— 変異の写し(宣言を外す・kind を変える・別の本に足す)で落ちる
+        const SM_IDS368 = ['alphaCenABInertial3dJ', 'psrDoubleABInertial3d', 'twoBodyGyro3d'];
+        const smOk368 = (bkx) => { const iv = bkx && bkx.physics && bkx.physics.relativeDrag && bkx.physics.relativeDrag.invSq; return !!iv && js(iv.sourceMoment) === js({ kind: 'obs' }); };
+        const smSet368 = (PP) => PP.filter((q) => q.physics && q.physics.relativeDrag && q.physics.relativeDrag.invSq && q.physics.relativeDrag.invSq.sourceMoment).map((q) => q.id).sort();
+        const smSetOk368 = (PP) => js(smSet368(PP)) === js(SM_IDS368.slice().sort());
+        if (!smOk368(bk)) bad.push('③′(ア) 🔄 の sourceMoment が {kind:"obs"} でない: ' + js(bk && bk.physics && bk.physics.relativeDrag && bk.physics.relativeDrag.invSq && bk.physics.relativeDrag.invSq.sourceMoment));
+        if (!smSetOk368(P)) bad.push('③′(イ) sourceMoment を宣言する内蔵の本の集合: ' + smSet368(P).join(','));
+        const cl368 = (x) => JSON.parse(js(x));
+        const mutA1 = cl368(bk); delete mutA1.physics.relativeDrag.invSq.sourceMoment;
+        const mutA2 = cl368(bk); mutA2.physics.relativeDrag.invSq.sourceMoment = { kind: 'J' };
+        const mutA3 = cl368(bk); mutA3.physics.relativeDrag.invSq.sourceMoment = { kind: 'obs', extra: 1 };
+        const swap368 = (q) => P.map((z) => (z.id === 'twoBodyGyro3d' ? q : z));
+        const other368 = P.find((q) => q.id !== 'twoBodyGyro3d' && !SM_IDS368.includes(q.id) && q.physics && q.physics.relativeDrag && q.physics.relativeDrag.invSq);
+        const mutB2 = other368 ? (() => { const q = cl368(other368); q.physics.relativeDrag.invSq.sourceMoment = { kind: 'obs' }; return P.map((z) => (z.id === q.id ? q : z)); })() : null;
+        const mutRes368 = [!smOk368(mutA1), !smOk368(mutA2), !smOk368(mutA3), !smSetOk368(swap368(mutA1)), !!mutB2 && !smSetOk368(mutB2)];
+        if (!mutRes368.every(Boolean)) bad.push('③′ 変異の写しで落ちない: ' + mutRes368.join(','));
+        cases.push(`③′ 🔄 の sourceMoment ${js(bk.physics.relativeDrag.invSq.sourceMoment)}・宣言する内蔵の本 ${smSet368(P).join('・')}・変異 ${mutRes368.filter(Boolean).length}/${mutRes368.length} で落ちる(外す・kind J・余分な鍵・集合から外れる・別の本 ${other368 ? other368.id : '—'} に足す)`);
         const cs = X.cardStrings(J), miss = cs.filter((s) => !(bk && js(bk.obsCard).includes(s) && js(bk.en && bk.en.obsCard).includes(s)));
         if (miss.length || js(cs) !== js(J.cardStrings) || J.cardMatch !== true) bad.push('③ 観測カードの数(正本の数の字)が ja/en のカードに無い: ' + miss.join('・'));
         cases.push(`③ 本の宣言(🔄・本の鍵・受け手の gyro)・観測カードの数 ${cs.length - miss.length}/${cs.length}(${cs.join('・')})`);
