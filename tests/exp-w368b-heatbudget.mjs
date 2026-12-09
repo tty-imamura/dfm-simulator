@@ -17,7 +17,7 @@ import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from
 import { galaxyAxis, unitsOf } from './lib-w319a-axisheat.mjs';
 import * as L from './lib-w368b-heatbudget.mjs';
 // 第281便a の領域 hash の宣言(器と lib から deriveScope で引いた下限)
-const REGEN_SCOPE = null;
+const REGEN_SCOPE = {"presets":["galaxy","internalHeatBudget3d","solarSystem16Inertial3d"],"roots":["HP.allPresets","HP.axisHoldSourceSum","HP.coord3d","HP.dfmMeshVelocityFieldAt","HP.inertialDrag3MaintCell","HP.inertialDrag3MaintStateOf","HP.inertialDragIsqState","HP.sim","HP.tideState","HP.validatePreset","T","ctx","cw"]};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const HARNESS_VERSION = 'w368b-heatbudget-1';
