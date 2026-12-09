@@ -1030,6 +1030,9 @@
       <div class="beNote" id="beRsX" style="display:none"></div>
       <!-- 第299便f(原仮定者の裁定(第89報)⑤): kFrame=0 のときは行ごと隠す(値は保持 —— kFrame を戻せば出る)。出し分けは selEditVisOf -->
       <div class="beRow" id="beDqRow"><label id="beLdq">引きずりq</label><input type="text" id="beDq" inputmode="decimal" autocomplete="off" placeholder="既定(physics.q)"></div>
+      <!-- 第368便a(R566): ジャイロトルク効果の g(効き具合)と rho(2 つの経路の比率)—— 本の鍵 spinDrag.gyro:"on" の三次元の本で、gyro:{g, rho} を宣言した天体だけ行を出す(selEditVisOf の gyro)。値域 0〜1 -->
+      <div class="beRow" id="beGyGRow" style="display:none"><label id="beLgyG">ジャイロ g</label><input type="text" id="beGyG" inputmode="decimal" autocomplete="off"></div>
+      <div class="beRow" id="beGyRRow" style="display:none"><label id="beLgyR">ジャイロ rho</label><input type="text" id="beGyR" inputmode="decimal" autocomplete="off"></div>
       <!-- 第245便(原仮定者指示「パルス周期が画面から読めない」): 第226便の運動学パルスチャネルの
            読み取り専用表示。宣言 ω から周期 P=2π/ω を出し、時間スケール指数で実時間へ換算して見せる
            (🏮 の「2.773 s」がここに出る)。pulse を持たない粒子では行ごと非表示。表示専用 — 物理不変 -->
@@ -1850,6 +1853,7 @@ ja: {
   beDr:"R: 半径。慣性I=½mR²・接触・引きずり減衰(R/(R+d))^q・温度・扁平率f=5s²R³/(4Gm)に使用。既定はradiusScale·rMul·√|m|(rMulは粒子ごとの倍率・既定1)。",
   beDxy:"x/y: 位置の成分(本の長さの単位 —— 値域は受理器の座標と同じ ±5000)。書き換えると選択中の粒子をその位置へ置き直す(速度・スピンはそのまま。vx/vy の編集と同じく外からの操作なので、保存量のモニタには不連続として出る)。⏮ 初めからで本の宣言の位置に戻る。三次元の本の z は下の行。",   // 第326便c(原仮定者の指示(第128報)「「X」と「Y」を編集対象に加える」—— 旧「減光」の説明 beDsw は欄と一緒に外した)
   beDv:"vx/vy: 速度成分。慣性は局所フレームuに対して働く(A5)。",
+  beDgy:"ジャイロ g・rho: ジャイロトルク効果の効き具合 g(0〜1)と、2 つの経路の比率 rho(0〜1 —— 0 は歳差だけ・1 は起こす/倒すだけ)。この天体の宣言 gyro:{g, rho} の値を、走行中に変える(本の鍵 spinDrag.gyro:\"on\" の三次元の本だけ)。値は宣言の値 —— 天体の構造から出した値ではない。",
   beDdq:"引きずりq: この粒子が源となる自転引きずり(E2/E3)の減衰指数 q_i(0.5〜40・body.dragQ)。空欄=既定 physics.q。連星では各天体が自分の q_i を持つ。E5′ スピン斥力の q には効かない。宣言が 1 個でもあると汎用カーネル経路になる。",
   beDp:"固定: 位置・速度・スピンを外部拘束で固定(力・トルクを受けない)。反作用はリザーバへ帳簿(A13)。",
   // 第299便f(原仮定者の裁定(第89報)⑤・R172): 選択粒子の編集の出し分けと三次元・構造核・コア軸の欄
@@ -1882,6 +1886,7 @@ ja: {
   skinDesc:"画面の配色。ダーク(既定)/ライト。シミュレーション画面は両方とも暗い背景のまま(粒子の温度色・光線の波長色は暗い背景の上で意味を持つため)。表示のみで物理・保存データには影響しない。",
   beTitle:"選択粒子の編集", bePinned:"固定(pinned)",
   beLdq:"引きずりq", beDqPh:"既定 q=",   // 第239便: 粒子別 dragQ 欄
+  beLgyG:"ジャイロ g", beLgyR:"ジャイロ rho",   // 第368便a: ジャイロトルク効果の効き具合と比率
   beLpulse:"パルス", bePulseTurns:"回転",   // 第245便: パルス時計の読み取り専用表示(周期 P・実時間換算・累積回転数)
   // 第80便C: コアv2(第77便)の読み取り専用内訳ブロックのラベル
   beCoreTitle:"コア内訳(v2)", beCoreMode:"種別", beCoreOm:"Ωc/Ωs/Δ", beCoreJ:"Jc/Ic/Kc", beCoreLs:"殻/コア/合成", beCoreLay:"層",
@@ -3212,6 +3217,7 @@ en: {
   beDr:"R: radius. Used in inertia I=1/2 mR^2, contact, drag falloff (R/(R+d))^q, temperature, and oblateness f=5s^2R^3/(4Gm). Default radiusScale x rMul x sqrt(|m|) (rMul = per-body multiplier, default 1).",
   beDxy:"x/y: position components (in the book's length unit; range ±5000, the same as the validator's coordinates). Editing moves the selected body to that position (velocity and spin are kept; like a vx/vy edit it is an outside intervention, so the conservation monitor shows a jump). ⏮ Restart returns it to the position the book declares. In a 3D book z is on the row below.",   // wave 326c (the dimming text beDsw was removed with its field)
   beDv:"vx/vy: velocity components. Inertia acts relative to the local frame u (A5).",
+  beDgy:"gyro g / rho: the gyro-torque effectiveness g (0-1) and the ratio rho between the two routes (0-1; 0 = precession only, 1 = raise/tilt only). Changes this body's declared gyro:{g, rho} while running (3D books with spinDrag.gyro:\"on\" only). Declared values, not derived from the body's structure.",
   beDdq:"drag q: per-body falloff exponent q_i of the spin drag this body sources (E2/E3; 0.5-40; body.dragQ). Empty = default physics.q. In a binary each star carries its own q_i. Does not touch the E5' spin-repulsion q. Any declaration routes to the generic kernel.",
   beDp:"Pinned: externally constrained (receives no force or torque; spin fixed). Reactions are ledgered to the reservoir (A13).",
   // wave 299f: editor rows for 3D, the structure core and the core axis
@@ -3244,6 +3250,7 @@ en: {
   skinDesc:"Colour scheme: Dark (default) / Light. The simulation view keeps its dark background in both (body temperature colours and ray wavelength colours are drawn for a dark background). Display only — physics and saved data are unaffected.",
   beTitle:"Edit selected body", bePinned:"Pinned",
   beLdq:"drag q", beDqPh:"default q=",   // 第239便
+  beLgyG:"gyro g", beLgyR:"gyro rho",   // 第368便a
   beLpulse:"pulse", bePulseTurns:"turns",   // 第245便
   // 第80便C: read-only core-v2 (wave 77) breakdown block labels
   beCoreTitle:"Core (v2)", beCoreMode:"type", beCoreOm:"Ωc/Ωs/Δ", beCoreJ:"Jc/Ic/Kc", beCoreLs:"shell/core/mix", beCoreLay:"layers",
@@ -24580,6 +24587,33 @@ const BUILTIN_PRESETS = [
     {type:"single", m:0.9090909090909091, radius:1, x:13.636363636363637, y:0, vx:0, vy:0.005248638810814781, spin:0.05, pinned:false, pnSource:true, z:0, vz:0}
   ],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
+// ==== 第368便a の本(ここから —— ジャイロトルク効果の 2 つの経路)====
+// 第368便a(統括の検証項目 R566): 🔄 twoBodyGyro3d —— 👥 の写し(a = 50・源の半径 20・自転 20・源のモーメント obs)+ 本の鍵 spinDrag.gyro:"on" + 受け手 gyro:{g:1, rho:0.5}。
+//   比べる列(ρ 0・ρ 1・背景の軸引きずりあり)は器 tests/exp-w368a-gyro.mjs で計算して観測カードの表に載せる(本の中の切り替えは作らない —— 正本 tests/out/gyro-w368a.json)
+{ id:"twoBodyGyro3d",
+  name:"ジャイロトルク効果 —— 天体が 2 つ(起こす/倒すと歳差の 2 つの経路・比率のノブ・三次元)",
+  emoji:"🔄",
+  group:"運動と時空",
+  scaleTier:"stellar",
+  sampleClass:"principle",
+  referenceKind:"theory-control",
+  fidelity:"toy",
+  notClaim:["cal", "binary_geo3"],
+  abBody:{label:{ja:"ジャイロトルク効果を外す(gyro なし —— 今の運び)", en:"gyro-torque effect off (no gyro - the current transport)"}, physicsPatch:{relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM", sourceMoment:{kind:"obs"}}, pairs:"all", history:"positions", initMotion:"observed", spinDrag:{rot:"off", axial:"on", axialModel:"bevel"}}}},
+  obsCard:[{"q":"何を置いたか","model":"👥 の二体を a = 50 に縮めた写し。源(重い方)は半径 20・自転 20・軸 +ẑ・源のモーメントは観測の半径。受け手(軽い方)は傾き 30°・自転 0.05・gyro:{g:1, rho:0.5}","obs":"—(原理サンプル —— 観測を転写しない)"},{"q":"主の宣言(ρ 0.5)","model":"歳差(Ω と逆回り)1 公転 +25.31°・8 公転の終わりの傾き 167.56°(源と同じ向きに自転する受け手は、倒れる向き)","obs":"受け手の Ω は −ẑ(赤道面の軸引きずりは源の自転と逆)"},{"q":"比べる列 ρ 0・ρ 1(器で計算)","model":"ρ 0(歳差だけ): 1 公転 +50.62°・傾き 30° のまま/ρ 1(起こす/倒すだけ): 8 公転の終わりの傾き 179.64°","obs":"本の中の切り替えではない(正本の数)"},{"q":"比べる列 背景の軸引きずり W ẑ","model":"W = 源の項の平均 3.977e-4 の 0.5 倍 → 8 公転の終わりの傾き 114.95°(倒す向き)・2 倍 → 0.90°(起こす向き)","obs":"2 つの源が釣り合う所を見せる列(銀河の大きさの主張ではない)"},{"q":"行き先(純計算)","model":"2 つの源が一直線なら 0° か 180° だけ。向きが 6° ずれると比で連続に動く(比 0.9 → 132°・1 → 87°・1.1 → 45°・2 → 6°)","obs":"純計算の数"},{"q":"見えるようにした倍率","model":"👥 の宣言のまま(a 100・源の半径 1・自転 0.05)の 1 公転: 歳差 8.03e-9°・傾き 4.01e-9°(ρ 0 の列 1.61e-8°)—— 倍率 約 3.2e9","obs":"—"},{"q":"ノブ","model":"〈選択粒子の編集〉の「ジャイロ g」「ジャイロ rho」(受け手を選んで 0〜1)。対照は gyro を外す(歳差は逆回り 1 公転 −50.62°)","obs":"—"},{"q":"言わないこと","model":"g と ρ は宣言の値(天体の構造から出した値ではない)・天体の値・実在の歳差の説明・〈再現した〉は言わない。捻れの量と内部熱は計算しない","obs":"—"}],
+  descStruct:{summary:"**ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を、天体が 2 つで見せる本**。👥 の二体を a = 50 に縮め、重い方を源(半径 20・自転 20)、軽い方を受け手(傾き 30°・自転 0.05)に置いた。本の鍵 spinDrag.gyro:\"on\" と受け手の gyro:{g:1, rho:0.5}(2 つの経路が、どちらも見える値)で、受け手の自転軸が、源の軸引きずりの回転 Ω に応答する: 経路 B(歳差)は Ω と逆回り(こまの式)、経路 A(起こす/倒す)は自転の向きを Ω の向きへ寄せる(順方向なら起き、逆なら倒れる)。式は dŝ/dt = g [ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ]。原仮定者の文: 「軸引きずり: 並進引きずりの、引きずられる側の部位差分による回転が、軸引きずりである。宇宙に天体が２つなら、相手の回転軸との相対角度に応じて、ギアやベベルギアの様に逆回転する。赤道面では、軸引きずりは軸を起き上がらせる力になる為、ジャイロトルク効果で歳差運動を引き起こす」(2026-12-06)・「歳差運動について、銀河由来と太陽由来を確認する。」(2026-12-07)・「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。」(2026-12-07)。この本は、その内の、ジャイロトルク効果から歳差運動への側を、天体が 2 つで見せます。〈捻れ〉の量と内部熱は、この本では計算しません(内部熱は未解決 —— 2026-12-07)。ノブの文: 「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」(2026-11-24)・「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」(2026-12-06)。数は正本 tests/out/gyro-w368a.json。DFM は学習向きの仮定のモデルで、現実の宇宙とは主張しない。", observe:"受け手の軸の先は、1 公転に +25.31° ずつ回り(歳差 —— 源の Ω と逆回り)、同時に傾きが 30° から増えて、8 公転の終わりに 167.56°(源と同じ向きに自転する受け手は、倒れる向き)。比べる列(観測カードの表 —— 器で計算): ρ 0 は歳差だけ(1 公転 +50.62°・傾きは保つ)・ρ 1 は倒れるだけ(179.64°)・背景の軸引きずりを足すと、背景が弱い時は倒れ(114.95°)、強い時は起きる(0.90°)。2 つの源が一直線なら行き先は 0° か 180° だけで、向きがずれると強さの比で連続に動く。", control:"ワンタップの対照は gyro を外す(今の運び —— 歳差は Ω と同じ向きに回る: 1 公転 −50.62°)。比べる本は 👥(引きずりの比)。〈選択粒子の編集〉で受け手の g・rho を変えられる。"},
+  en:{name:"Gyro-torque effect — two bodies (the raise/tilt and precession routes, the ratio knob, 3D)", obsCard:[{"q":"What is placed","model":"👥 shrunk to a = 50. Source: radius 20, spin 20, axis +z. Receiver: tilt 30 deg, spin 0.05, gyro {g 1, rho 0.5}","obs":"- (a principle sample; nothing transcribed)"},{"q":"Main declaration (rho 0.5)","model":"precession (opposite to Omega) +25.31 deg per orbit; tilt 167.56 deg after 8 orbits (a co-rotating receiver tilts over)","obs":"receiver Omega is -z (opposite to the source spin)"},{"q":"Columns rho 0, rho 1 (in the check)","model":"rho 0 (precession only): +50.62 deg per orbit, tilt kept; rho 1 (raise/tilt only): tilt 179.64 deg after 8 orbits","obs":"not a switch in the book (canonical numbers)"},{"q":"Column: background axial drag W z","model":"W = 0.5 x source-term mean 3.977e-4 -> tilt 114.95 deg after 8 orbits (tilting); 2 x -> 0.90 deg (raising)","obs":"shows where two sources balance (no claim about the galaxy)"},{"q":"Destination (pure calculation)","model":"sources on one line: 0 or 180 deg only. A 6 deg offset: ratio 0.9 -> 132, 1 -> 87, 1.1 -> 45, 2 -> 6 deg","obs":"pure-calculation numbers"},{"q":"Magnification","model":"👥 declaration as is, one orbit: precession 8.03e-9 deg, tilt 4.01e-9 deg (rho 0: 1.61e-8 deg) - about 3.2e9","obs":"-"},{"q":"Knobs","model":"\"gyro g\" and \"gyro rho\" in Edit selected body (0-1). The control removes gyro (precession -50.62 deg per orbit)","obs":"-"},{"q":"Not claimed","model":"g and rho are declared, not structural; no real precession explained; no reproduction; twist and heat not computed","obs":"-"}], descStruct:{summary:"A BOOK SHOWING THE TWO ROUTES OF THE GYRO-TORQUE EFFECT (RAISE/TILT AND PRECESSION) WITH TWO BODIES. The 👥 two-body is shrunk to a = 50; the heavy body is the source (radius 20, spin 20) and the light body the receiver (tilt 30 deg, spin 0.05). With the book key spinDrag.gyro \"on\" and the receiver gyro:{g:1, rho:0.5} (both routes visible) the receiver axis responds to the axial-drag rotation Omega of the source: route B (precession) turns opposite to Omega (the spinning-top rule) and route A (raise/tilt) moves the spin direction toward Omega (raised when co-rotating, tilted when counter-rotating). The equation is ds/dt = g [rho sgn(s) Omega_perp - (1 - rho) Omega x s]. The original author wrote (Japanese original kept): 「軸引きずり: 並進引きずりの、引きずられる側の部位差分による回転が、軸引きずりである。宇宙に天体が２つなら、相手の回転軸との相対角度に応じて、ギアやベベルギアの様に逆回転する。赤道面では、軸引きずりは軸を起き上がらせる力になる為、ジャイロトルク効果で歳差運動を引き起こす」(2026-12-06); 「歳差運動について、銀河由来と太陽由来を確認する。」(2026-12-07); 「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。」(2026-12-07) (gist: axial drag is the rotation from the part-wise difference of translational drag; with two bodies it counter-rotates like gears and raises the axis in the equatorial plane, causing precession through the gyro-torque effect; check the galactic and solar origins of precession; the twist of axial drag is a route, via the gyro-torque and power-ball effects, to precession and internal heat). This book shows the gyro-torque-to-precession side of that route with two bodies; the amount of twist and the internal heat are not computed here (internal heat is unresolved - 2026-12-07). The knob statements: 「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」(2026-11-24); 「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」(2026-12-06) (gist: both routes exist and their ratio is a knob; the knob is the effectiveness itself, body-specific). Numbers in tests/out/gyro-w368a.json. DFM is an assumed model for learning, not claimed to be the real universe.", observe:"The receiver axis turns +25.31 deg per orbit (precession - opposite to the source Omega) while the tilt grows from 30 deg to 167.56 deg after 8 orbits (a receiver spinning the same way as the source tilts over). Comparison columns (observation-card table - computed in the check): rho 0 precesses only (+50.62 deg per orbit, tilt kept); rho 1 tilts only (179.64 deg); adding a background axial drag tilts when the background is weak (114.95 deg) and raises when strong (0.90 deg). With two sources on one line the destination is only 0 or 180 deg; an offset moves it continuously with the strength ratio.", control:"The one-tap control removes gyro (the current transport - precession turns with Omega: -50.62 deg per orbit). Compare with 👥. The receiver g and rho can be changed in Edit selected body."}, parameterAudit:{observedInputs:["NONE - this sample transcribes no observation"], fixedConventions:["the 👥 declaration shrunk to a = 50 (positions x 0.5, velocities x sqrt 2, P = 2221.44); book units G = 1, c0 = 30", "spinDrag {rot off, axial on, axialModel bevel, gyro on}; invSq K1 + rdRule kappaM + sourceMoment obs", "receiver tilt 30 deg, spin 0.05, gyro {g 1, rho 0.5}; source radius 20, spin 20, axis +z"], fitted:["NOTHING - g and rho are declared values"], derived:["source-term mean |Omega| over one orbit 3.977e-4 (W of the comparison columns = 0.5 and 2 times this)", "magnification about 3.2e9 against the 👥 declaration"], numerical:["screen step stepDt = P/360 = 6.170670747442174", "route B: Rodrigues about the full omega; route A: closed-form angle tan(theta/2) e^(-g rho |Omega| dt)"]}},
+  parameterAudit:{observedInputs:["**無し** —— 本サンプルは観測を 1 つも転写していない"], fixedConventions:["👥 の宣言を a = 50 に縮めた(位置 × 0.5・速度 × √2・P = 2221.44)・本の単位 G = 1・c₀ = 30", "spinDrag {rot off・axial on・axialModel bevel・gyro on}・invSq の K1 + rdRule \"kappaM\" + sourceMoment obs", "受け手 傾き 30°・自転 0.05・gyro {g 1・rho 0.5}/源 半径 20・自転 20・軸 +ẑ"], fitted:["**無し** —— g と ρ は宣言の値"], derived:["源の項の平均(受け手の位置の |Ω| の 1 公転の時間平均)3.977e-4(比べる列の W = この 0.5 倍・2 倍)", "見えるようにした倍率 約 3.2e9(👥 の宣言のままの歳差との比)"], numerical:["画面の刻み stepDt = P/360 = 6.170670747442174", "経路 B は全 ω のまわりの Rodrigues・経路 A は閉じた形の角 tan(θ/2) e^(−gρ|Ω|dt)"]},
+  activeParams:["geoPN"],
+  timeRef:{basis:"orbit", pRef:2221.4414690791828, pair:[0, 1], def:"revolution", source:"玩具のケプラー周期 2π√(a³/(GM))(a = 50)", stepsPerOrbit:360},
+  camera:{scale:300}, world:{boundary:"none", size:0},
+  physics:{G:1, D0:0, kFrame:0, q:4.6111, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.0011111111111111111, cLight:30, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, massFloor:0.000001, geoPN:3, lambdaPN:0, pnAlpha:1.5, radiusScale:1, softening:0.05, timeScale:1, stepDt:6.170670747442174, stateCarry:"double", frameWeight:"pull", coord:"3d", relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM", sourceMoment:{kind:"obs"}}, pairs:"all", history:"positions", initMotion:"observed", spinDrag:{rot:"off", axial:"on", axialModel:"bevel", gyro:"on"}}, gLoc:{law:"kappaC2"}},
+  bodies:[   // 0 = 軽い方(受け手 1/11)・1 = 重い方(源 10/11)(遠点整列・重心系・両星 free —— z = v_z = 0)
+    {type:"single", m:0.09090909090909091, radius:1, x:-68.18181818181817, y:0, vx:0, vy:-0.07422696190252055, spin:0.05, pinned:false, pnSource:true, z:0, vz:0, spinAxis:{enable:true, tiltDeg:30, azimuthDeg:0, source:"第368便a の宣言(傾き 30°)"}, gyro:{g:1, rho:0.5}},
+    {type:"single", m:0.9090909090909091, radius:20, x:6.818181818181818, y:0, vx:0, vy:0.007422696190252057, spin:20, pinned:false, pnSource:true, z:0, vz:0}
+  ],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
+// ==== 第368便a の本(ここまで)====
 // ==== 第322便b の本(ここから —— 連星の検証サンプル)====
 // 第322便b(原仮定者の回答(2026-11-01 —— AN499)・決断事項 AN505・統括の検証項目 R271): 連星の検証サンプル 2 本(♊ 等質量・⚖️ 質量比 1:3)—— 三次元の原理の本の並び(群「運動と時空」)に置く。
 //   宣言は第321便b の玩具 eq-e・r3-e の兄弟の写し(列 tr)と受理後の宣言が同じ(実在の連星の 2 本は 🌟 の後ろの第322便b の本の塊 —— 説明はそちらの注記)。
@@ -49952,6 +49986,7 @@ function applyLang(){
   if(typeof applyPanelWide==="function") applyPanelWide();
   $("#beTitle").textContent=T("beTitle"); $("#beLp").textContent=T("bePinned");
   $("#beLdq").textContent=T("beLdq");   // 第239便
+  $("#beLgyG").textContent=T("beLgyG"); $("#beLgyR").textContent=T("beLgyR");   // 第368便a
   $("#beLdcOn").textContent=T("beLdcOn"); $("#beLsaOn").textContent=T("beLsaOn"); $("#beLcvAxOn").textContent=T("beLcvAxOn");   // 第299便f
   $("#beLpulse").textContent=T("beLpulse");   // 第245便: パルス時計行
   // 第80便C: コアv2内訳ブロックのラベル
@@ -51014,7 +51049,8 @@ function selEditVisOf(S,i){
     dragQ: ok && !(p.kFrame===0),
     coreV2: ok && md!==0, coreV2Edit: ok && md!==0 && md!==4, coreAxisV2: ok && !c3 && md!==0 && md!==4,
     z3: c3, spinAxis3: c3,
-    dragCore: ok && !!(S.relDrag && S.relDrag.law==="inertial") };
+    dragCore: ok && !!(S.relDrag && S.relDrag.law==="inertial"),
+    gyro: c3 && !!S._rdGyroOn && !!S._rdGyroG && S._rdGyroG[i]===S._rdGyroG[i] };   // 第368便a(R566): 本の鍵 gyro:"on" × gyro を宣言した天体だけ(片方の経路だけに成る半端な宣言を作らない)
 }
 // 第299便f の beDeny3dOf(三次元の本で減光の自動算出を拒否)は、第326便c で減光の欄と一緒に外した(選択粒子の編集から步が止まる設定を立てる入口が無くなった)
 let beDcSel=-1, beDcMsg="", beSaSel=-1, beSaMsg="", beCvAxSel=-1;
@@ -51047,6 +51083,8 @@ function updateBodyEdit(){
   const vis=selEditVisOf(S,i);
   $("#beDqRow").style.display=vis.dragQ? "" : "none";
   $("#beZRow").style.display=vis.z3? "" : "none";
+  $("#beGyGRow").style.display=vis.gyro? "" : "none"; $("#beGyRRow").style.display=vis.gyro? "" : "none";   // 第368便a
+  if(vis.gyro){ $("#beGyG").value=fmt(S._rdGyroG[i]); $("#beGyR").value=fmt(S._rdGyroRho[i]); }
   if(vis.z3){ $("#beZ").value=fmt(S.z[i]); $("#beVz").value=fmt(S.vz[i]); }
   { const box=$("#beDcBox"); box.style.display=vis.dragCore? "" : "none";
     if(vis.dragCore){
@@ -51304,6 +51342,9 @@ beBind("#beVy",(S,i,v)=>{ S.vy[i]=clamp(v,-100,100); });
 // 第299便f(第89報⑤): 三次元の本の z・vz(値域は受理器の座標 ±5000・編集の速度 ±100 —— vx/vy と同じ)。二次元の本では行が出ない(書かない)
 beBind("#beZ",(S,i,v)=>{ if(S.coord3d===true && S.z) S.z[i]=clamp(v,-5000,5000); });
 beBind("#beVz",(S,i,v)=>{ if(S.coord3d===true && S.vz) S.vz[i]=clamp(v,-100,100); });
+// 第368便a(R566): ジャイロトルク効果の g と rho(値域 0〜1 で丸める —— 宣言した天体だけ書く。宣言の無い天体には行が出ない)
+beBind("#beGyG",(S,i,v)=>{ if(selEditVisOf(S,i).gyro) S._rdGyroG[i]=clamp(v,0,1); });
+beBind("#beGyR",(S,i,v)=>{ if(selEditVisOf(S,i).gyro) S._rdGyroRho[i]=clamp(v,0,1); });
 // 第299便f(第89報⑤): 構造核 dragCore の付け外しと数値(単一入口 dragCoreEdit —— 受理器 validateDragCoreBody を通す)
 function beDcApply(cfg){
   const S=selSimRef();
@@ -51471,6 +51512,7 @@ let beDescShown=null;
 {
   const BE_DESC={beLm:"beDm",beLs:"beDs",beLr:"beDr",   // 第81便: beLmc/beLsc/beLrr は廃止
     beLdq:"beDdq",   // 第239便
+    beLgyG:"beDgy",beLgyR:"beDgy",   // 第368便a: ジャイロトルク効果の g と rho
     beLx:"beDxy",beLy:"beDxy",beLvx:"beDv",beLvy:"beDv",beLp:"beDp",   // 第326便c: 減光・自動の欄を外し、位置 x・y の欄
     beLcvTitle:"beDcv",   // 第80便C: コアv2内訳ブロックの説明
     beLayTitle:"beDly",beLlyRole:"beDly",beLlyM:"beDly",beLlyR:"beDly",beLlyJ:"beDly",   // 第261便b: 親子コア(層)の説明

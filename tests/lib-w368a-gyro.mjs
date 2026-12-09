@@ -1,0 +1,129 @@
+// 第368便a(統括の検証項目 R566): **ジャイロトルク効果を運動の計算に —— 2 つの経路(起こす/倒す・歳差)と比率のノブ** の lib
+//   (器 tests/exp-w368a-gyro.mjs が使う —— 宣言・門・純計算の表。html を読まない)。
+//   式 dŝ/dt = g [ ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ ](g = 効き具合・ρ = 2 つの経路の比率・Ω = 受け手に掛かる軸引きずり回転の合成)。
+//   原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し):「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」
+//   原仮定者の文(2026-12-06):「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」
+// ■ 門の幅は、走らせる前に置いた(結果を見て変えない)。
+export const LIB_VERSION = 'w368a-gyro-lib-1';
+export const BOOK_ID = 'twoBodyGyro3d';
+const D2R = Math.PI / 180;
+
+export const DECL = Object.freeze({
+  /** 鍵を宣言しない在位の本 5 本 × 600 步(状態の sha256 —— 基点の html が在る時だけ照らす) */
+  zeroBooks: Object.freeze(['solarSystem16Inertial3d', 'mercurySunInertial3d', 'chainDiskToy3dTilt', 'coord3dSpinPrecess', 'saturnRotVertExplore3d']),
+  zeroSteps: 600,
+  /** 一様の場の写し(👥 の写し・源の自転 0・galaxyAxial (0, 0, W_U) —— 解析解が在る) */
+  uniformW: 2.5e-4, uniformOrbits: 4, uniformSpo: 360,
+  /** (c) 解析解との角・g 比・lib 359c との率の差 */
+  angTol: 1e-10, ratioTol: 1e-3, libRateTol: 1e-3,
+  /** (c″) 経路 A の閉じた形 tan(θ/2) = tan(θ₀/2) e^(−g|Ω|t) との角の最大(ρ = 1) */
+  closedTol: 1e-10,
+  /** (d) 仕事の比・熱の比 g 0.3 ÷ g 0(ρ = 0)= 0.7 の幅 */
+  workTol: 1e-12, heatRatio: 0.7, heatTol: 1e-6,
+  /** (e) 刻み(步/公転)と傾きのずれ(ρ = 0) */
+  stepList: Object.freeze([360, 720, 1440, 2880]), tiltTol: 1e-10,
+  /** 本 🔄(宣言 A2)の走り: 8 公転・360 步/公転 */
+  bookOrbits: 8,
+  /** 主の宣言(ρ 0.5)の門: 歳差の率 = ρ 0 の列の (1 − ρ) 倍(相対 1e-6)・傾き = 閉じた形の角(1e-9 rad) */
+  mainRateTol: 1e-6, mainTiltTol: 1e-9,
+  /** ρ 0 の列の門(第1版の門 —— 測った後に置いた幅・回帰の守り) */
+  rho0Deg: 50.62, rho0Tol: 0.01, gRatio: 0.3, gRatioTol: 1e-2, probeAxisMax: 1e-3,
+  /** 比べる列: 背景の軸引きずり W ẑ = 源の項の平均 × 0.5・2(平均 = 受け手の位置の |Ω| の 1 公転の時間平均 —— 背景なしの走りで数える) */
+  bgFactors: Object.freeze([0.5, 2]),
+  /** (c‴) 符号の表: ρ = 1・g = 1・8 公転 —— 受け手 3 つ × 背景 W 2 つ。行き先は Ω の平均の向き(終わりの ŝ_eff と Ω̂ の角 ≤ 1°) */
+  signRows: Object.freeze([
+    Object.freeze({ id: 'pro30', tilt: 30, spin: 0.05 }), Object.freeze({ id: 'ax150', tilt: 150, spin: 0.05 }), Object.freeze({ id: 'neg30', tilt: 30, spin: -0.05 })]),
+  signW: Object.freeze([0, 1e-3]), signDestTolDeg: 1,
+  /** 期待の符号(走らせる前に式から書いた —— 起きる = ŝ_eff·Ω̄ > 0・倒れる = < 0) */
+  signExpect: Object.freeze({ 'pro30|0': 'tilt', 'pro30|0.001': 'raise', 'ax150|0': 'raise', 'ax150|0.001': 'tilt', 'neg30|0': 'raise', 'neg30|0.001': 'tilt' }),
+  /** 観測カードの行き先の表(純計算): 太陽由来 Ω_s = −ŝun・銀河由来 Ω_g = r ẑ。ŝun = ẑ(一直線)と ẑ から 6°。r の列 */
+  destRatios: Object.freeze([0.5, 0.9, 1, 1.1, 2]), destSunTiltDeg: 6, destRk4Steps: 200000, destRk4T: 2000, destTol: 1e-6,
+  /** 拒否の表(受理器が拒否する宣言) */
+  rejectCases: Object.freeze(['oldRule', 'withAxisHold', 'gOut', 'rhoOut', 'onlyG', 'onlyRho', 'unknownKey', 'noBookKey', 'bookKeyBad']),
+});
+
+export const NOT_CLAIM = Object.freeze([
+  '太陽系の天体の g・ρ の値を言わない(g と ρ は、宣言の値 —— 天体の構造から出した値ではない)',
+  '実在の天体の歳差の率・自転軸の傾きを説明したとは言わない・再現したとは言わない',
+  '〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない',
+  '軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)',
+]);
+
+/* ───────── 小さな道具 ───────── */
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const nrm = (a) => Math.hypot(a[0], a[1], a[2]);
+const scl = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const unit = (a) => { const m = nrm(a); return m > 0 ? scl(a, 1 / m) : [0, 0, 0]; };
+export const angRad = (a, b) => Math.atan2(nrm(crs(a, b)), dot(a, b));
+export const spinAxisUnit = (tiltDeg, azDeg = 0) => [Math.sin(tiltDeg * D2R) * Math.cos(azDeg * D2R), Math.sin(tiltDeg * D2R) * Math.sin(azDeg * D2R), Math.cos(tiltDeg * D2R)];
+/** v を軸 k(単位)のまわりに角 a 回す(Rodrigues の全項) */
+export function rot(v, k, a) { const c = Math.cos(a), s = Math.sin(a), kd = dot(k, v) * (1 - c), x = crs(k, v); return [v[0] * c + x[0] * s + k[0] * kd, v[1] * c + x[1] * s + k[1] * kd, v[2] * c + x[2] * s + k[2] * kd]; }
+/** 経路 A の閉じた形の角(θ₀ から、Σ|Ω|dt = A の後) */
+export const closedTheta = (th0, g, A) => 2 * Math.atan(Math.tan(th0 / 2) * Math.exp(-g * A));
+
+/* ───────── 純計算: 2 経路の式(RK4)と行き先の表 ───────── */
+/** dŝ/dt = g [ ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ ] */
+export function sdot(s, Om, g, rho, sg) { const perp = sub(Om, scl(s, dot(s, Om))); return scl(add(scl(perp, rho * sg), scl(crs(Om, s), -(1 - rho))), g); }
+export function rk4Run(s0, Om, g, rho, sg, T, N) {
+  let s = s0.slice(); const h = T / N;
+  for (let k = 0; k < N; k++) {
+    const k1 = sdot(s, Om, g, rho, sg), k2 = sdot(add(s, scl(k1, h / 2)), Om, g, rho, sg), k3 = sdot(add(s, scl(k2, h / 2)), Om, g, rho, sg), k4 = sdot(add(s, scl(k3, h)), Om, g, rho, sg);
+    s = unit(add(s, scl(add(add(k1, scl(k2, 2)), add(scl(k3, 2), k4)), h / 6)));
+  }
+  return s;
+}
+/** 観測カードの行き先の表: ρ = 1・g = 1 の走りの終わりの傾き(ẑ との角)と、Ω_tot の向きの角(閉じた答え) */
+export function destTable(D = DECL) {
+  const rows = [];
+  for (const sunTilt of [0, D.destSunTiltDeg]) {
+    const sun = spinAxisUnit(sunTilt, 0);
+    for (const r of D.destRatios) {
+      const Om = add(scl(sun, -1), [0, 0, r]), om = nrm(Om);
+      const recv = spinAxisUnit(23.4, 90);
+      const sEnd = om > 1e-15 ? rk4Run(recv, Om, 1, 1, 1, D.destRk4T, D.destRk4Steps) : recv;
+      const destDeg = om > 1e-15 ? angRad(unit(Om), [0, 0, 1]) / D2R : null;
+      rows.push({ sunTiltDeg: sunTilt, r, omTot: om, destDeg, endTiltDeg: angRad(sEnd, [0, 0, 1]) / D2R, endVsDestRad: om > 1e-15 ? angRad(sEnd, unit(Om)) : null });
+    }
+  }
+  return rows;
+}
+
+/* ───────── 門 ───────── */
+export function gatesFrom(J, D = DECL) {
+  const g = {};
+  const z = J.zero || {};
+  g.a_twoBody = !!(z.keyOnNoBody && z.keyOnNoBody.same === true);
+  g.a_books = !z.baseCompare || z.baseCompare.match === D.zeroBooks.length;
+  g.b_g0 = !!(J.g0 && J.g0.every((r) => r.same === true));
+  const c = J.uniform || {};
+  g.c_sign = !!(c.rho0 && c.rho0.rateOverOm < 0);
+  g.c_analytic = !!(c.rho0 && c.rho0.angAnalytic <= D.angTol);
+  g.c_ratio = !!(c.ratio03 !== undefined && Math.abs(c.ratio03 - 0.3) <= 0.3 * D.ratioTol);
+  g.c_lib = !!(c.libRel !== undefined && Math.abs(c.libRel) <= D.libRateTol);
+  g.c_rev = !!(c.revSpin && c.revSpin.sameAsG1 === true && c.revOm && c.revOm.rateOverOm < 0);
+  g.c2_closed = !!(c.closed && c.closed.maxDev <= D.closedTol);
+  g.c3_signs = !!(J.signs && J.signs.length === 6 && J.signs.every((r) => r.label === D.signExpect[r.id + '|' + r.W] && r.endVsDestDeg <= D.signDestTolDeg));
+  g.c4_k1 = !!(J.k1 && J.k1.length === 2 && J.k1.every((r) => r.same === true));
+  g.d_work = !!(J.ledger && J.ledger.workRatioMax <= D.workTol);
+  g.d_heat = !!(J.ledger && Math.abs(J.ledger.heatRatio - D.heatRatio) <= D.heatTol);
+  g.e_step = !!(J.steps && J.steps.every((r) => r.tiltDev <= D.tiltTol));
+  g.f_copy = !!(J.copy && J.copy.canon === true && J.copy.toParticle === true && J.copy.moved > 0);
+  g.reject = !!(J.reject && J.reject.length === D.rejectCases.length && J.reject.every((r) => r.rejected === true));
+  const B = J.book || {};
+  g.book_main_rate = !!(B.main && B.rho0 && Math.abs(B.main.azPerOrbitDeg / (0.5 * B.rho0.azPerOrbitDeg) - 1) <= D.mainRateTol);
+  g.book_main_tilt = !!(B.main && Math.abs(B.main.thetaEnd - B.main.thetaClosed) <= D.mainTiltTol);
+  g.book_rho0 = !!(B.rho0 && B.rho0.firstOrbitDeg > 0 && Math.abs(B.rho0.firstOrbitDeg - D.rho0Deg) <= D.rho0Deg * D.rho0Tol);
+  g.book_gratio = !!(B.g03 && B.rho0 && Math.abs(B.g03.firstOrbitDeg / B.rho0.firstOrbitDeg - D.gRatio) <= D.gRatio * D.gRatioTol);
+  g.book_keyoff = !!(B.keyOff && B.rho0 && Math.sign(B.keyOff.firstOrbitDeg) === -Math.sign(B.rho0.firstOrbitDeg));
+  g.book_orbit = !!(B.orbitSame === true);
+  g.book_probe = !!(B.probe && B.probe.axisOverEq <= D.probeAxisMax && B.probe.eqWz < 0);
+  g.book_rho1 = !!(B.rho1 && B.rho1.tiltEndDeg > B.rho1.tiltStartDeg);
+  g.book_bg = !!(B.bg && B.bg.length === 2 && B.bg[0].tiltEndDeg > B.bg[0].tiltStartDeg && B.bg[1].tiltEndDeg < B.bg[1].tiltStartDeg);
+  g.book_card = !!(J.cardMatch === true);
+  g.dest = !!(J.dest && J.dest.filter((r) => r.endVsDestRad !== null).every((r) => r.endVsDestRad <= D.destTol));
+  g.nan = !!(J.nanAny === false);
+  return g;
+}
