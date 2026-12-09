@@ -125,14 +125,14 @@ function partZero(H, baseHtml) {
   return out;
 }
 /** (b) g = 0 */
-function partG0(HP) {
+export function partG0(HP) {
   return [0, 0.5, 1].map((rho) => {
     const d = bookDecl(HP, { gyro: { g: 0, rho } }), r = runAxis(HP, d.decl, 360 * 2, d.decl.physics.stepDt);
     return { rho, same: sameBits(r.s0, r.sEnd), angRad: L.angRad(r.s0, r.sEnd) };
   });
 }
 /** (c)(c′)(c″) 一様の場 */
-function partUniform(HP) {
+export function partUniform(HP) {
   const spo = DECL.uniformSpo, N = spo * DECL.uniformOrbits, W = DECL.uniformW;
   const mk = (gyro, extra = {}) => twoBodyDecl(HP, { a: 100, srcSpin: 0, key: true, W: extra.W ?? W, gyro, spo, spin: extra.spin });
   const one = (gyro, extra) => { const d = mk(gyro, extra), dt = d.decl.physics.stepDt, r = runAxis(HP, d.decl, N, dt); return { r, T: N * dt, dt }; };
@@ -151,7 +151,7 @@ function partUniform(HP) {
     revSpin: { sameAsG1: sameBits(rs.r.sEnd, a.r.sEnd) }, revOm, closed: { th0, thEnd: L.angRad([S.sax[0], S.say[0], S.saz[0]], ohC), A, maxDev } };
 }
 /** (c‴) 符号の表 */
-function partSigns(HP) {
+export function partSigns(HP) {
   const rows = [];
   for (const sr of DECL.signRows) for (const W of DECL.signW) {
     const d = bookDecl(HP, { gyro: { g: 1, rho: 1 }, tilt: sr.tilt, spin: sr.spin, W }), dt = d.decl.physics.stepDt, r = runAxis(HP, d.decl, 360 * DECL.bookOrbits, dt);
@@ -186,7 +186,7 @@ function partLedger(HP) {
     lResid: all.map((x, i) => ({ g: x.g ?? 0.6, rho: x.rho ?? 0, lResid: lres[i] })), routeA: rowsA.map((x) => ({ rho: x.rho, n: x.st.routeA, heat: x.st.heat })) };
 }
 /** (e) 刻み */
-function partSteps(HP) {
+export function partSteps(HP) {
   return DECL.stepList.map((spo) => {
     const d = twoBodyDecl(HP, { a: 100, srcSpin: 0, key: true, W: DECL.uniformW, gyro: { g: 1, rho: 0 }, spo }), dt = d.decl.physics.stepDt, b = buildOf(HP, d.decl), S = b.S;
     const N = spo * DECL.uniformOrbits, th0 = Math.acos(S.saz[0]); let dev = 0;
@@ -195,7 +195,7 @@ function partSteps(HP) {
   });
 }
 /** (f) 写しと拒否の表 */
-function partCopy(HP) {
+export function partCopy(HP) {
   const d = bookDecl(HP, { gyro: { g: 1, rho: 0.25 } }), v = HP.validatePreset(clone(d.decl));
   const canon = !!(v.ok && v.preset.bodies[0].gyro && v.preset.bodies[0].gyro.g === 1 && v.preset.bodies[0].gyro.rho === 0.25 && !v.preset.bodies[1].gyro);
   const S = HP.coord3d.makeSim(); S.build(clone(v.preset));
@@ -203,7 +203,7 @@ function partCopy(HP) {
   const s0 = [S.sax[0], S.say[0], S.saz[0]]; for (let k = 0; k < 360; k++) S.step(d.decl.physics.stepDt);
   return { canon, toParticle, moved: L.angRad(s0, [S.sax[0], S.say[0], S.saz[0]]) };
 }
-function partReject(HP) {
+export function partReject(HP) {
   const base = () => bookDecl(HP, { gyro: { g: 1, rho: 0.5 } }).decl;
   const cases = {
     oldRule: () => { const p = findPreset(HP, 'chainDiskToy3dTilt'); p.physics.relativeDrag.spinDrag = Object.assign({}, p.physics.relativeDrag.spinDrag, { gyro: 'on' }); return p; },

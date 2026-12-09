@@ -3862,6 +3862,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/formgrid-365c.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第365便c: 零試験 3(探索で通ったもの —— 同じ門)/格子の点 (10, 0.75) のヘリウムの鍵の 4 行 × 記録の数との照らし(門 1e-9)/格子 20 点の内の数と両立(記録の行から数え直して記録の数と同じ)/門の外だった零試験 1 つ(記録の行・門にしない)' }),
   // ==== 第365便c の塊(ここまで)====
+  // ==== 第368便a の塊(ここから)====
+  // ---- 第368便a(原仮定者の文(2026-11-24)・(2026-12-06)・統括の検証項目 R566): **ジャイロトルク効果を運動の計算に —— 2 つの経路(起こす/倒す・歳差)と比率のノブ の器**
+  //   (段 gyro-368a —— 正本 tests/out/gyro-w368a.json・lib tests/lib-w368a-gyro.mjs —— 〔第359便c〕の lib の率と照らす)。html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・
+  //   歳差だけの形の写し(経路 A を外した html)を一時の場所に書いて読む。他の正本は読まない。1 プロセス。所要は第368便a の枝の実測 167 s
+  S('gyro-368a', 'node tests/exp-w368a-gyro.mjs', ['tests/out/gyro-w368a.json'], 170, { secSource: 'w368a-branch', node: true,
+    quickVerify: false, quickVerifyWhy: '零試験・符号の表・刻み・本の 8 公転の列を全部走らせて 3 分の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/gyro-w368a.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
+    note: '第368便a: 鍵を宣言しない本・本の鍵だけ・g 0 のビット同一/一様な Ω の歳差の率と閉じた形/符号の表 6 行/歳差だけの形の写しとのビット/仕事と熱の帳簿/刻み 4 つ/写しと受けない 9 例/'
+      + '本 🔄 の主の宣言と比べる列(ρ 0・ρ 1・g 0.3・鍵 off・背景 0.5 倍と 2 倍)/行き先の表' }),
+  // ==== 第368便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

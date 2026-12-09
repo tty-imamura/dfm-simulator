@@ -6296,3 +6296,14 @@ SYSTEM_PROMPT の規則 13(逐語):
 - 零試験の、正本との差の幅 `DECL.zeroWidth`(決め: 幅 = 門 ÷ 100・測った差が幅 ÷ 4 を超えれば門 ÷ 10・それでも幅 ÷ 2 を超えれば締めない): 〔第365便b〕z1 1e-14・z2 1e-14・z3 1e-8/〔第365便c〕z1 1e-13。`behavior.gasrows365b`・`behavior.formgrid365c` の ② は、既存の条件を残して、`zeroWithin`(2 つとも有限の数・差の絶対値が幅の内)を足した。〔第365便a〕z3 と〔第365便c〕z3・z4 は、そのまま。
 - QA `lint.nodePin367f`(宣言の幅 = 決めの式の答え・workflows の値の全部 = `DECL.node.ci`・数 7・`.nvmrc` なし・qa の 2 か所の字・変異 12 通り + 検査そのものの変異 7 種)・`docs.nodePin367f`(PHYSICS〔第367便f〕の位置と必須の語と表の幅・この項・post-merge の塊・書かない語)。
 - 正本を書く口に、Node の版が `canon` と違えば止まる仕組みは、いまの木には無い(PHYSICS〔第367便f〕表 3 —— 足す場所の案だけ)。CI の結果は、いまの解決と同じ版の字なので、変わらない見込み。
+
+## 458. 第368便a —— ジャイロトルク効果を運動の計算に: 2 つの経路(起こす/倒す・歳差)と比率のノブ `physics.relativeDrag.spinDrag.gyro`・天体の `gyro:{g, rho}`・本 🔄 `twoBodyGyro3d`(統括の検証項目 R566・**計算の核の変更 —— 鍵を宣言しない本は前と 1 bit も同じ**・**SYSTEM_PROMPT には載せない**)
+
+- 出どころ: 原仮定者の文(2026-11-24)「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」・(2026-12-06)「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」。
+- **鍵**: 本の鍵 `spinDrag.gyro:"on"`(新しい形の規則〔invSq〕の本だけ・`axial:"on"` が要る・`axisHold` と同時は受けない・古い形の規則では受けない)。天体の鍵 `gyro:{g, rho}`(g = 効き具合・rho = 2 つの経路の比 —— 2 つとも要る・どちらも 0〜1・他の名は受けない・本の鍵の無い本では受けない・試験粒子の写しへ写る)。向きのノブ・全体の倍率は無い。受理の理由の文 6 つ(`validateRelativeDragInvSq/gyro`・`/gyro#2`・`validateRelativeDragInertial/physics.relativeDrag.spinDrag.gyro`・`validatePreset/bodies.gyro`・`#2`〜`#5`)。
+- **式**: dŝ/dt = g [ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ](軸の引きずりの、傾いた受け手の分岐 —— Ω は源の軸引きずりの回転)。経路 B(歳差)= 全 Ω のまわりに −g(1 − ρ)|Ω|Δt の回転(Rodrigues)・経路 A(起こす/倒す)= ŝ_eff = sgn(s) ŝ と Ω̂ の角を tan(θ/2) → tan(θ/2) e^(−gρ|Ω|Δt)(閉じた形)。同じ歩で B → A。
+- **帳簿**: 熱 Q = (1 − g) I |ω_T| |Ω⊥|² Δt(I = ½ m R²・ω_T = s + ω∥)・角運動量 I ω_T Δŝ・トルク τ = I ω_T dŝ/dt。状態の鍵 `_rdGyroG`・`_rdGyroRho`・`_rdGyroQ`(配列 —— チェックポイントの配列の一覧)・`_rdGyroOn` と `INERTIAL_DRAG3_GYRO_SC`(数 11 —— 帳簿のスカラーの一覧)。読み口 `inertialDrag3GyroStateOf(S)`(版 "w368a-1")。
+- **画面**: 〈選択粒子の編集〉に 2 行(g・ρ —— 本の鍵 × 天体の鍵を宣言した天体の時だけ・0〜1 に丸める)。
+- **本**: 🔄 `twoBodyGyro3d`(👥 を a = 50 に縮めた二体・源の半径 20・自転 20・受け手の傾き 30°・gyro {g 1, rho 0.5})。主の宣言で歳差 +25.31°/公転・8 公転で傾き 167.56°。比べる列(ρ 0・ρ 1・g 0.3・鍵 off・背景の軸引きずり 0.5 倍と 2 倍)は器の中だけ。
+- **器と QA**: 器 `tests/exp-w368a-gyro.mjs`・lib `tests/lib-w368a-gyro.mjs`・正本 `tests/out/gyro-w368a.json`(段 `gyro-368a`)・`behavior.gyro368a`・`docs.gyro368a`。零試験と門の数は PHYSICS〔第368便a〕の表。
+- **言わないこと**: 天体の g・ρ の値・実在の天体の歳差の率や傾きの説明や再現・内部熱(未解決)。

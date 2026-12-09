@@ -2210,6 +2210,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.p5progress367e"
 #   lib の宣言 24.22.3 と同じ字・数 7・.nvmrc なし・零試験の、正本との差の幅を読む qa の 2 か所の字・変異 / docs.nodePin367f —— PHYSICS〔第367便f〕・AI_SPEC §457・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
 # ==== 第367便f の塊(ここまで)====
+# ==== 第368便a の塊(ここから)====
+# 第368便a(統括の検証項目 R566 —— beta の html の計算の核を変える: ジャイロトルク効果の本の鍵 spinDrag.gyro と天体の gyro:{g, rho}・本 🔄 twoBodyGyro3d を 1 本足す・鍵を宣言しない本は前と 1 bit も同じ):
+#   枝 a の新設 2 本(behavior.gyro368a —— 門を正本から作り直して全部真・軽い部分〔g 0・写し・受けない 9 例〕を対象の html で測り直して正本と同じ・本の宣言と観測カードの数 /
+#   docs.gyro368a —— PHYSICS〔第368便a〕・AI_SPEC §458・構成案の訂正の行・段の行・この塊)と、新しい段 gyro-368a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyro368a docs.gyro368a"
+# ==== 第368便a の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
