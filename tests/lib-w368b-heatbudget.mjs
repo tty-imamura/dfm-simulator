@@ -60,7 +60,7 @@ export function textsOf(st = HEAT_STATUS368B, bg = BG_LABEL368B) {
   const label = statusLabelOf(st), quote = '「' + st.src1 + '」「' + st.src2 + '」(' + st.date + ')';
   return {
     label, quote,
-    status: '札〈' + label + '〉—— 原仮定者の文(' + st.date + '):' + '「' + st.src1 + '」「' + st.src2 + '」',
+    status: '札〈' + label + '〉—— 仮説の文(' + st.date + '):' + '「' + st.src1 + '」「' + st.src2 + '」',
     statusEn: 'Status: 〈' + label + '〉 —— the original author\'s words (' + st.date + '), kept in Japanese: ' + quote + ' Summary (not a translation): ' + st.en,
     bgHead: bg.main + ' = ' + bg.mainName + '/' + bg.ctrl + ' ' + bg.ctrlA + '・' + bg.ctrlB + '/' + bg.dir,
     bgHeadEn: bg.en.main + ' = ' + bg.en.mainName + ' / ' + bg.en.ctrl + ' ' + bg.en.ctrlA + ', ' + bg.en.ctrlB + ' / ' + bg.en.dir,

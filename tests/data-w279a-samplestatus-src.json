@@ -421,6 +421,18 @@
     "state": "10 input checks; Io step gap 15.9 km; not a heat sample (heat unresolved)"
    }
   },
+  "internalHeatBudget3d": {
+   "purpose": "太陽系 16 体の入力の 5 体で、内部熱の収支の帳簿(背景からの駆動・潮汐・放射)が合うかを見る",
+   "objective": "partial",
+   "state": "帳簿の閉じ 2.3e-13(門 1e-12)・門 13 が全部 真・内部熱は未解決 —— 観測の値とは合わせない",
+   "evidence": [
+    "tests/out/heatbudget-w368b.json"
+   ],
+   "en": {
+    "purpose": "Five solar bodies: does the internal-heat ledger close",
+    "state": "closure 2.3e-13 (gate 1e-12); 13 gates true; internal heat unresolved, only the budget closing is checked"
+   }
+  },
   "plutoCharonInertial": {
    "purpose": "🌛 の gain を同じ SI 係数で移送し冥王星とカロンの周期の応答を測る",
    "objective": "met",
@@ -2059,6 +2071,18 @@
     "state": "the comparison runs are in the ledger"
    }
   },
+  "twoBodyGyro3d": {
+   "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
+   "objective": "partial",
+   "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・共回転の受け手が倒れる —— 読みは 2 つ・未決",
+   "evidence": [
+    "tests/out/gyro-w368a.json"
+   ],
+   "en": {
+    "purpose": "Two bodies: both gyro-torque routes in the motion",
+    "state": "precession +25.31 deg/orbit; tilt 167.56 deg after 8 orbits; co-rotating receiver tilts over (two readings open)"
+   }
+  },
   "twoBodyOnly3d": {
    "purpose": "天体が 2 つだけの宇宙で、互いの引きずりと局所重力の決まり方を見る",
    "objective": "met",
@@ -3514,6 +3538,18 @@
    ],
    "docs.twobody357e": [
     "twoBodyOnly3d"
+   ],
+   "behavior.gyro368a": [
+    "twoBodyGyro3d"
+   ],
+   "docs.gyro368a": [
+    "twoBodyGyro3d"
+   ],
+   "behavior.heatBudget368b": [
+    "internalHeatBudget3d"
+   ],
+   "docs.heatBudget368b": [
+    "internalHeatBudget3d"
    ]
   },
   "w311c": "第311便c(統括の検証項目 R228): 帰属なしだった 18 本(三次元の慣性決定力の本・三次元の玩具ほか)に、その本を実際に読み込み・受理・步で試験している QA の id を足した(tests/qa.mjs の本文で、その本を loadPreset・allPresets().find・代表の本の並び・本の id の定数で引く行を含む試験 —— 文書の語の照合・世代切替の門・存在だけの言及は根拠にしない。世代で本を切り替える試験は今の世代で読む本に帰属)",
