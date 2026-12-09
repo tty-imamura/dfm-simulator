@@ -25630,6 +25630,8 @@ if (!FAST) {
           // 第357便e(R526): 後に入った geoPN=3 の本 👥 twoBodyOnly3d は、〔第297便a〕の表(当時の本の列 —— 過去の節の表は書き換えない)の行の照合の外に置く
           //   (宣言の列挙の照合〔上の dIds ⇔ r.ids〕は正本 refit-w297a を鎖で刻み直した後に 👥 を含めて見る —— ここでは外さない)
           { const k357 = r.ids.indexOf('twoBodyOnly3d'); if (k357 >= 0 && psec297.indexOf('| twoBodyOnly3d |') < 0) r.ids.splice(k357, 1); }
+          // 第368便a(R566): 後に入った geoPN=3 の本 🔄 twoBodyGyro3d も、〔第297便a〕の表の行の照合の外に置く(第357便e と同じ作法 —— 宣言の列挙の照合は、正本 refit-w297a を鎖で刻み直した後に 🔄 を含めて見る)
+          { const k368 = r.ids.indexOf('twoBodyGyro3d'); if (k368 >= 0 && psec297.indexOf('| twoBodyGyro3d |') < 0) r.ids.splice(k368, 1); }
           // ==== 第357便(統合の後の直し・2)の塊(ここまで)====
           for (const id of r.ids) if (psec297.indexOf('| ' + id + ' |') < 0) bad.push('〔第297便a〕の表に ' + id + ' の行が無い');
           const nq = psec297.replace(/「[^」]*」/g, '');
