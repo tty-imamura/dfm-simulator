@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第278便d",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T16:22:22.893Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-09T20:52:27.899Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    },
    {
     "file": "tests/out/bgpredict-w276a.json",
     "bytes": 96545,
-    "sha256": "ea17919c1c7ae6f01181920506578bbf4808db619baac26a530c5d417fb5749b",
-    "mtime": "2026-11-26T16:21:00.977Z"
+    "sha256": "6b5b9568443ea6efec53fb5dcf3fb76d66d8dabbdd574bd30766d52ac0b9401c",
+    "mtime": "2026-12-09T20:51:41.463Z"
    }
   ],
   "code": [
@@ -24,25 +24,25 @@
     "file": "tests/exp-w278d-bgequiv.mjs",
     "bytes": 27859,
     "sha256": "95304769659543b3fb88e512b99fa639a365edb762d222d7eb4ccf7f406550d2",
-    "mtime": "2026-11-24T05:41:44.977Z"
+    "mtime": "2026-12-06T17:18:23.598Z"
    },
    {
     "file": "tests/lib-w278d-bgequiv.mjs",
     "bytes": 34150,
     "sha256": "99005d9c84a9d978cea6af75866e2226c359282f5caca10ef2b97c1c4fbb7a71",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w275b-meshfield.mjs",
     "bytes": 22488,
     "sha256": "1fc47d3dfd8ed8eaac7656a8c95a7ecd48486a8e1ac9ef8466cc9fd3bb9e6534",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    }
   ],
   "codeSha256": "d06440f26e042022b6633c7e07efe28216bbfd91018be7950c1297d978aa8a64",
@@ -100,16 +100,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1327,
-   "segments": 1158,
-   "closureShare": 0.2799
+   "names": 1333,
+   "segments": 1164,
+   "closureShare": 0.2789
   },
-  "scopeSha256": "22e3b3ee8b3c035243a48975cd099ba7297cdb7811bbd8de3c5d86d4c5be0bb6",
+  "scopeSha256": "c3a7dffdbb2075d57f2e89b5b4d84e902aa642a0e7cd25fbc210bee9478a097d",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/bgpredict-w276a.json",
-    "stableSha256": "6b218ec144c14004eb5daefa95d9ae4c22e8329a62e13efc9d7607b704b67491",
+    "stableSha256": "5f73bc1fea4392b1fefb6f8f2135c7a6ce46973757ddcb37b8177af4f2f082dc",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/meta/code/*/mtime",
@@ -3706,5 +3706,5 @@
   }
  },
  "pageErrors": [],
- "elapsedS": 74.671
+ "elapsedS": 40.838
 }
