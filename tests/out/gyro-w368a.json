@@ -1,0 +1,711 @@
+{
+ "version": "w368a-gyro-1",
+ "libVersion": "w368a-gyro-lib-1",
+ "generator": "tests/exp-w368a-gyro.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "e2702def6e5ca3539594954208f2e68db5a0ec7466035414262115550bbf73e0",
+ "ruling": "原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し)・(2026-12-06)・統括の検証項目 R566",
+ "decl": {
+  "zeroBooks": [
+   "solarSystem16Inertial3d",
+   "mercurySunInertial3d",
+   "chainDiskToy3dTilt",
+   "coord3dSpinPrecess",
+   "saturnRotVertExplore3d"
+  ],
+  "zeroSteps": 600,
+  "uniformW": 0.00025,
+  "uniformOrbits": 4,
+  "uniformSpo": 360,
+  "angTol": 1e-10,
+  "ratioTol": 0.001,
+  "libRateTol": 0.001,
+  "closedTol": 1e-10,
+  "workTol": 1e-12,
+  "heatRatio": 0.7,
+  "heatTol": 0.000001,
+  "stepList": [
+   360,
+   720,
+   1440,
+   2880
+  ],
+  "tiltTol": 1e-10,
+  "bookOrbits": 8,
+  "mainRateTol": 0.000001,
+  "mainTiltTol": 1e-9,
+  "rho0Deg": 50.62,
+  "rho0Tol": 0.01,
+  "gRatio": 0.3,
+  "gRatioTol": 0.01,
+  "probeAxisMax": 0.001,
+  "bgFactors": [
+   0.5,
+   2
+  ],
+  "signRows": [
+   {
+    "id": "pro30",
+    "tilt": 30,
+    "spin": 0.05
+   },
+   {
+    "id": "ax150",
+    "tilt": 150,
+    "spin": 0.05
+   },
+   {
+    "id": "neg30",
+    "tilt": 30,
+    "spin": -0.05
+   }
+  ],
+  "signW": [
+   0,
+   0.001
+  ],
+  "signDestTolDeg": 1,
+  "signExpect": {
+   "pro30|0": "tilt",
+   "pro30|0.001": "raise",
+   "ax150|0": "raise",
+   "ax150|0.001": "tilt",
+   "neg30|0": "raise",
+   "neg30|0.001": "tilt"
+  },
+  "destRatios": [
+   0.5,
+   0.9,
+   1,
+   1.1,
+   2
+  ],
+  "destSunTiltDeg": 6,
+  "destRk4Steps": 200000,
+  "destRk4T": 2000,
+  "destTol": 0.000001,
+  "rejectCases": [
+   "oldRule",
+   "withAxisHold",
+   "gOut",
+   "rhoOut",
+   "onlyG",
+   "onlyRho",
+   "unknownKey",
+   "noBookKey",
+   "bookKeyBad"
+  ]
+ },
+ "notClaim": [
+  "太陽系の天体の g・ρ の値を言わない(g と ρ は、宣言の値 —— 天体の構造から出した値ではない)",
+  "実在の天体の歳差の率・自転軸の傾きを説明したとは言わない・再現したとは言わない",
+  "〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない",
+  "軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)"
+ ],
+ "zero": {
+  "books": [
+   {
+    "id": "solarSystem16Inertial3d",
+    "sha": "a1a3b6138dca49e024c6f1b68b2523da7d92da7a1303923e1a43ccb5716ef873"
+   },
+   {
+    "id": "mercurySunInertial3d",
+    "sha": "94ee7f2528ae3cebd40a23a5c9f9964194d51932fa9492cd5d19125ac8c556bf"
+   },
+   {
+    "id": "chainDiskToy3dTilt",
+    "sha": "12fac0e3a5d194a4ac4805b62d36ec0ea8201da668d96bb95b71e14f302f1d81"
+   },
+   {
+    "id": "coord3dSpinPrecess",
+    "sha": "a37b745b62c13bf996df9aee6590b02d2ef25fd3ea96ea8b5df66ea1a6152184"
+   },
+   {
+    "id": "saturnRotVertExplore3d",
+    "sha": "951d16914b0e8b932d9f7511068c156cec136f9d2e65a0357fe4851cf8f830de"
+   }
+  ],
+  "baseCompare": null,
+  "keyOnNoBody": {
+   "same": true,
+   "sha": "d1a4e0590ad9886d"
+  }
+ },
+ "g0": [
+  {
+   "rho": 0,
+   "same": true,
+   "angRad": 0
+  },
+  {
+   "rho": 0.5,
+   "same": true,
+   "angRad": 0
+  },
+  {
+   "rho": 1,
+   "same": true,
+   "angRad": 0
+  }
+ ],
+ "uniform": {
+  "rho0": {
+   "rate": -0.0002499999999999965,
+   "om": 0.0002499999999999917,
+   "rateOverOm": -1.000000000000019,
+   "angAnalytic": 1.0419589857853627e-13,
+   "wDirZ": 1
+  },
+  "ratio03": 0.3000000000000041,
+  "libRate": -0.00025000059495268164,
+  "libRel": -0.0000023798050771128842,
+  "revSpin": {
+   "sameAsG1": true
+  },
+  "revOm": {
+   "rateOverOm": -1.000000000000019
+  },
+  "closed": {
+   "th0": 0.5235987755982987,
+   "thEnd": 0.0010007594602288775,
+   "A": 6.283185307179507,
+   "maxDev": 7.938311466504366e-15
+  }
+ },
+ "signs": [
+  {
+   "id": "pro30",
+   "W": 0,
+   "label": "tilt",
+   "tiltStartDeg": 29.99999999999999,
+   "tiltEndDeg": 179.63554925822052,
+   "endVsDestDeg": 0.36445074177958414,
+   "omMeanZ": -0.0003976974323313038
+  },
+  {
+   "id": "pro30",
+   "W": 0.001,
+   "label": "raise",
+   "tiltStartDeg": 29.99999999999999,
+   "tiltEndDeg": 0.0006895838358841294,
+   "endVsDestDeg": 0.000689583599149276,
+   "omMeanZ": 0.0006023025676686968
+  },
+  {
+   "id": "ax150",
+   "W": 0,
+   "label": "raise",
+   "tiltStartDeg": 150,
+   "tiltEndDeg": 179.97383352621677,
+   "endVsDestDeg": 0.026166473754941796,
+   "omMeanZ": -0.0003976974323313038
+  },
+  {
+   "id": "ax150",
+   "W": 0.001,
+   "label": "tilt",
+   "tiltStartDeg": 150,
+   "tiltEndDeg": 0.009604657248578495,
+   "endVsDestDeg": 0.009604657271607054,
+   "omMeanZ": 0.0006023025676686968
+  },
+  {
+   "id": "neg30",
+   "W": 0,
+   "label": "raise",
+   "tiltStartDeg": 29.99999999999999,
+   "tiltEndDeg": 0.026166473783238338,
+   "endVsDestDeg": 0.026166473754941813,
+   "omMeanZ": -0.0003976974323313038
+  },
+  {
+   "id": "neg30",
+   "W": 0.001,
+   "label": "tilt",
+   "tiltStartDeg": 29.99999999999999,
+   "tiltEndDeg": 179.9903953427514,
+   "endVsDestDeg": 0.009604657271607066,
+   "omMeanZ": 0.0006023025676686968
+  }
+ ],
+ "k1": [
+  {
+   "W": 0,
+   "same": true
+  },
+  {
+   "W": 0.001,
+   "same": true
+  }
+ ],
+ "ledger": {
+  "workRatioMax": 2.1697479054503672e-17,
+  "heatRatio": 0.7000000000000005,
+  "heat": [
+   {
+    "g": 0,
+    "heat": 0.0000021194836149471512
+   },
+   {
+    "g": 0.3,
+    "heat": 0.000001483638530463007
+   },
+   {
+    "g": 1,
+    "heat": 0
+   }
+  ],
+  "lResid": [
+   {
+    "g": 0,
+    "rho": 0,
+    "lResid": null
+   },
+   {
+    "g": 0.3,
+    "rho": 0,
+    "lResid": 0.0009974196111583401
+   },
+   {
+    "g": 1,
+    "rho": 0,
+    "lResid": 0.003381567943108707
+   },
+   {
+    "g": 0.6,
+    "rho": 0.5,
+    "lResid": 0.001306924530006515
+   },
+   {
+    "g": 0.6,
+    "rho": 1,
+    "lResid": 0.001277233072885868
+   }
+  ],
+  "routeA": [
+   {
+    "rho": 0.5,
+    "n": 1440,
+    "heat": 0.0000019816939589800234
+   },
+   {
+    "rho": 1,
+    "n": 1440,
+    "heat": 0.000002520814318947677
+   }
+  ]
+ },
+ "steps": [
+  {
+   "spo": 360,
+   "tiltDev": 4.440892098500626e-16
+  },
+  {
+   "spo": 720,
+   "tiltDev": 1.3766765505351941e-14
+  },
+  {
+   "spo": 1440,
+   "tiltDev": 3.597122599785507e-14
+  },
+  {
+   "spo": 2880,
+   "tiltDev": 6.106226635438361e-14
+  }
+ ],
+ "copy": {
+  "canon": true,
+  "toParticle": true,
+  "moved": 0.379011536822587
+ },
+ "reject": [
+  {
+   "id": "oldRule",
+   "rejected": true,
+   "err": "physics.relativeDrag.spinDrag.gyro は新しい引きずり則 invSq の本だけ(旧則の本では宣言しない)"
+  },
+  {
+   "id": "withAxisHold",
+   "rejected": true,
+   "err": "physics.relativeDrag.spinDrag(新則 invSq): gyro は axisHold と一緒に宣言しない(軸を保つ型と、軸を動かす型は、同じ段で 1 つ)"
+  },
+  {
+   "id": "gOut",
+   "rejected": true,
+   "err": "bodies[0].gyro の g と rho は 0〜1 の有限数"
+  },
+  {
+   "id": "rhoOut",
+   "rejected": true,
+   "err": "bodies[0].gyro の g と rho は 0〜1 の有限数"
+  },
+  {
+   "id": "onlyG",
+   "rejected": true,
+   "err": "bodies[0].gyro の rho が無い —— g と rho は 2 つとも省けない(片方だけだと、黙って片方の経路だけに成るため)"
+  },
+  {
+   "id": "onlyRho",
+   "rejected": true,
+   "err": "bodies[0].gyro の g が無い —— g と rho は 2 つとも省けない(片方だけだと、黙って片方の経路だけに成るため)"
+  },
+  {
+   "id": "unknownKey",
+   "rejected": true,
+   "err": "bodies[0].gyro に未知の鍵 dir(g と rho だけ)"
+  },
+  {
+   "id": "noBookKey",
+   "rejected": true,
+   "err": "bodies[0].gyro は、本の鍵 physics.relativeDrag.spinDrag.gyro:\"on\"(新則 invSq・axial:\"on\"・axialModel:\"bevel\")の本だけ"
+  },
+  {
+   "id": "bookKeyBad",
+   "rejected": true,
+   "err": "physics.relativeDrag.spinDrag(新則 invSq): gyro(ジャイロトルク効果)は \"on\" だけ(省略は今の運び —— 天体ごとの g・rho は bodies[i].gyro)"
+  }
+ ],
+ "book": {
+  "fromBook": true,
+  "P": 2221.4414690791828,
+  "main": {
+   "g": 1,
+   "rho": 0.5,
+   "azPerOrbitDeg": 25.309309613574836,
+   "tiltStartDeg": 29.99999999999999,
+   "tiltEndDeg": 167.5645726020281,
+   "thetaEnd": 0.21703915198732066,
+   "thetaClosed": 0.21703915198731993,
+   "wDirZ": -1,
+   "firstOrbitDeg": 25.309083133665407
+  },
+  "rho0": {
+   "azPerOrbitDeg": 50.61861922714969,
+   "firstOrbitDeg": 50.61816626733094,
+   "tiltEndDeg": 29.999999999999964
+  },
+  "g03": {
+   "firstOrbitDeg": 15.185449880199279
+  },
+  "keyOff": {
+   "firstOrbitDeg": -50.61735962553193
+  },
+  "rho1": {
+   "tiltStartDeg": 29.99999999999999,
+   "tiltEndDeg": 179.63554925822052
+  },
+  "orbitSame": true,
+  "srcMean": 0.000397693873542865,
+  "srcMeanFromPrec": 0.00039769387354286523,
+  "bg": [
+   {
+    "factor": 0.5,
+    "W": 0.0001988469367714325,
+    "tiltStartDeg": 29.99999999999999,
+    "tiltEndDeg": 114.95355345952217,
+    "azPerOrbitDeg": 12.654768046742127
+   },
+   {
+    "factor": 2,
+    "W": 0.00079538774708573,
+    "tiltStartDeg": 29.99999999999999,
+    "tiltEndDeg": 0.8963832917099624,
+    "azPerOrbitDeg": -25.308856653756074
+   }
+  ],
+  "raw": {
+   "main": {
+    "azDeg": 8.028862726809946e-9,
+    "tiltChangeDeg": 4.014445664779487e-9
+   },
+   "rho0": {
+    "azDeg": 1.605772545361992e-8,
+    "tiltChangeDeg": 0
+   }
+  },
+  "multiplier": 3152262530.1779566,
+  "probe": {
+   "axis": [
+    -5.248932732476816e-27,
+    7.51743762822227e-27,
+    3.752165523798385e-9
+   ],
+   "eq": [
+    2.414845099626712e-22,
+    1.881306891616688e-27,
+    -0.00025849631272119436
+   ],
+   "mid": [
+    0.00018278449562598238,
+    5.022876018718117e-23,
+    -6.589326390116539e-14
+   ],
+   "axisOverEq": 0.000014515354142963531,
+   "eqWz": -0.00025849631272119436
+  },
+  "nan": false
+ },
+ "dest": [
+  {
+   "sunTiltDeg": 0,
+   "r": 0.5,
+   "omTot": 0.5,
+   "destDeg": 180,
+   "endTiltDeg": 180,
+   "endVsDestRad": 6.9e-322
+  },
+  {
+   "sunTiltDeg": 0,
+   "r": 0.9,
+   "omTot": 0.09999999999999998,
+   "destDeg": 180,
+   "endTiltDeg": 180,
+   "endVsDestRad": 1.336516712391508e-86
+  },
+  {
+   "sunTiltDeg": 0,
+   "r": 1,
+   "omTot": 0,
+   "destDeg": null,
+   "endTiltDeg": 23.4,
+   "endVsDestRad": null
+  },
+  {
+   "sunTiltDeg": 0,
+   "r": 1.1,
+   "omTot": 0.10000000000000009,
+   "destDeg": 0,
+   "endTiltDeg": 3.2840931632645596e-86,
+   "endVsDestRad": 5.731823864120226e-88
+  },
+  {
+   "sunTiltDeg": 0,
+   "r": 2,
+   "omTot": 1,
+   "destDeg": 0,
+   "endTiltDeg": 2.01e-320,
+   "endVsDestRad": 3.5e-322
+  },
+  {
+   "sunTiltDeg": 6,
+   "r": 0.5,
+   "omTot": 0.5054484193582235,
+   "destDeg": 168.06490987476272,
+   "endTiltDeg": 168.06490987476252,
+   "endVsDestRad": 2.8033131371785195e-15
+  },
+  {
+   "sunTiltDeg": 6,
+   "r": 0.9,
+   "omTot": 0.14092759962870288,
+   "destDeg": 132.12207573461197,
+   "endTiltDeg": 132.1220757346089,
+   "endVsDestRad": 5.3457238635701275e-14
+  },
+  {
+   "sunTiltDeg": 6,
+   "r": 1,
+   "omTot": 0.10467191248588768,
+   "destDeg": 86.99999999999999,
+   "endTiltDeg": 86.99999999999979,
+   "endVsDestRad": 3.3167912860676556e-15
+  },
+  {
+   "sunTiltDeg": 6,
+   "r": 1.1,
+   "omTot": 0.14849858649091138,
+   "destDeg": 44.7409125252729,
+   "endTiltDeg": 44.74091252526988,
+   "endVsDestRad": 5.268008251846368e-14
+  },
+  {
+   "sunTiltDeg": 6,
+   "r": 2,
+   "omTot": 1.0108968387164474,
+   "destDeg": 5.935090125237303,
+   "endTiltDeg": 5.935090125237266,
+   "endVsDestRad": 6.800116025829086e-16
+  }
+ ],
+ "cardStrings": [
+  "25.31",
+  "167.56",
+  "50.62",
+  "179.64",
+  "114.95",
+  "0.90",
+  "132",
+  "87",
+  "45",
+  "6"
+ ],
+ "cardMatch": true,
+ "nanAny": false,
+ "pageErrors": [],
+ "timing": {
+  "measure": {
+   "wallSec": 171.172
+  }
+ },
+ "gates": {
+  "a_twoBody": true,
+  "a_books": true,
+  "b_g0": true,
+  "c_sign": true,
+  "c_analytic": true,
+  "c_ratio": true,
+  "c_lib": true,
+  "c_rev": true,
+  "c2_closed": true,
+  "c3_signs": true,
+  "c4_k1": true,
+  "d_work": true,
+  "d_heat": true,
+  "e_step": true,
+  "f_copy": true,
+  "reject": true,
+  "book_main_rate": true,
+  "book_main_tilt": true,
+  "book_rho0": true,
+  "book_gratio": true,
+  "book_keyoff": true,
+  "book_orbit": true,
+  "book_probe": true,
+  "book_rho1": true,
+  "book_bg": true,
+  "book_card": true,
+  "dest": true,
+  "nan": true
+ },
+ "ok": true,
+ "elapsedS": 173.026,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第368便a",
+  "target": "beta/index.html",
+  "targetSha256": "e2702def6e5ca3539594954208f2e68db5a0ec7466035414262115550bbf73e0",
+  "generatedAt": "2026-12-09T08:13:12.962Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7788849,
+    "sha256": "e2702def6e5ca3539594954208f2e68db5a0ec7466035414262115550bbf73e0",
+    "mtime": "2026-12-09T07:44:55.440Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w368a-gyro.mjs",
+    "bytes": 24399,
+    "sha256": "011d3c043b5678885449874dedd967c23f4c77706cac5189461a34fa042b1e41",
+    "mtime": "2026-12-09T08:10:12.440Z"
+   },
+   {
+    "file": "tests/lib-w368a-gyro.mjs",
+    "bytes": 9934,
+    "sha256": "ef2078b512d3b585301c423127f3ee4dad62c26a1b87000152aadf84d2f8f0b1",
+    "mtime": "2026-12-09T06:57:28.292Z"
+   },
+   {
+    "file": "tests/lib-w279b-headless.mjs",
+    "bytes": 6003,
+    "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
+    "mtime": "2026-12-09T06:40:30.632Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-09T06:40:30.628Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-09T06:40:30.640Z"
+   },
+   {
+    "file": "tests/lib-w359c-gyroadopt.mjs",
+    "bytes": 19689,
+    "sha256": "e95a876c46a89a2953e82ad0b7824c29696239852a10c9c168c17f815831ff8e",
+    "mtime": "2026-12-09T06:40:30.724Z"
+   }
+  ],
+  "codeSha256": "9923712fd2aa7c08e9199e574fcf80aa1b16e71ae90ca3213228b28ee5dd0804",
+  "harnessVersion": "w368a-gyro-1",
+  "stage": "gyro-368a",
+  "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)",
+  "notClaim": [
+   "太陽系の天体の g・ρ の値を言わない(g と ρ は、宣言の値 —— 天体の構造から出した値ではない)",
+   "実在の天体の歳差の率・自転軸の傾きを説明したとは言わない・再現したとは言わない",
+   "〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない",
+   "軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)"
+  ],
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "alphaCenABInertial3d",
+    "binaryCheckEqualInertial3d",
+    "binaryCheckRatio3Inertial3d",
+    "chainDiskToy3dTilt",
+    "coord3dSpinPrecess",
+    "earthMoon",
+    "earthMoonOnly3d",
+    "earthMoonSunInertial3d",
+    "galaxy",
+    "gas",
+    "jupiterGalilean",
+    "jupiterSunInertial3d",
+    "marsMoonsReal",
+    "marsSunInertial3d",
+    "mercury",
+    "mercuryReal",
+    "mercurySunInertial3d",
+    "neptuneReal",
+    "neptuneSunInertial3d",
+    "plutoCharonDiagInput",
+    "plutoCharonInertialFit",
+    "psrB1534",
+    "psrDoubleABInertial3d",
+    "psrJ1757DFM",
+    "psrJ1946DFM",
+    "saturn",
+    "saturnRingReal",
+    "saturnRotVertExplore3d",
+    "saturnSunInertial3d",
+    "siriusABInertial3d",
+    "solarSystem16Inertial3d",
+    "twoBodyGyro3d",
+    "twoBodyOnly3d",
+    "uranusReal",
+    "uranusSunInertial3d",
+    "venusReal",
+    "venusSunInertial3d"
+   ],
+   "roots": [
+    "DT",
+    "HP.allPresets",
+    "HP.coord3d",
+    "HP.validatePreset",
+    "T",
+    "TL",
+    "ab",
+    "ch",
+    "ctx",
+    "cv",
+    "cw",
+    "pnSource"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "names": 1350,
+   "segments": 1181,
+   "closureShare": 0.2826
+  },
+  "scopeSha256": "3a4a9d1b91cdccebfdbfb9f6bd2a13dc559d4a22c3f8ee87c3915f3419fd35b8",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}

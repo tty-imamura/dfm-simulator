@@ -1,0 +1,298 @@
+// 第368便a(統括の検証項目 R566): **ジャイロトルク効果を運動の計算に —— 2 つの経路と比率のノブ** の器(段 gyro-368a —— 正本 tests/out/gyro-w368a.json・lib tests/lib-w368a-gyro.mjs)。
+//
+// Node だけ(対象 html の inline script を tests/lib-w279b-headless.mjs の loadHtmlHeadless で vm に読み、受理器・coord3d の makeSim・build・步をそのまま実行)。
+//   本の JSON は 1 bit も変えない(写しを作って走らせるだけ)。門の幅は lib の DECL(走行の前に置いた)。
+// ■ 何をするか
+//   zero     (a) 鍵を宣言しない在位の本 5 本 × 600 步の状態の sha256(基点の html を W368A_BASE で渡した時だけ照らす)・2 体の写しで本の鍵 "on" × 天体の gyro 未宣言 = 鍵なし(ビット)
+//   g0       (b) g = 0 で軸がビット同一(ρ = 0・0.5・1)
+//   uniform  (c)(c′)(c″) 一様の背景の場(👥 の写し・源の自転 0・galaxyAxial)—— 率の符号・解析解との角・g 比・第359便c の lib との率の差・逆の自転と逆の Ω・経路 A の閉じた形
+//   signs    (c‴) 符号の表(ρ = 1・受け手 3 つ × 背景 W 2 つ —— 起きる/倒れると行き先)
+//   k1       (c⁗) ρ = 0 = 経路 A を持たない写し(終わりの ŝ がビット同一 —— W 0・W 1e-3)
+//   ledger   (d) 仕事の比・熱の比 g 0.3 ÷ g 0・L の残り(記録)
+//   steps    (e) 刻み 360〜2880 步/公転の傾きのずれ(ρ = 0)
+//   copy     (f) 天体の g と rho が正準形と粒子へ写り、g = 1 で軸が動く / reject 拒否の表
+//   book     本 🔄 の主の宣言(ρ 0.5)の門・ρ 0 の列の門・比べる列(ρ 1・背景の軸引きずりあり W = 平均 × 0.5・2)・そのままの数(👥 の宣言のまま)・観測カードの数の照合
+//   dest     観測カードの行き先の表(純計算 —— lib の destTable)
+// 使い方: node tests/exp-w368a-gyro.mjs   W368A_OUT=<json>(試走)・W368A_TARGET=<html>(既定 beta/index.html)・W368A_BASE=<基点の html>(在位の本 5 本のビットの照らし)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { loadHtmlHeadless } from './lib-w279b-headless.mjs';
+import { provenanceMeta } from './lib-w272e-provenance.mjs';
+import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
+import * as G359 from './lib-w359c-gyroadopt.mjs';
+import * as L from './lib-w368a-gyro.mjs';
+// 第281便a の領域 hash の宣言(器と lib と import の閉包から deriveScope で引いた下限 —— roots に import した lib の閉包の名が入る)
+const REGEN_SCOPE = {"presets":["alphaCenABInertial3d","binaryCheckEqualInertial3d","binaryCheckRatio3Inertial3d","chainDiskToy3dTilt","coord3dSpinPrecess","earthMoon","earthMoonOnly3d","earthMoonSunInertial3d","galaxy","gas","jupiterGalilean","jupiterSunInertial3d","marsMoonsReal","marsSunInertial3d","mercury","mercuryReal","mercurySunInertial3d","neptuneReal","neptuneSunInertial3d","plutoCharonDiagInput","plutoCharonInertialFit","psrB1534","psrDoubleABInertial3d","psrJ1757DFM","psrJ1946DFM","saturn","saturnRingReal","saturnRotVertExplore3d","saturnSunInertial3d","siriusABInertial3d","solarSystem16Inertial3d","twoBodyGyro3d","twoBodyOnly3d","uranusReal","uranusSunInertial3d","venusReal","venusSunInertial3d"],"roots":["DT","HP.allPresets","HP.coord3d","HP.validatePreset","T","TL","ab","ch","ctx","cv","cw","pnSource"],"complete":true};
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const HARNESS_VERSION = 'w368a-gyro-1';
+export const OUT_MAIN = 'tests/out/gyro-w368a.json';
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const { DECL } = L;
+const D2R = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const nrm = (a) => Math.hypot(a[0], a[1], a[2]);
+const unit = (a) => { const m = nrm(a); return m > 0 ? [a[0] / m, a[1] / m, a[2] / m] : [0, 0, 0]; };
+const sameBits = (a, b) => a.length === b.length && a.every((x, i) => Object.is(x, b[i]));
+
+function findPreset(HP, id) { const p = HP.allPresets().find((x) => x.id === id); if (!p) throw new Error('本が無い: ' + id); return clone(p); }
+function buildOf(HP, decl) {
+  const v = HP.validatePreset(clone(decl));
+  if (!v.ok) return { err: (v.errors || []).join(' / ') };
+  const S = (decl.physics && decl.physics.coord === '3d') ? HP.coord3d.makeSim() : HP.makeSim();
+  S.build(clone(v.preset));
+  return { S, preset: v.preset };
+}
+/** 👥 の写しから、天体が 2 つの宣言を作る(a・源の半径と自転・源のモーメント・受け手の傾きと自転・gyro・背景 W) */
+function twoBodyDecl(HP, o) {
+  const p = findPreset(HP, 'twoBodyOnly3d');
+  const sc = (o.a ?? 100) / 100;
+  for (const b of p.bodies) { b.x *= sc; b.y *= sc; b.vx /= Math.sqrt(sc); b.vy /= Math.sqrt(sc); }
+  const P = p.timeRef.pRef * Math.pow(sc, 1.5);
+  const sd = { rot: 'off', axial: 'on', axialModel: 'bevel' }; if (o.key) sd.gyro = 'on'; if (o.axisHold) sd.axisHold = o.axisHold;
+  p.physics.relativeDrag.spinDrag = sd;
+  if (o.obs) p.physics.relativeDrag.invSq.sourceMoment = { kind: 'obs' };
+  if (o.W) p.physics.relativeDrag.galaxyAxial = { wx: 0, wy: 0, wz: o.W };
+  p.physics.stepDt = P / (o.spo || 360);
+  p.bodies[0].spinAxis = { enable: true, tiltDeg: o.tilt ?? 30, azimuthDeg: 0, source: '第368便a の器の写し' };
+  p.bodies[0].spin = o.spin ?? 0.05;
+  p.bodies[1].spin = o.srcSpin ?? 0.05;
+  if (o.srcR !== undefined) p.bodies[1].radius = o.srcR;
+  if (o.gyro) p.bodies[0].gyro = o.gyro;
+  return { decl: p, P };
+}
+/** A2(本 🔄 の宣言)—— 本が在れば本そのもの、無ければ 👥 から作る。o で受け手の宣言・背景を差し替える */
+function bookDecl(HP, o = {}) {
+  let p = HP.allPresets().find((x) => x.id === L.BOOK_ID);
+  if (p) {
+    p = clone(p);
+    if ('gyro' in o) { if (o.gyro) p.bodies[0].gyro = o.gyro; else delete p.bodies[0].gyro; }
+    if (o.keyOff) delete p.physics.relativeDrag.spinDrag.gyro;
+    if (o.W) p.physics.relativeDrag.galaxyAxial = { wx: 0, wy: 0, wz: o.W };
+    if (o.tilt !== undefined) p.bodies[0].spinAxis = Object.assign({}, p.bodies[0].spinAxis, { tiltDeg: o.tilt });
+    if (o.spin !== undefined) p.bodies[0].spin = o.spin;
+    if (o.srcSpin !== undefined) p.bodies[1].spin = o.srcSpin;
+    return { decl: p, P: p.timeRef.pRef, fromBook: true };
+  }
+  const r = twoBodyDecl(HP, { a: 50, obs: true, srcR: 20, srcSpin: o.srcSpin ?? 20, key: !o.keyOff, gyro: ('gyro' in o) ? o.gyro : { g: 1, rho: 0.5 }, W: o.W, tilt: o.tilt, spin: o.spin });
+  return { ...r, fromBook: false };
+}
+/** 走り: N 步 —— 受け手の軸の方位の回り(ẑ のまわり)・傾き・Σ|ω|dt・ω の向き・1 公転ごとの方位 */
+function runAxis(HP, decl, N, dt, spo) {
+  const b = buildOf(HP, decl); if (b.err) return { err: b.err };
+  const S = b.S, s0 = [S.sax[0], S.say[0], S.saz[0]];
+  let a0 = Math.atan2(S.say[0], S.sax[0]), turns = 0, Aint = 0, nan = false, firstOrbit = null, wDir = null, wSum = [0, 0, 0], wAbsSum = 0;
+  const pos = [];
+  for (let k = 0; k < N; k++) {
+    S.step(dt);
+    if (S._rdWX) { const w = [S._rdWX[0], S._rdWY[0], S._rdWZ[0]], m = nrm(w); Aint += m * dt; wAbsSum += m; wSum = [wSum[0] + w[0], wSum[1] + w[1], wSum[2] + w[2]]; if (k === 0) wDir = unit(w); }
+    const a = Math.atan2(S.say[0], S.sax[0]); let d = a - a0; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; turns += d; a0 = a;
+    if (spo && k + 1 === spo) firstOrbit = turns / D2R;
+    pos.push(S.x[0], S.y[0], S.z[0], S.x[1], S.y[1], S.z[1]);
+  }
+  for (const k of ['x', 'y', 'z', 'sax', 'say', 'saz']) for (let i = 0; i < S.n; i++) if (!Number.isFinite(S[k][i])) nan = true;
+  const sEnd = [S.sax[0], S.say[0], S.saz[0]];
+  const posSha = crypto.createHash('sha256').update(Buffer.from(new Float64Array(pos).buffer)).digest('hex').slice(0, 16);
+  return { S, s0, sEnd, turns, Aint, wDir, wMean: [wSum[0] / N, wSum[1] / N, wSum[2] / N], wAbsMean: wAbsSum / N, firstOrbit, nan, posSha,
+    tiltStartDeg: Math.acos(Math.max(-1, Math.min(1, s0[2]))) / D2R, tiltEndDeg: Math.acos(Math.max(-1, Math.min(1, sEnd[2]))) / D2R,
+    gyro: gyroState(S) };
+}
+/** 帳簿の読み(html の読み口 inertialDrag3GyroStateOf と同じ鍵を読む —— 状態を動かさない) */
+const gyroState = (S) => (S._rdGyroOn ? { n: S.inertialDrag3GyroN, routeA: S.inertialDrag3GyroAN, tauL: [S.inertialDrag3GyroTLx, S.inertialDrag3GyroTLy, S.inertialDrag3GyroTLz],
+  L: [S.inertialDrag3GyroLx, S.inertialDrag3GyroLy, S.inertialDrag3GyroLz], work: S.inertialDrag3GyroW, workAbs: S.inertialDrag3GyroWAbs, heat: S.inertialDrag3GyroHeat } : null);
+const stateSha = (S) => { const h = crypto.createHash('sha256'); for (const k of ['x', 'y', 'z', 'vx', 'vy', 'vz', 'spin', 'sax', 'say', 'saz', 'rotA']) if (S[k]) h.update(Buffer.from(new Float64Array(Array.from(S[k])).buffer)); return h.digest('hex'); };
+function bookSha(HP, id, H) {
+  const p = findPreset(HP, id), b = buildOf(HP, p); if (b.err) return { id, err: b.err };
+  const dt = (p.physics && p.physics.stepDt) || H.evalExpr('DT');
+  for (let k = 0; k < DECL.zeroSteps; k++) b.S.step(dt);
+  return { id, sha: stateSha(b.S) };
+}
+
+/** (a) */
+function partZero(H, baseHtml) {
+  const HP = H.HP, out = {};
+  out.books = DECL.zeroBooks.map((id) => bookSha(HP, id, H));
+  if (baseHtml && fs.existsSync(baseHtml)) {
+    const HB = loadHtmlHeadless(baseHtml), base = DECL.zeroBooks.map((id) => bookSha(HB.HP, id, HB));
+    out.baseCompare = { html: path.basename(baseHtml), match: base.filter((r, i) => r.sha === out.books[i].sha).length };
+  } else out.baseCompare = null;
+  const off = twoBodyDecl(HP, { a: 50, obs: true, srcR: 20, srcSpin: 20 }), on = twoBodyDecl(HP, { a: 50, obs: true, srcR: 20, srcSpin: 20, key: true });
+  const N = 360 * 2, rOff = runAxis(HP, off.decl, N, off.decl.physics.stepDt), rOn = runAxis(HP, on.decl, N, on.decl.physics.stepDt);
+  out.keyOnNoBody = { same: stateSha(rOff.S) === stateSha(rOn.S) && sameBits(rOff.sEnd, rOn.sEnd), sha: stateSha(rOn.S).slice(0, 16) };
+  return out;
+}
+/** (b) g = 0 */
+export function partG0(HP) {
+  return [0, 0.5, 1].map((rho) => {
+    const d = bookDecl(HP, { gyro: { g: 0, rho } }), r = runAxis(HP, d.decl, 360 * 2, d.decl.physics.stepDt);
+    return { rho, same: sameBits(r.s0, r.sEnd), angRad: L.angRad(r.s0, r.sEnd) };
+  });
+}
+/** (c)(c′)(c″) 一様の場 */
+export function partUniform(HP) {
+  const spo = DECL.uniformSpo, N = spo * DECL.uniformOrbits, W = DECL.uniformW;
+  const mk = (gyro, extra = {}) => twoBodyDecl(HP, { a: 100, srcSpin: 0, key: true, W: extra.W ?? W, gyro, spo, spin: extra.spin });
+  const one = (gyro, extra) => { const d = mk(gyro, extra), dt = d.decl.physics.stepDt, r = runAxis(HP, d.decl, N, dt); return { r, T: N * dt, dt }; };
+  const a = one({ g: 1, rho: 0 }), om = nrm(a.r.wMean), oh = unit(a.r.wMean);
+  const rho0 = { rate: a.r.turns / a.T, om, rateOverOm: (a.r.turns / a.T) / om, angAnalytic: L.angRad(a.r.sEnd, L.rot(a.r.s0, oh, -om * a.T)), wDirZ: a.r.wDir[2] };
+  const b = one({ g: 0.3, rho: 0 });
+  const lib = G359.integrate({ Om: a.r.wMean, s0: a.r.s0, I: 1, w: 0.05 }, { read: 'g2m', dest: 'heat', react: 'bg', T: a.T, N });
+  const rs = one({ g: 1, rho: 0 }, { spin: -0.05 }), ro = one({ g: 1, rho: 0 }, { W: -W });
+  const omR = nrm(ro.r.wMean), revOm = { rateOverOm: (ro.r.turns / ro.T) / omR * Math.sign(ro.r.wMean[2]) };
+  // (c″) 経路 A の閉じた形(ρ = 1): θ = ŝ_eff と ω̂ の角 —— 步ごとに閉じた形と比べる
+  const dC = mk({ g: 1, rho: 1 }), bC = buildOf(HP, dC.decl), S = bC.S, dt = dC.decl.physics.stepDt, ohC = [0, 0, Math.sign(W)];
+  const th0 = L.angRad([S.sax[0], S.say[0], S.saz[0]], ohC);
+  let A = 0, maxDev = 0;
+  for (let k = 0; k < N; k++) { S.step(dt); A += nrm([S._rdWX[0], S._rdWY[0], S._rdWZ[0]]) * dt; const th = L.angRad([S.sax[0], S.say[0], S.saz[0]], ohC), dv = Math.abs(th - L.closedTheta(th0, 1, A)); if (dv > maxDev) maxDev = dv; }
+  return { rho0, ratio03: (b.r.turns / b.T) / rho0.rate, libRate: lib.precRate, libRel: rho0.rate / lib.precRate - 1,
+    revSpin: { sameAsG1: sameBits(rs.r.sEnd, a.r.sEnd) }, revOm, closed: { th0, thEnd: L.angRad([S.sax[0], S.say[0], S.saz[0]], ohC), A, maxDev } };
+}
+/** (c‴) 符号の表 */
+export function partSigns(HP) {
+  const rows = [];
+  for (const sr of DECL.signRows) for (const W of DECL.signW) {
+    const d = bookDecl(HP, { gyro: { g: 1, rho: 1 }, tilt: sr.tilt, spin: sr.spin, W }), dt = d.decl.physics.stepDt, r = runAxis(HP, d.decl, 360 * DECL.bookOrbits, dt);
+    const sg = sr.spin < 0 ? -1 : 1, eff0 = r.s0.map((x) => sg * x), effE = r.sEnd.map((x) => sg * x), om = unit(r.wMean);
+    rows.push({ id: sr.id, W, label: dot(eff0, om) > 0 ? 'raise' : 'tilt', tiltStartDeg: r.tiltStartDeg, tiltEndDeg: r.tiltEndDeg, endVsDestDeg: L.angRad(effE, om) / D2R, omMeanZ: r.wMean[2] });
+  }
+  return rows;
+}
+/** (c⁗) ρ = 0 = 経路 A を持たない写し */
+function partK1(html) {
+  const text = fs.readFileSync(html, 'utf8');
+  const a1 = 'th=-gyG*(1-gyR)*om*dt', a2 = 'if(gyR>0){ inertialDrag3GyroRouteA(';
+  if (text.split(a1).length !== 2 || text.split(a2).length !== 2) return [{ err: '錨が 1 回でない' }];
+  const tmp = path.join(os.tmpdir(), 'w368a-k1-' + process.pid + '.html');
+  fs.writeFileSync(tmp, text.replace(a1, 'th=-gyG*om*dt').replace(a2, 'if(false){ inertialDrag3GyroRouteA('));
+  const HA = loadHtmlHeadless(html), HK = loadHtmlHeadless(tmp);
+  const out = [0, 1e-3].map((W) => {
+    const dA = bookDecl(HA.HP, { gyro: { g: 1, rho: 0 }, W }), dK = bookDecl(HK.HP, { gyro: { g: 1, rho: 0 }, W });
+    const rA = runAxis(HA.HP, dA.decl, 360 * DECL.bookOrbits, dA.decl.physics.stepDt), rK = runAxis(HK.HP, dK.decl, 360 * DECL.bookOrbits, dK.decl.physics.stepDt);
+    return { W, same: sameBits(rA.sEnd, rK.sEnd) };
+  });
+  fs.rmSync(tmp, { force: true });
+  return out;
+}
+/** (d) 帳簿 */
+function partLedger(HP) {
+  const rows = [0, 0.3, 1].map((g) => { const d = bookDecl(HP, { gyro: { g, rho: 0 } }), r = runAxis(HP, d.decl, 360 * 4, d.decl.physics.stepDt); return { g, st: r.gyro }; });
+  const rowsA = [0.5, 1].map((rho) => { const d = bookDecl(HP, { gyro: { g: 0.6, rho } }), r = runAxis(HP, d.decl, 360 * 4, d.decl.physics.stepDt); return { rho, st: r.gyro }; });
+  const all = rows.concat(rowsA), wr = all.map((x) => (x.st.workAbs > 0 ? Math.abs(x.st.work) / x.st.workAbs : 0));
+  const lres = all.map((x) => { const t = nrm(x.st.tauL); return t > 0 ? nrm([x.st.L[0] - x.st.tauL[0], x.st.L[1] - x.st.tauL[1], x.st.L[2] - x.st.tauL[2]]) / t : null; });
+  return { workRatioMax: Math.max(...wr), heatRatio: rows[1].st.heat / rows[0].st.heat, heat: rows.map((x) => ({ g: x.g, heat: x.st.heat })),
+    lResid: all.map((x, i) => ({ g: x.g ?? 0.6, rho: x.rho ?? 0, lResid: lres[i] })), routeA: rowsA.map((x) => ({ rho: x.rho, n: x.st.routeA, heat: x.st.heat })) };
+}
+/** (e) 刻み */
+export function partSteps(HP) {
+  return DECL.stepList.map((spo) => {
+    const d = twoBodyDecl(HP, { a: 100, srcSpin: 0, key: true, W: DECL.uniformW, gyro: { g: 1, rho: 0 }, spo }), dt = d.decl.physics.stepDt, b = buildOf(HP, d.decl), S = b.S;
+    const N = spo * DECL.uniformOrbits, th0 = Math.acos(S.saz[0]); let dev = 0;
+    for (let k = 0; k < N; k++) { S.step(dt); const v = Math.abs(Math.acos(Math.max(-1, Math.min(1, S.saz[0]))) - th0); if (v > dev) dev = v; }
+    return { spo, tiltDev: dev };
+  });
+}
+/** (f) 写しと拒否の表 */
+export function partCopy(HP) {
+  const d = bookDecl(HP, { gyro: { g: 1, rho: 0.25 } }), v = HP.validatePreset(clone(d.decl));
+  const canon = !!(v.ok && v.preset.bodies[0].gyro && v.preset.bodies[0].gyro.g === 1 && v.preset.bodies[0].gyro.rho === 0.25 && !v.preset.bodies[1].gyro);
+  const S = HP.coord3d.makeSim(); S.build(clone(v.preset));
+  const toParticle = !!(S._rdGyroG && S._rdGyroG[0] === 1 && S._rdGyroRho[0] === 0.25 && Number.isNaN(S._rdGyroG[1]));
+  const s0 = [S.sax[0], S.say[0], S.saz[0]]; for (let k = 0; k < 360; k++) S.step(d.decl.physics.stepDt);
+  return { canon, toParticle, moved: L.angRad(s0, [S.sax[0], S.say[0], S.saz[0]]) };
+}
+export function partReject(HP) {
+  const base = () => bookDecl(HP, { gyro: { g: 1, rho: 0.5 } }).decl;
+  const cases = {
+    oldRule: () => { const p = findPreset(HP, 'chainDiskToy3dTilt'); p.physics.relativeDrag.spinDrag = Object.assign({}, p.physics.relativeDrag.spinDrag, { gyro: 'on' }); return p; },
+    withAxisHold: () => { const p = base(); p.physics.relativeDrag.spinDrag.axisHold = { mode: 'maintain' }; return p; },
+    gOut: () => { const p = base(); p.bodies[0].gyro = { g: 1.5, rho: 0.5 }; return p; },
+    rhoOut: () => { const p = base(); p.bodies[0].gyro = { g: 1, rho: -0.1 }; return p; },
+    onlyG: () => { const p = base(); p.bodies[0].gyro = { g: 1 }; return p; },
+    onlyRho: () => { const p = base(); p.bodies[0].gyro = { rho: 0.5 }; return p; },
+    unknownKey: () => { const p = base(); p.bodies[0].gyro = { g: 1, rho: 0.5, dir: 1 }; return p; },
+    noBookKey: () => { const p = base(); delete p.physics.relativeDrag.spinDrag.gyro; return p; },
+    bookKeyBad: () => { const p = base(); p.physics.relativeDrag.spinDrag.gyro = 'moved'; return p; },
+  };
+  return DECL.rejectCases.map((id) => { const v = HP.validatePreset(clone(cases[id]())); return { id, rejected: !v.ok, err: v.ok ? null : String((v.errors || [])[0] || '').slice(0, 160) }; });
+}
+/** 本 🔄 */
+function partBook(HP) {
+  const N = 360 * DECL.bookOrbits, out = {};
+  const run = (o) => { const d = bookDecl(HP, o); const r = runAxis(HP, d.decl, N, d.decl.physics.stepDt, 360); return { d, r }; };
+  const m = run({});
+  out.fromBook = m.d.fromBook; out.P = m.d.P;
+  const oh = [0, 0, -1], th0 = L.angRad(m.r.s0, oh), thE = L.angRad(m.r.sEnd, oh);
+  const rhoMain = m.d.decl.bodies[0].gyro ? m.d.decl.bodies[0].gyro.rho : null, gMain = m.d.decl.bodies[0].gyro ? m.d.decl.bodies[0].gyro.g : null;
+  out.main = { g: gMain, rho: rhoMain, azPerOrbitDeg: m.r.turns / D2R / DECL.bookOrbits, tiltStartDeg: m.r.tiltStartDeg, tiltEndDeg: m.r.tiltEndDeg, thetaEnd: thE, thetaClosed: L.closedTheta(th0, gMain * rhoMain, m.r.Aint), wDirZ: m.r.wDir[2] };
+  const r0 = run({ gyro: { g: 1, rho: 0 } }), r03 = run({ gyro: { g: 0.3, rho: 0 } }), rOff = run({ keyOff: true, gyro: null }), r1 = run({ gyro: { g: 1, rho: 1 } });
+  out.rho0 = { azPerOrbitDeg: r0.r.turns / D2R / DECL.bookOrbits, firstOrbitDeg: r0.r.firstOrbit, tiltEndDeg: r0.r.tiltEndDeg };
+  out.g03 = { firstOrbitDeg: r03.r.firstOrbit };
+  out.keyOff = { firstOrbitDeg: rOff.r.firstOrbit };
+  out.rho1 = { tiltStartDeg: r1.r.tiltStartDeg, tiltEndDeg: r1.r.tiltEndDeg };
+  const s0run = run({ srcSpin: 0 });
+  out.orbitSame = s0run.r.posSha === m.r.posSha;
+  // 源の項の平均(背景なし・1 公転の |Ω| の時間平均)と、歳差の角からの読み
+  const one = (() => { const d = bookDecl(HP, {}), b = buildOf(HP, d.decl), S = b.S; let s = 0; for (let k = 0; k < 360; k++) { S.step(d.decl.physics.stepDt); s += nrm([S._rdWX[0], S._rdWY[0], S._rdWZ[0]]); } return s / 360; })();
+  out.srcMean = one; out.srcMeanFromPrec = (r0.r.firstOrbit * D2R) / m.d.P;
+  out.bg = DECL.bgFactors.map((f) => { const r = run({ W: f * one }); return { factor: f, W: f * one, tiltStartDeg: r.r.tiltStartDeg, tiltEndDeg: r.r.tiltEndDeg, azPerOrbitDeg: r.r.turns / D2R / DECL.bookOrbits }; });
+  // そのままの数(👥 の宣言のまま: a 100・源の半径 1・自転 0.05・源のモーメントの宣言なし)—— 1 公転
+  const raw = (gyro) => { const d = twoBodyDecl(HP, { a: 100, key: true, gyro }), r = runAxis(HP, d.decl, 360, d.decl.physics.stepDt, 360); return { azDeg: r.turns / D2R, tiltChangeDeg: r.tiltEndDeg - r.tiltStartDeg }; };
+  out.raw = { main: raw({ g: 1, rho: 0.5 }), rho0: raw({ g: 1, rho: 0 }) };
+  const mainOne = run({}); // 同じ宣言の 1 公転目の方位
+  out.main.firstOrbitDeg = mainOne.r.firstOrbit;
+  out.multiplier = out.main.firstOrbitDeg / out.raw.main.azDeg;
+  // ω の 3 点(源の軸の上・赤道・その間)—— 受け手を源から 50 の所に置き、両方の速さ 0・1 步
+  const probe = (pos) => { const d = bookDecl(HP, {}); const p = d.decl; p.bodies[0].x = p.bodies[1].x + pos[0]; p.bodies[0].y = p.bodies[1].y + pos[1]; p.bodies[0].z = pos[2]; for (const b of p.bodies) { b.vx = 0; b.vy = 0; b.vz = 0; } const b = buildOf(HP, p); b.S.step(p.physics.stepDt); return [b.S._rdWX[0], b.S._rdWY[0], b.S._rdWZ[0]]; };
+  const wAx = probe([0, 0, 50]), wEq = probe([50, 0, 0]), wMid = probe([50 * Math.SQRT1_2, 0, 50 * Math.SQRT1_2]);
+  out.probe = { axis: wAx, eq: wEq, mid: wMid, axisOverEq: nrm(wAx) / nrm(wEq), eqWz: wEq[2] };
+  out.nan = [m, r0, r03, rOff, r1, s0run].some((x) => x.r.nan);
+  return out;
+}
+/** 観測カードに載せる数(器の正本 = 本の字)—— 字が本の obsCard に在るか */
+export function cardStrings(J) {
+  const B = J.book, f2 = (x) => x.toFixed(2), D = J.dest;
+  const dRow = (r) => D.find((x) => x.sunTiltDeg === 6 && x.r === r);
+  return [f2(B.main.azPerOrbitDeg), f2(B.main.tiltEndDeg), f2(B.rho0.azPerOrbitDeg), f2(B.rho1.tiltEndDeg), f2(B.bg[0].tiltEndDeg), f2(B.bg[1].tiltEndDeg),
+    String(Math.round(dRow(0.9).destDeg)), String(Math.round(dRow(1).destDeg)), String(Math.round(dRow(1.1).destDeg)), String(Math.round(dRow(2).destDeg))];
+}
+export function measure(H, html, baseHtml) {
+  const HP = H.HP, J = {};
+  J.zero = partZero(H, baseHtml);
+  J.g0 = partG0(HP); J.uniform = partUniform(HP); J.signs = partSigns(HP); J.k1 = partK1(html);
+  J.ledger = partLedger(HP); J.steps = partSteps(HP); J.copy = partCopy(HP); J.reject = partReject(HP);
+  J.book = partBook(HP); J.dest = L.destTable();
+  const bk = HP.allPresets().find((x) => x.id === L.BOOK_ID);
+  J.cardStrings = cardStrings(J);
+  J.cardMatch = bk ? J.cardStrings.every((s) => JSON.stringify(bk.obsCard).includes(s)) : null;
+  J.nanAny = !!J.book.nan;
+  return J;
+}
+
+export async function main() {
+  const TARGET = process.env.W368A_TARGET || 'beta/index.html';
+  const html = path.isAbsolute(TARGET) ? TARGET : path.join(ROOT, TARGET);
+  const OUT = process.env.W368A_OUT ? (path.isAbsolute(process.env.W368A_OUT) ? process.env.W368A_OUT : path.join(ROOT, process.env.W368A_OUT)) : path.join(ROOT, OUT_MAIN);
+  const BASE = process.env.W368A_BASE || null;
+  const t0 = Date.now(), text = fs.readFileSync(html, 'utf8'), targetSha256 = crypto.createHash('sha256').update(text).digest('hex');
+  const W281A_SCOPE = REGEN_SCOPE ? w281aScopeStamp(html, REGEN_SCOPE) : {};
+  const H = loadHtmlHeadless(html);
+  console.log('第368便a gyro(版 ' + HARNESS_VERSION + ')');
+  const tm = Date.now(), J = measure(H, html, BASE), measSec = (Date.now() - tm) / 1000;
+  J.pageErrors = H.errors.slice(0, 5); J.timing = { measure: { wallSec: measSec } };
+  J.gates = L.gatesFrom(J); J.ok = Object.values(J.gates).every(Boolean);
+  const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w368a-gyro.mjs', target: TARGET, targetSha256,
+    ruling: '原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し)・(2026-12-06)・統括の検証項目 R566', decl: DECL, notClaim: L.NOT_CLAIM, ...J };
+  out.elapsedS = (Date.now() - t0) / 1000;
+  const CODE = ['tests/exp-w368a-gyro.mjs', 'tests/lib-w368a-gyro.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w359c-gyroadopt.mjs'].filter((f) => fs.existsSync(path.join(ROOT, f)));
+  out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第368便a', target: TARGET, code: CODE, inputs: [TARGET] }), {
+    harnessVersion: HARNESS_VERSION, stage: 'gyro-368a', engine: 'Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)', notClaim: L.NOT_CLAIM });
+  Object.assign(out.meta, W281A_SCOPE, w281aStableInputs(ROOT, out.meta.inputs));
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
+  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), out.elapsedS + ' s');
+}
+if (IS_MAIN) await main();
