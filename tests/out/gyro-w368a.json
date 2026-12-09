@@ -1,9 +1,9 @@
 {
- "version": "w368a-gyro-1",
+ "version": "w368a-gyro-2",
  "libVersion": "w368a-gyro-lib-1",
  "generator": "tests/exp-w368a-gyro.mjs",
  "target": "beta/index.html",
- "targetSha256": "e2702def6e5ca3539594954208f2e68db5a0ec7466035414262115550bbf73e0",
+ "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
  "ruling": "原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し)・(2026-12-06)・統括の検証項目 R566",
  "decl": {
   "zeroBooks": [
@@ -298,7 +298,7 @@
  "steps": [
   {
    "spo": 360,
-   "tiltDev": 4.440892098500626e-16
+   "tiltDev": 0
   },
   {
    "spo": 720,
@@ -492,7 +492,7 @@
    "omTot": 0.5054484193582235,
    "destDeg": 168.06490987476272,
    "endTiltDeg": 168.06490987476252,
-   "endVsDestRad": 2.8033131371785195e-15
+   "endVsDestRad": 0
   },
   {
    "sunTiltDeg": 6,
@@ -544,7 +544,7 @@
  "pageErrors": [],
  "timing": {
   "measure": {
-   "wallSec": 171.172
+   "wallSec": 168.091
   }
  },
  "gates": {
@@ -578,61 +578,67 @@
   "nan": true
  },
  "ok": true,
- "elapsedS": 173.026,
+ "elapsedS": 554.69,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便a",
   "target": "beta/index.html",
-  "targetSha256": "e2702def6e5ca3539594954208f2e68db5a0ec7466035414262115550bbf73e0",
-  "generatedAt": "2026-12-09T08:13:12.962Z",
+  "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+  "generatedAt": "2026-12-09T13:47:38.002Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7788849,
-    "sha256": "e2702def6e5ca3539594954208f2e68db5a0ec7466035414262115550bbf73e0",
-    "mtime": "2026-12-09T07:44:55.440Z"
+    "bytes": 7813061,
+    "sha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+    "mtime": "2026-12-09T11:44:52.701Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w368a-gyro.mjs",
-    "bytes": 24399,
-    "sha256": "011d3c043b5678885449874dedd967c23f4c77706cac5189461a34fa042b1e41",
-    "mtime": "2026-12-09T08:10:12.440Z"
+    "bytes": 26856,
+    "sha256": "b42aad9311eefb21b5e422bebee280cbb6c51603f806270b746224d953ca105d",
+    "mtime": "2026-12-09T13:38:17.100Z"
    },
    {
     "file": "tests/lib-w368a-gyro.mjs",
     "bytes": 9934,
     "sha256": "ef2078b512d3b585301c423127f3ee4dad62c26a1b87000152aadf84d2f8f0b1",
-    "mtime": "2026-12-09T06:57:28.292Z"
+    "mtime": "2026-12-09T08:20:17.505Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-09T06:40:30.632Z"
+    "mtime": "2026-12-09T08:20:05.460Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-09T06:40:30.628Z"
+    "mtime": "2026-12-09T08:20:05.456Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-09T06:40:30.640Z"
+    "mtime": "2026-12-09T08:20:05.464Z"
    },
    {
     "file": "tests/lib-w359c-gyroadopt.mjs",
     "bytes": 19689,
     "sha256": "e95a876c46a89a2953e82ad0b7824c29696239852a10c9c168c17f815831ff8e",
-    "mtime": "2026-12-09T06:40:30.724Z"
+    "mtime": "2026-12-09T08:20:05.532Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-09T08:20:05.492Z"
    }
   ],
-  "codeSha256": "9923712fd2aa7c08e9199e574fcf80aa1b16e71ae90ca3213228b28ee5dd0804",
-  "harnessVersion": "w368a-gyro-1",
+  "codeSha256": "d662726e26cca335ad98b065bfa1f463a32753ef4e1716b30d3c3a4ed6fcecaa",
+  "harnessVersion": "w368a-gyro-2",
   "stage": "gyro-368a",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)",
   "notClaim": [
@@ -641,6 +647,52 @@
    "〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない",
    "軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)"
   ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 2,
+   "kept": 166,
+   "zeroPathsHead": [
+    "/steps/0/tiltDev",
+    "/dest/5/endVsDestRad"
+   ],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "測りの全体(settleRun)—— Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math —— 走り直しでは同じ値)・入力の宣言(twoBodyDecl)は、ずらさない最初の走りで 1 回だけ作り、同じ物の写しを渡す",
+  "declMemo": 12,
   "scope": {
    "version": "w327c-scope-8",
    "presets": [
@@ -701,9 +753,9 @@
    "complete": true,
    "names": 1350,
    "segments": 1181,
-   "closureShare": 0.2826
+   "closureShare": 0.2819
   },
-  "scopeSha256": "3a4a9d1b91cdccebfdbfb9f6bd2a13dc559d4a22c3f8ee87c3915f3419fd35b8",
+  "scopeSha256": "c798f040d7afce5cf22247af250a22d5052a9c35516876e0a0c7e43ac8207fb7",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

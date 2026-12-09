@@ -259,14 +259,14 @@
    "modelOverObs": null
   }
  ],
- "wallSec": 69.424,
- "elapsedS": 207.601,
+ "wallSec": 77.315,
+ "elapsedS": 238.794,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便b",
   "target": "beta/index.html",
   "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
-  "generatedAt": "2026-12-09T12:41:19.849Z",
+  "generatedAt": "2026-12-09T13:43:00.341Z",
   "inputs": [
    {
     "file": "beta/index.html",
@@ -284,9 +284,9 @@
   "code": [
    {
     "file": "tests/exp-w368b-solar16table.mjs",
-    "bytes": 9098,
-    "sha256": "25775bc963d92cb0a932a799626ad4a480335f6a5d79f4b894fc3163b2446ec4",
-    "mtime": "2026-12-09T12:37:41.237Z"
+    "bytes": 9097,
+    "sha256": "8465851d2d189bbf42949dd8e26e850bdd702a24bebac4076c0a3ddda0301d4e",
+    "mtime": "2026-12-09T13:39:01.352Z"
    },
    {
     "file": "tests/lib-w318c-solar16.mjs",
@@ -331,7 +331,7 @@
     "mtime": "2026-12-09T08:20:05.492Z"
    }
   ],
-  "codeSha256": "014e5e7d9e762284118efef183cac147d8e2ccfcc430a56134395c69456662c3",
+  "codeSha256": "0876f0a16f5e763eb53a4e20190a1320b39bb656c89d8cac74ced496f101e241",
   "harnessVersion": "w368b-solar16table-2",
   "stage": "solar16table",
   "engine": "Node(loadHtmlHeadless —— vm・1 プロセス)",
@@ -381,7 +381,7 @@
    "unstable": 0,
    "unstableHead": []
   },
-  "recheckScope": "走り直しで Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)",
+  "settleScope": "走り直しで Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)",
   "scope": {
    "version": "w327c-scope-8",
    "presets": [

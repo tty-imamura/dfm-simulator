@@ -25,7 +25,7 @@ export const LIST = Object.freeze({
   'exp-w361c-r96box.mjs': 'two',
   'exp-w361e-wallforce.mjs': 'one', 'exp-w361g-parah2.mjs': 'one', 'exp-w361h-kqio.mjs': 'one',   // 統合で足した(この便の、後から入った器)
   'exp-w365a-h2rot2.mjs': 'pass', 'exp-w365b-gasrows.mjs': 'pass', 'exp-w365c-formgrid.mjs': 'pass',   // 統合で足した(第365便の器 —— 渡す型)
-  'exp-w368b-solar16table.mjs': 'one',   // 統合で足した(第368便の器 —— 一行の型)
+  'exp-w368a-gyro.mjs': 'one', 'exp-w368b-heatbudget.mjs': 'one', 'exp-w368b-solar16table.mjs': 'one',   // 統合で足した(第368便の器 —— 一行の型)
 });
 export const FIXED_361F = Object.freeze(Object.keys(LIST).filter((n) => LIST[n] === 'two'));
 export const GATE_LINE = '  if (!out.ok) process.exitCode = 1;';

@@ -80,7 +80,7 @@ export async function main() {
   const out = { version: HARNESS_VERSION, generator: 'tests/exp-w368b-solar16table.mjs', target: TARGET, targetSha256, ruling: '原仮定者の文(2026-12-06)「太陽系の天体の、公転、自転、内部熱などを扱う」・統括の検証項目 R567', notClaim: NOT_CLAIM, ...R };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第368便b', target: TARGET, code: CODE, inputs: [TARGET, INPUT_FILE] }), { harnessVersion: HARNESS_VERSION, stage: 'solar16table', engine: 'Node(loadHtmlHeadless —— vm・1 プロセス)', notClaim: NOT_CLAIM,
-    recheck: St.meta, recheckScope: '走り直しで Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)' });
+    recheck: St.meta, settleScope: '走り直しで Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)' });
   Object.assign(out.meta, W281A_SCOPE, w281aStableInputs(ROOT, out.meta.inputs));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');

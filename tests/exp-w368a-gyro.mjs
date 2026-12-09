@@ -13,6 +13,11 @@
 //   copy     (f) 天体の g と rho が正準形と粒子へ写り、g = 1 で軸が動く / reject 拒否の表
 //   book     本 🔄 の主の宣言(ρ 0.5)の門・ρ 0 の列の門・比べる列(ρ 1・背景の軸引きずりあり W = 平均 × 0.5・2)・そのままの数(👥 の宣言のまま)・観測カードの数の照合
 //   dest     観測カードの行き先の表(純計算 —— lib の destTable)
+// 標準の形(一行の型 —— tests/lib-w361f-unstablefix.mjs の LIST): 測りの本体を第338便c の settleRun で包む(包む関数の中で html を毎回 新しく loadHtmlHeadless で読む —— 前の走りの状態を持ち越さない)。
+//   正本に書く値は St.value・門はその値から作る。門が落ちたら、または尺度の走り直しで構造が変わる葉が在れば、終了コード 1。
+//   走り直しで Math をずらすのは、器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)。
+//   入力の宣言(twoBodyDecl —— 器の側の Math で写しを作る)は、ずらさない最初の走りで 1 回だけ作り、走り直しでは同じ物の写しを渡す(作り置きに無い宣言を走り直しで作ろうとしたら例外)。
+//   ビットで比べる葉(零試験の same・sha・逆の自転の sameAsG1 ほか)は、葉のまま残す。
 // 使い方: node tests/exp-w368a-gyro.mjs   W368A_OUT=<json>(試走)・W368A_TARGET=<html>(既定 beta/index.html)・W368A_BASE=<基点の html>(在位の本 5 本のビットの照らし)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -24,11 +29,12 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
 import * as G359 from './lib-w359c-gyroadopt.mjs';
 import * as L from './lib-w368a-gyro.mjs';
+import { settleRun } from './lib-w338c-recheck.mjs';
 // 第281便a の領域 hash の宣言(器と lib と import の閉包から deriveScope で引いた下限 —— roots に import した lib の閉包の名が入る)
 const REGEN_SCOPE = {"presets":["alphaCenABInertial3d","binaryCheckEqualInertial3d","binaryCheckRatio3Inertial3d","chainDiskToy3dTilt","coord3dSpinPrecess","earthMoon","earthMoonOnly3d","earthMoonSunInertial3d","galaxy","gas","jupiterGalilean","jupiterSunInertial3d","marsMoonsReal","marsSunInertial3d","mercury","mercuryReal","mercurySunInertial3d","neptuneReal","neptuneSunInertial3d","plutoCharonDiagInput","plutoCharonInertialFit","psrB1534","psrDoubleABInertial3d","psrJ1757DFM","psrJ1946DFM","saturn","saturnRingReal","saturnRotVertExplore3d","saturnSunInertial3d","siriusABInertial3d","solarSystem16Inertial3d","twoBodyGyro3d","twoBodyOnly3d","uranusReal","uranusSunInertial3d","venusReal","venusSunInertial3d"],"roots":["DT","HP.allPresets","HP.coord3d","HP.validatePreset","T","TL","ab","ch","ctx","cv","cw","pnSource"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w368a-gyro-1';
+export const HARNESS_VERSION = 'w368a-gyro-2';
 export const OUT_MAIN = 'tests/out/gyro-w368a.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -47,8 +53,16 @@ function buildOf(HP, decl) {
   S.build(clone(v.preset));
   return { S, preset: v.preset };
 }
-/** 👥 の写しから、天体が 2 つの宣言を作る(a・源の半径と自転・源のモーメント・受け手の傾きと自転・gyro・背景 W) */
+/** 入力の宣言の作り置き(ずらさない最初の走りで作る —— 走り直しでは同じ物の写しを渡す) */
+const DECL_MEMO = new Map(); let declFrozen = false;
+/** 👥 の写しから、天体が 2 つの宣言を作る(作り置きから写しを返す) */
 function twoBodyDecl(HP, o) {
+  const k = JSON.stringify(o);
+  if (!DECL_MEMO.has(k)) { if (declFrozen) throw new Error('作り置きに無い宣言を走り直しで作ろうとした: ' + k); DECL_MEMO.set(k, twoBodyDeclRaw(HP, o)); }
+  return clone(DECL_MEMO.get(k));
+}
+/** 👥 の写しから、天体が 2 つの宣言を作る(a・源の半径と自転・源のモーメント・受け手の傾きと自転・gyro・背景 W) */
+function twoBodyDeclRaw(HP, o) {
   const p = findPreset(HP, 'twoBodyOnly3d');
   const sc = (o.a ?? 100) / 100;
   for (const b of p.bodies) { b.x *= sc; b.y *= sc; b.vx /= Math.sqrt(sc); b.vy /= Math.sqrt(sc); }
@@ -279,20 +293,24 @@ export async function main() {
   const BASE = process.env.W368A_BASE || null;
   const t0 = Date.now(), text = fs.readFileSync(html, 'utf8'), targetSha256 = crypto.createHash('sha256').update(text).digest('hex');
   const W281A_SCOPE = REGEN_SCOPE ? w281aScopeStamp(html, REGEN_SCOPE) : {};
-  const H = loadHtmlHeadless(html);
   console.log('第368便a gyro(版 ' + HARNESS_VERSION + ')');
-  const tm = Date.now(), J = measure(H, html, BASE), measSec = (Date.now() - tm) / 1000;
-  J.pageErrors = H.errors.slice(0, 5); J.timing = { measure: { wallSec: measSec } };
+  let measSec = null, pageErrors = null;
+  const St = settleRun(() => { const H = loadHtmlHeadless(html), tm = Date.now(), R = measure(H, html, BASE);
+    if (measSec === null) { measSec = (Date.now() - tm) / 1000; pageErrors = H.errors.slice(0, 5); } declFrozen = true; return R; });
+  const J = St.value;
+  J.pageErrors = pageErrors; J.timing = { measure: { wallSec: measSec } };
   J.gates = L.gatesFrom(J); J.ok = Object.values(J.gates).every(Boolean);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w368a-gyro.mjs', target: TARGET, targetSha256,
     ruling: '原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し)・(2026-12-06)・統括の検証項目 R566', decl: DECL, notClaim: L.NOT_CLAIM, ...J };
   out.elapsedS = (Date.now() - t0) / 1000;
-  const CODE = ['tests/exp-w368a-gyro.mjs', 'tests/lib-w368a-gyro.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w359c-gyroadopt.mjs'].filter((f) => fs.existsSync(path.join(ROOT, f)));
+  const CODE = ['tests/exp-w368a-gyro.mjs', 'tests/lib-w368a-gyro.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w359c-gyroadopt.mjs', 'tests/lib-w338c-recheck.mjs'].filter((f) => fs.existsSync(path.join(ROOT, f)));
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第368便a', target: TARGET, code: CODE, inputs: [TARGET] }), {
-    harnessVersion: HARNESS_VERSION, stage: 'gyro-368a', engine: 'Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)', notClaim: L.NOT_CLAIM });
+    harnessVersion: HARNESS_VERSION, stage: 'gyro-368a', engine: 'Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)', notClaim: L.NOT_CLAIM,
+    recheck: St.meta, settleScope: '測りの全体(settleRun)—— Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math —— 走り直しでは同じ値)・入力の宣言(twoBodyDecl)は、ずらさない最初の走りで 1 回だけ作り、同じ物の写しを渡す', declMemo: DECL_MEMO.size });
   Object.assign(out.meta, W281A_SCOPE, w281aStableInputs(ROOT, out.meta.inputs));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
-  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), out.elapsedS + ' s');
+  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), '0 と書いた葉 ' + St.meta.zeroed + '・不安定 ' + St.meta.unstable, out.elapsedS + ' s');
+  if (!out.ok || St.meta.unstable > 0) { console.error('門が落ちた(または尺度の走り直しで構造が変わる葉が在る)—— 終了コード 1'); process.exitCode = 1; }
 }
-if (IS_MAIN) await main();
+if (IS_MAIN) { try { await main(); } catch (e) { console.error(e); process.exitCode = 2; } }

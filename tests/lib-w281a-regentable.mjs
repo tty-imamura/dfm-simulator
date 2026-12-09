@@ -3866,7 +3866,7 @@ export const REGEN_STEPS = [
   // ---- 第368便a(原仮定者の文(2026-11-24)・(2026-12-06)・統括の検証項目 R566): **ジャイロトルク効果を運動の計算に —— 2 つの経路(起こす/倒す・歳差)と比率のノブ の器**
   //   (段 gyro-368a —— 正本 tests/out/gyro-w368a.json・lib tests/lib-w368a-gyro.mjs —— 〔第359便c〕の lib の率と照らす)。html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・
   //   歳差だけの形の写し(経路 A を外した html)を一時の場所に書いて読む。他の正本は読まない。1 プロセス。所要は第368便a の枝の実測 167 s
-  S('gyro-368a', 'node tests/exp-w368a-gyro.mjs', ['tests/out/gyro-w368a.json'], 170, { secSource: 'w368a-branch', node: true,
+  S('gyro-368a', 'node tests/exp-w368a-gyro.mjs', ['tests/out/gyro-w368a.json'], 555, { secSource: 'w368a-branch', node: true,
     after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'supply-337a', 'charonInput'],   // 順序だけ(〔第359便c〕の lib を import する —— その閉包の第331便c・第337便l・第341便g の lib が、出典の正本の名を書くだけ。段 gyroadopt-359c と同じ 10 段。この器は、その正本を読まない)
     quickVerify: false, quickVerifyWhy: '零試験・符号の表・刻み・本の 8 公転の列を全部走らせて 3 分の桁で、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/gyro-w368a.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
@@ -3877,12 +3877,12 @@ export const REGEN_STEPS = [
   // ---- 第368便b(原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え・統括の検証項目 R567): **内部熱の収支の本 📒 internalHeatBudget3d の器**(段 heatbudget-368b ——
   //   正本 tests/out/heatbudget-w368b.json・lib tests/lib-w368b-heatbudget.mjs。内蔵の本と lib の作り方の照合・本と写し 7 本〔主・対照 (ア)・〈向き〉・銀河の向きの入れ替え・τ_hold × 1440・h/2・天体が 1 つ〕
   //   と記録の写し 2 本〔潮汐なし h・h/2〕の 5760 步〔刻み h₀/4 —— 門 ④ の裁定の後〕・門 ①〜⑫)。html だけを読む・1 プロセス。所要は第368便b の枝の実測 80 s(刻み h₀/4 の後・枝 3 本の並走の箱 —— 初めの刻みでは 22 s)。
-  S('heatbudget-368b', 'node tests/exp-w368b-heatbudget.mjs', ['tests/out/heatbudget-w368b.json'], 80, { secSource: 'w368b-branch', node: true, after: ['obscompare', 'samplestatus'],
+  S('heatbudget-368b', 'node tests/exp-w368b-heatbudget.mjs', ['tests/out/heatbudget-w368b.json'], 95, { secSource: 'w368b-branch', node: true, after: ['obscompare', 'samplestatus'],
     quickVerify: false, quickVerifyWhy: '1 イオ公転(5760 步)の帳簿の閉じ・刻みの比・銀河の向きの入れ替えを全部数えて門にする(短い窓を持たない —— 全部で 80 s の桁)',
     volatilePaths: { 'tests/out/heatbudget-w368b.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第368便b: 内部熱の収支の本(札〈未解決 —— エネルギーの収支が合えば良い〉・背景の主 = 金星で等大・対照 2 本・〈向き〉の比べる列・熱の 2 列)—— 計算の本体は変えない・〈捻れ〉の式・量・列は作らない・観測の熱流との比は並べるだけ' }),
   // ---- 第368便b: **太陽系 16 体の照合の表の器**(段 solar16table-368b —— 正本 tests/out/solar16table-w368b.json。🗺️ の t = 0 と 1440 步の後の接触要素の周期・自転の向き・観測の周期〔惑星 7 —— 文献の値・未照合〕)。
-  //   html と tests/data-w318c-solar16-input.json を読む・1 プロセス。所要は第368便b の枝の実測 11 s。
+  //   html と tests/data-w318c-solar16-input.json を読む・1 プロセス。所要は第368便の統合の後の直し 3 の実測 208 s(標準の形 —— vm で読む走りが 3 回)。
   S('solar16table-368b', 'node tests/exp-w368b-solar16table.mjs', ['tests/out/solar16table-w368b.json'], 208, { secSource: 'w368b-branch', node: true, after: ['obscompare', 'samplestatus'],
     quickVerify: false, quickVerifyWhy: '16 体の 1440 步の後の接触要素を全部数える(短い窓を持たない —— 全部で 11 s の桁)',
     volatilePaths: { 'tests/out/solar16table-w368b.json': META_RUN.concat(['/elapsedS', '/wallSec']) },

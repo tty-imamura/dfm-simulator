@@ -7,11 +7,15 @@
 // Node だけ(対象 html の inline script を tests/lib-w280b-emgrid.mjs の loadHtmlMain で読み、validatePreset・coord3d.makeSim・build・step と読み口
 //   inertialDrag3MaintStateOf・tideState・inertialDragIsqState・axisHoldSourceSum・inertialDrag3MaintCell をそのまま呼ぶ)。入力は html だけ。1 プロセス(子プロセスなし)。
 // ■ 言わないこと: 内部熱を〈解いた〉〈解決した〉〈観測に合った〉〈説明した〉〈再現した〉と書かない。金星で等大は宣言の置き方。τ_hold = h₀ は規約。観測の熱流は文献の値・未照合。
+// 標準の形(一行の型 —— tests/lib-w361f-unstablefix.mjs の LIST —— 第365便a の器の形): 重い測り(html の步 —— runAll)は、loadHtmlMain で読んだ html で 1 回だけ(Math をずらさない)。
+//   第338便c の settleRun が包むのは、その生の値から表・比・門を導く部分(deriveAll —— 器と lib の式)だけ(html の步に Math のずらしは届かない)。範囲は正本の meta の settleScope に 1 行。
+//   正本に書く値は St.value・門はその値から作る。門が落ちたら、または尺度の走り直しで構造が変わる葉が在れば、終了コード 1。
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadHtmlMain } from './lib-w280b-emgrid.mjs';
+import { settleRun } from './lib-w338c-recheck.mjs';
 import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
 import { galaxyAxis, unitsOf } from './lib-w319a-axisheat.mjs';
@@ -20,7 +24,7 @@ import * as L from './lib-w368b-heatbudget.mjs';
 const REGEN_SCOPE = {"presets":["galaxy","internalHeatBudget3d","solarSystem16Inertial3d"],"roots":["HP.allPresets","HP.axisHoldSourceSum","HP.coord3d","HP.dfmMeshVelocityFieldAt","HP.inertialDrag3MaintCell","HP.inertialDrag3MaintStateOf","HP.inertialDragIsqState","HP.sim","HP.tideState","HP.validatePreset","T","ctx","cw"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w368b-heatbudget-1';
+export const HARNESS_VERSION = 'w368b-heatbudget-2';
 export const OUT_MAIN = 'tests/out/heatbudget-w368b.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -128,6 +132,11 @@ export function runAll(HP) {
   // 天体が 1 つ(源 0・銀河 0)—— 金星だけ・受け手 [0]・潮汐なし
   runs.one = runOf(HP, L.bookOf(src, null, { suffix: '_one', bodies: [L.bodiesOf(src)[L.VENUS]].map((b) => Object.assign(b, { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 })), receivers: [0], noTide: true }), 60, ['金星']); tick('one');
   const zp = zeroPure(HP); tick('zero');
+  return { C, Lhat, galMain, B, runs, diagNoTide, diagNoTideHalf, zp, timing: t };
+}
+/** 生の値(runAll —— html の步・1 回だけ)から、表・比・門を導く(器と lib の式だけ —— 標準の形で settleRun が包む部分)。raw は呼ぶたびに写しを渡す */
+export function deriveAll(raw) {
+  const { C, Lhat, galMain, B, runs, diagNoTide, diagNoTideHalf, zp } = raw, builtin = B.present;
   // λ の出どころ: 対照 (ア)(λ = 1)の最後の步の比から(主の列の宣言の値と照らす —— 記録)
   const rExt = venusRatioOf(runs.ext), lamFromExt = rExt ? 1 / rExt : null;
   const M = runs.main;
@@ -170,9 +179,9 @@ export function runAll(HP) {
     closeMax: [L.DECLARED.closeMax, closeMax] };
   const ok = Object.values(g).every(Boolean);
   for (const R of Object.values(runs)) if (R.ok) for (const b of R.bodies) delete b.sources;   // 正本は表の列だけ(源ごとの細目は落とす)
-  return { ok, gates: g, nums, declared: vs, tables: tbl, texts: T0, builtin: B, runs, ctrlB: L.CTRL_B, answer1207: L.ANSWER_1207, timing: t };
+  return { ok, gates: g, nums, declared: vs, tables: tbl, texts: T0, builtin: B, runs, ctrlB: L.CTRL_B, answer1207: L.ANSWER_1207 };
 }
-export const CODE = ['tests/exp-w368b-heatbudget.mjs', 'tests/lib-w368b-heatbudget.mjs', 'tests/lib-w319a-axisheat.mjs', 'tests/lib-w280b-emgrid.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs'];
+export const CODE = ['tests/exp-w368b-heatbudget.mjs', 'tests/lib-w368b-heatbudget.mjs', 'tests/lib-w319a-axisheat.mjs', 'tests/lib-w280b-emgrid.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w338c-recheck.mjs'];
 export async function main() {
   const TARGET = process.env.W368B_TARGET || 'beta/index.html';
   const OUT = process.env.W368B_OUT ? (path.isAbsolute(process.env.W368B_OUT) ? process.env.W368B_OUT : path.join(ROOT, process.env.W368B_OUT)) : path.join(ROOT, OUT_MAIN);
@@ -181,16 +190,19 @@ export async function main() {
   const W281A_SCOPE = REGEN_SCOPE ? w281aScopeStamp(html, REGEN_SCOPE) : {};
   const { HP } = loadHtmlMain(html);
   console.log('第368便b heatbudget(版 ' + HARNESS_VERSION + ')・1 プロセス');
-  const R = runAll(HP), timing = R.timing; delete R.timing;
+  const raw = runAll(HP), timing = raw.timing; delete raw.timing;
+  const St = settleRun(() => deriveAll(clone(raw)));
+  const R = St.value; R.ok = Object.values(R.gates).every(Boolean);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w368b-heatbudget.mjs', target: TARGET, targetSha256,
     ruling: '原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え(背景の主の列 = 金星で等大)・統括の検証項目 R567', status: L.textsOf().label, notClaim: NOT_CLAIM, ...R, timing };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第368便b', target: TARGET, code: CODE, inputs: [TARGET] }), {
-    harnessVersion: HARNESS_VERSION, stage: 'heatbudget', engine: 'Node(tests/lib-w280b-emgrid.mjs の loadHtmlMain —— html の本文をそのまま実行・1 プロセス)', notClaim: NOT_CLAIM });
+    harnessVersion: HARNESS_VERSION, stage: 'heatbudget', engine: 'Node(tests/lib-w280b-emgrid.mjs の loadHtmlMain —— html の本文をそのまま実行・1 プロセス)', notClaim: NOT_CLAIM,
+    recheck: St.meta, settleScope: '表・比・門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll —— 本と写し 9 本・零試験)は loadHtmlMain で 1 回だけ(Math をずらさない)' });
   Object.assign(out.meta, W281A_SCOPE, w281aStableInputs(ROOT, out.meta.inputs));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
-  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), out.elapsedS + ' s');
-  if (!out.ok) { console.error('門が落ちた —— 終了コード 1'); process.exitCode = 1; }
+  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), '0 と書いた葉 ' + St.meta.zeroed + '・不安定 ' + St.meta.unstable, out.elapsedS + ' s');
+  if (!out.ok || St.meta.unstable > 0) { console.error('門が落ちた(または尺度の走り直しで構造が変わる葉が在る)—— 終了コード 1'); process.exitCode = 1; }
 }
 if (IS_MAIN) { try { await main(); } catch (e) { console.error(e); process.exitCode = 2; } }

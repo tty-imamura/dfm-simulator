@@ -1,9 +1,9 @@
 {
- "version": "w368b-heatbudget-1",
+ "version": "w368b-heatbudget-2",
  "libVersion": "w368b-heatbudget-lib-1",
  "generator": "tests/exp-w368b-heatbudget.mjs",
  "target": "beta/index.html",
- "targetSha256": "b95c2d87e9013e2f4be8b3dd8cd31725153d3ae09ce0936bdb24454842c92101",
+ "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
  "ruling": "原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え(背景の主の列 = 金星で等大)・統括の検証項目 R567",
  "status": "未解決 —— エネルギーの収支が合えば良い",
  "notClaim": [
@@ -367,7 +367,7 @@
  "texts": {
   "label": "未解決 —— エネルギーの収支が合えば良い",
   "quote": "「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」(2026-12-07)",
-  "status": "札〈未解決 —— エネルギーの収支が合えば良い〉—— 原仮定者の文(2026-12-07):「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」",
+  "status": "札〈未解決 —— エネルギーの収支が合えば良い〉—— 仮説の文(2026-12-07):「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」",
   "statusEn": "Status: 〈未解決 —— エネルギーの収支が合えば良い〉 —— the original author's words (2026-12-07), kept in Japanese: 「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」(2026-12-07) Summary (not a translation): The internal heat is left unresolved; the sample checks only that the energy budget closes.",
   "bgHead": "主 = 連鎖的な引きずりに由来する分(金星で、太陽由来の分と等大)/対照 (ア)銀河の外から見た大きさ・(イ)銀河の中心部を、遠くの 1 つの源として足した分/〈向き〉の比べる列(太陽系の基準軸の向き・大きさは主と同じ)",
   "bgHeadEn": "main = the part from the chained drag (equal to the Sun-origin part at Venus) / control (A) the size seen from outside the Galaxy, (B) the Galactic centre added as one distant source / direction column (the solar-system reference axis; size as main)",
@@ -1065,91 +1065,97 @@
  "answer1207": "主の列を「金星で等大の大きさ」とする。ただし、連鎖的な引きずりに由来する軸引きずりとは別途、中心部に直接由来する軸引きずりも対照に残す。理由は、原始太陽系の時代は、銀河の様相も異なっていた可能性が有る為",
  "timing": {
   "decl": {
-   "wallSec": 0.019
+   "wallSec": 0.023
   },
   "main": {
-   "wallSec": 8.544
+   "wallSec": 8.698
   },
   "ext": {
-   "wallSec": 8.32
+   "wallSec": 9.684
   },
   "dir": {
-   "wallSec": 8.456
+   "wallSec": 10.515
   },
   "flip": {
-   "wallSec": 7.973
+   "wallSec": 9.444
   },
   "tau": {
-   "wallSec": 7.683
+   "wallSec": 9.224
   },
   "half": {
-   "wallSec": 16.082
+   "wallSec": 17.793
   },
   "diagNoTide": {
-   "wallSec": 25.075
+   "wallSec": 25.757
   },
   "one": {
-   "wallSec": 0.017
+   "wallSec": 0.023
   },
   "zero": {
    "wallSec": 0
   }
  },
- "elapsedS": 83.771,
+ "elapsedS": 94.132,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便b",
   "target": "beta/index.html",
-  "targetSha256": "b95c2d87e9013e2f4be8b3dd8cd31725153d3ae09ce0936bdb24454842c92101",
-  "generatedAt": "2026-12-09T07:36:46.791Z",
+  "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+  "generatedAt": "2026-12-09T13:40:35.663Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7783346,
-    "sha256": "b95c2d87e9013e2f4be8b3dd8cd31725153d3ae09ce0936bdb24454842c92101",
-    "mtime": "2026-12-09T07:33:46.656Z"
+    "bytes": 7813061,
+    "sha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+    "mtime": "2026-12-09T11:44:52.701Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w368b-heatbudget.mjs",
-    "bytes": 19210,
-    "sha256": "507b5710dff0c308d1126be69aba940947d57d68dcaab164cf664cb71b0cc0d2",
-    "mtime": "2026-12-09T07:15:17.128Z"
+    "bytes": 20890,
+    "sha256": "55ad128805a3c159e35a82c3370e4af19737e2a1662639682a30a8de8e43a873",
+    "mtime": "2026-12-09T13:38:46.518Z"
    },
    {
     "file": "tests/lib-w368b-heatbudget.mjs",
-    "bytes": 17202,
-    "sha256": "43b9be198a2731521147b4ffe099cef810a2f2bd31ac380949e4a4b5104bab1c",
-    "mtime": "2026-12-09T07:35:13.672Z"
+    "bytes": 17196,
+    "sha256": "9fbd85153ea0bd937ac11e6e3ba03c85e3e46f19654b9e36519dce743c31b7d4",
+    "mtime": "2026-12-09T11:43:41.888Z"
    },
    {
     "file": "tests/lib-w319a-axisheat.mjs",
     "bytes": 14679,
     "sha256": "8e9e99edcfe249d94ff151b0cd8d4cd6d7df50050aaeb618781e33aef5f9f70b",
-    "mtime": "2026-12-09T06:40:31.968Z"
+    "mtime": "2026-12-09T08:20:05.472Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-09T06:40:31.952Z"
+    "mtime": "2026-12-09T08:20:05.460Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-09T06:40:31.948Z"
+    "mtime": "2026-12-09T08:20:05.456Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-09T06:40:31.960Z"
+    "mtime": "2026-12-09T08:20:05.464Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-09T08:20:05.492Z"
    }
   ],
-  "codeSha256": "52c470b85c1cff874b3b389c7873955430388acd134adc6c3d0e026d0e594e3a",
-  "harnessVersion": "w368b-heatbudget-1",
+  "codeSha256": "d8cd6aeb50e78208ea88d071b901eaf110640625e03f86bd84800d6014d88c7e",
+  "harnessVersion": "w368b-heatbudget-2",
   "stage": "heatbudget",
   "engine": "Node(tests/lib-w280b-emgrid.mjs の loadHtmlMain —— html の本文をそのまま実行・1 プロセス)",
   "notClaim": [
@@ -1161,6 +1167,48 @@
    "対照 (イ) は数え直さない(前の計算の数・本の数ではない)",
    "金星の逆回転とロックは計算しない(観測の自転を置く)"
   ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 460,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "表・比・門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll —— 本と写し 9 本・零試験)は loadHtmlMain で 1 回だけ(Math をずらさない)",
   "scope": {
    "version": "w327c-scope-8",
    "presets": [
@@ -1186,11 +1234,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1366,
-   "segments": 1197,
-   "closureShare": 0.2872
+   "names": 1372,
+   "segments": 1203,
+   "closureShare": 0.2875
   },
-  "scopeSha256": "7ce0b7b6d3aff7a2425ec4ec6a0ca9108fee66ea9afe84949baa6f05e0673fc7",
+  "scopeSha256": "e063a5eb455d69f866e53e4fbdcb80c2559275997fc54efb093d23d8b5649336",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
