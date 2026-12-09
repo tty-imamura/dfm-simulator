@@ -24352,9 +24352,10 @@ if (!FAST) {
         if (!(J292.meta && J292.meta.provenanceVersion === 'w272e-1' && J292.meta.harnessVersion === E292.HARNESS_VERSION && J292.meta.engineVersion === HP292.TIDE_STEP_VERSION)) bad.push('来歴(w272e-1)/器・経路の版');
         // (a) 宣言は 🌜 だけ・宣言の無い本は潮汐を張らない
         const decl = HP292.allPresets().filter((q) => q.physics && q.physics.tide).map((q) => q.id);
-        if (JSON.stringify(decl) !== JSON.stringify([E292.DIAG_ID])) bad.push('(a) physics.tide を宣言する内蔵が 🌜 だけでない: ' + decl.join(','));
+        // 第368便b(R567): 📒 internalHeatBudget3d は physics.tide と天体の tide を宣言する新しい本(在位の本は今も 🌜 のほかに宣言しない)—— 名指しの集合(内蔵の並びの順)・behavior.heatBudget368b が照合
+        if (JSON.stringify(decl) !== JSON.stringify([E292.DIAG_ID, 'internalHeatBudget3d'])) bad.push('(a) physics.tide を宣言する内蔵が 🌜・📒 だけでない: ' + decl.join(','));
         const bodyDecl = HP292.allPresets().filter((q) => (q.bodies || []).some((b) => b && b.tide)).map((q) => q.id);
-        if (JSON.stringify(bodyDecl) !== JSON.stringify([E292.DIAG_ID])) bad.push('(a) 天体の tide を宣言する内蔵が 🌜 だけでない: ' + bodyDecl.join(','));
+        if (JSON.stringify(bodyDecl) !== JSON.stringify([E292.DIAG_ID, 'internalHeatBudget3d'])) bad.push('(a) 天体の tide を宣言する内蔵が 🌜・📒 だけでない: ' + bodyDecl.join(','));
         let nUndecl = 0, nLeak = 0;
         for (const q of HP292.allPresets()) {
           if (decl.includes(q.id) || q.familyRole === 'retired') continue;
@@ -25632,6 +25633,8 @@ if (!FAST) {
           { const k357 = r.ids.indexOf('twoBodyOnly3d'); if (k357 >= 0 && psec297.indexOf('| twoBodyOnly3d |') < 0) r.ids.splice(k357, 1); }
           // 第368便a(R566): 後に入った geoPN=3 の本 🔄 twoBodyGyro3d も、〔第297便a〕の表の行の照合の外に置く(第357便e と同じ作法 —— 宣言の列挙の照合は、正本 refit-w297a を鎖で刻み直した後に 🔄 を含めて見る)
           { const k368 = r.ids.indexOf('twoBodyGyro3d'); if (k368 >= 0 && psec297.indexOf('| twoBodyGyro3d |') < 0) r.ids.splice(k368, 1); }
+          // 第368便b(R567): 後に入った geoPN=3 の本 📒 internalHeatBudget3d も、〔第297便a〕の表の行の照合の外に置く(同じ作法 —— 宣言の列挙の照合は、正本 refit-w297a を鎖で刻み直した後に 📒 を含めて見る)
+          { const k368b = r.ids.indexOf('internalHeatBudget3d'); if (k368b >= 0 && psec297.indexOf('| internalHeatBudget3d |') < 0) r.ids.splice(k368b, 1); }
           // ==== 第357便(統合の後の直し・2)の塊(ここまで)====
           for (const id of r.ids) if (psec297.indexOf('| ' + id + ' |') < 0) bad.push('〔第297便a〕の表に ' + id + ' の行が無い');
           const nq = psec297.replace(/「[^」]*」/g, '');
@@ -91037,7 +91040,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
         const E = X.portsOf(H.HP), all = H.HP.allPresets();
         // ①
         let n3 = 0, nHold = 0;
-        for (const p of all) { if (p.physics && p.physics.coord === '3d') n3++; const sd = p.physics && p.physics.relativeDrag && p.physics.relativeDrag.spinDrag; if (sd && sd.axisHold) nHold++; }
+        for (const p of all) { if (p.physics && p.physics.coord === '3d') n3++; const sd = p.physics && p.physics.relativeDrag && p.physics.relativeDrag.spinDrag; if (sd && sd.axisHold && p.id !== 'internalHeatBudget3d') nHold++; }   // 第368便b(R567): 📒 は axisHold を宣言する新しい本(在位の本は今も 1 本も宣言しない)—— behavior.heatBudget368b が照合
         if (nHold !== 0) bad.push('① 内蔵の本に axisHold を宣言した本がある: ' + nHold);
         const h0 = X.copyBook(H.HP, 'jupiter').physics.stepDt, newKeys = (S) => Object.keys(S).filter((k) => /MaintSrc|^_rdMaintSrc/.test(k));
         const u0 = X.runBook(E, X.copyBook(H.HP, 'jupiter'), h0, 2), u1 = X.runBook(E, X.copyBook(H.HP, 'jupiter', { hold: { mode: 'maintain' } }), h0, 2);
@@ -91436,6 +91439,8 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
     { const k357 = ruleIds.indexOf('twoBodyOnly3d'); if (k357 >= 0) ruleIds.splice(k357, 1); }
     // 第368便a(R566): 後に入った 🔄 twoBodyGyro3d も宣言の条件に当たる(👥 の写し —— invSq の rdRule "kappaM")。〔第322便b〕の表はその便の本の列のまま(第357便e と同じ作法)
     { const k368 = ruleIds.indexOf('twoBodyGyro3d'); if (k368 >= 0) ruleIds.splice(k368, 1); }
+    // 第368便b(R567): 後に入った 📒 internalHeatBudget3d も宣言の条件に当たる(🗺️ の写し —— invSq の rdRule "kappaM")。〔第322便b〕の表はその便の本の列のまま
+    { const k368b = ruleIds.indexOf('internalHeatBudget3d'); if (k368b >= 0) ruleIds.splice(k368b, 1); }
     // ==== 第357便(統合の後の直し)の塊(ここまで)====
     const nmRe = new RegExp('\\bLATER_' + 'BOOKS_[A-Za-z0-9_]+');
     const useRe = new RegExp('\\bisRuleBookW322\\(', 'g');
@@ -91665,7 +91670,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
           const rdq = p.physics && p.physics.relativeDrag, iv = rdq && rdq.invSq, sd = rdq && rdq.spinDrag;
           if (iv && iv.sourceMoment && !(p.id === 'alphaCenABInertial3dJ' || p.id === 'psrDoubleABInertial3d' || p.id === 'twoBodyGyro3d')) nSm++;   // 第324便b(AN514・AN515・R280): 🔸(kind J)と 📟(kind obsSpin)は sourceMoment を宣言する新しい本(在位の本は今も 1 本も宣言しない —— behavior.obsSpin324b が 2 本を照合)
           //   第368便a(R566): 🔄 は sourceMoment {kind:"obs"} を宣言する新しい本(在位の本は今も 1 本も宣言しない)—— behavior.gyro368a が照合
-          if (sd && sd.axisHold && sd.axisHold.balance === 'background') nBal++;
+          if (sd && sd.axisHold && sd.axisHold.balance === 'background' && p.id !== 'internalHeatBudget3d') nBal++;   // 第368便b(R567): 📒 は axisHold の balance:"background" を宣言する新しい本(在位の本は今も 1 本も宣言しない)—— behavior.heatBudget368b が照合
         }
         if (nSm !== 0 || nBal !== 0) bad.push('① 内蔵の本に sourceMoment・balance:"background" を宣言した本がある: ' + nSm + '・' + nBal);
         cases.push(`① 内蔵 ${all.length} 本(三次元の本 ${n3} —— 宣言 physics.coord で数えた)で sourceMoment を宣言した本 ${nSm}・balance:"background" を宣言した本 ${nBal}`);
@@ -141707,6 +141712,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----   (新設 —— 本 1 本・器 tests/exp-w368b-heatbudget.mjs・tests/exp-w368b-solar16table.mjs・lib tests/lib-w368b-heatbudget.mjs・正本 tests/out/heatbudget-w368b.json・tests/out/solar16table-w368b.json)。
 // ----   behavior.heatBudget368b(正本と html の字を読む —— 器は走らせない): ① 版 ② 正本の門 ①〜⑫ と builtin が全部 真・ok ③ QA の中で別に書いた式(表の比 = 熱 ÷ 地球・閉じの最大・
 // ----     金星の比・λ の出どころ)④ html の本の字が lib の定数から作った字(札・原文の 2 文・背景の見出し・お答えの 3 文・λ)⑤ 変異 4(門の偽・表の数・札の字・λ)で落ちる。
+// ----     ⑥ 宣言の守り(名指しで外した本の照合 —— 第324便b・第368便a の作法。統合の後の直し): (ア) 📒 の axisHold・physics.tide・天体の tide が lib の作り方(🗺️ から作る)と字のとおり
+// ----     (イ) axisHold・balance:"background" を宣言する内蔵の本 = [📒]・physics.tide と天体の tide を宣言する内蔵の本 = [🌜, 📒](内蔵の並びの順)(ウ) 変異の写し(外す・値を変える・別の本に足す)で落ちる。
 // ----   behavior.solar16Table368b: 正本の門・行 15・周期が有限・逆の自転の 3 つ・観測の周期は惑星 7 つだけ(〈合う〉の列が無い)。
 // ----   docs.heatBudget368b: PHYSICS〔第368便b〕(「## 7.」の前・札の 1 行と〈捻れ〉の検証の経過の段落が lib の字のまま・原文の 2 文・お答え)・AI_SPEC §459・構成案の表 4e の隣・
 // ----     post-merge の塊・書かない語(鉤括弧と山括弧の中は除く)と禁句。
@@ -141765,6 +141772,70 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         for (const [nm, f, re] of MUT) { const j = cl(J); f(j); const hit = check(j, H).some((b) => re.test(b)); if (!hit) bad.push('⑤ 変異「' + nm + '」で落ちない'); sc.push(nm + (hit ? ' → 落ちる' : ' → 落ちない')); }
         { const h2 = H.split('札〈' + L.textsOf().label + '〉').join('札〈仮〉'); const hit = h2 !== H && check(J, h2).some((b) => /^④/.test(b)); if (!hit) bad.push('⑤ 変異「札の字」で落ちない'); sc.push('札の字' + (hit ? ' → 落ちる' : ' → 落ちない')); }
         cases.push('⑤ 変異 ' + sc.join(' / '));
+        // ==== 第368便(統合の後の直し)の塊(ここから)====
+        // ⑥ 宣言の守り(behavior.srcHeat320 ①・behavior.axisHoldBalance319 ①・behavior.tideGate (a) で 📒 を名指しで外した照合):
+        //   (ア) 📒 の宣言が字のとおり(lib の physicsOf・bookOf で 🗺️ から作った値と JSON で比べる —— 数を手で打ち直さない)
+        //   (イ) 宣言する内蔵の本の集合が字のとおり(内蔵の並びの順)(ウ) 変異の写しで (ア)(イ) が落ちる
+        {
+          const js = (x) => String(JSON.stringify(x)), cl6 = (x) => JSON.parse(JSON.stringify(x));
+          const HH = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+          const P6 = HH.HP.allPresets(), src6 = P6.find((q) => q.id === L.SRC_ID), bk6 = P6.find((q) => q.id === L.BOOK_ID);
+          if (!(src6 && bk6)) throw new Error('⑥ 🗺️ か 📒 が内蔵に無い');
+          const wantPh = L.physicsOf(cl6(src6), null), wantBk = L.bookOf(cl6(src6), null);
+          const wantHold = wantPh.relativeDrag.spinDrag.axisHold, wantTide = wantPh.tide;
+          const wantBodyTide = wantBk.bodies.map((b, i) => [i, b && b.tide]).filter(([, t]) => t);
+          const sdOf = (q) => q && q.physics && q.physics.relativeDrag && q.physics.relativeDrag.spinDrag;
+          const declBad = (bk) => {
+            const r = [], hd = sdOf(bk) && sdOf(bk).axisHold;
+            if (!hd) r.push('axisHold が無い');
+            else {
+              if (js(Object.keys(hd).sort()) !== js(['balance', 'compose', 'heatTiming', 'mode', 'reaction', 'receivers'])) r.push('axisHold の鍵 ' + Object.keys(hd).join(','));
+              if (js(hd) !== js(wantHold)) r.push('axisHold の値 ' + js(hd).slice(0, 80));
+            }
+            const tp = bk && bk.physics && bk.physics.tide;
+            if (!tp || js(Object.keys(tp).sort()) !== js(Object.keys(wantTide).sort()) || js(tp) !== js(wantTide)) r.push('physics.tide ' + js(tp).slice(0, 60));
+            const bt = ((bk && bk.bodies) || []).map((b, i) => [i, b && b.tide]).filter(([, t]) => t);
+            if (js(bt) !== js(wantBodyTide)) r.push('天体の tide ' + js(bt).slice(0, 60));
+            return r;
+          };
+          const ids = (PP, f) => PP.filter(f).map((q) => q.id);
+          const setsOf = (PP) => ({
+            hold: ids(PP, (q) => !!(sdOf(q) && sdOf(q).axisHold)),
+            bal: ids(PP, (q) => !!(sdOf(q) && sdOf(q).axisHold && sdOf(q).axisHold.balance === 'background')),
+            tide: ids(PP, (q) => !!(q.physics && q.physics.tide)),
+            bodyTide: ids(PP, (q) => (q.bodies || []).some((b) => b && b.tide)),
+          });
+          const WANT_SETS = { hold: [L.BOOK_ID], bal: [L.BOOK_ID], tide: ['earthMoonTide', L.BOOK_ID], bodyTide: ['earthMoonTide', L.BOOK_ID] };
+          const setsBad = (PP) => { const S6 = setsOf(PP); return Object.keys(WANT_SETS).filter((k) => js(S6[k]) !== js(WANT_SETS[k])).map((k) => k + ' ' + S6[k].join(',')); };
+          const dA = declBad(bk6), dB = setsBad(P6);
+          if (dA.length) bad.push('⑥(ア) 📒 の宣言が字のとおりでない: ' + dA.join(' ; '));
+          if (dB.length) bad.push('⑥(イ) 宣言する内蔵の本の集合: ' + dB.join(' ; '));
+          // (ウ) 変異の写し
+          const swap = (q) => P6.map((z) => (z.id === q.id ? q : z));
+          const m = (f) => { const q = cl6(bk6); f(q); return q; };
+          const other6 = P6.find((q) => q.id !== L.BOOK_ID && q.id !== 'earthMoonTide' && sdOf(q) && !sdOf(q).axisHold && !(q.physics && q.physics.tide));
+          const addTo = (f) => { if (!other6) return null; const q = cl6(other6); f(q); return swap(q); };
+          const MUT6 = [
+            ['axisHold を外す', m((q) => { delete q.physics.relativeDrag.spinDrag.axisHold; })],
+            ['balance を変える', m((q) => { q.physics.relativeDrag.spinDrag.axisHold.balance = 'none'; })],
+            ['receivers を変える', m((q) => { q.physics.relativeDrag.spinDrag.axisHold.receivers = [1, 2, 3]; })],
+            ['heatTiming を変える', m((q) => { q.physics.relativeDrag.spinDrag.axisHold.heatTiming.tauHold *= 2; })],
+            ['physics.tide を外す', m((q) => { delete q.physics.tide; })],
+            ['physics.tide の鍵を足す', m((q) => { q.physics.tide.extra = 1; })],
+            ['天体の tide を外す', m((q) => { q.bodies.forEach((b) => { delete b.tide; }); })],
+            ['天体の tide を別の天体へ', m((q) => { q.bodies[3].tide = q.bodies[4].tide; delete q.bodies[4].tide; })],
+          ];
+          const res6 = [];
+          for (const [nm, q] of MUT6) { const hit = declBad(q).length > 0 || setsBad(swap(q)).length > 0; res6.push(nm + (hit ? ' → 落ちる' : ' → 落ちない')); if (!hit) bad.push('⑥(ウ) 変異「' + nm + '」で落ちない'); }
+          const ADD6 = [
+            ['別の本に axisHold を足す', addTo((q) => { q.physics.relativeDrag.spinDrag.axisHold = cl6(wantHold); })],
+            ['別の本に physics.tide を足す', addTo((q) => { q.physics.tide = cl6(wantTide); })],
+            ['別の本の天体に tide を足す', addTo((q) => { q.bodies[0].tide = { k2: 0.015, lag: 1 }; })],
+          ];
+          for (const [nm, PP] of ADD6) { const hit = !!PP && setsBad(PP).length > 0; res6.push(nm + (hit ? ' → 落ちる' : ' → 落ちない')); if (!hit) bad.push('⑥(ウ) 変異「' + nm + '」で落ちない'); }
+          cases.push(`⑥ 宣言の守り: (ア) 📒 の axisHold ${js(Object.keys(sdOf(bk6).axisHold || {}))}・physics.tide ${js(Object.keys(bk6.physics.tide || {}))}・天体の tide ${wantBodyTide.map(([i]) => i).join(',')} 番 —— lib の作り方と ${dA.length ? '違う' : '同じ'} / (イ) axisHold ${setsOf(P6).hold.join('・')}・background ${setsOf(P6).bal.join('・')}・physics.tide ${setsOf(P6).tide.join('・')}・天体の tide ${setsOf(P6).bodyTide.join('・')} / (ウ) 変異 ${res6.filter((z) => z.endsWith('落ちる')).length}/${res6.length} で落ちる(別の本 ${other6 ? other6.id : '—'})`);
+        }
+        // ==== 第368便(統合の後の直し)の塊(ここまで)====
       } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.heatBudget368b', bad.length === 0,
@@ -141797,7 +141868,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     try {
       if (err0) throw new Error('lib が読めない: ' + err0);
       const P = rd368b('docs/PHYSICS.md'), A = rd368b('docs/AI_SPEC.md'), PP = rd368b('docs/PAPER_PLAN.md'), PM = rd368b('tools/post-merge-qa.sh');
-      const p0 = P.indexOf(L.PHYSICS_HEAD), p7 = P.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表'), sec = p0 >= 0 && p7 > p0 ? P.slice(p0, p7) : '';
+      const p0 = P.indexOf(L.PHYSICS_HEAD), p7 = P.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表');
+      // 第368便(統合の後の直し): 節は p0 の後の次の節の頭(行頭の〔第<数>便<字> — )まで —— 無ければ §7 の前まで(後ろの節の字を拾わない)。位置の照合(§7 の前)はそのまま
+      const pN = (() => { if (p0 < 0) return -1; const re = /\n〔第\d+便[a-z]+ — /g; re.lastIndex = p0 + 1; const mm = re.exec(P); return mm && mm.index < p7 ? mm.index : p7; })();
+      const sec = p0 >= 0 && p7 > p0 ? P.slice(p0, pN) : '';
       if (!sec) bad.push('① PHYSICS〔第368便b〕が「## 7.」の前に無い');
       const S = L.HEAT_STATUS368B, T0 = L.textsOf();
       for (const w of [T0.physicsLine, L.TWIST_PARA, L.ANSWER_1207, '「' + S.src1 + '」', '「' + S.src2 + '」', '(統括の検証項目 R567)', '原仮定者の指示(2026-12-07)を受けた']) if (sec.indexOf(w) < 0) bad.push('① PHYSICS〔第368便b〕に lib の字が無い: ' + w.slice(0, 24));
@@ -142014,7 +142088,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const ai = rd('docs/AI_SPEC.md'), a0 = ai.indexOf('\n## 458. 第368便a —— '), aSec = a0 >= 0 ? ai.slice(a0, (ai.indexOf('\n## ', a0 + 3) + 1 || ai.length + 1) - 1) : '';
       if (!(a0 >= 0 && aSec.indexOf('`physics.relativeDrag.spinDrag.gyro`') >= 0 && aSec.indexOf('`gyro:{g, rho}`') >= 0 && aSec.indexOf(q1) >= 0 && aSec.indexOf(q2) >= 0 && aSec.indexOf('SYSTEM_PROMPT には載せない') >= 0)) bad.push('② AI_SPEC §458(鍵 2 つ・原仮定者の文 2 つ・SYSTEM_PROMPT に載せない)');
       const pp = rd('docs/PAPER_PLAN.md'), nPP = pp.split('〔第368便a〕').length - 1;
-      if (!(nPP === 5 && pp.indexOf('- ジャイロトルク(訂正の文を並べる —— 〔第368便a〕') >= 0 && pp.indexOf('- 〔第368便a〕で、運動の計算に入れた形は') >= 0 && pp.indexOf('**ジャイロトルクの採否は決めていない**') >= 0 && pp.indexOf('(U3-6 の訂正 —— 〔第368便a〕') >= 0)) bad.push('② 構成案の訂正の行 3 つ(当時の文は残す)');
+      //   第368便(統合の後の直し): 論文 3 の ② の訂正の行は、原仮定者の文を日付で指し、字は PHYSICS〔第368便a〕の頭へ送る形(② の中の「」の決まり —— docs.paperPlan347a ④)—— 〔第368便a〕の字は 5 → 6
+      if (!(nPP === 6 && pp.indexOf('- ジャイロトルク(訂正の文を並べる —— 〔第368便a〕') >= 0 && pp.indexOf('- 〔第368便a〕で、運動の計算に入れた形は') >= 0 && pp.indexOf('**ジャイロトルクの採否は決めていない**') >= 0 && pp.indexOf('(U3-6 の訂正 —— 〔第368便a〕') >= 0)) bad.push('② 構成案の訂正の行 3 つ(当時の文は残す)');
       const rg = rd('tests/lib-w281a-regentable.mjs');
       if (!(rg.indexOf("S('gyro-368a', 'node tests/exp-w368a-gyro.mjs', ['tests/out/gyro-w368a.json']") >= 0)) bad.push('② 段の行 gyro-368a');
       const pm = rd('tools/post-merge-qa.sh');
