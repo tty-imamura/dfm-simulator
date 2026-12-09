@@ -3867,6 +3867,7 @@ export const REGEN_STEPS = [
   //   (段 gyro-368a —— 正本 tests/out/gyro-w368a.json・lib tests/lib-w368a-gyro.mjs —— 〔第359便c〕の lib の率と照らす)。html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・
   //   歳差だけの形の写し(経路 A を外した html)を一時の場所に書いて読む。他の正本は読まない。1 プロセス。所要は第368便a の枝の実測 167 s
   S('gyro-368a', 'node tests/exp-w368a-gyro.mjs', ['tests/out/gyro-w368a.json'], 170, { secSource: 'w368a-branch', node: true,
+    after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'supply-337a', 'charonInput'],   // 順序だけ(〔第359便c〕の lib を import する —— その閉包の第331便c・第337便l・第341便g の lib が、出典の正本の名を書くだけ。段 gyroadopt-359c と同じ 10 段。この器は、その正本を読まない)
     quickVerify: false, quickVerifyWhy: '零試験・符号の表・刻み・本の 8 公転の列を全部走らせて 3 分の桁で、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/gyro-w368a.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
     note: '第368便a: 鍵を宣言しない本・本の鍵だけ・g 0 のビット同一/一様な Ω の歳差の率と閉じた形/符号の表 6 行/歳差だけの形の写しとのビット/仕事と熱の帳簿/刻み 4 つ/写しと受けない 9 例/'
