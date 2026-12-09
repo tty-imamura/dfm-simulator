@@ -50734,7 +50734,9 @@ if (!FAST) {
 {
   const hasV27 = await page.evaluate(() => !!document.querySelector('#aboutPanel'));
   if (hasV27) {
-    const r = await page.evaluate(() => {
+    // 第368便c: 説明の名は「決定力場力学」(beta)。root は昇格の便まで前の名「決定力場モデル」も通す
+    const aboutWords368c = TARGET.startsWith('beta/') ? ['決定力場力学'] : ['決定力場力学', '決定力場モデル'];
+    const r = await page.evaluate((aboutWords) => {
       const res = {};
       HP.setLang('ja');
       // ① タイトルタップ → アプリ説明(操作・法則要約は説明タブから移動)
@@ -50744,7 +50746,7 @@ if (!FAST) {
       const t = panel.textContent;
       res.hasOps = t.includes('2本指ピンチ');            // helpOpsBody
       res.hasLaws = t.includes('スピン=熱');             // helpLawsBody
-      res.hasAbout = t.includes('決定力場モデル');       // aboutBody
+      res.hasAbout = aboutWords.some((w) => t.includes(w));       // aboutBody(第368便c: 名の直し)
       document.querySelector('#aboutClose').click();
       res.closed = panel.style.display === 'none';
       // 説明タブ側からは移動済み(サンプル説明・理論解説・外部要素は残る)
@@ -50759,7 +50761,7 @@ if (!FAST) {
       const opts = (HP.T('uiScaleOpts') || []).map(o => o[1]);
       res.uiOpts = JSON.stringify(opts) === JSON.stringify(['小', '標準', '大']);
       return res;
-    });
+    }, aboutWords368c);
     add('about.panel', r.opened && r.hasOps && r.hasLaws && r.hasAbout && r.closed,
       `開閉=${r.opened}/${r.closed} 操作=${r.hasOps} 法則=${r.hasLaws} 説明=${r.hasAbout}`);
     add('about.help-moved', r.helpMoved, '説明タブから操作・法則要約が移動(外部要素は残置)');
@@ -141823,6 +141825,87 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第368便b の塊(ここまで)====
+// ==== 第368便c の塊(ここから —— docs.aiEntry368c・docs.diskdrag368c の 2 ブロック。aiEntry は beta・root(root は beta と同じ字の時だけ)・diskdrag は root で SKIP)====
+// ---- 第368便c(統括の検証項目 R568): **文書と検査と head の字だけ**(円盤引きずりの検証の経過・アプリの html の頭の、AI 向けの案内・名の字「決定力場力学」)。
+// ----   docs.aiEntry368c(Node だけ —— html の字を読む。本体は tests/lib-w368c-aientry.mjs —— 純関数): ① 2 行めのコメント(<html の前・日英・道 2・二重のハイフン無し)
+// ----     ② theme-color の直後の meta description と link alternate ③ 指す docs/DFM_SUMMARY.md と描いた頁が実在 ④ 前の名 0 か所 ⑤ 変異(コメントを消した写し・道を壊した写し・
+// ----     meta を消した写し・コメントに二重のハイフン・前の名を戻した写し → 落ちる)。root は、昇格の後(beta と byte 同一)だけ見る。
+// ----   docs.diskdrag368c(本体は同じ lib の checkDocs): PHYSICS〔第368便c〕の位置と引いた原仮定者の文と必須の数・AI_SPEC §460・構成案の論文 3 の円盤引きずりの段・post-merge の塊・書かない語。
+{
+  await (async () => {   // 第310便c(heap)
+  const rd368c = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let AE = null, err0 = null;
+  try { AE = await import('file://' + path.join(ROOT, 'tests', 'lib-w368c-aientry.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  // ───── docs.aiEntry368c ─────
+  {
+    const bad = [], cases = [];
+    let skip = '';
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      if (!/^w368c-aientry-lib-\d+$/.test(AE.LIB_VERSION)) bad.push('lib の版の名の型');
+      const H = rd368c(TARGET);
+      if (!TARGET.startsWith('beta/') && H !== rd368c('beta/index.html')) skip = 'root は beta と違う字(昇格の前)';
+      if (!skip) {
+        const ex = (f) => fs.existsSync(path.join(ROOT, f));
+        const R = AE.checkHtml(H, ex); bad.push(...R.bad); cases.push(...R.cases);
+        const ln = H.split('\n'), c1 = ln.findIndex((l) => l.startsWith('-->'));
+        const noCom = c1 > 0 ? [ln[0]].concat(ln.slice(c1 + 1)).join('\n') : null;
+        const MUT = [
+          ['コメントを消した写し', noCom, (h) => AE.checkHtml(h, ex).bad, /^① 2 行めが AI 向けのコメントの始まりでない/],
+          ['コメントの raw の道を壊した写し', H.indexOf(AE.DECL.rawUrl) >= 0 ? H.split(AE.DECL.rawUrl).join(AE.DECL.rawUrl.replace('DFM_SUMMARY.md', 'DFM_SUMMARY_X.md')) : null, (h) => AE.checkHtml(h, ex).bad, /^① コメントに道 /],
+          ['まとめが無い木', H, (h) => AE.checkHtml(h, (f) => f === AE.DECL.summaryPath ? false : ex(f)).bad, /^③ 道が指す docs\/DFM_SUMMARY\.md が実在しない/],
+          ['meta を消した写し', H.indexOf(AE.DECL.metaDesc) >= 0 ? H.split('\n').filter((l) => !l.startsWith(AE.DECL.metaDesc)).join('\n') : null, (h) => AE.checkHtml(h, ex).bad, /^② theme-color の直後に meta description/],
+          ['コメントに二重のハイフン', H.indexOf('AI の方へ') >= 0 ? H.replace('AI の方へ', 'AI の方へ --') : null, (h) => AE.checkHtml(h, ex).bad, /^① コメントの中に ASCII の二重のハイフン/],
+          ['前の名を 1 か所戻した写し', H.indexOf('仮想物理ラボ — ' + AE.DECL.newName.ja) >= 0 ? H.replace('仮想物理ラボ — ' + AE.DECL.newName.ja, '仮想物理ラボ — ' + AE.DECL.oldNames[0]) : null, (h) => AE.checkHtml(h, ex).bad, /^④ 前の名が 1 か所/],
+        ];
+        const sc = [];
+        for (const [nm, Xm, run, re] of MUT) {
+          if (!Xm) { bad.push('⑤ 変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+          const hit = run(Xm).some((b) => re.test(b));
+          if (!hit) bad.push('⑤ 変異「' + nm + '」が期待の違反で落ちない');
+          sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+        }
+        cases.push(`⑤ 変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+      }
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    if (skip) console.log('SKIP docs.aiEntry368c(' + skip + ': ' + TARGET + ')');
+    else add('docs.aiEntry368c', bad.length === 0,
+      `**アプリの html の頭の、AI 向けの案内**(第368便c・R568 —— 2 行めのコメント・meta description・link alternate が docs/DFM_SUMMARY.md を指す・名の字は「決定力場力学」): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  // ───── docs.diskdrag368c ─────
+  if (!TARGET.startsWith('beta/')) { console.log('SKIP docs.diskdrag368c(beta 対象でない: ' + TARGET + ' — beta 線の文書)'); return; }
+  {
+    const bad = [], cases = [];
+    try {
+      if (err0) throw new Error('lib が読めない: ' + err0);
+      const F = { physics: rd368c('docs/PHYSICS.md'), spec: rd368c('docs/AI_SPEC.md'), plan: rd368c('docs/PAPER_PLAN.md'), postmerge: rd368c('tools/post-merge-qa.sh') };
+      const R = AE.checkDocs(F); bad.push(...R.bad); cases.push(...R.cases);
+      const sec = AE.secOf(F.physics);
+      const inSec = (a, b) => { const z = sec.replace(a, b); return z === sec ? null : Object.assign({}, F, { physics: F.physics.replace(sec, z) }); };
+      const w = ['た', 'し', '決', '解'].reverse().join('');
+      const MUT = [
+        ['引いた文の 1 字を変える', inSec('急激に減衰する。ただし', '急に減衰する。ただし'), /^② PHYSICS〔第368便c〕に原仮定者の文/],
+        ['帯の全幅の数を変える', inSec('2R_eq = 10.36 m', '2R_eq = 10.4 m'), /^① PHYSICS〔第368便c〕に「2R_eq = 10\.36 m」が無い/],
+        ['節に言い切りの語', inSec('**⑧ 変えていないもの・言わないこと。**', '**⑧ 変えていないもの・言わないこと。** 引き付ける力は' + w + '。'), /^④ PHYSICS〔第368便c〕 に書かない語/],
+        ['構成案の円盤引きずりの段 の段の順を入れ替える', F.plan.indexOf('1. **強い区間**') >= 0 ? Object.assign({}, F, { plan: F.plan.replace('1. **強い区間**', '1. **強イ区間**').replace('3. **未解決**', '3. **強い区間** **未解決**') }) : null, /^③ 構成案の円盤引きずりの段 の 3 段の順/],
+      ];
+      const sc = [];
+      for (const [nm, Fm, re] of MUT) {
+        if (!Fm) { bad.push('変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+        const hit = AE.checkDocs(Fm).bad.some((b) => re.test(b));
+        if (!hit) bad.push('変異「' + nm + '」が期待の違反で落ちない');
+        sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+      }
+      cases.push(`変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.diskdrag368c', bad.length === 0,
+      `**円盤引きずりの検証の経過の文書**(第368便c・R568 —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の円盤引きずりの段・post-merge の塊): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第368便c の塊(ここまで)====
 
 // ==== 第368便a の塊(ここから —— behavior.gyro368a・docs.gyro368a の 2 ブロック。root は SKIP)====
 // ---- 第368便a(原仮定者の文(2026-11-24)「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」・(2026-12-06)「ジャイロトルク効果のノブは、効き具合そのものであり、
