@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第290便d",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T15:03:11.193Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-10T01:36:50.623Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -18,25 +18,25 @@
     "file": "tests/exp-w290d-ckfixcap.mjs",
     "bytes": 53721,
     "sha256": "435607e24297f7468f74f6e813d08a1b256278a98b536fdc23d13c8275430d54",
-    "mtime": "2026-11-24T05:41:44.989Z"
+    "mtime": "2026-12-06T17:18:23.606Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "42f8dc326a6dfefea9d726678424d4756a327e8e654c800c562d6fb817151b96",
@@ -106,11 +106,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1329,
-   "segments": 1160,
-   "closureShare": 0.2805
+   "names": 1335,
+   "segments": 1166,
+   "closureShare": 0.2794
   },
-  "scopeSha256": "2449d9cc414b369342b39c9a13a6f08fdde5177178451f59ae7c1a36037bc8e8",
+  "scopeSha256": "2ec1c50f6f64a92fc7958ad93e3dcd8764b62ab264c9977d0e2615f3db7a76d6",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -704,7 +704,7 @@
    ],
    "saveCarriesState": false,
    "checkpointSets": {
-    "arrs": 142,
+    "arrs": 145,
     "sc": 169,
     "objects": [
      "fixcap",
@@ -2726,5 +2726,5 @@
   },
   "ok": true
  },
- "elapsedS": 0.413
+ "elapsedS": 0.391
 }

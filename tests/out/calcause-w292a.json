@@ -3,38 +3,38 @@
   "provenanceVersion": "w272e-1",
   "wave": "第292便a",
   "target": "beta/index.html",
-  "targetSha256": "ecb429d04d6851b7b53f2c3b1bfcd1d12ab7769bb7691936bb2fb528093ec798",
-  "generatedAt": "2026-12-04T19:58:41.891Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-10T04:21:22.833Z",
   "inputs": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734330,
-    "sha256": "4cf5da0a6d2e696b4da129712683080935036a0696718424931ea54eb04c7387",
-    "mtime": "2026-12-04T19:53:56.554Z"
+    "bytes": 1749437,
+    "sha256": "0b24a6321e362b1ed2f5957be9cc39831af04c04664a5e8556521513baafac55",
+    "mtime": "2026-12-10T04:16:30.077Z"
    },
    {
     "file": "tests/out/solarsigma-w262d.json",
     "bytes": 158262,
-    "sha256": "64a4594b40f321e12eaa4c682650e61d19b191fa4b0d10b4a3d99efd600ca7fa",
-    "mtime": "2026-12-04T19:53:56.930Z"
+    "sha256": "eda5a1594ddde251c936d6d94363bc03e52467710ae7b15f20df4125b3b03714",
+    "mtime": "2026-12-10T04:16:30.417Z"
    },
    {
     "file": "tests/out/charoninput-w280d.json",
-    "bytes": 167342,
-    "sha256": "6b6e5e2713372bfa82ee867dae84be021e9ce2429cbfec106dd99ecf3ba11c3a",
-    "mtime": "2026-11-26T14:44:40.229Z"
+    "bytes": 167332,
+    "sha256": "10a0292d9f6e11b4a11b4557ef2d183c7c7ee95889d654b0be7473708ee21ecd",
+    "mtime": "2026-12-10T00:24:43.588Z"
    },
    {
     "file": "tests/out/mercury-w280a.json",
-    "bytes": 75500,
-    "sha256": "181920b60df8a97b19f7cd09913c8307bfc888d97f8da159a0f82ebcb81835e4",
-    "mtime": "2026-12-04T19:57:42.158Z"
+    "bytes": 75501,
+    "sha256": "89d37e63ae49be947a1a47e333bfc6c677a62401d79f23b3d2dc03401cea0c65",
+    "mtime": "2026-12-10T04:20:19.537Z"
    },
    {
     "file": "tests/out/pnsources-w291b.json",
-    "bytes": 123764,
-    "sha256": "de7408d6476a64d2458847869dfe0816698396e6037c622c27529e5a14a4f78f",
-    "mtime": "2026-11-26T12:31:26.855Z"
+    "bytes": 124912,
+    "sha256": "cc0d7be505e24632871785312a99467b651df52e229141ff1e39776a5535cfec",
+    "mtime": "2026-12-09T18:57:58.307Z"
    }
   ],
   "code": [
@@ -42,25 +42,25 @@
     "file": "tests/exp-w292a-calcause.mjs",
     "bytes": 7828,
     "sha256": "1a3bb090148e9135734992204182bcdf30697b2411e9005a268e7e54e5eccccf",
-    "mtime": "2026-11-24T05:41:44.989Z"
+    "mtime": "2026-12-06T17:18:23.606Z"
    },
    {
     "file": "tests/lib-w292a-calcause.mjs",
     "bytes": 28058,
     "sha256": "d0170620883d13b2ebc472224a4c84d35e4e83f805108fbffd8890b41658763a",
-    "mtime": "2026-11-24T05:41:45.061Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "dc4f3105440be23c9c7473d50660b89846c43bf7a6fd497d4c463a5d091de545",
@@ -112,16 +112,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1327,
-   "segments": 1158,
-   "closureShare": 0.2794
+   "names": 1333,
+   "segments": 1164,
+   "closureShare": 0.2789
   },
-  "scopeSha256": "351429d2df735fc987d99018b4a642617cd9bdbb45c383b2e9a263fb87cc86ba",
+  "scopeSha256": "bac7563df5bed19eb85b4e32f3c3282c77b978c381c6fda16e772cbe7243794d",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "1a2e1da619a6a8e97cf1cd54da419661028b5e769c57163ca9a6e7fe411f508a",
+    "stableSha256": "a25d747849719fc38e14ea457d939dbd53878102448b780c862d06cad6d0834a",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -185,7 +185,7 @@
    },
    {
     "file": "tests/out/calaudit-w249-diag.json",
-    "stableSha256": "337e0d9176dff0f32d0b548e685f8c2eb44c246a32340eb201499497d68221f5",
+    "stableSha256": "f5a7ec6fd0c84c3d956af25a91595938cde7e0af1e8fc5ecd54b544af315c9e5",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/carriedOverFrom",
@@ -217,7 +217,7 @@
    },
    {
     "file": "tests/out/pnsources-w291b.json",
-    "stableSha256": "8fe857f68dc7fd6a53172ebcd030330fe2c4dc01021cda9d9ba9cb3aafe413ec",
+    "stableSha256": "0fbb147b28e04164f849aba33ac280ca2d027d6136d7a7543bfb9b504f417f58",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -8458,5 +8458,5 @@
   "新発見",
   "RC を切った"
  ],
- "elapsedS": 1.265
+ "elapsedS": 1.588
 }

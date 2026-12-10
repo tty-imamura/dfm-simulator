@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第292便d",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T12:34:23.904Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-09T21:17:50.963Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -18,37 +18,37 @@
     "file": "tests/exp-w292d-tide.mjs",
     "bytes": 32619,
     "sha256": "be42e6580fae4d84fa2da107c53d19ba3729a3d0ecd2fea3842af114b6c784c5",
-    "mtime": "2026-11-24T05:41:44.989Z"
+    "mtime": "2026-12-06T17:18:23.606Z"
    },
    {
     "file": "tests/lib-w292d-tide.mjs",
     "bytes": 11080,
     "sha256": "1b51896cc55bd56d3b948e846ec64463668dc1bae77654df39a0ea561969bf9d",
-    "mtime": "2026-11-24T05:41:45.061Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    },
    {
     "file": "tests/lib-w302h-splitrec.mjs",
     "bytes": 2409,
     "sha256": "b07ea5da5a2e4ac7bbe026388aac612d79ac571da2803c2be313fea7f19c20ea",
-    "mtime": "2026-11-24T05:41:45.065Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    }
   ],
   "codeSha256": "1f762f3670db3bb06f26fe7f892320fe68d57751c27cf60306dd02d857d7fee2",
@@ -98,11 +98,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1371,
-   "segments": 1202,
-   "closureShare": 0.2895
+   "names": 1377,
+   "segments": 1208,
+   "closureShare": 0.2884
   },
-  "scopeSha256": "74cdf2218158dcacadda217250dc25d21690f0213d22e771dc8eecc896cf7f00",
+  "scopeSha256": "713d2d144a17cc19e85e5a17d3e133763182a26152c3678afe5beb7acd7e0e88",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -373,7 +373,7 @@
    "dt": 0.016,
    "steps": 1475370,
    "T": 23605.920000000002,
-   "wallSec": 4.864,
+   "wallSec": 4.838,
    "inertia": [
     12.155147777125288,
     0.011120375007752413
@@ -423,7 +423,7 @@
    "dt": 0.008,
    "steps": 2950740,
    "T": 23605.920000000002,
-   "wallSec": 8.749,
+   "wallSec": 9.732,
    "inertia": [
     12.155147777125288,
     0.011120375007752413
@@ -502,7 +502,7 @@
    "gain": 0,
    "tide": false,
    "velocity": "v",
-   "wallSec": 4.324,
+   "wallSec": 5.223,
    "dJEarth": 0,
    "dJMoon": 0,
    "tideHeat": 0,
@@ -520,7 +520,7 @@
    "gain": 0,
    "tide": true,
    "velocity": "v",
-   "wallSec": 6.105,
+   "wallSec": 6.293,
    "dJEarth": -1.074392193823668e-12,
    "dJMoon": 5.87666900494468e-16,
    "tideHeat": 7.543641534915281e-15,
@@ -744,71 +744,71 @@
     "gain": 0,
     "tide": false,
     "velocity": "v",
-    "wallSec": 4.324
+    "wallSec": 5.223
    },
    {
     "gain": 0,
     "tide": true,
     "velocity": "v",
-    "wallSec": 6.105
+    "wallSec": 6.293
    },
    {
     "gain": 100,
     "tide": false,
     "velocity": "v",
-    "wallSec": 6.024
+    "wallSec": 5.064
    },
    {
     "gain": 100,
     "tide": true,
     "velocity": "v",
-    "wallSec": 7.154
+    "wallSec": 7.662
    },
    {
     "gain": 100,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 6.809
+    "wallSec": 7.951
    },
    {
     "gain": 1000,
     "tide": false,
     "velocity": "v",
-    "wallSec": 4.929
+    "wallSec": 5.814
    },
    {
     "gain": 1000,
     "tide": true,
     "velocity": "v",
-    "wallSec": 6.061
+    "wallSec": 7.838
    },
    {
     "gain": 1000,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 7.345
+    "wallSec": 8.017
    },
    {
     "gain": 10000,
     "tide": false,
     "velocity": "v",
-    "wallSec": 5.736
+    "wallSec": 6.039
    },
    {
     "gain": 10000,
     "tide": true,
     "velocity": "v",
-    "wallSec": 6.774
+    "wallSec": 7.336
    },
    {
     "gain": 10000,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 6.707
+    "wallSec": 8.594
    }
   ],
   "ok": true
  },
  "ok": true,
- "elapsedS": 83.782
+ "elapsedS": 93.299
 }

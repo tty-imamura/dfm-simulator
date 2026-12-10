@@ -2210,6 +2210,22 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.p5progress367e"
 #   lib の宣言 24.22.3 と同じ字・数 7・.nvmrc なし・零試験の、正本との差の幅を読む qa の 2 か所の字・変異 / docs.nodePin367f —— PHYSICS〔第367便f〕・AI_SPEC §457・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
 # ==== 第367便f の塊(ここまで)====
+# ==== 第368便a の塊(ここから)====
+# 第368便a(統括の検証項目 R566 —— beta の html の計算の核を変える: ジャイロトルク効果の本の鍵 spinDrag.gyro と天体の gyro:{g, rho}・本 🔄 twoBodyGyro3d を 1 本足す・鍵を宣言しない本は前と 1 bit も同じ):
+#   枝 a の新設 2 本(behavior.gyro368a —— 門を正本から作り直して全部真・軽い部分〔g 0・写し・受けない 9 例〕を対象の html で測り直して正本と同じ・本の宣言と観測カードの数 /
+#   docs.gyro368a —— PHYSICS〔第368便a〕・AI_SPEC §458・構成案の訂正の行・段の行・この塊)と、新しい段 gyro-368a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyro368a docs.gyro368a"
+# ==== 第368便a の塊(ここまで)====
+# ==== 第368便b の塊(ここから)====
+# 第368便b(統括の検証項目 R567 —— 本 1 本〔📒 internalHeatBudget3d〕・器 2 本・段 2 つ〔heatbudget-368b・solar16table-368b〕): 新設 3 本(behavior.heatBudget368b —— 内部熱の収支の本の正本の門と
+#   html の字 / behavior.solar16Table368b —— 太陽系 16 体の照合の表 / docs.heatBudget368b —— PHYSICS〔第368便b〕・AI_SPEC §459・構成案の表 4e の隣・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.heatBudget368b behavior.solar16Table368b docs.heatBudget368b"
+# ==== 第368便b の塊(ここまで)====
+# ==== 第368便c の塊(ここから)====
+# 第368便c(統括の検証項目 R568 —— 文書と検査と head の字だけ・器と段は作らない): 枝 c の新設 2 本(docs.aiEntry368c —— beta の html の 2 行めのコメント・meta description・
+#   link alternate が docs/DFM_SUMMARY.md を指す・前の名 0 か所・変異 / docs.diskdrag368c —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の ⑪・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.aiEntry368c docs.diskdrag368c"
+# ==== 第368便c の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

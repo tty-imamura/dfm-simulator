@@ -3,7 +3,7 @@
  "libVersion": "w327b-galaxis-lib-1",
  "generator": "tests/exp-w327b-galaxis.mjs",
  "target": "beta/index.html",
- "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
+ "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
  "reuseFrom": null,
  "ruling": "原仮定者の回答(2026-11-05 —— AN536)「銀河の局所場の大きさは、太陽の自転と、APIの模型の、両方を検証する。「銀河の回転と逆向き」の解釈については、銀河は腕を引きずって回転しているが、腕が引きずられるという事はその腕より慣性決定力場の方が早く回転しており、見た目は順回転だが場に対して逆回転になる」・統括の検証項目 R296",
  "decl": {
@@ -1268,16 +1268,16 @@
  },
  "timing": {
   "path1": {
-   "wallSec": 0.371
+   "wallSec": 0.344
   },
   "path2": {
-   "wallSec": 6.268
+   "wallSec": 5.805
   },
   "grid": {
-   "wallSec": 7.699
+   "wallSec": 7.389
   },
   "TRH": {
-   "wallSec": 7.7
+   "wallSec": 7.391
   }
  },
  "gates": {
@@ -1295,19 +1295,19 @@
   "handoff": true
  },
  "ok": true,
- "elapsedS": 9.428,
+ "elapsedS": 9.2,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第327便b",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T21:52:09.657Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-10T01:36:09.986Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -1315,73 +1315,73 @@
     "file": "tests/exp-w327b-galaxis.mjs",
     "bytes": 21335,
     "sha256": "49c16fe50ff06ac7b5be5c308f77bb6a86a769d4dfb136e4f365a6f9b0dff915",
-    "mtime": "2026-11-24T05:41:45.017Z"
+    "mtime": "2026-12-06T17:18:23.630Z"
    },
    {
     "file": "tests/lib-w327b-galaxis.mjs",
     "bytes": 23613,
     "sha256": "c332f4c60d2ea6f0228a7e995ed99a3e1af6418c550680e19f6ff23be01dd054",
-    "mtime": "2026-11-24T05:41:45.077Z"
+    "mtime": "2026-12-06T17:18:23.678Z"
    },
    {
     "file": "tests/lib-w321c-galfield.mjs",
     "bytes": 29045,
     "sha256": "88c79fb3873c9c46b1949017d3ab2531109f647458816de3dac04924afdb0108",
-    "mtime": "2026-11-24T05:41:45.073Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w320c-nbcompose.mjs",
     "bytes": 25953,
     "sha256": "21f1ceba1d96e85fcbd92dbb6b1f6ffa47f130d1d02880ed23c221971dddd1f4",
-    "mtime": "2026-11-24T05:41:45.069Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w319b-srcradius.mjs",
     "bytes": 30288,
     "sha256": "6bf633cc248c1c2ac02e1d29fa964058436b8d609577116cad38c271406842be",
-    "mtime": "2026-11-24T05:41:45.069Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w319a-axisheat.mjs",
     "bytes": 14679,
     "sha256": "8e9e99edcfe249d94ff151b0cd8d4cd6d7df50050aaeb618781e33aef5f9f70b",
-    "mtime": "2026-11-24T05:41:45.069Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/exp-w326d-axialheat.mjs",
     "bytes": 38720,
     "sha256": "c1dc3ade3425c332b8c5c4a2665b7d81467eeefdda857905de4b4d9f17f564bb",
-    "mtime": "2026-11-24T05:41:45.017Z"
+    "mtime": "2026-12-06T17:18:23.630Z"
    },
    {
     "file": "tests/lib-w326d-axialheat.mjs",
     "bytes": 32001,
     "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
-    "mtime": "2026-11-24T05:41:45.077Z"
+    "mtime": "2026-12-06T17:18:23.678Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "ebc83df53a254ed55881337690ec0e1e1f27d49dbb2c2d05497056103e177b5e",
@@ -1435,11 +1435,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1352,
-   "segments": 1183,
-   "closureShare": 0.286
+   "names": 1358,
+   "segments": 1189,
+   "closureShare": 0.2849
   },
-  "scopeSha256": "2e5a4afa4da24f5be16a276a43ec26050bfa4dfa5ee9271d27b77274bf6aa435",
+  "scopeSha256": "c1bd8b45b38149c595de1c8e5c59108ca32b874145285f5354f64a2844babd13",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

@@ -36,20 +36,20 @@
   "X_k を維持して c_0 を合わせる"
  ],
  "tally": {
-  "builtin": 189,
+  "builtin": 191,
   "retired": 61,
-  "live": 128,
+  "live": 130,
   "bySat": {
    "live:ng:gZeroXNonZero": 31,
    "live:ng:mismatch": 38,
-   "live:ok:within": 57,
+   "live:ok:within": 59,
    "retired:ng:mismatch": 25,
    "retired:ok:within": 36,
    "live:ok:zeroExact": 2
   },
   "byClass": {
    "X_k を維持して G_0 を合わせる": 8,
-   "X_k = G_0/c_0²": 119,
+   "X_k = G_0/c_0²": 121,
    "X_k を維持して c_0 を合わせる": 1
   },
   "undecided": [
@@ -19823,6 +19823,92 @@
    "class": "X_k = G_0/c_0²",
    "basis": "satisfied",
    "reason": "画面のアナログの宣言が X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)。第357便e で足した本(測りは無い —— 満たす本)",
+   "undecided": false
+  },
+  {
+   "id": "internalHeatBudget3d",
+   "emoji": "📒",
+   "group": "現実較正",
+   "retired": false,
+   "sampleClass": "principle",
+   "scaleTier": "planetary",
+   "realUnits": true,
+   "G": 6.674,
+   "c": 29979.2458,
+   "X": 7.425826474101849e-9,
+   "declared": {
+    "G": true,
+    "c": true,
+    "X": true
+   },
+   "lock": {
+    "ok": true,
+    "reason": "within",
+    "tgt": 7.425826474101849e-9,
+    "rel": 0,
+    "bitSame": true
+   },
+   "builtSame": true,
+   "lockAfterLoad": true,
+   "uses": {
+    "activeParams": [],
+    "rays": false,
+    "photonEmit": false,
+    "qLock": false,
+    "geoPN": 3,
+    "claims": 0,
+    "obsCard": 8,
+    "observedGc": false
+   },
+   "objective": "partial",
+   "calibration": "out-of-scope",
+   "calibrationPopulation": false,
+   "class": "X_k = G_0/c_0²",
+   "basis": "satisfied",
+   "reason": "実単位の写し(G・c の標準参照値の段の換算)で X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)。第368便b で足した本(測りは無い —— 満たす本)",
+   "undecided": false
+  },
+  {
+   "id": "twoBodyGyro3d",
+   "emoji": "🔄",
+   "group": "運動と時空",
+   "retired": false,
+   "sampleClass": "principle",
+   "scaleTier": "stellar",
+   "realUnits": false,
+   "G": 1,
+   "c": 30,
+   "X": 0.0011111111111111111,
+   "declared": {
+    "G": true,
+    "c": true,
+    "X": true
+   },
+   "lock": {
+    "ok": true,
+    "reason": "within",
+    "tgt": 0.0011111111111111111,
+    "rel": 0,
+    "bitSame": true
+   },
+   "builtSame": true,
+   "lockAfterLoad": true,
+   "uses": {
+    "activeParams": [],
+    "rays": false,
+    "photonEmit": false,
+    "qLock": false,
+    "geoPN": 3,
+    "claims": 0,
+    "obsCard": 8,
+    "observedGc": false
+   },
+   "objective": "partial",
+   "calibration": "out-of-scope",
+   "calibrationPopulation": false,
+   "class": "X_k = G_0/c_0²",
+   "basis": "satisfied",
+   "reason": "画面のアナログの宣言が X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)。第368便a で足した本(測りは無い —— 満たす本)",
    "undecided": false
   }
  ]

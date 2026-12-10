@@ -3,7 +3,7 @@
  "libVersion": "w336a-emrecord-1",
  "generator": "tests/exp-w336a-emrecord.mjs",
  "target": "beta/index.html",
- "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
+ "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
  "ruling": "原仮定者の指示(2026-11-12 —— 第137報)「地球と月の 2 体だけでも、引きずりがあれば月の近点移動周期を 8.85 年にフィット出来る。ただし恒久ではない」「『初速を観測の値に戻し』が余計なので記録に戻す」「朔望月の換算は分かりにくかったので無くす」・統括の検証項目 R335",
  "decl": {
   "record": {
@@ -111,7 +111,7 @@
    "nPeri": 8,
    "eProxy8": 0.05532290600147023,
    "nan": false,
-   "wallSec": 38.863
+   "wallSec": 36.059
   },
   "half": {
    "dt": 0.008,
@@ -122,7 +122,7 @@
    "nPeri": 8,
    "eProxy8": 0.05532292080529891,
    "nan": false,
-   "wallSec": 76.002
+   "wallSec": 70.585
   },
   "vsRecord": {
    "h": {
@@ -338,7 +338,7 @@
     0.0872143,
     0.0864425
    ],
-   "wallSec": 19.801
+   "wallSec": 18.085
   },
   "half": {
    "dt": 0.2,
@@ -527,7 +527,7 @@
     0.0872633,
     0.0864924
    ],
-   "wallSec": 38.184
+   "wallSec": 37.49
   },
   "k0": {
    "dt": 0.4,
@@ -716,7 +716,7 @@
     0.052331,
     0.052331
    ],
-   "wallSec": 17.318
+   "wallSec": 14.551
   },
   "steady": {
    "ok": true,
@@ -993,19 +993,19 @@
  },
  "timing": {
   "rec-half": {
-   "wallSec": 76.002
+   "wallSec": 70.585
   },
   "rec-h": {
-   "wallSec": 38.863
+   "wallSec": 36.059
   },
   "tab-half": {
-   "wallSec": 38.184
+   "wallSec": 37.49
   },
   "tab-h": {
-   "wallSec": 19.801
+   "wallSec": 18.085
   },
   "tab-k0": {
-   "wallSec": 17.318
+   "wallSec": 14.551
   }
  },
  "gates": {
@@ -1017,19 +1017,19 @@
   "self": true
  },
  "ok": true,
- "elapsedS": 77.971,
+ "elapsedS": 72.3,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第336便a",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T21:50:26.524Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-10T01:35:29.708Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -1037,37 +1037,37 @@
     "file": "tests/exp-w336a-emrecord.mjs",
     "bytes": 20960,
     "sha256": "cba28030285e7e2b3be65e20b360b7a15c95a827498b033e5181fc5b33d0711c",
-    "mtime": "2026-11-24T05:41:45.025Z"
+    "mtime": "2026-12-06T17:18:23.634Z"
    },
    {
     "file": "tests/lib-w336a-emrecord.mjs",
     "bytes": 10440,
     "sha256": "7a054ff5dcd08fb358a438dbabf84d15b74be93ec2fb14ccb0918e74ac5c2825",
-    "mtime": "2026-11-24T05:41:45.089Z"
+    "mtime": "2026-12-06T17:18:23.690Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "cc0db3934bbda282a8235e83674bf96b767648b1d946fa3ffc8bb3300c623b1c",
@@ -1106,11 +1106,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1327,
-   "segments": 1158,
-   "closureShare": 0.2799
+   "names": 1333,
+   "segments": 1164,
+   "closureShare": 0.2789
   },
-  "scopeSha256": "1e0b6c7829db61c7089e169eac3bfcd21f3585ff01d1ca61ab7b547ec6f48952",
+  "scopeSha256": "9c7cb0c5d0700cabd1c508e6b3e43afd084ade68f4338e558fde0d04686493b8",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

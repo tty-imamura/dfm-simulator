@@ -1,0 +1,1246 @@
+{
+ "version": "w368b-heatbudget-2",
+ "libVersion": "w368b-heatbudget-lib-1",
+ "generator": "tests/exp-w368b-heatbudget.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+ "ruling": "原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え(背景の主の列 = 金星で等大)・統括の検証項目 R567",
+ "status": "未解決 —— エネルギーの収支が合えば良い",
+ "notClaim": [
+  "内部熱を解いた・解決した・観測に合った・説明した・再現したとは書かない(帳簿が閉じた事を解決と書かない —— 札は未解決)",
+  "金星で等大は宣言の置き方(合わせた値ではない)",
+  "τ_hold = h₀ は規約",
+  "観測の熱流は文献の値・未照合(並べるだけ —— 門にしない)",
+  "〈捻れ〉の式・量・列は作らない",
+  "対照 (イ) は数え直さない(前の計算の数・本の数ではない)",
+  "金星の逆回転とロックは計算しない(観測の自転を置く)"
+ ],
+ "ok": true,
+ "gates": {
+  "g01_close": true,
+  "g02_bitSame": true,
+  "g03_zero": true,
+  "g04_tau": true,
+  "g05_flip": true,
+  "g06_finite": true,
+  "g07_accept": true,
+  "g08_venusRatio": true,
+  "g09_oneBody": true,
+  "g10_axisCost": true,
+  "g11_bgLabel": true,
+  "g12_status": true,
+  "builtin": true
+ },
+ "nums": {
+  "closeMax": 2.3015308971244904e-13,
+  "tauRel": 1.8984813721090177e-13,
+  "halfRel": 3.851605721028051e-7,
+  "venusRatio": 1,
+  "lamFromExt": 4.553319910754148e-12,
+  "lamDeclared": 4.553319910754148e-12,
+  "lamRel": 0,
+  "nonFinite": 0,
+  "halfRows": [
+   {
+    "name": "金星",
+    "rel": -1.2473523780531792e-7,
+    "relNoTide": -1.2473523758327332e-7
+   },
+   {
+    "name": "地球",
+    "rel": -4.555092392166671e-8,
+    "relNoTide": -4.5550923699622103e-8
+   },
+   {
+    "name": "木星",
+    "rel": -3.159750239234427e-11,
+    "relNoTide": -3.7528868901404167e-11
+   },
+   {
+    "name": "イオ",
+    "rel": 3.851605721028051e-7,
+    "relNoTide": 5.433841070434653e-7
+   }
+  ],
+  "flipRows": [
+   {
+    "name": "金星",
+    "main": 235222132.40288073,
+    "flip": 235222132.40288073,
+    "same4": true
+   },
+   {
+    "name": "地球",
+    "main": 43509563730.06587,
+    "flip": 43509563730.06587,
+    "same4": true
+   },
+   {
+    "name": "木星",
+    "main": 2491761463950799,
+    "flip": 2491761463950799,
+    "same4": true
+   },
+   {
+    "name": "イオ",
+    "main": 50965944.39397593,
+    "flip": 50965944.39397593,
+    "same4": true
+   }
+  ],
+  "zero": {
+   "sourceSum": 0.9342883219670722,
+   "hPlus": 0.5183738286079633,
+   "hMinus": 0.4159144933591089,
+   "sumRel": 0,
+   "composite": 0
+  },
+  "Lhat": [
+   0.02625991222878162,
+   0.008321494968919178,
+   0.9996205128603651
+  ],
+  "galMain": {
+   "wx": -3.591238550371478e-22,
+   "wy": -1.4552311907456794e-25,
+   "wz": 2.05767414939324e-22,
+   "rdPow": 1,
+   "refRadius": 0.000017513943509607682,
+   "massPow": -1,
+   "refMass": 198.84992514426042
+  },
+  "C": {
+   "g0": [
+    0.8676661436080015,
+    0.00035159313914186365,
+    -0.4971472011574469
+   ],
+   "OmRefTime": 9.089990689904927e-11,
+   "Rref": 0.000017513943509607682,
+   "mRef": 198.84992514426042
+  },
+  "oneBody": {
+   "heat": 0,
+   "residualE": 0,
+   "balance": {
+    "drive": 0,
+    "fieldPos": 0,
+    "radiation": 0,
+    "toInternal": 0,
+    "residual": 0,
+    "closeRel": 0
+   }
+  }
+ },
+ "declared": {
+  "venusOverEarthMain": [
+   0.005406,
+   0.005406216754141759
+  ],
+  "axisCostVenusOverEarth": [
+   0.701,
+   0.7008175381319305
+  ],
+  "venusOverEarthExt": [
+   0.003182,
+   0.0031818644972556914
+  ],
+  "galShare": {
+   "金星": [
+    0.325,
+    0.32495507650864625
+   ],
+   "地球": [
+    0.552,
+    0.5521220589888559
+   ],
+   "木星": [
+    0.994,
+    0.9940580279926213
+   ]
+  },
+  "closeMax": [
+   6.2e-14,
+   2.3015308971244904e-13
+  ]
+ },
+ "tables": {
+  "main": {
+   "head": "主 = 連鎖的な引きずりに由来する分(金星で、太陽由来の分と等大)/対照 (ア)銀河の外から見た大きさ・(イ)銀河の中心部を、遠くの 1 つの源として足した分/〈向き〉の比べる列(太陽系の基準軸の向き・大きさは主と同じ)",
+   "status": "未解決 —— エネルギーの収支が合えば良い",
+   "rows": [
+    {
+     "name": "金星",
+     "drive": 76436626.03150502,
+     "fieldPos": 158785506.3713757,
+     "heat": 235222132.40288073,
+     "axisCost": 8.486841765571112e-13,
+     "dK": 0,
+     "resRel": 0,
+     "overEarth": 0.005406216754141759,
+     "axisCostOverEarth": 0.7008175381319305,
+     "galShare": 0.32495507650864625,
+     "heatW": 1536.9114286637766,
+     "obsW": 20580000000000,
+     "overObs": 7.467985562020294e-11
+    },
+    {
+     "name": "地球",
+     "drive": 19486973817.715057,
+     "fieldPos": 24022589912.350815,
+     "heat": 43509563730.06587,
+     "axisCost": 1.2109916353111365e-12,
+     "dK": 0,
+     "resRel": 0,
+     "overEarth": 1,
+     "axisCostOverEarth": 1,
+     "galShare": 0.5521220589888559,
+     "heatW": 284285.9431202666,
+     "obsW": 47000000000000,
+     "overObs": 6.048637087665247e-9
+    },
+    {
+     "name": "木星",
+     "drive": 14805976867860.602,
+     "fieldPos": 2476955487082938.5,
+     "heat": 2491761463950799,
+     "axisCost": 4.23667068452693e-8,
+     "dK": 0,
+     "resRel": 0,
+     "overEarth": 57269.28174710582,
+     "axisCostOverEarth": 34985.13582580126,
+     "galShare": 0.9940580279926213,
+     "heatW": 16280851773.29625,
+     "obsW": 335000000000000000,
+     "overObs": 4.859955753222761e-8
+    },
+    {
+     "name": "イオ",
+     "drive": 32452417.67990932,
+     "fieldPos": 18513526.71406661,
+     "heat": 50965944.39397593,
+     "axisCost": 1.3517887677053518e-15,
+     "dK": -276327887409448880000,
+     "resRel": 0,
+     "overEarth": 0.0011713733723042955,
+     "axisCostOverEarth": 0.0011162659825953633,
+     "galShare": 0.3632528923815031,
+     "heatW": 333.0049838914939,
+     "obsW": 100000000000000,
+     "overObs": 3.330049838914939e-12
+    }
+   ]
+  },
+  "ext": {
+   "head": "主 = 連鎖的な引きずりに由来する分(金星で、太陽由来の分と等大)/対照 (ア)銀河の外から見た大きさ・(イ)銀河の中心部を、遠くの 1 つの源として足した分/〈向き〉の比べる列(太陽系の基準軸の向き・大きさは主と同じ)",
+   "status": "未解決 —— エネルギーの収支が合えば良い",
+   "rows": [
+    {
+     "name": "金星",
+     "drive": 16787009802486438000,
+     "fieldPos": 158785506.3713757,
+     "heat": 16787009802645957000,
+     "axisCost": 40769228021.05099,
+     "dK": 0,
+     "resRel": 4.367567593154298e-14,
+     "overEarth": 0.0031818644972556914,
+     "axisCostOverEarth": 0.7138082395920125,
+     "galShare": 0.9999999999905411,
+     "heatW": 109684182161004.2,
+     "obsW": 20580000000000,
+     "overObs": 5.32964927896036
+    },
+    {
+     "name": "地球",
+     "drive": 76602072467.11316,
+     "fieldPos": 5.275840569853585e+21,
+     "heat": 5.275840569931401e+21,
+     "axisCost": 57115098649.3981,
+     "dK": 0,
+     "resRel": 2.3015308971244904e-13,
+     "overEarth": 1,
+     "axisCostOverEarth": 1,
+     "galShare": 0.9999999999963064,
+     "heatW": 34471669757026140,
+     "obsW": 47000000000000,
+     "overObs": 733.439782064386
+    },
+    {
+     "name": "木星",
+     "drive": 2058276351413124.5,
+     "fieldPos": 5.439888994502396e+26,
+     "heat": 5.439888994522841e+26,
+     "axisCost": 2043470374545264,
+     "dK": 0,
+     "resRel": 2.539135419462281e-14,
+     "overEarth": 103109.4272546142,
+     "axisCostOverEarth": 35778.11161789526,
+     "galShare": 0.9999999999999728,
+     "heatW": 3.554354125157171e+21,
+     "obsW": 335000000000000000,
+     "overObs": 10610.012313902003
+    },
+    {
+     "name": "イオ",
+     "drive": 97653115.53496361,
+     "fieldPos": 4065940253998435000,
+     "heat": 4065940254096094700,
+     "axisCost": 65200697.85505429,
+     "dK": -276327887409448880000,
+     "resRel": 1.6370137247576713e-15,
+     "overEarth": 0.0007706715546464972,
+     "axisCostOverEarth": 0.0011415667554964715,
+     "galShare": 0.9999999999920184,
+     "heatW": 26566335322907.977,
+     "obsW": 100000000000000,
+     "overObs": 0.26566335322907975
+    }
+   ]
+  },
+  "dir": {
+   "head": "主 = 連鎖的な引きずりに由来する分(金星で、太陽由来の分と等大)/対照 (ア)銀河の外から見た大きさ・(イ)銀河の中心部を、遠くの 1 つの源として足した分/〈向き〉の比べる列(太陽系の基準軸の向き・大きさは主と同じ)",
+   "status": "未解決 —— エネルギーの収支が合えば良い",
+   "rows": [
+    {
+     "name": "金星",
+     "drive": 158969709.00806132,
+     "fieldPos": 158785506.3713757,
+     "heat": 317755215.379437,
+     "axisCost": 3.4972612934910686e-15,
+     "dK": 0,
+     "resRel": 0,
+     "overEarth": 0.004674496992852552,
+     "axisCostOverEarth": 0.013702454156031578,
+     "galShare": 0.5002898499029601,
+     "heatW": 2076.1720720979047,
+     "obsW": 20580000000000,
+     "overObs": 1.0088299670057846e-10
+    },
+    {
+     "name": "地球",
+     "drive": 19486973817.715057,
+     "fieldPos": 48489370132.295906,
+     "heat": 67976343950.01096,
+     "axisCost": 2.552288264326457e-13,
+     "dK": 0,
+     "resRel": 0,
+     "overEarth": 1,
+     "axisCostOverEarth": 1,
+     "galShare": 0.7133271269775032,
+     "heatW": 444148.7662249938,
+     "obsW": 47000000000000,
+     "overObs": 9.449973749467953e-9
+    },
+    {
+     "name": "木星",
+     "drive": 14805976867860.602,
+     "fieldPos": 4853192683729835,
+     "heat": 4867998660597696,
+     "axisCost": 2.067436535044327e-10,
+     "dK": 0,
+     "resRel": 0,
+     "overEarth": 71613.12859334664,
+     "axisCostOverEarth": 810.0325358781205,
+     "galShare": 0.9969585084343382,
+     "heatW": 31806882710.24674,
+     "obsW": 335000000000000000,
+     "overObs": 9.494591853804997e-8
+    },
+    {
+     "name": "イオ",
+     "drive": 32452417.67990932,
+     "fieldPos": 36228127.32810657,
+     "heat": 68680545.00801589,
+     "axisCost": 6.6411847981650226e-18,
+     "dK": -276327887409448880000,
+     "resRel": 0,
+     "overEarth": 0.0010103595018073168,
+     "axisCostOverEarth": 0.000026020512224224074,
+     "galShare": 0.5274874758765862,
+     "heatW": 448.74992617141913,
+     "obsW": 100000000000000,
+     "overObs": 4.487499261714191e-12
+    }
+   ]
+  }
+ },
+ "texts": {
+  "label": "未解決 —— エネルギーの収支が合えば良い",
+  "quote": "「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」(2026-12-07)",
+  "status": "札〈未解決 —— エネルギーの収支が合えば良い〉—— 仮説の文(2026-12-07):「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」",
+  "statusEn": "Status: 〈未解決 —— エネルギーの収支が合えば良い〉 —— the original author's words (2026-12-07), kept in Japanese: 「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」(2026-12-07) Summary (not a translation): The internal heat is left unresolved; the sample checks only that the energy budget closes.",
+  "bgHead": "主 = 連鎖的な引きずりに由来する分(金星で、太陽由来の分と等大)/対照 (ア)銀河の外から見た大きさ・(イ)銀河の中心部を、遠くの 1 つの源として足した分/〈向き〉の比べる列(太陽系の基準軸の向き・大きさは主と同じ)",
+  "bgHeadEn": "main = the part from the chained drag (equal to the Sun-origin part at Venus) / control (A) the size seen from outside the Galaxy, (B) the Galactic centre added as one distant source / direction column (the solar-system reference axis; size as main)",
+  "physicsLine": "札〈未解決 —— エネルギーの収支が合えば良い〉(器の定数 HEAT_STATUS368B から作った字 —— 横に原文の 2 文:「内部熱は未解決とする」「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。内部熱は未解決なので、エネルギーの収支が合えば良い」(2026-12-07))"
+ },
+ "builtin": {
+  "present": true,
+  "physicsSame": true,
+  "bodiesSame": true,
+  "timeRefSame": true,
+  "scaleExpSame": true,
+  "accept": true,
+  "warnings": 0
+ },
+ "runs": {
+  "main": {
+   "ok": true,
+   "steps": 5760,
+   "h_s": 26.570936361566215,
+   "T_s": 153048.59344262138,
+   "warnings": 0,
+   "balance": {
+    "drive": 14825572730722,
+    "fieldPos": 2476979686972211.5,
+    "radiation": 2491805208736992.5,
+    "toInternal": 50965944.39397608,
+    "residual": -3.475769623837827,
+    "closeRel": 1.3948801502022587e-15
+   },
+   "heatTotal": 2491805259702937,
+   "residualE": 3.385423730368188,
+   "tide": {
+    "heat": 19103274079540453000,
+    "work": -19103644539864228000,
+    "ioSpin0": 4.110592854942084,
+    "ioSpin1": 4.110588317170636
+   },
+   "bodies": [
+    {
+     "i": 0,
+     "name": "太陽",
+     "receiver": false,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 0,
+     "fieldPos": 0,
+     "heat": 0,
+     "axisCost": 0,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": null,
+     "heatW": 0
+    },
+    {
+     "i": 1,
+     "name": "金星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 76436626.03150502,
+     "fieldPos": 158785506.3713757,
+     "heat": 235222132.40288073,
+     "axisCost": 8.486841765571112e-13,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.32495507650864625,
+     "heatW": 1536.9114286637766
+    },
+    {
+     "i": 2,
+     "name": "地球",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 19486973817.715057,
+     "fieldPos": 24022589912.350815,
+     "heat": 43509563730.06587,
+     "axisCost": 1.2109916353111365e-12,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.5521220589888559,
+     "heatW": 284285.9431202666
+    },
+    {
+     "i": 3,
+     "name": "木星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 14805976867860.602,
+     "fieldPos": 2476955487082938.5,
+     "heat": 2491761463950799,
+     "axisCost": 4.23667068452693e-8,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.9940580279926213,
+     "heatW": 16280851773.29625
+    },
+    {
+     "i": 4,
+     "name": "イオ",
+     "receiver": true,
+     "spinSame": false,
+     "axisSame": false,
+     "axisAngleRad": 1.0582915697657949e-7,
+     "drive": 32452417.67990932,
+     "fieldPos": 18513526.71406661,
+     "heat": 50965944.39397593,
+     "axisCost": 1.3517887677053518e-15,
+     "dK": -276327887409448880000,
+     "resNoTide": 0,
+     "galShare": 0.3632528923815031,
+     "heatW": 333.0049838914939
+    }
+   ],
+   "nonFinite": 0
+  },
+  "ext": {
+   "ok": true,
+   "steps": 5760,
+   "h_s": 26.570936361566215,
+   "T_s": 153048.59344262138,
+   "warnings": 0,
+   "balance": {
+    "drive": 16789068155538627000,
+    "fieldPos": 5.43994179356762e+26,
+    "radiation": 5.439941920798969e+26,
+    "toInternal": 4065940254096091000,
+    "residual": -7055178317816.184,
+    "closeRel": 1.2969216253654384e-14
+   },
+   "heatTotal": 5.4399419614583716e+26,
+   "residualE": 7031035206700.735,
+   "tide": {
+    "heat": 19103274079540453000,
+    "work": -19103644539864228000,
+    "ioSpin0": 4.110592854942084,
+    "ioSpin1": 4.110588317170636
+   },
+   "bodies": [
+    {
+     "i": 0,
+     "name": "太陽",
+     "receiver": false,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 0,
+     "fieldPos": 0,
+     "heat": 0,
+     "axisCost": 0,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": null,
+     "heatW": 0
+    },
+    {
+     "i": 1,
+     "name": "金星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 16787009802486438000,
+     "fieldPos": 158785506.3713757,
+     "heat": 16787009802645957000,
+     "axisCost": 40769228021.05099,
+     "dK": 0,
+     "resNoTide": 4.367567593154298e-14,
+     "galShare": 0.9999999999905411,
+     "heatW": 109684182161004.2
+    },
+    {
+     "i": 2,
+     "name": "地球",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 76602072467.11316,
+     "fieldPos": 5.275840569853585e+21,
+     "heat": 5.275840569931401e+21,
+     "axisCost": 57115098649.3981,
+     "dK": 0,
+     "resNoTide": 2.3015308971244904e-13,
+     "galShare": 0.9999999999963064,
+     "heatW": 34471669757026140
+    },
+    {
+     "i": 3,
+     "name": "木星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 2058276351413124.5,
+     "fieldPos": 5.439888994502396e+26,
+     "heat": 5.439888994522841e+26,
+     "axisCost": 2043470374545264,
+     "dK": 0,
+     "resNoTide": 2.539135419462281e-14,
+     "galShare": 0.9999999999999728,
+     "heatW": 3.554354125157171e+21
+    },
+    {
+     "i": 4,
+     "name": "イオ",
+     "receiver": true,
+     "spinSame": false,
+     "axisSame": false,
+     "axisAngleRad": 1.0582915697657949e-7,
+     "drive": 97653115.53496361,
+     "fieldPos": 4065940253998435000,
+     "heat": 4065940254096094700,
+     "axisCost": 65200697.85505429,
+     "dK": -276327887409448880000,
+     "resNoTide": 1.6370137247576713e-15,
+     "galShare": 0.9999999999920184,
+     "heatW": 26566335322907.977
+    }
+   ],
+   "nonFinite": 0
+  },
+  "dir": {
+   "ok": true,
+   "steps": 5760,
+   "h_s": 26.570936361566215,
+   "T_s": 153048.59344262138,
+   "warnings": 0,
+   "balance": {
+    "drive": 14825655263804.984,
+    "fieldPos": 4853241368113385,
+    "radiation": 4868066954696628,
+    "toInternal": 68680545.0080163,
+    "residual": 17.912336222124093,
+    "closeRel": 3.679558311095655e-15
+   },
+   "heatTotal": 4868067023377173,
+   "residualE": -18.055593228630336,
+   "tide": {
+    "heat": 19103274079540453000,
+    "work": -19103644539864228000,
+    "ioSpin0": 4.110592854942084,
+    "ioSpin1": 4.110588317170636
+   },
+   "bodies": [
+    {
+     "i": 0,
+     "name": "太陽",
+     "receiver": false,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 0,
+     "fieldPos": 0,
+     "heat": 0,
+     "axisCost": 0,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": null,
+     "heatW": 0
+    },
+    {
+     "i": 1,
+     "name": "金星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 158969709.00806132,
+     "fieldPos": 158785506.3713757,
+     "heat": 317755215.379437,
+     "axisCost": 3.4972612934910686e-15,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.5002898499029601,
+     "heatW": 2076.1720720979047
+    },
+    {
+     "i": 2,
+     "name": "地球",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 19486973817.715057,
+     "fieldPos": 48489370132.295906,
+     "heat": 67976343950.01096,
+     "axisCost": 2.552288264326457e-13,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.7133271269775032,
+     "heatW": 444148.7662249938
+    },
+    {
+     "i": 3,
+     "name": "木星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 14805976867860.602,
+     "fieldPos": 4853192683729835,
+     "heat": 4867998660597696,
+     "axisCost": 2.067436535044327e-10,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.9969585084343382,
+     "heatW": 31806882710.24674
+    },
+    {
+     "i": 4,
+     "name": "イオ",
+     "receiver": true,
+     "spinSame": false,
+     "axisSame": false,
+     "axisAngleRad": 1.0582915697657949e-7,
+     "drive": 32452417.67990932,
+     "fieldPos": 36228127.32810657,
+     "heat": 68680545.00801589,
+     "axisCost": 6.6411847981650226e-18,
+     "dK": -276327887409448880000,
+     "resNoTide": 0,
+     "galShare": 0.5274874758765862,
+     "heatW": 448.74992617141913
+    }
+   ],
+   "nonFinite": 0
+  },
+  "flip": {
+   "ok": true,
+   "steps": 5760,
+   "h_s": 26.570936361566215,
+   "T_s": 153048.59344262138,
+   "warnings": 0,
+   "balance": {
+    "drive": 2491805024480801,
+    "fieldPos": 235222132.4029016,
+    "radiation": 2491805208736992.5,
+    "toInternal": 50965944.39397608,
+    "residual": -3.475769623837827,
+    "closeRel": 1.3948801502022587e-15
+   },
+   "heatTotal": 2491805259702937,
+   "residualE": 3.385423730368188,
+   "tide": {
+    "heat": 19103274079540453000,
+    "work": -19103644539864228000,
+    "ioSpin0": 4.110592854942084,
+    "ioSpin1": 4.110588317170636
+   },
+   "bodies": [
+    {
+     "i": 0,
+     "name": "太陽",
+     "receiver": false,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 0,
+     "fieldPos": 0,
+     "heat": 0,
+     "axisCost": 0,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": null,
+     "heatW": 0
+    },
+    {
+     "i": 1,
+     "name": "金星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 8.486841765571112e-13,
+     "fieldPos": 235222132.40288073,
+     "heat": 235222132.40288073,
+     "axisCost": 8.486841765571112e-13,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.32495507650864625,
+     "heatW": 1536.9114286637766
+    },
+    {
+     "i": 2,
+     "name": "地球",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 43509563730.06587,
+     "fieldPos": 1.8860695526383948e-8,
+     "heat": 43509563730.06587,
+     "axisCost": 1.2109916353111365e-12,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.5521220589888559,
+     "heatW": 284285.9431202666
+    },
+    {
+     "i": 3,
+     "name": "木星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 2491761463950799,
+     "fieldPos": 0.0000159644021645261,
+     "heat": 2491761463950799,
+     "axisCost": 4.23667068452693e-8,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.9940580279926213,
+     "heatW": 16280851773.29625
+    },
+    {
+     "i": 4,
+     "name": "イオ",
+     "receiver": true,
+     "spinSame": false,
+     "axisSame": false,
+     "axisAngleRad": 1.0582915697657949e-7,
+     "drive": 50965944.39397593,
+     "fieldPos": 1.203321308269814e-13,
+     "heat": 50965944.39397593,
+     "axisCost": 1.3517887677053518e-15,
+     "dK": -276327887409448880000,
+     "resNoTide": 0,
+     "galShare": 0.3632528923815031,
+     "heatW": 333.0049838914939
+    }
+   ],
+   "nonFinite": 0
+  },
+  "tau": {
+   "ok": true,
+   "steps": 5760,
+   "h_s": 26.570936361566215,
+   "T_s": 153048.59344262138,
+   "warnings": 0,
+   "balance": {
+    "drive": 10295536618.556944,
+    "fieldPos": 1720124782619.592,
+    "radiation": 1730420283845.1382,
+    "toInternal": 35393.016940261194,
+    "residual": -0.006103475091749311,
+    "closeRel": 3.527163399972913e-15
+   },
+   "heatTotal": 1730420319238.1553,
+   "residualE": 0.0062448137387434025,
+   "tide": {
+    "heat": 19103274079540453000,
+    "work": -19103644539864228000,
+    "ioSpin0": 4.110592854942084,
+    "ioSpin1": 4.110588317170636
+   },
+   "bodies": [
+    {
+     "i": 0,
+     "name": "太陽",
+     "receiver": false,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 0,
+     "fieldPos": 0,
+     "heat": 0,
+     "axisCost": 0,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": null,
+     "heatW": 0
+    },
+    {
+     "i": 1,
+     "name": "金星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 53080.99029966336,
+     "fieldPos": 110267.71275790058,
+     "heat": 163348.70305756392,
+     "axisCost": 5.893640114980928e-16,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.32495507650867406,
+     "heatW": 1.0672996032387851
+    },
+    {
+     "i": 2,
+     "name": "地球",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 13532620.706746588,
+     "fieldPos": 16682354.105798505,
+     "heat": 30214974.81254509,
+     "axisCost": 8.409664134105293e-16,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.5521220589888456,
+     "heatW": 197.4207938335142
+    },
+    {
+     "i": 3,
+     "name": "木星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 10281928380.458754,
+     "fieldPos": 1720107977141.258,
+     "heat": 1730389905521.7168,
+     "axisCost": 2.9421324198105086e-11,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.9940580279926224,
+     "heatW": 11306147.06479121
+    },
+    {
+     "i": 4,
+     "name": "イオ",
+     "receiver": true,
+     "spinSame": false,
+     "axisSame": false,
+     "axisAngleRad": 1.0582915697657949e-7,
+     "drive": 22536.401166603813,
+     "fieldPos": 12856.615773657344,
+     "heat": 35393.01694026116,
+     "axisCost": 9.387421997953861e-19,
+     "dK": -276327887409448880000,
+     "resNoTide": 0,
+     "galShare": 0.36325289238150144,
+     "heatW": 0.23125346103576028
+    }
+   ],
+   "nonFinite": 0
+  },
+  "half": {
+   "ok": true,
+   "steps": 11520,
+   "h_s": 13.285468180783107,
+   "T_s": 153048.59344262138,
+   "warnings": 0,
+   "balance": {
+    "drive": 14825572650396.166,
+    "fieldPos": 2476979686972176.5,
+    "radiation": 2491805208656604.5,
+    "toInternal": 50965964.02404794,
+    "residual": 3.977548360394904,
+    "closeRel": 1.5962517240821167e-15
+   },
+   "heatTotal": 2491805259622568.5,
+   "residualE": -4.137740114894452,
+   "tide": {
+    "heat": 19101448258022980000,
+    "work": -19101784807195443000,
+    "ioSpin0": 4.110592854942084,
+    "ioSpin1": 4.110588318903071
+   },
+   "bodies": [
+    {
+     "i": 0,
+     "name": "太陽",
+     "receiver": false,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 0,
+     "fieldPos": 0,
+     "heat": 0,
+     "axisCost": 0,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": null,
+     "heatW": 0
+    },
+    {
+     "i": 1,
+     "name": "金星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 76436626.03149502,
+     "fieldPos": 158785477.03089708,
+     "heat": 235222103.06239212,
+     "axisCost": 8.486841992570605e-13,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.3249551170419575,
+     "heatW": 1536.911236956764
+    },
+    {
+     "i": 2,
+     "name": "地球",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 19486971835.80868,
+     "fieldPos": 24022589912.356365,
+     "heat": 43509561748.16505,
+     "axisCost": 1.2109915747631076e-12,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.5521220841386545,
+     "heatW": 284285.9301707793
+    },
+    {
+     "i": 3,
+     "name": "木星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 14805976789497.057,
+     "fieldPos": 2476955487082568.5,
+     "heat": 2491761463872065.5,
+     "axisCost": 4.236670684527033e-8,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": 0.9940580280238827,
+     "heatW": 16280851772.781815
+    },
+    {
+     "i": 4,
+     "name": "イオ",
+     "receiver": true,
+     "spinSame": false,
+     "axisSame": false,
+     "axisAngleRad": 1.058294065976961e-7,
+     "drive": 32452437.300318327,
+     "fieldPos": 18513526.723729894,
+     "heat": 50965964.024048224,
+     "axisCost": 1.3517887677055445e-15,
+     "dK": -276222390745244630000,
+     "resNoTide": 0,
+     "galShare": 0.36325275266046786,
+     "heatW": 333.00511215188396
+    }
+   ],
+   "nonFinite": 0
+  },
+  "one": {
+   "ok": true,
+   "steps": 60,
+   "h_s": 26.570936361566215,
+   "T_s": 1594.2561816939728,
+   "warnings": 0,
+   "balance": {
+    "drive": 0,
+    "fieldPos": 0,
+    "radiation": 0,
+    "toInternal": 0,
+    "residual": 0,
+    "closeRel": 0
+   },
+   "heatTotal": 0,
+   "residualE": 0,
+   "tide": null,
+   "bodies": [
+    {
+     "i": 0,
+     "name": "金星",
+     "receiver": true,
+     "spinSame": true,
+     "axisSame": true,
+     "axisAngleRad": 0,
+     "drive": 0,
+     "fieldPos": 0,
+     "heat": 0,
+     "axisCost": 0,
+     "dK": 0,
+     "resNoTide": 0,
+     "galShare": null,
+     "heatW": 0
+    }
+   ],
+   "nonFinite": 0
+  }
+ },
+ "ctrlB": {
+  "earthRatioToSun": 2.73e-7,
+  "where": "〔第350便e — 背景軸引きずりと、釣り合う軸の向き・歳差 …〕⑥ 比べる列 (G1)(地球・太陽の行の abs(G1) ÷ abs(Ω_S))",
+  "note": "本の数ではない —— 前の計算の数"
+ },
+ "answer1207": "主の列を「金星で等大の大きさ」とする。ただし、連鎖的な引きずりに由来する軸引きずりとは別途、中心部に直接由来する軸引きずりも対照に残す。理由は、原始太陽系の時代は、銀河の様相も異なっていた可能性が有る為",
+ "timing": {
+  "decl": {
+   "wallSec": 0.023
+  },
+  "main": {
+   "wallSec": 8.698
+  },
+  "ext": {
+   "wallSec": 9.684
+  },
+  "dir": {
+   "wallSec": 10.515
+  },
+  "flip": {
+   "wallSec": 9.444
+  },
+  "tau": {
+   "wallSec": 9.224
+  },
+  "half": {
+   "wallSec": 17.793
+  },
+  "diagNoTide": {
+   "wallSec": 25.757
+  },
+  "one": {
+   "wallSec": 0.023
+  },
+  "zero": {
+   "wallSec": 0
+  }
+ },
+ "elapsedS": 94.132,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第368便b",
+  "target": "beta/index.html",
+  "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+  "generatedAt": "2026-12-09T13:40:35.663Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7813061,
+    "sha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+    "mtime": "2026-12-09T11:44:52.701Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w368b-heatbudget.mjs",
+    "bytes": 20890,
+    "sha256": "55ad128805a3c159e35a82c3370e4af19737e2a1662639682a30a8de8e43a873",
+    "mtime": "2026-12-09T13:38:46.518Z"
+   },
+   {
+    "file": "tests/lib-w368b-heatbudget.mjs",
+    "bytes": 17196,
+    "sha256": "9fbd85153ea0bd937ac11e6e3ba03c85e3e46f19654b9e36519dce743c31b7d4",
+    "mtime": "2026-12-09T11:43:41.888Z"
+   },
+   {
+    "file": "tests/lib-w319a-axisheat.mjs",
+    "bytes": 14679,
+    "sha256": "8e9e99edcfe249d94ff151b0cd8d4cd6d7df50050aaeb618781e33aef5f9f70b",
+    "mtime": "2026-12-09T08:20:05.472Z"
+   },
+   {
+    "file": "tests/lib-w280b-emgrid.mjs",
+    "bytes": 10798,
+    "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
+    "mtime": "2026-12-09T08:20:05.460Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-09T08:20:05.456Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-09T08:20:05.464Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-09T08:20:05.492Z"
+   }
+  ],
+  "codeSha256": "d8cd6aeb50e78208ea88d071b901eaf110640625e03f86bd84800d6014d88c7e",
+  "harnessVersion": "w368b-heatbudget-2",
+  "stage": "heatbudget",
+  "engine": "Node(tests/lib-w280b-emgrid.mjs の loadHtmlMain —— html の本文をそのまま実行・1 プロセス)",
+  "notClaim": [
+   "内部熱を解いた・解決した・観測に合った・説明した・再現したとは書かない(帳簿が閉じた事を解決と書かない —— 札は未解決)",
+   "金星で等大は宣言の置き方(合わせた値ではない)",
+   "τ_hold = h₀ は規約",
+   "観測の熱流は文献の値・未照合(並べるだけ —— 門にしない)",
+   "〈捻れ〉の式・量・列は作らない",
+   "対照 (イ) は数え直さない(前の計算の数・本の数ではない)",
+   "金星の逆回転とロックは計算しない(観測の自転を置く)"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 460,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "表・比・門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll —— 本と写し 9 本・零試験)は loadHtmlMain で 1 回だけ(Math をずらさない)",
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "galaxy",
+    "internalHeatBudget3d",
+    "solarSystem16Inertial3d"
+   ],
+   "roots": [
+    "HP.allPresets",
+    "HP.axisHoldSourceSum",
+    "HP.coord3d",
+    "HP.dfmMeshVelocityFieldAt",
+    "HP.inertialDrag3MaintCell",
+    "HP.inertialDrag3MaintStateOf",
+    "HP.inertialDragIsqState",
+    "HP.sim",
+    "HP.tideState",
+    "HP.validatePreset",
+    "T",
+    "ctx",
+    "cw"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "names": 1372,
+   "segments": 1203,
+   "closureShare": 0.2875
+  },
+  "scopeSha256": "e063a5eb455d69f866e53e4fbdcb80c2559275997fc54efb093d23d8b5649336",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}
