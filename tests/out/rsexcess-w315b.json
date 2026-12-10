@@ -2,7 +2,7 @@
  "version": "w315b-rsexcess-1",
  "generator": "tests/exp-w315b-rsexcess.mjs",
  "target": "beta/index.html",
- "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
+ "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
  "ruling": "決断事項 AN415 観測半径を超えた R_d の表示を、観測半径を超えたシュヴァルツシルト半径 r_s の表示に変更(r_s は全質量と本の G_0・c_0 から・DFM による地平面の判定ではない・R_d の受理と警告と読み口は残す)・原仮定者の裁定(第117報)AN414 の記号・K1 の境界の 1 点・統括の検証項目 R243",
  "units": {
   "book": {
@@ -21,7 +21,7 @@
  },
  "quick": false,
  "rsVersion": "w315b-rs-excess-1",
- "nBuiltin": 189,
+ "nBuiltin": 191,
  "P": {
   "rows": [
    {
@@ -841,9 +841,9 @@
   "ok": true
  },
  "B": {
-  "nPresets": 189,
-  "judged": 1345,
-  "nSame": 189,
+  "nPresets": 191,
+  "judged": 1352,
+  "nSame": 191,
   "excess": [
    {
     "id": "massLadder",
@@ -1378,7 +1378,7 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0.02
+   "wallSec": 0.023
   },
   "E": {
    "wallSec": 0.006
@@ -1387,31 +1387,31 @@
    "wallSec": 0.007
   },
   "V": {
-   "wallSec": 0.018
+   "wallSec": 0.015
   },
   "Z": {
-   "wallSec": 0.119
+   "wallSec": 0.084
   },
   "B": {
-   "wallSec": 9.377
+   "wallSec": 9.227
   },
   "K": {
-   "wallSec": 0.163
+   "wallSec": 0.147
   }
  },
- "elapsedS": 11.883,
+ "elapsedS": 11.804,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第315便b",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T21:48:27.810Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-10T01:35:45.247Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -1419,31 +1419,31 @@
     "file": "tests/exp-w315b-rsexcess.mjs",
     "bytes": 32394,
     "sha256": "d2769f4fd7b025ea55af9cf0b9f082bf59d01760de10fcb2fb97836a2c7d1a7e",
-    "mtime": "2026-11-24T05:41:45.009Z"
+    "mtime": "2026-12-06T17:18:23.626Z"
    },
    {
     "file": "tests/lib-w311c-h4carry.mjs",
     "bytes": 25956,
     "sha256": "fdfd657710b8e568d2affb33481bdaa5a292702d935ee5ff7f1430bbbde6e885",
-    "mtime": "2026-11-24T05:41:45.065Z"
+    "mtime": "2026-12-06T17:18:23.670Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-11-24T05:41:45.057Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    }
   ],
   "codeSha256": "6df295c6f507fbe9000cad6b86eeb31b9da995dea764335c7ae695180dabeed2",
@@ -1480,11 +1480,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1354,
-   "segments": 1185,
-   "closureShare": 0.2859
+   "names": 1360,
+   "segments": 1191,
+   "closureShare": 0.2848
   },
-  "scopeSha256": "1151782da52d1e188b4e9eaf91920156dcd11175a752ffa93796591c06cd51fb",
+  "scopeSha256": "1f16e98fa9ccdd3fae2138fd834d100634c34cdc81fd5e93b046c87aa59e0195",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第280便b",
   "target": "beta/index.html",
-  "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-  "generatedAt": "2026-11-26T21:52:25.994Z",
+  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+  "generatedAt": "2026-12-10T01:36:29.847Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7745694,
-    "sha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-    "mtime": "2026-11-26T11:58:33.043Z"
+    "bytes": 7815290,
+    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+    "mtime": "2026-12-09T18:19:12.779Z"
    }
   ],
   "code": [
@@ -18,43 +18,43 @@
     "file": "tests/exp-w280b-sphereKernel.mjs",
     "bytes": 12573,
     "sha256": "7210bbe56308a3cd8c3d16ecca064eb6c856ec03c2c422957fbacd4fe9cbe478",
-    "mtime": "2026-11-24T05:41:44.977Z"
+    "mtime": "2026-12-06T17:18:23.598Z"
    },
    {
     "file": "tests/lib-w280b-sphereKernel.mjs",
     "bytes": 14578,
     "sha256": "a166210aebc8b8d1fbbced6059c8eea3e9a01b84641fa0f89f357537c9678614",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w279c-bgcompose.mjs",
     "bytes": 21462,
     "sha256": "86bbcc73e9f00a5b156019d5905fc227cae2d1986fc2435f68af7f438f7c97a8",
-    "mtime": "2026-11-24T05:41:45.053Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w278d-readaudit.mjs",
     "bytes": 4816,
     "sha256": "41f86f7bcd16c23be9d0952957b4b59a28add8a930bb1ba92386b0cc8d1c885b",
-    "mtime": "2026-11-24T05:41:45.049Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-11-24T05:41:45.045Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w345-engine.mjs",
     "bytes": 22936,
     "sha256": "cd381860dc5ad8556769926dcfdaaba292eaea1df437ac8fc3f3f896fd46be98",
-    "mtime": "2026-11-24T05:41:45.105Z"
+    "mtime": "2026-12-06T17:18:23.702Z"
    },
    {
     "file": "tests/lib-w345c-crossengine.mjs",
     "bytes": 18052,
     "sha256": "eb67bc1906f5627e691155c954cabbfa82f12ade20aefa5f30ee5edaa8f8ae2e",
-    "mtime": "2026-11-24T05:41:45.105Z"
+    "mtime": "2026-12-06T17:18:23.702Z"
    }
   ],
   "codeSha256": "3942b562d951abec64940bed9f425c387dcf233d63174e573b358ffd1f3d49f3",
@@ -108,11 +108,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1329,
-   "segments": 1160,
-   "closureShare": 0.2802
+   "names": 1335,
+   "segments": 1166,
+   "closureShare": 0.2792
   },
-  "scopeSha256": "36f9ce6fe3a9427889b1a157cbe906e39733a7c6fdcd87da9a2a450fd9882172",
+  "scopeSha256": "86661e4cd1e124ef7daeda1fbaf119ea90fd2d2ec71c6d9d802728d7b556d5d4",
   "scopeComplete": true
  },
  "table": {
@@ -1314,7 +1314,7 @@
    "page": "b8a976bf83f0fd7d",
    "node": "6664670d90921598",
    "same": false,
-   "chromium": "158.0.8127.36",
+   "chromium": "158.0.8127.88",
    "nodeVersion": "v22.23.5",
    "relTol": 2.842170943040401e-14,
    "lib": "w345c-crossengine-1"
@@ -2643,5 +2643,5 @@
   }
  ],
  "pageErrors": [],
- "elapsedS": 2.879
+ "elapsedS": 2.146
 }
