@@ -15719,6 +15719,7 @@ if (hasBadgeClassify) {
       boxcomoving: cl('boxcomoving'), boxredshift: cl('boxredshift'),
       fig8: cl('fig8'), gclock: cl('gclock'),
     };
+    out.gclockGeoPN = (P('gclock').physics || {}).geoPN || 0;   // 第369便p: 世代の切替 —— ⏱️ の宣言を geoPN=1(1PN 準拠)にした世代
     const hasEcho = !!P('echo'), hasFreebox = !!P('freebox');
     if (hasEcho) out.echo = cl('echo');
     if (hasFreebox) out.freebox = cl('freebox');
@@ -15731,7 +15732,10 @@ if (hasBadgeClassify) {
     ['🫧boxcomoving=background', eq(r.out.boxcomoving.layers, ['background'])],
     ['🔦boxredshift=background+semantic', eq(r.out.boxredshift.layers, ['background', 'semantic'])],
     ['♾️fig8=core+closed', eq(r.out.fig8.layers, ['core']) && r.out.fig8.closed === true],
-    ['⏱️gclock=core+外部駆動(pinned)', eq(r.out.gclock.layers, ['core']) && r.out.gclock.pin > 0 && r.out.gclock.closed === false],
+    // 第369便p: 世代の切替 —— ⏱️ を geoPN=1(1PN 準拠)にした世代では、分類器の規則(geoPN ≥ 1 → 拡張)どおり extension(外部駆動の読みは同じ)
+    r.out.gclockGeoPN >= 1
+      ? ['⏱️gclock=extension(geoPN=1)+外部駆動(pinned)', eq(r.out.gclock.layers, ['extension']) && r.out.gclock.pin > 0 && r.out.gclock.closed === false]
+      : ['⏱️gclock=core+外部駆動(pinned)', eq(r.out.gclock.layers, ['core']) && r.out.gclock.pin > 0 && r.out.gclock.closed === false],
   ];
   if (r.hasEcho) checks.push(['⏪echo=core+closed', eq(r.out.echo.layers, ['core']) && r.out.echo.closed === true]);
   if (r.hasFreebox) checks.push(['🕊️freebox=core+closed', eq(r.out.freebox.layers, ['core']) && r.out.freebox.closed === true]);
