@@ -1177,15 +1177,15 @@
    }
   },
   "mmPhaseToy": {
-   "purpose": "2 本の腕を往復した光の位相差を正対照から測る",
+   "purpose": "2 本の水平の腕の位相を、腕に並ぶ波長の数で数える",
    "objective": "met",
-   "state": "正対照の位相差が解析式どおり",
+   "state": "正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)",
    "evidence": [
-    "behavior.mmPhase"
+    "behavior.mmPhaseDef369m"
    ],
    "en": {
-    "purpose": "Measure the round-trip phase difference of two arms from positive controls up",
-    "state": "the positive-control phases follow the analytic formula"
+    "purpose": "Count the phase of two horizontal arms as the number of wavelengths along each arm",
+    "state": "the positive-control phases follow the analytic formula; equal arms give 0 at 12 azimuths (by definition)"
    }
   },
   "gas": {

@@ -52951,6 +52951,10 @@ function dfmCompactForce(o){
 // 返値: dt(到着時間差)・dphi(干渉位相差)・dtExact/dphiExact(Ω=0 の解析形 — 桁落ちしない差の形)・
 //        dphiGeom=4π(L1−L2)/λ(静止の正対照)・dphiClassicMM=2π(L/λ)β²(等長・古典 MM の近似)・
 //        sagnac{dt,dphi,dtExact=4AΩ/c²,dphiExact=8πAΩ/(λc),area}
+// 第369便m(原仮定者の定義 2026-12-11 —— 「位相がズレるのは、DFMの実装として誤り」): この器は**到着の時刻の差の器**
+//   として残す。dt は到着の時刻の差(光は空間に対して進む —— 位相とは別の量)。dphi・dphiExact(=2πc·Δt/λ)は
+//   **古典の換算**(波長を空間に固定した数え方 —— 比べる列)であって、**DFM の位相ではない**。DFM の位相は
+//   定義の器 dfmMMPhaseDef(腕に並ぶ波長の数 2L/λ₀)が出す。鍵の名 dphi は、前の検査が読むので残す。
 function dfmMMPhase(cfg){
   const o=cfg||{};
   const c=(o.c>0)? Number(o.c) : 299792458, lam=(o.lambda>0)? Number(o.lambda) : 5e-7;

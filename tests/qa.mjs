@@ -142458,7 +142458,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!t) continue;
       const miss = ['dfmMMPhaseDef', 'behavior.mmPhaseDef369m', 'classicalMedium', 'tests/data-w369m-mmphase-old.json', '2026-12-11', '開いている問い'].filter((w) => t.indexOf(w) < 0);
       if (miss.length) bad.push(`${nm} に無い語: ${miss.join(',')}`);
-      const fb = ['null を予測', '光の速さも、発光体', '観測を説明した。', 'を導いた', 'AN1', '裁定 4', '第246報', 'T3_', 'w369m_v2', 'Gemini', 'ChatGPT', 'Grok'].filter((w) => t.indexOf(w) >= 0);
+      const fb = ['null を予測', '光の速さも', '観測を説明した。', 'を導いた', 'AN1', '裁定 4', '第246報', 'T3_', 'w369m_v2', 'Gemini', 'ChatGPT', 'Grok'].filter((w) => t.indexOf(w) >= 0);
       if (fb.length) bad.push(`${nm} の言わない字・private の名: ${fb.join(',')}`);
     }
     if (sec && !(sec.indexOf(DEF) >= 0 && sec.indexOf(ARMS) >= 0)) bad.push('① PHYSICS の節に 2026-12-11 の 2 文が字のまま無い');
