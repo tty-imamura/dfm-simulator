@@ -2226,6 +2226,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.heatBudget368b behavior.solar16Tabl
 #   link alternate が docs/DFM_SUMMARY.md を指す・前の名 0 か所・変異 / docs.diskdrag368c —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の ⑪・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.aiEntry368c docs.diskdrag368c"
 # ==== 第368便c の塊(ここまで)====
+# ==== 第369便q の塊(ここから)====
+# 第369便q: 枝 q の新設 2 本(behavior.boxrot369q —— 回る背景の箱の本 🌀 の作り直し・受け手の受理と拒否・旧い置き場所と同じ指紋・保存が通る・変異の写し /
+#   docs.boxrot369q —— 本の文・段の行・.gitignore・この塊)と、🌀 の添字を付け替えた box.rot-support
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxrot369q docs.boxrot369q box.rot-support"
+# ==== 第369便q の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

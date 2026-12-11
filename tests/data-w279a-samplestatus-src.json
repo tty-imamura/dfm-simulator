@@ -1358,15 +1358,16 @@
    }
   },
   "boxrot": {
-   "purpose": "回る壁が軌道を支えるかを kF で比べる",
+   "purpose": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる",
    "objective": "met",
-   "state": "半径比 kF1 0.988・kF0 3.71(外部駆動)",
+   "state": "1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60",
    "evidence": [
-    "box.rot-support"
+    "box.rot-support",
+    "tests/out/boxrot-w369q.json"
    ],
    "en": {
-    "purpose": "Compare, by kF, whether a rotating wall supports orbits",
-    "state": "radius ratio 0.988 with kF1 and 3.71 with kF0 (externally driven)"
+    "purpose": "Compare a rotating box with an unrotated copy",
+    "state": "after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60"
    }
   },
   "boxexpand": {

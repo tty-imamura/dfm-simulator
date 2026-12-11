@@ -3888,6 +3888,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/solar16table-w368b.json': META_RUN.concat(['/elapsedS', '/wallSec']) },
     note: '第368便b: 太陽系 16 体の照合の表(接触要素の周期・自転の向き・観測の周期 —— 〈合う〉の列を作らない・アプリは変えない)' }),
   // ==== 第368便b の塊(ここまで)====
+  // ==== 第369便q の塊(ここから)====
+  // ---- 第369便q(原仮定者の文(2026-10-01)「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。…」):
+  //   **回る背景の箱の本 🌀 boxrot の器**(段 boxrot-369q —— 正本 tests/out/boxrot-w369q.json・lib tests/lib-w369q-boxrot.mjs。座標変換慣性 universeBox.inertia:"coordinate")。
+  //   html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・引く本は 🌀 の 1 本(presets ["boxrot"])。他の正本は読まない。1 プロセス。所要は第369便q の枝の実測 28 s
+  S('boxrot-369q', 'node tests/exp-w369q-boxrot.mjs', ['tests/out/boxrot-w369q.json'], 30, { secSource: 'w369q-branch', node: true, after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '本と写し 5 本の 1/4 回転(4909 步)を全部走らせて門にする(短い窓を持たない —— 全部で 28 s の桁)',
+    volatilePaths: { 'tests/out/boxrot-w369q.json': META_RUN.concat(['/elapsedS', '/timing/runAllSec']) },
+    note: '第369便q: 回る背景の箱(箱の Ω)と回転を 0 にした写しの 1/4 回転の相対の量(位置・速さ・時計の比)/kFrame 0 の写しの輪の飛び/共動の輪の保ち/走り直しの指紋/'
+      + '読み(箱の座標での光子のずれ・運動量とエネルギーの変化・座標変換慣性の追従比)' }),
+  // ==== 第369便q の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
