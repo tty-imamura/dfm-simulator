@@ -142447,7 +142447,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [];
     const rd = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } };
     const ph = rd('docs/PHYSICS.md'), ai = rd('docs/AI_SPEC.md'), pm = rd('tools/post-merge-qa.sh');
-    const i0 = ph.indexOf('〔第369便m'), i7 = ph.indexOf('## 7. 論文 ↔ シミュレータ 対応表');
+    const i0 = ph.indexOf('〔第369便m — '), i7 = ph.indexOf('## 7. 論文 ↔ シミュレータ 対応表');
     const sec = (i0 >= 0 && i7 > i0) ? ph.slice(i0, i7) : '';
     if (!sec) bad.push('① PHYSICS〔第369便m〕の節が「## 7.」の前に無い');
     const a0 = ai.indexOf('## 463. 第369便m'); const aSec = a0 >= 0 ? ai.slice(a0) : '';
