@@ -2226,6 +2226,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.heatBudget368b behavior.solar16Tabl
 #   link alternate が docs/DFM_SUMMARY.md を指す・前の名 0 か所・変異 / docs.diskdrag368c —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の ⑪・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.aiEntry368c docs.diskdrag368c"
 # ==== 第368便c の塊(ここまで)====
+# ==== 第369便r の塊(ここから)====
+# 第369便r(字と UI —— 鍵の名・計算・受理の判定・既定の値は変えない・器と段は作らない): 枝 r の新設 2 本(docs.equations369r —— 計算式の一覧の EQ-195・EQ-196 と EQ-39 の 2 行の分け /
+#   docs.text369r —— アプリの字: 鍵 rot の表示の名・分布の字・🛟 の句・ヘルプ・🔄 の向きの字・〈反比例〉の句)と、世代を足した ui.selEditXY326c(選択粒子の編集の並び)・lint.diskDragName346b(名の世代)・docs.equations355e(EQ-194 までの写し)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.equations369r docs.text369r ui.selEditXY326c lint.diskDragName346b docs.equations355e"
+# ==== 第369便r の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
