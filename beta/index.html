@@ -5069,6 +5069,8 @@ const ACCEPT_REASONS = {
   "validatePreset/universeBox#2": (a0)=>"universeBox."+a0+" が数値ではありません",
   "validatePreset/universeBox#3": (a0)=>"universeBox."+a0+" を値域に修正",
   "validatePreset/universeBox.friction": "universeBox.friction が不正のため dfm に修正",
+  "validatePreset/universeBox.inertia": "universeBox.inertia は \"coordinate\"(座標変換慣性)だけ —— 外しました",   // 第369便q
+  "validatePreset/universeBox.inertia#2": "universeBox.inertia と physics.spaceMesh は同時に宣言できません(座標変換慣性の入口は universeBox.inertia の 1 つ)",   // 第369便q
   "validatePreset/photonEmit": "photonEmit は配列が必要です",
   "validatePreset/photonEmit#2": "photonEmit を32件に切り詰め",
   "validatePreset/photonEmit#3": "photonEmit の要素はオブジェクトが必要です",
@@ -7344,6 +7346,9 @@ const SPACE_MESH_SAMPLER_VERSION = "w291d-sampler-1";
 //                   反作用は `inertiaReaction:"pair"`(既定 —— 頂点対へ等量逆向き。粒子系の P/L は厳密に閉じる)
 //                   か `"reservoir"`(無限慣性リザーバの帳簿へ)。
 const SPACE_MESH_INERTIA = ["material","action","coordinate"];
+// 第369便q: 連続背景の箱の鍵 universeBox.inertia:"coordinate" で入る座標変換慣性の設定(physics.spaceMesh の受理器が
+//   {mode:"vertex", inertia:"coordinate"} を正規化した形と同じ —— inertiaGain・inertiaSupport・inertiaVertices・inertiaReaction・inertiaRemoval は既定)
+const UB_COORD_CFG = Object.freeze({mode:"vertex", gravity:false, inertia:"coordinate"});
 const SPACE_MESH_INERTIA_REACTION = ["pair","reservoir"];
 // 第258便a(第50報・3 審査 v16 Q1c): **非局所性の門は「加速度の突然カット」ではなく「場の支持関数」で**。
 // 〔第257便a ⑤3〕の否定結果(T2 は 1 つの大域相似写像であって局所メッシュではない ——
@@ -13903,28 +13908,28 @@ const BUILTIN_PRESETS = [
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,monitor:true} },
 
 // 第369便q: 🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直した(id と絵文字はそのまま・claims は置かない)。背景宇宙を連続背景 UniverseBox の箱に見立てて Ω=0.05 で回し、
-//   慣性を箱に対する相対的な移動として計算する(physics.spaceMesh.inertia:"coordinate" —— 座標変換慣性の鍵だけ・旧法則版 lawVersion は宣言しない)。重みは pull・G=0。
-//   在位の本で physics.spaceMesh を宣言するのは、この本だけ(preset.spaceMeshRetired300 が名指しで受ける)。門は behavior.boxrot369q(器 tests/exp-w369q-boxrot.mjs・
-//   正本 tests/out/boxrot-w369q.json)。前の作り(質点リングの壁 96 個・レール Ω=0.15・share・内側の輪は Ω/2 —— 中心の利得は約 1/2)は公開の文書の記録へ。
+//   慣性を箱に対する相対的な移動として計算する(universeBox.inertia:"coordinate" —— 箱を源にする道だけ・重みは pull・G=0)。
+//   経過: 座標変換慣性の宣言は、前は physics.spaceMesh の中に在った(physics.spaceMesh とそのサンプルは 2026-10-12 に廃止)。箱の座標変換慣性は
+//   空間メッシュの力の法則(_spaceMeshForce・頂点対の道)を通らない。門は behavior.boxrot369q(器 tests/exp-w369q-boxrot.mjs・正本 tests/out/boxrot-w369q.json)。
+//   前の作り(質点リングの壁 96 個・レール Ω=0.15・share・内側の輪は Ω/2 —— 中心の利得は約 1/2)は公開の文書の記録へ。
 { id:"boxrot", catalog:"extended", name:"箱宇宙 — 回る背景の箱(座標変換)", emoji:"🌀", group:"箱宇宙の実験",
   scaleTier:"cosmic",
   sampleClass:"principle",
   familyId:"boxinertia", familyRole:"variant",
   descStruct:{
     summary:"背景宇宙を箱(連続背景 UniverseBox)に見立てて角速度 Ω=0.05 で回す。箱の中に天体が 1 つ(m=200)と、源にならない見張りの粒(箱と共に回る輪 3 つと、箱に対して固有運動を持つ時計 2 つ)。",
-    observe:"慣性は「空間メッシュ(箱)に対する相対的な移動」として計算する(座標変換慣性 physics.spaceMesh.inertia:\"coordinate\")。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換)。画面は回らない座標なので、全体が一緒に回って見える。",
+    observe:"慣性は「空間メッシュ(箱)に対する相対的な移動」として計算する(座標変換慣性 universeBox.inertia:\"coordinate\")。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換)。画面は回らない座標なので、全体が一緒に回って見える。",
     control:"kFrame=0 にすると座標変換慣性が切れて、粒は直線に飛ぶ(おすすめA/B)。"},
   en:{name:"Box Universe — Rotating Background Box (Coordinate Transformation)", descStruct:{
     summary:"The background universe, taken as a box (the continuous-background UniverseBox), rotates at Ω=0.05. Inside sit one body (m=200) and watcher particles that are not sources (three rings co-rotating with the box and two clocks with proper motion relative to it). ",
-    observe:"Inertia is computed as motion relative to the space mesh (the box) — coordinate inertia, physics.spaceMesh.inertia:\"coordinate\". In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation). The view uses non-rotating coordinates, so everything is seen turning together. ",
+    observe:"Inertia is computed as motion relative to the space mesh (the box) — coordinate inertia, universeBox.inertia:\"coordinate\". In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation). The view uses non-rotating coordinates, so everything is seen turning together. ",
     control:"Set kFrame to 0 and the coordinate inertia switches off: the particles fly off in straight lines (suggested A/B)."}},
   activeParams:["kFrame"],
   camera:{scale:300}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:31.4, note:"観察の基準 1/4 回転 —— 4909 步×刻み 0.0064"},
-  universeBox:{mode:"exp", H0:0, D:80, dPower:0, L:260, cx:0, cy:0, vx:0, vy:0, omega:0.05, amp:0, freq:0, phase:0},
+  universeBox:{mode:"exp", H0:0, D:80, dPower:0, L:260, cx:0, cy:0, vx:0, vy:0, omega:0.05, amp:0, freq:0, phase:0, inertia:"coordinate"},
   physics:{G:0, D0:0, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0,
-    cLight:30, contactK:1000, contactCap:200, bM:25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, stepDt:0.0064, frameWeight:"pull",
-    spaceMesh:{mode:"vertex", inertia:"coordinate"}},
+    cLight:30, contactK:1000, contactCap:200, bM:25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, stepDt:0.0064, frameWeight:"pull"},
   bodies:[
     {type:"single", m:200, x:0, y:0, vx:0, vy:0, spin:0, pinned:false},
     {type:"ring", n:8, cx:0, cy:0, rIn:70, rOut:70, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false, testParticle:true},
@@ -30008,6 +30013,14 @@ function validatePreset(obj, opts){
       const FRICS=["dfm","flrw"];
       o.friction=(FRICS.indexOf(B.friction)>=0)? B.friction : "dfm";
       if(B.friction!==undefined && FRICS.indexOf(B.friction)<0) warnings.push(reasonText("validatePreset/universeBox.friction"));
+      // 第369便q: inertia —— "coordinate"(座標変換慣性 —— 箱に対する相対的な移動を慣性として計算する)だけを受ける。ほかの値は外して警告。
+      //   physics.spaceMesh(廃止の鍵)と同時の宣言は受けない(座標変換慣性の入口は 1 つ)
+      if(B.inertia!==undefined){
+        if(B.inertia==="coordinate"){
+          if(p.physics && typeof p.physics==="object" && p.physics[SPACE_MESH_KEY]!==undefined && p.physics[SPACE_MESH_KEY]!==null) bad(reasonText("validatePreset/universeBox.inertia#2"));
+          else o.inertia="coordinate";
+        } else warnings.push(reasonText("validatePreset/universeBox.inertia"));
+      }
       if(!numBad) p.universeBox=o;
     }
   }
@@ -32135,7 +32148,8 @@ function makeSim(){
       L:BU.L||260, cx:BU.cx||0, cy:BU.cy||0, vx:BU.vx||0, vy:BU.vy||0, omega:BU.omega||0,
       H0:BU.H0||0, amp:BU.amp||0, freq:BU.freq||0, phase:BU.phase||0,
       coef:BU.coef||0, expo:(BU.expo===undefined?1:BU.expo),   // 第32便: pow モード
-      friction:(BU.friction==="flrw"? "flrw":"dfm")} : null;    // 第33便: FLRW 摩擦比較モード
+      friction:(BU.friction==="flrw"? "flrw":"dfm"),    // 第33便: FLRW 摩擦比較モード
+      ...(BU.inertia==="coordinate"? {inertia:"coordinate"} : {})} : null;    // 第369便q: 箱の座標変換慣性(宣言した本だけ鍵を持つ —— ほかの本の箱は同じ形)
     S.boxA=null;
     // 第32便: 赤方偏移の基準 a_ref=a(0)(phase≠0 の sin/pow は a(0)≠1 — z(0)=0 を保証)と履歴バッファ
     S.boxARef = S.box? boxScaleAt(S.box,0).a : 1;
@@ -32456,7 +32470,9 @@ function makeSim(){
     // 第255便a: 力へ当てるのは gravity/inertia のときだけ(weave・reservoir は別パス)
     // 第257便a: inertia:"coordinate" は **別パス**(_meshCoordForce)なので _spaceMeshForce の
     // 慣性チャネルからは外す(gravity:true を併せて宣言していれば重力チャネルだけ従来どおり走る)
-    S.hasCoordInertia=!!(__sm && __sm.inertia==="coordinate");
+    // 第369便q: 座標変換慣性は、連続背景の箱の鍵 universeBox.inertia:"coordinate" からも入る(設定は UB_COORD_CFG —— 既定だけ・箱を源にする道だけ)。
+    //   physics.spaceMesh(廃止の鍵)の宣言が在れば、今までどおりそちらを読む(受理器が両方の同時の宣言を受けない)
+    S.hasCoordInertia=!!(__sm && __sm.inertia==="coordinate") || !!(!__sm && S.box && S.box.inertia==="coordinate");
     S.hasSpaceMesh=!!(__sm && (__sm.gravity===true || (__sm.inertia && __sm.inertia!=="coordinate")));
     S.hasPairWeave=!!(__sm && (__sm.weave==="pair" || __sm.weave==="pairFull"
       || __sm.weave==="pairPN" || __sm.weave==="pairPNFull"));
@@ -32465,7 +32481,7 @@ function makeSim(){
     S.meshRotorStop=null; S._pw=null; S._mc=null; S.meshCoordStop=null;
     // 第259便a: 除去の段階(`inertiaRemoval`)—— "post"(既定・第258便a と同じ `S._core` の後)/
     // "inStep"(**当てた段階** —— `dragHookKick` の中で速度から先に引き、_core の += で相殺する)
-    S._mcInStep=(S.hasCoordInertia && __sm && __sm.inertiaRemoval==="inStep")?1:0;
+    S._mcInStep=(S.hasCoordInertia && __sm && __sm.inertiaRemoval==="inStep")?1:0;   // 第369便q: 箱の鍵では既定("post")
     S._mcPre=null; S._mcTgt=null; S.meshCoordRemoval=S.hasCoordInertia? (S._mcInStep? "inStep" : "post") : null;
     // 第259便a → **第262便a(第54報「geoPN を 3 にした時に、初めからで 2 になるので、修正する」)**:
     // geoPN=3(トイの測地線モード)の**実行時の門**(検証器を通っていない経路〔スライダー・A/B パッチ・
@@ -33798,7 +33814,7 @@ function makeSim(){
   // 決まる(〔第257便a〕の符号表)。**メッシュで見た目を静止させることを物理的解決に数えない。**
   // **支持関数を入れたから局所メッシュが「正しい」のでもない** —— 止まったかは |a_I|/|g_N|(r) の実測で決まる。
   S._meshCoordForce = function(dt){
-    const cf=S.params[SPACE_MESH_KEY];
+    const cf0=S.params[SPACE_MESH_KEY], cf=(!cf0 && S.box && S.box.inertia==="coordinate")? UB_COORD_CFG : cf0;   // 第369便q: 箱の鍵では既定の設定
     if(!cf || cf.inertia!=="coordinate") return;
     const p=S.params, n=S.n;
     if(!(n>=1)){ S.meshCoordStop="n"; return; }
@@ -33862,6 +33878,7 @@ function makeSim(){
       Cx=B0.cx; Cy=B0.cy; Ux=B0.vx; Uy=B0.vy;
       Bm=[bH,-B0.omega,B0.omega,bH];
     } else {
+      if(cf===UB_COORD_CFG){ S.meshCoordStop="boxOnly"; return; }   // 第369便q: 箱の鍵は箱を源にする道だけ(頂点対の道に入らない)
       const A=spaceMeshAnchorOf(S);
       if(!A){ S.meshCoordStop=S._smAncErr||"capture"; return; }
       const M=dfmSpaceMeshState(A,S,(cf.D0!==undefined)? {D0:cf.D0} : undefined);

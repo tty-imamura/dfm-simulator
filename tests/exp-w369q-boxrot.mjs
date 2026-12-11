@@ -1,4 +1,4 @@
-// 第369便q(原仮定者の 2026-12-06 のお答え —— 🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す・統括の検証項目 R571):
+// 第369便q(原仮定者の 2026-12-06 のお答え —— 🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す):
 //   **回る背景の箱の本 🌀 boxrot の器**(段 boxrot-369q —— 正本 tests/out/boxrot-w369q.json・lib tests/lib-w369q-boxrot.mjs)。
 //
 // Node だけ(対象 html の inline script を tests/lib-w279b-headless.mjs の loadHtmlHeadless で vm に読み、html の本文の受理器・build・步をそのまま実行 —— 本の JSON は 1 bit も変えない)。
@@ -151,7 +151,7 @@ export async function main() {
   St.value.selfTest = L.selfTest();
   L.finish(St.value, St.meta.unstable);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w369q-boxrot.mjs', target: TARGET, targetSha256,
-    ruling: '原仮定者の 2026-12-06 のお答え(🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す —— 選び直さない)・統括の検証項目 R571',
+    ruling: '原仮定者の 2026-12-06 のお答え(🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す —— 選び直さない)',
     decl: L.DECL, notClaim: NOT_CLAIM, ...St.value, pageErrors: H.errors.slice(0, 5), timing };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第369便q', target: TARGET, code: CODE.filter((f) => fs.existsSync(path.join(ROOT, f))), inputs: [TARGET] }), {
