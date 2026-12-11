@@ -5,7 +5,7 @@
 // 他の正本は読まない。
 //
 // ■ 何をするか(門の宣言 DECL は lib —— 走行の前に置く・結果を見て変えない)
-//   count   本を受理して組み、箱の中の質量を持つ天体の数・試験粒子の数・座標変換慣性の印・試験粒子の契約の入場・受理の警告を数える
+//   count   本を受理して組み、粒を質量で分けて天体と見張りを数え、試験粒子の印の数・座標変換慣性の印・受理の警告を数える
 //   rot     本(箱が Ω=0.05 で回る)と、回転を 0 にした写しを 1/4 回転ずつ走らせ、回る走行を箱の座標へ戻して、相対の位置・相対の速さ・時計の比を比べる
 //   kf0     kFrame 0 の写しを同じ步数 —— 輪の粒の半径の比(飛ぶ)
 //   keep    本の走行の輪の粒の半径の比(共動の輪が保たれる)
@@ -31,7 +31,7 @@ import * as L from './lib-w369q-boxrot.mjs';
 const REGEN_SCOPE = {"presets":["boxrot"],"roots":["HP.allPresets","HP.validatePreset","T","appStepDt","ctx","makeSim","xkLockPhysicsCopy"],"core":true,"consts":[],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w369q-boxrot-1';
+export const HARNESS_VERSION = 'w369q-boxrot-2';
 export const OUT_MAIN = 'tests/out/boxrot-w369q.json';
 export const BOOK_ID = 'boxrot';
 const SELF = fileURLToPath(import.meta.url);
@@ -42,7 +42,7 @@ export const NOT_CLAIM = Object.freeze([
   '「背景の回転は、どの量でも内部から検知できない」とは主張しない —— 門で見たのは相対の位置・相対の速さ・時計の比の 3 つの量だけ',
   '光線のずれ(箱の座標での光子のずれ ÷ 飛んだ距離)は読みで、門ではない —— 読みの割れる所で、どちらの読みも選ばない',
   '現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)',
-  'G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい式は足していない(既に在る鍵: 連続背景 UniverseBox・座標変換慣性・重み pull)']);
+  'G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)']);
 
 /** 本を組む(受理器 → 物理対応ロックの写し → makeSim → build)—— loadPreset の build の前と同じ並び */
 function buildBook(H, preset) {
@@ -76,8 +76,8 @@ export function runAll(H) {
   const B0 = buildBook(H, book), S0 = B0.S, parts = [];
   for (let i = 0; i < S0.n; i++) parts.push({ test: S0.tpFlag[i] === 1, m: S0.m[i] });
   const om = book.universeBox.omega, dt = H.evalExpr('appStepDt')(S0), N = Math.round((2 * Math.PI * L.DECL.turn) / om / dt);
-  const count = { ...L.countBodies(parts), n: S0.n, coordInertia: S0.hasCoordInertia === true, testParticleOn: S0.hasTestParticle === true, deny: S0.testParticleDeny, warnings: B0.warnings,
-    omega: om, frameWeight: book.physics.frameWeight, G: book.physics.G, D0: book.physics.D0, kFrame: book.physics.kFrame, geoPN: book.physics.geoPN, spaceMesh: book.physics.spaceMesh, universeBox: book.universeBox };
+  const count = { ...L.countBodies(parts), n: S0.n, coordInertia: S0.hasCoordInertia === true, testParticleOn: S0.hasTestParticle === true, deny: S0.testParticleDeny, warnings: B0.warnings, inertiaKey: book.universeBox.inertia,
+    omega: om, frameWeight: book.physics.frameWeight, G: book.physics.G, D0: book.physics.D0, kFrame: book.physics.kFrame, geoPN: book.physics.geoPN, spaceMesh: book.physics.spaceMesh === undefined ? null : book.physics.spaceMesh, universeBox: book.universeBox };
   const r0 = []; for (let i = 1; i <= L.DECL.nRing; i++) r0.push(Math.hypot(S0.x[i] - S0.x[0], S0.y[i] - S0.y[0]));
   const run = (p) => { const b = buildBook(H, p), S = b.S; const e0 = { T: S.totals(), E: S.energies() };
     let chiMax = 0, nCoordMax = 0;

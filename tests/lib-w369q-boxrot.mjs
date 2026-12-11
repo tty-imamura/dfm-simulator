@@ -3,7 +3,8 @@
 //   html を読まない・エンジンを持たない(数を作るのは器 —— 本の JSON と html の本文の受理器・build・步)。
 //
 // ■ 門(宣言 —— 走行の前に置く・結果を見て変えない)
-//   ① count   箱の中の質量を持つ天体が 1 つ・見張りの粒は試験粒子(源にならない)26・座標変換慣性の印が真・試験粒子の契約が入場(deny なし)・受理の警告 0
+//   ① count   粒を質量で分けて、天体(質量 ≥ 100)が 1 つ・見張り(質量 0.05)が 26・試験粒子の印 0(箱の宇宙では試験粒子の契約が入らないので、見張りは軽い源として走る)・
+//             座標変換慣性の印が真・受理の警告 0
 //   ② rot     本(箱が Ω で回る)と、回転を 0 にした写し(箱の Ω 0・輪の ω 0・時計の速度から Ω×r を引く)を 1/4 回転ずつ走らせ、回る走行を箱の座標へ戻して
 //             天体と見張りの粒の相対の位置(相対の差 ÷ 距離)・相対の速さ(差)・時計の比 τ/t(差)が 1e-3 の内(☝️ の門の幅を写した)
 //   ③ kf0     kFrame 0 の写しで、輪の粒の半径 ÷ 初めの半径の最大 > 1.5(座標変換慣性が切れて飛ぶ —— 前の box.rot-support の窓を写した)
@@ -12,14 +13,16 @@
 //   self      lib の自己試験(門の検出力の変異を含む)
 // ■ 読み(門ではない —— 数を残すだけ): 箱の座標での光子のずれ ÷ 飛んだ距離(光子 2 本 —— 天体から見張りへ)・運動量とエネルギーの変化(箱の源が回るので閉じた系ではない)・
 //   座標変換慣性の追従比 χ の最大と作用の数。光線のずれは門にしない(読みの割れる所 —— 公開の文書の表に、日付で 2 つを並べる)。
-export const LIB_VERSION = 'w369q-boxrot-lib-1';
+export const LIB_VERSION = 'w369q-boxrot-lib-3';
 
 export const DECL = Object.freeze({
   bookId: 'boxrot',
   omega: 0.05,              // 本の宣言の箱の角速度(写しは 0)
   turn: 0.25,               // 1/4 回転
   body: Object.freeze({ m: 200 }),
-  nTest: 26,                // 輪 3 × 8 + 時計 2
+  nWatch: 26,               // 輪 3 × 8 + 時計 2(質量 0.05)
+  bodyMin: 100,             // 天体と数える質量の下限(天体 200・見張り 0.05)
+  watchM: 0.05,
   nRing: 24,
   rotTol: 1e-3,             // ② の幅(☝️ の transTol と同じ —— 写した幅)
   flyMin: 1.5,              // ③ の窓(前の box.rot-support の r.rotFly > 1.5)
@@ -28,11 +31,11 @@ export const DECL = Object.freeze({
   rebuildTol: 1e-9,
 });
 
-/** 箱の中の天体の数(質量を持ち、試験粒子でない粒)。parts = [{ test, m }] */
+/** 粒を質量で分ける(天体 = 質量 ≥ bodyMin・見張り = 質量 watchM)と、試験粒子の印の数。parts = [{ test, m }] */
 export function countBodies(parts) {
-  let test = 0, massive = 0;
-  for (const p of parts) { if (p.test) test++; else if (p.m > 0) massive++; }
-  return { test, massive };
+  let test = 0, massive = 0, watch = 0, other = 0, watchMass = 0;
+  for (const p of parts) { if (p.test) test++; if (p.m >= DECL.bodyMin) massive++; else if (Math.fround(p.m) === Math.fround(DECL.watchM)) { watch++; watchMass += p.m; } else other++; }
+  return { test, massive, watch, other, watchMass: Number(watchMass.toFixed(9)) };
 }
 
 /** 回る走行(B)を箱の座標へ戻す回転 */
@@ -64,8 +67,8 @@ export function ringRatio(ring) {
 /** 門(正本の値から) */
 export function gatesOf(J) {
   return {
-    count: J.count.massive === 1 && J.count.test === DECL.nTest && J.count.coordInertia === true && J.count.testParticleOn === true && J.count.deny === null && J.count.warnings === 0,
-    rot: J.rot.ok === true && J.rot.n === DECL.nTest && J.rot.nanA === false && J.rot.nanB === false,
+    count: J.count.massive === 1 && J.count.watch === DECL.nWatch && J.count.other === 0 && J.count.test === 0 && J.count.coordInertia === true && J.count.warnings === 0,
+    rot: J.rot.ok === true && J.rot.n === DECL.nWatch && J.rot.nanA === false && J.rot.nanB === false,
     kf0: J.kf0.n === DECL.nRing && J.kf0.maxRatio > DECL.flyMin,
     keep: J.keep.n === DECL.nRing && J.keep.maxDev < DECL.keepTol,
     rerun: J.rerun.same === true,
@@ -96,7 +99,7 @@ export function selfTest() {
   chk('箱の座標へ戻す回転(1/4 回転で x → y)', Math.abs(x1) < 1e-15 && Math.abs(y1 - 1) < 1e-15);
   chk('輪の比: 保たれる輪は dev 0', ringRatio([{ r0: 70, r: 70 }]).maxDev === 0);
   chk('変異: 飛んだ輪は比 > 1.5', ringRatio([{ r0: 70, r: 140 }]).maxRatio > DECL.flyMin);
-  const J0 = () => ({ count: { massive: 1, test: 26, coordInertia: true, testParticleOn: true, deny: null, warnings: 0 }, rot: { ok: true, n: 26, nanA: false, nanB: false },
+  const J0 = () => ({ count: { massive: 1, watch: 26, other: 0, test: 0, coordInertia: true, warnings: 0 }, rot: { ok: true, n: 26, nanA: false, nanB: false },
     kf0: { n: 24, maxRatio: 1.8 }, keep: { n: 24, maxDev: 1e-4 }, rerun: { same: true }, selfTest: { ok: true } });
   chk('門: 全部の型どおりは真', finish(J0(), 0).ok === true);
   chk('変異: 不安定の葉が在れば偽', finish(J0(), 1).ok === false);
@@ -104,6 +107,9 @@ export function selfTest() {
   chk('変異: 座標変換慣性の印が偽なら偽', finish(Object.assign(J0(), { count: { ...J0().count, coordInertia: false } })).ok === false);
   chk('変異: kFrame 0 で飛ばなければ偽', finish(Object.assign(J0(), { kf0: { n: 24, maxRatio: 1.2 } })).ok === false);
   chk('変異: 輪が保たれなければ偽', finish(Object.assign(J0(), { keep: { n: 24, maxDev: 0.06 } })).ok === false);
+  chk('変異: 試験粒子の印が在れば偽(契約が入らない宣言)', finish(Object.assign(J0(), { count: { ...J0().count, test: 26 } })).ok === false);
+  chk('数え: 天体 200 と見張り 0.05 を分ける', (() => { const c = countBodies([{ m: 200 }, { m: 0.05 }, { m: 0.05, test: true }]); return c.massive === 1 && c.watch === 2 && c.test === 1 && c.other === 0; })());
+  chk('数え: 質量の配列は Float32(massPrec single)—— 0.05 を Float32 に丸めた値も見張りに数える', (() => { const c = countBodies([{ m: Math.fround(200) }, { m: Math.fround(0.05) }, { m: 0.06 }]); return c.massive === 1 && c.watch === 1 && c.other === 1; })());
   chk('変異: 受理の警告が在れば偽', finish(Object.assign(J0(), { count: { ...J0().count, warnings: 1 } })).ok === false);
   return { ok: bad.length === 0, cases, bad };
 }
