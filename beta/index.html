@@ -11482,7 +11482,7 @@ const COORD3D_SUPPORTED=Object.freeze([
   {key:"spinAxis", ja:"自転のスカラー spin(軸まわりの角速度)と粒子ごとの自転軸 spinAxis.enable・宣言した歳差(規定運動)", en:"scalar spin about each body's axis, per-body spin axis spinAxis.enable and declared precession (prescribed)"},
   {key:"frame", ja:"balanceFrame:\"barycentric\"(z も重心系へ)・群 ring/disk の傾き incl と昇交点 node", en:"balanceFrame barycentric (z included), ring/disk group inclination incl and node"},
   // 第298便c(原仮定者の裁定(第88報)・R167): 第 2 段で開けた 2 項目(旧 COORD3D_REJECTED の spinSource・dragCore)
-  {key:"spinDrag", ja:"慣性決定力の並進引きずりの回転の分・軸引きずり relativeDrag.spinDrag(三次元だけ —— spinSource:\"surfaceFlip\" は rot だけの別名)", en:"inertial rotational part of translational drag and axial drag relativeDrag.spinDrag (3D only - spinSource surfaceFlip is the rot-only alias)"},
+  {key:"spinDrag", ja:"慣性決定力の円盤引きずり・軸引きずり relativeDrag.spinDrag(三次元だけ —— spinSource:\"surfaceFlip\" は rot だけの別名)", en:"inertial disk and axial drag relativeDrag.spinDrag (3D only - spinSource surfaceFlip is the rot-only alias)"},
   {key:"dragCore", ja:"慣性決定力の構造核 dragCore(表は r だけの関数 —— 三次元の距離で引く)", en:"inertial structure core dragCore (the table is a function of r only - looked up at the 3D distance)"},
   // 第299便e(原仮定者の裁定(第89報)④・R174): 参照模型(形状トイ・Core 力学・渦巻)—— 潜在だった面外 z を座標へ(xy の解は二次元と同じ式・同じ乱数の順)
   {key:"shapeToy", ja:"参照模型 physics.shapeToy(規定運動の潜在 z を座標 S.z・S.vz へ・Core 力学の cfZ/cfVz を同期し z のキックを取り込む・渦巻の円盤と腕)", en:"reference models physics.shapeToy (the latent z of the prescribed motion becomes S.z/S.vz; the core law syncs cfZ/cfVz and takes the z kicks; spiral disc and arms)"},
@@ -11851,7 +11851,7 @@ function approxManyCrossCheck(am, bodies, ph){
       if(sp===0 && G.spinZero!=="declared") return ab+' の自転が 0 —— 天体は自転を宣言する(0 を宣言値として置くなら群に spinZero:"declared")';
       if(sp!==0 && !single) return ab+' の自転が 0 でない群 —— 群の粒子の自転軸を宣言する欄が無い(自転する源は軸を明示 —— single で置く)';
       if(sp!==0 && !(b.spinAxis && b.spinAxis.enable===true)) return ab+' の自転が 0 でないのに spinAxis.enable:true が無い(自転する源は軸を明示)';
-      if(single? !(b.radius>0) : !(b.particleRadius>0)) return ab+' に明示半径が無い(single は radius・群は particleRadius —— 見た目の R=√m だけでは並進引きずりの回転の分の源にならない)';
+      if(single? !(b.radius>0) : !(b.particleRadius>0)) return ab+' に明示半径が無い(single は radius・群は particleRadius —— 見た目の R=√m だけでは円盤引きずりの源にならない)';
     }
   }
   return null;

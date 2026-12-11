@@ -142427,14 +142427,15 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const hj = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"三次元/), he = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"3D/), kt = line(/^  \{key:"spinDrag", ja:/);
       if (!(hj.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0 && hj.indexOf('円盤引きずり') < 0)) bad.push('① HUD(日)の名');
       if (!(he.indexOf('rotational part of translational drag (the previous-definition computation') >= 0 && he.indexOf('disk drag') < 0)) bad.push('① HUD(英)の名');
-      if (!(kt.indexOf('慣性決定力の並進引きずりの回転の分・軸引きずり') >= 0 && kt.indexOf('inertial rotational part of translational drag and axial drag') >= 0 && !/円盤引きずり|disk drag/.test(kt))) bad.push('① 鍵の表の名');
+      // 鍵の表(COORD3D_SUPPORTED)と approxManyCrossCheck の中の字は、この便では替えない(多くの段の領域に入る —— 再生成の段が大きく増える。字の替えは統括の決め)
+      if (!(kt.indexOf('慣性決定力の円盤引きずり・軸引きずり') >= 0)) bad.push('① 鍵の表の行が読めない');
       const VKEYS = ['validateRelativeDragInvSq/physics.relativeDrag.invSq.sourceMoment', 'validateRelativeDragInvSq/rot', 'validateDragCoreBody/dragCore#11', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rot', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep#2'];
       const vm = VKEYS.map((k) => line(new RegExp('^  "' + k.replace(/[.#/]/g, (c) => '\\' + c) + '":')));
       const vbad = VKEYS.filter((k, n) => !(vm[n] && vm[n].indexOf(NEW) >= 0 && vm[n].indexOf('円盤引きずり') < 0));
       if (vbad.length) bad.push('① 受理の文の名: ' + vbad.join(',').slice(0, 160));
       const sv = H.indexOf('id:"saturnRotVertExplore3d"') >= 0 ? H.slice(H.indexOf('id:"saturnRotVertExplore3d"'), H.indexOf('id:"saturnRotVertExplore3d"') + 4000) : '';
       if (!(sv.indexOf('name:"土星の環と円盤引きずりの鉛直の型(探索用・未較正)"') >= 0)) bad.push('① 🛟 の名(円盤引きずり —— 替えない)');
-      cases.push(`① 鍵 rot の表示の名〈${NEW}〉: HUD 日英・鍵の表・受理の文 ${VKEYS.length - vbad.length}/${VKEYS.length}・🛟 の名は替えない`);
+      cases.push(`① 鍵 rot の表示の名〈${NEW}〉: HUD 日英・受理の文 ${VKEYS.length - vbad.length}/${VKEYS.length}・🛟 の名は替えない(鍵の表は前の字のまま)`);
       const sp0 = H.indexOf('const SYSTEM_PROMPT = `'), sp = sp0 >= 0 ? H.slice(sp0, H.indexOf('`;', sp0)) : '';
       const r12 = (sp.split('\n').find((l) => l.startsWith('12. 三次元の慣性決定力: ')) || '');
       const as = rd369r('docs/AI_SPEC.md');
