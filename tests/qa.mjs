@@ -133189,7 +133189,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const W = await import('file://' + wLib355e);
     if (!/^w355e-equations-lib-\d+$/.test(W.LIB_VERSION)) bad.push('⓪ lib の版の名の型(w355e-equations-lib-<数>)');
     cases.push('⓪ lib の版の名の型');
-    const inp = { eq: EQ0, ph: rd355e('docs/PHYSICS.md') || '', as: rd355e('docs/AI_SPEC.md') || '', pm: rd355e('tools/post-merge-qa.sh') || '', rd: rd355e, exists: (p) => fs.existsSync(path.join(ROOT, p)) };
+    // 第369便r: 計算式の一覧に EQ-195 以降の項(ジャイロトルク効果の式・EQ-39 の回転の分の行)が在る世代は、この照合(「EQ-190 以降は EQ-190〜EQ-194 だけ」「項は 194」)へ
+    //   EQ-194 までの世代の写し(第350便h の eqFixedView350h(eq, 194) —— 第355便e が第355便d に渡した写しと同じ型)を渡す。照合の中身は変えない。EQ-195 以降は docs.equations369r が見る
+    const EQ355e = EQ0.indexOf('\n### EQ-195 ') >= 0 ? (await import('file://' + path.join(ROOT, 'tests', 'lib-w350h-eqreader.mjs'))).eqFixedView350h(EQ0, 194) : EQ0;
+    const inp = { eq: EQ355e, ph: rd355e('docs/PHYSICS.md') || '', as: rd355e('docs/AI_SPEC.md') || '', pm: rd355e('tools/post-merge-qa.sh') || '', rd: rd355e, exists: (p) => fs.existsSync(path.join(ROOT, p)) };
     const R = W.check355e(inp); bad = bad.concat(R.bad); cases = cases.concat(R.cases);
     const S = W.selfTest355e(inp); bad = bad.concat(S.bad);
     if (S.lines.length < 15) bad.push('⑧ 変異の自己試験が 15 種より少ない(' + S.lines.length + ')');
