@@ -5266,7 +5266,7 @@ ja: {
   T11:"散逸チャネルを全て切り、可逆積分器(leapfrog)で解いた宇宙だけが、速度・スピンの反転で過去へ巻き戻る — 時間の矢は法則ではなく散逸から生まれる。ただしカオスが数値誤差を指数増幅するため、巻き戻りには有限の地平がある",
   // 第35便(台帳4-61): 自由な箱 — 膨張の動力学化(BOX_UNIVERSE §4.2/§10.1 の裁定)
   T12:"壁を固定も規定もしない自由な箱では、膨張則は「与えるもの」ではなく「解かれるもの」になる — 自己重力(E4)だけなら減速して収縮に転じ、壁が熱ければスピン斥力=圧力(E5′)が押し広げる。膨張の原因が系の外(レール)から内(慣性と圧力)へ移る。フリードマン方程式のDFM類似の機構デモであり、FLRW宇宙論の再現主張ではない",
-  T10:"箱宇宙(一定範囲の外を単純化する近似)の並進・回転は内部から検知できないとみなす — 検知できるなら、より大きな箱宇宙が要る。拡大縮小だけは検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁は一次変形を利得g(r)(中心1/2)でしか運べず、完全な箱には連続背景UniverseBoxが必要",
+  T10:"箱宇宙(一定範囲の外を単純化する近似)の並進・回転は内部から検知できないとみなす — 検知できるなら、より大きな箱宇宙が要る。拡大縮小だけは検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁が内部へ運ぶ一次変形は約半分(利得g(r)・中心1/2 —— 質点の壁の性質)。回転は、慣性を箱(連続背景UniverseBox)に対する相対的な移動として計算すると(座標変換慣性)、箱の座標で見る限り、内部の相対の位置・相対の速さ・時計の比に出ない(🌀)",
 },
 en: {
   A1:"Space has no substance; it is defined only by the relative configuration of masses (no absolute space)",
@@ -5308,7 +5308,7 @@ en: {
   T11:"Only a universe with every dissipative channel switched off and solved with a reversible integrator (leapfrog) rewinds into its past when velocity and spin are reversed — the arrow of time comes from dissipation, not from the laws. Chaos amplifies round-off exponentially, so the rewind has a finite horizon",
   // 35th delivery (ledger 4-61): the free box — dynamics of expansion
   T12:"When the wall is neither pinned nor prescribed, the expansion law stops being something you give and becomes something you solve for — self-gravity alone (E4) decelerates the expansion and turns it into collapse, while hot walls push it open through spin repulsion = pressure (E5′). The cause of expansion moves from outside the system (a rail) to inside it (inertia and pressure). A mechanism demo of the DFM analogue of the Friedmann equation, not a reproduction of FLRW cosmology",
-  T10:"The box universe (an approximation lumping everything beyond a chosen scale) is deemed internally undetectable in translation and rotation — detecting them would require a larger box. Only expansion/contraction is detectable, stretching light wavelengths (redshift). A point-mass ring wall carries first-order deformations only with gain g(r) (1/2 at the center); a full box needs the continuous UniverseBox background",
+  T10:"The box universe (an approximation lumping everything beyond a chosen scale) is deemed internally undetectable in translation and rotation — detecting them would require a larger box. Only expansion/contraction is detectable, stretching light wavelengths (redshift). A point-mass ring wall carries only about half of a first-order deformation inward (gain g(r), 1/2 at the center — a property of the point-mass wall). With inertia computed as motion relative to the box (the continuous UniverseBox) — coordinate inertia — rotation does not appear, in box coordinates, in the interior relative positions, relative speeds or clock ratios (🌀)",
 },
 };
 function lawText(key){ return (LANG==="en" && LAWS.en[key]) || LAWS.ja[key]; }
@@ -13852,11 +13852,11 @@ const BUILTIN_PRESETS = [
   sampleClass:"principle",
   descStruct:{
     summary:"「もしも宇宙に天体が 1 つだけだったら」の思考実験の入口。質点リングの壁(M=1440)の中に、質量を持つ天体が 1 つ(m=200)と、源にならない見張りの粒(試験粒子 10 個 —— うち 2 つは時計)を置き、全部を同じ速度 6 で並進させる(箱の中の天体の数を 1 と数え、壁の質点は数えない)。",
-    observe:"壁と天体が決定力の源で(D0=0)、見張りの粒は源にならない —— 粒は場を変えず、天体と同じ速度で天体のまわりに止まっている。箱の中から読める量は、天体と粒の相対の位置・相対の速さ・時計の比 τ/t で、検査は、全体を並進させた走行とさせない走行で、600 步の後のこの 3 つの差が門(1e-3)の内であることを見る(実測の差は状態の単精度の丸めの桁)—— この 3 つの量では、天体と箱の並進は内部から検知できない(A5・T10)。天体と同じに動く下の時計は遅れず(τ/t≈1)、天体に対して固有運動(4.5)を持つ上の時計だけが遅れる(τ/t≈0.989 —— E7R)。天体の位置の決定力は壁の分だけで、天体自身の決定力は天体に効かない(今の模型では自己の項は 0)。回転と膨張は、引きずられるフレームを通して読む量で、この本では動かさない(🌀・📈 で見る —— 天体が無い箱の中心の利得は約 1/2)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。運動量 P はモニタで見る(A13)。",
+    observe:"壁と天体が決定力の源で(D0=0)、見張りの粒は源にならない —— 粒は場を変えず、天体と同じ速度で天体のまわりに止まっている。箱の中から読める量は、天体と粒の相対の位置・相対の速さ・時計の比 τ/t で、検査は、全体を並進させた走行とさせない走行で、600 步の後のこの 3 つの差が門(1e-3)の内であることを見る(実測の差は状態の単精度の丸めの桁)—— この 3 つの量では、天体と箱の並進は内部から検知できない(A5・T10)。天体と同じに動く下の時計は遅れず(τ/t≈1)、天体に対して固有運動(4.5)を持つ上の時計だけが遅れる(τ/t≈0.989 —— E7R)。天体の位置の決定力は壁の分だけで、天体自身の決定力は天体に効かない(今の模型では自己の項は 0)。背景宇宙(箱)の回転は 🌀 で見る(座標変換慣性 —— 箱の座標で見る限り、内部の相対の位置・相対の速さ・時計の比に出ない)。膨張は 📈・🫧 で見る(相対の距離が変わるので検知できる)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。運動量 P はモニタで見る(A13)。",
     control:"⏮で初期位置に戻る。"},
   en:{name:"Box Universe — A Box with a Single Body", descStruct:{
     summary:"The entry to the thought experiment \"what if the universe held only one body\". Inside a point-mass ring wall (M=1440) sit one massive body (m=200) and watcher particles that are not sources (10 test particles, two of them clocks); everything translates at the same velocity 6 (the body count is the number of bodies inside the box; the wall's point masses are not counted). ",
-    observe:"The wall and the body are the sources of determinacy (D0=0) and the watchers are not, so they leave the field unchanged and rest around the body, moving with it. What can be read from inside the box is the relative position and relative speed of the body and the watchers and the clock ratio τ/t; the check compares a run with the whole system translating and one without, and requires these three to differ by less than the gate (1e-3) after 600 steps (the measured difference is at the single-precision rounding of the state) — by these three quantities the translation of the body and the box is undetectable from inside (A5, T10). The lower clock moving with the body does not run slow (τ/t≈1); only the upper clock with a proper motion (4.5) relative to the body runs slow (τ/t≈0.989, E7R). The determinacy at the body's position is the wall's share only; the body's own determinacy does not act on the body (in the present model the self term is 0). Rotation and expansion are read through the dragged frame and are not driven in this sample (see 🌀 and 📈; in a box with no body the centre's response ratio is about 1/2). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Momentum P is shown on the monitor (A13). ",
+    observe:"The wall and the body are the sources of determinacy (D0=0) and the watchers are not, so they leave the field unchanged and rest around the body, moving with it. What can be read from inside the box is the relative position and relative speed of the body and the watchers and the clock ratio τ/t; the check compares a run with the whole system translating and one without, and requires these three to differ by less than the gate (1e-3) after 600 steps (the measured difference is at the single-precision rounding of the state) — by these three quantities the translation of the body and the box is undetectable from inside (A5, T10). The lower clock moving with the body does not run slow (τ/t≈1); only the upper clock with a proper motion (4.5) relative to the body runs slow (τ/t≈0.989, E7R). The determinacy at the body's position is the wall's share only; the body's own determinacy does not act on the body (in the present model the self term is 0). Rotation of the background box is shown in 🌀 (coordinate inertia — in box coordinates it does not appear in the interior relative positions, relative speeds or clock ratios); expansion is shown in 📈 and 🫧 (relative distances change, so it is detectable). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Momentum P is shown on the monitor (A13). ",
     control:"Press ⏮ to reset."}},
   activeParams:["kFrame","cLight"],
   camera:{scale:420}, world:{boundary:"none",size:0},
@@ -13902,33 +13902,36 @@ const BUILTIN_PRESETS = [
   ],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,monitor:true} },
 
-{ id:"boxrot", catalog:"extended", name:"箱宇宙 — 回る箱と空間の支え", emoji:"🌀", group:"箱宇宙の実験",
-  scaleTier:"cosmic",   // 第74便: 5段階スケール(UI分類・表示換算専用 — 物理不変)
-  sampleClass:"principle",   // 第67便 67B(P3 サンプル分類 — 一次案・原仮定者裁定で更新可)
-  familyId:"boxinertia", familyRole:"variant",   // 第82便: ファミリー表示(表示専用)
+// 第369便q: 🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直した(id と絵文字はそのまま・claims は置かない)。背景宇宙を連続背景 UniverseBox の箱に見立てて Ω=0.05 で回し、
+//   慣性を箱に対する相対的な移動として計算する(physics.spaceMesh.inertia:"coordinate" —— 座標変換慣性の鍵だけ・旧法則版 lawVersion は宣言しない)。重みは pull・G=0。
+//   在位の本で physics.spaceMesh を宣言するのは、この本だけ(preset.spaceMeshRetired300 が名指しで受ける)。門は behavior.boxrot369q(器 tests/exp-w369q-boxrot.mjs・
+//   正本 tests/out/boxrot-w369q.json)。前の作り(質点リングの壁 96 個・レール Ω=0.15・share・内側の輪は Ω/2 —— 中心の利得は約 1/2)は公開の文書の記録へ。
+{ id:"boxrot", catalog:"extended", name:"箱宇宙 — 回る背景の箱(座標変換)", emoji:"🌀", group:"箱宇宙の実験",
+  scaleTier:"cosmic",
+  sampleClass:"principle",
+  familyId:"boxinertia", familyRole:"variant",
   descStruct:{
-    summary:"壁(質点リング・レール駆動)が角速度Ω=0.15で回る。",
-    observe:"既存設計は「内部は剛体回転u=Ωrになる」と期待したが、実測すると内部フレームの利得は中心近傍で約1/2 — 速度加重平均(A5)は回転という一次の空間変形を半分しか内部へ運ばない(T10・V23a)。内側の3リングにはΩ/2で共回転する初期速度を与えてあり、重力ゼロ(G=0)なのに引きずりの輸送(E6′)だけで円軌道が保たれる — 空間が軌道を支える(ニュートンのバケツの解)。完全な箱宇宙(連続背景🫧)では回転は内部から検知できない — 質点壁は利得1/2しか作れず「完全な箱」になれないことを実測するのが本サンプル(T10)。",
-    control:"kFrame=0にすると支えが消えて粒子は直線に飛ぶ(おすすめA/B)。"},
-  en:{name:"Box Universe — Rotating Box, Space as Support", descStruct:{
-    summary:"The wall (a rail-driven point-mass ring) rotates at Ω=0.15. ",
-    observe:"The old design expected rigid rotation u=Ωr inside; measurement shows the interior frame response ratio is about 1/2 near the center — the velocity-weighted mean (A5) carries only half of a first-order deformation like rotation (T10, V23a). The three inner rings start co-rotating at Ω/2, and with zero gravity (G=0) their circular orbits are sustained by drag transport (E6′) alone — space supports the orbit (the answer to Newton's bucket). In a complete box universe (the continuous background 🫧) rotation is undetectable from inside — measuring how a point-mass wall, limited to a response ratio of 1/2, fails to be such a 'complete box' is the point of this sample (T10). ",
-    control:"Set kFrame to 0 and the support vanishes: particles fly off in straight lines (suggested A/B)."}},
-  activeParams:["kFrame","q"],
+    summary:"背景宇宙を箱(連続背景 UniverseBox)に見立てて角速度 Ω=0.05 で回す。箱の中に天体が 1 つ(m=200)と、源にならない見張りの粒(箱と共に回る輪 3 つと、箱に対して固有運動を持つ時計 2 つ)。",
+    observe:"慣性は「空間メッシュ(箱)に対する相対的な移動」として計算する(座標変換慣性 physics.spaceMesh.inertia:\"coordinate\")。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換)。画面は回らない座標なので、全体が一緒に回って見える。",
+    control:"kFrame=0 にすると座標変換慣性が切れて、粒は直線に飛ぶ(おすすめA/B)。"},
+  en:{name:"Box Universe — Rotating Background Box (Coordinate Transformation)", descStruct:{
+    summary:"The background universe, taken as a box (the continuous-background UniverseBox), rotates at Ω=0.05. Inside sit one body (m=200) and watcher particles that are not sources (three rings co-rotating with the box and two clocks with proper motion relative to it). ",
+    observe:"Inertia is computed as motion relative to the space mesh (the box) — coordinate inertia, physics.spaceMesh.inertia:\"coordinate\". In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation). The view uses non-rotating coordinates, so everything is seen turning together. ",
+    control:"Set kFrame to 0 and the coordinate inertia switches off: the particles fly off in straight lines (suggested A/B)."}},
+  activeParams:["kFrame"],
   camera:{scale:300}, world:{boundary:"none",size:0},
-  timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
+  timeRef:{basis:"observe", tObs:31.4, note:"観察の基準 1/4 回転 —— 4909 步×刻み 0.0064"},
+  universeBox:{mode:"exp", H0:0, D:80, dPower:0, L:260, cx:0, cy:0, vx:0, vy:0, omega:0.05, amp:0, freq:0, phase:0},
   physics:{G:0, D0:0, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0,
-    cLight:30/* 第97便: c₀のみ一律規約の30(力学は従来値 — 相似変換は光速依存サンプルのみ) */, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, frameWeight:"share"},
+    cLight:30, contactK:1000, contactCap:200, bM:25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, stepDt:0.0064, frameWeight:"pull",
+    spaceMesh:{mode:"vertex", inertia:"coordinate"}},
   bodies:[
-    {type:"ring", n:96, cx:0, cy:0, rIn:260, rOut:260, mMin:20, mMax:20, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.15, vNoise:0, direction:1, pinned:true},
-    {type:"ring", n:8, cx:0, cy:0, rIn:70, rOut:70, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.075, vNoise:0, direction:1, pinned:false},
-    {type:"ring", n:8, cx:0, cy:0, rIn:130, rOut:130, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.075, vNoise:0, direction:1, pinned:false},
-    {type:"ring", n:8, cx:0, cy:0, rIn:190, rOut:190, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.075, vNoise:0, direction:1, pinned:false}
-    // 第32便: 「箱の影響を受けない粒子(絶対静止)」を廃止 — 静止粒子(x:230)を削除
+    {type:"single", m:200, x:0, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"ring", n:8, cx:0, cy:0, rIn:70, rOut:70, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false, testParticle:true},
+    {type:"ring", n:8, cx:0, cy:0, rIn:130, rOut:130, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false, testParticle:true},
+    {type:"ring", n:8, cx:0, cy:0, rIn:190, rOut:190, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false, testParticle:true},
+    {type:"single", m:0.05, x:52, y:52, vx:-2.0, vy:2.6, spin:0, pinned:false, testParticle:true},
+    {type:"single", m:0.05, x:-65, y:26, vx:-1.3, vy:-2.85, spin:0, pinned:false, testParticle:true}
   ],
   overlays:{rotationCurve:true,tempHistogram:false,field:false,trail:true} },
 
@@ -13938,10 +13941,10 @@ const BUILTIN_PRESETS = [
   familyId:"boxexpand", familyRole:"primary",   // 第82便: ファミリー表示(表示専用)
   descStruct:{
     summary:"宇宙の「壁」を外から強制的に膨らませる展示サンプル。壁の点の輪をa(t)=e^{Ht}(H=0.005)という決まった式どおりに広げ続け(railH)、内側の粒子がどこまでついてくるかを見る。",
-    observe:"内部の自由粒子に壁の半分のHubble流(v=½Hr)を与えると、√aに比例した膨張を続ける — 速度加重平均(A5)が内部へ運ぶ膨張は壁の約半分(利得g(0)=1/2、T10・V24a)。箱宇宙の拡大縮小は内部から検知できる(移動回転と違い、距離・波長を変える —— この本は G_0=0 なので物理対応ロックで X_k=0 となり時計率は変えない — T10)。壁と同率の完全共動u=Hrは質点リングでは作れず、連続背景UniverseBox(🫧)が必要になる — この「足りなさ」の実測こそが本サンプルの主目的。"},
+    observe:"内部の自由粒子に壁の半分のHubble流(v=½Hr)を与えると、√aに比例した膨張を続ける — 速度加重平均(A5)が内部へ運ぶ膨張は壁の約半分(質点の壁の性質 —— 利得g(0)=1/2・V24a)。箱宇宙の拡大縮小は内部から検知できる(移動回転と違い、距離・波長を変える —— この本は G_0=0 なので物理対応ロックで X_k=0 となり時計率は変えない — T10)。壁と同率の完全共動u=Hrは質点リングでは作れず、連続背景UniverseBox(🫧)が必要になる — この「足りなさ」の実測こそが本サンプルの主目的。"},
   en:{name:"Box Universe — Expanding Box (Point-Mass Ring)", descStruct:{
     summary:"An exhibit sample where the universe's 'wall' is forced to expand from outside, following the fixed formula a(t)=e^{Ht} (H=0.005, railH), and we watch how far the interior particles manage to keep up. ",
-    observe:"Give the interior free particles half the wall's Hubble flow (v=½Hr) and they keep expanding in proportion to √a — the velocity-weighted mean (A5) carries only about half of the wall's expansion inward (response ratio g(0)=1/2; T10, V24a). Unlike translation and rotation, expansion and contraction of a box universe *are* detectable from inside — they change distances and wavelengths (T10; this sample has G_0=0, so the lock gives X_k=0 and clock rates are unchanged). A point-mass ring cannot produce full comotion u=Hr; that requires the continuous UniverseBox background (🫧). Measuring this very shortfall is the point of this sample."}},
+    observe:"Give the interior free particles half the wall's Hubble flow (v=½Hr) and they keep expanding in proportion to √a — the velocity-weighted mean (A5) carries only about half of the wall's expansion inward (a property of the point-mass wall — response ratio g(0)=1/2; V24a). Unlike translation and rotation, expansion and contraction of a box universe *are* detectable from inside — they change distances and wavelengths (T10; this sample has G_0=0, so the lock gives X_k=0 and clock rates are unchanged). A point-mass ring cannot produce full comotion u=Hr; that requires the continuous UniverseBox background (🫧). Measuring this very shortfall is the point of this sample."}},
   activeParams:["kFrame"],
   camera:{scale:420}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
@@ -13961,11 +13964,11 @@ const BUILTIN_PRESETS = [
   sampleClass:"principle",   // 第67便 67B(P3 サンプル分類 — 一次案・原仮定者裁定で更新可)
   familyId:"boxexpand", familyRole:"variant",   // 第82便: ファミリー表示(表示専用)
   descStruct:{
-    summary:"宇宙の背景そのものを「動く土台」に格上げしたサンプル(連続背景UniverseBox)。ただの一定値だった背景D₀に位置・速度・大きさa(t)を持たせることで、内側の粒子が膨張にぴったり追随する完全なHubble流u_B=H·rが作れる(壁を点の輪で作る前の版では追随が半分しかできなかった — その隙間を埋める連続版。破線円=名目半径L·a)。",
+    summary:"宇宙の背景そのものを「動く土台」に格上げしたサンプル(連続背景UniverseBox)。ただの一定値だった背景D₀に位置・速度・大きさa(t)を持たせることで、内側の粒子が膨張にぴったり追随する完全なHubble流u_B=H·rが作れる(連続背景の箱 —— 回す形は 🌀。破線円=名目半径L·a)。",
     observe:"自由粒子は共動座標χ=r/aを保って運ばれ(V24b)、粒子間距離はaに正比例して伸びる。膨張は決定力を希釈する(W_B=D/a)。この本は G_0=0 なので物理対応ロックで X_k = G_0/c_0² = 0 —— 時計の重力の項 ψ = X_k·W は 0 で、中央の固定時計は膨張しても速さが変わらない(τ/t = 1 —— 箱宇宙の群のほかの G_0 = 0 の本と同じ・表面の時計も同じ値)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。膨張の反作用はリザーバに帳簿(モニタ・A13)。",
     control:"kFrame=0で共動が消える(おすすめA/B)。"},
   en:{name:"Box Universe — Full Comotion", descStruct:{
-    summary:"A sample where the universe's background itself becomes a moving foundation (the continuous UniverseBox). Giving the once-constant background D₀ a position, velocity and size a(t) lets interior particles keep up fully with the expansion — a complete Hubble flow u_B=H·r (closing the gap left by the earlier point-ring wall, which could only carry half the motion inward; dashed circle = nominal radius L·a). ",
+    summary:"A sample where the universe's background itself becomes a moving foundation (the continuous UniverseBox). Giving the once-constant background D₀ a position, velocity and size a(t) lets interior particles keep up fully with the expansion — a complete Hubble flow u_B=H·r (the continuous background box — the rotating form is 🌀; dashed circle = nominal radius L·a). ",
     observe:"Free particles are carried preserving comoving coordinates χ=r/a (V24b), and mutual distances grow in proportion to a. Expansion dilutes determinacy (W_B=D/a). This sample has G_0=0, so under the physical-correspondence lock X_k = G_0/c_0² = 0 — the gravity term of the clock ψ = X_k·W is 0 and the central pinned clock keeps its rate as the universe expands (τ/t = 1, like the other G_0 = 0 samples of the Box Universe group; the surface clock reads the same). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Reactions are ledgered to the reservoir (monitor, A13). ",
     control:"Set kFrame to 0 and comotion vanishes (suggested A/B)."}},
   activeParams:["kFrame","G"],
