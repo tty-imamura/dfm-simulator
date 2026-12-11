@@ -115309,8 +115309,20 @@ function view343aOf344a(eq) {
       const H = rd('beta/index.html'), E = rd('docs/EQUATIONS.md'), A = rd('docs/AI_SPEC.md');
       const nH = DN.countNew346b(H, spec('beta/index.html')), nE = DN.countNew346b(E, spec('docs/EQUATIONS.md')), nA = DN.countNew346b(A, spec('docs/AI_SPEC.md'));
       const sp0 = H.indexOf('const SYSTEM_PROMPT = `'), sp = sp0 >= 0 ? H.slice(sp0, H.indexOf('`;', sp0)) : '';
-      if (!(nH >= 60 && nE >= 30 && nA >= 1 && sp.indexOf('円盤引きずり') >= 0 && sp.indexOf('回転引きずり') < 0 && /disk drag/.test(H))) bad.push(`② 新しい呼び名の数(html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
-      cases.push(`② 新しい呼び名: html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に在り(旧称なし)・英語 disk drag`);
+      // 第369便r: 鍵 spinDrag.rot の表示の名を〈並進引きずりの回転の分〉(英 rotational part of translational drag)へ移した(🛟 の円盤引きずりの鉛直の型は、名を替えない)。
+      //   分かれ目は html の中身(HUD の新しい名の字)—— 新しい世代は、② の html と計算式の一覧の数を〈円盤引きずり〉+〈並進引きずりの回転の分〉で数え、下限 60・30 は同じ。
+      //   旧称〈回転引きずり〉が範囲の中に 0 件(①)・SYSTEM_PROMPT に旧称が無い事・変異(③)は、両方の世代で同じ強さ。前の世代の数え方は、下の G369N でない枝に写しのまま
+      const G369N = H.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0;
+      if (!G369N) {
+        if (!(nH >= 60 && nE >= 30 && nA >= 1 && sp.indexOf('円盤引きずり') >= 0 && sp.indexOf('回転引きずり') < 0 && /disk drag/.test(H))) bad.push(`② 新しい呼び名の数(html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
+        cases.push(`② 新しい呼び名: html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に在り(旧称なし)・英語 disk drag`);
+      } else {
+        const D369 = Object.assign({}, D, { newJa: '並進引きずりの回転の分' });
+        const mH = DN.countNew346b(H, spec('beta/index.html'), D369), mE = DN.countNew346b(E, spec('docs/EQUATIONS.md'), D369);
+        const spOk = (sp.indexOf('円盤引きずり') >= 0 || sp.indexOf('並進引きずりの回転の分') >= 0) && sp.indexOf('回転引きずり') < 0;
+        if (!(nH + mH >= 60 && nE + mE >= 30 && nA >= 1 && mH >= 1 && spOk && /disk drag/.test(H) && /rotational part of translational drag/.test(H))) bad.push(`② 呼び名の数(html ${nH}+${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
+        cases.push(`② 呼び名(鍵 rot の名を並進引きずりの回転の分へ移した世代): html 円盤引きずり ${nH}+並進引きずりの回転の分 ${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に旧称なし・英語 disk drag(🛟)と rotational part of translational drag`);
+      }
       const p = DN.probe346b(ROOT);
       if (!p.ok) bad.push('③ 変異: ' + p.res.filter((x) => !x.ok).map((x) => x.nm).join(','));
       cases.push(`③ 変異 ${p.res.filter((x) => x.ok).length}/${p.res.length}(落ちる ${p.res.filter((x) => x.shouldFail).length}・落ちない ${p.res.filter((x) => !x.shouldFail).length})`);
