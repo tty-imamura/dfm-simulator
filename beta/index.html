@@ -1029,14 +1029,16 @@
         <div class="rowBtns"><button class="btn" id="beLyAdd"></button><button class="btn" id="beLyDel"></button></div>
         <div class="beNote" id="beLyNote"></div>
       </div>
-      <div id="beBaseRows">
+      <!-- 選択粒子の編集の並び(原仮定者の指示 2026-12-11「「選択粒子の編集」の項目の並びを変更する」—— 変更後 m, R / s / x, vx / y, vy / z, vz)。
+           並びは markup だけ(値を書く JS は id で書く —— 並びに依らない)。data-order は検査の世代の印 -->
+      <div id="beBaseRows" data-order="mR-s-xvx-yvy">
       <div class="beRow"><label id="beLm">m</label><input type="text" id="beM" inputmode="text" autocomplete="off">
-        <label id="beLs">s</label><input type="text" id="beS" inputmode="text" autocomplete="off"></div>
+        <label id="beLr">R</label><input type="text" id="beR" inputmode="decimal" autocomplete="off"></div>
       <!-- 第94便(原仮定者指示): 第93便の行別換算副表示(#beConv/#beConvR/#beConvV)は廃止 —
            粒子のスケール換算値は「粒子選択時に画面下に表示される詳細」(canvas)へ移設。
            第95便(原仮定者指示): パネルを畳んで(min)いても表示・2行分割(selConvLinesNow) -->
       <!-- 第22便: 半径R(明示指定)・光掻き出し(To×/TcO× は第61便で廃止) -->
-      <div class="beRow"><label id="beLr">R</label><input type="text" id="beR" inputmode="decimal" autocomplete="off"></div>
+      <div class="beRow"><label id="beLs">s</label><input type="text" id="beS" inputmode="text" autocomplete="off"></div>
       <!-- 第315便b(決断事項 AN415): シュヴァルツシルト半径 r_s = 2G_0m/c_0² が観測半径 R_obs を超える天体だけ r_s/R_obs の行(表示専用 —— 読み口 schwarzschildExcessOf・本の種類を限らない) -->
       <div class="beNote" id="beRsX" style="display:none"></div>
       <!-- 第299便f(原仮定者の裁定(第89報)⑤): kFrame=0 のときは行ごと隠す(値は保持 —— kFrame を戻せば出る)。出し分けは selEditVisOf -->
@@ -1052,8 +1054,8 @@
            「X」と「Y」を編集対象に加える」)で外した(本の宣言 lightSweep —— 数値・"auto" —— は今のまま動く。編集できなくなるだけ)。
            代わりに位置 x・y の欄(vx・vy と同じ型 —— 値域は受理器の座標 ±5000。三次元の本の z は下の行)-->
       <div class="beRow" id="beXYRow"><label id="beLx">x</label><input type="text" id="beX" inputmode="text" autocomplete="off">
-        <label id="beLy">y</label><input type="text" id="beY" inputmode="text" autocomplete="off"></div>
-      <div class="beRow"><label id="beLvx">vx</label><input type="text" id="beVx" inputmode="text" autocomplete="off">
+        <label id="beLvx">vx</label><input type="text" id="beVx" inputmode="text" autocomplete="off"></div>
+      <div class="beRow"><label id="beLy">y</label><input type="text" id="beY" inputmode="text" autocomplete="off">
         <label id="beLvy">vy</label><input type="text" id="beVy" inputmode="text" autocomplete="off"></div>
       <!-- 第299便f(原仮定者の裁定(第89報)⑤「三次元では vz を出す」): 三次元の本(physics.coord:"3d")だけの z・vz(二次元の本では行ごと出さない) -->
       <div class="beRow" id="beZRow" style="display:none"><label id="beLz">z</label><input type="text" id="beZ" inputmode="text" autocomplete="off">

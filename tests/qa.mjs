@@ -96551,6 +96551,10 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
   //   分かれ目は html の中身(ST_DERIVED_VERSION の字)—— 2 の版は残る 2 行(X_k・Y_k)を前と同じ強さで見て、消した行・消した鍵・戻り値の kappaD が無いことを見る(G362)
   const G362 = html326c.indexOf('const ST_DERIVED_VERSION="w362a-st-derived-2";') >= 0;
   const has326c = TARGET.startsWith('beta/') && (html326c.indexOf('const ST_DERIVED_VERSION="w326c-st-derived-1";') >= 0 || G362) && html326c.indexOf('id="beX"') >= 0;
+  // 第369便r(原仮定者の指示 2026-12-11「「選択粒子の編集」の項目の並びを変更する」): 並びの版(#beBaseRows の data-order="mR-s-xvx-yvy")も、ui.selEditXY326c の世代に入れる。
+  //   分かれ目は html の中身(data-order の字)—— 新しい並びは ① で〈m の行が R を含む・次の行が s だけ・x の行が vx を含む・次の行が y と vy を含む・x の行の親が beBaseRows〉を見る(G369S)。
+  //   前の並び(x の行が y を含み、次の行が vx を含む)の照合は、前の世代の写しとして、そのまま残す。② 以降は並びに依らない(id で引く)ので、両方の世代で同じ強さ
+  const G369S = html326c.indexOf('<div id="beBaseRows" data-order="mR-s-xvx-yvy">') >= 0;
   if (!has326c) {
     console.log('SKIP ui.selEditXY326c / ui.spacetimeDerived326c / ui.pickerProc326c / docs.w326c(第326便c 未適用 —— ' + TARGET + ')');
   } else {
@@ -96570,7 +96574,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       const bad = [], cases = [];
       const { ctx, pg, errs } = await open326c({ width: 390, height: 844, mobile: true });
       try {
-        const r = await pg.evaluate(() => {
+        const r = await pg.evaluate((G369S) => {
           const o = { bad: [] }, B = (m) => o.bad.push(m);
           const sig0 = BUILTIN_PRESETS.map((p) => presetSig(p)).join('\u0001');
           const ed = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
@@ -96578,9 +96582,28 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
           o.gone = ['beSw', 'beSwAuto', 'beLsw', 'beLswAuto'].filter((id) => !!document.getElementById(id));
           const xr = document.getElementById('beX') && document.getElementById('beX').closest('.beRow');
           const nx = xr && xr.nextElementSibling;
-          o.order = !!(xr && document.getElementById('beY') && xr.contains(document.getElementById('beY')) && nx && nx.contains(document.getElementById('beVx')) && xr.parentElement && xr.parentElement.id === 'beBaseRows');
+          const $i = (id) => document.getElementById(id);
+          if (!G369S) {
+            // 前の世代(第326便c の並び m, s / R / x, y / vx, vy / z, vz)—— 写しのまま
+            o.order = !!(xr && document.getElementById('beY') && xr.contains(document.getElementById('beY')) && nx && nx.contains(document.getElementById('beVx')) && xr.parentElement && xr.parentElement.id === 'beBaseRows');
+          } else {
+            // 新しい世代(並び m, R / s / x, vx / y, vy / z, vz)
+            const mr = $i('beM') && $i('beM').closest('.beRow'), sr = mr && mr.nextElementSibling;
+            const has = (row, ids) => !!row && ids.every((id) => !!$i(id) && row.contains($i(id)));
+            const rowInputs = (row) => row ? Array.from(row.querySelectorAll('input')).map((e) => e.id).join(',') : '';
+            o.orderParts = {
+              mR: has(mr, ['beM', 'beR']) && rowInputs(mr) === 'beM,beR',
+              s: has(sr, ['beS']) && rowInputs(sr) === 'beS',
+              xvx: has(xr, ['beX', 'beVx']) && rowInputs(xr) === 'beX,beVx' && !!xr && xr.id === 'beXYRow',
+              yvy: has(nx, ['beY', 'beVy']) && rowInputs(nx) === 'beY,beVy',
+              zvz: rowInputs($i('beZRow')) === 'beZ,beVz' && !!nx && nx.nextElementSibling === $i('beZRow'),
+              parent: !!(xr && xr.parentElement && xr.parentElement.id === 'beBaseRows' && mr && mr.parentElement === xr.parentElement),
+              labels: ['beLm', 'beLr'].every((id) => mr && mr.contains($i(id))) && sr && sr.contains($i('beLs')) && ['beLx', 'beLvx'].every((id) => xr && xr.contains($i(id))) && ['beLy', 'beLvy'].every((id) => nx && nx.contains($i(id))),
+            };
+            o.order = Object.values(o.orderParts).every((v) => v === true);
+          }
           if (o.gone.length) B('① 外した欄が残る: ' + o.gone.join(','));
-          if (!o.order) B('① x・y の欄が vx・vy の行の直前に無い');
+          if (!o.order) B(G369S ? '① 新しい並び(m, R / s / x, vx / y, vy / z, vz)でない ' + JSON.stringify(o.orderParts) : '① x・y の欄が vx・vy の行の直前に無い');
           // ② 二次元の本
           HP.loadPreset('earthMoonInertial', false);
           { const S = HP.sim, i = 1; HP.selectBody(i, 'A');
@@ -96622,9 +96645,9 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
           if (BUILTIN_PRESETS.map((p) => presetSig(p)).join('\u0001') !== sig0) B('⑦ 内蔵の本の presetSig が編集で変わった');
           HP.selectBody(-1, 'A'); HP.loadPreset('saturnRingReal', false);
           return o;
-        });
+        }, G369S);
         bad.push(...r.bad.slice(0, 8));
-        cases.push(`① 外した欄 0・x・y が vx・vy の直前 ${r.order} ② 二次元(🌛 earthMoonInertial の粒子 1)の表示・編集 123.5/−77.25・他の粒子と速度・質量・スピンは bit で不変・±5000 のクランプ・全角マイナス・数でない入力は書かない・未保存の印 ③ A/B の B だけ ${r.ab} ④ 三次元(☿ mercurySunInertial3d)x・y・z の行 ${r.d3 && r.d3.rows} ⑤ ⏮ で宣言の位置 ${r.reset} ⑥ 説明 ⑦ presetSig 不変`);
+        cases.push(`① 外した欄 0・${G369S ? '並び m, R / s / x, vx / y, vy / z, vz' : 'x・y が vx・vy の直前'} ${r.order} ② 二次元(🌛 earthMoonInertial の粒子 1)の表示・編集 123.5/−77.25・他の粒子と速度・質量・スピンは bit で不変・±5000 のクランプ・全角マイナス・数でない入力は書かない・未保存の印 ③ A/B の B だけ ${r.ab} ④ 三次元(☿ mercurySunInertial3d)x・y・z の行 ${r.d3 && r.d3.rows} ⑤ ⏮ で宣言の位置 ${r.reset} ⑥ 説明 ⑦ presetSig 不変`);
         // ⑧ はみ出し(2 幅 × ja/en)
         const ov = [];
         for (const vp of [{ width: 390, height: 844, mobile: true }, { width: 1280, height: 800 }]) {
