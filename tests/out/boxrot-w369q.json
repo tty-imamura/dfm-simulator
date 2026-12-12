@@ -3,7 +3,7 @@
  "libVersion": "w369q-boxrot-lib-3",
  "generator": "tests/exp-w369q-boxrot.mjs",
  "target": "beta/index.html",
- "targetSha256": "ce180f8a0f3491f024b54ccaecc4f1a1251e35c68fa5c3ae62a8117b8802aeca",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の 2026-12-06 のお答え(🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す —— 選び直さない)",
  "decl": {
   "bookId": "boxrot",
@@ -165,62 +165,62 @@
  "ok": true,
  "pageErrors": [],
  "timing": {
-  "runAllSec": 26.057
+  "wallSec": 19.392
  },
- "elapsedS": 27.705,
+ "elapsedS": 20.725,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第369便q",
   "target": "beta/index.html",
-  "targetSha256": "ce180f8a0f3491f024b54ccaecc4f1a1251e35c68fa5c3ae62a8117b8802aeca",
-  "generatedAt": "2026-12-11T23:47:19.636Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T09:15:56.944Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7819612,
-    "sha256": "ce180f8a0f3491f024b54ccaecc4f1a1251e35c68fa5c3ae62a8117b8802aeca",
-    "mtime": "2026-12-11T23:37:32.569Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:14:58.175Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w369q-boxrot.mjs",
-    "bytes": 14024,
-    "sha256": "47110201c534685c6062a99415c8547dcdd1bf7e26d3a153d1f9beef067a7002",
-    "mtime": "2026-12-11T23:37:36.767Z"
+    "bytes": 14022,
+    "sha256": "65708075d861bb1f51c00c72a1da4ed5e24c43e354b1bc9ad9a408adc0a9b5f9",
+    "mtime": "2026-12-12T09:14:58.188Z"
    },
    {
     "file": "tests/lib-w369q-boxrot.mjs",
     "bytes": 8825,
     "sha256": "74dd5b8da68ed45f4a94d8b7f0a5aab84ea37b6663092d7d310a8ca7321e88c5",
-    "mtime": "2026-12-11T23:44:17.310Z"
+    "mtime": "2026-12-12T05:59:11.325Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-11T23:07:23.897Z"
+    "mtime": "2026-12-12T05:59:00.682Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-11T23:07:23.897Z"
+    "mtime": "2026-12-12T05:59:00.678Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-11T23:07:23.905Z"
+    "mtime": "2026-12-12T05:59:00.686Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-11T23:07:23.937Z"
+    "mtime": "2026-12-12T05:59:00.710Z"
    }
   ],
-  "codeSha256": "6e4028c72db6210a529d789c6bbd9c8fbfeaf976da356fe83fb579e6f8de55d5",
+  "codeSha256": "0a633fa229c19a444ac212aef0aaa1c8472e0f5bf05456e17856a3277eb634cc",
   "harnessVersion": "w369q-boxrot-2",
   "stage": "boxrot-369q",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・🌀 の宣言と回転を 0 にした写しと kFrame 0 の写しと光子の写しを走らせる",
@@ -291,9 +291,9 @@
    "complete": true,
    "names": 1334,
    "segments": 1165,
-   "closureShare": 0.279
+   "closureShare": 0.2793
   },
-  "scopeSha256": "62676dc9d9206e4a740beb9c0bea919b4145d7aa4a8aa5def4a78d9f8715c413",
+  "scopeSha256": "e69376b01441bcd8f09fedc24147c2629d2858fb612137c1116e00bb6d79dca3",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

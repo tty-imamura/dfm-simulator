@@ -109,7 +109,7 @@ export function runAll(H) {
     coord: { chiMax: RB.chiMax, nCoordMax: RB.nCoordMax, stop: RB.stop, kf0Stop: RK.stop },
     momentum: { B: pm(RB), A: pm(RA) },
     photons: { aims: L.DECL.photonAims, maxShiftOverFlown: phMax, arrivalsA: phLog(PA), arrivalsB: phLog(PB) },
-    timing: { runAllSec: (Date.now() - t0) / 1000 } };
+    timing: { wallSec: (Date.now() - t0) / 1000 } };
 }
 
 /** 生の値から 3 量の比べ・輪の比・読みを導く(器と lib の式だけ —— 標準の形で settleRun が包む部分) */

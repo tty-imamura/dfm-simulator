@@ -3906,7 +3906,7 @@ export const REGEN_STEPS = [
   //   html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・引く本は 🌀 の 1 本(presets ["boxrot"])。他の正本は読まない。1 プロセス。所要は第369便q の枝の実測 28 s
   S('boxrot-369q', 'node tests/exp-w369q-boxrot.mjs', ['tests/out/boxrot-w369q.json'], 30, { secSource: 'w369q-branch', node: true, after: ['obscompare', 'samplestatus'],
     quickVerify: false, quickVerifyWhy: '本と写し 5 本の 1/4 回転(4909 步)を全部走らせて門にする(短い窓を持たない —— 全部で 28 s の桁)',
-    volatilePaths: { 'tests/out/boxrot-w369q.json': META_RUN.concat(['/elapsedS', '/timing/runAllSec']) },
+    volatilePaths: { 'tests/out/boxrot-w369q.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
     note: '第369便q: 回る背景の箱(箱の Ω)と回転を 0 にした写しの 1/4 回転の相対の量(位置・速さ・時計の比)/kFrame 0 の写しの輪の飛び/共動の輪の保ち/走り直しの指紋/'
       + '読み(箱の座標での光子のずれ・運動量とエネルギーの変化・座標変換慣性の追従比)' }),
   // ==== 第369便q の塊(ここまで)====
