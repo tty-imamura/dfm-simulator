@@ -142961,7 +142961,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!t) continue;
       const miss = ['dfmMMPhaseDef', 'behavior.mmPhaseDef369m', 'classicalMedium', 'tests/data-w369m-mmphase-old.json', '2026-12-11', '開いている問い'].filter((w) => t.indexOf(w) < 0);
       if (miss.length) bad.push(`${nm} に無い語: ${miss.join(',')}`);
-      const fb = ['null を予測', '光の速さも', '観測を説明した。', 'を導いた', 'AN1', '裁定 4', '第246報', 'T3_', 'w369m_v2', 'Gemini', 'ChatGPT', 'Grok'].filter((w) => t.indexOf(w) >= 0);
+      const fb = ['null を予測', '光の速さも', '観測を説明した。', 'を導いた', 'Gemini', 'ChatGPT', 'Grok'].filter((w) => t.indexOf(w) >= 0).concat([/\bAN\d/, /裁定\s*\d/, /第\d{2,3}報/, /\bT\d_/, /w\d{3}[a-z]\d?_v\d/].filter((r) => r.test(t)).map((r) => String(r)));   // 第369便(統括の統合): 内側の番号・名は、固定の字でなく、形で見る
       if (fb.length) bad.push(`${nm} の言わない字・private の名: ${fb.join(',')}`);
     }
     if (sec && !(sec.indexOf(DEF) >= 0 && sec.indexOf(ARMS) >= 0)) bad.push('① PHYSICS の節に 2026-12-11 の 2 文が字のまま無い');
