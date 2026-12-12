@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第293便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T18:54:53.634Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T09:49:21.198Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -85,11 +85,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1338,
-   "segments": 1169,
-   "closureShare": 0.2814
+   "names": 1339,
+   "segments": 1170,
+   "closureShare": 0.2818
   },
-  "scopeSha256": "e05bb45365ec32a233a1fc10148086fea75d2870e3bc3a6731534af199225f90",
+  "scopeSha256": "6be5fca52b6814894e70670e8d9d5136d3583e906cf26e9e128ebbc6fd90f4fd",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -586,7 +586,7 @@
     "retired": false,
     "group": "箱宇宙の実験",
     "sampleClass": "principle",
-    "nBodies": 4,
+    "nBodies": 6,
     "v2": {
      "n": 0,
      "convertible": 0,
@@ -9491,7 +9491,7 @@
     "retired": false,
     "group": "光の伝播",
     "sampleClass": "principle",
-    "nBodies": 4,
+    "nBodies": 3,
     "v2": {
      "n": 0,
      "convertible": 0,
@@ -9819,7 +9819,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.14900000000000002,
+    "wallSec": 0.07300000000000001,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -9889,7 +9889,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.065,
+    "wallSec": 0.045,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -9959,7 +9959,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.71,
+    "wallSec": 0.762,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -10031,7 +10031,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.08199999999999999,
+    "wallSec": 0.04,
     "cls": "C",
     "why": "差 0・軸の鍵(tilt)",
     "removable": false,
@@ -10105,7 +10105,7 @@
      "desc": 90,
      "physics": []
     },
-    "wallSec": 1.105,
+    "wallSec": 1.198,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10177,7 +10177,7 @@
      "desc": 80,
      "physics": []
     },
-    "wallSec": 0.17099999999999999,
+    "wallSec": 0.178,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10251,7 +10251,7 @@
      "desc": 89,
      "physics": []
     },
-    "wallSec": 0.176,
+    "wallSec": 0.173,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10323,7 +10323,7 @@
      "desc": 38,
      "physics": []
     },
-    "wallSec": 0.08700000000000001,
+    "wallSec": 0.122,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10397,7 +10397,7 @@
      "desc": 29,
      "physics": []
     },
-    "wallSec": 1.1760000000000002,
+    "wallSec": 0.849,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数・8 量が動いた",
     "removable": false,
@@ -10463,7 +10463,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.11299999999999999
+    "wallSec": 0.10600000000000001
    }
   ]
  },
@@ -10504,7 +10504,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.129
+    "wallSec": 0.15000000000000002
    },
    {
     "id": "earthMoonOnly3d",
@@ -10541,7 +10541,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.062
+    "wallSec": 0.053
    },
    {
     "id": "plutoCharonInertialFit",
@@ -10578,7 +10578,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.152
+    "wallSec": 0.134
    }
   ]
  },
@@ -10710,5 +10710,5 @@
   "rule": "A ∧ 在位 ∧ 較正の在位でない ∧ 主張・説明・本の宣言がコアを読まない ∧ 観測層(T_obs・Q・lSw)の差 0(QA・samplestatus の参照は器の外で文書に書く)"
  },
  "ok": true,
- "elapsedS": 4.87
+ "elapsedS": 4.489
 }
