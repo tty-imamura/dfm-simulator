@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第306便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T00:52:45.298Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:17:33.886Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -32,15 +32,15 @@
    },
    {
     "file": "tests/out/gfamily-w305b.json",
-    "bytes": 110612,
-    "sha256": "4ad14f7cadc9a67dc3f616e527b911af19e1e8b53a53d384b7d4e3b7c2a32c40",
-    "mtime": "2026-12-09T21:09:58.087Z"
+    "bytes": 110609,
+    "sha256": "d9528b332ce5579f405e4393e2bbba25568d67f9f4c72083d3618471f11da7fc",
+    "mtime": "2026-12-12T12:03:34.239Z"
    },
    {
     "file": "tests/out/pairnorm-w305a.json",
-    "bytes": 74070,
-    "sha256": "0e0976178f7067296c01527a03ae4eba4c76466a5d76a1b90f9db4814198336a",
-    "mtime": "2026-12-09T20:21:18.643Z"
+    "bytes": 74071,
+    "sha256": "a656243a9f55dd0a47d7e5d3c58c10322b9997106cbb3f61e8dc0e8356a39891",
+    "mtime": "2026-12-12T11:22:47.439Z"
    },
    {
     "file": "paper/data/obs-time-standard-20261016.csv",
@@ -254,11 +254,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1405,
-   "segments": 1236,
-   "closureShare": 0.2918
+   "names": 1406,
+   "segments": 1237,
+   "closureShare": 0.2922
   },
-  "scopeSha256": "cae0f58e988ebbffa253906e4f40e18f435aa47527e91647b014c11e6610dbfe",
+  "scopeSha256": "8cd59fa8e6b46335b4824f849a0d1549242d6a0045f9b516829875ca0b61a1f8",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -281,7 +281,7 @@
    },
    {
     "file": "tests/out/gfamily-w305b.json",
-    "stableSha256": "6731a1aa8b2961e3e03f421c9cdb83fd2fbea910be19c196c482e2795cb6d4d3",
+    "stableSha256": "f27ff0b9e031c26b59eb1b68bbec1dab0e60ed703b21fba4f672d8c037622a99",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -293,7 +293,7 @@
    },
    {
     "file": "tests/out/pairnorm-w305a.json",
-    "stableSha256": "edb384a3d20c5a4a5d0e2f3415464f5b39ad3b32f4477e5ff50a237cd004621b",
+    "stableSha256": "f9e33cc5e6db904af98ef3835093782769faa2694a4ec2bc13796f2c5204f932",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -5206,9 +5206,9 @@
  "moon": {
   "transcribed": {
    "file": "tests/out/pairnorm-w305a.json",
-   "sha256": "0e0976178f7067296c01527a03ae4eba4c76466a5d76a1b90f9db4814198336a",
+   "sha256": "a656243a9f55dd0a47d7e5d3c58c10322b9997106cbb3f61e8dc0e8356a39891",
    "harnessVersion": "w305a-pairnorm-1",
-   "generatedAt": "2026-12-09T20:21:18.631Z",
+   "generatedAt": "2026-12-12T11:22:47.434Z",
    "wave": "第305便a",
    "base": "bdb7ae5",
    "declFile": "tests/data-w305a-decl304.json",
@@ -5379,7 +5379,7 @@
    "nodeOffY": 0.00000906843694536974,
    "eOff": -3.8744234077958684e-8,
    "offSidB1D": -0.000025257130523925753,
-   "wallSec": 134.724,
+   "wallSec": 188.786,
    "note": "刻み h だけ(h/2 は省く —— 転記の行の h と h/2 の差 |sidOff| の桁は 1e-7 日)。差 = n = 2・対 − 引きずり OFF(同じ刻み・同じ初期状態)"
   }
  },
@@ -5831,22 +5831,22 @@
  "ok": true,
  "timing": {
   "Z": {
-   "wallSec": 3.032
+   "wallSec": 2.333
   },
   "P": {
-   "wallSec": 395.03
+   "wallSec": 427.092
   },
   "R": {
-   "wallSec": 382.533
+   "wallSec": 466.462
   },
   "G": {
-   "wallSec": 0.001
+   "wallSec": 0.002
   },
   "E": {
-   "wallSec": 134.726
+   "wallSec": 188.789
   },
   "T": {
-   "wallSec": 0.051
+   "wallSec": 0.043
   }
  },
  "stats": {
@@ -5854,5 +5854,5 @@
   "memoHits": 70,
   "emRuns": 2
  },
- "elapsedS": 916.86
+ "elapsedS": 1086.192
 }
