@@ -5069,6 +5069,8 @@ const ACCEPT_REASONS = {
   "validatePreset/universeBox#2": (a0)=>"universeBox."+a0+" が数値ではありません",
   "validatePreset/universeBox#3": (a0)=>"universeBox."+a0+" を値域に修正",
   "validatePreset/universeBox.friction": "universeBox.friction が不正のため dfm に修正",
+  "validatePreset/universeBox.inertia": "universeBox.inertia は \"coordinate\"(座標変換慣性)だけ —— 外しました",   // 第369便q
+  "validatePreset/universeBox.inertia#2": "universeBox.inertia と physics.spaceMesh は同時に宣言できません(座標変換慣性の入口は universeBox.inertia の 1 つ)",   // 第369便q
   "validatePreset/photonEmit": "photonEmit は配列が必要です",
   "validatePreset/photonEmit#2": "photonEmit を32件に切り詰め",
   "validatePreset/photonEmit#3": "photonEmit の要素はオブジェクトが必要です",
@@ -5266,7 +5268,7 @@ ja: {
   T11:"散逸チャネルを全て切り、可逆積分器(leapfrog)で解いた宇宙だけが、速度・スピンの反転で過去へ巻き戻る — 時間の矢は法則ではなく散逸から生まれる。ただしカオスが数値誤差を指数増幅するため、巻き戻りには有限の地平がある",
   // 第35便(台帳4-61): 自由な箱 — 膨張の動力学化(BOX_UNIVERSE §4.2/§10.1 の裁定)
   T12:"壁を固定も規定もしない自由な箱では、膨張則は「与えるもの」ではなく「解かれるもの」になる — 自己重力(E4)だけなら減速して収縮に転じ、壁が熱ければスピン斥力=圧力(E5′)が押し広げる。膨張の原因が系の外(レール)から内(慣性と圧力)へ移る。フリードマン方程式のDFM類似の機構デモであり、FLRW宇宙論の再現主張ではない",
-  T10:"箱宇宙(一定範囲の外を単純化する近似)の並進・回転は内部から検知できないとみなす — 検知できるなら、より大きな箱宇宙が要る。拡大縮小だけは検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁は一次変形を利得g(r)(中心1/2)でしか運べず、完全な箱には連続背景UniverseBoxが必要",
+  T10:"箱宇宙(一定範囲の外を単純化する近似)の並進・回転は内部から検知できないとみなす — 検知できるなら、より大きな箱宇宙が要る。拡大縮小だけは検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁が内部へ運ぶ一次変形は約半分(利得g(r)・中心1/2 —— 質点の壁の性質)。回転は、慣性を箱(連続背景UniverseBox)に対する相対的な移動として計算すると(座標変換慣性)、箱の座標で見る限り、内部の相対の位置・相対の速さ・時計の比に出ない(🌀)",
 },
 en: {
   A1:"Space has no substance; it is defined only by the relative configuration of masses (no absolute space)",
@@ -5308,7 +5310,7 @@ en: {
   T11:"Only a universe with every dissipative channel switched off and solved with a reversible integrator (leapfrog) rewinds into its past when velocity and spin are reversed — the arrow of time comes from dissipation, not from the laws. Chaos amplifies round-off exponentially, so the rewind has a finite horizon",
   // 35th delivery (ledger 4-61): the free box — dynamics of expansion
   T12:"When the wall is neither pinned nor prescribed, the expansion law stops being something you give and becomes something you solve for — self-gravity alone (E4) decelerates the expansion and turns it into collapse, while hot walls push it open through spin repulsion = pressure (E5′). The cause of expansion moves from outside the system (a rail) to inside it (inertia and pressure). A mechanism demo of the DFM analogue of the Friedmann equation, not a reproduction of FLRW cosmology",
-  T10:"The box universe (an approximation lumping everything beyond a chosen scale) is deemed internally undetectable in translation and rotation — detecting them would require a larger box. Only expansion/contraction is detectable, stretching light wavelengths (redshift). A point-mass ring wall carries first-order deformations only with gain g(r) (1/2 at the center); a full box needs the continuous UniverseBox background",
+  T10:"The box universe (an approximation lumping everything beyond a chosen scale) is deemed internally undetectable in translation and rotation — detecting them would require a larger box. Only expansion/contraction is detectable, stretching light wavelengths (redshift). A point-mass ring wall carries only about half of a first-order deformation inward (gain g(r), 1/2 at the center — a property of the point-mass wall). With inertia computed as motion relative to the box (the continuous UniverseBox) — coordinate inertia — rotation does not appear, in box coordinates, in the interior relative positions, relative speeds or clock ratios (🌀)",
 },
 };
 function lawText(key){ return (LANG==="en" && LAWS.en[key]) || LAWS.ja[key]; }
@@ -7344,6 +7346,9 @@ const SPACE_MESH_SAMPLER_VERSION = "w291d-sampler-1";
 //                   反作用は `inertiaReaction:"pair"`(既定 —— 頂点対へ等量逆向き。粒子系の P/L は厳密に閉じる)
 //                   か `"reservoir"`(無限慣性リザーバの帳簿へ)。
 const SPACE_MESH_INERTIA = ["material","action","coordinate"];
+// 第369便q: 連続背景の箱の鍵 universeBox.inertia:"coordinate" で入る座標変換慣性の設定(physics.spaceMesh の受理器が
+//   {mode:"vertex", inertia:"coordinate"} を正規化した形と同じ —— inertiaGain・inertiaSupport・inertiaVertices・inertiaReaction・inertiaRemoval は既定)
+const UB_COORD_CFG = Object.freeze({mode:"vertex", gravity:false, inertia:"coordinate"});
 const SPACE_MESH_INERTIA_REACTION = ["pair","reservoir"];
 // 第258便a(第50報・3 審査 v16 Q1c): **非局所性の門は「加速度の突然カット」ではなく「場の支持関数」で**。
 // 〔第257便a ⑤3〕の否定結果(T2 は 1 つの大域相似写像であって局所メッシュではない ——
@@ -13857,11 +13862,11 @@ const BUILTIN_PRESETS = [
   sampleClass:"principle",
   descStruct:{
     summary:"「もしも宇宙に天体が 1 つだけだったら」の思考実験の入口。質点リングの壁(M=1440)の中に、質量を持つ天体が 1 つ(m=200)と、源にならない見張りの粒(試験粒子 10 個 —— うち 2 つは時計)を置き、全部を同じ速度 6 で並進させる(箱の中の天体の数を 1 と数え、壁の質点は数えない)。",
-    observe:"壁と天体が決定力の源で(D0=0)、見張りの粒は源にならない —— 粒は場を変えず、天体と同じ速度で天体のまわりに止まっている。箱の中から読める量は、天体と粒の相対の位置・相対の速さ・時計の比 τ/t で、検査は、全体を並進させた走行とさせない走行で、600 步の後のこの 3 つの差が門(1e-3)の内であることを見る(実測の差は状態の単精度の丸めの桁)—— この 3 つの量では、天体と箱の並進は内部から検知できない(A5・T10)。天体と同じに動く下の時計は遅れず(τ/t≈1)、天体に対して固有運動(4.5)を持つ上の時計だけが遅れる(τ/t≈0.989 —— E7R)。天体の位置の決定力は壁の分だけで、天体自身の決定力は天体に効かない(今の模型では自己の項は 0)。回転と膨張は、引きずられるフレームを通して読む量で、この本では動かさない(🌀・📈 で見る —— 天体が無い箱の中心の利得は約 1/2)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。運動量 P はモニタで見る(A13)。",
+    observe:"壁と天体が決定力の源で(D0=0)、見張りの粒は源にならない —— 粒は場を変えず、天体と同じ速度で天体のまわりに止まっている。箱の中から読める量は、天体と粒の相対の位置・相対の速さ・時計の比 τ/t で、検査は、全体を並進させた走行とさせない走行で、600 步の後のこの 3 つの差が門(1e-3)の内であることを見る(実測の差は状態の単精度の丸めの桁)—— この 3 つの量では、天体と箱の並進は内部から検知できない(A5・T10)。天体と同じに動く下の時計は遅れず(τ/t≈1)、天体に対して固有運動(4.5)を持つ上の時計だけが遅れる(τ/t≈0.989 —— E7R)。天体の位置の決定力は壁の分だけで、天体自身の決定力は天体に効かない(今の模型では自己の項は 0)。背景宇宙(箱)の回転は 🌀 で見る(座標変換慣性 —— 箱の座標で見る限り、内部の相対の位置・相対の速さ・時計の比に出ない)。膨張は 📈・🫧 で見る(相対の距離が変わるので検知できる)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。運動量 P はモニタで見る(A13)。",
     control:"⏮で初期位置に戻る。"},
   en:{name:"Box Universe — A Box with a Single Body", descStruct:{
     summary:"The entry to the thought experiment \"what if the universe held only one body\". Inside a point-mass ring wall (M=1440) sit one massive body (m=200) and watcher particles that are not sources (10 test particles, two of them clocks); everything translates at the same velocity 6 (the body count is the number of bodies inside the box; the wall's point masses are not counted). ",
-    observe:"The wall and the body are the sources of determinacy (D0=0) and the watchers are not, so they leave the field unchanged and rest around the body, moving with it. What can be read from inside the box is the relative position and relative speed of the body and the watchers and the clock ratio τ/t; the check compares a run with the whole system translating and one without, and requires these three to differ by less than the gate (1e-3) after 600 steps (the measured difference is at the single-precision rounding of the state) — by these three quantities the translation of the body and the box is undetectable from inside (A5, T10). The lower clock moving with the body does not run slow (τ/t≈1); only the upper clock with a proper motion (4.5) relative to the body runs slow (τ/t≈0.989, E7R). The determinacy at the body's position is the wall's share only; the body's own determinacy does not act on the body (in the present model the self term is 0). Rotation and expansion are read through the dragged frame and are not driven in this sample (see 🌀 and 📈; in a box with no body the centre's response ratio is about 1/2). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Momentum P is shown on the monitor (A13). ",
+    observe:"The wall and the body are the sources of determinacy (D0=0) and the watchers are not, so they leave the field unchanged and rest around the body, moving with it. What can be read from inside the box is the relative position and relative speed of the body and the watchers and the clock ratio τ/t; the check compares a run with the whole system translating and one without, and requires these three to differ by less than the gate (1e-3) after 600 steps (the measured difference is at the single-precision rounding of the state) — by these three quantities the translation of the body and the box is undetectable from inside (A5, T10). The lower clock moving with the body does not run slow (τ/t≈1); only the upper clock with a proper motion (4.5) relative to the body runs slow (τ/t≈0.989, E7R). The determinacy at the body's position is the wall's share only; the body's own determinacy does not act on the body (in the present model the self term is 0). Rotation of the background box is shown in 🌀 (coordinate inertia — in box coordinates it does not appear in the interior relative positions, relative speeds or clock ratios); expansion is shown in 📈 and 🫧 (relative distances change, so it is detectable). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Momentum P is shown on the monitor (A13). ",
     control:"Press ⏮ to reset."}},
   activeParams:["kFrame","cLight"],
   camera:{scale:420}, world:{boundary:"none",size:0},
@@ -13907,33 +13912,39 @@ const BUILTIN_PRESETS = [
   ],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,monitor:true} },
 
-{ id:"boxrot", catalog:"extended", name:"箱宇宙 — 回る箱と空間の支え", emoji:"🌀", group:"箱宇宙の実験",
-  scaleTier:"cosmic",   // 第74便: 5段階スケール(UI分類・表示換算専用 — 物理不変)
-  sampleClass:"principle",   // 第67便 67B(P3 サンプル分類 — 一次案・原仮定者裁定で更新可)
-  familyId:"boxinertia", familyRole:"variant",   // 第82便: ファミリー表示(表示専用)
+// 第369便q: 🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直した(id と絵文字はそのまま・claims は置かない)。背景宇宙を連続背景 UniverseBox の箱に見立てて Ω=0.05 で回し、
+//   慣性を箱に対する相対的な移動として計算する(universeBox.inertia:"coordinate" —— 箱を源にする道だけ・重みは pull・G=0)。
+//   経過: 座標変換慣性の宣言は、前は physics.spaceMesh の中に在った(physics.spaceMesh とそのサンプルは 2026-10-12 に廃止)。箱の座標変換慣性は
+//   空間メッシュの力の法則(_spaceMeshForce・頂点対の道)を通らない。門は behavior.boxrot369q(器 tests/exp-w369q-boxrot.mjs・正本 tests/out/boxrot-w369q.json)。
+//   前の作り(質点リングの壁 96 個・レール Ω=0.15・share・内側の輪は Ω/2 —— 中心の利得は約 1/2)は公開の文書の記録へ。
+//   根の文: 「空間メッシュに対する相対的な移動が慣性である。つまり、空間メッシュの回転と一致して公転している粒子は、遠心力が消える」(2026-09-12)・
+//   「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。相対距離が変わる拡縮以外は検知出来ない」(2026-10-01)。
+//   見張りの粒は試験粒子の印を持たない(箱の宇宙では試験粒子の契約が入らない —— 質量 0.05 の源として走る・質量の和 1.3 は天体 200 の 0.65%)。
+{ id:"boxrot", catalog:"extended", name:"箱宇宙 — 回る背景の箱(座標変換)", emoji:"🌀", group:"箱宇宙の実験",
+  scaleTier:"cosmic",
+  sampleClass:"principle",
+  familyId:"boxinertia", familyRole:"variant",
   descStruct:{
-    summary:"壁(質点リング・レール駆動)が角速度Ω=0.15で回る。",
-    observe:"既存設計は「内部は剛体回転u=Ωrになる」と期待したが、実測すると内部フレームの利得は中心近傍で約1/2 — 速度加重平均(A5)は回転という一次の空間変形を半分しか内部へ運ばない(T10・V23a)。内側の3リングにはΩ/2で共回転する初期速度を与えてあり、重力ゼロ(G=0)なのに引きずりの輸送(E6′)だけで円軌道が保たれる — 空間が軌道を支える(ニュートンのバケツの解)。完全な箱宇宙(連続背景🫧)では回転は内部から検知できない — 質点壁は利得1/2しか作れず「完全な箱」になれないことを実測するのが本サンプル(T10)。",
-    control:"kFrame=0にすると支えが消えて粒子は直線に飛ぶ(おすすめA/B)。"},
-  en:{name:"Box Universe — Rotating Box, Space as Support", descStruct:{
-    summary:"The wall (a rail-driven point-mass ring) rotates at Ω=0.15. ",
-    observe:"The old design expected rigid rotation u=Ωr inside; measurement shows the interior frame response ratio is about 1/2 near the center — the velocity-weighted mean (A5) carries only half of a first-order deformation like rotation (T10, V23a). The three inner rings start co-rotating at Ω/2, and with zero gravity (G=0) their circular orbits are sustained by drag transport (E6′) alone — space supports the orbit (the answer to Newton's bucket). In a complete box universe (the continuous background 🫧) rotation is undetectable from inside — measuring how a point-mass wall, limited to a response ratio of 1/2, fails to be such a 'complete box' is the point of this sample (T10). ",
-    control:"Set kFrame to 0 and the support vanishes: particles fly off in straight lines (suggested A/B)."}},
-  activeParams:["kFrame","q"],
+    summary:"背景宇宙を箱(連続背景 UniverseBox)に見立てて角速度 Ω=0.05 で回す。箱の中に天体が 1 つ(m=200)と、軽い見張りの粒(質量 0.05 —— 箱と共に回る輪 3 つと、箱に対して固有運動を持つ時計 2 つ)。",
+    observe:"慣性を、箱(連続背景)に対する相対的な移動として計算する(座標変換慣性 universeBox.inertia:\"coordinate\" —— この本は、その定義どおりに計算した時の姿)。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換)。画面は回らない座標なので、全体が一緒に回って見える。",
+    control:"kFrame=0 にすると座標変換慣性が切れて、粒は直線に飛ぶ(おすすめA/B)。"},
+  en:{name:"Box Universe — Rotating Background Box (Coordinate Transformation)", descStruct:{
+    summary:"The background universe, taken as a box (the continuous-background UniverseBox), rotates at Ω=0.05. Inside sit one body (m=200) and light watcher particles (mass 0.05 — three rings co-rotating with the box and two clocks with proper motion relative to it). ",
+    observe:"Inertia is computed as motion relative to the box (the continuous background) — coordinate inertia, universeBox.inertia:\"coordinate\"; this sample shows what that definition gives when computed as stated. In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation). The view uses non-rotating coordinates, so everything is seen turning together. ",
+    control:"Set kFrame to 0 and the coordinate inertia switches off: the particles fly off in straight lines (suggested A/B)."}},
+  activeParams:["kFrame"],
   camera:{scale:300}, world:{boundary:"none",size:0},
-  timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
+  timeRef:{basis:"observe", tObs:31.4, note:"観察の基準 1/4 回転 —— 4909 步×刻み 0.0064"},
+  universeBox:{mode:"exp", H0:0, D:80, dPower:0, L:260, cx:0, cy:0, vx:0, vy:0, omega:0.05, amp:0, freq:0, phase:0, inertia:"coordinate"},
   physics:{G:0, D0:0, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0,
-    cLight:30/* 第97便: c₀のみ一律規約の30(力学は従来値 — 相似変換は光速依存サンプルのみ) */, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, frameWeight:"share"},
+    cLight:30, contactK:1000, contactCap:200, bM:25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, stepDt:0.0064, frameWeight:"pull"},
   bodies:[
-    {type:"ring", n:96, cx:0, cy:0, rIn:260, rOut:260, mMin:20, mMax:20, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.15, vNoise:0, direction:1, pinned:true},
-    {type:"ring", n:8, cx:0, cy:0, rIn:70, rOut:70, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.075, vNoise:0, direction:1, pinned:false},
-    {type:"ring", n:8, cx:0, cy:0, rIn:130, rOut:130, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.075, vNoise:0, direction:1, pinned:false},
-    {type:"ring", n:8, cx:0, cy:0, rIn:190, rOut:190, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0,
-     vMode:"omega", aroundMass:0, omega:0.075, vNoise:0, direction:1, pinned:false}
-    // 第32便: 「箱の影響を受けない粒子(絶対静止)」を廃止 — 静止粒子(x:230)を削除
+    {type:"single", m:200, x:0, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"ring", n:8, cx:0, cy:0, rIn:70, rOut:70, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false},
+    {type:"ring", n:8, cx:0, cy:0, rIn:130, rOut:130, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false},
+    {type:"ring", n:8, cx:0, cy:0, rIn:190, rOut:190, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false},
+    {type:"single", m:0.05, x:52, y:52, vx:-2.0, vy:2.6, spin:0, pinned:false},
+    {type:"single", m:0.05, x:-65, y:26, vx:-1.3, vy:-2.85, spin:0, pinned:false}
   ],
   overlays:{rotationCurve:true,tempHistogram:false,field:false,trail:true} },
 
@@ -13943,10 +13954,10 @@ const BUILTIN_PRESETS = [
   familyId:"boxexpand", familyRole:"primary",   // 第82便: ファミリー表示(表示専用)
   descStruct:{
     summary:"宇宙の「壁」を外から強制的に膨らませる展示サンプル。壁の点の輪をa(t)=e^{Ht}(H=0.005)という決まった式どおりに広げ続け(railH)、内側の粒子がどこまでついてくるかを見る。",
-    observe:"内部の自由粒子に壁の半分のHubble流(v=½Hr)を与えると、√aに比例した膨張を続ける — 速度加重平均(A5)が内部へ運ぶ膨張は壁の約半分(利得g(0)=1/2、T10・V24a)。箱宇宙の拡大縮小は内部から検知できる(移動回転と違い、距離・波長を変える —— この本は G_0=0 なので物理対応ロックで X_k=0 となり時計率は変えない — T10)。壁と同率の完全共動u=Hrは質点リングでは作れず、連続背景UniverseBox(🫧)が必要になる — この「足りなさ」の実測こそが本サンプルの主目的。"},
+    observe:"内部の自由粒子に壁の半分のHubble流(v=½Hr)を与えると、√aに比例した膨張を続ける — 速度加重平均(A5)が内部へ運ぶ膨張は壁の約半分(質点の壁の性質 —— 利得g(0)=1/2・V24a)。箱宇宙の拡大縮小は内部から検知できる(移動回転と違い、距離・波長を変える —— この本は G_0=0 なので物理対応ロックで X_k=0 となり時計率は変えない — T10)。壁と同率の完全共動u=Hrは質点リングでは作れず、連続背景UniverseBox(🫧)が必要になる — この「足りなさ」の実測こそが本サンプルの主目的。"},
   en:{name:"Box Universe — Expanding Box (Point-Mass Ring)", descStruct:{
     summary:"An exhibit sample where the universe's 'wall' is forced to expand from outside, following the fixed formula a(t)=e^{Ht} (H=0.005, railH), and we watch how far the interior particles manage to keep up. ",
-    observe:"Give the interior free particles half the wall's Hubble flow (v=½Hr) and they keep expanding in proportion to √a — the velocity-weighted mean (A5) carries only about half of the wall's expansion inward (response ratio g(0)=1/2; T10, V24a). Unlike translation and rotation, expansion and contraction of a box universe *are* detectable from inside — they change distances and wavelengths (T10; this sample has G_0=0, so the lock gives X_k=0 and clock rates are unchanged). A point-mass ring cannot produce full comotion u=Hr; that requires the continuous UniverseBox background (🫧). Measuring this very shortfall is the point of this sample."}},
+    observe:"Give the interior free particles half the wall's Hubble flow (v=½Hr) and they keep expanding in proportion to √a — the velocity-weighted mean (A5) carries only about half of the wall's expansion inward (a property of the point-mass wall — response ratio g(0)=1/2; V24a). Unlike translation and rotation, expansion and contraction of a box universe *are* detectable from inside — they change distances and wavelengths (T10; this sample has G_0=0, so the lock gives X_k=0 and clock rates are unchanged). A point-mass ring cannot produce full comotion u=Hr; that requires the continuous UniverseBox background (🫧). Measuring this very shortfall is the point of this sample."}},
   activeParams:["kFrame"],
   camera:{scale:420}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
@@ -13966,11 +13977,11 @@ const BUILTIN_PRESETS = [
   sampleClass:"principle",   // 第67便 67B(P3 サンプル分類 — 一次案・原仮定者裁定で更新可)
   familyId:"boxexpand", familyRole:"variant",   // 第82便: ファミリー表示(表示専用)
   descStruct:{
-    summary:"宇宙の背景そのものを「動く土台」に格上げしたサンプル(連続背景UniverseBox)。ただの一定値だった背景D₀に位置・速度・大きさa(t)を持たせることで、内側の粒子が膨張にぴったり追随する完全なHubble流u_B=H·rが作れる(壁を点の輪で作る前の版では追随が半分しかできなかった — その隙間を埋める連続版。破線円=名目半径L·a)。",
+    summary:"宇宙の背景そのものを「動く土台」に格上げしたサンプル(連続背景UniverseBox)。ただの一定値だった背景D₀に位置・速度・大きさa(t)を持たせることで、内側の粒子が膨張にぴったり追随する完全なHubble流u_B=H·rが作れる(連続背景の箱 —— 回す形は 🌀。破線円=名目半径L·a)。",
     observe:"自由粒子は共動座標χ=r/aを保って運ばれ(V24b)、粒子間距離はaに正比例して伸びる。膨張は決定力を希釈する(W_B=D/a)。この本は G_0=0 なので物理対応ロックで X_k = G_0/c_0² = 0 —— 時計の重力の項 ψ = X_k·W は 0 で、中央の固定時計は膨張しても速さが変わらない(τ/t = 1 —— 箱宇宙の群のほかの G_0 = 0 の本と同じ・表面の時計も同じ値)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。膨張の反作用はリザーバに帳簿(モニタ・A13)。",
     control:"kFrame=0で共動が消える(おすすめA/B)。"},
   en:{name:"Box Universe — Full Comotion", descStruct:{
-    summary:"A sample where the universe's background itself becomes a moving foundation (the continuous UniverseBox). Giving the once-constant background D₀ a position, velocity and size a(t) lets interior particles keep up fully with the expansion — a complete Hubble flow u_B=H·r (closing the gap left by the earlier point-ring wall, which could only carry half the motion inward; dashed circle = nominal radius L·a). ",
+    summary:"A sample where the universe's background itself becomes a moving foundation (the continuous UniverseBox). Giving the once-constant background D₀ a position, velocity and size a(t) lets interior particles keep up fully with the expansion — a complete Hubble flow u_B=H·r (the continuous background box — the rotating form is 🌀; dashed circle = nominal radius L·a). ",
     observe:"Free particles are carried preserving comoving coordinates χ=r/a (V24b), and mutual distances grow in proportion to a. Expansion dilutes determinacy (W_B=D/a). This sample has G_0=0, so under the physical-correspondence lock X_k = G_0/c_0² = 0 — the gravity term of the clock ψ = X_k·W is 0 and the central pinned clock keeps its rate as the universe expands (τ/t = 1, like the other G_0 = 0 samples of the Box Universe group; the surface clock reads the same). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Reactions are ledgered to the reservoir (monitor, A13). ",
     control:"Set kFrame to 0 and comotion vanishes (suggested A/B)."}},
   activeParams:["kFrame","G"],
@@ -30010,6 +30021,14 @@ function validatePreset(obj, opts){
       const FRICS=["dfm","flrw"];
       o.friction=(FRICS.indexOf(B.friction)>=0)? B.friction : "dfm";
       if(B.friction!==undefined && FRICS.indexOf(B.friction)<0) warnings.push(reasonText("validatePreset/universeBox.friction"));
+      // 第369便q: inertia —— "coordinate"(座標変換慣性 —— 箱に対する相対的な移動を慣性として計算する)だけを受ける。ほかの値は外して警告。
+      //   physics.spaceMesh(廃止の鍵)と同時の宣言は受けない(座標変換慣性の入口は 1 つ)
+      if(B.inertia!==undefined){
+        if(B.inertia==="coordinate"){
+          if(p.physics && typeof p.physics==="object" && p.physics[SPACE_MESH_KEY]!==undefined && p.physics[SPACE_MESH_KEY]!==null) bad(reasonText("validatePreset/universeBox.inertia#2"));
+          else o.inertia="coordinate";
+        } else warnings.push(reasonText("validatePreset/universeBox.inertia"));
+      }
       if(!numBad) p.universeBox=o;
     }
   }
@@ -32137,7 +32156,8 @@ function makeSim(){
       L:BU.L||260, cx:BU.cx||0, cy:BU.cy||0, vx:BU.vx||0, vy:BU.vy||0, omega:BU.omega||0,
       H0:BU.H0||0, amp:BU.amp||0, freq:BU.freq||0, phase:BU.phase||0,
       coef:BU.coef||0, expo:(BU.expo===undefined?1:BU.expo),   // 第32便: pow モード
-      friction:(BU.friction==="flrw"? "flrw":"dfm")} : null;    // 第33便: FLRW 摩擦比較モード
+      friction:(BU.friction==="flrw"? "flrw":"dfm"),    // 第33便: FLRW 摩擦比較モード
+      ...(BU.inertia==="coordinate"? {inertia:"coordinate"} : {})} : null;    // 第369便q: 箱の座標変換慣性(宣言した本だけ鍵を持つ —— ほかの本の箱は同じ形)
     S.boxA=null;
     // 第32便: 赤方偏移の基準 a_ref=a(0)(phase≠0 の sin/pow は a(0)≠1 — z(0)=0 を保証)と履歴バッファ
     S.boxARef = S.box? boxScaleAt(S.box,0).a : 1;
@@ -32458,7 +32478,9 @@ function makeSim(){
     // 第255便a: 力へ当てるのは gravity/inertia のときだけ(weave・reservoir は別パス)
     // 第257便a: inertia:"coordinate" は **別パス**(_meshCoordForce)なので _spaceMeshForce の
     // 慣性チャネルからは外す(gravity:true を併せて宣言していれば重力チャネルだけ従来どおり走る)
-    S.hasCoordInertia=!!(__sm && __sm.inertia==="coordinate");
+    // 第369便q: 座標変換慣性は、連続背景の箱の鍵 universeBox.inertia:"coordinate" からも入る(設定は UB_COORD_CFG —— 既定だけ・箱を源にする道だけ)。
+    //   physics.spaceMesh(廃止の鍵)の宣言が在れば、今までどおりそちらを読む(受理器が両方の同時の宣言を受けない)
+    S.hasCoordInertia=!!(__sm && __sm.inertia==="coordinate") || !!(!__sm && S.box && S.box.inertia==="coordinate");
     S.hasSpaceMesh=!!(__sm && (__sm.gravity===true || (__sm.inertia && __sm.inertia!=="coordinate")));
     S.hasPairWeave=!!(__sm && (__sm.weave==="pair" || __sm.weave==="pairFull"
       || __sm.weave==="pairPN" || __sm.weave==="pairPNFull"));
@@ -32467,7 +32489,7 @@ function makeSim(){
     S.meshRotorStop=null; S._pw=null; S._mc=null; S.meshCoordStop=null;
     // 第259便a: 除去の段階(`inertiaRemoval`)—— "post"(既定・第258便a と同じ `S._core` の後)/
     // "inStep"(**当てた段階** —— `dragHookKick` の中で速度から先に引き、_core の += で相殺する)
-    S._mcInStep=(S.hasCoordInertia && __sm && __sm.inertiaRemoval==="inStep")?1:0;
+    S._mcInStep=(S.hasCoordInertia && __sm && __sm.inertiaRemoval==="inStep")?1:0;   // 第369便q: 箱の鍵では既定("post")
     S._mcPre=null; S._mcTgt=null; S.meshCoordRemoval=S.hasCoordInertia? (S._mcInStep? "inStep" : "post") : null;
     // 第259便a → **第262便a(第54報「geoPN を 3 にした時に、初めからで 2 になるので、修正する」)**:
     // geoPN=3(トイの測地線モード)の**実行時の門**(検証器を通っていない経路〔スライダー・A/B パッチ・
@@ -33800,7 +33822,7 @@ function makeSim(){
   // 決まる(〔第257便a〕の符号表)。**メッシュで見た目を静止させることを物理的解決に数えない。**
   // **支持関数を入れたから局所メッシュが「正しい」のでもない** —— 止まったかは |a_I|/|g_N|(r) の実測で決まる。
   S._meshCoordForce = function(dt){
-    const cf=S.params[SPACE_MESH_KEY];
+    const cf0=S.params[SPACE_MESH_KEY], cf=(!cf0 && S.box && S.box.inertia==="coordinate")? UB_COORD_CFG : cf0;   // 第369便q: 箱の鍵では既定の設定
     if(!cf || cf.inertia!=="coordinate") return;
     const p=S.params, n=S.n;
     if(!(n>=1)){ S.meshCoordStop="n"; return; }
@@ -33864,6 +33886,7 @@ function makeSim(){
       Cx=B0.cx; Cy=B0.cy; Ux=B0.vx; Uy=B0.vy;
       Bm=[bH,-B0.omega,B0.omega,bH];
     } else {
+      if(cf===UB_COORD_CFG){ S.meshCoordStop="boxOnly"; return; }   // 第369便q: 箱の鍵は箱を源にする道だけ(頂点対の道に入らない)
       const A=spaceMeshAnchorOf(S);
       if(!A){ S.meshCoordStop=S._smAncErr||"capture"; return; }
       const M=dfmSpaceMeshState(A,S,(cf.D0!==undefined)? {D0:cf.D0} : undefined);
@@ -44705,6 +44728,8 @@ const CK_SC=["t","resPx","resPy","resL","radE","radL","wallEin","wallEout","wall
   "gLocN","gLocWork","gLocPx","gLocPy","gLocPz","gLocPsiMax","gLocDGMax",
   "j2N","j2A2Max","j2R2Max","j2FigLx","j2FigLy","j2FigLz",   // 第305便c(R201): 三次元の J₂ の帳簿(宣言した本だけ鍵がある —— 無い本は undefined で素通り)
   "inertialDragE0","inertialDragSemicMiss",
+  "meshCoordPx","meshCoordPy","meshCoordL","meshCoordE","meshCoordEmesh","meshCoordChi","meshCoordN","meshCoordStop","meshCoordDvI","meshCoordDvE6",
+  "meshCoordSrc","meshCoordRemoval","meshCoordSink","meshCoordOut","meshCoordGive","meshCoordSinkL","meshCoordSinkGive","meshCoordSinkN",   // 第369便q: 座標変換慣性(_meshCoordForce)の累計の帳簿(Px・Py・L・E・Emesh・SinkL・SinkGive・SinkN —— += で步をまたいで積む)と直近の步の読み口(数・文字列・null —— 步ごとに書き直す)。前は退役の本だけが通る道で、写しの外だった
   "resPz","resLx","resLy","g3ConPx","g3ConPy","g3ConPz","g3ConLx","g3ConLy","g3ConLz","g3WorkE","g3WorkKE","g3SpinE","g3WorkN","g3AxisTurnN"];   // 第322便a(R270): geoPN=2 の三次元のリザーバの残りの成分・拘束の口座・仕事の口座・軸が回った回数(三次元の本だけ鍵がある —— 二次元の本は undefined で素通り)   // 第302便d: semic の帳簿の起点 E₀(最初の步の核の前)と写しの無い步の数(semic の本だけ —— 他の本は undefined で素通り)   // 第302便b(R187): 局所重力 G_loc の帳簿(宣言した本だけ鍵がある —— 無い本は undefined で素通り)   // 第301便f: 近点サブステップの近点半径(auto は走行中の最小値 —— 次の步が読む)と計数   // 第293便e: 合成則 solve の帳簿(宣言の無い本では undefined —— 復元で素通り)   // 第292便d: 明示潮汐の帳簿(宣言の無い本では undefined —— 復元で素通り)   // 第290便c: 慣性引きずりの指紋と帳簿(宣言の無い本では undefined —— 復元で素通り)
 // 第299便a(統括の検証項目 R169・AN277 ⑥): 慣性決定力の**直近の步の値・累計・核の標本**(CK_SC・CK_ARRS の外 —— 宣言した本だけ鍵・配列がある)。
 // チェックポイントと A/B・アプリ内実測の複製(cloneSimState)が**同じ 1 組の写し**で運ぶ(旧: 三次元の帳簿 dL3・軸引きずりの帳簿・累計と
@@ -44811,7 +44836,8 @@ const SIM_STEP_SCRATCH=Object.freeze(["dQi","arep","arepD","ax","ay","az3","sumW
   "_rdMaintBgOld",   // 第320便a(AN475・R262): 読み (b) の本の直近の步の受け手ごとの第319便a の契約の熱(步の作業)
   "_rdIsqRs",   // 第320便a(AN471・R262): 源のモーメントの半径 R_src(invSq.sourceMoment の本だけ・步の頭で宣言と状態から作り直す)
   "_rdMaintSrcLast","_rdMaintSrcComp","_rdMaintSrcOm","_rdMaintSrcV","_rdMaintSrcSM","_rdMaintSrcAcc",   // 第319便a(R258): 源ごとの維持の直近の步の源ごとの記録・合成の 1 回の量・Ω_I と I・源の列・和と累計の作業(步の頭で 0 から —— 読み口は直近の値を見せるだけ)
-  "_rdMaintLast"]);   // 第309便b(R219): 維持の型の直近の步の 1 步の量(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第309便a: 新則の步の作業(引きずりの半径・質量・β・回転の係数・軸の対ごとの ω・点の作業 —— 步の頭で作り直す・読み口は自前に作る)   // 第308便b(R215): axisHold の受け手 × 源の ω_ij の記録(核の頭で 0 から)と步の力積の作業(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第302便d: semic の写しの粒子数と旗(同じ步の核の前に書き、同じ步の引きずりが読んで _rdQOk を下ろす —— 次の步は読まない。位置の写し _rdQX/QY/QZ は核の標本 INERTIAL_DRAG_CK_SAMPLES)   // 第302便b: 局所重力の ψ と補正の加速度(力の評価ごとに 0 から積む)   // _pkC は対ループの核の引数の入れ物(呼ぶたびに張り直す —— 中の参照は上の作業配列)
+  "_rdMaintLast",   // 第309便b(R219): 維持の型の直近の步の 1 步の量(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第309便a: 新則の步の作業(引きずりの半径・質量・β・回転の係数・軸の対ごとの ω・点の作業 —— 步の頭で作り直す・読み口は自前に作る)   // 第308便b(R215): axisHold の受け手 × 源の ω_ij の記録(核の頭で 0 から)と步の力積の作業(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第302便d: semic の写しの粒子数と旗(同じ步の核の前に書き、同じ步の引きずりが読んで _rdQOk を下ろす —— 次の步は読まない。位置の写し _rdQX/QY/QZ は核の標本 INERTIAL_DRAG_CK_SAMPLES)   // 第302便b: 局所重力の ψ と補正の加速度(力の評価ごとに 0 から積む)   // _pkC は対ループの核の引数の入れ物(呼ぶたびに張り直す —— 中の参照は上の作業配列)
+  "_mcSnap"]);   // 第369便q: 座標変換慣性の実キックの控えの写し(_meshCoordForce が步の中で _mcRec から set で全部を書き直してから読む —— 次の步は読まない)
 // 第302便e(DECISIONS v60 AN305 ②⑧・統括の検証項目 R189): **状態の契約の外に置く派生の鍵**(毎步・遅延で宣言と状態から作り直すキャッシュ・作業の入れ物・照合の印)。
 //   複製(cloneSimState —— 新しく組んだ sim)と復帰がこれを運ばなくても、次の步が同じ値を作り直す(在位の全本の複製・復帰・持ち越しの同一は器 tests/exp-w301f-clone.mjs が測る)。
 //   lint.stateContract302(器 tests/exp-w302e-statecontract.mjs)は「步で値が変わる sim の鍵は CK_ARRS・CK_SC・CK_DEEP・SIM_STEP_SCRATCH・SIM_BUILD_RESET と機能ごとの写し
@@ -44830,7 +44856,9 @@ const SIM_STATE_DERIVED=Object.freeze([
   {key:"zonal", kind:"cache", ja:"帯状重力の宣言の写し(係数 _A は遅延のキャッシュ)"},
   {key:"_rdRadArr", kind:"cache", ja:"引きずりの半径(第309便a —— dragCoreDefault・invSq の本だけ。宣言と宣言半径から步の頭で作り直す)"},
   {key:"_rdLenSI", kind:"cache", ja:"本の長さの単位の SI の倍率 10^L(第309便a —— dragCoreDefault を宣言した本と、第312便b の galaxyAxial.rdPow 1・2 で refRadius を省略した本だけ build が本の scaleExp から作る定数)"},
-  {key:"_rdRuleSI", kind:"cache", ja:"本の長さと質量の単位の SI の倍率 {lenSI:10^L, massSI:10^M}(第313便a —— invSq.rdRule を宣言した本だけ build が本の scaleExp から作る定数。読み口の κ₀ の SI だけが読む —— 力学は読まない)"}]);
+  {key:"_rdRuleSI", kind:"cache", ja:"本の長さと質量の単位の SI の倍率 {lenSI:10^L, massSI:10^M}(第313便a —— invSq.rdRule を宣言した本だけ build が本の scaleExp から作る定数。読み口の κ₀ の SI だけが読む —— 力学は読まない)"},
+  {key:"_mc", kind:"work", ja:"座標変換慣性の作業の入れ物(第369便q —— 粒子ごとの Δv・除去の要求・集積。粒子の数が変われば遅延で作り直し、步ごとに対象の粒子の欄を書き直してから読む)"},
+  {key:"_mcRec", kind:"work", ja:"座標変換慣性の実キックの控え(第369便q —— 同じ步の核が += で積み、同じ步の _meshCoordForce が読んだ直後に 0 へ戻す。步の境では常に 0 —— 新しく組んだ sim の遅延確保の 0 と同じ)"}]);
 function ckDeep(v){
   if(v===null || typeof v!=="object") return v;
   if(ArrayBuffer.isView(v)) return v.slice();
@@ -44861,7 +44889,8 @@ const SIM_BUILD_RESET=Object.freeze([
   {feature:"coord3d", ja:"三次元の軸の宣言値・歳差・規定運動の帳簿(二次元の本へ持ち越さない)", keys:["sa0x","sa0y","sa0z","sapx","sapy","sapz","saOm","spin3PrescL","spin3PrescN"]},
   {feature:"geo2v3", ja:"geoPN=2 の三次元の u の履歴の z・リザーバの残りの成分・拘束と仕事の口座・作業(第322便a —— 三次元の本は coord3dPrepare が張り直す)", keys:["uPz","resPz","resLx","resLy","_g3"], re:/^g3[A-Z]/},
   {feature:"shapeToy3", ja:"三次元の参照模型の帳簿と作業(SHAPE_TOY3_SC・控え)", keys:["_st3P","_st3C","_st3V","cfVzS"], list:"SHAPE_TOY3_SC"},
-  {feature:"shapeToy", ja:"参照模型の潜在・Core 力学・渦巻の状態と乱数(updateRadii の遅延初期化を新しく組んだ sim と同じ順・同じ乱数にする)", keys:["_stRng","_spRng","_stG","_spG","_stSeed"], list:"SHAPE_TOY_CK_ARRS"}]);
+  {feature:"shapeToy", ja:"参照模型の潜在・Core 力学・渦巻の状態と乱数(updateRadii の遅延初期化を新しく組んだ sim と同じ順・同じ乱数にする)", keys:["_stRng","_spRng","_stG","_spG","_stSeed"], list:"SHAPE_TOY_CK_ARRS"},
+  {feature:"meshCoord", ja:"座標変換慣性と空間メッシュの力の作業(第369便q —— 天体の写しの入れ物 _smBd・同段階置換の残余トルクと角運動量の控え。build の既存のリセットが触らない鍵 —— 本を切り替えた後に残さない)", keys:["_smBd","_mcPreS","_mcPreL","_mcSnap4","_mcSnap5"]}]);
 const SIM_BUILD_INIT=Object.freeze({_pkC:null, _kKind:0});   // makeSim の初期形にある鍵(初期値へ戻す)
 function simBuildResetKeys(S){
   const out=[], lists={SHAPE_TOY3_SC, SHAPE_TOY_CK_ARRS};

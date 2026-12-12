@@ -14237,7 +14237,7 @@ for (const id of await page.evaluate(() => HP.allPresets().filter(p => !String(p
 // ----        ・**400步の bit 一致**は QA_FAST では代表8件(実測 約8.6秒)、フルQAでは全件。
 // ----          代表8件は 🪜massLadder(質量上限)・🥚selfRotor(最長 description・コアv2 active)・
 // ----          🕳bhCore(最長 summary/control・コアv2)・🌱starSeed(コアv2 — 第245便に ☀️starcore から差替)・🪐saturn(zonal E13)・
-// ----          📏probeH(universeBox+probeHud)・📦freebox(measureBox)・🌀boxrot(レール駆動)。
+// ----          📏probeH(universeBox+probeHud)・📦freebox(measureBox)・📈boxexpand(質点リングの壁の箱 —— 第369便q で 🌀boxrot〔レール駆動〕から差替: 🌀 は回る背景の箱 + 座標変換慣性に作り直し、レールを持たない)。
 // ----          第83便C の preset.validate-all-builtins が別の4件(galaxyDB/nebulaRotor/
 // ----          nebulaShell/nebulaBipolar)の400步 bit 不変を持っているので重複させない。
 // ----      第83便D より前の対象(root 等)は自動 SKIP。
@@ -14253,7 +14253,7 @@ await w5bRun('roundtripBuiltins', true); async function W5B_roundtripBuiltins(pa
   if (hasW83D) {
    await fpRun('preset.roundtrip-builtins', async () => {
     const FAST_SAMPLE = ['massLadder', 'selfRotor', 'bhCore', 'starSeed', 'saturn',
-      'probeH', 'freebox', 'boxrot'];
+      'probeH', 'freebox', 'boxexpand'];
     const r = await page.evaluate(({ fast, sample }) => {
       // 力学状態の全ダンプ(第83便C の preset.validate-all-builtins と同じキー集合)
       const dump = (S) => {
@@ -14847,14 +14847,16 @@ await w5bRun('gclock', true); async function W5B_gclock(page, add, fpRun, consol
     res.tProp = s.tau[s.n - 1] / s.t;   // 固有運動時計(箱に対して 0.9c 相当で運動 — τ/t 比は相似不変)
     res.transNaN = s.hasNaN();
     // 🌀 boxrot: kFrame=1 で内側リング(Ω/2 共回転)の半径が維持され(空間の支え)、kFrame=0 で飛散
+    // 第369便q: 🌀 は回る背景の箱 + 座標変換慣性(universeBox.inertia:"coordinate")に作り直し —— 壁の質点リングを持たない。
+    //   輪の粒は添字 1〜24(天体 0 の周りに 3 輪 × 8・箱と同じ ω 0.05 で共回転)。窓(維持 |比−1| < 0.05・飛散 > 1.5)は変えない
     HP.loadPreset('boxrot', false);
     const rotN = 3000;
-    const rot0 = meanR(96, 104);
+    const rot0 = meanR(1, 25);
     for (let k = 0; k < rotN; k++) s.step(0.016);
-    res.rotKeep = meanR(96, 104) / rot0;
+    res.rotKeep = meanR(1, 25) / rot0;
     HP.loadPreset('boxrot', false); s.params.kFrame = 0;
     for (let k = 0; k < rotN; k++) s.step(0.016);
-    res.rotFly = meanR(96, 104) / rot0;
+    res.rotFly = meanR(1, 25) / rot0;
     // 📈 boxexpand: 半分の Hubble 流を与えたトレーサは √a に追随(利得 g=1/2 の時間応答)。
     // レール膨張率は壁リングの railH 宣言から読む(第96便: 0.005→0.0015 へ変換済み)
     HP.loadPreset('boxexpand', false);
@@ -142491,6 +142493,190 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第369便p の塊(ここまで)====
+// ==== 第369便q の塊(ここから —— behavior.boxrot369q・docs.boxrot369q の 2 ブロック。root は SKIP)====
+// ---- 第369便q(原仮定者の文(2026-09-12)「空間メッシュに対する相対的な移動が慣性である。…」・(2026-10-01)「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。…」):
+// ----   **回る背景の箱の本 🌀 boxrot**(作り直し —— 回る背景の箱 + 座標変換慣性 universeBox.inertia:"coordinate"。器 tests/exp-w369q-boxrot.mjs〔html を読む —— loadHtmlHeadless〕・
+// ----   lib tests/lib-w369q-boxrot.mjs・正本 tests/out/boxrot-w369q.json)。世代切替 = beta 対象 ∧ 器・lib がある ∧ 対象の html の本 🌀 が universeBox.inertia を宣言する。
+// ----   behavior.boxrot369q: ① 版(名の型 + 正本の記録)・門の宣言・lib の自己試験(門の検出力の変異を含む)② 対象の html で器の runAll を作り直して正本と同じ(相対 1e-9 か絶対 1e-9 の床)
+// ----     ③ 受け手(受理 —— 鍵が残り警告 0 / 拒否 —— "coordinate" の外の値は警告して外す / 同時の宣言の拒否 —— physics.spaceMesh と一緒なら受けない)
+// ----     ④ 指紋(新しい鍵の走行が、旧い置き場所〔エンジンの内の physics.spaceMesh の座標変換慣性〕の走行と 600 步でビットが同じ)・保存が通る(廃止の鍵の拒否に掛からない)
+// ----     ⑤ 変異の写し(鍵を外した写しは座標変換慣性の印が偽で指紋が違う・器の門を正本の数から壊すと偽)⑥ 作り直した門が全部真
+// ----     ⑦ 状態の契約(チェックポイントと複製が座標変換慣性の帳簿を運ぶ・変異の写し)⑧ 凍結の写し tests/data-w369q-boxrot-old.json(作り直しの前の宣言)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w369q-boxrot.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w369q-boxrot.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxrot-w369q.json');
+  const htmlTx369q = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*inertia:"coordinate"/.test(htmlTx369q))) {
+    console.log('SKIP behavior.boxrot369q(第369便q の回る背景の箱の本の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const cmp369q = (a, b) => (a === b ? 0 : (typeof a !== 'number' || typeof b !== 'number') ? Infinity : (Math.abs(a - b) <= 1e-9 ? 0 : Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b))));
+  let X = null, L = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/boxrot-w369q.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x), clone = (x) => JSON.parse(JSON.stringify(x));
+        let dW = 0;
+        const walk = (a, b) => { if (typeof a === 'number' || typeof b === 'number') { dW = Math.max(dW, cmp369q(a, b)); return; } if (a === null || b === null || typeof a !== 'object') { if (a !== b) dW = Infinity; return; } for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) walk(a[k], b[k]); };
+        // ① 版・門の宣言・自己試験
+        if (!((L.LIB_VERSION === J.libVersion && /^w369q-boxrot-lib-\d+$/.test(L.LIB_VERSION)) && (X.HARNESS_VERSION === J.version && /^w369q-boxrot-\d+$/.test(X.HARNESS_VERSION)) && X.BOOK_ID === 'boxrot')) bad.push('① 版(lib・器の名の型と正本の記録)');
+        const D = L.DECL;
+        if (!(js(J.decl) === js(D) && D.omega === 0.05 && D.turn === 0.25 && D.body.m === 200 && D.nWatch === 26 && D.bodyMin === 100 && D.watchM === 0.05 && D.nRing === 24
+          && D.rotTol === 1e-3 && D.flyMin === 1.5 && D.keepTol === 0.05 && js(D.photonAims) === js([1, 25]))) bad.push('① 門の宣言(Ω 0.05・1/4 回転・天体 200・見張り 0.05 が 26・輪 24・回転の幅 1e-3・飛びの窓 1.5・保ちの窓 0.05)');
+        const ST = L.selfTest();
+        if (!(ST.ok && ST.cases === 19)) bad.push('① lib の自己試験: ' + ST.bad.slice(0, 3).join(' / '));
+        cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・自己試験 ${ST.cases} 例(門の検出力の変異を含む)`);
+        // ② 作り直し
+        const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+        if (H.errors.length) bad.push('② html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+        const M = X.deriveAll(X.runAll(H)), diffs = {};
+        for (const k of ['count', 'rot', 'kf0', 'keep', 'rerun', 'readings', 'book']) { dW = 0; walk(JSON.parse(js(M[k])), J[k]); diffs[k] = dW; }
+        const badParts = Object.keys(diffs).filter((k) => !(diffs[k] <= 1e-9));
+        if (badParts.length) bad.push('② 作り直しが正本と違う(' + badParts.map((k) => k + ' ' + diffs[k]).join('・') + ')—— 器を走らせ直す');
+        cases.push(`② 対象の html で作り直して天体 ${M.count.massive}・見張り ${M.count.watch}・他 ${M.count.other}・試験粒子 ${M.count.test}・座標変換慣性の印 ${M.count.coordInertia}・回転の差 位置 ${M.rot.dPos.toExponential(2)}・速さ ${M.rot.dVel.toExponential(2)}・時計の比 ${M.rot.dTau.toExponential(2)}`
+          + `・kFrame 0 の最大比 ${M.kf0.maxRatio}・保ち ${M.keep.maxDev.toExponential(2)}・走り直し ${M.rerun.same}・読み(門ではない)光子のずれ ÷ 飛んだ距離 ${M.readings.photonShiftOverFlown}`);
+        // ③ 受け手
+        const P = H.HP.allPresets(), bk = clone(P.find((q) => q.id === 'boxrot'));
+        const vA = H.HP.validatePreset(clone(bk));
+        const b1 = clone(bk); b1.universeBox.inertia = 'material'; const v1 = H.HP.validatePreset(b1);
+        const b2 = clone(bk); b2.physics.spaceMesh = { mode: 'vertex', inertia: 'coordinate' }; const v2 = H.HP.validatePreset(b2);
+        if (!(vA.ok && vA.warnings.length === 0 && vA.preset.universeBox.inertia === 'coordinate')) bad.push('③ 受理(鍵が残り警告 0)');
+        if (!(v1.ok && v1.preset && v1.preset.universeBox.inertia === undefined && v1.warnings.length >= 1)) bad.push('③ 拒否("coordinate" の外の値は警告して外す)');
+        if (!(v2.ok === false && Array.isArray(v2.errors) && v2.errors.length >= 1)) bad.push('③ 同時の宣言の拒否(physics.spaceMesh と一緒なら受けない)');
+        if (!(bk.physics.spaceMesh === undefined && bk.bodies.every((b) => b.testParticle === undefined) && bk.universeBox.omega === D.omega && bk.physics.frameWeight === 'pull')) bad.push('③ 本の宣言(physics.spaceMesh なし・試験粒子の印なし・箱の Ω・重み pull)');
+        cases.push(`③ 受け手 —— 受理(警告 ${vA.warnings.length})・外の値は警告して外す(警告 ${v1.warnings.length})・同時の宣言は受けない(誤り ${(v2.errors || []).length})`);
+        // ④ 指紋・保存
+        const crypto = await import('node:crypto');
+        const fp = (S) => { const h = crypto.createHash('sha256'); for (const k of ['x', 'y', 'vx', 'vy', 'tau', 'spin']) h.update(Buffer.from(S[k].buffer, S[k].byteOffset, S[k].byteLength)); h.update(String(S.t)); return h.digest('hex'); };
+        const runN = (m, N) => { const S = H.evalExpr('makeSim')(); S.build(m); const dt = H.evalExpr('appStepDt')(S); for (let k = 0; k < N; k++) S.step(dt); return S; };
+        const m0 = clone(vA.preset); m0.physics = H.evalExpr('xkLockPhysicsCopy')(m0.physics);
+        const mOld = clone(m0); delete mOld.universeBox.inertia; mOld.physics.spaceMesh = { mode: 'vertex', gravity: false, inertia: 'coordinate' };
+        const mNo = clone(m0); delete mNo.universeBox.inertia;
+        const Sa = runN(m0, 600), Sb = runN(mOld, 600), Sc = runN(mNo, 600);
+        if (!(Sa.hasCoordInertia === true && Sb.hasCoordInertia === true && fp(Sa) === fp(Sb) && !Sa.hasNaN())) bad.push('④ 指紋(新しい鍵と旧い置き場所の走行が 600 步でビットが同じ)');
+        const deny = H.evalExpr('spaceMeshRetiredDenyOf'), S0 = runN(m0, 0);
+        if (!(S0.box && S0.box.inertia === 'coordinate' && !deny({ physics: S0.params }, 'save').deny && !deny(bk, 'import').deny && !deny(bk, 'intake').deny)) bad.push('④ 保存・読み込み・取り込みが廃止の鍵の拒否に掛からない');
+        cases.push('④ 指紋 —— 新しい鍵と旧い置き場所の走行が 600 步でビットが同じ・保存/読み込み/取り込みが通る');
+        // ⑤ 変異の写し
+        if (!(Sc.hasCoordInertia === false && fp(Sc) !== fp(Sa))) bad.push('⑤ 変異(鍵を外した写しは印が偽で指紋が違う)');
+        const mut = (f) => { const Jm = clone(J); f(Jm); return L.gatesOf(Jm); };
+        // rot の門は器の rotCompare の判定(ok)・粒の数・NaN を読む —— dPos/dVel/dTau の幅の検出力は lib の自己試験(rotCompare の変異)が持つ
+        const mk = [mut((j) => { j.count.watch = 25; }).count, mut((j) => { j.count.test = 1; }).count, mut((j) => { j.count.coordInertia = false; }).count, mut((j) => { j.rot.n = 25; }).rot, mut((j) => { j.rot.nanB = true; }).rot, mut((j) => { j.kf0.maxRatio = 1.4; }).kf0, mut((j) => { j.keep.maxDev = 0.06; }).keep];
+        if (!mk.every((v) => v === false)) bad.push('⑤ 変異(正本の数を壊すと門が偽): ' + js(mk));
+        cases.push(`⑤ 変異 —— 鍵を外した写しは印が偽・指紋が違う・正本の数を壊した ${mk.length} 例は全部偽`);
+        // ⑥ 門
+        const G2 = L.gatesOf(J);
+        if (!(js(G2) === js(J.gates) && Object.values(G2).every((v) => v === true) && J.ok === true)) bad.push('⑥ 作り直した門: ' + Object.entries(G2).filter(([, v]) => v !== true).map(([k]) => k).join(','));
+        cases.push(`⑥ 作り直した門 ${Object.values(G2).filter(Boolean).length}/${Object.keys(G2).length}`);
+        // ⑦ 状態の契約(座標変換慣性の帳簿と読み口は CK_SC で運ぶ): チェックポイント → 40 步 → 復帰 → 40 步の指紋が通しと同じ・複製の指紋と帳簿が元と同じ・
+        //    帳簿 meshCoordE・meshCoordPx が復帰で保存の瞬間の値に戻る。変異: CK_SC から meshCoord* を外した写し(headless の写しの中だけ —— 直後に戻す)では偽
+        const ck7 = (drop) => {
+          const CK = H.evalExpr('CK_SC'), saved = CK.slice();
+          try {
+            if (drop) for (let i = CK.length - 1; i >= 0; i--) if (/^meshCoord/.test(CK[i])) CK.splice(i, 1);
+            H.HP.loadPreset('boxrot', false);
+            const G = H.evalExpr('sim'), dt = H.evalExpr('appStepDt')(G);
+            for (let k = 0; k < 40; k++) G.step(dt);
+            const ck = H.evalExpr('ckSnapOne')(G), C = H.evalExpr('cloneSimState')(), e0 = G.meshCoordE, px0 = G.meshCoordPx;
+            for (let k = 0; k < 40; k++) { G.step(dt); C.step(dt); }
+            const fT = fp(G), eT = G.meshCoordE, fC = fp(C), eC = C.meshCoordE;
+            H.evalExpr('ckRestoreOne')(G, ck);
+            const back = G.meshCoordE === e0 && G.meshCoordPx === px0 && e0 !== eT;
+            for (let k = 0; k < 40; k++) G.step(dt);
+            return { ok: fp(G) === fT && fC === fT && eC === eT && back && G.meshCoordE === eT, e0, eT };
+          } finally { CK.length = 0; for (const k of saved) CK.push(k); }
+        };
+        const r7 = ck7(false), r7m = ck7(true);
+        if (!r7.ok) bad.push('⑦ チェックポイント・複製(指紋と帳簿 meshCoordE・meshCoordPx が保存の瞬間に戻る)');
+        if (r7m.ok !== false) bad.push('⑦ 変異(CK_SC から meshCoord* を外した写しで偽にならない)');
+        cases.push(`⑦ 状態の契約 —— 保存 → 40 步 → 復帰 → 40 步の指紋が通しと同じ・複製も同じ・帳簿 meshCoordE ${r7.e0.toExponential(3)}(保存)→ ${r7.eT.toExponential(3)}(40 步後)→ 復帰で保存の値・変異(meshCoord* を外す)は偽`);
+        // ⑧ 凍結の写し(作り直しの前の宣言 —— 統合の時に、作り直した本の一覧を、宣言と写しから引く)
+        let OLD = null; try { OLD = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w369q-boxrot-old.json'), 'utf8')); } catch (e) { OLD = null; }
+        if (!(OLD && OLD.preset && OLD.preset.id === 'boxrot' && /^[0-9a-f]{12}$/.test(OLD.sourceHtmlSha256Head || '') && Array.isArray(OLD.preset.bodies) && OLD.preset.bodies.length !== bk.bodies.length)) bad.push('⑧ 凍結の写し(id boxrot・天体の宣言の数が今と違う)');
+        else cases.push(`⑧ 凍結の写し —— id ${OLD.preset.id}・天体の宣言の数 ${OLD.preset.bodies.length}(今 ${bk.bodies.length})`);
+      } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.boxrot369q', bad.length === 0,
+      `**回る背景の箱の本 🌀 boxrot の作り直し**(第369便q —— 座標変換慣性 universeBox.inertia:"coordinate"・今のエンジンと今の鍵だけ): ${cases.join(' / ')}`
+      + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  }
+  })();   // 第310便c(heap)
+}
+
+// ---- 第369便q: docs.boxrot369q は別の最上位のブロック。世代切替は上と同じ
+// ----   docs.boxrot369q: ① 正本の門・版・来歴(target は beta/index.html・段 boxrot-369q・領域の宣言が完全・入力は対象の html)
+// ----     ② 本の文(ja/en の名・箱〔連続背景〕に対する相対的な移動として計算する・定義どおりに計算した時の姿・旧い置き場所の語なし・来歴の語と旧い記号なし〔lint.presetText316b・316c と同じ規則〕)
+// ----     ③ 段の行・.gitignore・post-merge ④ 書かない語・禁句(器・lib・本の文)
+// ----   PHYSICS・AI_SPEC の節の照合は、節が入った時に足す(この塊は本の文と器の側だけを見る)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w369q-boxrot.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w369q-boxrot.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxrot-w369q.json');
+  const htmlTx369q = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*inertia:"coordinate"/.test(htmlTx369q))) {
+    console.log('SKIP docs.boxrot369q(第369便q の回る背景の箱の本の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, L = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    const RT = rd('tests/lib-w281a-regentable.mjs'), GI = rd('.gitignore'), PM = rd('tools/post-merge-qa.sh');
+    let book = null;
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/boxrot-w369q.json が読めない');
+    else {
+      const G2 = L.gatesOf(J);
+      if (!(JSON.stringify(G2) === JSON.stringify(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 正本の門(作り直して同じ・全部真)');
+      if (!(J.version === X.HARNESS_VERSION && J.libVersion === L.LIB_VERSION && J.meta && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.provenanceVersion && J.meta.stage === 'boxrot-369q'
+        && J.target === 'beta/index.html' && J.meta.scope && J.meta.scopeComplete === true && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 1))
+        bad.push('① 版・来歴(target は beta/index.html・段 boxrot-369q・領域の宣言が完全・入力は対象の html)');
+      if (JSON.stringify(J.decl) !== JSON.stringify(L.DECL)) bad.push('① 正本の宣言が lib と違う(器を走らせ直す)');
+      cases.push(`① 正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}・target ${J.target}`);
+      try { const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)); book = H.HP.allPresets().find((q) => q.id === X.BOOK_ID) || null; }
+      catch (e) { bad.push('② 本が読めない: ' + String(e && e.message || e).slice(0, 120)); }
+    }
+    if (book) {
+      const ds = book.descStruct || {}, en = (book.en && book.en.descStruct) || {};
+      const txt = [book.name, ds.summary, ds.observe, ds.control].join('\n'), txtEn = [book.en && book.en.name, en.summary, en.observe, en.control].join('\n');
+      const okBook = book.name === '箱宇宙 — 回る背景の箱(座標変換)' && book.en.name === 'Box Universe — Rotating Background Box (Coordinate Transformation)' && book.emoji === '🌀'
+        && ds.observe.indexOf('箱(連続背景)に対する相対的な移動') >= 0 && ds.observe.indexOf('その定義どおりに計算した時の姿') >= 0
+        && en.observe.indexOf('relative to the box (the continuous background)') >= 0 && en.observe.indexOf('what that definition gives when computed as stated') >= 0
+        && !/空間メッシュ|space mesh|spaceMesh/i.test(txt + '\n' + txtEn);
+      if (!okBook) bad.push('② 本の文(名 ja/en・絵文字・箱〔連続背景〕に対する相対的な移動・定義どおりに計算した時の姿・旧い置き場所の語なし)');
+      // lint.presetText316b・316c と同じ規則(来歴の語・旧い記号)
+      const PROV_B = /第\s*\d+(?:\s*[〜~]\s*\d+)?\s*便|第\s*\d+\s*報|原仮定者|決断事項|統括|検証項目\s*R\d|\bAN\d{2,4}\b|\bR\d{3}\b|本便|DECISIONS|\bwaves?[\s-]*\d+|\boriginator|\badjudicat|\bcoordinator|\bhypothesist|\breport[\s-]*\d+/;
+      const OLDSYM = /κ|K_s|(?<![A-Za-z0-9_])r_d(?![A-Za-z0-9])|\bkappa(?:0|_T)?\b|\bR_c\b/;
+      for (const [nm, tx] of [['ja', txt], ['en', txtEn]]) { if (PROV_B.test(tx)) bad.push('② 本の文(' + nm + ')に来歴の語'); if (OLDSYM.test(tx)) bad.push('② 本の文(' + nm + ')に旧い記号か裸のカッパ'); }
+      cases.push('② 本 🌀 の名と説明(ja/en —— 箱〔連続背景〕に対する相対的な移動として慣性を計算する・定義どおりに計算した時の姿)・来歴の語と旧い記号なし');
+    }
+    if (!(/S\('boxrot-369q', 'node tests\/exp-w369q-boxrot\.mjs', \['tests\/out\/boxrot-w369q\.json'\]/.test(RT) && RT.indexOf('// ==== 第369便q の塊(ここから)====') > RT.indexOf('// ==== 第368便b の塊(ここまで)===='))) bad.push('③ 段の行 boxrot-369q(第368便b の塊の後)');
+    if (!(GI.indexOf('!tests/out/boxrot-w369q.json') >= 0 && GI.indexOf('# ==== 第369便q の塊(ここから)====') > GI.indexOf('# ==== 第368便b の塊(ここまで)===='))) bad.push('③ .gitignore の例外(第368便b の塊の後)');
+    if (!(PM.indexOf('# ==== 第369便q の塊(ここから)====') > PM.indexOf('# ==== 第368便c の塊(ここまで)====') && /behavior\.boxrot369q docs\.boxrot369q/.test(PM))) bad.push('③ post-merge に第369便q の塊(第368便c の塊の後)');
+    cases.push('③ 段の行・.gitignore・post-merge');
+    const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
+    const W369 = ['ためか確', 'たし認確', 'たし示', 'たし現再', 'たし決解', 'たい導', 'たし直'].map(rvC);   // 書かない語(逆さの字で持つ)
+    const NGC = [cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF'].map(rvC));   // 禁句(文字で持たない)
+    const bookTx = book ? [book.name, (book.descStruct || {}).summary, (book.descStruct || {}).observe, (book.descStruct || {}).control].join('\n') : '';
+    for (const [nm, tx] of [['器', rd('tests/exp-w369q-boxrot.mjs')], ['lib', rd('tests/lib-w369q-boxrot.mjs')], ['本の文', bookTx]]) {
+      for (const w of NGC) if (tx.indexOf(w) >= 0) bad.push('④ ' + nm + ' に禁句(' + w.length + ' 字)');
+      if (nm === '本の文') { const s = tx.replace(/「[^」]*」/g, ''); for (const w of W369) if (s.indexOf(w) >= 0) bad.push('④ ' + nm + ' に書かない語(' + w.length + ' 字)'); }
+      if (/\bR5\d\d\b|検証項目/.test(tx)) bad.push('④ ' + nm + ' に検証項目の番号');
+    }
+    cases.push('④ 書かない語・禁句・検証項目の番号(器・lib・本の文)');
+    add('docs.boxrot369q', bad.length === 0,
+      `**回る背景の箱の本 🌀 boxrot の文書**(第369便q —— 本の文・段・.gitignore・post-merge): ${cases.join(' / ')}`
+      + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第369便q の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
