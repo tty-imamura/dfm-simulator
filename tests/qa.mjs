@@ -142318,6 +142318,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     直交・器の位相の差が床の内(床はエンジンの状態の Float32 の精度から式で —— 走らせる前に宣言)・B は動かない・面の内に重い源が無い
 // ----     ⑥ 字(観測カード ≤ 8 行・各欄 ≤ 120 字・0.22 縞と 1.3823 と 6.9646 の字は〈比べる列〉〈DFM の位相ではない〉の文の中だけ・言わない字)⑦ A/B は外した(abBody なし)
 {
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const has369m = await page.evaluate(() => !!(window.HP && typeof HP.dfmMMPhaseDef === 'function'
     && HP.allPresets().some((q) => q.id === 'mmPhaseToy')));
   if (!has369m) {
@@ -142427,6 +142428,21 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (R.forbid.length) bad.push('⑥ 言わない字: ' + R.forbid.join(','));
     if (!R.quote) bad.push('⑥ 2026-12-11 の定義の文が字のまま無い');
     if (!(R.ab === false && R.cls === 'principle' && R.nc.indexOf('cal') >= 0)) bad.push('⑦ A/B なし・principle・notClaim cal');
+    // ⑧ 段 mmphasedef-369m の器を、対象の html で作り直して、正本と同じ(測りの全部 m・門・版)
+    let reb369m = '—';
+    try {
+      const X = await import('file://' + path.join(ROOT, 'tests', 'exp-w369m-mmphasedef.mjs'));
+      const Lm = await import('file://' + path.join(ROOT, 'tests', 'lib-w369m-mmphasedef.mjs'));
+      const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'out', 'mmphasedef-w369m.json'), 'utf8'));
+      const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+      const m2 = X.measure(H.HP), js = (x) => JSON.stringify(x);
+      const g2 = Lm.gatesOf(Object.assign({}, J, { m: m2 }));
+      if (!(J.version === X.HARNESS_VERSION && J.libVersion === Lm.LIB_VERSION && /^w369m-mmphasedef-\d+$/.test(J.version))) bad.push('⑧ 正本の版');
+      if (js(m2) !== js(J.m)) bad.push('⑧ 器を作り直した測りが正本と違う');
+      if (!(js(g2) === js(J.gates) && js(Lm.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 14 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('⑧ 門(14 全部真・作り直しと同じ)');
+      if (js(J.decl) !== js(Lm.DECL)) bad.push('⑧ 正本の床・幅の宣言が lib と違う');
+      reb369m = `正本 ${J.version}・門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・作り直しと同じ=${js(m2) === js(J.m)}`;
+    } catch (e) { bad.push('⑧ 器・正本が読めない: ' + String(e && e.message || e).slice(0, 120)); }
     const mx = (f) => Math.max(...R.rows.map(f));
     add('behavior.mmPhaseDef369m', bad.length === 0,
       `① 定義の器(2026-12-11 の定義 —— 導いた物ではない): 等しい腕 L=11 m・λ₀=500 nm で N₁=N₂=${R.eq.N1}・Δφ=${R.eq.dphi}(ビット 0)・門・決定性 / ` +
@@ -142434,9 +142450,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       `③ stretch(L=3・λ₀=1・β=0.5)N=${s.N}・N⊥=${s.Np}・ΔN=${s.dN} = 定義の器 ${s.dN1}・${s.dN2}・${s.ddN}・比べる列 classicalMedium(旧名 galilean とビット同一=${R.cm.same})ΔN=${R.cm.dN.toFixed(4)} / ` +
       `④ 到着の時刻の差(1887 年の装置・残風 10⁻⁴c)Δt=${R.dt.dtExact.toExponential(6)} s(位相に換算しない) / ` +
       `⑤ 12 の方位: |ΔL| 最大 ${mx((r) => Math.abs(r.dL)).toExponential(2)}(床 ${(2 * U32).toExponential(3)})・|cos| 最大 ${mx((r) => Math.abs(r.cos)).toExponential(2)}(床 歩×2⁻²²)・` +
-      `|Δφ| 最大 ${mx((r) => Math.abs(r.dphi)).toExponential(2)} rad(λ₀=1・床 ${(4 * Math.PI * 2 * U32).toExponential(3)})・B 不動・重い源 0 / ⑥ カード ${R.card.n} 行(最大 ${R.card.maxLen} 字)・印の無い数の文 ${R.bareNum.length} / ⑦ A/B なし` +
+      `|Δφ| 最大 ${mx((r) => Math.abs(r.dphi)).toExponential(2)} rad(λ₀=1・床 ${(4 * Math.PI * 2 * U32).toExponential(3)})・B 不動・重い源 0 / ⑥ カード ${R.card.n} 行(最大 ${R.card.maxLen} 字)・印の無い数の文 ${R.bareNum.length} / ⑦ A/B なし / ⑧ 段 mmphasedef-369m: ${reb369m}` +
       (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
   }
+  })();   // 第310便c(heap)
 }
 // ---- docs.mmPhaseDef369m: 公開の文書の〔第369便m〕の節と AI_SPEC の項(定義の文を字のまま・器と鍵の名・開いている問い 3 つ・言わない字)と post-merge の塊
 {
@@ -142464,8 +142481,32 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (sec && !(sec.indexOf(DEF) >= 0 && sec.indexOf(ARMS) >= 0)) bad.push('① PHYSICS の節に 2026-12-11 の 2 文が字のまま無い');
     if (sec && !(sec.indexOf('ドップラー') >= 0 && sec.indexOf('三次元') >= 0 && sec.indexOf('重力による時間の進み') >= 0)) bad.push('① 開いている問い 3 つ(ドップラーの式の形・重力による時間の進みと波長・三次元版)');
     if (!(pm.indexOf('# ==== 第369便m の塊(ここから') >= 0 && pm.indexOf('behavior.mmPhaseDef369m') >= 0 && pm.indexOf('docs.mmPhaseDef369m') >= 0)) bad.push('③ post-merge の塊');
+    // ④ 段と正本: 正本の門と来歴・段の表の行・.gitignore の例外・LIST・文書の数が正本の数と同じ(節の数の出どころは正本)
+    let tb369m = null;
+    try {
+      const J = JSON.parse(rd('tests/out/mmphasedef-w369m.json'));
+      const RT = (await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-regentable.mjs')));
+      const row = RT.REGEN_STEPS.find((r) => r && r.key === 'mmphasedef-369m');
+      const rtx = rd('tests/lib-w281a-regentable.mjs'), gi = rd('.gitignore'), lst = rd('tests/lib-w361f-unstablefix.mjs');
+      if (!(J.ok === true && Object.keys(J.gates || {}).length === 14 && Object.values(J.gates).every((v) => v === true))) bad.push('④ 正本の門');
+      if (!(J.meta && J.meta.stage === 'mmphasedef-369m' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('④ 正本の来歴(段の名・刻印の html の sha・版)');
+      if (!(rtx.indexOf("S('mmphasedef-369m', 'node tests/exp-w369m-mmphasedef.mjs', ['tests/out/mmphasedef-w369m.json']") >= 0 && rtx.indexOf('// ==== 第369便m の塊(ここから)====') >= 0 && row && row.cmd === 'node tests/exp-w369m-mmphasedef.mjs' && row.role !== 'history')) bad.push('④ 段の表の行');
+      if (gi.indexOf('!tests/out/mmphasedef-w369m.json') < 0) bad.push('④ .gitignore の例外');
+      if (lst.indexOf("'exp-w369m-mmphasedef.mjs': 'pass'") < 0) bad.push('④ lib-w361f の LIST');
+      const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      const sci = (x, d) => { const [m, e] = x.toExponential(d).split('e'); return m + '×10' + String(Number(e)).split('').map((c) => SUP[c]).join(''); };
+      const T = J.table;
+      const want = [sci(T.armDiffMax, 2), sci(T.cosMax, 2), sci(T.phaseMax, 2) + ' rad', T.killDphi.toFixed(3) + ' rad', sci(T.killRel, 1), sci(T.dtExact, 6).replace(/(\.\d{6})\d*/, '$1') + ' s',
+        T.cm[2].toFixed(4), String(T.killCopy), 'mmphasedef-369m', 'tests/out/mmphasedef-w369m.json'];
+      tb369m = want;
+      const missP = want.filter((w) => sec.indexOf(w) < 0);
+      if (missP.length) bad.push('④ PHYSICS の節の数が正本と違う(無い字): ' + missP.join(' , '));
+      const wantA = [T.killDphi.toFixed(3) + ' rad', sci(T.dtExact, 6) + ' s', 'mmphasedef-369m', 'tests/out/mmphasedef-w369m.json'];
+      const missA = wantA.filter((w) => aSec.indexOf(w) < 0);
+      if (missA.length) bad.push('④ AI_SPEC の項の数が正本と違う(無い字): ' + missA.join(' , '));
+    } catch (e) { bad.push('④ 正本・段の表が読めない: ' + String(e && e.message || e).slice(0, 120)); }
     add('docs.mmPhaseDef369m', bad.length === 0,
-      `PHYSICS〔第369便m〕(${sec.length} 字・2026-12-11 の 2 文を字のまま・開いている問い 3 つ)・AI_SPEC ## 463.(${aSec.length} 字)・post-merge の塊` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+      `PHYSICS〔第369便m〕(${sec.length} 字・2026-12-11 の 2 文を字のまま・開いている問い 3 つ)・AI_SPEC ## 463.(${aSec.length} 字)・post-merge の塊・段 mmphasedef-369m と正本の数(${tb369m ? tb369m.length : 0} 語)` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
   }
 }
 // ==== 第369便m の塊(ここまで)====

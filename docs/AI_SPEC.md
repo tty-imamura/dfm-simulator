@@ -6333,4 +6333,5 @@ SYSTEM_PROMPT の規則 13(逐語):
 - 定義の器 `HP.dfmMMPhaseDef({L1, L2, lambda0})` → `{N1, N2, dN, dphi, definition:"2026-12-11"}`(N = 2L/λ₀・dphi = 4π(L₁ − L₂)/λ₀ —— 入力に装置の速さ・向き・場は無い・非有限と負の長さと λ₀ ≤ 0 は null)。`HP.dfmMMPhase` は到着の時刻の差の器(その `dphi` は古典の換算 —— 比べる列)。`HP.dfmMMPhaseCount` の規約 `galilean` は `classicalMedium` へ名を替えた(旧名も受ける・返値に `ruleName`・数は不変)。
 - 前の置き方の宣言は凍結の写し `tests/data-w369m-mmphase-old.json`(`behavior.mmPhase` と器 `tests/exp-w250b-mm.mjs`・`tests/exp-w252c-mm.mjs` が読む —— 閾値は不変)。
 - QA `behavior.mmPhaseDef369m`(等しい腕のビットの 0・殺しの試験 ΔL = 1 mm で 25132.741 rad の相対 1e-12 の内・`stretch` の 6・6・0 との一致・到着の時刻の差 3.669205×10⁻¹⁶ s・走っている本の 12 の方位の床 —— 状態の単精度から宣言・字の検査)・`docs.mmPhaseDef369m`(PHYSICS の節と、この項と、post-merge の塊)。
+- 段 `mmphasedef-369m`(器 `tests/exp-w369m-mmphasedef.mjs`・lib `tests/lib-w369m-mmphasedef.mjs`・正本 `tests/out/mmphasedef-w369m.json` —— 門 14・状況の表の 🪞 の根拠)。
 - 開いている問い: ドップラーの式の形(まだ置いていない)・重力による時間の進みと波長の関係・正しい三次元版。言わないこと: 観測を説明した、とは書かない(等しい腕の 0 は、定義の帰結)。
