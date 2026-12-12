@@ -2075,13 +2075,13 @@
   "twoBodyGyro3d": {
    "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
    "objective": "met",
-   "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは未決",
+   "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは観測未照合",
    "evidence": [
     "tests/out/gyro-w368a.json"
    ],
    "en": {
     "purpose": "Two bodies: both gyro-torque routes in the motion",
-    "state": "precession +25.31 deg/orbit; tilt 167.56 deg at 8 orbits; prograde receiver tilts over; planets' precession open"
+    "state": "precession +25.31 deg/orbit; tilt 167.56 deg at 8 orbits; prograde receiver tilts over; planets' precession untested"
    }
   },
   "twoBodyOnly3d": {

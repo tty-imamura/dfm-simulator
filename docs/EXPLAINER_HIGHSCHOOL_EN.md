@@ -87,7 +87,7 @@ The suggested A/B runs drag-on vs drag-off side by side.
 ### 3-4. Time dilation, light bending, Shapiro delay (🛰️ weak-field GR calibration, 🔭 lensing, ☿ Mercury)
 
 Set the knob — the spacetime coefficient X_k (the reciprocal of the older Kt) — to its real value (reference gravity G_0 ÷ reference light speed c_0², the "correspondence lock"; when loaded values already satisfy it the lock switches on by itself and the values stay as they are) and:
-- ✅ GPS clock gain **+38.5 μs/day**, starlight deflection at the Sun's limb **1.75″**, and
+- ✅ GPS clock gain **+38.6 μs/day** (including the ground clock's rotation), starlight deflection at the Sun's limb **1.75″**, and
   Shapiro delay **≈281 μs** — the values from the single scalar psi all fall inside a ±1% window
   around the weak-field GR formula values (the yardstick is the formula value, not a run that
   copies an observation)
