@@ -142312,6 +142312,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     ③ 受け手(受理 —— 鍵が残り警告 0 / 拒否 —— "coordinate" の外の値は警告して外す / 同時の宣言の拒否 —— physics.spaceMesh と一緒なら受けない)
 // ----     ④ 指紋(新しい鍵の走行が、旧い置き場所〔エンジンの内の physics.spaceMesh の座標変換慣性〕の走行と 600 步でビットが同じ)・保存が通る(廃止の鍵の拒否に掛からない)
 // ----     ⑤ 変異の写し(鍵を外した写しは座標変換慣性の印が偽で指紋が違う・器の門を正本の数から壊すと偽)⑥ 作り直した門が全部真
+// ----     ⑦ 状態の契約(チェックポイントと複製が座標変換慣性の帳簿を運ぶ・変異の写し)⑧ 凍結の写し tests/data-w369q-boxrot-old.json(作り直しの前の宣言)
 {
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w369q-boxrot.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w369q-boxrot.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxrot-w369q.json');
@@ -142383,6 +142384,32 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const G2 = L.gatesOf(J);
         if (!(js(G2) === js(J.gates) && Object.values(G2).every((v) => v === true) && J.ok === true)) bad.push('⑥ 作り直した門: ' + Object.entries(G2).filter(([, v]) => v !== true).map(([k]) => k).join(','));
         cases.push(`⑥ 作り直した門 ${Object.values(G2).filter(Boolean).length}/${Object.keys(G2).length}`);
+        // ⑦ 状態の契約(座標変換慣性の帳簿と読み口は CK_SC で運ぶ): チェックポイント → 40 步 → 復帰 → 40 步の指紋が通しと同じ・複製の指紋と帳簿が元と同じ・
+        //    帳簿 meshCoordE・meshCoordPx が復帰で保存の瞬間の値に戻る。変異: CK_SC から meshCoord* を外した写し(headless の写しの中だけ —— 直後に戻す)では偽
+        const ck7 = (drop) => {
+          const CK = H.evalExpr('CK_SC'), saved = CK.slice();
+          try {
+            if (drop) for (let i = CK.length - 1; i >= 0; i--) if (/^meshCoord/.test(CK[i])) CK.splice(i, 1);
+            H.HP.loadPreset('boxrot', false);
+            const G = H.evalExpr('sim'), dt = H.evalExpr('appStepDt')(G);
+            for (let k = 0; k < 40; k++) G.step(dt);
+            const ck = H.evalExpr('ckSnapOne')(G), C = H.evalExpr('cloneSimState')(), e0 = G.meshCoordE, px0 = G.meshCoordPx;
+            for (let k = 0; k < 40; k++) { G.step(dt); C.step(dt); }
+            const fT = fp(G), eT = G.meshCoordE, fC = fp(C), eC = C.meshCoordE;
+            H.evalExpr('ckRestoreOne')(G, ck);
+            const back = G.meshCoordE === e0 && G.meshCoordPx === px0 && e0 !== eT;
+            for (let k = 0; k < 40; k++) G.step(dt);
+            return { ok: fp(G) === fT && fC === fT && eC === eT && back && G.meshCoordE === eT, e0, eT };
+          } finally { CK.length = 0; for (const k of saved) CK.push(k); }
+        };
+        const r7 = ck7(false), r7m = ck7(true);
+        if (!r7.ok) bad.push('⑦ チェックポイント・複製(指紋と帳簿 meshCoordE・meshCoordPx が保存の瞬間に戻る)');
+        if (r7m.ok !== false) bad.push('⑦ 変異(CK_SC から meshCoord* を外した写しで偽にならない)');
+        cases.push(`⑦ 状態の契約 —— 保存 → 40 步 → 復帰 → 40 步の指紋が通しと同じ・複製も同じ・帳簿 meshCoordE ${r7.e0.toExponential(3)}(保存)→ ${r7.eT.toExponential(3)}(40 步後)→ 復帰で保存の値・変異(meshCoord* を外す)は偽`);
+        // ⑧ 凍結の写し(作り直しの前の宣言 —— 統合の時に、作り直した本の一覧を、宣言と写しから引く)
+        let OLD = null; try { OLD = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w369q-boxrot-old.json'), 'utf8')); } catch (e) { OLD = null; }
+        if (!(OLD && OLD.preset && OLD.preset.id === 'boxrot' && /^[0-9a-f]{12}$/.test(OLD.sourceHtmlSha256Head || '') && Array.isArray(OLD.preset.bodies) && OLD.preset.bodies.length !== bk.bodies.length)) bad.push('⑧ 凍結の写し(id boxrot・天体の宣言の数が今と違う)');
+        else cases.push(`⑧ 凍結の写し —— id ${OLD.preset.id}・天体の宣言の数 ${OLD.preset.bodies.length}(今 ${bk.bodies.length})`);
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.boxrot369q', bad.length === 0,
