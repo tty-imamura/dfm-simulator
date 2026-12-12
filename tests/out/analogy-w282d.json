@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第282便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T20:55:08.072Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:06:06.015Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/galaxychain-w281b.json",
     "bytes": 255804,
-    "sha256": "1a26eb8cf9c5d0785efb5cce8f30025553b1e78d1659a5841fda5657f32c7958",
-    "mtime": "2026-12-09T20:54:16.479Z"
+    "sha256": "3cf100bcbfa850328f8a6f90eed6fe109d987f7f12d06d6cb2eb7b8ccbc6b592",
+    "mtime": "2026-12-12T12:05:21.991Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -160,16 +160,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1338,
-   "segments": 1169,
-   "closureShare": 0.2806
+   "names": 1339,
+   "segments": 1170,
+   "closureShare": 0.2811
   },
-  "scopeSha256": "4c688c04102c77fa77457ddf1d7f477b6836745eb9c3a6b43003d68b1e03a77e",
+  "scopeSha256": "8bce3802f2b5a1733b6f098153a78e53028e6bbeddb612b71fb901ef32a2dbdc",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/galaxychain-w281b.json",
-    "stableSha256": "1c89235e2cbbd60fe2b876d3ff5573602d0ffbd87f4f6a55f06929bb597b6ffc",
+    "stableSha256": "73e0288f2f2a9c2f3a981aa9cfa4bf63eb635b8a94b7da76dfc4584cc2730303",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/meta/code/*/mtime",
@@ -935,7 +935,7 @@
      "inertia": false,
      "lawVersion": "scalar"
     },
-    "msPerStep": 2.7828,
+    "msPerStep": 2.3952,
     "recs": [
      {
       "t": 0,
@@ -1180,7 +1180,7 @@
      "inertia": false,
      "lawVersion": "scalar"
     },
-    "msPerStep": 2.784,
+    "msPerStep": 2.4664,
     "recs": [
      {
       "t": 0,
@@ -1427,7 +1427,7 @@
      "lawVersion": "scalar",
      "centerSpin": "read"
     },
-    "msPerStep": 1.7036,
+    "msPerStep": 1.4048,
     "recs": [
      {
       "t": 0,
@@ -1674,7 +1674,7 @@
      "lawVersion": "scalar",
      "centerSpin": "read"
     },
-    "msPerStep": 1.8976,
+    "msPerStep": 1.4428,
     "recs": [
      {
       "t": 0,
@@ -2869,7 +2869,7 @@
     "spin": 1.2000000476837158,
     "T": 47.99999999999649,
     "steps": 3000,
-    "msPerStep": 2.9206666666666665,
+    "msPerStep": 2.227,
     "nan": 0,
     "Rref": 235.90953622330474,
     "diskN": 80,
@@ -2934,7 +2934,7 @@
     "spin": 0,
     "T": 47.99999999999649,
     "steps": 3000,
-    "msPerStep": 2.598333333333333,
+    "msPerStep": 2.3153333333333332,
     "nan": 0,
     "Rref": 235.90953622330474,
     "diskN": 80,
@@ -3108,5 +3108,5 @@
    "source": "未取得"
   }
  ],
- "elapsedSec": 40.78
+ "elapsedSec": 33.979
 }

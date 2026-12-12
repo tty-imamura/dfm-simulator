@@ -2,7 +2,7 @@
  "version": "w368b-solar16table-2",
  "generator": "tests/exp-w368b-solar16table.mjs",
  "target": "beta/index.html",
- "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の文(2026-12-06)「太陽系の天体の、公転、自転、内部熱などを扱う」・統括の検証項目 R567",
  "notClaim": [
   "暦表への一致・観測の周期に合ったとは書かない",
@@ -259,26 +259,26 @@
    "modelOverObs": null
   }
  ],
- "wallSec": 77.315,
- "elapsedS": 238.794,
+ "wallSec": 56.717,
+ "elapsedS": 171.811,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便b",
   "target": "beta/index.html",
-  "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
-  "generatedAt": "2026-12-09T13:43:00.341Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:11:29.728Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7813061,
-    "sha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
-    "mtime": "2026-12-09T11:44:52.701Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w318c-solar16-input.json",
     "bytes": 14135,
     "sha256": "9bc96f52ebb2c9824600fcea9b10ce4be22f1627a6dbe362704fcfc28d72484f",
-    "mtime": "2026-12-09T08:20:05.348Z"
+    "mtime": "2026-12-06T17:18:23.555Z"
    }
   ],
   "code": [
@@ -286,49 +286,49 @@
     "file": "tests/exp-w368b-solar16table.mjs",
     "bytes": 9097,
     "sha256": "8465851d2d189bbf42949dd8e26e850bdd702a24bebac4076c0a3ddda0301d4e",
-    "mtime": "2026-12-09T13:39:01.352Z"
+    "mtime": "2026-12-09T16:08:12.770Z"
    },
    {
     "file": "tests/lib-w318c-solar16.mjs",
     "bytes": 26844,
     "sha256": "d785a0f30d201ce5c0ef6bcdfbe1a9a5df8c246b815401b342910608c7a49294",
-    "mtime": "2026-12-09T08:20:05.472Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w299c-planets3d.mjs",
     "bytes": 16742,
     "sha256": "2a011b455f8fa09e351f853712c37e25a6322b2c87d5ef05d51815670aad50cc",
-    "mtime": "2026-12-09T08:20:05.468Z"
+    "mtime": "2026-12-06T17:18:23.666Z"
    },
    {
     "file": "tests/lib-w319a-axisheat.mjs",
     "bytes": 14679,
     "sha256": "8e9e99edcfe249d94ff151b0cd8d4cd6d7df50050aaeb618781e33aef5f9f70b",
-    "mtime": "2026-12-09T08:20:05.472Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-09T08:20:05.460Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-09T08:20:05.456Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-09T08:20:05.464Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-09T08:20:05.492Z"
+    "mtime": "2026-12-06T17:18:23.694Z"
    }
   ],
   "codeSha256": "0876f0a16f5e763eb53a4e20190a1320b39bb656c89d8cac74ced496f101e241",
@@ -419,11 +419,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1357,
-   "segments": 1188,
-   "closureShare": 0.2845
+   "names": 1358,
+   "segments": 1189,
+   "closureShare": 0.2848
   },
-  "scopeSha256": "7f68c3ba3f0210364428087493c40cdd7092b6362f3e693dba5e3d3222174af8",
+  "scopeSha256": "b85b2a6dc106fbfdf906a8ef2ebbbca7282ac64d8899c31000e112dd663e8c55",
   "scopeComplete": true,
   "inputsStable": [
    {
