@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第297便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:20:39.075Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:34:53.998Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "paper/data/solar-observations.csv",
@@ -178,11 +178,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1378,
-   "segments": 1209,
-   "closureShare": 0.2885
+   "names": 1379,
+   "segments": 1210,
+   "closureShare": 0.2889
   },
-  "scopeSha256": "1ab9ac24b20823542e145c81ab93e085d6cdd90e93ac8724259e09155d1616ba",
+  "scopeSha256": "7b19e0a68e0d2dace5e81dcd87ed2326237bd2f3ee24ef57130f4870d7e5c814",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -3367,7 +3367,7 @@
      "sid": 27.32885846186129,
      "eMean": 0.05494176955119052,
      "revN": 354,
-     "wallSec": 1.422
+     "wallSec": 1.183
     },
     {
      "label": "傾斜 5.145°(NASA NSSDC Moon Fact Sheet の軌道傾斜(黄道に対して))",
@@ -3376,7 +3376,7 @@
      "sid": 27.32753645997272,
      "eMean": 0.05518676069409869,
      "revN": 354,
-     "wallSec": 1.571
+     "wallSec": 1.677
     },
     {
      "label": "傾斜 5.16°(JPL SSD の平均要素の軌道傾斜(黄道))",
@@ -3385,7 +3385,7 @@
      "sid": 27.327531213933476,
      "eMean": 0.055188216752033496,
      "revN": 354,
-     "wallSec": 1.563
+     "wallSec": 1.394
     }
    ],
    "flat": {
@@ -3396,7 +3396,7 @@
     "sid": 27.32885846186129,
     "eMean": 0.05494176955119052,
     "revN": 354,
-    "wallSec": 1.422
+    "wallSec": 1.183
    },
    "incl": {
     "key": "ems-ref3d-5.145",
@@ -3406,7 +3406,7 @@
     "sid": 27.32753645997272,
     "eMean": 0.05518676069409869,
     "revN": 354,
-    "wallSec": 1.571
+    "wallSec": 1.677
    },
    "engineFlatT2": 8.765021737598444,
    "flatRel": 8.929621986580909e-7,
@@ -3977,314 +3977,314 @@
  },
  "ok": true,
  "timing": {
-  "mer-g0-h": {
-   "wallSec": 1.109
-  },
-  "mer-g0-h2": {
-   "wallSec": 2.099
-  },
-  "mer-grid0-h": {
-   "wallSec": 1.264
-  },
-  "mer-grid1-h": {
-   "wallSec": 1.189
-  },
-  "mer-grid2-h": {
-   "wallSec": 1.22
-  },
-  "mer-grid3-h": {
-   "wallSec": 1.29
-  },
-  "mer-grid4-h": {
-   "wallSec": 1.569
-  },
-  "mer-grid5-h": {
-   "wallSec": 1.319
-  },
-  "mer-grid6-h": {
-   "wallSec": 1.414
-  },
-  "mer-grid7-h": {
-   "wallSec": 1.39
-  },
-  "mer-grid8-h": {
-   "wallSec": 1.22
-  },
-  "mer-grid9-h": {
-   "wallSec": 1.423
-  },
-  "mer-grid10-h": {
-   "wallSec": 1.194
-  },
-  "mer-grid11-h": {
-   "wallSec": 1.319
-  },
-  "mer-grid12-h": {
-   "wallSec": 1.212
-  },
-  "mer-it0-h": {
-   "wallSec": 1.336
-  },
-  "mer-it1-h": {
-   "wallSec": 1.312
-  },
-  "mer-it2-h": {
-   "wallSec": 1.216
-  },
-  "mer-it3-h": {
-   "wallSec": 1.345
-  },
-  "mer-final-h2": {
-   "wallSec": 2.637
-  },
-  "mer-final-h": {
-   "wallSec": 1.433
-  },
-  "mer-fscan-0-0.1": {
-   "wallSec": 1.426
-  },
-  "mer-fscan-0-0.3": {
-   "wallSec": 1.328
-  },
-  "mer-fscan-0-0.5": {
-   "wallSec": 1.026
-  },
-  "mer-fscan-0-0.7": {
-   "wallSec": 1.28
-  },
-  "mer-fscan-0-0.9": {
-   "wallSec": 1.499
-  },
-  "mer-fscan-0-1": {
-   "wallSec": 1.338
-  },
   "plu-grid0-h": {
-   "wallSec": 10.55
+   "wallSec": 10.984
   },
   "plu-grid1-h": {
-   "wallSec": 10.71
+   "wallSec": 10.351
   },
   "plu-grid2-h": {
-   "wallSec": 11.595
+   "wallSec": 12.963
   },
   "plu-grid3-h": {
-   "wallSec": 11.37
+   "wallSec": 11.032
   },
   "plu-grid4-h": {
-   "wallSec": 11.202
+   "wallSec": 12.411
   },
   "plu-grid5-h": {
-   "wallSec": 10.9
+   "wallSec": 10.945
   },
   "plu-grid6-h": {
-   "wallSec": 11.085
+   "wallSec": 10.843
   },
   "plu-grid7-h": {
-   "wallSec": 11.466
+   "wallSec": 12.186
   },
   "plu-grid8-h": {
-   "wallSec": 11.178
+   "wallSec": 11.823
   },
   "plu-grid9-h": {
-   "wallSec": 11.391
+   "wallSec": 10.534
   },
   "plu-grid10-h": {
-   "wallSec": 11.797
+   "wallSec": 12.386
   },
   "plu-grid11-h": {
-   "wallSec": 12.191
+   "wallSec": 14.681
   },
   "plu-grid12-h": {
-   "wallSec": 10.354
+   "wallSec": 11.557
   },
   "plu-g0-h": {
-   "wallSec": 10.042
+   "wallSec": 11.137
   },
   "plu-g0-h2": {
-   "wallSec": 21.171
+   "wallSec": 22.714
   },
   "plu-it0-h": {
-   "wallSec": 12.783
+   "wallSec": 14.284
   },
   "plu-it1-h": {
-   "wallSec": 12.494
+   "wallSec": 10.562
   },
   "plu-final-h": {
-   "wallSec": 10.832
+   "wallSec": 11.208
   },
   "plu-final-h2": {
-   "wallSec": 22.433
+   "wallSec": 22.911
   },
   "plu-final-16-h": {
-   "wallSec": 21.376
+   "wallSec": 25.011
   },
-  "plu-fscan-0-0.1": {
-   "wallSec": 10.951
+  "mer-g0-h": {
+   "wallSec": 1.29
+  },
+  "mer-g0-h2": {
+   "wallSec": 1.865
+  },
+  "mer-grid0-h": {
+   "wallSec": 1.337
+  },
+  "mer-grid1-h": {
+   "wallSec": 1.406
+  },
+  "mer-grid2-h": {
+   "wallSec": 1.404
+  },
+  "mer-grid3-h": {
+   "wallSec": 1.424
+  },
+  "mer-grid4-h": {
+   "wallSec": 1.308
+  },
+  "mer-grid5-h": {
+   "wallSec": 1.587
+  },
+  "mer-grid6-h": {
+   "wallSec": 1.148
+  },
+  "mer-grid7-h": {
+   "wallSec": 1.484
+  },
+  "mer-grid8-h": {
+   "wallSec": 1.241
+  },
+  "mer-grid9-h": {
+   "wallSec": 1.516
+  },
+  "mer-grid10-h": {
+   "wallSec": 1.489
+  },
+  "mer-grid11-h": {
+   "wallSec": 0.991
+  },
+  "mer-grid12-h": {
+   "wallSec": 1.5
+  },
+  "mer-it0-h": {
+   "wallSec": 1.533
+  },
+  "mer-it1-h": {
+   "wallSec": 1.588
+  },
+  "mer-it2-h": {
+   "wallSec": 1.531
+  },
+  "mer-it3-h": {
+   "wallSec": 1.543
+  },
+  "mer-final-h": {
+   "wallSec": 1.324
+  },
+  "mer-final-h2": {
+   "wallSec": 2.079
   },
   "plu-fscan-0-0.3": {
-   "wallSec": 11.545
+   "wallSec": 9.961
+  },
+  "plu-fscan-0-0.1": {
+   "wallSec": 10.994
   },
   "plu-fscan-0-0.5": {
-   "wallSec": 10.602
-  },
-  "plu-fscan-0-0.7": {
-   "wallSec": 10.938
-  },
-  "plu-fscan-0-0.9": {
-   "wallSec": 11.28
+   "wallSec": 10.357
   },
   "plu-fscan-0-1": {
-   "wallSec": 11.022
+   "wallSec": 9.221
+  },
+  "plu-fscan-0-0.7": {
+   "wallSec": 10.327
+  },
+  "mer-fscan-0-0.1": {
+   "wallSec": 1.227
+  },
+  "mer-fscan-0-0.3": {
+   "wallSec": 1.544
+  },
+  "plu-fscan-0-0.9": {
+   "wallSec": 12.187
+  },
+  "mer-fscan-0-0.5": {
+   "wallSec": 1.252
+  },
+  "mer-fscan-0-0.7": {
+   "wallSec": 1.284
+  },
+  "mer-fscan-0-0.9": {
+   "wallSec": 1.216
+  },
+  "mer-fscan-0-1": {
+   "wallSec": 1.567
   },
   "plu-fscan-1-0.3": {
-   "wallSec": 11.786
+   "wallSec": 11.013
   },
   "plu-fscan-1-0.5": {
-   "wallSec": 12.05
+   "wallSec": 9.76
   },
   "plu-fscan-1-0.7": {
-   "wallSec": 10.612
-  },
-  "plu-fscan-1-0.9": {
-   "wallSec": 12.315
+   "wallSec": 12.724
   },
   "plu-fscan-1-1": {
-   "wallSec": 10.89
+   "wallSec": 10.484
+  },
+  "plu-fscan-1-0.9": {
+   "wallSec": 12.283
   },
   "ems-ex-g0-h": {
-   "wallSec": 6.381
+   "wallSec": 6.155
   },
   "ems-ex-g0-h2": {
-   "wallSec": 11.98
+   "wallSec": 11.553
   },
   "ems-ex-g0-h4": {
-   "wallSec": 24.249
+   "wallSec": 22.416
   },
   "ems-ex-gT-h": {
-   "wallSec": 7.405
+   "wallSec": 7.789
   },
   "ems-ex-gT-h2": {
-   "wallSec": 14.048
+   "wallSec": 13.292
   },
   "ems-ex-gT-h4": {
-   "wallSec": 28.255
+   "wallSec": 25.337
   },
   "ems-fix-h": {
-   "wallSec": 5.814
+   "wallSec": 5.576
   },
   "ems-fix-h2": {
-   "wallSec": 11.606
+   "wallSec": 10.804
   },
   "ems-fix-h4": {
-   "wallSec": 22.349
+   "wallSec": 22.82
   },
   "ems-fix-long": {
-   "wallSec": 17.159
+   "wallSec": 17.961
   },
   "ems-fix-earthE": {
-   "wallSec": 6.09
+   "wallSec": 6.985
   },
   "ems-long-g0": {
-   "wallSec": 18.501
+   "wallSec": 20.088
   },
   "ems-inv-W": {
-   "wallSec": 6.879
+   "wallSec": 5.742
   },
   "ems-inv-V": {
-   "wallSec": 3.734
+   "wallSec": 3.239
   },
   "ems-grid0-h": {
-   "wallSec": 6.483
+   "wallSec": 6.746
   },
   "ems-grid0-h2": {
-   "wallSec": 12.539
+   "wallSec": 13.481
   },
   "ems-grid1-h": {
-   "wallSec": 7.359
+   "wallSec": 6.804
   },
   "ems-grid1-h2": {
-   "wallSec": 14.102
+   "wallSec": 15.042
   },
   "ems-grid2-h": {
-   "wallSec": 7.629
+   "wallSec": 6.643
   },
   "ems-grid2-h2": {
-   "wallSec": 13.907
+   "wallSec": 12.922
   },
   "ems-grid3-h": {
-   "wallSec": 6.601
+   "wallSec": 6.763
   },
   "ems-grid3-h2": {
-   "wallSec": 15.535
+   "wallSec": 13.366
   },
   "ems-grid4-h": {
-   "wallSec": 7.441
+   "wallSec": 7.895
   },
   "ems-grid4-h2": {
-   "wallSec": 14.92
+   "wallSec": 11.884
   },
   "ems-grid5-h": {
-   "wallSec": 7.379
+   "wallSec": 6.093
   },
   "ems-grid5-h2": {
-   "wallSec": 13.416
+   "wallSec": 12.796
   },
   "ems-grid6-h": {
-   "wallSec": 7.014
+   "wallSec": 7.249
   },
   "ems-grid6-h2": {
-   "wallSec": 13.459
+   "wallSec": 12.051
   },
   "ems-grid7-h": {
-   "wallSec": 6.453
+   "wallSec": 6.007
   },
   "ems-grid7-h2": {
-   "wallSec": 14.222
+   "wallSec": 11.848
   },
   "ems-grid8-h": {
-   "wallSec": 6.983
+   "wallSec": 6.769
   },
   "ems-grid8-h2": {
-   "wallSec": 13.27
+   "wallSec": 13.455
   },
   "ems-grid9-h": {
-   "wallSec": 6.866
+   "wallSec": 6.907
   },
   "ems-grid9-h2": {
-   "wallSec": 12.271
+   "wallSec": 12.394
   },
   "ems-grid10-h": {
-   "wallSec": 6.874
+   "wallSec": 6.499
   },
   "ems-grid10-h2": {
-   "wallSec": 13.451
+   "wallSec": 12.434
   },
   "ems-grid11-h": {
-   "wallSec": 7.611
+   "wallSec": 6.519
   },
   "ems-grid11-h2": {
-   "wallSec": 14.905
+   "wallSec": 12.387
   },
   "ems-grid12-h": {
-   "wallSec": 7.426
+   "wallSec": 6.209
   },
   "ems-grid12-h2": {
-   "wallSec": 14.044
+   "wallSec": 12.217
   },
   "ems-grid13-h": {
-   "wallSec": 6.529
+   "wallSec": 6.291
   },
   "ems-grid13-h2": {
-   "wallSec": 12.29
-  },
-  "plu-inv-fit-V": {
-   "wallSec": 5.198
+   "wallSec": 10.905
   },
   "plu-inv-transfer-V": {
-   "wallSec": 6.858
+   "wallSec": 8.35
   },
   "plu-inv-transfer-W": {
-   "wallSec": 9.968
+   "wallSec": 8.612
+  },
+  "plu-inv-fit-V": {
+   "wallSec": 8.709
   }
  },
  "run": {
@@ -4448,5 +4448,5 @@
   "gain は普遍定数",
   "全系の保存則が閉じた"
  ],
- "elapsedS": 428.065
+ "elapsedS": 424.147
 }

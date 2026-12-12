@@ -1,4 +1,4 @@
-# 同一天体の家族の差分表と統廃合の候補(v1.50-b368・第283便b)
+# 同一天体の家族の差分表と統廃合の候補(v1.50-b369・第283便b)
 
 > **この文書は生成物である —— 手で直さない。** 器 `tests/exp-w283b-families.mjs` が、対象 html の内蔵プリセットを受理した後の実効 JSON(`validatePreset` の後)と、正本 `tests/out/calaudit-w249.json`(較正母集団)・凍結の写し `tests/fixtures/retired-w283b.json` から作る。QA `docs.families` が正本からこの文書を作り直して 1 字ずつ照合する。
 > 原仮定者の裁定(第73報)④「同一天体の似た内容のサンプルを統廃合する(内容を比較して提案)」への対応(統括の検証項目 R85)。**ここに並ぶのは候補であって実行ではない** —— どの本を畳むかは原仮定者の裁定で決める。観測版と DFM 版は 1 ID にしない。
@@ -420,10 +420,10 @@
 
 | 絵文字 | ID | familyRole | 推定の列 | 入力 | 分類・派生値 | 母集団 | geoPN | kFrame | D0 | D0pull | q | f(massCalibration) | relativeDrag | spaceMesh | 目的 | 門(testId) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🛰️ | `grcal` | primary | 主系列(母集団の外の家族の入口(primary)) | 基準 | principle | — | 0 | 0 | 0 | — | 2 | — | — | — | 時計・光の偏向・遅延を 1 本の弱場則で出す | — |
-| 🕰️ | `grcalGps` | variant | 比較(上のどれでもない) | 違う入力(本数・質量・位置・速度) | principle | — | 0 | 0 | 0 | — | 2 | — | — | — | GPS の時計差を重力項と速度項に分ける | `behavior.grcal3` |
-| 🌟 | `grcalLight` | variant | 比較(上のどれでもない) | 違う入力(質量・位置・速度) | principle | — | 0 | 0 | 0 | — | 2 | — | — | — | 太陽縁の光の偏向を同じ場から出す | `behavior.grcal3` |
-| ⏲️ | `grcalShapiro` | variant | 比較(上のどれでもない) | 違う入力(質量・位置・速度) | principle | — | 0 | 0 | 0 | — | 2 | — | — | — | 太陽の近くを往復する信号の遅れを見せる | `behavior.grcal3` |
+| 🛰️ | `grcal` | primary | 主系列(母集団の外の家族の入口(primary)) | 基準 | principle | — | 1 | 0 | 0 | — | 2 | — | — | — | 時計・光の偏向・遅延を 1 本の弱場則で出す | — |
+| 🕰️ | `grcalGps` | variant | 比較(上のどれでもない) | 違う入力(本数・質量・位置・速度) | principle | — | 1 | 0 | 0 | — | 2 | — | — | — | GPS の時計差を重力項と速度項に分ける | `behavior.grcal3` |
+| 🌟 | `grcalLight` | variant | 比較(上のどれでもない) | 違う入力(質量・位置・速度) | principle | — | 1 | 0 | 0 | — | 2 | — | — | — | 太陽縁の光の偏向を同じ場から出す | `behavior.grcal3` |
+| ⏲️ | `grcalShapiro` | variant | 比較(上のどれでもない) | 違う入力(質量・位置・速度) | principle | — | 1 | 0 | 0 | — | 2 | — | — | — | 太陽の近くを往復する信号の遅れを見せる | `behavior.grcal3` |
 
 **鍵ごとの差**(physics の同じ鍵 24):
 

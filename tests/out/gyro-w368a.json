@@ -3,7 +3,7 @@
  "libVersion": "w368a-gyro-lib-1",
  "generator": "tests/exp-w368a-gyro.mjs",
  "target": "beta/index.html",
- "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し)・(2026-12-06)・統括の検証項目 R566",
  "decl": {
   "zeroBooks": [
@@ -544,7 +544,7 @@
  "pageErrors": [],
  "timing": {
   "measure": {
-   "wallSec": 168.091
+   "wallSec": 154.535
   }
  },
  "gates": {
@@ -578,19 +578,19 @@
   "nan": true
  },
  "ok": true,
- "elapsedS": 554.69,
+ "elapsedS": 493.964,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便a",
   "target": "beta/index.html",
-  "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
-  "generatedAt": "2026-12-09T13:47:38.002Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:30:58.177Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7813061,
-    "sha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
-    "mtime": "2026-12-09T11:44:52.701Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -598,43 +598,43 @@
     "file": "tests/exp-w368a-gyro.mjs",
     "bytes": 26856,
     "sha256": "b42aad9311eefb21b5e422bebee280cbb6c51603f806270b746224d953ca105d",
-    "mtime": "2026-12-09T13:38:17.100Z"
+    "mtime": "2026-12-09T16:08:12.770Z"
    },
    {
     "file": "tests/lib-w368a-gyro.mjs",
     "bytes": 9934,
     "sha256": "ef2078b512d3b585301c423127f3ee4dad62c26a1b87000152aadf84d2f8f0b1",
-    "mtime": "2026-12-09T08:20:17.505Z"
+    "mtime": "2026-12-09T16:08:12.782Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-09T08:20:05.460Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-09T08:20:05.456Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-09T08:20:05.464Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    },
    {
     "file": "tests/lib-w359c-gyroadopt.mjs",
     "bytes": 19689,
     "sha256": "e95a876c46a89a2953e82ad0b7824c29696239852a10c9c168c17f815831ff8e",
-    "mtime": "2026-12-09T08:20:05.532Z"
+    "mtime": "2026-12-06T17:18:23.738Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-09T08:20:05.492Z"
+    "mtime": "2026-12-06T17:18:23.694Z"
    }
   ],
   "codeSha256": "d662726e26cca335ad98b065bfa1f463a32753ef4e1716b30d3c3a4ed6fcecaa",
@@ -751,11 +751,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1350,
-   "segments": 1181,
-   "closureShare": 0.2819
+   "names": 1351,
+   "segments": 1182,
+   "closureShare": 0.2823
   },
-  "scopeSha256": "c798f040d7afce5cf22247af250a22d5052a9c35516876e0a0c7e43ac8207fb7",
+  "scopeSha256": "ac4d4c392addf9905c32730a4b3a97f10f1fe2192fc783e2c2c95c4036ec645b",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

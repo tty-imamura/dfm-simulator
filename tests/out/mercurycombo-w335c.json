@@ -334,7 +334,7 @@
   "今の組(G_loc 受け手 n = 2 + K1)は凍結の基準"
  ],
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の決断(2026-11-12)「回転の並進引きずりが近点移動に効くのではないか —— 斜め軌道なので位置で影響が変化する」「回転引きずり有りの組み合わせも検証する」・原仮定者の補足(2026-11-12)「距離の変化による並進引きずりについて、水星での影響を組み合わせとして確認する」・原仮定者の回答(2026-11-12 —— AN646・AN650・AN655・AN657)・統括の検証項目 R330",
  "geom": {
@@ -20312,25 +20312,25 @@
  ],
  "timing": {
   "pure": {
-   "wallSec": 0.251
+   "wallSec": 0.258
   },
   "books": {
-   "wallSec": 0.252
+   "wallSec": 0.258
   },
   "decomp": {
-   "wallSec": 0.994
+   "wallSec": 0.854
   },
   "combos": {
-   "wallSec": 1.17
+   "wallSec": 1.059
   },
   "position": {
-   "wallSec": 4.687
+   "wallSec": 3.361
   },
   "mix": {
-   "wallSec": 9.883
+   "wallSec": 8.318
   },
   "controls": {
-   "wallSec": 12.407
+   "wallSec": 9.752
   }
  },
  "gates": {
@@ -20347,19 +20347,19 @@
   "controls": true
  },
  "ok": true,
- "elapsedS": 14.613,
+ "elapsedS": 11.35,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第335便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:34:03.515Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:27:27.485Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -20504,11 +20504,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1333,
-   "segments": 1164,
-   "closureShare": 0.2789
+   "names": 1334,
+   "segments": 1165,
+   "closureShare": 0.2793
   },
-  "scopeSha256": "2c614e4eff2752f084d78f110233259d5b0d15823c1c21beff41dbcdafe04d69",
+  "scopeSha256": "b68af89628928d718dd49417d6fb9b0433cbe78f591e8002e4c918865f45593d",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

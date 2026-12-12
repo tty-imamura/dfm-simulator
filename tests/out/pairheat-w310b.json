@@ -3,7 +3,7 @@
  "libVersion": "w310b-pairheat-lib-1",
  "generator": "tests/exp-w310b-pairheat.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "決断事項 AN370(対の熱 —— 相反の関係を測る・規則は裁定待ち)・AN373・AN365・AN371・原仮定者の裁定(第107報・第108報)・統括の検証項目 R223",
  "maintainVersion": "w309b-maintain-1",
  "ledgerVersion": "w310b-holdledger-1",
@@ -3826,37 +3826,37 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0
+   "wallSec": 0.001
   },
   "R": {
-   "wallSec": 0.197
+   "wallSec": 0.159
   },
   "T": {
-   "wallSec": 0.107
+   "wallSec": 0.053
   },
   "F": {
-   "wallSec": 0.136
+   "wallSec": 0.121
   },
   "U": {
-   "wallSec": 0.318
+   "wallSec": 0.203
   },
   "H": {
-   "wallSec": 0.03
+   "wallSec": 0.027
   }
  },
- "elapsedS": 2.401,
+ "elapsedS": 2.214,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第310便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:37.678Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:27:39.503Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -3866,9 +3866,9 @@
    },
    {
     "file": "tests/out/recheck-w309c.json",
-    "bytes": 96684,
-    "sha256": "a1a604cfb82244d6595b8628d5a360a9ecffebb553ef82d0addee68d3a84dd27",
-    "mtime": "2026-12-09T23:08:15.656Z"
+    "bytes": 96683,
+    "sha256": "13784781b3ac1e85f63b6b02b5835bf50d32e5a0d773ff063949985f4a31f398",
+    "mtime": "2026-12-12T12:14:00.831Z"
    }
   ],
   "code": [
@@ -3980,11 +3980,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1384,
-   "segments": 1215,
-   "closureShare": 0.2901
+   "names": 1385,
+   "segments": 1216,
+   "closureShare": 0.2905
   },
-  "scopeSha256": "3d60c620c640f35a9bc1ce78992f9e6274059f8e1ae6f6931705fcf8155b09f2",
+  "scopeSha256": "e3be825e5edd857739c9b73764c27498578aa22a121dfdbe16362c159f6f6e2a",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -3995,7 +3995,7 @@
    },
    {
     "file": "tests/out/recheck-w309c.json",
-    "stableSha256": "e1863c50047d223083bad9ceca7aa8165c96e9e033ff8511a1a147b28ee83e83",
+    "stableSha256": "dc6f6596f4ca9ce4709033562d7a5b52c3f37c5d4edd05004291859ef81de3a1",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
