@@ -44723,6 +44723,8 @@ const CK_SC=["t","resPx","resPy","resL","radE","radL","wallEin","wallEout","wall
   "gLocN","gLocWork","gLocPx","gLocPy","gLocPz","gLocPsiMax","gLocDGMax",
   "j2N","j2A2Max","j2R2Max","j2FigLx","j2FigLy","j2FigLz",   // 第305便c(R201): 三次元の J₂ の帳簿(宣言した本だけ鍵がある —— 無い本は undefined で素通り)
   "inertialDragE0","inertialDragSemicMiss",
+  "meshCoordPx","meshCoordPy","meshCoordL","meshCoordE","meshCoordEmesh","meshCoordChi","meshCoordN","meshCoordStop","meshCoordDvI","meshCoordDvE6",
+  "meshCoordSrc","meshCoordRemoval","meshCoordSink","meshCoordOut","meshCoordGive","meshCoordSinkL","meshCoordSinkGive","meshCoordSinkN",   // 第369便q: 座標変換慣性(_meshCoordForce)の累計の帳簿(Px・Py・L・E・Emesh・SinkL・SinkGive・SinkN —— += で步をまたいで積む)と直近の步の読み口(数・文字列・null —— 步ごとに書き直す)。前は退役の本だけが通る道で、写しの外だった
   "resPz","resLx","resLy","g3ConPx","g3ConPy","g3ConPz","g3ConLx","g3ConLy","g3ConLz","g3WorkE","g3WorkKE","g3SpinE","g3WorkN","g3AxisTurnN"];   // 第322便a(R270): geoPN=2 の三次元のリザーバの残りの成分・拘束の口座・仕事の口座・軸が回った回数(三次元の本だけ鍵がある —— 二次元の本は undefined で素通り)   // 第302便d: semic の帳簿の起点 E₀(最初の步の核の前)と写しの無い步の数(semic の本だけ —— 他の本は undefined で素通り)   // 第302便b(R187): 局所重力 G_loc の帳簿(宣言した本だけ鍵がある —— 無い本は undefined で素通り)   // 第301便f: 近点サブステップの近点半径(auto は走行中の最小値 —— 次の步が読む)と計数   // 第293便e: 合成則 solve の帳簿(宣言の無い本では undefined —— 復元で素通り)   // 第292便d: 明示潮汐の帳簿(宣言の無い本では undefined —— 復元で素通り)   // 第290便c: 慣性引きずりの指紋と帳簿(宣言の無い本では undefined —— 復元で素通り)
 // 第299便a(統括の検証項目 R169・AN277 ⑥): 慣性決定力の**直近の步の値・累計・核の標本**(CK_SC・CK_ARRS の外 —— 宣言した本だけ鍵・配列がある)。
 // チェックポイントと A/B・アプリ内実測の複製(cloneSimState)が**同じ 1 組の写し**で運ぶ(旧: 三次元の帳簿 dL3・軸引きずりの帳簿・累計と
@@ -44829,7 +44831,8 @@ const SIM_STEP_SCRATCH=Object.freeze(["dQi","arep","arepD","ax","ay","az3","sumW
   "_rdMaintBgOld",   // 第320便a(AN475・R262): 読み (b) の本の直近の步の受け手ごとの第319便a の契約の熱(步の作業)
   "_rdIsqRs",   // 第320便a(AN471・R262): 源のモーメントの半径 R_src(invSq.sourceMoment の本だけ・步の頭で宣言と状態から作り直す)
   "_rdMaintSrcLast","_rdMaintSrcComp","_rdMaintSrcOm","_rdMaintSrcV","_rdMaintSrcSM","_rdMaintSrcAcc",   // 第319便a(R258): 源ごとの維持の直近の步の源ごとの記録・合成の 1 回の量・Ω_I と I・源の列・和と累計の作業(步の頭で 0 から —— 読み口は直近の値を見せるだけ)
-  "_rdMaintLast"]);   // 第309便b(R219): 維持の型の直近の步の 1 步の量(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第309便a: 新則の步の作業(引きずりの半径・質量・β・回転の係数・軸の対ごとの ω・点の作業 —— 步の頭で作り直す・読み口は自前に作る)   // 第308便b(R215): axisHold の受け手 × 源の ω_ij の記録(核の頭で 0 から)と步の力積の作業(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第302便d: semic の写しの粒子数と旗(同じ步の核の前に書き、同じ步の引きずりが読んで _rdQOk を下ろす —— 次の步は読まない。位置の写し _rdQX/QY/QZ は核の標本 INERTIAL_DRAG_CK_SAMPLES)   // 第302便b: 局所重力の ψ と補正の加速度(力の評価ごとに 0 から積む)   // _pkC は対ループの核の引数の入れ物(呼ぶたびに張り直す —— 中の参照は上の作業配列)
+  "_rdMaintLast",   // 第309便b(R219): 維持の型の直近の步の 1 步の量(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第309便a: 新則の步の作業(引きずりの半径・質量・β・回転の係数・軸の対ごとの ω・点の作業 —— 步の頭で作り直す・読み口は自前に作る)   // 第308便b(R215): axisHold の受け手 × 源の ω_ij の記録(核の頭で 0 から)と步の力積の作業(步の頭で 0 から —— 読み口は直近の値を見せるだけ)   // 第302便d: semic の写しの粒子数と旗(同じ步の核の前に書き、同じ步の引きずりが読んで _rdQOk を下ろす —— 次の步は読まない。位置の写し _rdQX/QY/QZ は核の標本 INERTIAL_DRAG_CK_SAMPLES)   // 第302便b: 局所重力の ψ と補正の加速度(力の評価ごとに 0 から積む)   // _pkC は対ループの核の引数の入れ物(呼ぶたびに張り直す —— 中の参照は上の作業配列)
+  "_mcSnap"]);   // 第369便q: 座標変換慣性の実キックの控えの写し(_meshCoordForce が步の中で _mcRec から set で全部を書き直してから読む —— 次の步は読まない)
 // 第302便e(DECISIONS v60 AN305 ②⑧・統括の検証項目 R189): **状態の契約の外に置く派生の鍵**(毎步・遅延で宣言と状態から作り直すキャッシュ・作業の入れ物・照合の印)。
 //   複製(cloneSimState —— 新しく組んだ sim)と復帰がこれを運ばなくても、次の步が同じ値を作り直す(在位の全本の複製・復帰・持ち越しの同一は器 tests/exp-w301f-clone.mjs が測る)。
 //   lint.stateContract302(器 tests/exp-w302e-statecontract.mjs)は「步で値が変わる sim の鍵は CK_ARRS・CK_SC・CK_DEEP・SIM_STEP_SCRATCH・SIM_BUILD_RESET と機能ごとの写し
@@ -44848,7 +44851,9 @@ const SIM_STATE_DERIVED=Object.freeze([
   {key:"zonal", kind:"cache", ja:"帯状重力の宣言の写し(係数 _A は遅延のキャッシュ)"},
   {key:"_rdRadArr", kind:"cache", ja:"引きずりの半径(第309便a —— dragCoreDefault・invSq の本だけ。宣言と宣言半径から步の頭で作り直す)"},
   {key:"_rdLenSI", kind:"cache", ja:"本の長さの単位の SI の倍率 10^L(第309便a —— dragCoreDefault を宣言した本と、第312便b の galaxyAxial.rdPow 1・2 で refRadius を省略した本だけ build が本の scaleExp から作る定数)"},
-  {key:"_rdRuleSI", kind:"cache", ja:"本の長さと質量の単位の SI の倍率 {lenSI:10^L, massSI:10^M}(第313便a —— invSq.rdRule を宣言した本だけ build が本の scaleExp から作る定数。読み口の κ₀ の SI だけが読む —— 力学は読まない)"}]);
+  {key:"_rdRuleSI", kind:"cache", ja:"本の長さと質量の単位の SI の倍率 {lenSI:10^L, massSI:10^M}(第313便a —— invSq.rdRule を宣言した本だけ build が本の scaleExp から作る定数。読み口の κ₀ の SI だけが読む —— 力学は読まない)"},
+  {key:"_mc", kind:"work", ja:"座標変換慣性の作業の入れ物(第369便q —— 粒子ごとの Δv・除去の要求・集積。粒子の数が変われば遅延で作り直し、步ごとに対象の粒子の欄を書き直してから読む)"},
+  {key:"_mcRec", kind:"work", ja:"座標変換慣性の実キックの控え(第369便q —— 同じ步の核が += で積み、同じ步の _meshCoordForce が読んだ直後に 0 へ戻す。步の境では常に 0 —— 新しく組んだ sim の遅延確保の 0 と同じ)"}]);
 function ckDeep(v){
   if(v===null || typeof v!=="object") return v;
   if(ArrayBuffer.isView(v)) return v.slice();
@@ -44879,7 +44884,8 @@ const SIM_BUILD_RESET=Object.freeze([
   {feature:"coord3d", ja:"三次元の軸の宣言値・歳差・規定運動の帳簿(二次元の本へ持ち越さない)", keys:["sa0x","sa0y","sa0z","sapx","sapy","sapz","saOm","spin3PrescL","spin3PrescN"]},
   {feature:"geo2v3", ja:"geoPN=2 の三次元の u の履歴の z・リザーバの残りの成分・拘束と仕事の口座・作業(第322便a —— 三次元の本は coord3dPrepare が張り直す)", keys:["uPz","resPz","resLx","resLy","_g3"], re:/^g3[A-Z]/},
   {feature:"shapeToy3", ja:"三次元の参照模型の帳簿と作業(SHAPE_TOY3_SC・控え)", keys:["_st3P","_st3C","_st3V","cfVzS"], list:"SHAPE_TOY3_SC"},
-  {feature:"shapeToy", ja:"参照模型の潜在・Core 力学・渦巻の状態と乱数(updateRadii の遅延初期化を新しく組んだ sim と同じ順・同じ乱数にする)", keys:["_stRng","_spRng","_stG","_spG","_stSeed"], list:"SHAPE_TOY_CK_ARRS"}]);
+  {feature:"shapeToy", ja:"参照模型の潜在・Core 力学・渦巻の状態と乱数(updateRadii の遅延初期化を新しく組んだ sim と同じ順・同じ乱数にする)", keys:["_stRng","_spRng","_stG","_spG","_stSeed"], list:"SHAPE_TOY_CK_ARRS"},
+  {feature:"meshCoord", ja:"座標変換慣性と空間メッシュの力の作業(第369便q —— 天体の写しの入れ物 _smBd・同段階置換の残余トルクと角運動量の控え。build の既存のリセットが触らない鍵 —— 本を切り替えた後に残さない)", keys:["_smBd","_mcPreS","_mcPreL","_mcSnap4","_mcSnap5"]}]);
 const SIM_BUILD_INIT=Object.freeze({_pkC:null, _kKind:0});   // makeSim の初期形にある鍵(初期値へ戻す)
 function simBuildResetKeys(S){
   const out=[], lists={SHAPE_TOY3_SC, SHAPE_TOY_CK_ARRS};
