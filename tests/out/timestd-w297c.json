@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第297便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T19:19:54.377Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:46:29.746Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -108,7 +108,7 @@
   "ids": null,
   "base": null,
   "loadErrors": [],
-  "wallSec": 739.6,
+  "wallSec": 630.4,
   "notClaim": [
    "画面の 360 步で 43″ や近点率を測った",
    "刻みの門は物理の合否",
@@ -132,11 +132,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1356,
-   "segments": 1187,
-   "closureShare": 0.2823
+   "names": 1357,
+   "segments": 1188,
+   "closureShare": 0.2828
   },
-  "scopeSha256": "a86cdacc88d2683bace3f461c2c130497ac5522d212f461bd286a1f0d3be8cab",
+  "scopeSha256": "2f24b8e59b200c2602d516304580a360bda794cf2374f341f9e69a7b23695b45",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -186,7 +186,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.018
+   "wallSec": 0.016
   },
   {
    "id": "grcal",
@@ -206,7 +206,7 @@
    "scaleT": null,
    "steps": 600,
    "tObsSteps": 600,
-   "maxR": 179.998,
+   "maxR": 180.001,
    "clamp": [
     0,
     0
@@ -214,7 +214,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.01
+   "wallSec": 0.019
   },
   {
    "id": "grcalGps",
@@ -234,7 +234,7 @@
    "scaleT": null,
    "steps": 600,
    "tObsSteps": 600,
-   "maxR": 250,
+   "maxR": 250.084,
    "clamp": [
     0,
     0
@@ -242,7 +242,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.014
+   "wallSec": 0.021
   },
   {
    "id": "grcalLight",
@@ -270,7 +270,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.02
+   "wallSec": 0.014
   },
   {
    "id": "grcalShapiro",
@@ -298,7 +298,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.015
+   "wallSec": 0.006
   },
   {
    "id": "projectile",
@@ -332,7 +332,7 @@
    ],
    "fails": [],
    "status": "ok",
-   "wallSec": 0.041
+   "wallSec": 0.026
   },
   {
    "id": "echo",
@@ -360,7 +360,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.107
+   "wallSec": 0.089
   },
   {
    "id": "boxone",
@@ -393,7 +393,7 @@
    ],
    "fails": [],
    "status": "ok",
-   "wallSec": 0.445
+   "wallSec": 0.463
   },
   {
    "id": "boxtrans",
@@ -427,7 +427,7 @@
    ],
    "fails": [],
    "status": "ok",
-   "wallSec": 0.61
+   "wallSec": 0.412
   },
   {
    "id": "boxrot",
@@ -437,25 +437,30 @@
    "fit": false,
    "timeScale": 2,
    "tsOld": null,
-   "stepDt": null,
-   "dtApp": 0.016,
+   "stepDt": 0.0064,
+   "dtApp": 0.0064,
    "timeRef": {
     "basis": "observe",
-    "tObs": 9.6,
-    "note": "観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)"
+    "tObs": 3.84,
+    "note": "観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)・検査の窓は 1/4 回転(4909 步)"
    },
    "scaleT": null,
    "steps": 600,
    "tObsSteps": 600,
-   "maxR": 260,
+   "maxR": 189.994,
    "clamp": [
     0,
     0
    ],
    "solveFail": 0,
+   "maxRHalf": 189.997,
+   "clampHalf": [
+    0,
+    0
+   ],
    "fails": [],
    "status": "ok",
-   "wallSec": 0.536
+   "wallSec": 0.38
   },
   {
    "id": "boxexpand",
@@ -483,7 +488,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.479
+   "wallSec": 0.225
   },
   {
    "id": "boxcomoving",
@@ -511,7 +516,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.134
+   "wallSec": 0.149
   },
   {
    "id": "boxbound",
@@ -539,7 +544,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.026
+   "wallSec": 0.024
   },
   {
    "id": "boxbreath",
@@ -602,7 +607,7 @@
    "stateRel": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.049
+   "wallSec": 0.031
   },
   {
    "id": "probeH",
@@ -630,7 +635,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.126
+   "wallSec": 0.081
   },
   {
    "id": "freebox",
@@ -658,7 +663,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.444
+   "wallSec": 0.429
   },
   {
    "id": "cosmicweb",
@@ -686,7 +691,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 8.169
+   "wallSec": 6.531
   },
   {
    "id": "galaxy",
@@ -714,7 +719,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 4.066
+   "wallSec": 2.974
   },
   {
    "id": "galaxyStd",
@@ -742,7 +747,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 3.751
+   "wallSec": 3.324
   },
   {
    "id": "galaxyGeo2",
@@ -770,7 +775,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 5.475
+   "wallSec": 3.337
   },
   {
    "id": "galaxyGeo2Flat3d",
@@ -799,7 +804,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 6.37
+   "wallSec": 7.296
   },
   {
    "id": "galaxyGeo2Thick3d",
@@ -828,7 +833,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 7.241
+   "wallSec": 4.644
   },
   {
    "id": "galaxyGeo2ThickTilt3d",
@@ -857,7 +862,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 6.896
+   "wallSec": 5.299
   },
   {
    "id": "galaxyDB",
@@ -885,7 +890,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 3.054
+   "wallSec": 1.837
   },
   {
    "id": "darkrotor",
@@ -1065,7 +1070,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.61
+   "wallSec": 1.932
   },
   {
    "id": "axisBarStill",
@@ -1093,7 +1098,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 8.583
+   "wallSec": 6.542
   },
   {
    "id": "axisBarArms",
@@ -1121,7 +1126,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 8.081
+   "wallSec": 6.58
   },
   {
    "id": "axisBarReach",
@@ -1149,7 +1154,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 9.318
+   "wallSec": 5.483
   },
   {
    "id": "selfRotor",
@@ -1196,7 +1201,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.92
+   "wallSec": 1.695
   },
   {
    "id": "galaxyMeshSpiralGeoToy",
@@ -1396,7 +1401,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.355
+   "wallSec": 0.318
   },
   {
    "id": "shapeToyDisk",
@@ -1425,7 +1430,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.604
+   "wallSec": 0.357
   },
   {
    "id": "shapeToyArm",
@@ -1454,7 +1459,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.4
+   "wallSec": 0.251
   },
   {
    "id": "shapeToySpiral",
@@ -1483,7 +1488,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.648
+   "wallSec": 1.018
   },
   {
    "id": "shapeToyClusterCore",
@@ -1512,7 +1517,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.648
+   "wallSec": 0.267
   },
   {
    "id": "shapeToyDiskCore",
@@ -1541,7 +1546,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.716
+   "wallSec": 0.327
   },
   {
    "id": "shapeToyArmCore",
@@ -1570,7 +1575,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.331
+   "wallSec": 0.145
   },
   {
    "id": "shapeToySpiralCore",
@@ -1599,7 +1604,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.42
+   "wallSec": 0.691
   },
   {
    "id": "lensing",
@@ -1655,7 +1660,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.002
+   "wallSec": 0.003
   },
   {
    "id": "blens",
@@ -1683,7 +1688,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.007
+   "wallSec": 0.003
   },
   {
    "id": "reddening",
@@ -1711,7 +1716,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.188
+   "wallSec": 0.275
   },
   {
    "id": "gas",
@@ -1739,7 +1744,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 4.537
+   "wallSec": 3.317
   },
   {
    "id": "pressure",
@@ -1767,7 +1772,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 5.41
+   "wallSec": 2.693
   },
   {
    "id": "conduction",
@@ -1795,7 +1800,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.144
+   "wallSec": 0.062
   },
   {
    "id": "frictionHeat",
@@ -1823,7 +1828,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.074
+   "wallSec": 0.541
   },
   {
    "id": "coolrace",
@@ -1851,7 +1856,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.003
+   "wallSec": 0.001
   },
   {
    "id": "convection",
@@ -1879,7 +1884,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 3.286
+   "wallSec": 2.22
   },
   {
    "id": "buoyancy",
@@ -1907,7 +1912,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 4.374
+   "wallSec": 3.31
   },
   {
    "id": "cooling",
@@ -1935,7 +1940,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 3.297
+   "wallSec": 2.194
   },
   {
    "id": "emergent",
@@ -1963,7 +1968,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.409
+   "wallSec": 0.993
   },
   {
    "id": "emergent2",
@@ -1991,7 +1996,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.372
+   "wallSec": 1.137
   },
   {
    "id": "chain2",
@@ -2019,7 +2024,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.867
+   "wallSec": 0.887
   },
   {
    "id": "chaincycle",
@@ -2047,7 +2052,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.099
+   "wallSec": 0.756
   },
   {
    "id": "earthMoon",
@@ -2166,7 +2171,7 @@
    "cdtOverCam": 4368.45,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.106
+   "wallSec": 0.041
   },
   {
    "id": "earthMoonTide",
@@ -2257,7 +2262,7 @@
    "cdtOverCam": 4368.45,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.584
+   "wallSec": 0.27
   },
   {
    "id": "earthMoonInertial",
@@ -2402,7 +2407,7 @@
    "cdtOverCam": 1965.8,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.064
+   "wallSec": 0.031
   },
   {
    "id": "earthMoonSunInertial",
@@ -2520,7 +2525,7 @@
    "cdtOverCam": 1965.8,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.184
+   "wallSec": 0.09
   },
   {
    "id": "earthMoonOnly3d",
@@ -2585,7 +2590,7 @@
    "cdtOverCam": 1965.8,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.08
+   "wallSec": 0.035
   },
   {
    "id": "earthMoonDiagOne",
@@ -2676,7 +2681,7 @@
    "cdtOverCam": 9.12805,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.214
+   "wallSec": 0.129
   },
   {
    "id": "qLockRadialAuditQ3",
@@ -2740,7 +2745,7 @@
    "cdtOverCam": 9.12805,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.153
+   "wallSec": 0.113
   },
   {
    "id": "mercury",
@@ -2804,7 +2809,7 @@
    "cdtOverCam": 0.0745774,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.048
+   "wallSec": 0.023
   },
   {
    "id": "mercuryReal",
@@ -2868,7 +2873,7 @@
    "cdtOverCam": 79.1175,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.04
+   "wallSec": 0.024
   },
   {
    "id": "mercurySunInertial",
@@ -2959,7 +2964,7 @@
    "cdtOverCam": 79.1175,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.103
+   "wallSec": 0.071
   },
   {
    "id": "mercurySunInertial3d",
@@ -3024,7 +3029,7 @@
    "cdtOverCam": 48.6876,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.907
+   "wallSec": 1.205
   },
   {
    "id": "venusSunInertial3d",
@@ -3089,7 +3094,7 @@
    "cdtOverCam": 80.8364,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.572
+   "wallSec": 1.267
   },
   {
    "id": "marsSunInertial3d",
@@ -3154,7 +3159,7 @@
    "cdtOverCam": 109.841,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.531
+   "wallSec": 1.044
   },
   {
    "id": "jupiterSunInertial3d",
@@ -3219,7 +3224,7 @@
    "cdtOverCam": 207.82,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.471
+   "wallSec": 1.048
   },
   {
    "id": "saturnSunInertial3d",
@@ -3284,7 +3289,7 @@
    "cdtOverCam": 286.714,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.194
+   "wallSec": 1.031
   },
   {
    "id": "saturnRingInertial3d",
@@ -3349,7 +3354,7 @@
    "cdtOverCam": 13.3754,
    "fails": [],
    "status": "ok",
-   "wallSec": 6.945
+   "wallSec": 4.637
   },
   {
    "id": "uranusSunInertial3d",
@@ -3414,7 +3419,7 @@
    "cdtOverCam": 408.856,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.56
+   "wallSec": 1.11
   },
   {
    "id": "neptuneSunInertial3d",
@@ -3479,7 +3484,7 @@
    "cdtOverCam": 528.123,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.44
+   "wallSec": 1.172
   },
   {
    "id": "solarSystem16Inertial3d",
@@ -3545,7 +3550,7 @@
    "cdtOverCam": 0.010621,
    "fails": [],
    "status": "ok",
-   "wallSec": 323.684
+   "wallSec": 246.422
   },
   {
    "id": "internalHeatBudget3d",
@@ -3611,7 +3616,7 @@
    "cdtOverCam": 0.00796577,
    "fails": [],
    "status": "ok",
-   "wallSec": 248.267
+   "wallSec": 246.541
   },
   {
    "id": "mercuryGeoToy3",
@@ -3783,7 +3788,7 @@
    "cdtOverCam": 57.859,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.061
+   "wallSec": 0.036
   },
   {
    "id": "venusReal",
@@ -3847,7 +3852,7 @@
    "cdtOverCam": 124.364,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.058
+   "wallSec": 0.073
   },
   {
    "id": "marsMoonsReal",
@@ -3911,7 +3916,7 @@
    "cdtOverCam": 819.487,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.047
+   "wallSec": 0.086
   },
   {
    "id": "plutoCharonReal",
@@ -4056,7 +4061,7 @@
    "cdtOverCam": 21883.9,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.092
+   "wallSec": 0.205
   },
   {
    "id": "plutoCharonInertial",
@@ -4147,7 +4152,7 @@
    "cdtOverCam": 21883.9,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.153
+   "wallSec": 0.31
   },
   {
    "id": "plutoCharonSyncZero",
@@ -4265,7 +4270,7 @@
    "cdtOverCam": 145.286,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.829
+   "wallSec": 1.779
   },
   {
    "id": "neptuneReal",
@@ -4329,7 +4334,7 @@
    "cdtOverCam": 1006.76,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.026
+   "wallSec": 0.049
   },
   {
    "id": "alphaCenAB",
@@ -4393,7 +4398,7 @@
    "cdtOverCam": 332.719,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.055
+   "wallSec": 0.099
   },
   {
    "id": "alphaCenABDFM",
@@ -4484,7 +4489,7 @@
    "cdtOverCam": 235.244,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.052
+   "wallSec": 0.095
   },
   {
    "id": "siriusABDFM",
@@ -4577,7 +4582,7 @@
    "cdtOverCam": 235.244,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.325
+   "wallSec": 2.901
   },
   {
    "id": "alphaCenABInertial3d",
@@ -4643,7 +4648,7 @@
    "cdtOverCam": 332.719,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.492
+   "wallSec": 2.541
   },
   {
    "id": "alphaCenABInertial3dJ",
@@ -4709,7 +4714,7 @@
    "cdtOverCam": 332.719,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.768
+   "wallSec": 3.414
   },
   {
    "id": "psrDoubleABInertial3d",
@@ -4775,7 +4780,7 @@
    "cdtOverCam": 6.68821,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.932
+   "wallSec": 3.814
   },
   {
    "id": "psrDoubleAB",
@@ -4839,7 +4844,7 @@
    "cdtOverCam": 6.68821,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.058
+   "wallSec": 0.134
   },
   {
    "id": "psrDoubleABDFM",
@@ -4985,7 +4990,7 @@
    "cdtOverCam": 26.4112,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.079
+   "wallSec": 0.115
   },
   {
    "id": "psrJ1946DFM",
@@ -5049,7 +5054,7 @@
    "cdtOverCam": 4.18313,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.071
+   "wallSec": 0.051
   },
   {
    "id": "psrDoubleABPN",
@@ -5275,7 +5280,7 @@
    "cdtOverCam": 20.1814,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.091
+   "wallSec": 0.067
   },
   {
    "id": "psrB1534DFM",
@@ -5393,7 +5398,7 @@
    "cdtOverCam": 0.313597,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.079
+   "wallSec": 0.097
   },
   {
    "id": "inertialDragPair",
@@ -5457,7 +5462,7 @@
    "cdtOverCam": 0.882658,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.072
+   "wallSec": 0.112
   },
   {
    "id": "chainDiskToy",
@@ -5617,7 +5622,7 @@
    "cdtOverCam": 2.67891,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.029
+   "wallSec": 0.081
   },
   {
    "id": "coord3dSpinPrecess",
@@ -5682,7 +5687,7 @@
    "cdtOverCam": 0.882526,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.045
+   "wallSec": 0.059
   },
   {
    "id": "twoBodyGyro3d",
@@ -5747,7 +5752,7 @@
    "cdtOverCam": 0.617067,
    "fails": [],
    "status": "ok",
-   "wallSec": 2.404
+   "wallSec": 4.034
   },
   {
    "id": "twoBodyOnly3d",
@@ -5812,7 +5817,7 @@
    "cdtOverCam": 1.74533,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.982
+   "wallSec": 1.847
   },
   {
    "id": "binaryCheckEqualInertial3d",
@@ -5877,7 +5882,7 @@
    "cdtOverCam": 1.74533,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.98
+   "wallSec": 1.673
   },
   {
    "id": "binaryCheckRatio3Inertial3d",
@@ -5942,7 +5947,7 @@
    "cdtOverCam": 1.74533,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.971
+   "wallSec": 1.963
   },
   {
    "id": "boxBinaryToy",
@@ -6007,7 +6012,7 @@
    "cdtOverCam": 0.156798,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.152
+   "wallSec": 0.215
   },
   {
    "id": "spaceMeshBinaryToy",
@@ -6099,7 +6104,7 @@
    "cdtOverCam": 0.0630876,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.053
+   "wallSec": 0.094
   },
   {
    "id": "gw150914DFM",
@@ -6190,7 +6195,7 @@
    "cdtOverCam": 0.0630876,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.094
+   "wallSec": 0.156
   },
   {
    "id": "gw150914SpinDipole",
@@ -6254,7 +6259,7 @@
    "cdtOverCam": 0.0630876,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.047
+   "wallSec": 0.076
   },
   {
    "id": "tuc47",
@@ -6288,7 +6293,7 @@
    ],
    "fails": [],
    "status": "ok",
-   "wallSec": 1.606
+   "wallSec": 2.568
   },
   {
    "id": "tuc47DFM",
@@ -6341,7 +6346,7 @@
    ],
    "fails": [],
    "status": "ok",
-   "wallSec": 2.549
+   "wallSec": 3.444
   },
   {
    "id": "ngc3198DFM",
@@ -6396,7 +6401,7 @@
    "stateRel": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.003
+   "wallSec": 0.006
   },
   {
    "id": "supernovaProgDFM",
@@ -6449,7 +6454,7 @@
    ],
    "fails": [],
    "status": "ok",
-   "wallSec": 0.444
+   "wallSec": 0.542
   },
   {
    "id": "saturn",
@@ -6551,7 +6556,7 @@
    "cdtOverCam": 93.3104,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.347
+   "wallSec": 0.535
   },
   {
    "id": "saturnD68Consistent",
@@ -6615,7 +6620,7 @@
    "cdtOverCam": 93.3104,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.056
+   "wallSec": 0.104
   },
   {
    "id": "saturnD68ObsOrbit",
@@ -6679,7 +6684,7 @@
    "cdtOverCam": 93.3104,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.064
+   "wallSec": 0.106
   },
   {
    "id": "saturnRingReal",
@@ -6743,7 +6748,7 @@
    "cdtOverCam": 13.3754,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.981
+   "wallSec": 0.891
   },
   {
    "id": "saturnRingRealKF1",
@@ -6790,7 +6795,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 1.876
+   "wallSec": 2.899
   },
   {
    "id": "fig8",
@@ -6855,7 +6860,7 @@
    "cdtOverCam": 0.0194445,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.122
+   "wallSec": 0.276
   },
   {
    "id": "counterring",
@@ -6883,7 +6888,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.469
+   "wallSec": 0.786
   },
   {
    "id": "spinup",
@@ -6911,7 +6916,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.79
+   "wallSec": 0.974
   },
   {
    "id": "pulsarSolo",
@@ -6946,7 +6951,7 @@
    "stateRel": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.003
+   "wallSec": 0.014
   },
   {
    "id": "supernovaCore",
@@ -6974,7 +6979,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.05
+   "wallSec": 0.115
   },
   {
    "id": "whiteDwarfDFM",
@@ -7002,7 +7007,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.047
+   "wallSec": 0.07
   },
   {
    "id": "whiteDwarfBareDFM",
@@ -7030,7 +7035,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.052
+   "wallSec": 0.086
   },
   {
    "id": "envelopeShedDFM",
@@ -7058,7 +7063,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.05
+   "wallSec": 0.089
   },
   {
    "id": "lfbotTrap",
@@ -7086,7 +7091,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.126
+   "wallSec": 0.16
   },
   {
    "id": "layeredCoreDFM",
@@ -7114,7 +7119,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.008
+   "wallSec": 0.02
   },
   {
    "id": "spinDipoleBinary",
@@ -7178,7 +7183,7 @@
    "cdtOverCam": 0.18719,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.044
+   "wallSec": 0.062
   },
   {
    "id": "gasCohSurface",
@@ -7206,7 +7211,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.026
+   "wallSec": 0.053
   },
   {
    "id": "mmPhaseToy",
@@ -7226,7 +7231,7 @@
    "scaleT": null,
    "steps": 600,
    "tObsSteps": 600,
-   "maxR": 10.9,
+   "maxR": 10,
    "clamp": [
     0,
     0
@@ -7234,7 +7239,7 @@
    "solveFail": 0,
    "fails": [],
    "status": "ok",
-   "wallSec": 0.007
+   "wallSec": 0.01
   },
   {
    "id": "starSeed",
@@ -7295,7 +7300,7 @@
    ],
    "fails": [],
    "status": "ok",
-   "wallSec": 0.368
+   "wallSec": 0.418
   }
  ]
 }

@@ -3,7 +3,7 @@
  "libVersion": "w327b-galaxis-lib-1",
  "generator": "tests/exp-w327b-galaxis.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の回答(2026-11-05 —— AN536)「銀河の局所場の大きさは、太陽の自転と、APIの模型の、両方を検証する。「銀河の回転と逆向き」の解釈については、銀河は腕を引きずって回転しているが、腕が引きずられるという事はその腕より慣性決定力場の方が早く回転しており、見た目は順回転だが場に対して逆回転になる」・統括の検証項目 R296",
  "decl": {
@@ -1268,16 +1268,16 @@
  },
  "timing": {
   "path1": {
-   "wallSec": 0.344
+   "wallSec": 0.294
   },
   "path2": {
-   "wallSec": 5.805
+   "wallSec": 5.367
   },
   "grid": {
-   "wallSec": 7.389
+   "wallSec": 6.698
   },
   "TRH": {
-   "wallSec": 7.391
+   "wallSec": 6.699
   }
  },
  "gates": {
@@ -1295,19 +1295,19 @@
   "handoff": true
  },
  "ok": true,
- "elapsedS": 9.2,
+ "elapsedS": 8.25,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第327便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:09.986Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:59:12.272Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -1435,11 +1435,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1358,
-   "segments": 1189,
-   "closureShare": 0.2849
+   "names": 1359,
+   "segments": 1190,
+   "closureShare": 0.2853
   },
-  "scopeSha256": "c1bd8b45b38149c595de1c8e5c59108ca32b874145285f5354f64a2844babd13",
+  "scopeSha256": "8f797562cbbdec10d56dd401191df84ffa4aba641315ab2ce868d4ffbc983dd2",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

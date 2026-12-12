@@ -6,7 +6,7 @@
  "w326dLibVersion": "w326d-axialheat-lib-2",
  "generator": "tests/exp-w327f-venustide.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の指示(2026-11-05)「金星の逆行自転は、大気熱潮汐の影響と、地球との共鳴を採用する」「R_dはK1で固定し、観測の自転もトルクの釣り合いで進める」・統括の検証項目 R300",
  "revision": "第328便c(統括の検証項目 R303)—— 版 2: partV の帳簿を全部の条件で評価・件数 coverage と門 allVenusCasesChecked(正本に残す行・表・他の部の数は版 1 と同じ)",
@@ -29151,25 +29151,25 @@
  },
  "timing": {
   "I": {
-   "wallSec": 0.329
+   "wallSec": 0.481
   },
   "O": {
-   "wallSec": 0.329
+   "wallSec": 0.481
   },
   "V": {
-   "wallSec": 1.138
+   "wallSec": 1.656
   },
   "R": {
-   "wallSec": 1.138
+   "wallSec": 1.656
   },
   "B": {
-   "wallSec": 3.887
+   "wallSec": 4.458
   },
   "ML": {
-   "wallSec": 6.046
+   "wallSec": 6.604
   },
   "H": {
-   "wallSec": 6.046
+   "wallSec": 6.605
   }
  },
  "gates": {
@@ -29186,19 +29186,19 @@
   "scaleOnlyMovesK1": true
  },
  "ok": true,
- "elapsedS": 7.446,
+ "elapsedS": 8.376,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第327便f",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:12.270Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:03:00.716Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -29316,11 +29316,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1359,
-   "segments": 1190,
-   "closureShare": 0.2854
+   "names": 1360,
+   "segments": 1191,
+   "closureShare": 0.2858
   },
-  "scopeSha256": "8314f328f9dd68e0898b7e42333067c0ca9760737051c5954f20639c492ba5ba",
+  "scopeSha256": "90b40d307f220eeaa3426d301afc9f6fb55bbdcbb8b6ef06b2a28dbc764c72de",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

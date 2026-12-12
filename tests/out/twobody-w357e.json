@@ -3,7 +3,7 @@
  "libVersion": "w357e-twobody-lib-2",
  "generator": "tests/exp-w357e-twobody.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の指示(2026-11-21)「論文3: 主にgeoPN=3を使用。「もしも宇宙に天体が２つだけだったら」の思考実験で始まる。…」・統括の検証項目 R526",
  "decl": {
   "inertSteps": 360,
@@ -725,7 +725,7 @@
  "pageErrors": [],
  "timing": {
   "measure": {
-   "wallSec": 64.188
+   "wallSec": 58.306
   }
  },
  "selfTest": {
@@ -744,25 +744,25 @@
   "selfTest": true
  },
  "ok": true,
- "elapsedS": 65.793,
+ "elapsedS": 59.586,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第357便e",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:07:18.791Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:01:23.661Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/binbooks-w322b.json",
     "bytes": 93888,
-    "sha256": "86a7383b319ab605b44e7ee511117271de9f96bec5654ff27c10aa5d72ef1300",
-    "mtime": "2026-12-09T20:49:10.563Z"
+    "sha256": "19ba44a22ea48da724208aa2636ac406b9871b3ad570b428eddec0e0bd9d805c",
+    "mtime": "2026-12-12T11:47:26.827Z"
    }
   ],
   "code": [
@@ -878,16 +878,16 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1356,
-   "segments": 1187,
-   "closureShare": 0.2832
+   "names": 1357,
+   "segments": 1188,
+   "closureShare": 0.2836
   },
-  "scopeSha256": "c36ef055f9bebda6d99e7e3e747305183aa42149699cf13879071a9067651906",
+  "scopeSha256": "e4a17959dd8911f5abd039e62bccfa84255ac8ba5ca25f971d593773331a8e6d",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/binbooks-w322b.json",
-    "stableSha256": "d27c65e5aec51a1f78506526f92aaff3a7b47b3361c0488e97d19f8911920e59",
+    "stableSha256": "18aa6e571e34ab382adddd53d3dcc99ea976fd63ed635a0bd35b7075e2999de3",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/E/rows/*/wallSec",

@@ -2,7 +2,7 @@
  "version": "w315b-rsexcess-1",
  "generator": "tests/exp-w315b-rsexcess.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "決断事項 AN415 観測半径を超えた R_d の表示を、観測半径を超えたシュヴァルツシルト半径 r_s の表示に変更(r_s は全質量と本の G_0・c_0 から・DFM による地平面の判定ではない・R_d の受理と警告と読み口は残す)・原仮定者の裁定(第117報)AN414 の記号・K1 の境界の 1 点・統括の検証項目 R243",
  "units": {
   "book": {
@@ -842,7 +842,7 @@
  },
  "B": {
   "nPresets": 191,
-  "judged": 1352,
+  "judged": 1351,
   "nSame": 191,
   "excess": [
    {
@@ -1384,34 +1384,34 @@
    "wallSec": 0.006
   },
   "F": {
-   "wallSec": 0.007
+   "wallSec": 0.005
   },
   "V": {
-   "wallSec": 0.015
+   "wallSec": 0.014
   },
   "Z": {
-   "wallSec": 0.084
+   "wallSec": 0.075
   },
   "B": {
-   "wallSec": 9.227
+   "wallSec": 5.759
   },
   "K": {
-   "wallSec": 0.147
+   "wallSec": 0.121
   }
  },
- "elapsedS": 11.804,
+ "elapsedS": 7.598,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第315便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:35:45.247Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:59:01.383Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -1480,11 +1480,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1360,
-   "segments": 1191,
-   "closureShare": 0.2848
+   "names": 1361,
+   "segments": 1192,
+   "closureShare": 0.2852
   },
-  "scopeSha256": "1f16e98fa9ccdd3fae2138fd834d100634c34cdc81fd5e93b046c87aa59e0195",
+  "scopeSha256": "552b98f2a876528d298db85d66220e70c5ed119357f589c3e86f465954f5bfcf",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

@@ -21,7 +21,7 @@
   "shellPoints": 12
  },
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の予定(第123報)・統括の検証項目 R266",
  "parts": {
   "base": {
@@ -167,7 +167,7 @@
       0
      ],
      "nan": false,
-     "wallSec": 135.249
+     "wallSec": 147.111
     },
     "h2": {
      "n": 381,
@@ -210,7 +210,7 @@
       0
      ],
      "nan": false,
-     "wallSec": 228.404
+     "wallSec": 272.763
     }
    },
    "frozen": {
@@ -290,7 +290,7 @@
      "zMax": 0,
      "LzRel": 0,
      "same": true,
-     "wallSec": 0.009
+     "wallSec": 0.01
     },
     {
      "key": "b5-semi",
@@ -317,7 +317,7 @@
      "zMax": 0,
      "LzRel": 0,
      "same": true,
-     "wallSec": 0.009
+     "wallSec": 0.007
     },
     {
      "key": "b5-leapfrog",
@@ -344,7 +344,7 @@
      "zMax": 0,
      "LzRel": 0,
      "same": true,
-     "wallSec": 0.011
+     "wallSec": 0.019
     },
     {
      "key": "b5-generic",
@@ -398,7 +398,7 @@
      "zMax": 0,
      "LzRel": 0,
      "same": true,
-     "wallSec": 0.004
+     "wallSec": 0.014
     },
     {
      "key": "b5-double",
@@ -425,7 +425,7 @@
      "zMax": 0,
      "LzRel": 0,
      "same": true,
-     "wallSec": 0.005
+     "wallSec": 0.01
     },
     {
      "key": "b5-work",
@@ -452,7 +452,7 @@
      "zMax": 0,
      "LzRel": 0,
      "same": true,
-     "wallSec": 0.006
+     "wallSec": 0.008
     },
     {
      "key": "gal4",
@@ -479,7 +479,7 @@
      "zMax": 0,
      "LzRel": 0,
      "same": true,
-     "wallSec": 0.009
+     "wallSec": 0.015
     }
    ],
    "allSame": true,
@@ -1196,28 +1196,28 @@
  ],
  "timing": {
   "base": {
-   "wallSec": 228.923
+   "wallSec": 273.287
   },
   "degen": {
-   "wallSec": 0.103
+   "wallSec": 0.133
   },
   "d3": {
-   "wallSec": 0.01
+   "wallSec": 0.014
   },
   "cov": {
-   "wallSec": 0.052
+   "wallSec": 0.058
   },
   "field": {
-   "wallSec": 0.006
+   "wallSec": 0.008
   },
   "hist": {
-   "wallSec": 0.001
+   "wallSec": 0.002
   },
   "ledger": {
-   "wallSec": 0.039
+   "wallSec": 0.042
   }
  },
- "elapsedS": 229.136,
+ "elapsedS": 273.546,
  "gates": {
   "baseInWindow": true,
   "baseClampZero": true,
@@ -1240,14 +1240,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第321便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:30:56.139Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:57:54.979Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -1337,11 +1337,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1349,
-   "segments": 1180,
-   "closureShare": 0.2818
+   "names": 1350,
+   "segments": 1181,
+   "closureShare": 0.2822
   },
-  "scopeSha256": "de9381b3ba1723cca33ad69bf0b574eeff309a358f26bab0e82825ecc10c8ab4",
+  "scopeSha256": "62152827126a212dd2c208ad71a6dd408a465e44c99ab5dee3cdd581ebe43cd1",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

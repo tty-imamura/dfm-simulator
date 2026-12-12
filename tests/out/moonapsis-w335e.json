@@ -3,7 +3,7 @@
  "libVersion": "w335e-moonapsis-lib-1",
  "generator": "tests/exp-w335e-moonapsis.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の補足(2026-11-12)「太陽や惑星の自転は銀河の軸引きずりから供給される —— 供給が無いと減衰するのは想定内。同様に、月の近点移動の周期は太陽無しでは徐々に減衰するが、太陽有りだと安定する」・原仮定者の決断(2026-11-12)自己を運ぶ式(v を分けた形)・統括の検証項目 R332",
  "decl": {
@@ -4407,22 +4407,22 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.243
+   "wallSec": 0.346
   },
   "books": {
-   "wallSec": 0.244
+   "wallSec": 0.346
   },
   "runs": {
-   "wallSec": 25.792
+   "wallSec": 21.937
   },
   "judge": {
-   "wallSec": 25.793
+   "wallSec": 21.938
   },
   "runsH": {
-   "wallSec": 15.145
+   "wallSec": 13.756
   },
   "runsHalf": {
-   "wallSec": 10.402999999999999
+   "wallSec": 7.834
   }
  },
  "gates": {
@@ -4435,19 +4435,19 @@
   "yearly": true
  },
  "ok": true,
- "elapsedS": 27.348,
+ "elapsedS": 23.553,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第335便e",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:33:46.066Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:02:54.405Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -4569,11 +4569,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1333,
-   "segments": 1164,
-   "closureShare": 0.2789
+   "names": 1334,
+   "segments": 1165,
+   "closureShare": 0.2793
   },
-  "scopeSha256": "deb4b93eb5a5c707586c4725b01b71694187100f6fdcfe330c7ef63e20fd096e",
+  "scopeSha256": "f2ad19b115d9293ea52adcdfced40f7fa7323f8d954c015c5cd3fc3f427c457e",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

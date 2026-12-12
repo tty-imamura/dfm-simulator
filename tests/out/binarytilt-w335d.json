@@ -3,7 +3,7 @@
  "libVersion": "w335d-binarytilt-lib-1",
  "generator": "tests/exp-w335d-binarytilt.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の補足(2026-11-12)「自転軸の傾きで引きずりの効果が大きく変わるので、連星での自転軸の傾きの組み合わせは、ノブになる」「互いに潮汐ロックしている連星は、『距離の変化による並進引きずり』以外の、相互の引きずりが消える。ただし、遠方宇宙に対する慣性移動は消えないので、互いに周回する」・原仮定者の回答(2026-11-12 —— AN660 = A・AN661・AN662 = A・AN663 = A・AN664 = A・AN650 = A)・統括の検証項目 R331",
  "decl": {
@@ -16149,37 +16149,37 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.269
+   "wallSec": 0.314
   },
   "books": {
-   "wallSec": 0.271
+   "wallSec": 0.324
   },
   "systems": {
-   "wallSec": 0.271
+   "wallSec": 0.324
   },
   "sync": {
-   "wallSec": 0.325
+   "wallSec": 0.403
   },
   "secular": {
-   "wallSec": 0.717
+   "wallSec": 0.828
   },
   "lock": {
-   "wallSec": 1.527
+   "wallSec": 1.569
   },
   "positions": {
-   "wallSec": 1.53
+   "wallSec": 1.58
   },
   "law": {
-   "wallSec": 5.138
+   "wallSec": 3.864
   },
   "tilt": {
-   "wallSec": 8.862
+   "wallSec": 7.403
   },
   "cm": {
-   "wallSec": 8.863
+   "wallSec": 7.404
   },
   "band": {
-   "wallSec": 8.991
+   "wallSec": 7.645
   }
  },
  "gates": {
@@ -16194,19 +16194,19 @@
   "positions": true
  },
  "ok": true,
- "elapsedS": 10.884,
+ "elapsedS": 9.723,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第335便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:35:58.759Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:00:10.974Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -16364,11 +16364,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1333,
-   "segments": 1164,
-   "closureShare": 0.2789
+   "names": 1334,
+   "segments": 1165,
+   "closureShare": 0.2793
   },
-  "scopeSha256": "f0a07ab130a9964e2995d7c10190aab22d2de2a29d7d62ac112dde48f557e7d7",
+  "scopeSha256": "97ff8666edb456e61ce9935b7c558f7761075e2965d2617ca22ba22729998126",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

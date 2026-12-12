@@ -3,7 +3,7 @@
  "libVersion": "w321c-galfield-lib-2",
  "generator": "tests/exp-w321c-galfield.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の予定(第123報)「geoPN=4の予定: 処理を一新する。銀河の軸引きずりの知見から、銀河の回転引きずりを推定して、銀河のサンプルを作成する」・原仮定者の回答(2026-10-31 —— AN489)・決断事項 AN486・AN487・AN488・AN496・AN497・AN498・統括の検証項目 R268。エンジン・在位の本・受け手の R_d = Y_k m・規則は変えない(器・lib・正本・文書だけ)。半渦度を受け手の軸へ直結する項はエンジンに足さない",
  "workers": 2,
@@ -316,28 +316,28 @@
  },
  "timing": {
   "T": {
-   "wallSec": 119.107
+   "wallSec": 115.556
   },
   "G0std": {
-   "wallSec": 49.033
+   "wallSec": 57.684
   },
   "V": {
-   "wallSec": 51.053
+   "wallSec": 48.639
   },
   "G0db": {
-   "wallSec": 42.742
+   "wallSec": 40.372
   },
   "P": {
-   "wallSec": 23.035
+   "wallSec": 20.648
   },
   "G0rest": {
-   "wallSec": 11.129
+   "wallSec": 10.611
   },
   "H": {
-   "wallSec": 19.322
+   "wallSec": 16.986
   },
   "N": {
-   "wallSec": 9.508
+   "wallSec": 8.168
   }
  },
  "G0": {
@@ -398,7 +398,7 @@
     ],
     "sha256": "4723a04d422f50cec753a0b675afd391c4328d125e5bfdf4ed449c5c0eac1a9c"
    },
-   "wallSec": 49.033
+   "wallSec": 57.684
   },
   "db": {
    "id": "galaxyDB",
@@ -458,7 +458,7 @@
     ],
     "sha256": "3061b7f7aa42471451b680b00eeb9ed936a46da40871633323bf9b1969126804"
    },
-   "wallSec": 42.742
+   "wallSec": 40.372
   },
   "rest": [
    {
@@ -503,7 +503,7 @@
      ],
      "sha256": "e872d29411c8f66825ac52256cb789beb64ebc514640cd4a92db21472d5aedbf"
     },
-    "wallSec": 8.403
+    "wallSec": 8.467
    },
    {
     "id": "chainDiskToy3d",
@@ -547,7 +547,7 @@
      ],
      "sha256": "1cca31d0a9d1ec30df50f48c33a17409657d061d56b07322cf92eb532df72339"
     },
-    "wallSec": 0.883
+    "wallSec": 0.671
    },
    {
     "id": "chainSpreadToy3d",
@@ -591,7 +591,7 @@
      ],
      "sha256": "8cb149ac0895753cf5521a6b3e5dc86096a32aa299e32656177483f24b0b9468"
     },
-    "wallSec": 1.841
+    "wallSec": 1.472
    },
    {
     "id": "galaxyGeo2",
@@ -4977,19 +4977,19 @@
   "hBodies": true
  },
  "ok": true,
- "elapsedS": 165.505,
+ "elapsedS": 166.686,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第321便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T21:08:38.591Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:58:36.056Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -5159,11 +5159,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1401,
-   "segments": 1232,
-   "closureShare": 0.2942
+   "names": 1402,
+   "segments": 1233,
+   "closureShare": 0.2946
   },
-  "scopeSha256": "dae5cacae15fafab5ae597f73bc739fb9741ba0f65b8b6a91bcd20c09dcff00e",
+  "scopeSha256": "09ddafa5067217e802e746118ba79ff5930091e0c57045749c05e595f7121fa0",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

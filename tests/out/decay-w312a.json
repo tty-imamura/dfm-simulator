@@ -3,7 +3,7 @@
  "libVersion": "w312a-decay-lib-1",
  "generator": "tests/exp-w312a-decay.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第114報)AN398 —— R_d² が惑星の質量 × 軌道の半直弦に比例する結果は、距離に応じた引きずりの減衰が強すぎる可能性(r⁻³ なら r⁻² などを調査・軸引きずりだけ違う場合・受け側の質量が影響する場合も)・決断事項 AN398・統括の検証項目 R230",
  "kernelVersion": "w312a-invsq-k1-1",
  "invSqVersion": "w310a-invsq-wbg0-1",
@@ -2042,31 +2042,31 @@
  "ok": true,
  "timing": {
   "K": {
-   "wallSec": 0.384
+   "wallSec": 0.517
   },
   "P": {
-   "wallSec": 0.785
+   "wallSec": 0.935
   },
   "S": {
-   "wallSec": 0.137
+   "wallSec": 0.183
   },
   "E": {
-   "wallSec": 0.841
+   "wallSec": 1.137
   }
  },
- "elapsedS": 3.841,
+ "elapsedS": 4.39,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第312便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:27.118Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:00:17.497Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -2082,9 +2082,9 @@
    },
    {
     "file": "tests/out/planet3-w311d.json",
-    "bytes": 83178,
-    "sha256": "2d83d0983d6ff6ec251abdedd5b4fe1ec60ef73c38ea1a36c4d3a52cd1d1c8df",
-    "mtime": "2026-12-09T23:51:50.476Z"
+    "bytes": 83168,
+    "sha256": "6c045b88df97b24e6a0978c69f291243db9a8d93f714ac8875571befbf8165a8",
+    "mtime": "2026-12-12T14:30:10.752Z"
    }
   ],
   "code": [
@@ -2202,11 +2202,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1360,
-   "segments": 1191,
-   "closureShare": 0.2857
+   "names": 1361,
+   "segments": 1192,
+   "closureShare": 0.2861
   },
-  "scopeSha256": "582cfca2b1ad8528dc3291a40f05ec59032c56398d3fae6a8543bed2d26f7f29",
+  "scopeSha256": "dcc81d99a934818188d5b04959620108e5bd463040130195db792acea9b5b481",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -2223,7 +2223,7 @@
    },
    {
     "file": "tests/out/planet3-w311d.json",
-    "stableSha256": "5dd2df3a387c8d4478ea7916a4050a440319b5073bc20d48988d5fb218bd7980",
+    "stableSha256": "8b816d2a3db7bae443a54e9ac0fa4b4b116618e7436a06100e4f5b2bcda04487",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/E/rows/*/wallSec",

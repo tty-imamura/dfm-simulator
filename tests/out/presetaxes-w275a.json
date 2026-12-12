@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第275便a(R33 の処置 P1・対照の軸)",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:43.634Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:03:19.452Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -56,11 +56,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1335,
-   "segments": 1166,
-   "closureShare": 0.2793
+   "names": 1336,
+   "segments": 1167,
+   "closureShare": 0.2797
   },
-  "scopeSha256": "9757ac1e1f1d301e5db8148be9b50a27b7d8ed3cd5a18fffb863b3018675b6b1",
+  "scopeSha256": "4258964d4c5050deb3caa7b00cce76fe0e2ea071dc234b879fbefc293b332100",
   "scopeComplete": true
  },
  "nPresets": 191,
@@ -98,9 +98,9 @@
    "frameWeight": "share",
    "frameWeightDeclared": true,
    "softening": 2,
-   "geoPN": 0,
+   "geoPN": 1,
    "nBodyDecl": 4,
-   "presetSigHash": "b29d1d3a",
+   "presetSigHash": "8b1ac307",
    "bodiesSha256": "486c3082b404e4539d82acfcb5773731bc7771462656f4d823323b5020b3ea39"
   },
   {
@@ -119,9 +119,9 @@
    "frameWeight": "share",
    "frameWeightDeclared": true,
    "softening": 2,
-   "geoPN": 0,
+   "geoPN": 1,
    "nBodyDecl": 3,
-   "presetSigHash": "b3b95e2d",
+   "presetSigHash": "59d7265a",
    "bodiesSha256": "45bf571259122f8a182e419bbcb8648084de2953b497abf84826a113930cc4ca"
   },
   {
@@ -140,9 +140,9 @@
    "frameWeight": "share",
    "frameWeightDeclared": true,
    "softening": 2,
-   "geoPN": 0,
+   "geoPN": 1,
    "nBodyDecl": 4,
-   "presetSigHash": "dfd5f8dc",
+   "presetSigHash": "8315c333",
    "bodiesSha256": "854613f4b69fdb53bd9f647480a5a55e2c71bcf55b622482f0cc7f0ec4128ed0"
   },
   {
@@ -161,9 +161,9 @@
    "frameWeight": "share",
    "frameWeightDeclared": true,
    "softening": 2,
-   "geoPN": 0,
+   "geoPN": 1,
    "nBodyDecl": 3,
-   "presetSigHash": "49de2ff2",
+   "presetSigHash": "1bbd6b63",
    "bodiesSha256": "f86ac7d31510ec0c86e7f15322509f0a0900808f999a9645a69bfd7a64c74f29"
   },
   {
@@ -182,9 +182,9 @@
    "frameWeight": "share",
    "frameWeightDeclared": true,
    "softening": 2,
-   "geoPN": 0,
+   "geoPN": 1,
    "nBodyDecl": 3,
-   "presetSigHash": "b24b7e1f",
+   "presetSigHash": "7a22b2c",
    "bodiesSha256": "794a60b352b56d5e1cb6e21015195587174e6b9c1b8c2656fb20150309321058"
   },
   {
@@ -274,7 +274,7 @@
   {
    "id": "boxrot",
    "emoji": "🌀",
-   "name": "箱宇宙 — 回る箱と空間の支え",
+   "name": "箱宇宙 — 回る背景の箱(座標変換)",
    "sampleClass": "principle",
    "kFrame": 1,
    "kFrameApprox": null,
@@ -284,13 +284,13 @@
    "D0pull": null,
    "D0eff": 0,
    "q": 2,
-   "frameWeight": "share",
+   "frameWeight": "pull",
    "frameWeightDeclared": true,
    "softening": 4,
    "geoPN": 0,
-   "nBodyDecl": 4,
-   "presetSigHash": "e0eacbed",
-   "bodiesSha256": "2fbc4b4ee863be6598c53adc7fcc984bf7cac626773e11e2172399728aef3a5b"
+   "nBodyDecl": 6,
+   "presetSigHash": "77cfaa36",
+   "bodiesSha256": "32146da0e16ae2de60f4e6f21e8b6be4166b0b53d45bc27c0093f811278299af"
   },
   {
    "id": "boxexpand",
@@ -1316,9 +1316,9 @@
    "frameWeight": "share",
    "frameWeightDeclared": true,
    "softening": 2,
-   "geoPN": 0,
+   "geoPN": 1,
    "nBodyDecl": 2,
-   "presetSigHash": "a6157127",
+   "presetSigHash": "d825882c",
    "bodiesSha256": "61d635f0c4dceff5d9feb96f9e7657ce1a382eceafdc6e05645394cc1be3530c"
   },
   {
@@ -4033,7 +4033,7 @@
   {
    "id": "mmPhaseToy",
    "emoji": "🪞",
-   "name": "2腕の往復位相 — 正対照が先",
+   "name": "2腕の往復位相 — 水平の面・回転台",
    "sampleClass": "principle",
    "kFrame": 1,
    "kFrameApprox": null,
@@ -4047,9 +4047,9 @@
    "frameWeightDeclared": true,
    "softening": 0.05,
    "geoPN": 0,
-   "nBodyDecl": 4,
-   "presetSigHash": "76437add",
-   "bodiesSha256": "2376547db8672d7d5aacbeac89a5d0acffd94a0b7531248357326d17f4b2b463"
+   "nBodyDecl": 3,
+   "presetSigHash": "17f576a2",
+   "bodiesSha256": "40e36fa15e036facfece39db0516cceec0c02b717c8d58452f066118d6fbe84f"
   },
   {
    "id": "starSeed",

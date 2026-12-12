@@ -2,7 +2,7 @@
  "version": "w313a-kappam-1",
  "generator": "tests/exp-w313a-kappam.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第115報)AN399 K1 を採用・AN402 太陽を含む全天体に R_d = κm(重力半径に比例する長さ)・補足(外殻は近距離の計算に要る・厚みは考えない・6.5e6 m は K2 の未宣言の上限 —— K1 では無視)・決断事項 AN403・AN404・統括の検証項目 R234",
  "rdRuleVersion": "w313a-invsq-k1-kappam-1",
  "shellRecvVersion": "w313a-shellrecv-1",
@@ -2338,31 +2338,31 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.035
+   "wallSec": 0.02
   },
   "R": {
-   "wallSec": 0.805
+   "wallSec": 0.687
   },
   "B": {
-   "wallSec": 1.023
+   "wallSec": 1.002
   },
   "E": {
-   "wallSec": 0.669
+   "wallSec": 0.589
   }
  },
- "elapsedS": 4.421,
+ "elapsedS": 4.239,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第313便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:28.125Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:03:09.208Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -2463,11 +2463,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1358,
-   "segments": 1189,
-   "closureShare": 0.2847
+   "names": 1359,
+   "segments": 1190,
+   "closureShare": 0.2851
   },
-  "scopeSha256": "d14f0d0a9f2dba476ac09399af34b6543b45e5eb7a2449cb3335c0ce960de1ac",
+  "scopeSha256": "4301d293151ee79ebae4e0ccbb9c8c07a4c3b667ec82f846415abca30e20b4c3",
   "scopeComplete": true,
   "inputsStable": [
    {
