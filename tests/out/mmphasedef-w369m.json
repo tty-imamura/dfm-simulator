@@ -1,0 +1,367 @@
+{
+ "version": "w369m-mmphasedef-1",
+ "libVersion": "w369m-mmphasedef-lib-1",
+ "generator": "tests/exp-w369m-mmphasedef.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "32b458f36004748be7a1fc1307fad227d02258d70f4e35cce4baa87d696804c0",
+ "decl": {
+  "declaredAt": "2026-12-11T23:17Z",
+  "si": {
+   "c": 299792458,
+   "lambda0": 5e-7,
+   "L": 11,
+   "dL": 0.001,
+   "beta": 0.0001
+  },
+  "armDiffFloor": 0.0000019073486328125,
+  "cosPerStep": 2.384185791015625e-7,
+  "phaseFloor": 0.000023968449810713143,
+  "armDecl": 10,
+  "nAzimuth": 12,
+  "maxSteps": 2400,
+  "dt": 0.016,
+  "lambdaSim": 1,
+  "killRelTol": 1e-12,
+  "killWant": 25132.741228718347,
+  "killCopyDL": 0.5,
+  "stretch": {
+   "L": 3,
+   "lambda0": 1,
+   "beta": 0.5,
+   "c": 1
+  },
+  "cmDN": 4.0957290262993205,
+  "cmTol": 1e-12,
+  "dtWant": 3.669205093044737e-16,
+  "dtRelTol": 0.000001
+ },
+ "notClaim": [
+  "観測を説明した・導いた、とは書かない —— 等しい腕の 0 は、2026-12-11 の定義の帰結",
+  "到着の時刻の差の器の位相(2πcΔt/λ)は古典の換算(比べる列)で、DFM の位相ではない",
+  "内蔵の本・エンジン・受理器は変えない(写しは器の中だけ)"
+ ],
+ "m": {
+  "eq": {
+   "N1": 44000000,
+   "N2": 44000000,
+   "dN": 0,
+   "dphi": 0,
+   "def": "2026-12-11"
+  },
+  "gate": true,
+  "det": true,
+  "kill": {
+   "dphi": 25132.741228704417
+  },
+  "killExact": true,
+  "stretch": {
+   "N": 6,
+   "Np": 6,
+   "dN": 0,
+   "dN1": 6,
+   "dN2": 6,
+   "ddN": 0
+  },
+  "cm": {
+   "same": true,
+   "name": "classicalMedium",
+   "nameOld": "classicalMedium",
+   "N": 13.333333333333334,
+   "Np": 9.237604307034013,
+   "dN": 4.0957290262993205
+  },
+  "dt": {
+   "dtExact": 3.669205093044737e-16,
+   "dt": 3.669204981835862e-16
+  },
+  "warn": 0,
+  "n": 3,
+  "heavy": 0,
+  "rail": [
+   [
+    0,
+    0,
+    0.20000000298023224,
+    10
+   ],
+   [
+    0,
+    0,
+    0.20000000298023224,
+    10
+   ]
+  ],
+  "declL": [
+   10,
+   10
+  ],
+  "declDphi": 0,
+  "rows": [
+   {
+    "step": 0,
+    "deg": 0,
+    "L1": 10,
+    "dL": 0,
+    "cos": 0,
+    "dphi": 0
+   },
+   {
+    "step": 164,
+    "deg": 30.068786285566024,
+    "L1": 10.000000363043824,
+    "dL": 1.7296778764830378e-7,
+    "cos": -0.000009487006457708574,
+    "dphi": 0.0000021735773239343623
+   },
+   {
+    "step": 328,
+    "deg": 60.13761533657284,
+    "L1": 10.000000115065495,
+    "dL": 4.915384526071875e-7,
+    "cos": -0.00001828146286283919,
+    "dphi": 0.00000617685436667054
+   },
+   {
+    "step": 491,
+    "deg": 90.02360080712238,
+    "L1": 9.99999989468228,
+    "dL": -7.698008097634101e-8,
+    "cos": -0.000018282745396927808,
+    "dphi": -9.673602274720812e-7
+   },
+   {
+    "step": 655,
+    "deg": 120.09293338355238,
+    "L1": 10.000000353882893,
+    "dL": 6.588511940464059e-7,
+    "cos": -0.000018335494920745774,
+    "dphi": 0.000008279368284100209
+   },
+   {
+    "step": 819,
+    "deg": 150.16227070986284,
+    "L1": 10.000000259531097,
+    "dL": 5.3929214871573095e-8,
+    "cos": -0.00001802721838253417,
+    "dphi": 6.776945010175978e-7
+   },
+   {
+    "step": 982,
+    "deg": 180.04825346854395,
+    "L1": 9.999999731654206,
+    "dL": -1.5359363736422438e-7,
+    "cos": -0.0000180442755588427,
+    "dphi": -0.000001930114571126328
+   },
+   {
+    "step": 1146,
+    "deg": 210.11758547437492,
+    "L1": 10.000000328021367,
+    "dL": -1.1278120304325512e-7,
+    "cos": -0.000018074828892239484,
+    "dphi": -0.0000014172503957748364
+   },
+   {
+    "step": 1309,
+    "deg": 240.00355808783186,
+    "L1": 9.999999884214775,
+    "dL": -1.450544022674194e-7,
+    "cos": -0.00001828767848015766,
+    "dphi": -0.0000018228073781367336
+   },
+   {
+    "step": 1473,
+    "deg": 270.0728924567834,
+    "L1": 10.000000463239054,
+    "dL": 7.194061399928842e-7,
+    "cos": -0.000018282900462718975,
+    "dphi": 0.00000904032417739614
+   },
+   {
+    "step": 1637,
+    "deg": 300.14222612868525,
+    "L1": 9.999999892019979,
+    "dL": -3.23604307794767e-7,
+    "cos": -0.000018287655424096018,
+    "dphi": -0.000004066531664152201
+   },
+   {
+    "step": 1800,
+    "deg": 330.02821194234724,
+    "L1": 10.000000016011155,
+    "dL": -2.2374460684204678e-7,
+    "cos": -0.00001828767023263619,
+    "dphi": -0.000002811657652541243
+   }
+  ],
+  "bMoved": false,
+  "killCopy": {
+   "dphi": 6.283185307179586
+  }
+ },
+ "settleUnstable": 0,
+ "gates": {
+  "g1a_armDiff": true,
+  "g1b_ortho": true,
+  "g1b_azimuth": true,
+  "g1c_phase": true,
+  "g1d_declZero": true,
+  "g1e_book": true,
+  "g1_gateDet": true,
+  "g2a_kill": true,
+  "g2b_killExact": true,
+  "g2c_killCopy": true,
+  "g3_stretch": true,
+  "g3p_classicalMedium": true,
+  "g4_arrival": true,
+  "settle": true
+ },
+ "ok": true,
+ "table": {
+  "armDiffMax": 7.194061399928842e-7,
+  "cosMax": 0.000018335494920745774,
+  "phaseMax": 0.00000904032417739614,
+  "killDphi": 25132.741228704417,
+  "killRel": 5.542233338928781e-13,
+  "killCopy": 6.283185307179586,
+  "stretch": [
+   6,
+   6,
+   0
+  ],
+  "cm": [
+   13.333333333333334,
+   9.237604307034013,
+   4.0957290262993205
+  ],
+  "dtExact": 3.669205093044737e-16,
+  "N": 44000000
+ },
+ "pageErrors": [],
+ "elapsedS": 1.717,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第369便m",
+  "target": "beta/index.html",
+  "targetSha256": "32b458f36004748be7a1fc1307fad227d02258d70f4e35cce4baa87d696804c0",
+  "generatedAt": "2026-12-12T00:20:41.221Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7805561,
+    "sha256": "32b458f36004748be7a1fc1307fad227d02258d70f4e35cce4baa87d696804c0",
+    "mtime": "2026-12-11T23:43:47.321Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w369m-mmphasedef.mjs",
+    "bytes": 9253,
+    "sha256": "26a1ade8f7eeb8cbac3e70540d68214c7a75ca942af30bb80f18b944d4449987",
+    "mtime": "2026-12-12T00:12:55.383Z"
+   },
+   {
+    "file": "tests/lib-w369m-mmphasedef.mjs",
+    "bytes": 3820,
+    "sha256": "3a657c65a2a6565fbe698e4a41dee633dc56f7962fbf97ebaac42c6470af6b32",
+    "mtime": "2026-12-12T00:20:39.427Z"
+   },
+   {
+    "file": "tests/lib-w279b-headless.mjs",
+    "bytes": 6003,
+    "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
+    "mtime": "2026-12-11T23:07:25.125Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-11T23:07:25.125Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-11T23:07:25.133Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-11T23:07:25.161Z"
+   }
+  ],
+  "codeSha256": "e78863eb74db01d266bbff3b3ae3dcf82e317039285b5397e8dd92cb4d7524c6",
+  "harnessVersion": "w369m-mmphasedef-1",
+  "stage": "mmphasedef-369m",
+  "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・1 プロセス",
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 87,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "走り直しで Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)",
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "mmPhaseToy"
+   ],
+   "roots": [
+    "HP.allPresets",
+    "HP.dfmMMPhase",
+    "HP.dfmMMPhaseCount",
+    "HP.dfmMMPhaseDef",
+    "HP.sim",
+    "HP.validatePreset",
+    "ctx"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "abBody": false,
+   "names": 1336,
+   "segments": 1167,
+   "closureShare": 0.2815
+  },
+  "scopeSha256": "0e00ce899f736d4418aef208a1876765821acead10707287747f7f59dbe88b14",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}

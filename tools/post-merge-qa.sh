@@ -2236,6 +2236,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.paper1decl369p docs.paper1decl369p"
 #   docs.boxrot369q —— 本の文・段の行・.gitignore・この塊)と、🌀 の添字を付け替えた box.rot-support
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxrot369q docs.boxrot369q box.rot-support"
 # ==== 第369便q の塊(ここまで)====
+# ==== 第369便m の塊(ここから)====
+# 第369便m(統括の検証項目 R572 —— 🪞 の作り直し: 水平の面の回転台・定義の器 HP.dfmMMPhaseDef・比べる列の名 classicalMedium): 枝 m の新設 2 本
+#   (behavior.mmPhaseDef369m —— 定義の器・正対照・別の道・到着の時刻の差・走っている本の 12 の方位・字 / docs.mmPhaseDef369m —— PHYSICS〔第369便m〕・AI_SPEC §463・この塊)と、
+#   凍結の写し tests/data-w369m-mmphase-old.json を読む世代へ切り替えた behavior.mmPhase・解析器を同じ所で読む behavior.mmPhaseCount
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.mmPhaseDef369m docs.mmPhaseDef369m behavior.mmPhase behavior.mmPhaseCount"
+# ==== 第369便m の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

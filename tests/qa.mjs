@@ -32569,9 +32569,16 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
   const hasMM = await page.evaluate(() => !!(window.HP && typeof HP.dfmMMPhase === 'function'
     && typeof HP.dfmFrameAt === 'function' && HP.allPresets().some((q) => q.id === 'mmPhaseToy')));
   if (hasMM) {
-    const mm = await page.evaluate(() => {
+    // 第369便m(世代の切替): 🪞 は水平の面の回転台へ作り直した。古い置き方(中心天体の上の半径の腕と接線の腕)の
+    // 宣言は凍結の写し tests/data-w369m-mmphase-old.json に在り、(4) の χ と、カード 8 行・A/B kFrame 0 の契約は、
+    // 内蔵の 🪞 が古い世代(abBody の kFrame 0 を持つ)ならそれを、新しい世代なら写しを読む(閾値は 1 つも変えていない)
+    const OLD369m = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w369m-mmphase-old.json'), 'utf8')).preset;
+    const mm = await page.evaluate((OLD369m) => {
       const C = 299792458, LAM = 5e-7, L = 11, V = 29979.2458;   // 1887 年の装置と地球の公転速度(β=1e-4)
       const P = (o) => HP.dfmMMPhase(o);
+      const CUR369m = HP.allPresets().find((q) => q.id === 'mmPhaseToy');
+      const curIsOld369m = !!(CUR369m.abBody && CUR369m.abBody.physicsPatch && CUR369m.abBody.physicsPatch.kFrame === 0);
+      const BASE369m = curIsOld369m ? CUR369m : OLD369m;
       // (1) 静止・等長 2 腕
       const s1 = P({ c: C, lambda: LAM, L1: L, L2: L });
       // (2) 静止・腕長差 ΔL(正対照)
@@ -32584,8 +32591,7 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
         return { b, dt: r.dt, dphi: r.dphi, ex: r.dphiExact, cls: r.dphiClassicMM,
           ex90: r90.dphiExact, fr: r.fringes, beta: r.beta }; });
       // (4) 随伴 u の中 — エンジンが決めるのは無次元の χ=|u|/|v| だけ
-      const mk = (patch, d, gas) => { const pd = JSON.parse(JSON.stringify(
-        HP.allPresets().find((q) => q.id === 'mmPhaseToy')));
+      const mk = (patch, d, gas) => { const pd = JSON.parse(JSON.stringify(BASE369m));
         if (patch) pd.physics = Object.assign({}, pd.physics, patch);
         if (gas) pd.bodies[0].shell = 'gas';
         if (d !== undefined) { pd.bodies[1].x = d; pd.bodies[2].x = d + 0.8; pd.bodies[3].x = d; }
@@ -32627,14 +32633,14 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
       // 入力の門(適用域外は null)
       const gate = P({ c: C, lambda: LAM, L1: L, L2: L, vx: 2 * C }) === null
         && P({ c: C, lambda: LAM, L1: NaN, L2: L }) === null;
-      const smp = HP.allPresets().find((q) => q.id === 'mmPhaseToy');
-      return { s1, s2, s3, A, B, G, alt, det, readOnly, sepOk, gate,
+      const smp = BASE369m;
+      return { gen369m: curIsOld369m ? '内蔵(古い世代)' : '凍結の写し', s1, s2, s3, A, B, G, alt, det, readOnly, sepOk, gate,
         dA: dA.dphiExact, dB: dB.dphiExact, dG: dG.dphiExact,
         dAt: dA.dphi, dUt: dU.dphi, dUx: dU.dphiExact,
         g1, g4, gN, gT,
         card: (smp.obsCard || []).length, ab: smp.abBody ? smp.abBody.physicsPatch : null,
         cls: smp.sampleClass, nc: [].concat(smp.notClaim || []) };
-    });
+    }, OLD369m);
     const rel = (a, b) => Math.abs(a / b - 1);
     const S1 = mm.s1, s3a = mm.s3[0];
     const step1 = Object.is(S1.dt, 0) && Object.is(S1.dphi, 0) && Object.is(S1.dtExact, 0)
@@ -32676,7 +32682,7 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
       `${Object.is(mm.gT.dt, 0)} / ` +
       `(6) 到着時間差と干渉位相は別記録(Δφ/Δt=2πc/λ)=${mm.sepOk}・純関数の決定性=${mm.det}・` +
       `エンジン無改変=${mm.readOnly}・適用域外は null=${mm.gate}・🪞 カード ${mm.card} 行・` +
-      `対照 B=kFrame ${mm.ab ? mm.ab.kFrame : '—'}・notClaim=[${mm.nc.join(',')}]`);
+      `対照 B=kFrame ${mm.ab ? mm.ab.kFrame : '—'}・notClaim=[${mm.nc.join(',')}]・(4) とカードの世代: ${mm.gen369m}`);
   } else {
     console.log('SKIP behavior.mmPhase(対象に第247便d の 🪞/HP.dfmMMPhase なし — root 等)');
   }
@@ -142677,6 +142683,208 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第369便q の塊(ここまで)====
+// ==== 第369便m の塊(ここから —— behavior.mmPhaseDef369m・docs.mmPhaseDef369m の 2 ブロック。root は SKIP)====
+// ---- 第369便m(原仮定者の文(2026-12-11)「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。…
+// ----   位相がズレるのは、DFMの実装として誤り。」・統括の検証項目 R572): **🪞 の作り直し —— 水平の面を上から見た図・回転台・定義の器 HP.dfmMMPhaseDef**
+// ----   世代切替 = 対象の html に HP.dfmMMPhaseDef が在る(無い世代・root は SKIP)。
+// ----   behavior.mmPhaseDef369m: ① 定義の器(等しい腕はビットで 0・門・決定性)② 殺しの試験(ΔL=1 mm・λ₀=500 nm で 4πΔL/λ₀ の相対 1e-12 の内・
+// ----     走っている本の写しで鏡 M1 を ΔL 外へ —— 器の数が 4πΔL/λ₀)③ 別の道(dfmMMPhaseCount の stretch の 6・6・0 と同じ・比べる列 classicalMedium は
+// ----     旧名 galilean と rule の欄のほかビット同一)④ 到着の時刻の差(秒 —— 位相に換算しない)⑤ 走っている本の 12 の方位(30° 刻み)で、腕の長さの差・
+// ----     直交・器の位相の差が床の内(床はエンジンの状態の Float32 の精度から式で —— 走らせる前に宣言)・B は動かない・面の内に重い源が無い
+// ----     ⑥ 字(観測カード ≤ 8 行・各欄 ≤ 120 字・0.22 縞と 1.3823 と 6.9646 の字は〈比べる列〉〈DFM の位相ではない〉の文の中だけ・言わない字)⑦ A/B は外した(abBody なし)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const has369m = await page.evaluate(() => !!(window.HP && typeof HP.dfmMMPhaseDef === 'function'
+    && HP.allPresets().some((q) => q.id === 'mmPhaseToy')));
+  if (!has369m) {
+    console.log('SKIP behavior.mmPhaseDef369m(第369便m の定義の器 HP.dfmMMPhaseDef の前の世代 —— root 等)');
+  } else {
+    const R = await page.evaluate(() => {
+      const D = HP.dfmMMPhaseDef, C = 299792458, LAM = 5e-7, L = 11;
+      const out = {};
+      // ① 定義の器
+      const e = D({ L1: L, L2: L, lambda0: LAM });
+      out.eq = { N1: e.N1, N2: e.N2, dN: e.dN, dphi: e.dphi, def: e.definition };
+      out.gate = D({ L1: NaN, L2: L, lambda0: LAM }) === null && D({ L1: L, L2: L, lambda0: 0 }) === null
+        && D({ L1: -1, L2: L, lambda0: LAM }) === null && D({ L1: L, L2: L, lambda0: Infinity }) === null && D(null) === null;
+      const cfg = { L1: 7.25, L2: 3.5, lambda0: 0.3 }; const k1 = D(cfg), k2 = D(cfg);
+      out.det = ['N1', 'N2', 'dN', 'dphi'].every((k) => Object.is(k1[k], k2[k]));
+      // ② 殺しの試験(机の数)
+      const kl = D({ L1: L + 1e-3, L2: L, lambda0: LAM });
+      out.kill = { dphi: kl.dphi, want: 4 * Math.PI * 1e-3 / LAM };
+      const kx = D({ L1: 0.75, L2: 0.5, lambda0: 0.25 });   // 2 進で割り切れる長さ —— 4π·0.25/0.25 = 4π
+      out.killExact = Object.is(kx.dphi, 4 * Math.PI);
+      // ③ 別の道(往復の数え方)
+      const st = HP.dfmMMPhaseCount({ L: 3, lambda0: 1, beta: 0.5, c: 1, rule: 'stretch' }), d3 = D({ L1: 3, L2: 3, lambda0: 1 });
+      out.stretch = { N: st.N, Np: st.Nperp, dN: st.dN, dN1: d3.N1, dN2: d3.N2, ddN: d3.dN };
+      const g = HP.dfmMMPhaseCount({ L: 3, lambda0: 1, beta: 0.5, c: 1, rule: 'galilean' });
+      const cm = HP.dfmMMPhaseCount({ L: 3, lambda0: 1, beta: 0.5, c: 1, rule: 'classicalMedium' });
+      const strip = (r) => { const o = Object.assign({}, r); delete o.rule; return JSON.stringify(o); };
+      out.cm = { same: strip(g) === strip(cm), name: cm.ruleName, nameOld: g.ruleName, N: cm.N, Np: cm.Nperp, dN: cm.dN };
+      // ④ 到着の時刻の差(秒 —— 位相に換算しない)
+      const a4 = HP.dfmMMPhase({ c: C, lambda: LAM, L1: L, L2: L, vx: 1e-4 * C });
+      out.dt = { dtExact: a4.dtExact, dt: a4.dt };
+      // ⑤ 走っている本の 12 の方位
+      const pd = JSON.parse(JSON.stringify(HP.allPresets().find((q) => q.id === 'mmPhaseToy')));
+      const v = HP.validatePreset(pd); const S = HP.sim; S.build(v.preset);
+      out.warn = (v.warnings || []).length; out.n = S.n;
+      out.heavy = pd.bodies.filter((b) => !(b.m <= 1e-6)).length;
+      out.rail = [1, 2].map((i) => [S.railCx[i], S.railCy[i], S.railOmega[i], S.railR[i]]);
+      out.declL = [Math.hypot(pd.bodies[1].x - pd.bodies[0].x, pd.bodies[1].y - pd.bodies[0].y),
+        Math.hypot(pd.bodies[2].x - pd.bodies[0].x, pd.bodies[2].y - pd.bodies[0].y)];
+      const dDecl = D({ L1: out.declL[0], L2: out.declL[1], lambda0: 1 }); out.declDphi = dDecl.dphi;
+      const B0 = [S.x[0], S.y[0]]; let bMoved = false;
+      const rows = []; let ti = 0;
+      for (let step = 0; step <= 2400 && ti < 12; step++) {
+        if (!(Object.is(S.x[0], B0[0]) && Object.is(S.y[0], B0[1]))) bMoved = true;
+        const ax = S.x[1] - S.x[0], ay = S.y[1] - S.y[0], bx = S.x[2] - S.x[0], by = S.y[2] - S.y[0];
+        const ang = ((Math.atan2(ay, ax) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        if (step === 0 || (ti > 0 && ang >= ti * Math.PI / 6 && ang < ti * Math.PI / 6 + 0.5)) {
+          const L1 = Math.hypot(ax, ay), L2 = Math.hypot(bx, by);
+          rows.push({ step, deg: ang * 180 / Math.PI, L1, dL: L1 - L2, cos: (ax * bx + ay * by) / (L1 * L2),
+            dphi: D({ L1, L2, lambda0: 1 }).dphi });
+          ti++;
+        }
+        S.step(0.016);
+      }
+      out.rows = rows; out.bMoved = bMoved;
+      // ② の写し: 鏡 M1 を ΔL=0.5 外へ(腕 10 → 10.5)
+      const pk = JSON.parse(JSON.stringify(pd)); pk.bodies[1].x += 0.5;
+      const vk = HP.validatePreset(pk); S.build(vk.preset);
+      const kL1 = Math.hypot(S.x[1] - S.x[0], S.y[1] - S.y[0]), kL2 = Math.hypot(S.x[2] - S.x[0], S.y[2] - S.y[0]);
+      out.killCopy = { dphi: D({ L1: kL1, L2: kL2, lambda0: 1 }).dphi, want: 4 * Math.PI * 0.5 };
+      // ⑥ 字
+      const oc = pd.obsCard || [];
+      out.card = { n: oc.length, maxLen: Math.max(...oc.map((r) => Math.max(r.q.length, r.model.length, r.obs.length))) };
+      const texts = [];
+      oc.forEach((r) => texts.push(r.q + ' ' + r.model));
+      const ds = pd.descStruct || {}, en = (pd.en && pd.en.descStruct) || {};
+      ['summary', 'observe', 'control'].forEach((k) => { if (ds[k]) texts.push(ds[k]); if (en[k]) texts.push(en[k]); });
+      const pa = pd.parameterAudit || {}; Object.keys(pa).forEach((k) => [].concat(pa[k]).forEach((t) => texts.push(String(t))));
+      const sentences = [];
+      texts.forEach((t) => t.split(/。|(?<=[a-z0-9)])\. (?=[A-Z(])/).forEach((x) => sentences.push(x)));
+      const NUMRE = /0\.22|1\.3823|6\.9646|1\/1985|0\.9775/;
+      const MARK = /DFM の位相ではない|DFM の位相としては出さない|比べる列|NOT A DFM PHASE|not a DFM phase|not shown as DFM phases|comparison/;
+      out.bareNum = sentences.filter((x) => NUMRE.test(x) && !MARK.test(x)).map((x) => x.slice(0, 80));
+      const all = texts.join('\n');
+      out.forbid = ['null を予測', 'predicts the null', '光の速さも', 'speed of light is also', '導いた結果', 'kFrame=0(引きずり無し'].filter((w) => all.indexOf(w) >= 0);
+      out.quote = all.indexOf('発光した瞬間の光の波長は、発光体の移動に対して相対で決まる') >= 0
+        && all.indexOf('位相がズレるのは、DFMの実装として誤り') >= 0;
+      out.ab = !!pd.abBody; out.cls = pd.sampleClass; out.nc = [].concat(pd.notClaim || []);
+      return out;
+    });
+    const rel = (a, b) => Math.abs(a / b - 1);
+    const bad = [];
+    const U32 = Math.pow(2, -20);   // ulp_f32 の [8, 16) —— 腕 10 の座標の刻み
+    // ①
+    if (!(Object.is(R.eq.dN, 0) && Object.is(R.eq.dphi, 0) && R.eq.N1 === 4.4e7 && R.eq.N2 === 4.4e7 && R.eq.def === '2026-12-11')) bad.push('① 等しい腕がビットで 0 でない');
+    if (!R.gate) bad.push('① 門(非有限・負の長さ・λ₀≤0)');
+    if (!R.det) bad.push('① 決定性');
+    // ②
+    if (!(rel(R.kill.dphi, R.kill.want) <= 1e-12 && Math.abs(R.kill.want - 25132.741228718347) < 1e-9)) bad.push('② 殺しの試験(ΔL=1 mm): ' + R.kill.dphi);
+    if (!R.killExact) bad.push('② 割り切れる長さで 4π がビットで出ない');
+    if (!(Math.abs(R.killCopy.dphi - R.killCopy.want) <= 4 * Math.PI * 2 * U32 && R.killCopy.dphi > 6)) bad.push('② 走っている本の写し(鏡 M1 を ΔL=0.5 外へ): ' + R.killCopy.dphi);
+    // ③
+    const s = R.stretch;
+    if (!(Object.is(s.N, 6) && Object.is(s.Np, 6) && Object.is(s.dN, 0) && Object.is(s.dN1, 6) && Object.is(s.dN2, 6) && Object.is(s.ddN, 0))) bad.push('③ stretch と定義の器が 6・6・0 で揃わない');
+    if (!(R.cm.same && R.cm.name === 'classicalMedium' && R.cm.nameOld === 'classicalMedium' && Math.abs(R.cm.dN - 4.0957290262993205) < 1e-12)) bad.push('③ 比べる列 classicalMedium が旧名 galilean とビット同一でない');
+    // ④
+    if (!(rel(R.dt.dtExact, 3.669205093044737e-16) <= 1e-6)) bad.push('④ 到着の時刻の差: ' + R.dt.dtExact);
+    // ⑤
+    if (!(R.warn === 0 && R.n === 3 && R.heavy === 0 && !R.bMoved)) bad.push(`⑤ 本の形(警告 ${R.warn}・体 ${R.n}・重い源 ${R.heavy}・B が動いた ${R.bMoved})`);
+    if (!(R.rail.every((r) => r[0] === 0 && r[1] === 0 && r[3] === 10) && R.rail[0][2] === R.rail[1][2] && R.rail[0][2] > 0)) bad.push('⑤ 回転台(中心 = B・同じ railOmega・半径 10)');
+    if (!(R.declL[0] === 10 && R.declL[1] === 10 && Object.is(R.declDphi, 0))) bad.push('⑤ 宣言の腕(10 と 10)で位相の差がビットで 0 でない');
+    const rowsOk = R.rows.length === 12 && R.rows.every((r, i) => Math.abs(r.deg - 30 * i) < 1
+      && Math.abs(r.dL) <= 2 * U32 && Math.abs(r.cos) <= Math.max(1, r.step) * Math.pow(2, -22) && Math.abs(r.dphi) <= 4 * Math.PI * 2 * U32);
+    if (!rowsOk) bad.push('⑤ 12 の方位の床: ' + JSON.stringify(R.rows.map((r) => [Math.round(r.deg), r.dL, r.cos])).slice(0, 300));
+    // ⑥ ⑦
+    if (!(R.card.n === 8 && R.card.maxLen <= 120)) bad.push(`⑥ 観測カード ${R.card.n} 行・最大 ${R.card.maxLen} 字`);
+    if (R.bareNum.length) bad.push('⑥ 比べる列の印の無い〈位相がズレる〉数の文: ' + R.bareNum.join(' / '));
+    if (R.forbid.length) bad.push('⑥ 言わない字: ' + R.forbid.join(','));
+    if (!R.quote) bad.push('⑥ 2026-12-11 の定義の文が字のまま無い');
+    if (!(R.ab === false && R.cls === 'principle' && R.nc.indexOf('cal') >= 0)) bad.push('⑦ A/B なし・principle・notClaim cal');
+    // ⑧ 段 mmphasedef-369m の器を、対象の html で作り直して、正本と同じ(測りの全部 m・門・版)
+    let reb369m = '—';
+    try {
+      const X = await import('file://' + path.join(ROOT, 'tests', 'exp-w369m-mmphasedef.mjs'));
+      const Lm = await import('file://' + path.join(ROOT, 'tests', 'lib-w369m-mmphasedef.mjs'));
+      const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'out', 'mmphasedef-w369m.json'), 'utf8'));
+      const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+      const m2 = X.measure(H.HP), js = (x) => JSON.stringify(x);
+      const g2 = Lm.gatesOf(Object.assign({}, J, { m: m2 }));
+      if (!(J.version === X.HARNESS_VERSION && J.libVersion === Lm.LIB_VERSION && /^w369m-mmphasedef-\d+$/.test(J.version))) bad.push('⑧ 正本の版');
+      if (js(m2) !== js(J.m)) bad.push('⑧ 器を作り直した測りが正本と違う');
+      if (!(js(g2) === js(J.gates) && js(Lm.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 14 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('⑧ 門(14 全部真・作り直しと同じ)');
+      if (js(J.decl) !== js(Lm.DECL)) bad.push('⑧ 正本の床・幅の宣言が lib と違う');
+      reb369m = `正本 ${J.version}・門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・作り直しと同じ=${js(m2) === js(J.m)}`;
+    } catch (e) { bad.push('⑧ 器・正本が読めない: ' + String(e && e.message || e).slice(0, 120)); }
+    const mx = (f) => Math.max(...R.rows.map(f));
+    add('behavior.mmPhaseDef369m', bad.length === 0,
+      `① 定義の器(2026-12-11 の定義 —— 導いた物ではない): 等しい腕 L=11 m・λ₀=500 nm で N₁=N₂=${R.eq.N1}・Δφ=${R.eq.dphi}(ビット 0)・門・決定性 / ` +
+      `② 殺しの試験 ΔL=1 mm: ${R.kill.dphi.toFixed(6)} rad(4πΔL/λ₀ と相対 ${rel(R.kill.dphi, R.kill.want).toExponential(1)} ≤ 1e-12)・本の写しで鏡 M1 を 0.5 外へ ${R.killCopy.dphi}(2π) / ` +
+      `③ stretch(L=3・λ₀=1・β=0.5)N=${s.N}・N⊥=${s.Np}・ΔN=${s.dN} = 定義の器 ${s.dN1}・${s.dN2}・${s.ddN}・比べる列 classicalMedium(旧名 galilean とビット同一=${R.cm.same})ΔN=${R.cm.dN.toFixed(4)} / ` +
+      `④ 到着の時刻の差(1887 年の装置・残風 10⁻⁴c)Δt=${R.dt.dtExact.toExponential(6)} s(位相に換算しない) / ` +
+      `⑤ 12 の方位: |ΔL| 最大 ${mx((r) => Math.abs(r.dL)).toExponential(2)}(床 ${(2 * U32).toExponential(3)})・|cos| 最大 ${mx((r) => Math.abs(r.cos)).toExponential(2)}(床 歩×2⁻²²)・` +
+      `|Δφ| 最大 ${mx((r) => Math.abs(r.dphi)).toExponential(2)} rad(λ₀=1・床 ${(4 * Math.PI * 2 * U32).toExponential(3)})・B 不動・重い源 0 / ⑥ カード ${R.card.n} 行(最大 ${R.card.maxLen} 字)・印の無い数の文 ${R.bareNum.length} / ⑦ A/B なし / ⑧ 段 mmphasedef-369m: ${reb369m}` +
+      (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- docs.mmPhaseDef369m: 公開の文書の〔第369便m〕の節と AI_SPEC の項(定義の文を字のまま・器と鍵の名・開いている問い 3 つ・言わない字)と post-merge の塊
+{
+  const html369m = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && html369m.indexOf('function dfmMMPhaseDef(') >= 0)) {
+    console.log('SKIP docs.mmPhaseDef369m(第369便m の定義の器の前の世代か beta 対象でない —— ' + TARGET + ')');
+  } else {
+    const bad = [];
+    const rd = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } };
+    const ph = rd('docs/PHYSICS.md'), ai = rd('docs/AI_SPEC.md'), pm = rd('tools/post-merge-qa.sh');
+    const i0 = ph.indexOf('〔第369便m — '), i7 = ph.indexOf('## 7. 論文 ↔ シミュレータ 対応表');
+    const sec = (i0 >= 0 && i7 > i0) ? ph.slice(i0, i7) : '';
+    if (!sec) bad.push('① PHYSICS〔第369便m〕の節が「## 7.」の前に無い');
+    const a0 = ai.indexOf('## 463. 第369便m'); const aSec = a0 >= 0 ? ai.slice(a0) : '';
+    if (!aSec) bad.push('② AI_SPEC の ## 463. 第369便m の項が無い');
+    const DEF = '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。この定義により、DFMでは、光のドップラー効果は、ガリレイ変換を想定」';
+    const ARMS = '「mmPhaseToyサンプルの問題点: 光を飛ばしている方向が、地表に対して、水平方向と垂直方向になっている。これは、一般的なマイケルソン・モーリーの実験装置が水平方向同士を比較しているのと異なり、重力による時間の進みの影響を受けてしまう」';
+    for (const [nm, t] of [['PHYSICS', sec], ['AI_SPEC', aSec]]) {
+      if (!t) continue;
+      const miss = ['dfmMMPhaseDef', 'behavior.mmPhaseDef369m', 'classicalMedium', 'tests/data-w369m-mmphase-old.json', '2026-12-11', '開いている問い'].filter((w) => t.indexOf(w) < 0);
+      if (miss.length) bad.push(`${nm} に無い語: ${miss.join(',')}`);
+      const fb = ['null を予測', '光の速さも', '観測を説明した。', 'を導いた', 'AN1', '裁定 4', '第246報', 'T3_', 'w369m_v2', 'Gemini', 'ChatGPT', 'Grok'].filter((w) => t.indexOf(w) >= 0);
+      if (fb.length) bad.push(`${nm} の言わない字・private の名: ${fb.join(',')}`);
+    }
+    if (sec && !(sec.indexOf(DEF) >= 0 && sec.indexOf(ARMS) >= 0)) bad.push('① PHYSICS の節に 2026-12-11 の 2 文が字のまま無い');
+    if (sec && !(sec.indexOf('ドップラー') >= 0 && sec.indexOf('三次元') >= 0 && sec.indexOf('重力による時間の進み') >= 0)) bad.push('① 開いている問い 3 つ(ドップラーの式の形・重力による時間の進みと波長・三次元版)');
+    if (!(pm.indexOf('# ==== 第369便m の塊(ここから') >= 0 && pm.indexOf('behavior.mmPhaseDef369m') >= 0 && pm.indexOf('docs.mmPhaseDef369m') >= 0)) bad.push('③ post-merge の塊');
+    // ④ 段と正本: 正本の門と来歴・段の表の行・.gitignore の例外・LIST・文書の数が正本の数と同じ(節の数の出どころは正本)
+    let tb369m = null;
+    try {
+      const J = JSON.parse(rd('tests/out/mmphasedef-w369m.json'));
+      const RT = (await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-regentable.mjs')));
+      const row = RT.REGEN_STEPS.find((r) => r && r.key === 'mmphasedef-369m');
+      const rtx = rd('tests/lib-w281a-regentable.mjs'), gi = rd('.gitignore'), lst = rd('tests/lib-w361f-unstablefix.mjs');
+      if (!(J.ok === true && Object.keys(J.gates || {}).length === 14 && Object.values(J.gates).every((v) => v === true))) bad.push('④ 正本の門');
+      if (!(J.meta && J.meta.stage === 'mmphasedef-369m' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('④ 正本の来歴(段の名・刻印の html の sha・版)');
+      if (!(rtx.indexOf("S('mmphasedef-369m', 'node tests/exp-w369m-mmphasedef.mjs', ['tests/out/mmphasedef-w369m.json']") >= 0 && rtx.indexOf('// ==== 第369便m の塊(ここから)====') >= 0 && row && row.cmd === 'node tests/exp-w369m-mmphasedef.mjs' && row.role !== 'history')) bad.push('④ 段の表の行');
+      if (gi.indexOf('!tests/out/mmphasedef-w369m.json') < 0) bad.push('④ .gitignore の例外');
+      if (lst.indexOf("'exp-w369m-mmphasedef.mjs': 'pass'") < 0) bad.push('④ lib-w361f の LIST');
+      const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      const sci = (x, d) => { const [m, e] = x.toExponential(d).split('e'); return m + '×10' + String(Number(e)).split('').map((c) => SUP[c]).join(''); };
+      const T = J.table;
+      const want = [sci(T.armDiffMax, 2), sci(T.cosMax, 2), sci(T.phaseMax, 2) + ' rad', T.killDphi.toFixed(3) + ' rad', sci(T.killRel, 1), sci(T.dtExact, 6).replace(/(\.\d{6})\d*/, '$1') + ' s',
+        T.cm[2].toFixed(4), String(T.killCopy), 'mmphasedef-369m', 'tests/out/mmphasedef-w369m.json'];
+      tb369m = want;
+      const missP = want.filter((w) => sec.indexOf(w) < 0);
+      if (missP.length) bad.push('④ PHYSICS の節の数が正本と違う(無い字): ' + missP.join(' , '));
+      const wantA = [T.killDphi.toFixed(3) + ' rad', sci(T.dtExact, 6) + ' s', 'mmphasedef-369m', 'tests/out/mmphasedef-w369m.json'];
+      const missA = wantA.filter((w) => aSec.indexOf(w) < 0);
+      if (missA.length) bad.push('④ AI_SPEC の項の数が正本と違う(無い字): ' + missA.join(' , '));
+    } catch (e) { bad.push('④ 正本・段の表が読めない: ' + String(e && e.message || e).slice(0, 120)); }
+    add('docs.mmPhaseDef369m', bad.length === 0,
+      `PHYSICS〔第369便m〕(${sec.length} 字・2026-12-11 の 2 文を字のまま・開いている問い 3 つ)・AI_SPEC ## 463.(${aSec.length} 字)・post-merge の塊・段 mmphasedef-369m と正本の数(${tb369m ? tb369m.length : 0} 語)` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+}
+// ==== 第369便m の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):

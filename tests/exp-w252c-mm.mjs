@@ -47,7 +47,12 @@ const has = await page.evaluate(() => !!(window.HP && typeof HP.dfmMMCoherent ==
   && typeof HP.dfmMMLambdaSweep === 'function' && typeof HP.dfmMMPhase === 'function'));
 if (!has) { console.log('SKIP: 対象に HP.dfmMMCoherent がありません'); await browser.close(); process.exit(0); }
 
-const out = await page.evaluate(() => {
+// 第369便m(世代の切替): 🪞 は水平の面の回転台へ作り直した。この器が読む古い置き方(中心天体の上の装置 —— χ の源)は、
+// 凍結の写し tests/data-w369m-mmphase-old.json の宣言を読む(内蔵の 🪞 が古い世代〔abBody の kFrame 0〕なら内蔵を読む —— 数は同じ)
+const OLD369m = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w369m-mmphase-old.json'), 'utf8')).preset;
+const out = await page.evaluate((OLD369m) => {
+  const CUR369m = HP.allPresets().find((q) => q.id === 'mmPhaseToy');
+  const BASE369m = (CUR369m && CUR369m.abBody && CUR369m.abBody.physicsPatch && CUR369m.abBody.physicsPatch.kFrame === 0) ? CUR369m : OLD369m;
   const C = 299792458, LAM = 5e-7, L = 11, V = 29979.2458;   // 1887 年の装置・地球の公転速度(β=1e-4)
   const NU0 = C / LAM;                                        // 5.99584916e14 Hz
   const K = (o) => HP.dfmMMCoherent(o);
@@ -118,9 +123,9 @@ const out = await page.evaluate(() => {
 
   // ---- (E) 地表(h=0.01R)の χ の中で装置を 90° 回したときの δ(Δτ)・δ(Δφ)
   let eng = null;
-  if (HP.allPresets().some((q) => q.id === 'mmPhaseToy')) {
+  if (BASE369m) {
     const chiAt = (patch, gas) => {
-      const pd = JSON.parse(JSON.stringify(HP.allPresets().find((q) => q.id === 'mmPhaseToy')));
+      const pd = JSON.parse(JSON.stringify(BASE369m));
       if (patch) pd.physics = Object.assign({}, pd.physics, patch);
       if (gas) pd.bodies[0].shell = 'gas';
       const v = HP.validatePreset(pd); const S = HP.sim; S.build(v.preset);
@@ -159,7 +164,7 @@ const out = await page.evaluate(() => {
     iiScale, iii, iv },
     sweep: { L3: sRow(SW3), L10: sRow(SW10), b3: bRow(SW3), bU: bRow(SWu) },
     det, gate, eng };
-});
+}, OLD369m);
 
 fs.writeFileSync(path.join(OUT_DIR, 'exp-w252c-mm.json'),
   JSON.stringify({ wave: '第252便c', target: TARGET, date: new Date().toISOString(), out }, null, 1));

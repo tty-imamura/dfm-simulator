@@ -26937,44 +26937,46 @@ const BUILTIN_PRESETS = [
     {type:"single", m:0.000001, x:7.14177849,y:-7.14177849, vx:0.7071067811865476,vy:-0.7071067811865476, spin:0, pinned:false, radius:0.05, frameSource:false}],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,trailTargets:"all",monitor:true} },
 
-// 第247便d(裁定 A5′(2)): 🪞mmPhaseToy — MM 2 腕干渉計の位相玩具。画面は「装置が随伴 u の中を動く」
-// 姿だけを見せ、位相の数字は純関数 HP.dfmMMPhase(解析器)が出す。**新しい力は 1 つも足していない**
-// (光の追跡と Δφ=2πcΔt/λ の換算だけ)。「DFM は MM null を予測する」とは書かない — 測った Δφ を並べる
-{ id:"mmPhaseToy", name:"2腕の往復位相 — 正対照が先", emoji:"🪞", group:"光の伝播",
+// 第247便d(裁定 A5′(2)): 🪞mmPhaseToy — MM 2 腕干渉計の位相玩具(初めの置き方)。
+// 第369便m: 原仮定者の 2026-12-11 の文で作り直した —— 画面 = 実験室の**水平の面を上から見た図**(重力は面に垂直・
+// 面の内に重い源を置かない)。装置 = B(光源・分岐器・検出器 —— 止める)と鏡 M1・M2(B を中心にした回転台
+// railCx/railCy = B・同じ railOmega —— 等しい腕・直交)。位相は定義の器 HP.dfmMMPhaseDef(腕に並ぶ波長の数 2L/λ₀)。
+// 到着の時刻の差は HP.dfmMMPhase の dt(位相に換算しない)。その dphi(2πcΔt/λ)は〈古典の換算〉で、比べる列。
+// 前の置き方(中心天体の上の半径の腕と接線の腕)の宣言は tests/data-w369m-mmphase-old.json に凍結(古い検査はそれを読む)。
+// 「DFM は MM null を予測する」とは書かない —— 定義から、等しい腕の位相の差は 0、とだけ書く(観測を説明した、とは書かない)
+{ id:"mmPhaseToy", name:"2腕の往復位相 — 水平の面・回転台", emoji:"🪞", group:"光の伝播",
   scaleTier:"planetary", sampleClass:"principle", notClaim:["cal","solar_cal"],
   obsCard:[
-    {q:"(1) 静止・等長 2 腕(装置の null 確認)", model:"Δt=**厳密 0**(ビット)・Δφ=**厳密 0** — 解析形も追跡値も 0", obs:"—(原理サンプル — 観測転写はしない)"},
-    {q:"(2) 静止・腕長差 ΔL(**正対照を先に**)", model:"Δφ=**4πΔL/λ**。解析形は相対 **0**・追跡値は ΔL=λ/4 でも **5.9×10⁻¹⁰**", obs:"—"},
-    {q:"(3) 装置が動く・u=0(古典 MM)", model:"L=11m・λ=500nm・v=29.98km/s(β=10⁻⁴)で Δφ=**1.38230 rad=0.22000 縞**・90° 回転で符号反転", obs:"—"},
-    {q:"(4) 随伴 u の中(地表相当 h=0.01R)", model:"エンジンの χ=**0.977554** → Δφ=**6.9646×10⁻⁴ rad**(古典の **1/1985**)", obs:"—"},
-    {q:"(4) 高度で変わる(h/R=0.01→10)", model:"χ 0.9776/0.8237/0.4417/0.1084/0.0062 → 減衰 **1985/32.2/3.21/1.26/1.01** 倍", obs:"—"},
-    {q:"(4) 素材(気体殻 gasCoh=0.3)", model:"同じ高度で χ 0.9776→**0.293266**・Δφ 7.0×10⁻⁴→**0.69042 rad**(減衰 1985→**2.00**)", obs:"—"},
-    {q:"(5) サニャック対照(回転)", model:"閉路 A=1m²・Ω=1000rad/s で Δφ=**167.668 rad**=8πAΩ/(λc)(相対 3×10⁻¹¹・面積比例・符号反転)", obs:"—"},
-    {q:"言わないこと", model:"**「DFM は MM null を予測する」とは書かない**。null は残風 w=v−u→0 の条件。到着時間差と位相差は別記録", obs:"—"}],
+    {q:"(1) 定義(2026-12-11)", model:"位相 = 腕の往復に並ぶ波長の数 2L/λ₀。波長は発光の瞬間に、発光体の移動に対して相対で決まる(定義 —— 導いた物ではない)", obs:"—(原理サンプル — 観測転写はしない)"},
+    {q:"(2) 等しい腕・水平同士(L=11 m・λ₀=500 nm)", model:"波長の数 N₁=N₂=4.4×10⁷ → 位相の差 = **0**(ビット)", obs:"—"},
+    {q:"(3) 正対照: 片方の腕を ΔL 長く(先に通す)", model:"位相の差 = **4πΔL/λ₀**(ΔL=1 mm で **25132.741 rad**)", obs:"—"},
+    {q:"(4) 装置を回す(回転台・12 の方位)", model:"腕は等しい長さ・直交のまま → 位相の差 = **0**(どの方位でも)", obs:"—"},
+    {q:"(5) 装置が動く(光速の 50% でも)", model:"波長の数は動きに依らない(定義)→ 位相の差 = 0。距離 3・波長 1 の往復の数え方でも 6 と 6", obs:"—"},
+    {q:"(6) 到着の時刻の差(位相とは別の量)", model:"光は空間に対して進むので残る(1887 年の装置・残風 10⁻⁴c で Δt=3.669×10⁻¹⁶ s)。位相には換算しない", obs:"—"},
+    {q:"(7) 比べる列: 波長を空間に固定する古典", model:"到着の時刻から換算すると 0.22 縞(1.3823 rad)—— **DFM の位相ではない**", obs:"—"},
+    {q:"言わないこと", model:"観測を説明した・導いた、とは言わない。等しい腕の 0 は、2026-12-11 の定義の帰結", obs:"—"}],
   descStruct:{
-    summary:"**2 本の腕を往復した光の位相差を、正対照から順に積み上げて測る玩具**(′(2))。既存の光子・光線に「位相」を足すのではなく、原理サンプル専用の**解析器**(純関数 `HP.dfmMMPhase`)で実装した。装置は共通光源 S・分岐器 B・鏡 M1(腕 1)・鏡 M2(腕 2)・検出器 D(B と同位置・**同一時計**)で、**光源も分岐器も鏡も検出器も一緒に動く**。光は A11/E8R の規約どおり「**局所メッシュ速度 u に対して**速さ c で直進する」(`photonStep` の変位 ĉ·dl+u·dt と同じ形)ので、1 脚の到着時刻 τ は |Q(t₀+τ)−P−u·τ|=c·τ の根として解ける。画面が見せるのは**装置の姿**だけ: 自転する中心天体(m=100・R=10・spin=0.2・pinned)の**表面高度 h=0.01R** に、レール規定運動(`pinned`+`railOmega`=0.2)で回る 3 つの微小天体(`frameSource:false`・m=10⁻⁶)が分岐器 B と鏡 M1(半径方向・腕 0.8)と鏡 M2(接線方向・腕 0.8)を演じる。**エンジンが決めるのは無次元の χ=|u|/|v| だけ**で(`HP.dfmFrameAt` が光と同じ核 `rayField` から読む)、位相の数字は**SI の 1887 年干渉計**(L=11 m・λ=500 nm・v=29.98 km/s)で回す。ワンタップ対照 B 側は **kFrame=0**(引きずり無し=エーテル静止の古典)。",
-    observe:"**階段(1)〜(5)**。(1) 静止・等長 2 腕: Δt も Δφ も**ビット厳密 0**(装置の null 確認)。(2) 静止・腕長差 ΔL の**正対照**: Δφ は **4πΔL/λ** に一致する(解析形は相対 0・追跡値は ΔL=1 mm で 1.0×10⁻¹²・ΔL=λ/4 でも 5.9×10⁻¹⁰)。(3) 装置が一様速度 v で動き u=0(**引きずり無し=古典**): L=11 m・λ=500 nm・v=29.9792458 km/s(β=10⁻⁴)で **Δφ=1.3823008 rad = 0.2200000 縞**(古典 MM の近似 2π(L/λ)(v/c)² と相対 1.25×10⁻⁸ 一致 — 差は O(β²) の打ち切り)。装置を **90° 回すと符号が反転**する(相対 0)。(4) 同じ装置を**中心天体の随伴 u の中**に置くと Δφ は **(1−χ)²** 倍に落ちる: 表面高度 h=0.01R で χ=**0.977554** → Δφ=**6.9646×10⁻⁴ rad**(古典の **1/1985**)。高度を上げると χ 0.9776→0.8237(h=0.1R)→0.4417(0.5R)→0.1084(2R)→0.0062(10R)で、減衰は **1985→32.2→3.21→1.26→1.01 倍**と**古典へ戻る**。素材を気体殻にする(`gasCoh`=0.3)と同じ高度で χ=**0.293266**・Δφ=**0.69042 rad**(減衰 2.00 倍だけ)。**u=v ちょうどで解析形は厳密 0**(追跡値の床は 5.0×10⁻⁸ rad = 古典の 2.8×10⁷ 分の 1)。(5) **サニャック対照**は同じ規約(同じ脚・同じ Δφ=2πcΔt/λ)で回す: 閉路 A=1 m²・Ω=1000 rad/s で **Δφ=167.668 rad = 8πAΩ/(λc)**(相対 3×10⁻¹¹)・面積を 4 倍にすると 4 倍・Ω の符号で反転。**回転しない閉路を一様速度で動かすと Δt は厳密 0**(サニャックは回転の量である)。**到着時間差 Δt と干渉位相差 Δφ は別々に返す** — 光子 2 本の到着比較だけでは干渉位相を検証したことにならないからである。QA `behavior.mmPhase` が階段(1)(2)(3)(5)の解析一致・(4)の u 内での減少・A/B の bit 契約・純関数の決定性を機械固定する。**波長チャネルを 1 本足した**(純関数 `HP.dfmMMWavelength` — ω=u·k+c|k| と移動境界での ω−V·k 保存だけを足したもの): 装置が動いていても、**共移動する検出器の帰還周波数は両腕とも ν_D/ν₀=1** で、同一の出力方向へ再合成した**波長も両腕でビット厳密に一致**する(往復ドップラーの相殺)。それでも**位相差は別に残る** — 静止のまま片腕を λ/4 だけ伸ばせば Δλ=Δν=0 のままで Δφ=π(W2)、動く装置では ν も共通出力波長も一致したまま Δφ=0.22 縞(W3)。**波長の一致は位相の一致ではない**。QA `behavior.mmWavelength` が W1〜W5 を機械固定する。**位相計数チャネルをもう 1 本足した**(純関数 `HP.dfmMMPhaseCount`): 修正版の解説「距離 3・波長 1 で往復 6 回転 → 0.5c で動く装置でも往路は距離 6・波長 2 で 3 回転・復路は距離 2・波長 2/3 で 3 回転・合計 6 回転で一致し、時間だけ 6 対 8 で伸びる」を**3 つの規約で並べて**返す。距離は 3 規約共通(d₊=L/(1−β)・d₋=L/(1+β))で、**違うのは波長だけ**である: `stretch`(修正版 — λ が光路と同じ比で伸縮)は **N=6 が β に依らずビット厳密**・T=8 対静止 6、`galilean`(ω−V·k 保存=古典ドップラー)は λ₊=λ₀(1−β) の圧縮で **N=13.333…≠6**、`comoving`(随伴 u=V)は N=6・T=6。直交腕は T⊥=2L/(c√(1−β²)) で、stretch は N⊥=N(ΔN=0)・galilean は λ⊥=λ₀(1−β²) で N⊥≠N。**N の一致は到着時刻の一致ではない** — stretch でも ΔT は残る(L=10・c=λ₀=1 で ν₀ΔT=3.5727 縞)。**stretch は仮定であって導出ではない**(DFM のどの法則から出るかは未導出)・**どちらの規約でも「DFM は MM null を予測する」とは書かない**。QA `behavior.mmPhaseCount`。**連続波チャネルを 2 本足した**(純関数 `HP.dfmMMCoherent` と `HP.dfmMMLambdaSweep`): 「実物の干渉計では位相を合わせているが二腕の長さの完全一致は保証していない/腕の長さが違うと波長を時間変化させた時に二腕の到着時間の違いで干渉縞が発生する/波長を時間変化させても干渉縞が発生しない状態を設定出来れば到着時間が一致している/波長が固定された干渉計は光の到着時間が影響しない」を、**位相 Δφ・検出器の縞・掃引寄与に分けて**測る。連続波では Δφ(t)=−2πΔτ[ν₀+ν̇(t−(τ₁+τ₂)/2)]+ψ なので、(i) 等長・静止は Δφ=ψ 固定・掃引しても **ΔN=0**(ビット厳密)/(ii) 腕長差 ΔL=1 mm は ψ で **Δφ を厳密 0 にできる**が、Δν=1 MHz で掃引すると **ΔN=6.671282×10⁻⁶ 縞**が出る(掃引幅に比例)/(iii) **ΔN=0 になるのは Δτ=0 のときだけ**(ΔL=10⁻⁹ m でも ΔN=6.67×10⁻¹²)—— ここまではとおりである。ただし (iv) **ψ を合わせた後に Δτ が δ 動くと、固定波長のままでも位相も検出器の縞も動く**。連続波の検出器強度は I=I₁+I₂+2√(I₁I₂)cosΔφ・Δφ=−2πν₀Δτ+ψ なので、**検出器の縞移動は δN_detector=δΔφ/2π=−ν₀·δ(Δτ)** である: δ(Δτ)=10⁻¹⁶ s で **Δφ=−0.3767303 rad = 検出器の縞 −0.05995849 縞**が動き、同じ δ(Δτ) の**掃引寄与**は −1.0×10⁻¹⁰ 縞で **約 6×10⁸ 倍**違う。**訂正**: 「ΔN」と呼んだ量は**一定の遅延差に対する掃引寄与 N_sweep=−Δν·Δτ** であって**検出器の縞移動ではない**。分けるべきは 3 量である —— ① **検出器の縞移動** δN_detector(固定波長でも**動く**)・② **掃引寄与** N_sweep(Δν=0 なら 0 —— 遅延差への無感度ではない)・③ **光路の波数計数** N_path(stretch で一致するよう仮定した量・**検出信号とは未同定**)。したがって**「位相は変わるが縞の本数は変わらない」という救済は採らない**。装置を回すたびに ψ を合わせ直せば信号は消せるが、**その補償量自体が測定値**である。3 規約で並べると `stretch` は**光路の波数計数** ΔN_path=**0** だが **ΔT=1.0718(L=3・β=0.5)**が残り掃引すれば縞が動く・`galilean` は ΔN_path=4.0957・**ΔT=0 になるのは `comoving` だけ**である —— ただしこれは**等長 2 腕・一様並進・β≠0・この 3 規約に限った**言明で、β=0 なら 3 規約とも一致し、腕長差があれば comoving でも遅延差は残り、回転する装置は別の境界問題である。**受動鏡境界の検算**(ω=u·k+c|k| と移動境界の ω−V·k 保存): stretch の λ₊=2λ₀・λ₋=2λ₀/3 を入れると **ρ₊=(1−β)²=0.25 対 ρ₋=(1+β)²=2.25**(比 9・鏡が返す波長は規約値の 9 倍)で**整合しない** —— **stretch を導出したのでも反証したのでもなく、この 2 法則とは別の仮定であることが数値で出た**という意味である(**ω=u·k+c|k| と ω−V·k 保存の 2 法則との両立は否定された** —— 「何に対しても反証されていない」という免責にはせず、stretch は**規約として保持し未導出と明記する**)。**地表(h=0.01R・χ=0.977554)で装置を 90° 回すと**、ゼロ距離の引きずりを考慮しても到着時間差は**δ(Δτ)=−3.697×10⁻¹⁹ s**(地球の自転 465.1 m/s なら −8.899×10⁻²³ s)だけ変わり、**位相も検出器の縞も動く**: δ(Δφ)=1.393×10⁻³ rad = **2.217×10⁻⁴ 縞**(地球の自転なら 3.353×10⁻⁷ rad = 5.34×10⁻⁸ 縞)である —— **訂正: 「変わらないのは ΔN の側」ではない**。Δν=0 で消えるのは掃引寄与だけである。QA `behavior.mmCoherent` / `behavior.mmLambdaSweep`。**明示名を足した**(`detectorFringeShift`=①・`sweepFringeShift`=②・`sweepFringeShiftChange`・掃引側の `pathCountNull` と `detectorNull:null`。旧返値は保持)。さらに**メッシュ上の波動法則候補**の純関数 `HP.dfmMeshWaveRHS` を 1 本足した: ω=u_mesh·k+c|k| の Hamilton 方程式 **ẋ=u_mesh+c·k̂ / k̇=−(∇u_mesh)ᵀk−|k|∇c** を RK4 で積分すると、**一様膨張で |k|∝1/a(波長 ∝ a)**・**剛体回転で |k| 不変**が解析解と**約 4 次**(観測次数 3.98→4.00)で一致する。**幾何から一意には出ない候補の 1 本**であって、**MM のどの規約を導出したのでもない**。QA `behavior.mmDetectorFringe` / `behavior.meshWaveRHS`。",
-    control:"ワンタップ対照A/B: **B 側は kFrame=0** — 引きずりを完全に切った「エーテル静止の古典」で、装置位置の u が厳密 0 になり Δφ は満額の 1.3823 rad(0.22 縞)へ戻る。おすすめの手動対照: `railOmega` を 0.1955 前後にすると装置が**随伴した空間と一緒に動く**ので残風 w=v−u がほぼ消える(Δφ が 10⁻⁶ 級へ)/中心天体の `spin` を 0 にすると u=0 になり古典へ戻る/`q` を上げると表面随伴が急峻になり高度依存が強くなる/`kappaT` を 0 にすると**光を曲げる源が 1 つも無くなり**(rayHeavy の閾値)光にとって u=0 になる — 光の随伴と粒子の随伴が別集合であることの確認。**較正系(🌘 など)は触っていない**: 本サンプルは較正に 1 つも足しておらず、地表 χ の証明にもしていない。",},
-  en:{name:"Two-Arm Round-Trip Phase — Positive Control First", descStruct:{
-    summary:"A TOY THAT BUILDS UP THE PHASE DIFFERENCE OF LIGHT ROUND-TRIPPING TWO ARMS, STARTING FROM THE POSITIVE CONTROLS (′(2)). Rather than bolting a phase onto the existing photons and rays, it is implemented as a dedicated ANALYSER for principle samples — the pure function HP.dfmMMPhase. The apparatus is a common source S, a beam splitter B, mirror M1 (arm 1), mirror M2 (arm 2) and a detector D at B's position ON THE SAME CLOCK, and THE SOURCE, SPLITTER, MIRRORS AND DETECTOR ALL MOVE TOGETHER. Light follows the A11/E8R convention — it travels at speed c RELATIVE TO THE LOCAL MESH VELOCITY u (the same form as photonStep's displacement ĉ·dl + u·dt) — so the arrival time τ of one leg is the root of |Q(t₀+τ) − P − u·τ| = c·τ. What the screen shows is only the SHAPE of the apparatus: a spinning pinned central body (m=100, R=10, spin=0.2) with three tiny bodies (frameSource:false, m=1e-6) carried on a rail (pinned + railOmega=0.2) at surface height h=0.01R, playing the splitter B, mirror M1 (radial, arm 0.8) and mirror M2 (tangential, arm 0.8). THE ENGINE SUPPLIES ONLY THE DIMENSIONLESS χ = |u|/|v| (read by HP.dfmFrameAt from rayField, the very kernel light uses); the phase numbers are then run on the SI 1887 INTERFEROMETER (L=11 m, λ=500 nm, v=29.98 km/s). The one-tap control B is kFrame=0 — no dragging at all, the classical ether-at-rest case.",
-    observe:"THE STAIRCASE (1)–(5). (1) Static, equal arms: both Δt and Δφ are BIT-EXACTLY ZERO (the instrument's own null check). (2) Static with an arm-length difference ΔL — THE POSITIVE CONTROL, PASSED FIRST: Δφ equals 4πΔL/λ (relative 0 for the closed form; 1.0e-12 for the traced value at ΔL=1 mm and 5.9e-10 even at ΔL=λ/4). (3) The apparatus moving uniformly at v with u=0 (NO DRAGGING = CLASSICAL): with L=11 m, λ=500 nm, v=29.9792458 km/s (β=1e-4), Δφ = 1.3823008 rad = 0.2200000 FRINGE, agreeing with the classical MM approximation 2π(L/λ)(v/c)² to 1.25e-8 (the difference is the O(β²) truncation). ROTATING THE APPARATUS BY 90° FLIPS THE SIGN exactly. (4) Put the same apparatus INSIDE THE CENTRAL BODY'S ENTRAINED u and Δφ falls by (1−χ)²: at surface height h=0.01R, χ=0.977554 gives Δφ=6.9646e-4 rad, 1/1985 of the classical value. Climb, and χ goes 0.9776 → 0.8237 (h=0.1R) → 0.4417 (0.5R) → 0.1084 (2R) → 0.0062 (10R), so the suppression falls 1985 → 32.2 → 3.21 → 1.26 → 1.01 AND THE CLASSICAL VALUE COMES BACK. Make the shell gaseous (gasCoh=0.3) and at the same height χ=0.293266 with Δφ=0.69042 rad (only a factor 2.00). AT u=v EXACTLY THE CLOSED FORM IS EXACTLY ZERO (the traced value's floor is 5.0e-8 rad, 2.8e7 times below classical). (5) THE SAGNAC CONTROL shares the convention (same leg solver, same Δφ=2πcΔt/λ): a closed loop of A=1 m² at Ω=1000 rad/s gives Δφ = 167.668 rad = 8πAΩ/(λc) to 3e-11, quadruples with four times the area, and flips with the sign of Ω. A NON-ROTATING LOOP CARRIED AT UNIFORM VELOCITY GIVES EXACTLY ZERO — Sagnac is a rotation quantity. THE ARRIVAL-TIME DIFFERENCE Δt AND THE INTERFERENCE PHASE Δφ ARE RETURNED SEPARATELY, because comparing the arrival of two photons is not by itself a test of interference phase. QA behavior.mmPhase machine-fixes steps (1)(2)(3)(5) against their closed forms, the fall inside u for (4), the A/B bit contract, and the determinism of the pure function. AN EARLIER UPDATE (W2) ADDS A WAVELENGTH CHANNEL — the pure function HP.dfmMMWavelength, which adds only the non-dispersive relation ω = u·k + c|k| and the conservation of ω − V·k across boundaries moving at V. Even with the apparatus in motion, A CO-MOVING DETECTOR READS ν_D/ν₀ = 1 ON BOTH ARMS and the wavelengths recombined into a common output direction agree BIT-EXACTLY (the round-trip Doppler shifts cancel). THE PHASE DIFFERENCE STILL REMAINS SEPARATELY: at rest, lengthening one arm by λ/4 leaves Δλ = Δν = 0 yet gives Δφ = π (W2); with the apparatus moving, the frequency and the common output wavelength agree while Δφ stays at 0.22 fringe (W3). AGREEING WAVELENGTHS ARE NOT AGREEING PHASES. QA behavior.mmWavelength machine-fixes W1–W5. AN EARLIER UPDATE ADDS A PHASE-COUNT CHANNEL as well (the pure function HP.dfmMMPhaseCount): it lays the corrected account — “with a mirror 3 away and a wavelength of 1 the round trip is 6 turns; at 0.5c the outward leg is 6 long at wavelength 2 (3 turns) and the return leg 2 long at wavelength 2/3 (3 turns), so the count is 6 either way and only the TIME grows, 6 against 8” — side by side under THREE CONVENTIONS. The distances are common to all three (d+ = L/(1−beta), d− = L/(1+beta)); ONLY THE WAVELENGTH DIFFERS: “stretch” (the corrected account — the wavelength stretches in the same ratio as the path) gives N=6 BIT-EXACTLY AND INDEPENDENT OF beta with T=8 against 6 at rest; “galilean” (the earlier boundary convention, omega − V.k conserved = classical Doppler) compresses the outward wavelength to lambda0(1−beta) and gives N=13.333… != 6; “comoving” (u=V) gives N=6, T=6. The transverse arm has T_perp = 2L/(c sqrt(1−beta^2)); under stretch N_perp = N (dN=0), under galilean lambda_perp = lambda0(1−beta^2) and N_perp != N. AGREEING COUNTS ARE NOT AGREEING ARRIVAL TIMES — even under stretch the two arms differ in T (at L=10 with c=lambda0=1, nu0*dT = 3.5727 fringes). STRETCH IS AN ASSUMPTION, NOT A DERIVATION (which DFM law it follows from is underived), and UNDER NEITHER CONVENTION IS IT WRITTEN THAT “DFM PREDICTS THE MM NULL”. QA behavior.mmPhaseCount. AN EARLIER UPDATE ADDS TWO CONTINUOUS-WAVE CHANNELS (the pure functions HP.dfmMMCoherent and HP.dfmMMLambdaSweep). The proposition reads: “a real interferometer has its phase adjusted, but the two arms are not guaranteed to be exactly equal; if the arms differ, sweeping the wavelength produces fringes from the difference in arrival time; if you can arrange for NO fringes to appear while the wavelength is swept, the arrival times agree; the claim here is that a FIXED-wavelength interferometer is not affected by the light’s arrival time.” For a continuous wave, dphi(t) = -2 pi dtau [nu0 + nudot (t - (tau1+tau2)/2)] + psi, which separates a PHASE, a DETECTOR FRINGE SHIFT and a SWEEP CONTRIBUTION. (i) Equal arms at rest: dphi = psi, fixed, and the sweep gives dN = 0 BIT-EXACTLY. (ii) With an arm difference of 1 mm, psi can null the fixed-wavelength phase EXACTLY, yet sweeping by 1 MHz moves dN = 6.671282e-6 fringes (linear in the sweep span). (iii) dN = 0 ONLY WHEN dtau = 0 (at dL = 1e-9 m, dN is still 6.67e-12). So far this is exactly the account. BUT (iv) once psi has been set, a LATER change of dtau moves BOTH THE PHASE AND THE DETECTOR FRINGES even at fixed wavelength. The detector intensity of a continuous wave is I = I1 + I2 + 2 sqrt(I1 I2) cos(dphi) with dphi = -2 pi nu0 dtau + psi, so THE DETECTOR FRINGE SHIFT IS dN_detector = d(dphi)/2pi = -nu0 d(dtau): for d(dtau) = 1e-16 s that is dphi = -0.3767303 rad = -0.05995849 FRINGE at the detector, against -1.0e-10 fringe for the sweep contribution at the same d(dtau) — A FACTOR OF ABOUT 6e8. A LATER CORRECTION APPLIES HERE: the quantity previously called “dN” is the SWEEP CONTRIBUTION N_sweep = -dnu dtau at a FIXED delay difference, not the detector's fringe shift. Three quantities must be kept apart: (1) the DETECTOR FRINGE SHIFT dN_detector, which DOES move at fixed wavelength; (2) the SWEEP CONTRIBUTION N_sweep, which vanishes when dnu = 0 — that is not insensitivity to the delay; and (3) the PATH WAVE COUNT N_path, the quantity “stretch” was assumed to make equal, WHOSE IDENTIFICATION WITH THE DETECTED SIGNAL HAS NOT BEEN MADE. So the rescue “the phase moves but the number of fringes does not” IS NOT ADOPTED. Re-nulling psi after every rotation does hide the signal, but THE COMPENSATION ITSELF IS THE MEASUREMENT. Across the three conventions: “stretch” has PATH WAVE COUNT dN_path = 0 but keeps dT = 1.0718 (L=3, beta=0.5) so a sweep does move fringes; “galilean” has dN_path = 4.0957; ONLY “comoving” has dT = 0 — and that last statement HOLDS ONLY FOR EQUAL ARMS, UNIFORM TRANSLATION, NON-ZERO beta AND THESE THREE CONVENTIONS (at beta = 0 all three agree, an arm-length difference leaves a delay even under comoving, and a rotating apparatus is a different boundary problem). THE PASSIVE-MIRROR BOUNDARY CHECK (omega = u.k + c|k| with omega - V.k conserved): feeding stretch’s lambda+ = 2 lambda0 and lambda- = 2 lambda0/3 into it gives rho+ = (1-beta)^2 = 0.25 against rho- = (1+beta)^2 = 2.25 (ratio 9; the mirror returns nine times the wavelength the convention asks for), SO STRETCH DOES NOT FOLLOW FROM THOSE TWO LAWS — that is neither a derivation nor a refutation of stretch, only a numerical statement that it is a SEPARATE ASSUMPTION. An earlier update states it more sharply: COMPATIBILITY WITH omega = u.k + c|k| PLUS omega - V.k CONSERVATION IS REFUTED; this is not an exemption of the form “nothing has refuted it”, and stretch is KEPT AS A CONVENTION AND MARKED UNDERIVED. Finally, ROTATING THE APPARATUS BY 90 DEGREES at the surface (h=0.01R, chi=0.977554) changes the arrival-time difference by d(dtau) = -3.697e-19 s (-8.899e-23 s at the Earth’s rotation speed of 465.1 m/s) EVEN WITH THE ZERO-DISTANCE DRAGGING INCLUDED, and BOTH THE PHASE AND THE DETECTOR FRINGES move with it: d(dphi) = 1.393e-3 rad = 2.217e-4 FRINGE (3.353e-7 rad = 5.34e-8 fringe at the Earth's rotation speed). AN EARLIER UPDATE CORRECTION: it is NOT true that “what does not move is dN” — what vanishes at dnu = 0 is the sweep contribution alone. QA behavior.mmCoherent and behavior.mmLambdaSweep. AN EARLIER UPDATE ADDS THE EXPLICIT NAMES (detectorFringeShift, sweepFringeShift, sweepFringeShiftChange, plus pathCountNull and detectorNull:null on the sweep channel; the old fields are kept unchanged) AND ONE MORE PURE FUNCTION, HP.dfmMeshWaveRHS — A CANDIDATE WAVE LAW ON A MOVING MESH: the Hamilton equations of omega = u_mesh.k + c|k|, namely xdot = u_mesh + c khat and kdot = -(grad u_mesh)^T k - |k| grad c. Integrated with RK4 they reproduce the two known limits against their closed forms at ABOUT FOURTH ORDER (observed order 3.98 to 4.00): |k| goes as 1/a under uniform expansion (wavelength proportional to a) and |k| IS INVARIANT under rigid rotation. IT DOES NOT FOLLOW UNIQUELY FROM THE GEOMETRY and DERIVES NONE OF THE THREE MM CONVENTIONS. QA behavior.mmDetectorFringe and behavior.meshWaveRHS.",
-    control:"One-tap A/B: SIDE B IS kFrame=0 — dragging switched off entirely, the classical ether-at-rest case: u at the apparatus is exactly zero and Δφ returns to the full 1.3823 rad (0.22 fringe). Suggested manual controls: set railOmega near 0.1955 so the apparatus RIDES WITH THE ENTRAINED SPACE and the residual wind w=v−u nearly vanishes (Δφ drops to the 1e-6 level); set the central spin to 0 and u=0 brings the classical value back; raise q to sharpen the surface entrainment and strengthen the altitude dependence; set kappaT to 0 and NO BODY QUALIFIES AS A RAY SOURCE any more (the rayHeavy threshold), so light sees u=0 — a check that light's entrainment and matter's entrainment read different source sets. THE CALIBRATION SAMPLES (🌘 and others) WERE NOT TOUCHED: this sample adds nothing to the calibration and is not offered as proof of the surface χ."}},
+    summary:"**2 本の水平の腕を往復した光の位相を、腕に並ぶ波長の数で数える玩具**。DFM の定義(2026-12-11):「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」—— これは**定義**であって、模型のほかの法則から導いた物ではない。画面は**実験室の水平の面を上から見た図**(重力は面に垂直 —— 地面は描かない・面の内に重い源を置かない)。**重力による時間の進みの差が入らない様、腕は 2 本とも水平**。装置は B(光源・分岐器・検出器 —— 止める)と鏡 M1(腕 1)・鏡 M2(腕 2)で、腕は等しい長さ・直交。M1 と M2 は **B を中心にした回転台**(`pinned`+`railOmega`=0.2・`railCx`/`railCy`=B)で回り、装置の向きが画面で変わる。位相は純関数 `HP.dfmMMPhaseDef` が出す: 波長の数 N₁=2L₁/λ₀・N₂=2L₂/λ₀・位相の差 2π(N₁−N₂)。**入力に、装置の速さ・向き・場は無い**。到着の時刻の差は、位相とは別の欄(`HP.dfmMMPhase` の Δt —— 位相に換算しない)。",
+    observe:"**(1) 定義**: 位相 = 腕の往復に並ぶ波長の数。**(2) 等しい腕(水平同士)**: 1887 年の装置の数(L=11 m・λ₀=500 nm)で N₁=N₂=4.4×10⁷・位相の差は**ビットで 0**。**(3) 正対照(先に通す)**: 片方の腕を ΔL 長くすると、位相の差は **4πΔL/λ₀**(ΔL=1 mm で 25132.741 rad)。**(4) 装置を回す**: 回転台で装置の向きを 12 の方位(30° 刻み)へ回しても、腕は等しい長さ・直交のままで、位相の差は 0。**(5) 装置が動く**: 波長の数は動きに依らない(定義)。往復の数え方(2026-09-09 の解説 —— 距離 3・波長 1・光速の 50% で動く装置)でも、平行の腕 6・直交の腕 6・差 0 で、定義の器の数と同じ。**(6) 到着の時刻の差**: 光は空間に対して進む(法則 A11 —— 到着の時刻の欄だけが使う。2026-10-02「DFMでは、「光は空間を、その地点で決まる速度で、進む」」)ので、到着の時刻の差は位相とは別の量として残る(2026-09-09「光が戻ってくるまでの時間は、この実験では光の移動距離で決まるので、6対8で長くなる」)。1887 年の装置・残風 10⁻⁴c で Δt=3.669×10⁻¹⁶ s —— **位相には換算しない**。**(7) 比べる列**: 波長を空間に固定して到着の時刻から換算する古典の数え方なら 0.22 縞(1.3823008 rad)—— **DFM の位相ではない**。同じ到着の時刻の器のサニャック対照(閉路 A=1 m²・Ω=1000 rad/s で 167.668 rad=8πAΩ/(λc)・回転の量)も、比べる列の側の数である。往復の数え方の器 `HP.dfmMMPhaseCount` の比べる列は、規約の名を **classicalMedium**(媒質の枠の、古典のドップラー —— 等しい腕で数がズレる)とした。QA `behavior.mmPhaseDef369m` が、走っている本の 12 の方位・正対照・往復の数え方との一致・観測カードの字を見る。",
+    control:"**正対照を先に**: 片方の腕を ΔL 長くした写し(鏡 M1 の x を ΔL だけ外へ)で、位相の差が 4πΔL/λ₀ に成る事を、検査が先に見る(定義の数が出る事の確かめ —— 0 だけを見る検査にしない)。おすすめの手動対照: `railOmega` を 0 にすると装置の向きが止まる/鏡 M1 を少し動かすと腕の長さに差が付き、位相の差が 4πΔL/λ₀ で現れる。古い置き方(中心天体の上の半径の腕と接線の腕)の数 —— 引きずり無しの 0.22 縞・随伴の中の 6.9646×10⁻⁴ rad・高度と素材の列 —— は、DFM の位相としては出さない(公開の検証の経過の、前の節に残る)。**較正系(🌘 など)は触っていない**。"},
+  en:{name:"Two-Arm Round-Trip Phase — Horizontal Plane, Turntable", descStruct:{
+    summary:"A TOY THAT COUNTS THE PHASE OF LIGHT ROUND-TRIPPING TWO HORIZONTAL ARMS AS THE NUMBER OF WAVELENGTHS LAID ALONG EACH ARM. The DFM definition (2026-12-11, quoted in the original Japanese): 「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」 — gist: in DFM the wavelength of light at the instant of emission is fixed relative to the motion of the emitter; with emitter and reflectors equidistant, turning the apparatus does not change the wavelength, hence not the detected phase; a phase shift would be an implementation error. This is a DEFINITION, not something derived from the model's other laws. The screen is the LABORATORY'S HORIZONTAL PLANE SEEN FROM ABOVE (gravity is perpendicular to the plane; no heavy source lies in the plane). BOTH ARMS ARE HORIZONTAL so that no difference in the rate of time due to gravity enters. The apparatus is B (source, splitter and detector — held fixed) and mirrors M1 (arm 1) and M2 (arm 2), equal and perpendicular arms; M1 and M2 ride a TURNTABLE CENTRED ON B (pinned + railOmega=0.2, railCx/railCy = B), so the apparatus orientation turns on screen. The pure function HP.dfmMMPhaseDef gives the phase: N₁=2L₁/λ₀, N₂=2L₂/λ₀, phase difference 2π(N₁−N₂). ITS INPUTS CONTAIN NO APPARATUS SPEED, ORIENTATION OR FIELD. The arrival-time difference is a separate column (Δt of HP.dfmMMPhase — not converted to a phase).",
+    observe:"(1) DEFINITION: phase = number of wavelengths along the round trip. (2) EQUAL HORIZONTAL ARMS: with the 1887 apparatus numbers (L=11 m, λ₀=500 nm), N₁=N₂=4.4e7 and the phase difference is BIT-EXACTLY ZERO. (3) POSITIVE CONTROL, PASSED FIRST: lengthen one arm by ΔL and the phase difference is 4πΔL/λ₀ (25132.741 rad at ΔL=1 mm). (4) TURNING THE APPARATUS: at 12 azimuths (30° steps) the arms stay equal and perpendicular, and the phase difference stays 0. (5) MOVING APPARATUS: the wavelength count does not depend on motion (definition); the round-trip count of the 2026-09-09 account (distance 3, wavelength 1, apparatus at half the speed of light) gives 6 on the parallel arm and 6 on the perpendicular arm, the same as the definition. (6) ARRIVAL-TIME DIFFERENCE: light advances relative to space (law A11 — used only by the arrival-time column), so the arrival-time difference remains as a quantity separate from the phase (Δt = 3.669e-16 s for the 1887 apparatus with a residual wind of 1e-4 c) — NOT CONVERTED TO A PHASE. (7) COMPARISON COLUMN: a classical count that fixes the wavelength in space and converts the arrival time gives 0.22 fringe (1.3823008 rad) — NOT A DFM PHASE; the Sagnac control of the same arrival-time analyser (167.668 rad for A=1 m², Ω=1000 rad/s, a rotation quantity) also belongs to that comparison side. In the round-trip count HP.dfmMMPhaseCount the comparison convention is now named classicalMedium (classical Doppler in the medium frame — the count shifts even with equal arms). QA behavior.mmPhaseDef369m checks the 12 azimuths of the running sample, the positive control, the agreement with the round-trip count and the card text.",
+    control:"POSITIVE CONTROL FIRST: a copy with one arm longer by ΔL (mirror M1 moved outward by ΔL) must give 4πΔL/λ₀ before any zero is trusted. Suggested manual controls: set railOmega to 0 to stop the turntable; nudge mirror M1 to make the arms unequal and the phase difference appears as 4πΔL/λ₀. The numbers of the earlier layout (a radial and a tangential arm on a central body — 0.22 fringe without dragging, 6.9646e-4 rad inside the entrainment, the altitude and material columns) are not shown as DFM phases (they stay in the earlier section of the public verification record). THE CALIBRATION SAMPLES (🌘 and others) WERE NOT TOUCHED."}},
   parameterAudit:{
-    observedInputs:["SI 装置の 3 値のみ(L=11 m・λ=500 nm・v=29.9792458 km/s=地球の公転速度 — 1887 年の装置と地球軌道の桁を借りた**表示の単位**であって、天体の観測転写ではない)"],
-    fixedConventions:["中心天体は pinned(展示の外部拘束)・G_0=18(物理対応ロックで X_k = G_0/c_0² = 0.02 を導く —— 中心は pinned・装置はレールなので重力は運動に効かない)・kRep=muF=γN=S_k=0・geoPN=0・境界なし",
-      "dragRef:\"interior\"(表面高度 h=max(0,d−R) 基準)・frameWeight:\"pull\"(既定)・装置は frameSource:false かつ m=10⁻⁶(装置どうしは引きずり合わない)",
-      "装置はレール規定運動(pinned+railOmega=0.2)— 中心天体の自転と同じ角速度で回る「地表の実験室」",
-      "光は局所メッシュ速度 u に対して速さ c(A11/E8R)。位相は Δφ=2πc·Δt/λ の**換算**であって波動の干渉そのものではない",
-      "u は装置内で**一様**とみなす(装置は u の変化スケールより小さいとする)"],
-    fitted:["なし(railOmega=0.2 と gasCoh=0.3 は**見えるようにするための用量**であってフィットではない)"],
-    derived:["χ=|u|/|v|(h=0.01R)= 0.977554(kFrame=1)/ 0.000000(kFrame=0)・気体殻 gasCoh=0.3 で 0.293266",
-      "Δφ(SI 1887 装置)= 1.3823008 rad(χ=0)/ 6.9646×10⁻⁴ rad(χ=0.977554)— 比は (1−χ)²",
-      "サニャック Δφ=8πAΩ/(λc)= 167.668 rad(A=1 m²・Ω=1000 rad/s)"],
-    numerical:["解析器は固定点反復(既定 200 回・|v−u|≪c で線形収束)。位相は倍精度・エンジンの状態は 1 バイトも書き換えない"]},
-  activeParams:["kFrame","q","G","softening"],
-  validT:32,   // レール 1 周 = 2π/0.2 ≈ 31.4
-  abBody:{ label:{ja:"kFrame=0(引きずり無し=エーテル静止の古典)", en:"kFrame=0 (no dragging — the classical ether at rest)"},
-    physicsPatch:{kFrame:0} },
+    observedInputs:["SI 装置の 2 値のみ(L=11 m・λ₀=500 nm —— 1887 年の装置の桁を借りた**表示の単位**であって、観測の転写ではない)"],
+    fixedConventions:["位相 = 腕の往復に並ぶ波長の数 2L/λ₀(DFM の定義 2026-12-11 —— 定義であって導出ではない)。器の入力に装置の速さ・向き・場は無い",
+      "画面 = 実験室の水平の面を上から見た図(重力は面に垂直 —— 面の内に重い源を置かない・地面は描かない)",
+      "B は止める(pinned)。鏡 M1・M2 は B を中心にした回転台(pinned+railOmega=0.2・railCx/railCy=B)—— 等しい腕・直交",
+      "到着の時刻の差は位相とは別の欄(HP.dfmMMPhase の Δt —— 位相に換算しない)。その 2πcΔt/λ は古典の換算(比べる列)で、DFM の位相ではない",
+      "装置は frameSource:false かつ m=10⁻⁶(装置どうしは引きずり合わない)・geoPN=0・境界なし"],
+    fitted:["なし(railOmega=0.2 は装置の向きを見せるための用量であってフィットではない)"],
+    derived:["等しい腕: N₁=N₂=4.4×10⁷(L=11 m・λ₀=500 nm)・位相の差 0(ビット)",
+      "正対照: ΔL=1 mm で 4πΔL/λ₀=25132.741 rad",
+      "到着の時刻の差(比べる列の器・残風 10⁻⁴c): Δt=3.669×10⁻¹⁶ s/古典の換算 1.3823008 rad(DFM の位相ではない)"],
+    numerical:["定義の器は閉じた式(倍精度)。回転台はエンジンのレールの再構成(位置は中心 + 半径 × 方位の余弦・正弦)。エンジンの状態は器が 1 バイトも書き換えない"]},
+  activeParams:["softening"],
+  validT:32,   // 回転台 1 周 = 2π/0.2 ≈ 31.4
   camera:{scale:30}, world:{boundary:"none",size:0}, seed:20260907,
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 公転の対を代表にしない構成"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
   physics:{G:18, D0:2, D0pull:0.00275, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.02,
@@ -26982,16 +26984,14 @@ const BUILTIN_PRESETS = [
     pnAlpha:1.5, radiusScale:1, softening:0.05, timeScale:1, dragRef:"interior",
     frameWeight:"pull"},
   bodies:[
-    // 自転する中心天体(固定)— 光を曲げる源(rayHeavy)でもあり、随伴 u の唯一の源でもある
-    {type:"single", m:100, x:0,y:0, vx:0,vy:0, spin:0.2, pinned:true, radius:10},
-    // 装置(レール規定運動 railOmega=0.2 — 中心天体の自転と同じ角速度で表面高度 h=0.01R を回る)
-    // 分岐器 B(=光源 S・検出器 D と同位置・同一時計)
-    {type:"single", m:0.000001, x:10.1,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.15, frameSource:false, railOmega:0.2},
-    // 鏡 M1(腕 1 = 半径方向・長さ 0.8)
-    {type:"single", m:0.000001, x:10.9,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.15, frameSource:false, railOmega:0.2},
-    // 鏡 M2(腕 2 = 接線方向・長さ 0.8)
-    {type:"single", m:0.000001, x:10.1,y:0.8, vx:0,vy:0, spin:0, pinned:true, radius:0.15, frameSource:false, railOmega:0.2}],
-  overlays:{rotationCurve:false,tempHistogram:false,field:true,trail:true,trailTargets:"all",monitor:true} },
+    // 第369便m: 面の内に重い源を置かない(水平の面を上から見た図 —— 重力は面に垂直)
+    // 分岐器 B(=光源・検出器 —— 同じ位置・同じ時計)—— 止める
+    {type:"single", m:0.000001, x:0,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false},
+    // 鏡 M1(腕 1 —— 水平・長さ 10)—— B を中心にした回転台
+    {type:"single", m:0.000001, x:10,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false, railOmega:0.2, railCx:0, railCy:0},
+    // 鏡 M2(腕 2 —— 水平・長さ 10・腕 1 と直交)—— 同じ回転台(同じ railOmega)
+    {type:"single", m:0.000001, x:0,y:10, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false, railOmega:0.2, railCx:0, railCy:0}],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,trailTargets:"all",monitor:true} },
 
 // 第77便: 🌱starSeed — 星の種ローター(コアv2 の実演)。裁定(2026-08-05): コアのスピン加速の
 // 主要因=自己重力圧縮(contract — J保存で Ω=J/I 上昇・核融合は密度増の副産物)。さらに加速する
@@ -52985,6 +52985,10 @@ function dfmCompactForce(o){
 // 返値: dt(到着時間差)・dphi(干渉位相差)・dtExact/dphiExact(Ω=0 の解析形 — 桁落ちしない差の形)・
 //        dphiGeom=4π(L1−L2)/λ(静止の正対照)・dphiClassicMM=2π(L/λ)β²(等長・古典 MM の近似)・
 //        sagnac{dt,dphi,dtExact=4AΩ/c²,dphiExact=8πAΩ/(λc),area}
+// 第369便m(原仮定者の定義 2026-12-11 —— 「位相がズレるのは、DFMの実装として誤り」): この器は**到着の時刻の差の器**
+//   として残す。dt は到着の時刻の差(光は空間に対して進む —— 位相とは別の量)。dphi・dphiExact(=2πc·Δt/λ)は
+//   **古典の換算**(波長を空間に固定した数え方 —— 比べる列)であって、**DFM の位相ではない**。DFM の位相は
+//   定義の器 dfmMMPhaseDef(腕に並ぶ波長の数 2L/λ₀)が出す。鍵の名 dphi は、前の検査が読むので残す。
 function dfmMMPhase(cfg){
   const o=cfg||{};
   const c=(o.c>0)? Number(o.c) : 299792458, lam=(o.lambda>0)? Number(o.lambda) : 5e-7;
@@ -53172,15 +53176,19 @@ function dfmMMWavelength(cfg){
 // t±=L/(c∓v) と同じ値)。**違うのは「その距離を割る波長」だけ**で、ここが規約である:
 //   rule="stretch"  … **原仮定者の修正版**。空間波長が光路と**同じ比で**伸縮する
 //                     (λ₊=λ₀/(1−β)・λ₋=λ₀/(1+β))。→ N₊=N₋=L/λ₀ で **N=2L/λ₀ は β に依らない**。
-//                     「光の波長が空間メッシュに保持される」を**規約として置いた**もので、DFM の
-//                     どの法則から出るかは未導出である(第251便c 時点)。
-//   rule="galilean" … **第250便b の境界規約**(ω=u·k+c|k| と移動境界での ω−V·k 保存 = 古典ドップラー)。
+//                     第369便m: 原仮定者の 2026-12-11 の定義「発光した瞬間の光の波長は、発光体の移動に
+//                     対して相対で決まる」の数え方である(定義 —— 導いた物ではない)。定義そのものの器は
+//                     下の dfmMMPhaseDef。(第251便c の時点の注〈規約として置いた・未導出〉は、この定義に置き換わった)
+//   rule="classicalMedium"(第369便m で名を替えた —— 旧名 "galilean" も同じ数で受ける)
+//                   … **比べる列: 媒質の枠の、古典のドップラー**。2026-12-11 の文の〈ガリレイ変換〉とは
+//                     字が同じだけで中身が違う為、名を替えた(数は 1 ビットも変えていない)。
+//                     **第250便b の境界規約**(ω=u·k+c|k| と移動境界での ω−V·k 保存 = 古典ドップラー)。
 //                     空間波長は往路で**圧縮**され λ₊=λ₀(1−β)・復路で伸びて λ₋=λ₀(1+β)。
 //                     → N₊=L/(λ₀(1−β)²)・N₋=L/(λ₀(1+β)²) で **N は β で動く**。
 //   rule="comoving" … 随伴(u=V)。装置系で往復とも距離 L・波長 λ₀ → N=2L/λ₀・T=2L/c(β の効果なし)。
 // **直交腕**(perp)は幾何で d⊥=L/√(1−β²)(片道)・T⊥=2L/(c√(1−β²))。波長は
 //   stretch: λ⊥=λ₀/√(1−β²)(経路と同じ比の伸縮)→ **N⊥=2L/λ₀ = N**(式で一致する)。
-//   galilean: 伝播方向 n̂=(β,±√(1−β²)) に対し W·n̂/c=β² なので λ⊥=λ₀(1−β²) → N⊥=2L/(λ₀(1−β²)^{3/2})
+//   classicalMedium(旧名 galilean): 伝播方向 n̂=(β,±√(1−β²)) に対し W·n̂/c=β² なので λ⊥=λ₀(1−β²) → N⊥=2L/(λ₀(1−β²)^{3/2})
 //             (**N とは一致しない**。第250便b の QA behavior.mmWavelength が固定した直交腕の戻り波長
 //              λ₀(1−β²) と同じ値である)。
 //   comoving: 距離も波長も装置系のまま → N⊥=2L/λ₀・T⊥=2L/c。
@@ -53189,7 +53197,7 @@ function dfmMMWavelength(cfg){
 // **本関数は「DFM が MM null を予測する」とは言わない**(第251便c の PHYSICS 参照)。
 //
 // cfg: {L(鏡までの静止長)・lambda0(固有波長)・beta(装置の「空間」に対する速さ/c — |β|<1)・
-//       c(光速)・rule("stretch"|"galilean"|"comoving")・perp(直交腕も出すか — 既定 true)}。
+//       c(光速)・rule("stretch"|"classicalMedium"(旧名 "galilean")|"comoving")・perp(直交腕も出すか — 既定 true)}。
 //       β≥1・非有限(**c・lambda0 を含む**)・未知の rule は null。
 // 返値: {dOut,lambdaOut,NOut, dBack,lambdaBack,NBack, N, T, Trest, Tperp, Nperp,
 //        dN:N−N⊥, dT:T−T⊥, dPhiFixedLambda:2πc·dT/λ₀, …(内訳: dPerpLeg・lambdaPerp・
@@ -53202,22 +53210,24 @@ function dfmMMPhaseCount(cfg){
   const b=(o.beta!==undefined)? Number(o.beta) : 0;
   const rule=(o.rule===undefined || o.rule===null)? "stretch" : String(o.rule);
   const wantPerp=(o.perp===undefined)? true : !!o.perp;
+  // 第369便m: 比べる列の名を classicalMedium へ替えた。旧名 galilean は、同じ計算の道へ写す(数は不変)
+  const ruleC=(rule==="classicalMedium")? "galilean" : rule;
   // **有限値検査に c と lambda0 も入れる**(第251便c — ChatGPT §8.3 の指摘。Infinity>0 は真なので
   // 「>0」だけの門では c:Infinity・lambda0:Infinity が素通りしてしまう)
   if(![c,lam0,L,b].every(Number.isFinite)) return null;
   if(!(c>0) || !(lam0>0) || !(L>=0)) return null;
   if(!(Math.abs(b)<1)) return null;                       // β≥1 は適用域外(装置が光速以上)
-  if(rule!=="stretch" && rule!=="galilean" && rule!=="comoving") return null;
-  const co=(rule==="comoving");
+  if(ruleC!=="stretch" && ruleC!=="galilean" && ruleC!=="comoving") return null;
+  const co=(ruleC==="comoving");
   // ---- 距離(comoving 以外は共通 — 反射イベントの時刻 t±=L/(c∓v) と同じ)
   const dOut=co? L : L/(1-b), dBack=co? L : L/(1+b);
   const T=(dOut+dBack)/c, Trest=2*L/c;
   // ---- 波長(**ここだけが規約**)
-  const lamOut=co? lam0 : ((rule==="stretch")? lam0/(1-b) : lam0*(1-b));
-  const lamBack=co? lam0 : ((rule==="stretch")? lam0/(1+b) : lam0*(1+b));
+  const lamOut=co? lam0 : ((ruleC==="stretch")? lam0/(1-b) : lam0*(1-b));
+  const lamBack=co? lam0 : ((ruleC==="stretch")? lam0/(1+b) : lam0*(1+b));
   const NOut=dOut/lamOut, NBack=dBack/lamBack, N=NOut+NBack;
   // 閉形式(長い道 d/λ と一致することの検算用 — stretch/comoving は 2L/λ₀・galilean は β 依存)
-  const NClosed=co? (2*L/lam0) : ((rule==="stretch")? (2*L/lam0)
+  const NClosed=co? (2*L/lam0) : ((ruleC==="stretch")? (2*L/lam0)
     : (L/(lam0*(1-b)*(1-b)) + L/(lam0*(1+b)*(1+b))));
   // ---- 直交腕(幾何: 片道 L/√(1−β²)・T⊥=2L/(c√(1−β²)))
   const g=Math.sqrt(1-b*b);
@@ -53226,13 +53236,13 @@ function dfmMMPhaseCount(cfg){
     dPerpLeg=co? L : L/g;
     // galilean は λ⊥=λ₀(1−β²) を**そのまま**書く(λ₀·g·g は g=√(1−β²) の丸めで 0.7499999999999999
     // になり、第250便b の QA が固定した λ₀(1−β²) とビット一致しなくなる)
-    lamPerp=co? lam0 : ((rule==="stretch")? lam0/g : lam0*(1-b*b));
+    lamPerp=co? lam0 : ((ruleC==="stretch")? lam0/g : lam0*(1-b*b));
     Tperp=co? (2*L/c) : (2*L/(c*g));
     NperpOut=dPerpLeg/lamPerp; NperpBack=NperpOut; Nperp=NperpOut+NperpBack;
   }
   const dN=(Nperp!==null)? (N-Nperp) : null;
   const dT=(Tperp!==null)? (T-Tperp) : null;
-  return { rule, c, lambda0:lam0, L, beta:b, gamma:(g>0)? 1/g : Infinity, perp:wantPerp,
+  return { rule, ruleName:(ruleC==="galilean")? "classicalMedium" : ruleC, c, lambda0:lam0, L, beta:b, gamma:(g>0)? 1/g : Infinity, perp:wantPerp,
     dOut, lambdaOut:lamOut, NOut, dBack, lambdaBack:lamBack, NBack,
     N, NClosed, NClosedRel:(N!==0)? Math.abs(NClosed/N-1) : 0,
     T, Trest, Tperp, Nperp, NperpOut, NperpBack, dPerpLeg, lambdaPerp:lamPerp,
@@ -53241,10 +53251,33 @@ function dfmMMPhaseCount(cfg){
     // stretch で N⊥ が N と**式のうえで**一致するか(一致しない規約はその旨をここで返す)
     perpMatchesN:(Nperp!==null)? (Nperp===N) : null,
     perpNote:(!wantPerp)? "直交腕は計算していない(perp:false)"
-      : (rule==="stretch")? "stretch: λ⊥=λ₀/√(1−β²) の伸縮で N⊥=2L/λ₀ = N(式で一致)"
-      : (rule==="comoving")? "comoving: 装置系で距離 L・波長 λ₀ なので N⊥=2L/λ₀ = N"
-      : "galilean: λ⊥=λ₀(1−β²) なので N⊥=2L/(λ₀(1−β²)^{3/2}) ≠ N(**一致しない**)",
+      : (ruleC==="stretch")? "stretch: λ⊥=λ₀/√(1−β²) の伸縮で N⊥=2L/λ₀ = N(式で一致)"
+      : (ruleC==="comoving")? "comoving: 装置系で距離 L・波長 λ₀ なので N⊥=2L/λ₀ = N"
+      : "classicalMedium(旧名 galilean —— 比べる列): λ⊥=λ₀(1−β²) なので N⊥=2L/(λ₀(1−β²)^{3/2}) ≠ N(**一致しない**)",
     note:"位相計数 N は到着時刻ではない。T と T⊥ は comoving を除いて一致しない" };
+}
+// ===== 第369便m — MM の**定義の器**: 腕に並ぶ波長の数で、位相を数える ===========================
+// 原仮定者の定義(2026-12-11 —— 原文のまま):
+//   「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と
+//     定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、
+//     装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」
+// これは**定義**であって、模型のほかの法則から導いた物ではない。器は定義そのもの:
+//   波長の数 N₁=2L₁/λ₀・N₂=2L₂/λ₀(腕の往復の長さ ÷ 発光の瞬間に発光体に対して決まった波長 λ₀)・
+//   位相の差 Δφ=2π(N₁−N₂)=4π(L₁−L₂)/λ₀。
+// **入力に、装置の速さ・向き・場は無い**(定義の下で、位相の数はそれらに依らない —— 等しい腕の 0 は定義の帰結)。
+// 到着の時刻の差は、位相とは別の量(光は空間に対して進む)—— dfmMMPhase の dt の欄に在り、この器は出さない。
+// dfmMMPhase の dphi(=2πcΔt/λ)は〈古典の換算〉で、DFM の位相ではない。
+// cfg: {L1・L2(腕の長さ —— 発光体から反射板まで)・lambda0(発光の瞬間の波長 —— 正)}。非有限・負の長さ・λ₀≤0 は null。
+// 返値: {N1, N2, dN:N1−N2, dphi:2π(N1−N2), L1, L2, lambda0, definition:"2026-12-11"}。読み取り専用の純関数。
+function dfmMMPhaseDef(cfg){
+  const o=cfg||{};
+  const L1=Number(o.L1), L2=Number(o.L2), lam0=Number(o.lambda0);
+  if(![L1,L2,lam0].every(Number.isFinite)) return null;
+  if(!(L1>=0) || !(L2>=0) || !(lam0>0)) return null;
+  const N1=2*L1/lam0, N2=2*L2/lam0;
+  // 差は腕の長さの差から直に(N1−N2 の桁落ちを避ける —— 等しい腕なら 0 はビットで)
+  const dN=2*(L1-L2)/lam0;
+  return { N1, N2, dN, dphi:2*Math.PI*dN, L1, L2, lambda0:lam0, definition:"2026-12-11" };
 }
 // ===== 第252便c(第44報)— MM の**連続波チャネル**: 固定波長の「位相」と、掃引で動く「縞の計数」 ===
 // 原仮定者(第44報)の指示をそのまま器へ載せる。原文(引用):
@@ -67090,6 +67123,9 @@ window.HP = { sim, loadPreset, allPresets, validatePreset, SYSTEM_PROMPT, extrac
   // 純関数)。原仮定者の修正版の計数がどの規約で成り立つのかを機械的に分ける。力学へは接続しない。
   // QA behavior.mmPhaseCount が L=3/L=10 の値と門(β≥1・非有限・未知 rule は null)を機械固定する
   dfmMMPhaseCount,
+  // 第369便m: MM の**定義の器**(腕に並ぶ波長の数 2L/λ₀ で位相を数える —— 2026-12-11 の定義。入力に装置の
+  // 速さ・向き・場は無い)。QA behavior.mmPhaseDef369m が全方位・正対照・stretch との一致を見る
+  dfmMMPhaseDef,
   // 第252便c(第44報): MM の**連続波チャネル**(固定波長の位相 Δφ=−2πν₀Δτ+ψ と、線形チャープで動く
   // 縞の計数 ΔN=−Δν·Δτ を**別欄**で返す純関数)と、3 規約の**波長掃引**チャネル(固定 λ₀ の ΔN と
   // 掃引の ΔN_sweep・受動鏡境界 ρ=(ω−V·k)/2πν₀ の検算)。どちらも読み取り専用で力学へは接続しない。

@@ -3910,6 +3910,16 @@ export const REGEN_STEPS = [
     note: '第369便q: 回る背景の箱(箱の Ω)と回転を 0 にした写しの 1/4 回転の相対の量(位置・速さ・時計の比)/kFrame 0 の写しの輪の飛び/共動の輪の保ち/走り直しの指紋/'
       + '読み(箱の座標での光子のずれ・運動量とエネルギーの変化・座標変換慣性の追従比)' }),
   // ==== 第369便q の塊(ここまで)====
+  // ==== 第369便m の塊(ここから)====
+  // ---- 第369便m(統括の検証項目 R572): **🪞 mmPhaseToy(水平の面の回転台)と定義の器 HP.dfmMMPhaseDef の器**(段 mmphasedef-369m —— 正本 tests/out/mmphasedef-w369m.json・
+  //   lib tests/lib-w369m-mmphasedef.mjs)。12 の方位の腕の長さ・直交・器の位相の差/殺しの試験/stretch との一致/比べる列の名/到着の時刻の差。html だけを読む・1 プロセス。
+  //   ほかの段の正本も lib も読まない(順序の依存なし)。所要は第369便m の枝の実測 2 s
+  S('mmphasedef-369m', 'node tests/exp-w369m-mmphasedef.mjs', ['tests/out/mmphasedef-w369m.json'], 2, { secSource: 'w369m-branch', node: true,
+    after: [],
+    quickVerify: false, quickVerifyWhy: '本 1 本の 12 の方位と純関数の数を全部数えても 2 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
+    note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
+  // ==== 第369便m の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
