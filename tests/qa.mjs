@@ -96590,6 +96590,10 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
   //   分かれ目は html の中身(ST_DERIVED_VERSION の字)—— 2 の版は残る 2 行(X_k・Y_k)を前と同じ強さで見て、消した行・消した鍵・戻り値の kappaD が無いことを見る(G362)
   const G362 = html326c.indexOf('const ST_DERIVED_VERSION="w362a-st-derived-2";') >= 0;
   const has326c = TARGET.startsWith('beta/') && (html326c.indexOf('const ST_DERIVED_VERSION="w326c-st-derived-1";') >= 0 || G362) && html326c.indexOf('id="beX"') >= 0;
+  // 第369便r(原仮定者の指示 2026-12-11「「選択粒子の編集」の項目の並びを変更する」): 並びの版(#beBaseRows の data-order="mR-s-xvx-yvy")も、ui.selEditXY326c の世代に入れる。
+  //   分かれ目は html の中身(data-order の字)—— 新しい並びは ① で〈m の行が R を含む・次の行が s だけ・x の行が vx を含む・次の行が y と vy を含む・x の行の親が beBaseRows〉を見る(G369S)。
+  //   前の並び(x の行が y を含み、次の行が vx を含む)の照合は、前の世代の写しとして、そのまま残す。② 以降は並びに依らない(id で引く)ので、両方の世代で同じ強さ
+  const G369S = html326c.indexOf('<div id="beBaseRows" data-order="mR-s-xvx-yvy">') >= 0;
   if (!has326c) {
     console.log('SKIP ui.selEditXY326c / ui.spacetimeDerived326c / ui.pickerProc326c / docs.w326c(第326便c 未適用 —— ' + TARGET + ')');
   } else {
@@ -96609,7 +96613,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       const bad = [], cases = [];
       const { ctx, pg, errs } = await open326c({ width: 390, height: 844, mobile: true });
       try {
-        const r = await pg.evaluate(() => {
+        const r = await pg.evaluate((G369S) => {
           const o = { bad: [] }, B = (m) => o.bad.push(m);
           const sig0 = BUILTIN_PRESETS.map((p) => presetSig(p)).join('\u0001');
           const ed = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
@@ -96617,9 +96621,28 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
           o.gone = ['beSw', 'beSwAuto', 'beLsw', 'beLswAuto'].filter((id) => !!document.getElementById(id));
           const xr = document.getElementById('beX') && document.getElementById('beX').closest('.beRow');
           const nx = xr && xr.nextElementSibling;
-          o.order = !!(xr && document.getElementById('beY') && xr.contains(document.getElementById('beY')) && nx && nx.contains(document.getElementById('beVx')) && xr.parentElement && xr.parentElement.id === 'beBaseRows');
+          const $i = (id) => document.getElementById(id);
+          if (!G369S) {
+            // 前の世代(第326便c の並び m, s / R / x, y / vx, vy / z, vz)—— 写しのまま
+            o.order = !!(xr && document.getElementById('beY') && xr.contains(document.getElementById('beY')) && nx && nx.contains(document.getElementById('beVx')) && xr.parentElement && xr.parentElement.id === 'beBaseRows');
+          } else {
+            // 新しい世代(並び m, R / s / x, vx / y, vy / z, vz)
+            const mr = $i('beM') && $i('beM').closest('.beRow'), sr = mr && mr.nextElementSibling;
+            const has = (row, ids) => !!row && ids.every((id) => !!$i(id) && row.contains($i(id)));
+            const rowInputs = (row) => row ? Array.from(row.querySelectorAll('input')).map((e) => e.id).join(',') : '';
+            o.orderParts = {
+              mR: has(mr, ['beM', 'beR']) && rowInputs(mr) === 'beM,beR',
+              s: has(sr, ['beS']) && rowInputs(sr) === 'beS',
+              xvx: has(xr, ['beX', 'beVx']) && rowInputs(xr) === 'beX,beVx' && !!xr && xr.id === 'beXYRow',
+              yvy: has(nx, ['beY', 'beVy']) && rowInputs(nx) === 'beY,beVy',
+              zvz: rowInputs($i('beZRow')) === 'beZ,beVz' && !!nx && nx.nextElementSibling === $i('beZRow'),
+              parent: !!(xr && xr.parentElement && xr.parentElement.id === 'beBaseRows' && mr && mr.parentElement === xr.parentElement),
+              labels: ['beLm', 'beLr'].every((id) => mr && mr.contains($i(id))) && sr && sr.contains($i('beLs')) && ['beLx', 'beLvx'].every((id) => xr && xr.contains($i(id))) && ['beLy', 'beLvy'].every((id) => nx && nx.contains($i(id))),
+            };
+            o.order = Object.values(o.orderParts).every((v) => v === true);
+          }
           if (o.gone.length) B('① 外した欄が残る: ' + o.gone.join(','));
-          if (!o.order) B('① x・y の欄が vx・vy の行の直前に無い');
+          if (!o.order) B(G369S ? '① 新しい並び(m, R / s / x, vx / y, vy / z, vz)でない ' + JSON.stringify(o.orderParts) : '① x・y の欄が vx・vy の行の直前に無い');
           // ② 二次元の本
           HP.loadPreset('earthMoonInertial', false);
           { const S = HP.sim, i = 1; HP.selectBody(i, 'A');
@@ -96661,9 +96684,9 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
           if (BUILTIN_PRESETS.map((p) => presetSig(p)).join('\u0001') !== sig0) B('⑦ 内蔵の本の presetSig が編集で変わった');
           HP.selectBody(-1, 'A'); HP.loadPreset('saturnRingReal', false);
           return o;
-        });
+        }, G369S);
         bad.push(...r.bad.slice(0, 8));
-        cases.push(`① 外した欄 0・x・y が vx・vy の直前 ${r.order} ② 二次元(🌛 earthMoonInertial の粒子 1)の表示・編集 123.5/−77.25・他の粒子と速度・質量・スピンは bit で不変・±5000 のクランプ・全角マイナス・数でない入力は書かない・未保存の印 ③ A/B の B だけ ${r.ab} ④ 三次元(☿ mercurySunInertial3d)x・y・z の行 ${r.d3 && r.d3.rows} ⑤ ⏮ で宣言の位置 ${r.reset} ⑥ 説明 ⑦ presetSig 不変`);
+        cases.push(`① 外した欄 0・${G369S ? '並び m, R / s / x, vx / y, vy / z, vz' : 'x・y が vx・vy の直前'} ${r.order} ② 二次元(🌛 earthMoonInertial の粒子 1)の表示・編集 123.5/−77.25・他の粒子と速度・質量・スピンは bit で不変・±5000 のクランプ・全角マイナス・数でない入力は書かない・未保存の印 ③ A/B の B だけ ${r.ab} ④ 三次元(☿ mercurySunInertial3d)x・y・z の行 ${r.d3 && r.d3.rows} ⑤ ⏮ で宣言の位置 ${r.reset} ⑥ 説明 ⑦ presetSig 不変`);
         // ⑧ はみ出し(2 幅 × ja/en)
         const ov = [];
         for (const vp of [{ width: 390, height: 844, mobile: true }, { width: 1280, height: 800 }]) {
@@ -115325,8 +115348,20 @@ function view343aOf344a(eq) {
       const H = rd('beta/index.html'), E = rd('docs/EQUATIONS.md'), A = rd('docs/AI_SPEC.md');
       const nH = DN.countNew346b(H, spec('beta/index.html')), nE = DN.countNew346b(E, spec('docs/EQUATIONS.md')), nA = DN.countNew346b(A, spec('docs/AI_SPEC.md'));
       const sp0 = H.indexOf('const SYSTEM_PROMPT = `'), sp = sp0 >= 0 ? H.slice(sp0, H.indexOf('`;', sp0)) : '';
-      if (!(nH >= 60 && nE >= 30 && nA >= 1 && sp.indexOf('円盤引きずり') >= 0 && sp.indexOf('回転引きずり') < 0 && /disk drag/.test(H))) bad.push(`② 新しい呼び名の数(html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
-      cases.push(`② 新しい呼び名: html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に在り(旧称なし)・英語 disk drag`);
+      // 第369便r: 鍵 spinDrag.rot の表示の名を〈並進引きずりの回転の分〉(英 rotational part of translational drag)へ移した(🛟 の円盤引きずりの鉛直の型は、名を替えない)。
+      //   分かれ目は html の中身(HUD の新しい名の字)—— 新しい世代は、② の html と計算式の一覧の数を〈円盤引きずり〉+〈並進引きずりの回転の分〉で数え、下限 60・30 は同じ。
+      //   旧称〈回転引きずり〉が範囲の中に 0 件(①)・SYSTEM_PROMPT に旧称が無い事・変異(③)は、両方の世代で同じ強さ。前の世代の数え方は、下の G369N でない枝に写しのまま
+      const G369N = H.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0;
+      if (!G369N) {
+        if (!(nH >= 60 && nE >= 30 && nA >= 1 && sp.indexOf('円盤引きずり') >= 0 && sp.indexOf('回転引きずり') < 0 && /disk drag/.test(H))) bad.push(`② 新しい呼び名の数(html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
+        cases.push(`② 新しい呼び名: html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に在り(旧称なし)・英語 disk drag`);
+      } else {
+        const D369 = Object.assign({}, D, { newJa: '並進引きずりの回転の分' });
+        const mH = DN.countNew346b(H, spec('beta/index.html'), D369), mE = DN.countNew346b(E, spec('docs/EQUATIONS.md'), D369);
+        const spOk = (sp.indexOf('円盤引きずり') >= 0 || sp.indexOf('並進引きずりの回転の分') >= 0) && sp.indexOf('回転引きずり') < 0;
+        if (!(nH + mH >= 60 && nE + mE >= 30 && nA >= 1 && mH >= 1 && spOk && /disk drag/.test(H) && /rotational part of translational drag/.test(H))) bad.push(`② 呼び名の数(html ${nH}+${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
+        cases.push(`② 呼び名(鍵 rot の名を並進引きずりの回転の分へ移した世代): html 円盤引きずり ${nH}+並進引きずりの回転の分 ${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に旧称なし・英語 disk drag(🛟)と rotational part of translational drag`);
+      }
       const p = DN.probe346b(ROOT);
       if (!p.ok) bad.push('③ 変異: ' + p.res.filter((x) => !x.ok).map((x) => x.nm).join(','));
       cases.push(`③ 変異 ${p.res.filter((x) => x.ok).length}/${p.res.length}(落ちる ${p.res.filter((x) => x.shouldFail).length}・落ちない ${p.res.filter((x) => !x.shouldFail).length})`);
@@ -133182,7 +133217,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const W = await import('file://' + wLib355e);
     if (!/^w355e-equations-lib-\d+$/.test(W.LIB_VERSION)) bad.push('⓪ lib の版の名の型(w355e-equations-lib-<数>)');
     cases.push('⓪ lib の版の名の型');
-    const inp = { eq: EQ0, ph: rd355e('docs/PHYSICS.md') || '', as: rd355e('docs/AI_SPEC.md') || '', pm: rd355e('tools/post-merge-qa.sh') || '', rd: rd355e, exists: (p) => fs.existsSync(path.join(ROOT, p)) };
+    // 第369便r: 計算式の一覧に EQ-195 以降の項(ジャイロトルク効果の式・EQ-39 の回転の分の行)が在る世代は、この照合(「EQ-190 以降は EQ-190〜EQ-194 だけ」「項は 194」)へ
+    //   EQ-194 までの世代の写し(第350便h の eqFixedView350h(eq, 194) —— 第355便e が第355便d に渡した写しと同じ型)を渡す。照合の中身は変えない。EQ-195 以降は docs.equations369r が見る
+    const EQ355e = EQ0.indexOf('\n### EQ-195 ') >= 0 ? (await import('file://' + path.join(ROOT, 'tests', 'lib-w350h-eqreader.mjs'))).eqFixedView350h(EQ0, 194) : EQ0;
+    const inp = { eq: EQ355e, ph: rd355e('docs/PHYSICS.md') || '', as: rd355e('docs/AI_SPEC.md') || '', pm: rd355e('tools/post-merge-qa.sh') || '', rd: rd355e, exists: (p) => fs.existsSync(path.join(ROOT, p)) };
     const R = W.check355e(inp); bad = bad.concat(R.bad); cases = cases.concat(R.cases);
     const S = W.selfTest355e(inp); bad = bad.concat(S.bad);
     if (S.lines.length < 15) bad.push('⑧ 変異の自己試験が 15 種より少ない(' + S.lines.length + ')');
@@ -142885,6 +142923,138 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   }
 }
 // ==== 第369便m の塊(ここまで)====
+// ==== 第369便r の塊(ここから —— docs.equations369r・docs.text369r の 2 ブロック。root は SKIP)====
+// ---- 第369便r(字と UI —— 鍵の名・計算・受理の判定・既定の値は変えない。器と段と正本は足さない):
+// ----   docs.equations369r: 計算式の一覧の EQ-195(ジャイロトルク効果の軸の応答と、動かなかった分の熱 —— 実装〔opt-in〕)・EQ-196(EQ-39 の回転の分 —— 宣言〔未接続〕)と、EQ-39 の 2 行の分け。
+// ----     ① 番号の連続と重複(EQ-01〜EQ-196)・ラベル(5 種のまま)・4 つの部分・§3 の行が見出しとラベルと同じ ② EQ-195 の式の字が、アプリの注(REL_DRAG_GYRO_ON の頭の注)と同じ字(写した式 —— 作らない)
+// ----     ③ 抜粋の断片が、名指しのファイルの名指しの関数の定義の範囲に在る(空白を 1 つにまとめた形)④ EQ-39 が EQ-196 と EQ-12・EQ-13 を指す・EQ-196 の原仮定者の文(2026-11-12)・§6 の文
+// ----     ⑤ 新しい 2 項に来歴の番号の語が無い ⑥ 変異の自己試験(行を消す・断片の 1 字・ラベル・式の字 —— どれも落ちる)
+// ----   docs.text369r: アプリの字(html を読む —— ブラウザを使わない): ① 鍵 spinDrag.rot の表示の名〈並進引きずりの回転の分〉(HUD 日英・鍵の表・受理の文)と、🛟 の名を替えない事
+// ----     ② 分布の字(SYSTEM_PROMPT の規則 12 —— 宣言の説明と今の既定の計算 mu2 の形)・AI_SPEC の逐語の写しと §70 の注 ③ 🛟 の定義の句(2026-12-06)④ ヘルプ beDgy の 1 文(日英)
+// ----     ⑤ 🔄 の向きの字(2026-12-11 の文・源の回転に対して・歳差の向きは開いている問い —— 金星と天王星)⑥ 〈反比例〉の字(指数の形の句)⑦ 足した字に来歴の番号の語が無い
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む
+  const rd369r = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  const EQ369r = rd369r('docs/EQUATIONS.md'), H369r = rd369r(TARGET);
+  if (!(TARGET.startsWith('beta/') && EQ369r.indexOf('\n### EQ-195 ') >= 0)) {
+    console.log('SKIP docs.equations369r / docs.text369r(第369便r の字の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const ER = await import('file://' + path.join(ROOT, 'tests', 'lib-w350h-eqreader.mjs'));
+  const T34 = await import('file://' + path.join(ROOT, 'tests', 'lib-w334f-terms.mjs'));
+  const norm = (x) => String(x || '').replace(/\s+/g, ' ').trim();
+  const LABELS = ['実装〔既定〕', '実装〔opt-in〕', '実装〔読み口〕', '診断', '宣言〔未接続〕'];
+  const PRIV = /第\d+報|AN\d{2,}|裁定|R5\d\d|頼み書き|題カード/;
+  const F195 = ['dŝ/dt = g [ ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ ]', 'tan(θ/2) → tan(θ/2) e^(−gρ|ω|dt)', '(1 − g) I|ω_T||Ω⊥|²(I = ½mR²・ω_T = s + ω∥)', '−g(1 − ρ)|ω|dt'];
+  const Q196 = '「自分自身は分母に入る。分子にも入れた場合と、vとして別途加算した場合が、同じになる想定。vを分けた方がシンプル」(2026-11-12)';
+  const check = (eq, html) => {
+    const bad = [], cases = [];
+    const all = ER.eqItems350h(eq), A = ER.eqAudit350h(eq);
+    if (A.dups.length || A.firstGap || A.last !== 196 || A.n !== 196) bad.push(`① 番号(項 ${A.n}・最後 ${A.last}・重複 ${A.dups.length}・最初の外れ ${A.firstGap})`);
+    const it = (id) => all.find((z) => z.id === id);
+    const e195 = it('EQ-195'), e196 = it('EQ-196'), e39 = it('EQ-39');
+    const s3 = ER.eqSection350h(eq, '3');
+    for (const [z, lab] of [[e195, '実装〔opt-in〕'], [e196, '宣言〔未接続〕'], [e39, '宣言〔未接続〕']]) {
+      if (!z) { bad.push('① 項が無い'); continue; }
+      if (z.label !== lab || LABELS.indexOf(z.label) < 0) bad.push('① ' + z.id + ' のラベル「' + z.label + '」');
+      for (const part of ['\n- **数式版**', '\n- **解説**', '\n- **プログラム版 1**', '\n- **PHYSICS の節**: ']) if (z.text.indexOf(part) < 0) bad.push('① ' + z.id + ' に ' + part.replace(/[\n*-]/g, '').trim() + ' が無い');
+      if (!s3.split('\n').some((l) => l === '| ' + z.id + ' | ' + z.title + ' | ' + z.label + ' |')) bad.push('① §3 に ' + z.id + ' の行(見出しとラベルが同じ)が無い');
+    }
+    cases.push(`① 項 EQ-01〜EQ-${A.last}(${A.n} 項)の連続と重複・EQ-195 実装〔opt-in〕・EQ-196 宣言〔未接続〕・EQ-39 宣言〔未接続〕(ラベル 5 種のまま)・4 つの部分・§3 の行`);
+    const gi = html.indexOf('const REL_DRAG_GYRO_ON = "on";'), gHead = gi >= 0 ? html.slice(Math.max(0, gi - 1600), gi) : '';
+    const fm = e195 ? (/\n- \*\*数式版\*\*: ([^\n]+)/.exec(e195.text) || [])[1] || '' : '';
+    for (const w of F195) { if (fm.indexOf(w) < 0) bad.push('② EQ-195 の数式版に「' + w.slice(0, 24) + '」が無い'); else if (gHead.indexOf(w) < 0) bad.push('② EQ-195 の式「' + w.slice(0, 24) + '」がアプリの注に同じ字で無い'); }
+    cases.push(`② EQ-195 の式 ${F195.length} 本がアプリの注(REL_DRAG_GYRO_ON の頭)と同じ字`);
+    let nB = 0, nG = 0;
+    for (const z of [e195, e196]) for (const b of (z && z.blocks) || []) { nB++;
+      const src = b.file === 'beta/index.html' ? html : rd369r(b.file), span = src ? T34.defSpan334f(src, b.name) : null;
+      if ((z.id === 'EQ-195') !== (b.file === 'beta/index.html')) bad.push('③ ' + z.id + ' の抜粋 ' + b.k + ' のファイル ' + b.file + '(実装は beta/index.html・宣言は tests の lib)');
+      if (!span) { bad.push('③ ' + z.id + ' の抜粋 ' + b.k + ': ' + b.name + ' の定義が無い'); continue; }
+      for (const f of b.frags || []) { nG++; if (norm(span).indexOf(norm(f)) < 0) bad.push('③ ' + z.id + ' の抜粋 ' + b.k + ' の断片が ' + b.name + ' の範囲に無い'); if (f.split('\n').length > 6 || norm(f).length > 320) bad.push('③ 断片が長い'); }
+    }
+    cases.push(`③ 抜粋 ${nB}・断片 ${nG} が名指しの定義の範囲に在る`);
+    const fm39 = e39 ? (/\n- \*\*数式版\*\*: ([^\n]+)/.exec(e39.text) || [])[1] || '' : '';
+    if (!(fm39.indexOf('**並進の分**') >= 0 && fm39.indexOf('EQ-12・EQ-13') >= 0 && fm39.indexOf('**回転の分** s_j × (p_i − p_j)') >= 0 && fm39.indexOf('EQ-196') >= 0)) bad.push('④ EQ-39 の数式版の 2 行の分け(並進の分・EQ-12・EQ-13・回転の分・EQ-196)');
+    if (!(e196 && e196.text.indexOf(Q196) >= 0 && e196.text.indexOf('s_j × (p_i − p_j)') >= 0)) bad.push('④ EQ-196 の原仮定者の文(2026-11-12)か回転の分の式');
+    if (ER.eqSection350h(eq, '6').indexOf('\n第368便a のアプリの鍵の式(ジャイロトルク効果の軸の応答と、動かなかった分の熱)と、EQ-39 の回転の分の行は EQ-195・EQ-196 が拾う(第369便r —— 項は 196)。') < 0) bad.push('④ §6 の文(項は 196)');
+    cases.push('④ EQ-39 の 2 行の分け・EQ-196 の文(2026-11-12)・§6 の文');
+    const hits = [e195, e196].filter((z) => z && PRIV.test(z.text)).map((z) => z.id);
+    if (hits.length) bad.push('⑤ 来歴の番号の語: ' + hits.join('・'));
+    cases.push('⑤ 新しい 2 項に来歴の番号の語なし');
+    return { bad, cases };
+  };
+  {
+    let bad = [], cases = [];
+    try {
+      const R = check(EQ369r, H369r); bad = R.bad; cases = R.cases;
+      const MUT = [
+        ['§3 の EQ-196 の行を消す', EQ369r.replace(/\n\| EQ-196 \|[^\n]*/, ''), H369r],
+        ['EQ-195 の断片の 1 字', EQ369r.replace('const thn=2*Math.atan(Math.tan(the/2)*Math.exp(-a)), dl=the-thn;', 'const thn=2*Math.atan(Math.tan(the/2)*Math.exp(-a)), dl=the+thn;'), H369r],
+        ['EQ-196 のラベルを診断に', EQ369r.replace('### EQ-196 自己を運ぶ読みの回転の分 —— 源の自転 s_j × (p_i − p_j) を C_{j→i} に入れる所\n\n- **ラベル**: 宣言〔未接続〕', '### EQ-196 自己を運ぶ読みの回転の分 —— 源の自転 s_j × (p_i − p_j) を C_{j→i} に入れる所\n\n- **ラベル**: 診断'), H369r],
+        ['EQ-195 の式の字(アプリの注と違う)', EQ369r.replace('- **数式版**: dŝ/dt = g [ ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ ]', '- **数式版**: dŝ/dt = g [ ρ sgn(s) Ω⊥ + (1 − ρ) Ω × ŝ ]'), H369r],
+        ['EQ-196 に来歴の番号', EQ369r.replace('「自分自身は分母に入る。', 'AN654: 「自分自身は分母に入る。'), H369r],
+      ];
+      const ml = [];
+      for (const [nm, e, h] of MUT) { const same = e === EQ369r && h === H369r; const r = same ? { bad: [] } : check(e, h); ml.push(nm + (same ? ' 置き換え無し' : r.bad.length ? ' 落ちる' : ' 落ちない')); if (same || !r.bad.length) bad.push('⑥ 変異「' + nm + '」が落ちない'); }
+      cases.push(`⑥ 変異 ${MUT.length} 種: ` + ml.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.equations369r', bad.length === 0,
+      `**計算式の一覧の EQ-195(ジャイロトルク効果の軸の応答と熱 —— アプリの式を写す)・EQ-196(EQ-39 の回転の分)と EQ-39 の 2 行の分け**(第369便r —— 文書だけ): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  {
+    const bad = [], cases = [];
+    try {
+      const H = H369r, line = (re) => (H.split('\n').find((l) => re.test(l)) || '');
+      const NEW = '並進引きずりの回転の分';
+      const hj = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"三次元/), he = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"3D/), kt = line(/^  \{key:"spinDrag", ja:/);
+      if (!(hj.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0 && hj.indexOf('円盤引きずり') < 0)) bad.push('① HUD(日)の名');
+      if (!(he.indexOf('rotational part of translational drag (the previous-definition computation') >= 0 && he.indexOf('disk drag') < 0)) bad.push('① HUD(英)の名');
+      // 鍵の表(COORD3D_SUPPORTED)と approxManyCrossCheck の中の字は、この便では替えない(多くの段の領域に入る —— 再生成の段が大きく増える。字の替えは統括の決め)
+      if (!(kt.indexOf('慣性決定力の円盤引きずり・軸引きずり') >= 0)) bad.push('① 鍵の表の行が読めない');
+      const VKEYS = ['validateRelativeDragInvSq/physics.relativeDrag.invSq.sourceMoment', 'validateRelativeDragInvSq/rot', 'validateDragCoreBody/dragCore#11', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rot', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep#2'];
+      const vm = VKEYS.map((k) => line(new RegExp('^  "' + k.replace(/[.#/]/g, (c) => '\\' + c) + '":')));
+      const vbad = VKEYS.filter((k, n) => !(vm[n] && vm[n].indexOf(NEW) >= 0 && vm[n].indexOf('円盤引きずり') < 0));
+      if (vbad.length) bad.push('① 受理の文の名: ' + vbad.join(',').slice(0, 160));
+      const sv = H.indexOf('id:"saturnRotVertExplore3d"') >= 0 ? H.slice(H.indexOf('id:"saturnRotVertExplore3d"'), H.indexOf('id:"saturnRotVertExplore3d"') + 4000) : '';
+      if (!(sv.indexOf('name:"土星の環と円盤引きずりの鉛直の型(探索用・未較正)"') >= 0)) bad.push('① 🛟 の名(円盤引きずり —— 替えない)');
+      cases.push(`① 鍵 rot の表示の名〈${NEW}〉: HUD 日英・受理の文 ${VKEYS.length - vbad.length}/${VKEYS.length}・🛟 の名は替えない(鍵の表は前の字のまま)`);
+      const sp0 = H.indexOf('const SYSTEM_PROMPT = `'), sp = sp0 >= 0 ? H.slice(sp0, H.indexOf('`;', sp0)) : '';
+      const r12 = (sp.split('\n').find((l) => l.startsWith('12. 三次元の慣性決定力: ')) || '');
+      const as = rd369r('docs/AI_SPEC.md');
+      if (!(r12.indexOf('宣言の説明: 回転の分は並進引きずりに含まれるので、二重に数えないと、軸の方向では軸引きずりは 0・赤道面では逆回り。今の既定の計算 mu2 の形は、軸の上で最大・赤道で 0') >= 0 && r12.indexOf(NEW + '(鍵 rot —— 前の名は円盤引きずり。') >= 0)) bad.push('② SYSTEM_PROMPT の規則 12 の分布の字');
+      if (!(r12 && as.indexOf('\n' + r12 + '\n') >= 0)) bad.push('② AI_SPEC が規則 12 を逐語で持たない');
+      if (!(as.indexOf('\n(注 —— この規則の字は、後の便で改めた: 鍵 `rot` の表示の名は〈並進引きずりの回転の分〉〔第369便r〕') >= 0)) bad.push('② AI_SPEC §70 の注 1 行');
+      cases.push('② 規則 12 の分布の字(宣言の説明と既定の計算 mu2 の形)・AI_SPEC の逐語・§70 の注');
+      const Q6 = '「軸引きずりに公転が組み合わさって発生する力が円盤引きずり。」2026-12-06';
+      if (!(sv.split(Q6).length - 1 >= 2)) bad.push('③ 🛟 の定義の句(日英)');
+      cases.push('③ 🛟 の定義の句(2026-12-06 —— 日英)');
+      const dj = line(/^  beDgy:"ジャイロ g/), de = line(/^  beDgy:"gyro g/);
+      if (!(dj.indexOf('g=0 では、この応答による軸の変化は 0。比べる為の『ジャイロトルク効果を外す』は、前の軸の運びを使う(g=0 と同じではない)。') >= 0 && de.indexOf('With g=0 this response leaves the axis unchanged;') >= 0 && de.indexOf('(not the same as g=0)') >= 0)) bad.push('④ ヘルプ beDgy の 1 文');
+      cases.push('④ ヘルプ beDgy の 1 文(日英)');
+      const g0 = H.indexOf('{ id:"twoBodyGyro3d",'), gy = g0 >= 0 ? H.slice(g0, H.indexOf('\n{ id:', g0 + 10) > 0 ? H.indexOf('\n{ id:', g0 + 10) : g0 + 60000) : '';
+      const Q11 = '「順方向の受け手は、引きずりの回転軸が逆向きなので、軸が倒れる力が加わる。逆方向の受け手は、引きずりの回転軸が同じ向きなので、軸が起き上がる力が加わる。」(2026-12-11)';
+      const need5 = [Q11, '源の回転に対して順方向の受け手は倒れ、逆方向の受け手は起き上がる', 'relative to the source\'s rotation, a prograde receiver tilts over and a retrograde receiver rises', '開いている問い(歳差の向き)', '同じ回り 2(金星・天王星)', 'Open question (precession sense)', 'the same way for 2 (Venus, Uranus)'];
+      const m5 = need5.filter((w) => gy.indexOf(w) < 0);
+      if (m5.length) bad.push('⑤ 🔄 の向きの字: ' + m5.join('・').slice(0, 160));
+      if ((gy.split(Q11).length - 1) < 2) bad.push('⑤ 🔄 の 2026-12-11 の文が日英の両方に無い');
+      if (/順方向なら起き、逆なら倒れる|raised when co-rotating|伺って/.test(gy)) bad.push('⑤ 🔄 に前の向きの字か〈伺って〉');
+      cases.push(`⑤ 🔄 の向きの字 ${need5.length - m5.length}/${need5.length}(2026-12-11 の文 日英・源の回転に対して・歳差の向きは開いている問い)`);
+      const pj = line(/^  hudProbeH:\(rE,ana,rI\)=>`H_w\/H_geo 指数読み/), pe = line(/^  hudProbeH:\(rE,ana,rI\)=>`H_w\/H_geo exp/);
+      if (!(pj.indexOf('反比例読み(比べる列 —— 仮定の形は指数)=') >= 0 && pe.indexOf('inverse (comparison column - the assumed form is exponential)=') >= 0)) bad.push('⑥ HUD の反比例読みの句');
+      if (!(H.indexOf('note:"反比例の対照(反比例の形で読んだ時の対照 —— 仮定の形は、指数の形・2026-12-11)') >= 0 && H.indexOf('noteEn:"The inverse-ratio control (the control read in the inverse form - the assumed form is the exponential one, 2026-12-11)') >= 0)) bad.push('⑥ claims の注の句');
+      if (/1 次の近似の対照/.test(H)) bad.push('⑥ 取らない名〈1 次の近似の対照〉');
+      cases.push('⑥ 〈反比例〉の字(HUD 日英・claims の注 日英 —— 指数の形の句)');
+      const added = [hj, he, kt, r12, dj, de, pj, pe].join('\n');
+      if (/第\d+報|AN\d{2,}|裁定|R5\d\d|第369便/.test(added)) bad.push('⑦ アプリの字に来歴の番号の語か便の名');
+      cases.push('⑦ アプリの字に来歴の番号の語・便の名なし');
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.text369r', bad.length === 0,
+      `**字と UI の字**(第369便r —— 鍵の名・計算・受理の判定・既定の値は変えない): ${cases.join(' / ')}` + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第369便r の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
