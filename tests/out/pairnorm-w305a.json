@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第305便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T20:21:18.631Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T11:22:47.434Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -26,9 +26,9 @@
    },
    {
     "file": "tests/out/baseline-w304c.json",
-    "bytes": 80480,
-    "sha256": "b9b26420ce34251ab7c6e10843944fe0f5f0e717e57d825d730538391a2e5c01",
-    "mtime": "2026-12-09T19:46:01.923Z"
+    "bytes": 80478,
+    "sha256": "91c1c6d77cfa33111998b5371197d52d8264869001d5e523532f2aebc26273c9",
+    "mtime": "2026-12-12T10:51:03.703Z"
    }
   ],
   "code": [
@@ -196,11 +196,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1405,
-   "segments": 1236,
-   "closureShare": 0.2918
+   "names": 1406,
+   "segments": 1237,
+   "closureShare": 0.2922
   },
-  "scopeSha256": "9e3541cb00b07314ca8a1bbf62f54dbf3a00ad0150e0afe0cea97a2871927543",
+  "scopeSha256": "61389ad1cb9164c06dbc9ad92018d8be5c411d60df556a94288fea086686eb31",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -217,7 +217,7 @@
    },
    {
     "file": "tests/out/baseline-w304c.json",
-    "stableSha256": "d111f38ccd6ef93178edf754385650666cada4faac8452dd688caa3e9c1461a5",
+    "stableSha256": "a6dcc7a6083fe256ad3bae783c6a135c904c1a0d260c9086c37a3a0d8c5f4d8d",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -1145,7 +1145,7 @@
    "badDenomRejected": true,
    "badDenomMsg": "physics.relativeDrag.inertialR2.denom は \"row\"(既定 —— 今の式: 受け手の行の分母に Σ_k I_ik)か \"pair\"(対ごとの正規化 β_ij = D_ij/(W₀ + 自己 + I_ij))"
   },
-  "wallSec": 0.525
+  "wallSec": 0.646
  },
  "manyBody": {
   "rows": [
@@ -1316,7 +1316,7 @@
     "uPairOverNoMoon": 1891.7578127643972
    }
   ],
-  "wallSec": 0.057,
+  "wallSec": 0.08,
   "quantity": "2 步(本の stepDt の 1e-4 —— 1 步目は履歴)の後の惑星の行 —— 太陽からの β(行 D/(W_bg + Σ_k I_k)・対 D/(W_bg + I_☉))の衛星なしの写しとの比と、1 步の u の比(衛星の配置は衛星の本を惑星の位置へ平行移動 —— 面は惑星の本の xy)"
  },
  "threeBody": {
@@ -1396,7 +1396,7 @@
       "noHistory": 1,
       "uMax": 0
      },
-     "wallSec": 63.157
+     "wallSec": 61.286
     },
     "h2": {
      "dt": 0.008,
@@ -1462,7 +1462,7 @@
       "noHistory": 1,
       "uMax": 0
      },
-     "wallSec": 127.229
+     "wallSec": 115.294
     },
     "diff": {
      "apsB1": -0.0005565121041044563,
@@ -1564,7 +1564,7 @@
       "noHistory": 1,
       "uMax": 1.2129047496592417e-11
      },
-     "wallSec": 80.62
+     "wallSec": 78.718
     },
     "h2": {
      "dt": 0.008,
@@ -1630,7 +1630,7 @@
       "noHistory": 1,
       "uMax": 1.2128907661062754e-11
      },
-     "wallSec": 164.605
+     "wallSec": 141.831
     },
     "diff": {
      "apsB1": -0.0005557070878516868,
@@ -1732,7 +1732,7 @@
       "noHistory": 1,
       "uMax": 2.852404227230509e-7
      },
-     "wallSec": 97.774
+     "wallSec": 87.316
     },
     "h2": {
      "dt": 0.008,
@@ -1798,7 +1798,7 @@
       "noHistory": 1,
       "uMax": 2.852389490565123e-7
      },
-     "wallSec": 194.212
+     "wallSec": 192.096
     },
     "diff": {
      "apsB1": -0.0005585661755915794,
@@ -1900,7 +1900,7 @@
       "noHistory": 1,
       "uMax": 9.703894973170945e-12
      },
-     "wallSec": 84.858
+     "wallSec": 78.354
     },
     "h2": {
      "dt": 0.008,
@@ -1966,7 +1966,7 @@
       "noHistory": 1,
       "uMax": 9.703771512441666e-12
      },
-     "wallSec": 167.603
+     "wallSec": 158.181
     },
     "diff": {
      "apsB1": -0.0005560241897342166,
@@ -2068,7 +2068,7 @@
       "noHistory": 1,
       "uMax": 2.2820760564307273e-7
      },
-     "wallSec": 102.798
+     "wallSec": 95.069
     },
     "h2": {
      "dt": 0.008,
@@ -2134,7 +2134,7 @@
       "noHistory": 1,
       "uMax": 2.2820647881685116e-7
      },
-     "wallSec": 219.311
+     "wallSec": 181.793
     },
     "diff": {
      "apsB1": -0.000558402551972037,
@@ -2236,7 +2236,7 @@
       "noHistory": 1,
       "uMax": 7.278738838253215e-12
      },
-     "wallSec": 82.025
+     "wallSec": 68.021
     },
     "h2": {
      "dt": 0.008,
@@ -2302,7 +2302,7 @@
       "noHistory": 1,
       "uMax": 7.278655118421429e-12
      },
-     "wallSec": 155.491
+     "wallSec": 133.522
     },
     "diff": {
      "apsB1": -0.0005566502022311681,
@@ -2404,7 +2404,7 @@
       "noHistory": 1,
       "uMax": 1.7117520224734467e-7
      },
-     "wallSec": 92.381
+     "wallSec": 81.099
     },
     "h2": {
      "dt": 0.008,
@@ -2470,7 +2470,7 @@
       "noHistory": 1,
       "uMax": 1.7117435704671918e-7
      },
-     "wallSec": 187.068
+     "wallSec": 178.935
     },
     "diff": {
      "apsB1": -0.0005583373172637351,
@@ -2572,7 +2572,7 @@
       "noHistory": 1,
       "uMax": 2.852404626715048e-7
      },
-     "wallSec": 117.098
+     "wallSec": 102.424
     },
     "diff": {
      "apsB1": -0.0005585675481789565,
@@ -2671,7 +2671,7 @@
       "noHistory": 1,
       "uMax": 8.453437896489078e-7
      },
-     "wallSec": 77.41
+     "wallSec": 68.713
     },
     "diff": {
      "apsB1": -0.010227414821287084,
@@ -2770,7 +2770,7 @@
       "noHistory": 1,
       "uMax": 0.0000028592921595841824
      },
-     "wallSec": 97.986
+     "wallSec": 76.742
     },
     "diff": {
      "apsB1": -0.024976888156823307,
@@ -2788,7 +2788,7 @@
    "sidH": 0,
    "node": 0
   },
-  "wallSec": 2111.79,
+  "wallSec": 1899.558,
   "quantity": "長窓 [0,1062] の M4(調和の回帰 —— 第304便c の抽出器)の近地点の周期・恒星月(調和)・交点の周期・平均離心率。差は同じ刻みの OFF との差(機械の差分)と B1 との差"
  },
  "gates": {
@@ -2808,5 +2808,5 @@
   "「λ ∝ m + 対が唯一」",
   "「n が決まった」"
  ],
- "elapsedS": 2112.478
+ "elapsedS": 1900.364
 }
