@@ -396,7 +396,7 @@
     ],
     "resMax": 6.07834e-16,
     "fail": 0,
-    "wallSec": 0.729
+    "wallSec": 0.675
    },
    "B": {
     "bands": [
@@ -614,25 +614,46 @@
    "minParticles": 16,
    "massRatio": 0.9
   },
-  "n": 27,
+  "n": 28,
   "moved": [
    "saturnRingInertial3d"
   ],
   "declared": [
    "saturnRotVertExplore3d"
   ],
-  "notMoved": 25,
+  "notMoved": 26,
   "byReason": {
    "calibration": 2,
-   "core2d": 17,
+   "core2d": 18,
    "testParticle": 2,
-   "governorFree": 7,
+   "governorFree": 8,
    "referenceModel": 4,
    "contactPurpose": 1,
    "chainZeroTest": 0,
    "purposeOther": 3
   },
   "rows": [
+   {
+    "id": "boxrot",
+    "emoji": "🌀",
+    "group": "箱宇宙の実験",
+    "coord": "2d",
+    "n": 27,
+    "groups": 3,
+    "governorRow": 0,
+    "governorMass": 200,
+    "governorPinned": false,
+    "ratio": 153.846,
+    "relativeDrag": null,
+    "contactMode": null,
+    "testParticle": false,
+    "sampleClass": "principle",
+    "cls": "notMoved",
+    "reasons": [
+     "core2d",
+     "governorFree"
+    ]
+   },
    {
     "id": "boxcomoving",
     "emoji": "🫧",
@@ -1193,13 +1214,13 @@
  "ok": true,
  "timing": {
   "accept": {
-   "wallSec": 0.018
+   "wallSec": 0.024
   },
   "zero": {
-   "wallSec": 1.702
+   "wallSec": 1.919
   },
   "effect": {
-   "wallSec": 1.954
+   "wallSec": 2.031
   },
   "remeasure": {
    "wallSec": 0.002
@@ -1208,31 +1229,31 @@
    "wallSec": 0.001
   }
  },
- "elapsedS": 3.677,
+ "elapsedS": 3.977,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第301便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:25.743Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:29:39.665Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/geo4stable-w299d.json",
-    "bytes": 36232,
-    "sha256": "9456a3424a6d02b58447a669a04b61551ce9bec4d038008b4e38c064cf45ef5b",
-    "mtime": "2026-12-09T19:17:51.663Z"
+    "bytes": 36230,
+    "sha256": "8f6442d32608c3579926d4c2b19de1f6ebde9d66679112b554517211accf789c",
+    "mtime": "2026-12-12T10:27:34.159Z"
    },
    {
     "file": "tests/out/saturnring3d-w300c.json",
-    "bytes": 41414,
-    "sha256": "a4a0dc47450900398633f3393b1f499ac71174e8a744e27f05893ea2ab6700af",
-    "mtime": "2026-12-09T18:59:44.671Z"
+    "bytes": 41409,
+    "sha256": "8eac63937b98759b0e936dff72e2b5abd9213733cfe79f3ce494f5ceccd5dc2b",
+    "mtime": "2026-12-12T10:14:07.891Z"
    }
   ],
   "code": [
@@ -1329,16 +1350,16 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1405,
-   "segments": 1234,
-   "closureShare": 0.293
+   "names": 1406,
+   "segments": 1235,
+   "closureShare": 0.2935
   },
-  "scopeSha256": "08e99445adeead1e2d980fcf0c7fe910e45f801e9ac409dc6bfe143583ac0a8b",
+  "scopeSha256": "feb19d8f4167d757e439491c38449a27ddb9b6727ebb323f6cffe5dbb34cc4ec",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/geo4stable-w299d.json",
-    "stableSha256": "5557b62327c87d4600215be2eb7063dac396843d4fc1a4cc074d6357e983782f",
+    "stableSha256": "f010249152b0aa45001e9ea10a9a7c6de469e9ec9f2123f27701f6402bfe0a1a",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -1352,7 +1373,7 @@
    },
    {
     "file": "tests/out/saturnring3d-w300c.json",
-    "stableSha256": "f9c5f860182f81c562e7113f8d9f4c59186c2ba5f9d691a89630246fee717595",
+    "stableSha256": "bd58068d4d5972d98640de55c0d94c6ad88eca89bedae8926c74c4d2dfc1f542",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",

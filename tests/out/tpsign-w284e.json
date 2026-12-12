@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第284便e",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T18:59:49.950Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:27:37.509Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732245,
-    "sha256": "aaa1249c3d6743b8df2e8ed06173deacbadfc2cd7d470622ae2c18abc5cb1ca1",
-    "mtime": "2026-12-09T18:55:40.411Z"
+    "bytes": 1732794,
+    "sha256": "1db9b41674ae8954167c8744252850e72ac691cf751597fe0913039c3ba7d5e0",
+    "mtime": "2026-12-12T10:10:47.551Z"
    }
   ],
   "code": [
@@ -94,16 +94,16 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1333,
-   "segments": 1164,
-   "closureShare": 0.2789
+   "names": 1334,
+   "segments": 1165,
+   "closureShare": 0.2793
   },
-  "scopeSha256": "e7df6076b6a326b434a697bdda3cc7fece20cbeac13ccb2f1ad31883d7d541bc",
+  "scopeSha256": "3370cca2390120afc6c19bc0b633cb4297e84153a003551687c16a1723bf047d",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "a25d747849719fc38e14ea457d939dbd53878102448b780c862d06cad6d0834a",
+    "stableSha256": "9edc27c3883e5d879fdbb8635e8f79519a66756e7ff0fa4f08c41bc80b147ffa",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -167,7 +167,7 @@
    },
    {
     "file": "tests/out/calaudit-w249-diag.json",
-    "stableSha256": "f5a7ec6fd0c84c3d956af25a91595938cde7e0af1e8fc5ecd54b544af315c9e5",
+    "stableSha256": "9b909d2d893d7a04b0c9392bd80863cf86127f217f551acb4eae77f129f73322",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/carriedOverFrom",
@@ -211,15 +211,15 @@
  "after": {
   "source": "canon",
   "file": "tests/out/calaudit-w249.json",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "when": "2026-12-09T18:55:40.180Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "when": "2026-12-12T10:10:47.331Z",
   "canonFourValues": {
    "合": 0,
    "量限定合": 2,
    "否": 1,
    "保留": 16
   },
-  "wallSec": 0.021
+  "wallSec": 0.013
  },
  "signed": {
   "solarInner": {
@@ -592,7 +592,7 @@
       "needPeriastra": 20,
       "periastraOk": false,
       "stoppedBy": "declared-max-steps",
-      "wallSec": 62.964,
+      "wallSec": 44.221,
       "tags": [
        "dt"
       ],
@@ -807,7 +807,7 @@
       "needPeriastra": 20,
       "periastraOk": false,
       "stoppedBy": "declared-max-steps",
-      "wallSec": 136.749,
+      "wallSec": 103.813,
       "tags": [
        "dt"
       ],
@@ -975,5 +975,5 @@
    "decideNext": "必要な窓(近点数)と誤差予算"
   }
  ],
- "elapsedS": 0.33
+ "elapsedS": 0.11
 }

@@ -393,10 +393,10 @@
        ],
        "timing": {
         "A": {
-         "wallSec": 2.228
+         "wallSec": 1.549
         },
         "B": {
-         "wallSec": 2.138
+         "wallSec": 1.65
         }
        }
       },
@@ -520,10 +520,10 @@
        ],
        "timing": {
         "A": {
-         "wallSec": 8.221
+         "wallSec": 5.775
         },
         "B": {
-         "wallSec": 8.861
+         "wallSec": 6.036
         }
        }
       },
@@ -647,10 +647,10 @@
        ],
        "timing": {
         "A": {
-         "wallSec": 35.46
+         "wallSec": 23.74
         },
         "B": {
-         "wallSec": 32.96
+         "wallSec": 23.389
         }
        }
       }
@@ -1212,7 +1212,7 @@
   },
   "runs": {
    "A": {
-    "wallSec": 8.221,
+    "wallSec": 5.775,
     "bands": [
      {
       "band": [
@@ -1294,7 +1294,7 @@
     ]
    },
    "B": {
-    "wallSec": 8.861,
+    "wallSec": 6.036,
     "bands": [
      {
       "band": [
@@ -1597,14 +1597,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第299便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T19:17:51.662Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:27:34.129Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w303a-decl302.json",
@@ -1709,11 +1709,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1402,
-   "segments": 1231,
-   "closureShare": 0.2926
+   "names": 1403,
+   "segments": 1232,
+   "closureShare": 0.293
   },
-  "scopeSha256": "fa484395bf12214227b160d303341d03b46c569acbf0b3b1e62c845fb2e389a6",
+  "scopeSha256": "7621f00f3418418e52d471ddfdcd361f8db78144563ddc87dc45e9c1594ec2f7",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -1725,5 +1725,5 @@
   ],
   "stableHashVersion": "w282e-stable-1"
  },
- "elapsedS": 358.922
+ "elapsedS": 244.53
 }
