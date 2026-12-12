@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第303便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T19:42:15.593Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:48:09.291Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -244,11 +244,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1405,
-   "segments": 1236,
-   "closureShare": 0.2918
+   "names": 1406,
+   "segments": 1237,
+   "closureShare": 0.2922
   },
-  "scopeSha256": "bb3d88bdae1fc710f5eb6326c414d4dd25d53d704d33677064b6e9d3d8d525bc",
+  "scopeSha256": "6b49fdc2872fe1d3a484a9f0c4004a9d7e0cb748b7a3aec3e741ba99a736d83e",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -4138,22 +4138,22 @@
  "ok": true,
  "timing": {
   "Z": {
-   "wallSec": 6.952
+   "wallSec": 5.273
   },
   "M": {
-   "wallSec": 119.062
+   "wallSec": 97.256
   },
   "T": {
-   "wallSec": 426.045
+   "wallSec": 308.444
   },
   "N": {
-   "wallSec": 414.454
+   "wallSec": 337.601
   },
   "E": {
-   "wallSec": 348.349
+   "wallSec": 298.67
   },
   "K": {
-   "wallSec": 0.026
+   "wallSec": 0.023
   }
  },
  "h4Carry": {
@@ -4381,11 +4381,11 @@
    }
   },
   "prev": {
-   "generatedAt": "2026-11-26T13:17:32.484Z",
-   "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-   "fileSha256": "12b3784cefeae9e90df07624f39351a8ee4e25827be13e67268a0b243f0fb792"
+   "generatedAt": "2026-12-09T19:42:15.593Z",
+   "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+   "fileSha256": "2a1c9c184590eeeeb8e7145bd8283894a8c30aa089df4d6545246ef7bf75f394"
   },
   "env": "H4_CARRY=1 は比較の実験だけ(既定は全部測る)"
  },
- "elapsedS": 1318.048
+ "elapsedS": 1049.016
 }
