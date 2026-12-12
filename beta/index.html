@@ -13928,11 +13928,11 @@ const BUILTIN_PRESETS = [
   familyId:"boxinertia", familyRole:"variant",
   descStruct:{
     summary:"背景宇宙を箱(連続背景 UniverseBox)に見立てて角速度 Ω=0.05 で回す。箱の中に天体が 1 つ(m=200)と、軽い見張りの粒(質量 0.05 —— 箱と共に回る輪 3 つと、箱に対して固有運動を持つ時計 2 つ)。",
-    observe:"慣性を、箱(連続背景)に対する相対的な移動として計算する(座標変換慣性 universeBox.inertia:\"coordinate\" —— この本は、その定義どおりに計算した時の姿)。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換)。画面は回らない座標なので、全体が一緒に回って見える。",
+    observe:"慣性を、箱(連続背景)に対する相対的な移動として計算する(座標変換慣性 universeBox.inertia:\"coordinate\" —— この本は、その定義どおりに計算した時の姿)。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換 —— T10)。画面は回らない座標なので、全体が一緒に回って見える。",
     control:"kFrame=0 にすると座標変換慣性が切れて、粒は直線に飛ぶ(おすすめA/B)。"},
   en:{name:"Box Universe — Rotating Background Box (Coordinate Transformation)", descStruct:{
     summary:"The background universe, taken as a box (the continuous-background UniverseBox), rotates at Ω=0.05. Inside sit one body (m=200) and light watcher particles (mass 0.05 — three rings co-rotating with the box and two clocks with proper motion relative to it). ",
-    observe:"Inertia is computed as motion relative to the box (the continuous background) — coordinate inertia, universeBox.inertia:\"coordinate\"; this sample shows what that definition gives when computed as stated. In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation). The view uses non-rotating coordinates, so everything is seen turning together. ",
+    observe:"Inertia is computed as motion relative to the box (the continuous background) — coordinate inertia, universeBox.inertia:\"coordinate\"; this sample shows what that definition gives when computed as stated. In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation — T10). The view uses non-rotating coordinates, so everything is seen turning together. ",
     control:"Set kFrame to 0 and the coordinate inertia switches off: the particles fly off in straight lines (suggested A/B)."}},
   activeParams:["kFrame"],
   camera:{scale:300}, world:{boundary:"none",size:0},

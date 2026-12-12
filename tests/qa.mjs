@@ -14849,14 +14849,17 @@ await w5bRun('gclock', true); async function W5B_gclock(page, add, fpRun, consol
     // 🌀 boxrot: kFrame=1 で内側リング(Ω/2 共回転)の半径が維持され(空間の支え)、kFrame=0 で飛散
     // 第369便q: 🌀 は回る背景の箱 + 座標変換慣性(universeBox.inertia:"coordinate")に作り直し —— 壁の質点リングを持たない。
     //   輪の粒は添字 1〜24(天体 0 の周りに 3 輪 × 8・箱と同じ ω 0.05 で共回転)。窓(維持 |比−1| < 0.05・飛散 > 1.5)は変えない
+    //   第369便(統括の統合): 添字は、頁の 🌀 の世代で選ぶ —— 作り直しの後(universeBox.inertia:"coordinate" を宣言)= 1〜24・前の作り(質点リングの壁 —— root)= 内側の輪 96〜103。窓は両世代で同じ
     HP.loadPreset('boxrot', false);
     const rotN = 3000;
-    const rot0 = meanR(1, 25);
+    const rotGen369 = ((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate';
+    const rotA = rotGen369 ? 1 : 96, rotB = rotGen369 ? 25 : 104;
+    const rot0 = meanR(rotA, rotB);
     for (let k = 0; k < rotN; k++) s.step(0.016);
-    res.rotKeep = meanR(1, 25) / rot0;
+    res.rotKeep = meanR(rotA, rotB) / rot0;
     HP.loadPreset('boxrot', false); s.params.kFrame = 0;
     for (let k = 0; k < rotN; k++) s.step(0.016);
-    res.rotFly = meanR(1, 25) / rot0;
+    res.rotFly = meanR(rotA, rotB) / rot0;
     // 📈 boxexpand: 半分の Hubble 流を与えたトレーサは √a に追随(利得 g=1/2 の時間応答)。
     // レール膨張率は壁リングの railH 宣言から読む(第96便: 0.005→0.0015 へ変換済み)
     HP.loadPreset('boxexpand', false);
@@ -42655,7 +42658,7 @@ await w5bRun('framePull', true); async function W5B_framePull(page, add, fpRun, 
       // ==== 第357便e の塊(統括の統合 —— ここから)====
       MIG.push('twoBodyOnly3d');   // 第357便e(R526): 👥 は ⚖️ の pull 世代の宣言の写し(引きずりの宣言が同じ JSON —— frameWeight "pull"・kFrame 0 で走行に効かない)
       MIG.push('twoBodyGyro3d');   // 第368便a(R566): 🔄 は 👥 の pull 世代の宣言の写し(frameWeight "pull"・kFrame 0 で走行に効かない —— 第357便e と同じ作法)
-      MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示だった
+      if (((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate') MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示 —— 前の作りの頁(root)では、移行前の本として数える
       // ==== 第357便e の塊(ここまで)====
       const all = HP.allPresets(); let nShare = 0, nOther = 0; const wrong = [];
       for (const q of all) { const fw = q.physics && q.physics.frameWeight; if (MIG.indexOf(q.id) >= 0) { if (fw !== undefined && fw !== 'pull') wrong.push(q.id); } else if (fw === 'share') nShare++; else { nOther++; wrong.push(q.id); } }
