@@ -37,7 +37,7 @@ export function gatesOf(J) {
     g3_stretch: [M.stretch.N, M.stretch.Np, M.stretch.dN1, M.stretch.dN2].every((v) => Object.is(v, 6)) && Object.is(M.stretch.dN, 0) && Object.is(M.stretch.ddN, 0),
     g3p_classicalMedium: M.cm.same === true && M.cm.name === 'classicalMedium' && M.cm.nameOld === 'classicalMedium' && Math.abs(M.cm.dN - D.cmDN) < D.cmTol,
     g4_arrival: relOf(M.dt.dtExact, D.dtWant) <= D.dtRelTol,
-    gS_settle: J.settleUnstable === 0,
+    settle: J.settleUnstable === 0,
   };
 }
 export function finish(J, unstable = 0) {

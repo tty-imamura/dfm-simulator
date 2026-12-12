@@ -214,7 +214,7 @@
   "g3_stretch": true,
   "g3p_classicalMedium": true,
   "g4_arrival": true,
-  "gS_settle": true
+  "settle": true
  },
  "ok": true,
  "table": {
@@ -238,13 +238,13 @@
   "N": 44000000
  },
  "pageErrors": [],
- "elapsedS": 1.74,
+ "elapsedS": 1.717,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第369便m",
   "target": "beta/index.html",
   "targetSha256": "32b458f36004748be7a1fc1307fad227d02258d70f4e35cce4baa87d696804c0",
-  "generatedAt": "2026-12-12T00:12:57.195Z",
+  "generatedAt": "2026-12-12T00:20:41.221Z",
   "inputs": [
    {
     "file": "beta/index.html",
@@ -262,9 +262,9 @@
    },
    {
     "file": "tests/lib-w369m-mmphasedef.mjs",
-    "bytes": 3823,
-    "sha256": "6c76e14da40d0e23274623a2f62ea5e6bd6a4291fce5c39547830fef1a35af30",
-    "mtime": "2026-12-12T00:12:43.142Z"
+    "bytes": 3820,
+    "sha256": "3a657c65a2a6565fbe698e4a41dee633dc56f7962fbf97ebaac42c6470af6b32",
+    "mtime": "2026-12-12T00:20:39.427Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
@@ -291,7 +291,7 @@
     "mtime": "2026-12-11T23:07:25.161Z"
    }
   ],
-  "codeSha256": "571d4b491d27dac393f1580c4f829f59cdc076202a2193786f9819cf8abf6889",
+  "codeSha256": "e78863eb74db01d266bbff3b3ae3dcf82e317039285b5397e8dd92cb4d7524c6",
   "harnessVersion": "w369m-mmphasedef-1",
   "stage": "mmphasedef-369m",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・1 プロセス",
