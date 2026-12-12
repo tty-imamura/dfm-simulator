@@ -3,7 +3,7 @@
  "libVersion": "w318d-dragest-lib-1",
  "generator": "tests/exp-w318d-dragest.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の指示(第120報)「引きずりについて」(銀河の並進は規約で無視・ハローを銀河の回転引きずりで見積もり M_drag と見える質量を比べる・太陽系の逆向きの自転を銀河の軸引きずりの影響と仮定・太陽の回転引きずりが公転面を安定させ・太陽の軸引きずりが金星の自転を逆転させ木星を加熱すると仮定)・決断事項 AN438・統括の検証項目 R257。見積りの材料(規則・在位の本・エンジンの式は変えない —— 新しい法則は足さない)",
  "invSqVersion": "w310a-invsq-wbg0-1",
@@ -2904,7 +2904,7 @@
      3.5598507439180858,
      0.056213538280470314
     ],
-    "wallSec": 1.731,
+    "wallSec": 1.895,
     "nan": false
    },
    "on|2": {
@@ -2920,7 +2920,7 @@
      3.5656899968253404,
      0.05743818512910459
     ],
-    "wallSec": 3.173,
+    "wallSec": 2.922,
     "nan": false
    },
    "off|1": {
@@ -2936,7 +2936,7 @@
      3.5598507439180858,
      0.056213538280470314
     ],
-    "wallSec": 1.505,
+    "wallSec": 1.151,
     "nan": false
    },
    "off|2": {
@@ -2952,7 +2952,7 @@
      3.5656899968253404,
      0.05743818512910459
     ],
-    "wallSec": 3.011,
+    "wallSec": 2.495,
     "nan": false
    }
   },
@@ -3092,37 +3092,37 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.099
+   "wallSec": 0.036
   },
   "B": {
-   "wallSec": 32.273
+   "wallSec": 27.02
   },
   "C": {
-   "wallSec": 0.184
+   "wallSec": 0.155
   },
   "DE": {
-   "wallSec": 0.1
+   "wallSec": 0.09
   },
   "Drun": {
-   "wallSec": 9.438
+   "wallSec": 8.478
   },
   "F": {
-   "wallSec": 0.008
+   "wallSec": 0.005
   }
  },
- "elapsedS": 43.943,
+ "elapsedS": 37.299,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第318便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:34:36.926Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:57:07.625Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w318c-solar16-input.json",
@@ -3244,11 +3244,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1358,
-   "segments": 1189,
-   "closureShare": 0.2849
+   "names": 1359,
+   "segments": 1190,
+   "closureShare": 0.2853
   },
-  "scopeSha256": "68661eb5e8daaa53fd07bfb8bdf6119b817f7f26317292616b00cc13dca856f7",
+  "scopeSha256": "3fd9047944cd92a1bbd222f41d48567d1976affb20772c5f5a1014fcbcb68a9a",
   "scopeComplete": true,
   "inputsStable": [
    {

@@ -3,7 +3,7 @@
  "libVersion": "w320a-srcheat-lib-1",
  "generator": "tests/exp-w320a-srcheat.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の回答(2026-10-30 —— AN475)「減速させる側の引きずりを背景宇宙が補う分も熱に数える」・原仮定者の裁定(第122報)AN471「案3(J)を確かめる。案2bは次点。様々な可能性を探索する」・決断事項 AN471・AN474・AN475・統括の検証項目 R262。balance:\"background\" の版を上げた読み (b) と源のモーメントの半径 invSq.sourceMoment(J・obs・capObs)を在位の本の写しで測る(在位の本の宣言は変えない)",
  "balanceVersion": "w320a-axishold-balance-2",
@@ -12972,43 +12972,43 @@
    "wallSec": 0.001
   },
   "A": {
-   "wallSec": 0.011
+   "wallSec": 0.01
   },
   "Q": {
-   "wallSec": 0.175
+   "wallSec": 0.118
   },
   "B": {
-   "wallSec": 3.89
+   "wallSec": 3.127
   },
   "R": {
-   "wallSec": 0.514
+   "wallSec": 0.392
   },
   "F": {
-   "wallSec": 0.001
+   "wallSec": 0
   },
   "TS": {
-   "wallSec": 0.053
+   "wallSec": 0.03
   }
  },
- "elapsedS": 7.013,
+ "elapsedS": 5.16,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第320便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:04.537Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:57:29.387Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/srcradius-w319b.json",
     "bytes": 133031,
-    "sha256": "f7b5dfe8371f1e8a857a594498c79b3721b9af3d704edf8be9f6c10ec3a9235a",
-    "mtime": "2026-12-09T21:05:51.095Z"
+    "sha256": "f575ee1f9c67ced0ccbd9629169b20a45a8793969143dc1679aa35dd10fcb176",
+    "mtime": "2026-12-12T12:11:35.271Z"
    }
   ],
   "code": [
@@ -13103,16 +13103,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1372,
-   "segments": 1203,
-   "closureShare": 0.2874
+   "names": 1373,
+   "segments": 1204,
+   "closureShare": 0.2878
   },
-  "scopeSha256": "b477a06f3d8c556c163ca97cb3b57500fd2e59d0c38f0f694b543df96fccdfd3",
+  "scopeSha256": "3d0d795ac5682e8289303c07f02ccfa84896011b4cd962aa1774b4e4f262fb72",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/srcradius-w319b.json",
-    "stableSha256": "dfaed07d4f1794767837dd2f363251376c21be3050b4ca14836ad996ad5d9f03",
+    "stableSha256": "526b7fb574b30fbd05904aa00e0c17230cb1ff0e2406ac2cc26bc9c72ecba92b",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",

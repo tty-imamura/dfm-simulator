@@ -10,7 +10,7 @@
  "emxVersion": "w303c-emx4-1",
  "generator": "tests/exp-w314c-k1outer.mjs --stage em",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の裁定(第116報)の補足(太陽系の各天体の検証の後に 16 体の三次元サンプル)・決断事項 AN410(推奨 —— 外惑星の相対の門と数値の帯の門・裁定で変わる)・AN405(有限質量比は既知の寄与)・AN401(比例定数は 1PN だけ・A1 は暦表ごとの列)・AN396′(ε_fit・ε_num)・AN336・統括の検証項目 R240。κ は一次の値 κ₀ = 10G/(C₁c²) に固定(合わせない)。確認の材料(在位へ入れない)",
  "invSqVersion": "w310a-invsq-wbg0-1",
@@ -171,7 +171,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 21.824
+    "wallSec": 16.957
    },
    "confirm:earthmoon|q10|-|div=4|N=118": {
     "key": "confirm:earthmoon|q10|-|div=4|N=118",
@@ -212,7 +212,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 23.378
+    "wallSec": 20.764
    },
    "confirm:earthmoon|q11|kappa0|kernel=k1|div=1|N=354": {
     "key": "confirm:earthmoon|q11|kappa0|kernel=k1|div=1|N=354",
@@ -256,7 +256,7 @@
     },
     "betaMax": 1.0076462786787211e-7,
     "isqSteps": 5222781,
-    "wallSec": 2054.435
+    "wallSec": 1924.214
    },
    "confirm:earthmoon|q00|-|div=1|N=354": {
     "key": "confirm:earthmoon|q00|-|div=1|N=354",
@@ -297,7 +297,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 16.757
+    "wallSec": 11.056
    },
    "confirm:earthmoon|q10|-|div=1|N=354": {
     "key": "confirm:earthmoon|q10|-|div=1|N=354",
@@ -338,7 +338,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 17.69
+    "wallSec": 13.69
    },
    "confirm:earthmoon|q11|kappa0|kernel=k1|div=4|N=118": {
     "key": "confirm:earthmoon|q11|kappa0|kernel=k1|div=4|N=118",
@@ -382,7 +382,7 @@
     },
     "betaMax": 1.0076157849255032e-7,
     "isqSteps": 6963437,
-    "wallSec": 2742.302
+    "wallSec": 2460.45
    }
   }
  },
@@ -694,22 +694,22 @@
    "nodrag|h/4|N=118": {
     "n": 2,
     "steps": 13926871,
-    "wallSec": 45.202
+    "wallSec": 37.721000000000004
    },
    "drag|h/1|N=354": {
     "n": 1,
     "steps": 5222781,
-    "wallSec": 2054.435
+    "wallSec": 1924.214
    },
    "nodrag|h/1|N=354": {
     "n": 2,
     "steps": 10445560,
-    "wallSec": 34.447
+    "wallSec": 24.746
    },
    "drag|h/4|N=118": {
     "n": 1,
     "steps": 6963437,
-    "wallSec": 2742.302
+    "wallSec": 2460.45
    }
   }
  },
@@ -722,38 +722,38 @@
  "ok": true,
  "timing": {
   "T": {
-   "wallSec": 0.01
+   "wallSec": 0.014
   },
   "E": {
-   "wallSec": 2765.165
+   "wallSec": 2478.079
   },
   "K": {
-   "wallSec": 0.003
+   "wallSec": 0
   },
   "M": {
    "wallSec": 0.001
   },
   "S": {
-   "wallSec": 0.001
+   "wallSec": 0
   }
  },
  "stats": {
   "runs": 6,
   "steps": 36558649
  },
- "elapsedS": 2767.356,
+ "elapsedS": 2479.511,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第314便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:13:33.953Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:58:03.786Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -769,9 +769,9 @@
    },
    {
     "file": "tests/out/an336-w306a.json",
-    "bytes": 89979,
-    "sha256": "686b601f6eb9cad94896f04b11af33245a71471f7bc800335c57a0eae5fbd37f",
-    "mtime": "2026-12-09T21:23:25.831Z"
+    "bytes": 89977,
+    "sha256": "4baa8dfe1f657bcf6b56e6af1c740629eaad82302555bb98d53969c7ae577496",
+    "mtime": "2026-12-12T12:13:35.595Z"
    },
    {
     "file": "paper/data/pn1-ephemeris-candidates.csv",
@@ -970,11 +970,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1395,
-   "segments": 1226,
-   "closureShare": 0.2925
+   "names": 1396,
+   "segments": 1227,
+   "closureShare": 0.2929
   },
-  "scopeSha256": "8fa76e154b612af11a656346cee531a606204c3699696c6bfa8eb7a5a381dfff",
+  "scopeSha256": "9397c31505e212364f075ef0c5912a2273b640c12377889e4356202fda7404d5",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -991,7 +991,7 @@
    },
    {
     "file": "tests/out/an336-w306a.json",
-    "stableSha256": "bfabc6f34b7a1c8e936a9e75eb7f7a5693df2282e6792a04a0a50faefa2d40ae",
+    "stableSha256": "540058cce17ad977e1591ac706e990879c7c3862009115ba27eba4019f1141f2",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
