@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第293便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T19:06:10.454Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:18:10.140Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/dragcore-w292c.json",
-    "bytes": 35171,
-    "sha256": "8fbb8738b3ab2e9a48c0eb94c34048bf76a06a14365472e0762020a74165c039",
-    "mtime": "2026-12-09T18:45:24.211Z"
+    "bytes": 35169,
+    "sha256": "d844d50a40612b1c279443a0e20b6656f6da6f64f91c870113d8c3016d99f94e",
+    "mtime": "2026-12-12T10:03:09.091Z"
    }
   ],
   "code": [
@@ -97,16 +97,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1371,
-   "segments": 1202,
-   "closureShare": 0.2871
+   "names": 1372,
+   "segments": 1203,
+   "closureShare": 0.2875
   },
-  "scopeSha256": "fffb52db6aeb77b9cf1e22e36330f427649577e1313e4b98625308b8dfcaa985",
+  "scopeSha256": "36653030551b67316f8733bb5e353e91c5326b4f69c4962d8c7086ba1fea38c0",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/dragcore-w292c.json",
-    "stableSha256": "b3daa662e6a4577ef32977a50530193b45abdcd28c17cc20d4ff0a03ea4f700a",
+    "stableSha256": "4d4d987e68b9db58d19ee6746537b56c081175dd6b377b47b79e285e2e63c8b5",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -23510,129 +23510,129 @@
  },
  "ok": true,
  "timing": {
+  "br-A1-instant-apo-0.008": {
+   "wallSec": 13.193000000000001
+  },
   "br-A1-instant-peri-0.008": {
-   "wallSec": 18.441000000000003
+   "wallSec": 13.707
   },
   "br-A1-smooth-peri-0.008": {
-   "wallSec": 18.974
-  },
-  "br-A1-instant-apo-0.008": {
-   "wallSec": 19.746000000000002
-  },
-  "br-A1-smooth-apo-0.008": {
-   "wallSec": 19.602
+   "wallSec": 15.835
   },
   "br-A2-instant-peri-0.008": {
-   "wallSec": 20.097
+   "wallSec": 12.914000000000001
+  },
+  "br-A1-smooth-apo-0.008": {
+   "wallSec": 14.181000000000001
   },
   "br-A2-instant-apo-0.008": {
-   "wallSec": 21.028
-  },
-  "br-A2-smooth-peri-0.008": {
-   "wallSec": 21.726
-  },
-  "br-C-instant-peri-0.008": {
-   "wallSec": 19.528
+   "wallSec": 15.26
   },
   "br-A2-smooth-apo-0.008": {
-   "wallSec": 21.582
+   "wallSec": 12.896
+  },
+  "br-A2-smooth-peri-0.008": {
+   "wallSec": 16.313
+  },
+  "br-C-instant-peri-0.008": {
+   "wallSec": 11.857
   },
   "br-C-instant-apo-0.008": {
-   "wallSec": 17.001
-  },
-  "br-C-smooth-peri-0.008": {
-   "wallSec": 17.88
+   "wallSec": 12.280999999999999
   },
   "br-C-smooth-apo-0.008": {
-   "wallSec": 18.785
+   "wallSec": 11.805
+  },
+  "br-C-smooth-peri-0.008": {
+   "wallSec": 13.515
   },
   "br-A1-instant-peri-0.016": {
-   "wallSec": 10.985
+   "wallSec": 6.752000000000001
   },
   "br-A1-instant-apo-0.016": {
-   "wallSec": 11.343
+   "wallSec": 6.7219999999999995
   },
   "br-A1-smooth-peri-0.016": {
-   "wallSec": 10.245000000000001
+   "wallSec": 7.104000000000001
   },
   "br-A1-smooth-apo-0.016": {
-   "wallSec": 9.649000000000001
-  },
-  "br-A2-instant-apo-0.016": {
-   "wallSec": 9.861
+   "wallSec": 6.785
   },
   "br-A2-instant-peri-0.016": {
-   "wallSec": 10.379
+   "wallSec": 7.28
+  },
+  "br-A2-instant-apo-0.016": {
+   "wallSec": 7.301
   },
   "br-A2-smooth-peri-0.016": {
-   "wallSec": 9.636000000000001
-  },
-  "br-C-instant-peri-0.016": {
-   "wallSec": 9.367
+   "wallSec": 7.439
   },
   "br-A2-smooth-apo-0.016": {
-   "wallSec": 10.553
+   "wallSec": 7.017
+  },
+  "br-C-instant-peri-0.016": {
+   "wallSec": 6.159
   },
   "br-C-instant-apo-0.016": {
-   "wallSec": 9.61
+   "wallSec": 5.602
   },
   "br-C-smooth-peri-0.016": {
-   "wallSec": 8.679
+   "wallSec": 5.897
   },
   "br-C-smooth-apo-0.016": {
-   "wallSec": 8.969999999999999
+   "wallSec": 6.0649999999999995
   },
   "bridge-0.0016": {
-   "wallSec": 15.335
+   "wallSec": 12.309
   },
   "cond-A1-0.008": {
-   "wallSec": 16.202
+   "wallSec": 12.154
   },
   "cond-A2-0.008": {
-   "wallSec": 16.902
+   "wallSec": 11.187
   },
   "cond-B-0.008": {
-   "wallSec": 15.83
+   "wallSec": 11.048
   },
   "cond-C-0.008": {
-   "wallSec": 13.841
+   "wallSec": 10.717
   },
   "cond-D-0.008": {
-   "wallSec": 13.176
+   "wallSec": 10.985
   },
   "bridge-0.008": {
-   "wallSec": 3.004
+   "wallSec": 2.362
   },
   "cond-S-0.008": {
-   "wallSec": 10.571
-  },
-  "cond-A1-0.016": {
-   "wallSec": 8.793
+   "wallSec": 8.098
   },
   "cond-Bdrop-0.008": {
-   "wallSec": 13.903
+   "wallSec": 10.465
   },
-  "cond-A2-0.016": {
-   "wallSec": 8.904
-  },
-  "cond-C-0.016": {
-   "wallSec": 8.31
+  "cond-A1-0.016": {
+   "wallSec": 6.011
   },
   "cond-B-0.016": {
-   "wallSec": 9.609
+   "wallSec": 5.77
+  },
+  "cond-A2-0.016": {
+   "wallSec": 6.38
+  },
+  "cond-C-0.016": {
+   "wallSec": 5.443
   },
   "cond-D-0.016": {
-   "wallSec": 7.361
-  },
-  "bridge-0.016": {
-   "wallSec": 1.604
-  },
-  "cond-Bdrop-0.016": {
-   "wallSec": 6.874
+   "wallSec": 4.885
   },
   "cond-S-0.016": {
-   "wallSec": 6.052
+   "wallSec": 4.416
+  },
+  "cond-Bdrop-0.016": {
+   "wallSec": 5.483
+  },
+  "bridge-0.016": {
+   "wallSec": 1.416
   }
  },
- "elapsedS": 181.65
+ "elapsedS": 128.701
 }

@@ -3,22 +3,22 @@
   "provenanceVersion": "w272e-1",
   "wave": "第291便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T18:57:58.308Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:12:46.033Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w291b-pnsources.mjs",
-    "bytes": 34724,
-    "sha256": "0846a1d9f26ad540219c860498f073816e05ebb63cfd7263278e37ed2726dcfd",
-    "mtime": "2026-12-06T17:18:23.606Z"
+    "bytes": 37390,
+    "sha256": "b57a5ca7b92ed89f3548a45b94fcac80102a78158d5dc8aa355226c7bd32852a",
+    "mtime": "2026-12-12T09:43:12.431Z"
    },
    {
     "file": "tests/lib-w285b-gr1pn.mjs",
@@ -69,8 +69,8 @@
     "mtime": "2026-12-06T17:18:23.666Z"
    }
   ],
-  "codeSha256": "9c740d664b10713b88f07455b1fa201403189740b896cbb7dab3455edc6de2f2",
-  "harnessVersion": "w291b-pnsources-9",
+  "codeSha256": "a5617d3d89ecf6b7034cf214272f2c938d140063f30ff10fc5831a52f1743c04",
+  "harnessVersion": "w291b-pnsources-10",
   "loadErrors": 0,
   "ruling": "原仮定者の裁定(第81報)⑤「geoPN=1: 軌道計算を精査し、測地線化を GR の 1PN に揃える。観測値をそのまま使えるようにする」",
   "reading": "統括の検証項目 R133(GR 1PN の源集合 —— 軌道の EIH は全質量源・描画の光線門は不変 —— と 🥶 の残差の分解)",
@@ -122,11 +122,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1341,
-   "segments": 1172,
-   "closureShare": 0.2812
+   "names": 1342,
+   "segments": 1173,
+   "closureShare": 0.2816
   },
-  "scopeSha256": "f5586ab66b5ca146815cb80d52c0839e4cdf3949eaa0f213c89c3218beabecbd",
+  "scopeSha256": "44eb2e408246c6b714c54d7340be396ce2051902926fb1ad111e75f2e3e25c44",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -177,12 +177,16 @@
   "pn1Version": "w285b-eih-1",
   "note": "基点 html は git show の一時ファイル(終了後に削除)"
  },
- "nowSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "nowSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "A": {
   "n": 191,
-  "kf0Books": 28,
+  "kf0Books": 34,
   "increased": [
    "gclock",
+   "grcal",
+   "grcalGps",
+   "grcalLight",
+   "grcalShapiro",
    "blens",
    "earthMoonReal",
    "emAuditNewton",
@@ -204,16 +208,17 @@
    "saturnD68Consistent",
    "saturnD68ObsOrbit",
    "saturnRingReal",
-   "binary",
-   "mmPhaseToy"
+   "binary"
   ],
-  "increasedN": 24
+  "increasedN": 27
  },
  "B": {
   "steps": 24,
   "dt": 0.016,
-  "bitSame": 89,
+  "bitSame": 85,
   "changed": [
+   "grcal",
+   "grcalGps",
    "earthMoonReal",
    "emAuditNewton",
    "emAuditSolar",
@@ -238,11 +243,12 @@
   "changedNotIncreased": [],
   "increasedUnchanged": [
    "gclock",
+   "grcalLight",
+   "grcalShapiro",
    "blens",
-   "saturnD68ObsOrbit",
-   "mmPhaseToy"
+   "saturnD68ObsOrbit"
   ],
-  "sigSame": 24,
+  "sigSame": 21,
   "sigDiff": [],
   "newInNow": [
    "boxone",
@@ -491,6 +497,22 @@
    "lfbotTrap",
    "layeredCoreDFM",
    "spinDipoleBinary",
+   "mmPhaseToy"
+  ],
+  "sigChangedByGeoPnDecl369": [
+   "gclock",
+   "grcal",
+   "grcalGps",
+   "grcalLight",
+   "grcalShapiro",
+   "blens"
+  ],
+  "changedByBodyCount369": [
+   "boxrot",
+   "mmPhaseToy"
+  ],
+  "sigChangedByBodyCount369": [
+   "boxrot",
    "mmPhaseToy"
   ],
   "nullPhysicsKF0": [],
@@ -760,6 +782,42 @@
   ],
   "outside": [
    {
+    "id": "gclock",
+    "reasons": [
+     "pinned"
+    ]
+   },
+   {
+    "id": "grcal",
+    "reasons": [
+     "pinned"
+    ]
+   },
+   {
+    "id": "grcalGps",
+    "reasons": [
+     "pinned"
+    ]
+   },
+   {
+    "id": "grcalLight",
+    "reasons": [
+     "pinned"
+    ]
+   },
+   {
+    "id": "grcalShapiro",
+    "reasons": [
+     "pinned"
+    ]
+   },
+   {
+    "id": "blens",
+    "reasons": [
+     "pinned"
+    ]
+   },
+   {
     "id": "emAuditSolar",
     "reasons": [
      "pinned"
@@ -848,7 +906,7 @@
    }
   ],
   "reasonTally": {
-   "pinned": 11,
+   "pinned": 17,
    "spaceMesh": 1,
    "relativeDrag": 1,
    "zonal": 3,
@@ -863,13 +921,13 @@
    "role": null,
    "cls": "principle",
    "n": 4,
-   "geoPN": 0,
+   "geoPN": 1,
    "kFrame": 0,
    "lambdaPN": 1,
    "G": 3,
-   "kf0": false,
+   "kf0": true,
    "srcBase": 0,
-   "srcNow": 1,
+   "srcNow": 4,
    "srcIncreased": true,
    "inBase": true,
    "inertialLaw": false,
@@ -877,14 +935,21 @@
    "bitSame": true,
    "sigSame": false,
    "nan": false,
-   "conf": null,
+   "conf": {
+    "ok": false,
+    "reasons": [
+     "pinned"
+    ]
+   },
    "err": null,
    "lambdaBase": 1,
    "lam297": false,
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": true,
+   "bodyCount369": false
   },
   {
    "id": "grcal",
@@ -892,28 +957,35 @@
    "role": "primary",
    "cls": "principle",
    "n": 3,
-   "geoPN": 0,
+   "geoPN": 1,
    "kFrame": 0,
    "lambdaPN": 1,
    "G": 0.25,
-   "kf0": false,
+   "kf0": true,
    "srcBase": 1,
-   "srcNow": 1,
-   "srcIncreased": false,
+   "srcNow": 3,
+   "srcIncreased": true,
    "inBase": true,
    "inertialLaw": false,
    "geo4Migrated": false,
-   "bitSame": true,
+   "bitSame": false,
    "sigSame": false,
    "nan": false,
-   "conf": null,
+   "conf": {
+    "ok": false,
+    "reasons": [
+     "pinned"
+    ]
+   },
    "err": null,
    "lambdaBase": 1,
    "lam297": false,
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": true,
+   "bodyCount369": false
   },
   {
    "id": "grcalGps",
@@ -921,28 +993,35 @@
    "role": "variant",
    "cls": "principle",
    "n": 4,
-   "geoPN": 0,
+   "geoPN": 1,
    "kFrame": 0,
    "lambdaPN": 1,
    "G": 0.25,
-   "kf0": false,
+   "kf0": true,
    "srcBase": 1,
-   "srcNow": 1,
-   "srcIncreased": false,
+   "srcNow": 4,
+   "srcIncreased": true,
    "inBase": true,
    "inertialLaw": false,
    "geo4Migrated": false,
-   "bitSame": true,
-   "sigSame": true,
+   "bitSame": false,
+   "sigSame": false,
    "nan": false,
-   "conf": null,
+   "conf": {
+    "ok": false,
+    "reasons": [
+     "pinned"
+    ]
+   },
    "err": null,
    "lambdaBase": 1,
    "lam297": false,
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": true,
+   "bodyCount369": false
   },
   {
    "id": "grcalLight",
@@ -950,28 +1029,35 @@
    "role": "variant",
    "cls": "principle",
    "n": 3,
-   "geoPN": 0,
+   "geoPN": 1,
    "kFrame": 0,
    "lambdaPN": 1,
    "G": 0.25,
-   "kf0": false,
+   "kf0": true,
    "srcBase": 1,
-   "srcNow": 1,
-   "srcIncreased": false,
+   "srcNow": 3,
+   "srcIncreased": true,
    "inBase": true,
    "inertialLaw": false,
    "geo4Migrated": false,
    "bitSame": true,
-   "sigSame": true,
+   "sigSame": false,
    "nan": false,
-   "conf": null,
+   "conf": {
+    "ok": false,
+    "reasons": [
+     "pinned"
+    ]
+   },
    "err": null,
    "lambdaBase": 1,
    "lam297": false,
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": true,
+   "bodyCount369": false
   },
   {
    "id": "grcalShapiro",
@@ -979,28 +1065,35 @@
    "role": "variant",
    "cls": "principle",
    "n": 3,
-   "geoPN": 0,
+   "geoPN": 1,
    "kFrame": 0,
    "lambdaPN": 1,
    "G": 0.25,
-   "kf0": false,
+   "kf0": true,
    "srcBase": 1,
-   "srcNow": 1,
-   "srcIncreased": false,
+   "srcNow": 3,
+   "srcIncreased": true,
    "inBase": true,
    "inertialLaw": false,
    "geo4Migrated": false,
    "bitSame": true,
-   "sigSame": true,
+   "sigSame": false,
    "nan": false,
-   "conf": null,
+   "conf": {
+    "ok": false,
+    "reasons": [
+     "pinned"
+    ]
+   },
    "err": null,
    "lambdaBase": 1,
    "lam297": false,
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": true,
+   "bodyCount369": false
   },
   {
    "id": "projectile",
@@ -1029,7 +1122,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "echo",
@@ -1058,7 +1153,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxone",
@@ -1087,7 +1184,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxtrans",
@@ -1116,14 +1215,16 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxrot",
    "emoji": "🌀",
    "role": "variant",
    "cls": "principle",
-   "n": 120,
+   "n": 27,
    "geoPN": 0,
    "kFrame": 1,
    "lambdaPN": 1,
@@ -1135,7 +1236,7 @@
    "inBase": true,
    "inertialLaw": false,
    "geo4Migrated": false,
-   "bitSame": true,
+   "bitSame": false,
    "sigSame": false,
    "nan": false,
    "conf": null,
@@ -1145,7 +1246,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": true
   },
   {
    "id": "boxexpand",
@@ -1174,7 +1277,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxcomoving",
@@ -1203,7 +1308,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxbound",
@@ -1232,7 +1339,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxbreath",
@@ -1261,7 +1370,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxredshift",
@@ -1290,7 +1401,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "probeH",
@@ -1319,7 +1432,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "freebox",
@@ -1348,7 +1463,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "cosmicweb",
@@ -1377,7 +1494,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxy",
@@ -1406,7 +1525,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyStd",
@@ -1435,7 +1556,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyGeo2",
@@ -1464,7 +1587,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyGeo2Flat3d",
@@ -1493,7 +1618,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyGeo2Thick3d",
@@ -1522,7 +1649,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyGeo2ThickTilt3d",
@@ -1551,7 +1680,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyDB",
@@ -1580,7 +1711,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "darkrotor",
@@ -1609,7 +1742,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "rotorSolo",
@@ -1638,7 +1773,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "nebulaRotor",
@@ -1667,7 +1804,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "nebulaShell",
@@ -1696,7 +1835,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "nebulaBipolar",
@@ -1725,7 +1866,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "bhCore",
@@ -1754,7 +1897,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "bhCoreTilt",
@@ -1783,7 +1928,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "massLadder",
@@ -1812,7 +1959,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "collapse",
@@ -1841,7 +1990,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "axisBarStill",
@@ -1870,7 +2021,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "axisBarArms",
@@ -1899,7 +2052,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "axisBarReach",
@@ -1928,7 +2083,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "selfRotor",
@@ -1957,7 +2114,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyMeshSpiral",
@@ -1986,7 +2145,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyMeshSpiralGeoToy",
@@ -2015,7 +2176,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyMeshSpiralGeoToyLite",
@@ -2044,7 +2207,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyAnalogyBH",
@@ -2073,7 +2238,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyAnalogyBHCompose",
@@ -2102,7 +2269,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyAnalogyBHTilt90",
@@ -2131,7 +2300,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "galaxyAnalogyBHTilt90Layers",
@@ -2160,7 +2331,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "clusterAnalogyBH",
@@ -2189,7 +2362,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "clusterGrowthCopy",
@@ -2218,7 +2393,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "fixedCaptureCopy",
@@ -2247,7 +2424,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToyCluster",
@@ -2276,7 +2455,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToyDisk",
@@ -2305,7 +2486,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToyArm",
@@ -2334,7 +2517,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToySpiral",
@@ -2363,7 +2548,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToyClusterCore",
@@ -2392,7 +2579,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToyDiskCore",
@@ -2421,7 +2610,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToyArmCore",
@@ -2450,7 +2641,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "shapeToySpiralCore",
@@ -2479,7 +2672,9 @@
    "timeStdOnly": false,
    "coord3d299": true,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "lensing",
@@ -2508,7 +2703,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "spinlens",
@@ -2537,7 +2734,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "blens",
@@ -2545,11 +2744,11 @@
    "role": "variant",
    "cls": "principle",
    "n": 2,
-   "geoPN": 0,
+   "geoPN": 1,
    "kFrame": 0,
    "lambdaPN": 1,
    "G": 8.181818181818182,
-   "kf0": false,
+   "kf0": true,
    "srcBase": 0,
    "srcNow": 2,
    "srcIncreased": true,
@@ -2559,14 +2758,21 @@
    "bitSame": true,
    "sigSame": false,
    "nan": false,
-   "conf": null,
+   "conf": {
+    "ok": false,
+    "reasons": [
+     "pinned"
+    ]
+   },
    "err": null,
    "lambdaBase": 1,
    "lam297": false,
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": true,
+   "bodyCount369": false
   },
   {
    "id": "reddening",
@@ -2595,7 +2801,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "gas",
@@ -2624,7 +2832,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "pressure",
@@ -2653,7 +2863,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "conduction",
@@ -2682,7 +2894,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "frictionHeat",
@@ -2711,7 +2925,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "coolrace",
@@ -2740,7 +2956,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "convection",
@@ -2769,7 +2987,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "buoyancy",
@@ -2798,7 +3018,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "cooling",
@@ -2827,7 +3049,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "emergent",
@@ -2856,7 +3080,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "emergent2",
@@ -2885,7 +3111,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "chain2",
@@ -2914,7 +3142,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "chaincycle",
@@ -2943,7 +3173,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoon",
@@ -2972,7 +3204,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonFree",
@@ -3001,7 +3235,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonReal",
@@ -3033,7 +3269,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonTide",
@@ -3065,7 +3303,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonRealKF1",
@@ -3094,7 +3334,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonInertial",
@@ -3123,7 +3365,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "emAuditNewton",
@@ -3155,7 +3399,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "emAuditDFM",
@@ -3184,7 +3430,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "emAuditSolar",
@@ -3218,7 +3466,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonSunInertial",
@@ -3247,7 +3497,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonSunInertialFit",
@@ -3276,7 +3528,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonSunInertial3d",
@@ -3305,7 +3559,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonOnly3d",
@@ -3334,7 +3590,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "earthMoonDiagOne",
@@ -3368,7 +3626,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "qLockRadialAudit",
@@ -3397,7 +3657,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "qLockRadialAuditQ3",
@@ -3426,7 +3688,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercury",
@@ -3460,7 +3724,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercuryReal",
@@ -3494,7 +3760,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercurySunInertial",
@@ -3523,7 +3791,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercurySunInertialFit",
@@ -3552,7 +3822,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercurySunInertial3d",
@@ -3581,7 +3853,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "venusSunInertial3d",
@@ -3610,7 +3884,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "marsSunInertial3d",
@@ -3639,7 +3915,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "jupiterSunInertial3d",
@@ -3668,7 +3946,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnSunInertial3d",
@@ -3697,7 +3977,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnRingInertial3d",
@@ -3726,7 +4008,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "uranusSunInertial3d",
@@ -3755,7 +4039,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "neptuneSunInertial3d",
@@ -3784,7 +4070,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "solarSystem16Inertial3d",
@@ -3813,7 +4101,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "internalHeatBudget3d",
@@ -3842,7 +4132,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercuryGeoToy3",
@@ -3871,7 +4163,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercuryMeshMigrate3d",
@@ -3900,7 +4194,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mercuryRealKF1",
@@ -3929,7 +4225,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "solarInner",
@@ -3963,7 +4261,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "jupiterGalilean",
@@ -3997,7 +4297,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "venusReal",
@@ -4029,7 +4331,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "marsMoonsReal",
@@ -4063,7 +4367,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "plutoCharonReal",
@@ -4095,7 +4401,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "plutoCharonDFM",
@@ -4129,7 +4437,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "plutoCharonKF0Control",
@@ -4161,7 +4471,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "plutoCharonDiagInput",
@@ -4193,7 +4505,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "plutoCharonInertial",
@@ -4222,7 +4536,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "plutoCharonInertialFit",
@@ -4251,7 +4567,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "plutoCharonSyncZero",
@@ -4280,7 +4598,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "charonGeoToy3",
@@ -4309,7 +4629,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "uranusReal",
@@ -4343,7 +4665,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "neptuneReal",
@@ -4375,7 +4699,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "alphaCenAB",
@@ -4407,7 +4733,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "alphaCenABDFM",
@@ -4436,7 +4764,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "siriusAB",
@@ -4468,7 +4798,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "siriusABDFM",
@@ -4497,7 +4829,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "siriusABInertial3d",
@@ -4526,7 +4860,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "alphaCenABInertial3d",
@@ -4555,7 +4891,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "alphaCenABInertial3dJ",
@@ -4584,7 +4922,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrDoubleABInertial3d",
@@ -4613,7 +4953,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrDoubleAB",
@@ -4645,7 +4987,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrDoubleABDFM",
@@ -4674,7 +5018,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrDoubleABGeoToy",
@@ -4703,7 +5049,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrDoubleABSpinCal",
@@ -4732,7 +5080,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrJ1757DFM",
@@ -4764,7 +5114,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrJ1946DFM",
@@ -4796,7 +5148,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrDoubleABPN",
@@ -4825,7 +5179,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrJ1757PN",
@@ -4854,7 +5210,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrJ1946PN",
@@ -4883,7 +5241,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrDoubleABCF",
@@ -4912,7 +5272,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrJ1757CF",
@@ -4941,7 +5303,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrJ1946CF",
@@ -4970,7 +5334,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrB1534",
@@ -5002,7 +5368,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrB1534DFM",
@@ -5031,7 +5399,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "psrB1534CF",
@@ -5060,7 +5430,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "compactForceToy",
@@ -5089,7 +5461,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "inertialDragPair",
@@ -5118,7 +5492,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "chainDiskToy",
@@ -5147,7 +5523,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "chainDiskToy3d",
@@ -5176,7 +5554,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "chainDiskToy3dTilt",
@@ -5205,7 +5585,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "chainSpreadToy3d",
@@ -5234,7 +5616,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "chainBurstShell3d",
@@ -5263,7 +5647,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "coord3dKeplerTilt",
@@ -5292,7 +5678,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "coord3dSpinPrecess",
@@ -5321,7 +5709,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "twoBodyGyro3d",
@@ -5350,7 +5740,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "twoBodyOnly3d",
@@ -5379,7 +5771,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "binaryCheckEqualInertial3d",
@@ -5408,7 +5802,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "binaryCheckRatio3Inertial3d",
@@ -5437,7 +5833,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "boxBinaryToy",
@@ -5466,7 +5864,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "spaceMeshBinaryToy",
@@ -5495,7 +5895,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "gw150914",
@@ -5524,7 +5926,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "gw150914DFM",
@@ -5553,7 +5957,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "gw150914Merge4s",
@@ -5582,7 +5988,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "gw150914SpinDipole",
@@ -5611,7 +6019,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "tuc47",
@@ -5640,7 +6050,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "tuc47DFM",
@@ -5669,7 +6081,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "ngc3198",
@@ -5698,7 +6112,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "ngc3198DFM",
@@ -5727,7 +6143,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": true,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "supernovaProg",
@@ -5756,7 +6174,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "supernovaProgDFM",
@@ -5785,7 +6205,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "crabRemnant",
@@ -5814,7 +6236,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturn",
@@ -5843,7 +6267,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnLayered",
@@ -5872,7 +6298,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnZonalD68",
@@ -5907,7 +6335,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnD68Consistent",
@@ -5942,7 +6372,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnD68ObsOrbit",
@@ -5977,7 +6409,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnRingReal",
@@ -6011,7 +6445,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnRingRealKF1",
@@ -6040,7 +6476,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "binary",
@@ -6074,7 +6512,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "fig8",
@@ -6103,7 +6543,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "counterring",
@@ -6132,7 +6574,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "spinup",
@@ -6161,7 +6605,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "pulsarSolo",
@@ -6190,7 +6636,9 @@
    "timeStdOnly": true,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "supernovaCore",
@@ -6219,7 +6667,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "whiteDwarfDFM",
@@ -6248,7 +6698,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "whiteDwarfBareDFM",
@@ -6277,7 +6729,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "envelopeShedDFM",
@@ -6306,7 +6760,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "lfbotTrap",
@@ -6335,7 +6791,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "layeredCoreDFM",
@@ -6364,7 +6822,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "spinDipoleBinary",
@@ -6393,7 +6853,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "gasCohSurface",
@@ -6422,26 +6884,28 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "mmPhaseToy",
    "emoji": "🪞",
    "role": null,
    "cls": "principle",
-   "n": 4,
+   "n": 3,
    "geoPN": 0,
    "kFrame": 1,
    "lambdaPN": 1,
    "G": 18,
    "kf0": false,
    "srcBase": 0,
-   "srcNow": 1,
-   "srcIncreased": true,
+   "srcNow": 0,
+   "srcIncreased": false,
    "inBase": true,
    "inertialLaw": false,
    "geo4Migrated": false,
-   "bitSame": true,
+   "bitSame": false,
    "sigSame": false,
    "nan": false,
    "conf": null,
@@ -6451,7 +6915,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": true
+   "xkLock326": true,
+   "geoPnDecl369": false,
+   "bodyCount369": true
   },
   {
    "id": "starSeed",
@@ -6480,7 +6946,9 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   },
   {
    "id": "saturnRotVertExplore3d",
@@ -6509,16 +6977,19 @@
    "timeStdOnly": false,
    "coord3d299": false,
    "realMass325": false,
-   "xkLock326": false
+   "xkLock326": false,
+   "geoPnDecl369": false,
+   "bodyCount369": false
   }
  ],
  "verdict": {
   "changedOnlyWhereSourcesIncreased": true,
   "increasedButBitSame": [
    "gclock",
+   "grcalLight",
+   "grcalShapiro",
    "blens",
-   "saturnD68ObsOrbit",
-   "mmPhaseToy"
+   "saturnD68ObsOrbit"
   ],
   "sigAllSame": true,
   "oracle1e12": true,
@@ -6538,13 +7009,13 @@
  ],
  "headless": {
   "now": {
-   "wallSec": 0.094,
+   "wallSec": 0.087,
    "errors": 0
   },
   "base": {
-   "wallSec": 0.144,
+   "wallSec": 0.13,
    "errors": 0
   }
  },
- "elapsedS": 133.677
+ "elapsedS": 109.991
 }
