@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第278便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T20:52:27.899Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:03:32.797Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/bgpredict-w276a.json",
     "bytes": 96545,
-    "sha256": "6b5b9568443ea6efec53fb5dcf3fb76d66d8dabbdd574bd30766d52ac0b9401c",
-    "mtime": "2026-12-09T20:51:41.463Z"
+    "sha256": "b376c883550873c2ccd704e4b723194816b7f6baf8a4c3f467d2a74484733ac4",
+    "mtime": "2026-12-12T12:02:25.311Z"
    }
   ],
   "code": [
@@ -100,16 +100,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1333,
-   "segments": 1164,
-   "closureShare": 0.2789
+   "names": 1334,
+   "segments": 1165,
+   "closureShare": 0.2793
   },
-  "scopeSha256": "c3a7dffdbb2075d57f2e89b5b4d84e902aa642a0e7cd25fbc210bee9478a097d",
+  "scopeSha256": "ca94255bc355e372d2857311cf5964a7c66f9e0515ae129c502d8a0b7131cdfb",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/bgpredict-w276a.json",
-    "stableSha256": "5f73bc1fea4392b1fefb6f8f2135c7a6ce46973757ddcb37b8177af4f2f082dc",
+    "stableSha256": "0b9626c148b0d3b7c6eb7878071ab1c4c627d1e5ab420432c4cec4d944d27699",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/meta/code/*/mtime",
@@ -3706,5 +3706,5 @@
   }
  },
  "pageErrors": [],
- "elapsedS": 40.838
+ "elapsedS": 63.101
 }
