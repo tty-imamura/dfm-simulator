@@ -13339,12 +13339,14 @@ function ktToKappa(Kt){ return (Kt>=1e12)? 0 : 1/clamp(Kt,1,1e12); }
 // 位置づけ: **表示・QA 専用の純関数**。エンジンの力学経路(step/photonStep/traceRay)には
 // 一切入らず、sim・プリセットを1バイトも書き換えない。写像は κ=G/c² の1本だけで、
 // 自由パラメータ(fit)は存在しない。入力は下の GR_SI_INPUTS の観測入力の**転記のみ**で、
-// 値は 🛰️grcal に固定済みの正典(GPS 正味 +38.5μs/日〔重力 +45.7・運動 −7.2〕・
-// 太陽縁の偏向 1.7512″・シャピロ ≈281μs)を再現する。数値をここで新たに作らない。
+// 値は入力の表の字から作り直した値(GPS 正味 +38.6μs/日〔重力 +45.7・運動 −7.1 —— 地上の時計の
+// 自転を含む〕・太陽縁の偏向 1.7510″・シャピロ ≈281μs)。地上の時計を止めた前の欄
+// (正味 +38.5・運動 −7.2)も、検査の列として並べて返す。
+// 国際天文学連合の名目の値の組では、偏向 1.7512″(入力の組は、下の表のまま)。
 // 「式レベル一致」の意味も grcal の限定文言を踏襲する: DFM の式が弱場で同じ基準式へ帰着する
 // ことを言うだけで、「DFM が GR を導出した」とも「実験データに当てて検証した」とも主張しない。
 const GR_SI_INPUTS={
-  G:6.674e-11, c:2.99792458e8,          // CODATA 準拠の標準参照値
+  G:6.6743e-11, c:2.99792458e8,         // CODATA 準拠の標準参照値
   Mearth:5.972e24, Rearth:6.371e6,      // GPS: 地球の質量・地上時計の半径
   rGPS:2.6562e7, vGround:465,           // GPS: 軌道半径・地上時計の自転速度 Ω⊕R⊕(=0.465km/s)
   Msun:1.989e30, Rsun:6.96e8,           // 偏向・シャピロ: 太陽の質量・半径(=衝突径数 b)
@@ -13357,14 +13359,17 @@ function grSI(){
   const vSat=Math.sqrt(K.G*K.Mearth/K.rGPS);
   const gravity=(psiGround-psiSat)*usPerDay;                 // 重力項(衛星が速く進む向き=正)
   const motion=-(vSat*vSat/(2*c2))*usPerDay;                 // 運動項(衛星の二次ドップラー)
-  // 地上時計自身の自転項。正典の分解(論文1 Table I)は運動項へ畳み込まず別立てにしてある
+  // 地上時計自身の自転項。前の欄(地上を止める)では運動項へ畳み込まず別立て・新しい欄では運動の分に含める
   const groundRot=(K.vGround*K.vGround/(2*c2))*usPerDay;
   // ② 太陽縁の光偏向(E8R/T5): n_eff=e^{2ψ} のフェルマー則から弱場一次で α=4GM/(c²R)
   const deflection=(4*K.G*K.Msun/(c2*K.Rsun))*(180/Math.PI)*3600;   // 秒角
   // ③ シャピロ遅延(E8R の n_eff 積分): Δt=(4GM/c³)ln(4r₁r₂/b²)(往復・上合幾何)
   const r1=K.au, r2=K.r2au*K.au, b=K.Rsun;
   const shapiro=(4*K.G*K.Msun/(K.c*c2))*Math.log(4*r1*r2/(b*b))*1e6;   // μs
+  // 地上の時計を自転で動かした欄(照合の表の主の欄): 運動の分 = 衛星の運動 + 地上の自転・合計 = 重力 + その運動の分。
+  // 地上を止めた前の欄(gpsMotion・gpsNet)は、名も式もそのまま(検査の列)
   return { gpsGravity:gravity, gpsMotion:motion, gpsNet:gravity+motion,
+    gpsMotionWithGround:motion+groundRot, gpsNetWithGround:gravity+motion+groundRot,
     gpsGroundRotation:groundRot, gpsSatSpeed:vSat,
     deflectionArcsec:deflection, shapiroMicros:shapiro };
 }
@@ -13416,7 +13421,7 @@ const BUILTIN_PRESETS = [
   camera:{scale:280}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 公転の対を代表にしない構成"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
   physics:{G:3, D0:0, kFrame:0, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.0033333333333333335,
-    cLight:30, contactK:10, contactCap:2, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1/* 旧値 1.2 は各 body の rMul へ焼込(第36便 C1)*/, softening:2, timeScale:2, frameWeight:"share"},
+    cLight:30, contactK:10, contactCap:2, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1/* 旧値 1.2 は各 body の rMul へ焼込(第36便 C1)*/, softening:2, timeScale:2, frameWeight:"share"},
   bodies:[ // v1.12(付録L): 第6次提案 P0-1 採用。τ/t 解析一致を機械検証済み
     {type:"single", rMul:1.2, m:1500, x:0,y:0, vx:0,vy:0, spin:0, pinned:true},
     {type:"single", rMul:1.2, m:2, x:70,y:0,  vx:0,vy:0, spin:0, pinned:true},
@@ -13435,17 +13440,17 @@ const BUILTIN_PRESETS = [
   notClaim:["cal"],   // 第88便 EXT-04: しない主張(宣言専用 — 表示のみ)
   descStruct:{
     summary:"この宇宙の時計と光を1本の式ψ=W·X_k(X_k=時空係数=1/Kt。弱場則。A7′/E7R/E8R/T5)で決めたら、現実のGPSや太陽のそばの観測とどれだけ合うかを試す較正デモ。",
-    observe:"X_k=G/c²の1本で: GPS時計の正味進み +38.5μs/日(重力+45.7・運動−7.2。観測≈+38.6)/太陽縁の光偏向 1.7512″(観測≈1.75″)/シャピロ遅延 ≈281μs(カッシーニ幾何)が定量一致する。画面はそのアナログ: 地上時計(r=60)はτ/t=0.993、周回衛星(r=180)は運動しているのにτ/t=0.996で速く進む — 重力項が運動項に勝つ、実GPSと同じ符号構造(この 2 つは外部の決定力だけで積む点の時計の値。黄色の弧の表面の時計〔自分の質量の表面の項を含む〕も時計の質量が小さいので 3 桁で同じ・中心の星は表面の時計 0.991〔点の時計 0.9999〕)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。左からの光線ファンは中心星の場で屈折し(シャピロ遅延と同じn_eff>1の機構)、G_0 を上げると(X_k = G_0/c_0² が追随して)時計差と湾曲が同時に強まる。※SI較正の数値はX_k=G/c²写像の式計算によるもの。画面の値は物理対応ロックで物理対応条件 X_k = G_0/c_0²(= 1/3600)を満たす(兄弟の 🕰️🌟⏲️ と同じ X_k —— 時計の差は誇張しない。PHYSICS §5 物理対応条件)。",
+    observe:"X_k=G/c²の1本で: GPS時計の正味進み +38.6μs/日(重力+45.7・運動−7.1 —— 地上の時計の自転を含む。観測≈+38.6)/太陽縁の光偏向 1.7510″(観測≈1.75″)/シャピロ遅延 ≈281μs(カッシーニ幾何)が定量一致する。画面はそのアナログ: 地上時計(r=60)はτ/t=0.993、周回衛星(r=180)は運動しているのにτ/t=0.996で速く進む — 重力項が運動項に勝つ、実GPSと同じ符号構造(この 2 つは外部の決定力だけで積む点の時計の値。黄色の弧の表面の時計〔自分の質量の表面の項を含む〕も時計の質量が小さいので 3 桁で同じ・中心の星は表面の時計 0.991〔点の時計 0.9999〕)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。左からの光線ファンは中心星の場で屈折し(シャピロ遅延と同じn_eff>1の機構)、G_0 を上げると(X_k = G_0/c_0² が追随して)時計差と湾曲が同時に強まる。※SI較正の数値はX_k=G/c²写像の式計算によるもの。画面の値は物理対応ロックで物理対応条件 X_k = G_0/c_0²(= 1/3600)を満たす(兄弟の 🕰️🌟⏲️ と同じ X_k —— 時計の差は誇張しない。PHYSICS §5 物理対応条件)。",
     control:"水星の近日点前進は☿(測地線1PN・E12)が扱う。"},
   en:{name:"Weak-Field GR Calibration — GPS, Light, Shapiro", descStruct:{
     summary:"A calibration demo: this universe's clocks and light both follow one formula, ψ=W·X_k (X_k = the spacetime coefficient = 1/Kt; the weak-field law, A7′/E7R/E8R/T5) — this checks how well that matches real observations like GPS and the Sun's light bending. ",
-    observe:"With the one mapping X_k=G/c²: net GPS clock rate +38.5 μs/day (gravity +45.7, motion −7.2; observed ≈+38.6) / solar-limb deflection 1.7512″ (observed ≈1.75″) / Shapiro delay ≈281 μs (Cassini geometry) — all match quantitatively. On screen, the analog: the ground clock (r=60) shows τ/t=0.993 while the orbiting satellite (r=180), though moving, ticks faster at τ/t=0.996 — gravity beats motion, the same sign structure as real GPS (both are point-clock values integrated from the external determinant field only; the surface clock on the yellow arc, which includes the particle's own surface term, agrees to 3 digits because the clocks are light, and the central star reads 0.991 on its surface clock [point clock 0.9999]). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). The ray fan from the left refracts in the central field (the same n_eff>1 mechanism as the Shapiro delay); raise G_0 (X_k = G_0/c_0² follows) and clock gaps and bending strengthen together. Note: the SI-calibrated numbers come from formula-level computation under the mapping X_k=G/c²; under the physical-correspondence lock the on-screen values satisfy X_k = G_0/c_0² (= 1/3600 — the same X_k as the sibling samples 🕰️🌟⏲️; the clock gaps are not exaggerated; see PHYSICS §5). ",
+    observe:"With the one mapping X_k=G/c²: net GPS clock rate +38.6 μs/day (gravity +45.7, motion −7.1 including the ground clock's rotation; observed ≈+38.6) / solar-limb deflection 1.7510″ (observed ≈1.75″) / Shapiro delay ≈281 μs (Cassini geometry) — all match quantitatively. On screen, the analog: the ground clock (r=60) shows τ/t=0.993 while the orbiting satellite (r=180), though moving, ticks faster at τ/t=0.996 — gravity beats motion, the same sign structure as real GPS (both are point-clock values integrated from the external determinant field only; the surface clock on the yellow arc, which includes the particle's own surface term, agrees to 3 digits because the clocks are light, and the central star reads 0.991 on its surface clock [point clock 0.9999]). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). The ray fan from the left refracts in the central field (the same n_eff>1 mechanism as the Shapiro delay); raise G_0 (X_k = G_0/c_0² follows) and clock gaps and bending strengthen together. Note: the SI-calibrated numbers come from formula-level computation under the mapping X_k=G/c²; under the physical-correspondence lock the on-screen values satisfy X_k = G_0/c_0² (= 1/3600 — the same X_k as the sibling samples 🕰️🌟⏲️; the clock gaps are not exaggerated; see PHYSICS §5). ",
     control:"Mercury's perihelion advance is covered by ☿ (geodesic 1PN, E12)."}},
   activeParams:["G","cLight"],   // v1.22: 主役パラメータ(第9次裁定 4.6)
   camera:{scale:280}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 光線の本"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
   physics:{G:0.25, D0:0, kFrame:0, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.0002777777777777778,
-    cLight:30, contactK:10, contactCap:2, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1/* 旧値 1.2 は各 body の rMul へ焼込(第36便 C1)*/, softening:2, timeScale:4, frameWeight:"share"},
+    cLight:30, contactK:10, contactCap:2, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1/* 旧値 1.2 は各 body の rMul へ焼込(第36便 C1)*/, softening:2, timeScale:4, frameWeight:"share"},
   bodies:[ // 付録O O1: 衛星は Plummer 厳密円軌道 v=√(G·M·r²/(r²+ε²)^{3/2})(V13 と同式)
     {type:"single", rMul:1.2, m:1500, x:0,y:0, vx:0,vy:0, spin:0, pinned:true},
     {type:"single", rMul:1.2, m:2, x:60,y:0, vx:0,vy:0, spin:0, pinned:true},
@@ -13467,27 +13472,27 @@ const BUILTIN_PRESETS = [
   sampleClass:"principle",
   notClaim:["cal"],
   obsCard:[
-    {q:"GPS 時計の正味の進み(衛星−地上)", model:"X_k=G/c² の1本で +38.5μs/日(式レベル出力)", obs:"≈+38.6μs/日(GPS の系統設計値)"},
+    {q:"GPS 時計の正味の進み(衛星−地上)", model:"X_k=G/c² の1本で +38.6μs/日(式レベル出力・地上の時計の自転を含む)", obs:"≈+38.6μs/日(GPS の系統設計値)"},
     {q:"内訳: 重力項", model:"+45.7μs/日(ψ=GM/(rc²) の差)", obs:"—"},
-    {q:"内訳: 運動項", model:"−7.2μs/日(衛星の二次ドップラー −v²/2c²)", obs:"—"},
+    {q:"内訳: 運動項", model:"−7.1μs/日(衛星の二次ドップラー −v²/2c² と地上の時計の自転の分)", obs:"—"},
     {q:"画面のアナログ(重力項:運動項)", model:"半径比を実 GPS(R⊕/r_GPS)に合わせたので、画面上の比も 6.3 になる", obs:"—(45.7/7.2=6.3)"},
     {q:"DFM 速度項の感度(pull・χ 地表 0.9972/衛星 0.9535)", model:"二次 −0.92μs/日・一次交差項の振幅 衛星 5.16/地上 0.037μs/日(感度診断 — 予測残差ではない)", obs:"GR 正味は χ=1 の式(比較用)"}],
   descStruct:{
     summary:"GPS の時計差を「重力項」と「速度項」に分解して見せるサンプル。中心天体のまわりに時計を3つ置く: 地上時計(r=60・静止)、周回衛星(r=250・運動)、そして衛星と同じ半径に置いた静止参照時計(r=250)。3つの時計をタップして固有時(τ/t)を比べると、時計則(A7′/E7R: dτ/dt=√(N²−A²|v−u|²/c₀²))の差が2つの原因にきれいに分かれる。X_k=G/cLight²(=1/3600)を満たす構成なので、これは物理対応条件つきの縮尺模型である(🛰️ 本体も物理対応ロックで同じ X_k = 1/3600)。",
-    observe:"SI の式レベル出力(X_k=G/c² の1本・観測入力は論文1 Table I の転記のみ・自由パラメータなし)は、GPS 時計の正味 +38.5μs/日(重力項 +45.7・運動項 −7.2。観測≈+38.6μs/日)。入力は地球質量 5.972×10²⁴kg・地上半径 6.371×10⁶m・軌道半径 2.6562×10⁷m で、衛星速度は円軌道の √(GM/r) から出る。画面のアナログでは: 地上時計(r=60)がいちばん遅く、静止参照時計(r=250)がいちばん速く、周回衛星(r=250)はその中間 — 参照時計との差が**運動項だけ**、地上時計との差が**重力項と運動項の合計**になる(差の引き算で2項が分離できる)。この順と値(地上 0.946・参照 0.987・衛星 0.980)は外部の決定力だけで積む点の時計で、黄色の弧の表面の時計(自分の質量の表面の項を含む)も時計の質量が小さいので同じ順に並ぶ。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。衛星が参照時計とすれ違う瞬間は同じ場所・同じ重力なのに時計だけが違う: そこに残るのは速度の効果だけである。半径比 60:250 は実 GPS の R⊕/r_GPS=0.2399 の転記(丸め)なので、画面上の重力項:運動項の比も実 GPS と同じ 6.3 になる — 誇張しているのは効果の大きさだけで、内訳の比は誇張していない。",
-    control:"ワンタップ対照は G_0=0(重力なし —— 物理対応ロックで X_k=0)— 重力の遅れが消えて地上時計と静止参照時計は同じ速さになり、残るのは衛星の運動の遅れだけ(衛星は円軌道を外れてまっすぐ進む)。G_0 のスライダーを上げると(X_k = G_0/c_0² が追随して)重力の差が広がる(衛星の初速は宣言のまま —— 軌道は円から外れる)。※SI 側の数値は X_k=G/c² 写像の式計算(式レベル)によるもので、実験データに当てて検証したものではない。地上時計自身の自転項(Table I の v_ground=0.465km/s)は、論文1 Table I の分解が運動項へ畳み込んでいないので、ここでも別扱いにしてある。"},
+    observe:"SI の式レベル出力(X_k=G/c² の1本・観測入力は論文1 Table I の転記のみ・自由パラメータなし)は、GPS 時計の正味 +38.6μs/日(重力項 +45.7・運動項 −7.1 —— 地上の時計の自転 v_ground=0.465km/s を含む。観測≈+38.6μs/日)。入力は地球質量 5.972×10²⁴kg・地上半径 6.371×10⁶m・軌道半径 2.6562×10⁷m で、衛星速度は円軌道の √(GM/r) から出る。画面のアナログでは: 地上時計(r=60)がいちばん遅く、静止参照時計(r=250)がいちばん速く、周回衛星(r=250)はその中間 — 参照時計との差が**運動項だけ**、地上時計との差が**重力項と運動項の合計**になる(差の引き算で2項が分離できる)。この順と値(地上 0.946・参照 0.987・衛星 0.980)は外部の決定力だけで積む点の時計で、黄色の弧の表面の時計(自分の質量の表面の項を含む)も時計の質量が小さいので同じ順に並ぶ。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。衛星が参照時計とすれ違う瞬間は同じ場所・同じ重力なのに時計だけが違う: そこに残るのは速度の効果だけである。半径比 60:250 は実 GPS の R⊕/r_GPS=0.2399 の転記(丸め)なので、画面上の重力項:運動項の比も実 GPS と同じ 6.3 になる — 誇張しているのは効果の大きさだけで、内訳の比は誇張していない。",
+    control:"ワンタップ対照は G_0=0(重力なし —— 物理対応ロックで X_k=0)— 重力の遅れが消えて地上時計と静止参照時計は同じ速さになり、残るのは衛星の運動の遅れだけ(衛星は円軌道を外れてまっすぐ進む)。G_0 のスライダーを上げると(X_k = G_0/c_0² が追随して)重力の差が広がる(衛星の初速は宣言のまま —— 軌道は円から外れる)。※SI 側の数値は X_k=G/c² 写像の式計算(式レベル)によるもので、実験データに当てて検証したものではない。地上時計自身の自転項(Table I の v_ground=0.465km/s)は、照合の数(正味 +38.6・運動項 −7.1)では運動項に含める。画面の地上時計は静止なので、画面の比は、地上を止めた欄(正味 +38.5・運動項 −7.2)と比べる。"},
   en:{name:"GPS Clock Difference — Splitting Gravity from Speed",
     obsCard:[
-      {q:"Net GPS clock rate (satellite − ground)", model:"+38.5 μs/day from the single mapping X_k=G/c² (formula-level output)", obs:"≈+38.6 μs/day (GPS system design value)"},
+      {q:"Net GPS clock rate (satellite − ground)", model:"+38.6 μs/day from the single mapping X_k=G/c² (formula-level output, including the ground clock's rotation)", obs:"≈+38.6 μs/day (GPS system design value)"},
       {q:"Breakdown: gravity term", model:"+45.7 μs/day (the difference in ψ=GM/(rc²))", obs:"—"},
-      {q:"Breakdown: motion term", model:"−7.2 μs/day (the satellite's second-order Doppler, −v²/2c²)", obs:"—"},
+      {q:"Breakdown: motion term", model:"−7.1 μs/day (the satellite's second-order Doppler, −v²/2c², plus the ground clock's rotation)", obs:"—"},
       {q:"On-screen analog (gravity : motion)", model:"the radius ratio is transcribed from the real GPS R⊕/r_GPS, so the on-screen ratio is 6.3 as well", obs:"— (45.7/7.2 = 6.3)"},
       {q:"DFM speed-term sensitivity (pull; χ ground 0.9972 / satellite 0.9535)", model:"quadratic −0.92 μs/day; first-order cross-term amplitude sat 5.16 / ground 0.037 μs/day (sensitivity, not a residual)", obs:"the GR net rate is the χ=1 formula (comparison)"}],
     parameterAudit:{
       observedInputs:["Earth mass 5.972×10²⁴ kg","ground-clock radius 6.371×10⁶ m","GPS orbit radius 2.6562×10⁷ m",
         "ground rotation speed v_ground=Ω⊕R⊕=0.465 km/s","G and c (CODATA-consistent standard reference values)"],
       fixedConventions:["the single mapping X_k=G/c² (no additional coefficient)","weak-field first order: τ/t≈1−ψ−½v²/c²",
-        "the satellite is on a circular orbit, v=√(GM/r)","the benchmark decomposition of paper 1 Table I keeps the ground rotation term separate from the motion term",
+        "the satellite is on a circular orbit, v=√(GM/r)","the matched numbers include the ground rotation term in the motion term (the on-screen ratio is compared with the column that holds the ground at rest)",
         "on-screen analog: G=0.25, c₀=30, X_k=G/c₀²=1/3600 (the physical-correspondence condition holds)",
         "on-screen radii 60 : 250 transcribe the real ratio R⊕/r_GPS=0.2399 (rounded)",
         "the static reference clock is a mass-floor marker (m=0.001) and the contact spring sits at the bottom of its range (contactK=0.1, contactCap=0.01, effectively zero), so the satellite passes it without a kick"],
@@ -13496,17 +13501,17 @@ const BUILTIN_PRESETS = [
       numerical:["softening ε=2","time multiplier timeScale=4"]},
     descStruct:{
     summary:"A sample that splits the GPS clock difference into its GRAVITY part and its SPEED part. Three clocks sit around a central body: a ground clock (r=60, at rest), an orbiting satellite (r=250, moving), and a static reference clock at the satellite's own radius (r=250). Tap the three and compare their proper time (τ/t): the clock law (A7′/E7R: dτ/dt=√(N²−A²|v−u|²/c₀²)) splits the differences cleanly into the two causes. This configuration satisfies X_k=G/cLight² (=1/3600), so it is a scale model WITH the physical-correspondence condition — under the lock 🛰️ itself now has the same X_k = 1/3600. ",
-    observe:"The formula-level SI output (one mapping, X_k=G/c²; inputs are transcriptions from paper 1 Table I; no free parameter) is a net GPS clock rate of +38.5 μs/day (gravity +45.7, motion −7.2; observed ≈+38.6 μs/day). The inputs are the Earth's mass 5.972×10²⁴ kg, the ground radius 6.371×10⁶ m and the orbit radius 2.6562×10⁷ m, with the satellite speed following from the circular orbit √(GM/r). On screen: the ground clock (r=60) is the slowest, the static reference clock (r=250) the fastest, and the orbiting satellite (r=250) sits between them — its gap to the reference is the MOTION term alone, its gap to the ground clock is gravity AND motion together, so subtracting separates the two. This order and these values (ground 0.946, reference 0.987, satellite 0.980) are point-clock readings integrated from the external determinant field only; the surface clock on the yellow arc, which includes the particle's own surface term, keeps the same order because the clocks are light. The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). At the instant the satellite passes the reference clock they are at the same place in the same gravity, and only the speed effect is left. The radii 60:250 transcribe the real GPS ratio R⊕/r_GPS=0.2399, so the on-screen gravity:motion ratio is the real 6.3 as well — only the SIZE of the effect is exaggerated, not the breakdown. ",
-    control:"The one-tap control is G_0=0 (no gravity — X_k=0 under the lock): the gravity delays vanish, so the ground clock and the static reference clock tick alike and only the satellite's motion delay remains (the satellite leaves its circular orbit and flies straight). Raising the G_0 slider (X_k = G_0/c_0² follows) widens the gravity gaps (the satellite keeps its declared initial speed, so its orbit is no longer circular). Note: the SI numbers come from formula-level computation under the mapping X_k=G/c²; they are not a test against experimental data. The ground clock's own rotation term (v_ground=0.465 km/s in Table I) is kept separate here because the Table I decomposition keeps it separate too."}},
+    observe:"The formula-level SI output (one mapping, X_k=G/c²; inputs are transcriptions from paper 1 Table I; no free parameter) is a net GPS clock rate of +38.6 μs/day (gravity +45.7, motion −7.1 including the ground clock's rotation v_ground=0.465 km/s; observed ≈+38.6 μs/day). The inputs are the Earth's mass 5.972×10²⁴ kg, the ground radius 6.371×10⁶ m and the orbit radius 2.6562×10⁷ m, with the satellite speed following from the circular orbit √(GM/r). On screen: the ground clock (r=60) is the slowest, the static reference clock (r=250) the fastest, and the orbiting satellite (r=250) sits between them — its gap to the reference is the MOTION term alone, its gap to the ground clock is gravity AND motion together, so subtracting separates the two. This order and these values (ground 0.946, reference 0.987, satellite 0.980) are point-clock readings integrated from the external determinant field only; the surface clock on the yellow arc, which includes the particle's own surface term, keeps the same order because the clocks are light. The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). At the instant the satellite passes the reference clock they are at the same place in the same gravity, and only the speed effect is left. The radii 60:250 transcribe the real GPS ratio R⊕/r_GPS=0.2399, so the on-screen gravity:motion ratio is the real 6.3 as well — only the SIZE of the effect is exaggerated, not the breakdown. ",
+    control:"The one-tap control is G_0=0 (no gravity — X_k=0 under the lock): the gravity delays vanish, so the ground clock and the static reference clock tick alike and only the satellite's motion delay remains (the satellite leaves its circular orbit and flies straight). Raising the G_0 slider (X_k = G_0/c_0² follows) widens the gravity gaps (the satellite keeps its declared initial speed, so its orbit is no longer circular). Note: the SI numbers come from formula-level computation under the mapping X_k=G/c²; they are not a test against experimental data. The ground clock's own rotation term (v_ground=0.465 km/s in Table I) is included in the motion term of the matched numbers (net +38.6, motion −7.1). The ground clock on screen is at rest, so the on-screen ratio is compared with the column that holds the ground clock at rest (net +38.5, motion −7.2)."}},
   claims:[
     { id:"grcalGps.net-rate", kind:"analytic", prov:"derived", role:"retrospective_check",
       metric:"gpsNetRateMicrosPerDay",
       chain:{ax:["A7′"], eq:["E7R"],
-        note:"X_k=G/c² の1本から出る GPS 時計の正味の進み(衛星−地上)。エンジンの式レベル出力(HP.grSI)が 🛰️ に固定済みの正典 +38.5μs/日 と ±1% で一致することを事前登録窓とする。弱場一次 τ/t≈1−ψ−½v²/c² の帰着であって、GR の導出でも実験データへの当てはめでもない。",
-        noteEn:"The net GPS clock rate (satellite − ground) that follows from the single mapping X_k=G/c². The pre-registered window is that the engine's formula-level output (HP.grSI) agrees within ±1% with the canonical +38.5 μs/day already fixed in 🛰️. It is a weak-field reduction of τ/t≈1−ψ−½v²/c², not a derivation of GR and not a fit to experimental data."},
+        note:"X_k=G/c² の1本から出る GPS 時計の正味の進み(衛星−地上)。エンジンの式レベル出力(HP.grSI)が 🛰️ に固定済みの正典 +38.6μs/日(地上の時計の自転を含む)と ±1% で一致することを事前登録窓とする。弱場一次 τ/t≈1−ψ−½v²/c² の帰着であって、GR の導出でも実験データへの当てはめでもない。",
+        noteEn:"The net GPS clock rate (satellite − ground) that follows from the single mapping X_k=G/c². The pre-registered window is that the engine's formula-level output (HP.grSI) agrees within ±1% with the canonical +38.6 μs/day (including the ground clock's rotation) already fixed in 🛰️. It is a weak-field reduction of τ/t≈1−ψ−½v²/c², not a derivation of GR and not a fit to experimental data."},
       roleNote:"回顧的確認 — 較正ノブは1つも使っていない(観測入力の転記と X_k=G/c² の写像だけ)。独立な予言ではなく、式レベルで同じ基準式へ帰着することの定量である。",
       roleNoteEn:"Retrospective check — no calibration knob is spent (only transcribed observational inputs and the mapping X_k=G/c²). Not an independent prediction: it quantifies the reduction to the same benchmark formula.",
-      expected:{min:38.115, max:38.885},
+      expected:{min:38.214, max:38.986},
       descPattern:"正味 \\+(\\d+\\.\\d+)μs/日", testId:"behavior.grcal3" },
     { id:"grcalGps.gravity-term", kind:"analytic", prov:"derived", role:"retrospective_check",
       metric:"gpsGravityTermMicrosPerDay",
@@ -13520,11 +13525,11 @@ const BUILTIN_PRESETS = [
     { id:"grcalGps.motion-term", kind:"analytic", prov:"derived", role:"retrospective_check",
       metric:"gpsMotionTermMicrosPerDay",
       chain:{ax:["A7′"], eq:["E7R"],
-        note:"内訳の運動項 — 衛星の二次ドップラー −v²/2c²(v=√(GM/r_GPS))に1日を掛けたもの。正典 −7.2μs/日 と ±1%。地上時計自身の自転項は正典の分解にならって別扱いにしてある。",
-        noteEn:"The motion part of the breakdown — the satellite's second-order Doppler −v²/2c² (v=√(GM/r_GPS)) times one day. Within ±1% of the canonical −7.2 μs/day. The ground clock's own rotation term is kept separate, following the canonical decomposition."},
+        note:"内訳の運動項 — 衛星の二次ドップラー −v²/2c²(v=√(GM/r_GPS))に1日を掛けたもの。地上時計自身の自転の分 +v_ground²/2c² を含める。正典 −7.1μs/日 と ±1%。",
+        noteEn:"The motion part of the breakdown — the satellite's second-order Doppler −v²/2c² (v=√(GM/r_GPS)) times one day. The ground clock's own rotation part +v_ground²/2c² is included. Within ±1% of the canonical −7.1 μs/day."},
       roleNote:"回顧的確認 — 分解表示のもう一方の項。較正ノブはゼロ。",
       roleNoteEn:"Retrospective check — the other term of the breakdown. Zero calibration knobs.",
-      expected:{min:7.128, max:7.272},
+      expected:{min:7.029, max:7.171},
       descPattern:"運動項 −(\\d+\\.\\d+)", testId:"behavior.grcal3" },
     { id:"grcalGps.orbit-radius", kind:"semantic", prov:"definition", role:"input_check",
       metric:"gpsOrbitRadiusMeters",
@@ -13549,7 +13554,7 @@ const BUILTIN_PRESETS = [
     observedInputs:["地球質量 5.972×10²⁴kg","地上時計の半径 6.371×10⁶m","GPS 軌道半径 2.6562×10⁷m",
       "地上の自転速度 v_ground=Ω⊕R⊕=0.465km/s","G・c(CODATA 準拠の標準参照値)"],
     fixedConventions:["写像は X_k=G/c² の1本(追加係数なし)","弱場一次 τ/t≈1−ψ−½v²/c²",
-      "衛星は円軌道 v=√(GM/r)","論文1 Table I の分解は地上の自転項を運動項へ畳み込まない(ここでも別扱い)",
+      "衛星は円軌道 v=√(GM/r)","照合の数は地上の自転項を運動項に含める(画面の比は、地上を止めた欄と比べる)",
       "画面アナログ: G=0.25・c₀=30・X_k=G/c₀²=1/3600(物理対応条件が成立)",
       "画面の半径 60:250 は実比 R⊕/r_GPS=0.2399 の転記(丸め)",
       "静止参照時計は質量床級の目印(m=0.001)で、接触ばねは**実質ゼロの小さい値** contactK=0.1/contactCap=0.01 — 衛星がすれ違っても蹴られない(値域の下限は 0 まで開いたので、この 0.1/0.01 はもう「下限」ではない)"],
@@ -13562,7 +13567,7 @@ const BUILTIN_PRESETS = [
   camera:{scale:300}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 公転の対を代表にしない構成"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
   physics:{G:0.25, D0:0, kFrame:0, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:2.7777777777777778e-4,
-    cLight:30, contactK:0.1, contactCap:0.01, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:2, timeScale:4, frameWeight:"share"},
+    cLight:30, contactK:0.1, contactCap:0.01, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:2, timeScale:4, frameWeight:"share"},
   bodies:[   // 0=中心天体(pinned)、1=地上時計(r=60・静止)、2=周回衛星(r=250・円軌道)、3=静止参照時計(r=250)
              // 衛星の初速は 🛰️ と同じ Plummer 厳密円軌道 v=√(G·M·r²/(r²+ε²)^{3/2})
     {type:"single", rMul:1.2, m:12000, x:0,y:0, vx:0,vy:0, spin:0, pinned:true},
@@ -13578,16 +13583,16 @@ const BUILTIN_PRESETS = [
   sampleClass:"principle",
   notClaim:["cal"],
   obsCard:[
-    {q:"太陽縁をかすめる光の曲がり", model:"α=4GM☉/(c²R☉)=1.7512″(追加パラメータなし)", obs:"≈1.75″(VLBI の光偏向・%水準)"},
+    {q:"太陽縁をかすめる光の曲がり", model:"α=4GM☉/(c²R☉)=1.7510″(追加パラメータなし)", obs:"≈1.75″(VLBI の光偏向・%水準)"},
     {q:"曲げているもの", model:"時計を遅らせるのと同じ ψ=W·X_k から出る屈折率 n_eff=e^{2ψ}(E8R)", obs:"—(k_lens のような独立係数は持たない)"},
     {q:"画面のアナログ", model:"X_k=G/c₀²=1/3600 の物理対応条件つき。最内の光線は限のすぐ外(b=1.25R)を通る", obs:"—"}],
   descStruct:{
     summary:"太陽の縁(限)をかすめる光がどれだけ曲がるかを見せるサンプル。左から入る光線ファンのうち、いちばん内側の1組が中心星の限のすぐ外を通り、大きく折れ曲がる。光を曲げているのは時計を遅らせるのと同じ ψ=W·X_k で(E8R: n_eff=e^{2ψ})、レンズ専用の係数は1つも持たない。X_k=G/cLight²(=1/3600)を満たす構成なので、物理対応条件つきの縮尺模型である。",
-    observe:"SI の式レベル出力(X_k=G/c² の1本・観測入力は論文1 Table I の転記のみ・自由パラメータなし)は、太陽縁の光偏向は 1.7512″(観測≈1.75″)。入力は太陽質量 1.989×10³⁰kg・太陽半径 6.96×10⁸m(=衝突径数 b)の2つだけで、式は α=4GM/(c²R) — フェルマーの原理を n_eff=e^{2ψ} に当てた弱場一次の帰結である。画面では、光線ファンの最内の1組が限のすぐ外(b=1.25R)を通っていちばん強く折れる。さらに、光源(左の小さな星)から観測者(右の点)へまっすぐ狙って撃った光子は、太陽に引き寄せられて観測者に届かない: 逆に言えば、観測者に届く光は「太陽の向こうのずれた位置」から来ている — 日食観測が測ったのはこのずれである。この光子だけは b=4R を通してある(ψ_b=0.023 の弱場帯なので、エンジンの光学が弱場一次 α=4GM/(c₀²b) と数%で一致することを機械照合できる)。背景色は決定力 W で、限に近いほど濃い。",
+    observe:"SI の式レベル出力(X_k=G/c² の1本・観測入力は論文1 Table I の転記のみ・自由パラメータなし)は、太陽縁の光偏向は 1.7510″(観測≈1.75″)。入力は太陽質量 1.989×10³⁰kg・太陽半径 6.96×10⁸m(=衝突径数 b)の2つだけで(国際天文学連合の名目の値の組では、偏向 1.7512″)、式は α=4GM/(c²R) — フェルマーの原理を n_eff=e^{2ψ} に当てた弱場一次の帰結である。画面では、光線ファンの最内の1組が限のすぐ外(b=1.25R)を通っていちばん強く折れる。さらに、光源(左の小さな星)から観測者(右の点)へまっすぐ狙って撃った光子は、太陽に引き寄せられて観測者に届かない: 逆に言えば、観測者に届く光は「太陽の向こうのずれた位置」から来ている — 日食観測が測ったのはこのずれである。この光子だけは b=4R を通してある(ψ_b=0.023 の弱場帯なので、エンジンの光学が弱場一次 α=4GM/(c₀²b) と数%で一致することを機械照合できる)。背景色は決定力 W で、限に近いほど濃い。",
     control:"ワンタップ対照は G_0=0(重力なし —— 物理対応ロックで X_k=0)— 光線はまっすぐ通り、狙った光子はそのまま観測者に届く。G_0 のスライダーを上げると(X_k = G_0/c_0² が追随して)曲がりが強まり、時計の遅れも同時に強まる(同じ ψ の2つの顔)。※SI 側の数値は X_k=G/c² 写像の式計算(式レベル)によるもので、実験データに当てて検証したものではない。"},
   en:{name:"Solar-Limb Light Deflection — 1.75″",
     obsCard:[
-      {q:"Bending of light grazing the solar limb", model:"α=4GM☉/(c²R☉)=1.7512″ (no additional parameter)", obs:"≈1.75″ (VLBI light deflection, percent level)"},
+      {q:"Bending of light grazing the solar limb", model:"α=4GM☉/(c²R☉)=1.7510″ (no additional parameter)", obs:"≈1.75″ (VLBI light deflection, percent level)"},
       {q:"What does the bending", model:"the refractive index n_eff=e^{2ψ} built from the same ψ=W·X_k that slows clocks (E8R)", obs:"— (there is no independent coefficient such as k_lens)"},
       {q:"On-screen analog", model:"X_k=G/c₀²=1/3600, so the physical-correspondence condition holds; the innermost ray passes just outside the limb (b=1.25R)", obs:"—"}],
     parameterAudit:{
@@ -13601,14 +13606,14 @@ const BUILTIN_PRESETS = [
       numerical:["softening ε=2","time multiplier timeScale=4"]},
     descStruct:{
     summary:"A sample that shows how much light grazing the Sun's limb is bent. Of the ray fan entering from the left, the innermost pair passes just outside the central star's limb and turns sharply. What bends the light is the same ψ=W·X_k that slows the clocks (E8R: n_eff=e^{2ψ}); there is not a single lens-only coefficient. The configuration satisfies X_k=G/cLight² (=1/3600), so it is a scale model with the physical-correspondence condition. ",
-    observe:"The formula-level SI output (one mapping, X_k=G/c²; inputs transcribed from paper 1 Table I; no free parameter) is a solar-limb deflection of 1.7512″ (observed ≈1.75″). The inputs are just two — the solar mass 1.989×10³⁰ kg and the solar radius 6.96×10⁸ m (= the impact parameter b) — and the formula is α=4GM/(c²R), the weak-field first order of Fermat's principle applied to n_eff=e^{2ψ}. On screen the innermost pair of the ray fan passes just outside the limb (b=1.25R) and turns the most. In addition, a photon fired from the source (the small star on the left) straight at the observer (the dot on the right) is pulled toward the star and misses: put the other way round, the light that DOES reach the observer comes from a displaced apparent position beyond the Sun — and that displacement is what the eclipse expeditions measured. That single photon is sent through b=4R, where ψ_b=0.023 puts it in the weak-field band, so the engine's optics can be machine-checked against the first-order α=4GM/(c₀²b) at the percent level. The background colour is the determinacy W, deepest near the limb. ",
+    observe:"The formula-level SI output (one mapping, X_k=G/c²; inputs transcribed from paper 1 Table I; no free parameter) is a solar-limb deflection of 1.7510″ (observed ≈1.75″). The inputs are just two — the solar mass 1.989×10³⁰ kg and the solar radius 6.96×10⁸ m (= the impact parameter b; with the nominal value set of the International Astronomical Union the deflection is 1.7512″) — and the formula is α=4GM/(c²R), the weak-field first order of Fermat's principle applied to n_eff=e^{2ψ}. On screen the innermost pair of the ray fan passes just outside the limb (b=1.25R) and turns the most. In addition, a photon fired from the source (the small star on the left) straight at the observer (the dot on the right) is pulled toward the star and misses: put the other way round, the light that DOES reach the observer comes from a displaced apparent position beyond the Sun — and that displacement is what the eclipse expeditions measured. That single photon is sent through b=4R, where ψ_b=0.023 puts it in the weak-field band, so the engine's optics can be machine-checked against the first-order α=4GM/(c₀²b) at the percent level. The background colour is the determinacy W, deepest near the limb. ",
     control:"The one-tap control is G_0=0 (no gravity — X_k=0 under the lock): the rays go straight and the aimed photon lands on the observer. Raising the G_0 slider (X_k = G_0/c_0² follows) strengthens the bending and the clock lag together — two faces of the same ψ. Note: the SI numbers come from formula-level computation under the mapping X_k=G/c²; they are not a test against experimental data."}},
   claims:[
     { id:"grcalLight.solar-limb-deflection", kind:"analytic", prov:"derived", role:"retrospective_check",
       metric:"solarLimbDeflectionArcsec",
       chain:{ax:["A7′"], eq:["E8R"], /* T5 は結論側 */
-        note:"太陽縁をかすめる光の偏向 α=4GM☉/(c²R☉)。エンジンの式レベル出力(HP.grSI)が 🛰️ に固定済みの正典 1.7512″ と ±1% で一致することを事前登録窓とする。n_eff=e^{2ψ} のフェルマー則の弱場一次への帰着であって、GR の導出でも実験データへの当てはめでもない。",
-        noteEn:"The deflection of light grazing the solar limb, α=4GM☉/(c²R☉). The pre-registered window is that the engine's formula-level output (HP.grSI) agrees within ±1% with the canonical 1.7512″ already fixed in 🛰️. It is the weak-field first order of Fermat's rule for n_eff=e^{2ψ}, not a derivation of GR and not a fit to experimental data."},
+        note:"太陽縁をかすめる光の偏向 α=4GM☉/(c²R☉)。エンジンの式レベル出力(HP.grSI)が 🛰️ に固定済みの正典 1.7510″ と ±1% で一致することを事前登録窓とする。n_eff=e^{2ψ} のフェルマー則の弱場一次への帰着であって、GR の導出でも実験データへの当てはめでもない。",
+        noteEn:"The deflection of light grazing the solar limb, α=4GM☉/(c²R☉). The pre-registered window is that the engine's formula-level output (HP.grSI) agrees within ±1% with the canonical 1.7510″ already fixed in 🛰️. It is the weak-field first order of Fermat's rule for n_eff=e^{2ψ}, not a derivation of GR and not a fit to experimental data."},
       roleNote:"回顧的確認 — 較正ノブは1つも使っていない(観測入力2つの転記と X_k=G/c² の写像だけ。レンズ専用係数 k_lens は v1.7 で廃止済み)。",
       roleNoteEn:"Retrospective check — no calibration knob is spent (two transcribed inputs and the mapping X_k=G/c²; the lens-only coefficient k_lens was retired in v1.7).",
       expected:{min:1.7337, max:1.7687},
@@ -13647,7 +13652,7 @@ const BUILTIN_PRESETS = [
   camera:{scale:300}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 光線の本"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
   physics:{G:0.25, D0:0, kFrame:0, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:2.7777777777777778e-4,
-    cLight:30, contactK:0.1, contactCap:0.01, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:2, timeScale:4, frameWeight:"share"},
+    cLight:30, contactK:0.1, contactCap:0.01, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:2, timeScale:4, frameWeight:"share"},
   bodies:[   // 0=中心星(限 R=30・pinned)、1=光源(左・質量床級)、2=観測者(右・質量床級)。
              // 光線ファンの最内は b=37.5(=1.25R)= 限すれすれ(見せ場)。一方 1→2 をまっすぐ
              // 狙った光子は b=120(=4R)を通す — ここは ψ_b=0.023 で**弱場一次 α=4GM/(c₀²b) が
@@ -13746,7 +13751,7 @@ const BUILTIN_PRESETS = [
   camera:{scale:380}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 光線の本"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
   physics:{G:0.25, D0:0, kFrame:0, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:2.7777777777777778e-4,
-    cLight:30, contactK:0.1, contactCap:0.01, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:2, timeScale:4, frameWeight:"share"},
+    cLight:30, contactK:0.1, contactCap:0.01, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:2, timeScale:4, frameWeight:"share"},
   bodies:[   // 0=太陽(pinned)、1=送信機(左・質量床級)、2=受信機(右・質量床級・受信面を広く取る)
              // 1→2 の直線は b=150 を通る。κ のある宇宙では n_eff>1 のぶんだけ到達が遅れる。
              // QA(behavior.grcal3)は受信機の到着判定円(半径30)の手前 x=300 の通過時刻で
@@ -16787,7 +16792,7 @@ const BUILTIN_PRESETS = [
   camera:{scale:300}, world:{boundary:"none",size:0},
   timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 光線の本"},   // 第297便c(原仮定者の裁定(第87報)③・R163): 時間の標準 —— 観察の基準(tObs=600 步×画面の刻み)・timeScale は 1〜4
   physics:{G:8.181818181818182, D0:2, kFrame:0, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.00909090909090909,
-    cLight:30, contactK:10, contactCap:2, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1/* 旧値 1.2 は各 body の rMul へ焼込(第36便 C1)*/, softening:2, timeScale:2, frameWeight:"share"},
+    cLight:30, contactK:10, contactCap:2, bM:0.25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1/* 旧値 1.2 は各 body の rMul へ焼込(第36便 C1)*/, softening:2, timeScale:2, frameWeight:"share"},
   bodies:[ // v1.13(付録M): 第6次提案 P1-3 を内蔵化(12000步スモーク検証済み)
     {type:"single", rMul:1.2, m:1100, x:0,y:-65, vx:0,vy:0, spin:0, pinned:true},
     {type:"single", rMul:1.2, m:1100, x:0,y:65,  vx:0,vy:0, spin:0, pinned:true}

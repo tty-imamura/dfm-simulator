@@ -1094,25 +1094,25 @@
   "grcalGps": {
    "purpose": "GPS の時計差を重力項と速度項に分ける",
    "objective": "met",
-   "state": "式の値 正味 38.50 μs/日が窓 ±1% 内",
+   "state": "式の値 正味 38.61 μs/日(地上の自転を含む)が窓 ±1% 内",
    "evidence": [
     "behavior.grcal3"
    ],
    "en": {
     "purpose": "Split the GPS clock offset into a gravity term and a speed term",
-    "state": "the formula-level net 38.50 μs/day lies in the ±1% window"
+    "state": "the formula-level net 38.61 μs/day (including the ground rotation) lies in the ±1% window"
    }
   },
   "grcalLight": {
    "purpose": "太陽縁の光の偏向を同じ場から出す",
    "objective": "met",
-   "state": "式の値 1.7509″ が窓 ±1% 内",
+   "state": "式の値 1.7510″ が窓 ±1% 内",
    "evidence": [
     "behavior.grcal3"
    ],
    "en": {
     "purpose": "Get light bending at the solar limb from the same field",
-    "state": "the formula-level 1.7509″ lies in the ±1% window"
+    "state": "the formula-level 1.7510″ lies in the ±1% window"
    }
   },
   "grcalShapiro": {

@@ -2226,6 +2226,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.heatBudget368b behavior.solar16Tabl
 #   link alternate が docs/DFM_SUMMARY.md を指す・前の名 0 か所・変異 / docs.diskdrag368c —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の ⑪・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.aiEntry368c docs.diskdrag368c"
 # ==== 第368便c の塊(ここまで)====
+# ==== 第369便p の塊(ここから)====
+# 第369便p(統括の検証項目 R570): 枝 p の新設 2 本(behavior.paper1decl369p —— 零試験 8・器を走らせ直して正本と照合・6 本の宣言と走る法則・照合の表を QA の中で別に数える /
+#   docs.paper1decl369p —— 今の原稿の照合の表と要旨の字・変異・段の行・.gitignore・この塊・書かない語)と、凍結の形へ替えた behavior.paper1prep352t・原稿を読む所を移した docs.p1figs356a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.paper1decl369p docs.paper1decl369p"
+# ==== 第369便p の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
