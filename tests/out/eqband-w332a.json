@@ -3,7 +3,7 @@
  "libVersion": "w332a-eqband-lib-1",
  "generator": "tests/exp-w332a-eqband.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の補足(2026-11-10)「R_d = κ_D·m は観測半径とは別の値」「座標変換版の回転引きずりは並進引きずりに統合する」「K1 の回転引きずりは、自転時に赤道面からの距離が κ_D·m 以下の範囲で強く働く力と仮定する」「土星環の幅・太陽系の公転面の揃い・太陽–木星で顕著、と繋がる」(作業仮説 —— 診断で検査・未接続)・原仮定者の補足その3(2026-11-10)「R_d = κ₀m を採用・κ₀ の計算式と太陽と各惑星の κ₀m を提示」「回転引きずりは源の天体の自転の手前側と奥側の差分 —— 赤道面が最も強く、赤道面からの距離が引きずり半径を超えるとほぼ消える」「公転面の揃いは長い年月の結果 —— わずかでもプラスの影響があれば有効・原始太陽系が円盤状であることも考慮」「斜めに横切る軌道は公転面からの位置で影響が変わる・斜めの自転は水平と若干違う」・統括の検証項目 R315(R_d の規則の値 Y_k m〔統括の読みの κ₀m〕と原文の字どおりの κ_D m の 2 列)",
  "decl": {
@@ -12362,22 +12362,22 @@
    "wallSec": 0.004
   },
   "rings": {
-   "wallSec": 0.03
+   "wallSec": 0.024
   },
   "reach": {
-   "wallSec": 0.031
+   "wallSec": 0.025
   },
   "align": {
-   "wallSec": 0.059
+   "wallSec": 0.049
   },
   "metrics": {
-   "wallSec": 0.059
+   "wallSec": 0.05
   },
   "sphere": {
-   "wallSec": 0.114
+   "wallSec": 0.092
   },
   "supp3": {
-   "wallSec": 0.12
+   "wallSec": 0.099
   }
  },
  "gates": {
@@ -12392,19 +12392,19 @@
   "sphereVsBand": true
  },
  "ok": true,
- "elapsedS": 1.647,
+ "elapsedS": 1.735,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第332便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:13:18.671Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T14:17:22.629Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -12516,11 +12516,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1357,
-   "segments": 1188,
-   "closureShare": 0.2844
+   "names": 1358,
+   "segments": 1189,
+   "closureShare": 0.2848
   },
-  "scopeSha256": "6f35b934bb30a2802d993ceb82385804e45c4231ac96cea023e71d46ac3b0593",
+  "scopeSha256": "eca4a2e62abb3940549f2117d37100476ebb2b87f5bef3b6abe93666566e8840",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
