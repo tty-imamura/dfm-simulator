@@ -3927,7 +3927,7 @@ export const REGEN_STEPS = [
   S('dopplershift-370d', 'node tests/exp-w370d-dopplershift.mjs', ['tests/out/dopplershift-w370d.json'], 1, { secSource: 'w370d-branch', node: true,
     after: [],
     quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 6 例の山を運ぶ数えと実の数の 6 行を全部数えても 0.1 s の桁で、簡易一致の窓を持たない',
-    volatilePaths: { 'tests/out/dopplershift-w370d.json': META_RUN.concat(['/elapsedS']) },
+    volatilePaths: { 'tests/out/dopplershift-w370d.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイル 0(/meta/inputs は空 —— META_RUN の inputs の Pointer は当たらない)
     note: '第370便d: 門 7(運んだ比が宣言の値と 1e-9・場が同じ 2 例で読み 3 つが同じ・止まった 2 つの時計で運んだ比 = N1/N2・零試験・実の数 2 列 × 3 行が宣言の値と 1e-12・印字 7 桁・1 日のマイクロ秒)/読みの差は記録' }),
   // ==== 第370便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
