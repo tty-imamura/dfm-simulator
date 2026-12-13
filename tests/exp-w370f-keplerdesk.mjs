@@ -37,7 +37,7 @@ export const INPUT = Object.freeze({
   eGrid: Object.freeze({ from: 0, step: 7, below: 100, den: 100 }), eTable: Object.freeze([0, 0.01, 0.20563593, 0.5]),
   sets: Object.freeze([['mars'], ['mars', 'venus'], ['mars', 'venus', 'mercury']]), singles: Object.freeze(['venus', 'mercury']),
 });
-/** 宣言(走らせる前に置いた幅 —— 机の印字の最後の桁の半分。v = 机の印字の値・h = 幅) */
+/** 宣言(走らせる前に置いた幅 —— 前に数えた数の印字の最後の桁の半分。[0] = その印字の値・[1] = 幅) */
 export const DECL = Object.freeze({
   dkExact: '15 点の全部で、Δk = −11 ちょうど(整数の分数で等しい)',
   mercury: Object.freeze({ kNow: [-13.73508, 5e-6], kPN: [-2.73508, 5e-6], dk: [-11.00000, 5e-6], local: [-4.1766, 5e-5], transl: [-9.5585, 5e-5] }),
@@ -49,7 +49,7 @@ export const DECL = Object.freeze({
     Object.freeze({ rmsKm: [2.024852, 5e-7], dmu: [1.02047e-07, 5e-13], rawKm: [7.4728, 5e-5] }),
   ]),
   singles: Object.freeze({ venus: [0.5926, 5e-5], mercury: [2.0177, 5e-5] }),
-  why: '幅は、前に数えた机の印字の最後の桁の半分(印字の桁で合う事を見る)。〈立つ/立たない〉は門にしない',
+  why: '幅は、前に数えた数の印字の最後の桁の半分(印字の桁で合う事を見る)。〈立つ/立たない〉は門にしない',
 });
 /** 公開の文書の在位の字(〔第368便c〕の〈周期と長半径の関係〉の段)—— 字と、印字の桁(小数の桁) */
 export const PRINTED = Object.freeze([
