@@ -3920,6 +3920,17 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
     note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
+  // ==== 第370便b の塊(ここから)====
+  // ---- 第370便b(原仮定者の文(2026-12-07)「軸引きずりの捻れ: …」・統括の検証項目 R576): **〈捻れ〉の試しの形の机の器**(段 twistdesk-370b —— 正本 tests/out/twistdesk-w370b.json)。
+  //   公開の lib 11 本(第347便e・h・第348便h・c・第350便b・第351便c・第352便k・第353便p・zf・zk・第337便c)を相対の import で呼ぶ。入力のファイルは無い・順序 after に lockdef-353zk・cancelstd-353p
+  //   (同じ lib を import する段 —— lockdef-353zk の after は threecols-353zf ほか)。**診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。
+  //   正本は第338便c の settleRun で書く。仮の値の lib が閉包に入る(正本の最上位に provisional: true)。所要は第370便b の枝の実測 1 s
+  S('twistdesk-370b', 'node tests/exp-w370b-twistdesk.mjs', ['tests/out/twistdesk-w370b.json'], 2, { secSource: 'w370b-branch', node: true,
+    after: ['lockdef-353zk', 'cancelstd-353p'],
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力のファイルが無い)—— 全部を走らせても数 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/twistdesk-w370b.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第370便b: 零の場面 4/手順と lib の数の相対の差 4/6 つの形 × 読み 2 の 4 つの比べの欄数(各 20 欄)/地球 ÷ 金星の比/並べる列/火星の仮の衛星の格子 56 点 × 2/観測の熱流との桁の差(並べるだけ)' }),
+  // ==== 第370便b の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
