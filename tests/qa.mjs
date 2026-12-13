@@ -143245,7 +143245,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         // ① 版・宣言・入力の道
         const INS = ['tests/data-w318c-solar16-input.json', 'tests/out/heatbudget-w368b.json'];
         if (!(X.HARNESS_VERSION === J.version && /^w370c-gyrodir-\d+$/.test(X.HARNESS_VERSION) && js(X.DECL) === js(J.decl) && js(J.inputs) === js(INS) && X.IN_BODIES === INS[0] && X.IN_AXES === INS[1]
-          && J.meta && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION && js(J.meta.inputs) === js(INS)
+          && J.meta && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION && Array.isArray(J.meta.inputs) && js(J.meta.inputs.map((q) => q.file)) === js(INS)
           && X.DECL.tolPath === 1e-14 && X.DECL.tolTop === 1e-15 && X.DECL.tolZero === 1e-15 && X.DECL.tolNeg === 1e-14 && js(X.DECL.topTilts) === js([10, 30, 60])
           && X.DECL.angOmL === '61.69' && X.DECL.dotOmL === '+0.4742' && Object.keys(X.DECL.ang9).length === 9 && js(X.NINE) === js(Object.keys(X.DECL.ang9)) && X.ORDER.length === 16)) bad.push('① 版・宣言・入力の道');
         cases.push(`① 器 ${X.HARNESS_VERSION}・宣言(幅 1e-14・1e-15・1e-15・1e-14・こま 10°・30°・60°・9 行の角の印字)・入力 2 本`);
@@ -143363,8 +143363,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       cases.push('③ 段の行・.gitignore・post-merge');
       // 変異 4
       const o0 = X.ORIG_1213[0], cut = o0.slice(0, 10) + o0.slice(11);
-      const MUT = [['原文の 1 字', PH.replace('「' + o0 + '」', '「' + cut + '」'), AS], ['書かない語', PH.replace('**⑧ 言わないこと。**', '**⑧ 言わないこと。** 向きを確認した。'), AS],
-        ['開いている問いを外す', PH.replace('**⑥ 開いている問い(どの読みも選ばない)。**', '**⑥ 残る所。**'), AS], ['表の 1 字', PH.replace('| 金星 | − | 118.74° |', '| 金星 | − | 118.75° |'), AS]];
+      const iS = PH.indexOf('\n〔第370便c — '), iE = iS >= 0 ? iS + 1 + D.sec.length : -1;   // 変異は、この節の中だけに当てる(ほかの節に同じ字が在っても当たらない)
+      const inSec = (a, b) => (iS >= 0 ? PH.slice(0, iS) + PH.slice(iS, iE).replace(a, b) + PH.slice(iE) : PH);
+      const MUT = [['原文の 1 字', inSec('「' + o0 + '」', '「' + cut + '」'), AS], ['書かない語', inSec('**⑧ 言わないこと。**', '**⑧ 言わないこと。** 向きを確認した。'), AS],
+        ['開いている問いを外す', inSec('**⑥ 開いている問い(どの読みも選ばない)。**', '**⑥ 残る所。**'), AS], ['表の 1 字', inSec('| 金星 | − | 118.74° |', '| 金星 | − | 118.75° |'), AS]];
       const sc = [];
       for (const [nm, P2, A2] of MUT) { if (P2 === PH && A2 === AS) { bad.push('④ 変異「' + nm + '」が当たらない'); continue; } if (docBad(P2, A2).b.length === 0) bad.push('④ 変異「' + nm + '」で落ちない'); else sc.push(nm); }
       cases.push(`④ 書かない語 ${NOT.length}・private の名の型 ${PRIV.length}・禁句 ${NG.length}・変異 ${sc.length}/${MUT.length}(${sc.join('・')})`);
