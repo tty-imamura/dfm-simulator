@@ -143216,6 +143216,95 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第369便(統括)の塊(ここまで)====
+// ==== 第370便a の塊(ここから —— behavior.carryforms370a の 1 ブロック。root は SKIP)====
+// ---- 第370便a(原仮定者の文(2026-11-12)「自分自身は分母に入る。分子にも入れた場合と、vとして別途加算した場合が、同じになる想定。vを分けた方がシンプル」・
+// ----   (2026-12-04)「宇宙に天体が２つしかなかったら、相手が自転しているのか、自分が公転しているのか、区別が付かない」・統括の検証項目 R575 —— 診断だけ・html は変えない):
+// ----   **論文 2 の 2 つの検査の器**(新設 —— 器 tests/exp-w370a-carryforms.mjs〔html を読まない・公開の lib tests/lib-w335b-carryledger.mjs の carriedVelocity を呼ぶ〕・
+// ----   正本 tests/out/carryforms-w370a.json・段 carryforms-370a・入力のファイルは無い)。世代切替 = beta 対象 ∧ 器が在る。
+// ----   behavior.carryforms370a: ① 版・宣言・来歴(閉包・入力 0・構造の変わる葉 0)② 器を走らせ直して、settle の木を第338便c の recheckRun で正本と照合・
+// ----     全桁の記録(record)は同じ版の Node ならビットで同じ/違う版なら尺度の内 ③ 門(10)を作り直して全部真・正本と同じ・まとめ(最大の差は全桁)
+// ----     ④ QA の中で別に書いた式: 天体が 2 つの (C) の列 = 1/(1 + 1.5 x)・組の数 12 000・(C)・(D) の否定の対照 ≥ 0.5・別の配置 1 つで 2 つの書き方の差 ≤ 1e-12 と、
+// ----     自分を分母から外した形の差 > 0.5(恒等が〈何でも通る〉でない事)⑤ 段の表の行・.gitignore の例外・lib-w361f の LIST・post-merge の塊
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w370a-carryforms.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn))) {
+    console.log('SKIP behavior.carryforms370a(第370便a の論文 2 の 2 つの検査の器の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  const js = (o) => JSON.stringify(o);
+  const bad = [], cases = [];
+  let X = null, RC = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); RC = await import('file://' + path.join(ROOT, 'tests', 'lib-w338c-recheck.mjs')); J = JSON.parse(rd('tests/out/carryforms-w370a.json')); }
+  catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  if (err0) bad.push('読めない: ' + err0);
+  else try {
+    // ① 版・宣言・来歴
+    if (!(J.version === X.HARNESS_VERSION && /^w370a-carryforms-\d+$/.test(J.version) && js(J.decl) === js(X.DECL) && js(J.notClaim) === js(X.NOT_CLAIM) && J.generator === X.TARGET
+      && J.meta && J.meta.stage === 'carryforms-370a' && J.meta.wave === '第370便a' && J.meta.harnessVersion === X.HARNESS_VERSION && js(J.meta.inputs || []) === js([]) && J.meta.recheck))
+      bad.push('① 正本の版・宣言・来歴');
+    const codeFiles = (J.meta.code || []).map((q) => q.file).sort();
+    if (!(js(codeFiles) === js(X.codeClosure()) && codeFiles.indexOf('tests/lib-w335b-carryledger.mjs') >= 0)) bad.push('① 来歴の閉包が器の codeClosure と違う');
+    if (J.meta.recheck.unstable !== 0) bad.push('① 尺度の走り直しで構造の変わる葉が在る(' + J.meta.recheck.unstable + ')');
+    cases.push(`① 版 ${J.version}・宣言・来歴(閉包 ${codeFiles.length} 本・入力 0・0 と書いた葉 ${J.meta.recheck.zeroed}・構造の変わる葉 ${J.meta.recheck.unstable})`);
+    // ② 走らせ直し(settle の木は recheckRun・全桁の記録は同じ版の Node ならビットで同じ)
+    const Rr = RC.recheckRun(X.runAll, J, ['pairs', 'toy', 'twoBody']);
+    const nd = Object.values(Rr.diffs).reduce((s, d) => s + d.n, 0);
+    if (nd > 0) bad.push('② 器を走らせ直した settle の木が正本と違う ' + nd + ' ' + js(Object.values(Rr.diffs).map((d) => d.hits.slice(0, 1))));
+    const raw = X.runAll(), rec = X.recordOf(raw);
+    let recMode = '';
+    if (J.record.node === process.version) {
+      const leaves = []; const walk = (a, b, p) => { if (typeof a === 'number' || typeof b === 'number') { if (!Object.is(a, b)) leaves.push(p); return; } if (a && b && typeof a === 'object') for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) walk(a[k], b[k], p + '/' + k); else if (a !== b) leaves.push(p); };
+      for (const k of ['maxAB', 'lib', 'twoBodyB', 'twoBodyDef', 'twoBodyExtMax']) walk(rec[k], J.record[k], k);
+      if (leaves.length) bad.push('② 全桁の記録がビットで違う(同じ版の Node ' + process.version + '): ' + leaves.slice(0, 4).join(','));
+      recMode = `同じ版の Node(${process.version})でビットで同じ`;
+    } else {
+      const sg = RC.sigmaOf(() => X.recordOf(X.runAll())).sigma;
+      let n = 0; for (const k of ['maxAB', 'lib', 'twoBodyB', 'twoBodyDef', 'twoBodyExtMax']) n += RC.recheckTree(rec[k], sg[k], J.record[k]).n;
+      if (n > 0) bad.push('② 全桁の記録が尺度の外(違う版の Node ' + process.version + ' —— 正本は ' + J.record.node + '): ' + n);
+      recMode = `違う版の Node(${process.version} —— 正本は ${J.record.node})で尺度の内`;
+    }
+    cases.push(`② 走らせ直し: settle の木(葉 ${Rr.nLeaves}・0 の葉 ${Rr.nZero})を recheckRun で正本と同じ・全桁の記録は ${recMode}`);
+    // ③ 門とまとめ
+    const F = X.finish(J, raw);
+    if (!(js(F.gates) === js(J.gates) && Object.keys(J.gates).length === 10 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('③ 門(10 全部真・作り直しと同じ)');
+    if (J.record.node === process.version && js(F.summary) !== js(J.summary)) bad.push('③ まとめが作り直しと違う');
+    if (!(J.summary.maxAB === Math.max(...Object.values(J.record.maxAB)) && J.summary.maxAB <= 1e-12 && J.summary.twoBodyMaxB === Math.max(...J.record.twoBodyB) && J.summary.twoBodyCases === 4 && J.summary.nPairs === 12000))
+      bad.push('③ まとめの最大の差が全桁の記録の最大と違う');
+    cases.push(`③ 門 ${Object.values(J.gates).filter(Boolean).length}/10・2 つの書き方の差の最大 ${J.summary.maxAB}(${J.summary.maxAB_group}・12 000 組)・天体が 2 つの (B) の最大 ${J.summary.twoBodyMaxB}(4 配置)・足した場合 36 の最大 回る枠 ${J.summary.twoBodyExtMax.rot}・並進の枠 ${J.summary.twoBodyExtMax.trans}`);
+    // ④ QA の中で別に書いた式
+    { const okC = J.twoBody.rows.every((r) => Math.abs(r.contrast_C - 1 / (1 + 1.5 * r.r_over_R)) <= 1e-12 / (1 + 1.5 * r.r_over_R) && r.def_self0 === 0);
+      const G = J.pairs.groups, okN = Object.values(G).reduce((s, g) => s + g.n, 0) === 12000 && Object.keys(G).length === 6;
+      const okNeg = Object.values(G).every((g) => g.maxC_vs_B >= 0.5 && g.maxD_vs_B >= 0.5) && J.toy.diff > 0.5;
+      // 別の配置 1 つ(QA の中で別に書く —— 自分の重み 0.37・背景の重み 2.5・源 2 つ)
+      const vi = [0.3, -1.2, 0.8], Ws = 0.37, W0 = 2.5, vbg = [-0.4, 0.1, 0.9], S = [{ W: 4.2, C: [1.1, 0.2, -0.7] }, { W: 0.05, C: [-2.0, 1.5, 0.3] }];
+      const W = Ws + W0 + S[0].W + S[1].W;
+      const A = [0, 1, 2].map((i) => (Ws * vi[i] + W0 * vbg[i] + S[0].W * S[0].C[i] + S[1].W * S[1].C[i]) / W);
+      const B = [0, 1, 2].map((i) => vi[i] + (W0 * (vbg[i] - vi[i]) + S[0].W * (S[0].C[i] - vi[i]) + S[1].W * (S[1].C[i] - vi[i])) / W);
+      const Dn = [0, 1, 2].map((i) => vi[i] + (W0 * (vbg[i] - vi[i]) + S[0].W * (S[0].C[i] - vi[i]) + S[1].W * (S[1].C[i] - vi[i])) / (W - Ws));
+      const sc = Math.max(...[vbg, S[0].C, S[1].C].map((c) => Math.hypot(c[0] - vi[0], c[1] - vi[1], c[2] - vi[2])));
+      const dAB = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) / sc, dD = Math.hypot(Dn[0] - B[0], Dn[1] - B[1], Dn[2] - B[2]) / sc;
+      const f = X.forms({ vi, Ws, W0, vbg, src: S });
+      const dF = Math.hypot(f.A[0] - A[0], f.A[1] - A[1], f.A[2] - A[2]) / sc + Math.hypot(f.B[0] - B[0], f.B[1] - B[1], f.B[2] - B[2]) / sc;
+      if (!(okC && okN && okNeg && dAB <= 1e-12 && dD > 0.01 && dF <= 1e-12)) bad.push(`④ 別に書いた式(閉じた形 ${okC}・組の数 ${okN}・否定の対照 ${okNeg}・別の配置の差 ${dAB}・分母から自分を外した差 ${dD}・器の forms との差 ${dF})`);
+      cases.push(`④ 別に書いた式: (C) の列 = 1/(1 + 1.5 x)・組 12 000・否定の対照 (C)・(D) ≥ 0.5・玩具 ${J.toy.diff}・別の配置で差 ${dAB.toExponential(2)}(自分を分母から外すと ${dD.toFixed(4)})`); }
+    // ⑤ 段の表・.gitignore・LIST・post-merge
+    const RT = await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-regentable.mjs'));
+    const row = RT.REGEN_STEPS.find((r) => r && r.key === 'carryforms-370a');
+    const rtx = rd('tests/lib-w281a-regentable.mjs'), gi = rd('.gitignore'), lst = rd('tests/lib-w361f-unstablefix.mjs'), pm = rd('tools/post-merge-qa.sh');
+    if (!(rtx.indexOf("S('carryforms-370a', 'node tests/exp-w370a-carryforms.mjs', ['tests/out/carryforms-w370a.json']") >= 0 && rtx.indexOf('// ==== 第370便a の塊(ここから)====') >= 0 && row && row.cmd === 'node tests/exp-w370a-carryforms.mjs' && row.role !== 'history')) bad.push('⑤ 段の表の行');
+    if (gi.indexOf('!tests/out/carryforms-w370a.json') < 0) bad.push('⑤ .gitignore の例外');
+    if (lst.indexOf("'exp-w370a-carryforms.mjs': 'two'") < 0) bad.push('⑤ lib-w361f の LIST');
+    if (!(pm.indexOf('# ==== 第370便a の塊(ここから') >= 0 && pm.indexOf('behavior.carryforms370a') >= 0)) bad.push('⑤ post-merge の塊');
+    cases.push('⑤ 段 carryforms-370a・.gitignore の例外・LIST(二行の型)・post-merge の塊');
+  } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.carryforms370a', bad.length === 0,
+    `**論文 2 の 2 つの検査**(2 つの書き方の差・天体が 2 つ —— 定義の恒等式の丸めの桁の記録・慣性の導出ではない): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第370便a の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):

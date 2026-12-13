@@ -1,0 +1,789 @@
+{
+ "version": "w370a-carryforms-1",
+ "generator": "tests/exp-w370a-carryforms.mjs",
+ "decl": {
+  "seed": 12345,
+  "lcg": "seed ← (seed × 1103515245 + 12345) mod 2^31・一様 = seed ÷ 2^31",
+  "perGroup": 2000,
+  "groups": [
+   "N1_bg0",
+   "N1_bg1",
+   "N2_bg0",
+   "N2_bg1",
+   "N3_bg0",
+   "N3_bg1"
+  ],
+  "nPairs": 12000,
+  "widthAB": 1e-12,
+  "contrastMin": 0.5,
+  "toyMin": 0.5,
+  "twoBodyWidth": 1e-12,
+  "twoBodyCRel": 1e-12,
+  "libWidth": 1e-12,
+  "twoBody": {
+   "x": [
+    1,
+    10,
+    100,
+    1000
+   ],
+   "Om": 0.3,
+   "selfW": 1.5,
+   "srcW": "1/x"
+  },
+  "twoBodyExt": {
+   "Om": [
+    0.03,
+    0.3,
+    3
+   ],
+   "selfW": [
+    0.5,
+    1.5,
+    5
+   ],
+   "x": [
+    1,
+    10,
+    100,
+    1000
+   ],
+   "V": [
+    0.7,
+    -0.4,
+    0.2
+   ]
+  },
+  "toy": {
+   "steps": 1000,
+   "h": 0.01,
+   "pSrc": [
+    5,
+    0,
+    0
+   ],
+   "vSrc": [
+    0,
+    1,
+    0
+   ],
+   "selfW": 1,
+   "srcW0": 50
+  }
+ },
+ "notClaim": [
+  "2 つの書き方の一致は定義の恒等式 —— 慣性の導出ではない。丸めの桁の大小で式の採否を言わない",
+  "天体が 2 つの回る枠の一致は、この定義の座標の速さの置き方の下の数え —— 観測との照合ではない",
+  "公開の lib(carriedVelocity)・内蔵の本・エンジン・受理器は変えない"
+ ],
+ "pairs": {
+  "groups": {
+   "N1_bg0": {
+    "n": 2000,
+    "maxAB": 0,
+    "maxC_vs_B": 6.422309799724232,
+    "maxD_vs_B": 0.9999982236215154,
+    "maxE_vs_B": null,
+    "lib": {
+     "U_vs_B": 0,
+     "direct_vs_A": 0,
+     "U_vs_direct": 0
+    }
+   },
+   "N1_bg1": {
+    "n": 2000,
+    "maxAB": 3.9764146484441224e-16,
+    "maxC_vs_B": 2.4411700763511934,
+    "maxD_vs_B": 0.998929119088518,
+    "maxE_vs_B": 0.9999934825462369,
+    "lib": {
+     "U_vs_B": 0,
+     "direct_vs_A": 3.8727575678550563e-16,
+     "U_vs_direct": 4.0746125127647466e-16
+    }
+   },
+   "N2_bg0": {
+    "n": 2000,
+    "maxAB": 0,
+    "maxC_vs_B": 1.695988004134127,
+    "maxD_vs_B": 0.9975185089628781,
+    "maxE_vs_B": null,
+    "lib": {
+     "U_vs_B": 4.546510145050331e-16,
+     "direct_vs_A": 4.329431061197758e-16,
+     "U_vs_direct": 3.1240744900338656e-16
+    }
+   },
+   "N2_bg1": {
+    "n": 2000,
+    "maxAB": 0,
+    "maxC_vs_B": 1.124462028105187,
+    "maxD_vs_B": 0.9944393309907992,
+    "maxE_vs_B": 0.9997382034550001,
+    "lib": {
+     "U_vs_B": 4.166973095082428e-16,
+     "direct_vs_A": 4.1633348570758784e-16,
+     "U_vs_direct": 3.1845394441357235e-16
+    }
+   },
+   "N3_bg0": {
+    "n": 2000,
+    "maxAB": 4.117482738498974e-16,
+    "maxC_vs_B": 1.3343065333859507,
+    "maxD_vs_B": 0.9938170294318854,
+    "maxE_vs_B": null,
+    "lib": {
+     "U_vs_B": 0,
+     "direct_vs_A": 0,
+     "U_vs_direct": 3.0385298231263854e-16
+    }
+   },
+   "N3_bg1": {
+    "n": 2000,
+    "maxAB": 4.032623272133863e-16,
+    "maxC_vs_B": 1.0270516611377,
+    "maxD_vs_B": 0.9744464339884283,
+    "maxE_vs_B": 0.9985153253292788,
+    "lib": {
+     "U_vs_B": 3.9356338710530435e-16,
+     "direct_vs_A": 4.876710376793324e-16,
+     "U_vs_direct": 3.581436970058765e-16
+    }
+   }
+  },
+  "n": 12000
+ },
+ "toy": {
+  "split": [
+   0,
+   9.086361874664938,
+   0
+  ],
+  "overwrite": [
+   0,
+   9.998999999998302,
+   0
+  ],
+  "diff": 0.9126381253333644
+ },
+ "twoBody": {
+  "rows": [
+   {
+    "r_over_R": 1,
+    "def_self0": 0,
+    "B_self": 0,
+    "contrast_C": 0.4,
+    "contrast_C_closed": 0.4,
+    "bg_den_only": 4.625929269271486e-17,
+    "bg_num_and_den": 4.625929269271486e-17,
+    "kernel_q2": 0.3,
+    "kernel_isq": 0.32
+   },
+   {
+    "r_over_R": 10,
+    "def_self0": 0,
+    "B_self": 0,
+    "contrast_C": 0.0625,
+    "contrast_C_closed": 0.0625,
+    "bg_den_only": 9.25185853854297e-18,
+    "bg_num_and_den": 9.25185853854297e-18,
+    "kernel_q2": 0.06198347107438016,
+    "kernel_isq": 0.06237500000000001
+   },
+   {
+    "r_over_R": 100,
+    "def_self0": 0,
+    "B_self": 4.9034850254277746e-17,
+    "contrast_C": 0.006622516556291391,
+    "contrast_C_closed": 0.006622516556291391,
+    "bg_den_only": 5.504855830433068e-17,
+    "bg_num_and_den": 5.551115123125783e-17,
+    "kernel_q2": 0.006621867353609713,
+    "kernel_isq": 0.006622384105960314
+   },
+   {
+    "r_over_R": 1000,
+    "def_self0": 0,
+    "B_self": 6.504056552595709e-17,
+    "contrast_C": 0.0006662225183211193,
+    "contrast_C_closed": 0.0006662225183211193,
+    "bg_den_only": 5.569618840202869e-17,
+    "bg_num_and_den": 5.569618840202869e-17,
+    "kernel_q2": 0.000666221853428985,
+    "kernel_isq": 0.0006662223850765506
+   }
+  ],
+  "ext": [
+   {
+    "Om": 0.03,
+    "selfW": 0.5,
+    "r_over_R": 1,
+    "rot": 0,
+    "trans": 2.5060339862805457e-17
+   },
+   {
+    "Om": 0.03,
+    "selfW": 0.5,
+    "r_over_R": 10,
+    "rot": 4.625929269271486e-17,
+    "trans": 1.6706893241870304e-17
+   },
+   {
+    "Om": 0.03,
+    "selfW": 0.5,
+    "r_over_R": 100,
+    "rot": 6.938893903907228e-17,
+    "trans": 4.625929269271485e-18
+   },
+   {
+    "Om": 0.03,
+    "selfW": 0.5,
+    "r_over_R": 1000,
+    "rot": 2.104797817518526e-17,
+    "trans": 6.938893903907229e-19
+   },
+   {
+    "Om": 0.03,
+    "selfW": 1.5,
+    "r_over_R": 1,
+    "rot": 0,
+    "trans": 1.2530169931402729e-17
+   },
+   {
+    "Om": 0.03,
+    "selfW": 1.5,
+    "r_over_R": 10,
+    "rot": 3.469446951953614e-17,
+    "trans": 1.2530169931402729e-17
+   },
+   {
+    "Om": 0.03,
+    "selfW": 1.5,
+    "r_over_R": 100,
+    "rot": 4.0476881106125497e-17,
+    "trans": 3.469446951953614e-18
+   },
+   {
+    "Om": 0.03,
+    "selfW": 1.5,
+    "r_over_R": 1000,
+    "rot": 5.342948306008566e-17,
+    "trans": 2.312964634635743e-19
+   },
+   {
+    "Om": 0.03,
+    "selfW": 5,
+    "r_over_R": 1,
+    "rot": 5.782411586589357e-17,
+    "trans": 6.265084965701364e-18
+   },
+   {
+    "Om": 0.03,
+    "selfW": 5,
+    "r_over_R": 10,
+    "rot": 7.228014483236697e-17,
+    "trans": 2.6104520690422353e-17
+   },
+   {
+    "Om": 0.03,
+    "selfW": 5,
+    "r_over_R": 100,
+    "rot": 2.1394922870380622e-17,
+    "trans": 2.8912057932946786e-18
+   },
+   {
+    "Om": 0.03,
+    "selfW": 5,
+    "r_over_R": 1000,
+    "rot": 4.374394365254848e-17,
+    "trans": 6.649773324577761e-19
+   },
+   {
+    "Om": 0.3,
+    "selfW": 0.5,
+    "r_over_R": 1,
+    "rot": 0,
+    "trans": 3.341378648374061e-17
+   },
+   {
+    "Om": 0.3,
+    "selfW": 0.5,
+    "r_over_R": 10,
+    "rot": 0,
+    "trans": 0
+   },
+   {
+    "Om": 0.3,
+    "selfW": 0.5,
+    "r_over_R": 100,
+    "rot": 4.810966440042345e-17,
+    "trans": 0
+   },
+   {
+    "Om": 0.3,
+    "selfW": 0.5,
+    "r_over_R": 1000,
+    "rot": 2.6275278249462038e-17,
+    "trans": 0
+   },
+   {
+    "Om": 0.3,
+    "selfW": 1.5,
+    "r_over_R": 1,
+    "rot": 0,
+    "trans": 0
+   },
+   {
+    "Om": 0.3,
+    "selfW": 1.5,
+    "r_over_R": 10,
+    "rot": 0,
+    "trans": 0
+   },
+   {
+    "Om": 0.3,
+    "selfW": 1.5,
+    "r_over_R": 100,
+    "rot": 4.9034850254277746e-17,
+    "trans": 9.251858538542971e-19
+   },
+   {
+    "Om": 0.3,
+    "selfW": 1.5,
+    "r_over_R": 1000,
+    "rot": 6.504056552595709e-17,
+    "trans": 9.251858538542972e-20
+   },
+   {
+    "Om": 0.3,
+    "selfW": 5,
+    "r_over_R": 1,
+    "rot": 2.312964634635743e-17,
+    "trans": 8.353446620935152e-18
+   },
+   {
+    "Om": 0.3,
+    "selfW": 5,
+    "r_over_R": 10,
+    "rot": 7.401486830834377e-17,
+    "trans": 0
+   },
+   {
+    "Om": 0.3,
+    "selfW": 5,
+    "r_over_R": 100,
+    "rot": 2.151057110211241e-17,
+    "trans": 6.938893903907229e-19
+   },
+   {
+    "Om": 0.3,
+    "selfW": 5,
+    "r_over_R": 1000,
+    "rot": 4.3761290887308253e-17,
+    "trans": 9.251858538542972e-20
+   },
+   {
+    "Om": 3,
+    "selfW": 0.5,
+    "r_over_R": 1,
+    "rot": 0,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 0.5,
+    "r_over_R": 10,
+    "rot": 2.960594732333751e-17,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 0.5,
+    "r_over_R": 100,
+    "rot": 2.0724163126336256e-17,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 0.5,
+    "r_over_R": 1000,
+    "rot": 1.1546319456101627e-17,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 1.5,
+    "r_over_R": 1,
+    "rot": 0,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 1.5,
+    "r_over_R": 10,
+    "rot": 0,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 1.5,
+    "r_over_R": 100,
+    "rot": 1.4802973661668755e-18,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 1.5,
+    "r_over_R": 1000,
+    "rot": 4.8627768478581857e-17,
+    "trans": 7.401486830834377e-20
+   },
+   {
+    "Om": 3,
+    "selfW": 5,
+    "r_over_R": 1,
+    "rot": 0,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 5,
+    "r_over_R": 10,
+    "rot": 4.4408920985006264e-17,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 5,
+    "r_over_R": 100,
+    "rot": 2.590520390792032e-17,
+    "trans": 0
+   },
+   {
+    "Om": 3,
+    "selfW": 5,
+    "r_over_R": 1000,
+    "rot": 6.994405055138486e-17,
+    "trans": 0
+   }
+  ],
+  "extMax": {
+   "rot": 7.401486830834377e-17,
+   "trans": 3.341378648374061e-17
+  },
+  "extN": 36
+ },
+ "record": {
+  "node": "v22.23.5",
+  "why": "settle の前の生の値(JSON の数の全桁)。同じ版の Node の走らせ直しではビットで同じ・違う版の Node では Math.pow の末尾の bit で丸めの桁が動き得る(照合は尺度の内)",
+  "maxAB": {
+   "N1_bg0": 1.0461057230624507e-15,
+   "N1_bg1": 3.9764146484441224e-16,
+   "N2_bg0": 4.344418037282322e-16,
+   "N2_bg1": 4.11309111591904e-16,
+   "N3_bg0": 4.117482738498974e-16,
+   "N3_bg1": 4.032623272133863e-16
+  },
+  "lib": {
+   "N1_bg0": {
+    "U_vs_B": 4.060292896057314e-16,
+    "direct_vs_A": 1.0461057230624507e-15,
+    "U_vs_direct": 5.13328153169841e-16
+   },
+   "N1_bg1": {
+    "U_vs_B": 4.811753632476282e-16,
+    "direct_vs_A": 3.8727575678550563e-16,
+    "U_vs_direct": 4.0746125127647466e-16
+   },
+   "N2_bg0": {
+    "U_vs_B": 4.546510145050331e-16,
+    "direct_vs_A": 4.329431061197758e-16,
+    "U_vs_direct": 3.1240744900338656e-16
+   },
+   "N2_bg1": {
+    "U_vs_B": 4.166973095082428e-16,
+    "direct_vs_A": 4.1633348570758784e-16,
+    "U_vs_direct": 3.1845394441357235e-16
+   },
+   "N3_bg0": {
+    "U_vs_B": 4.1349920022423254e-16,
+    "direct_vs_A": 3.7611756680107637e-16,
+    "U_vs_direct": 3.0385298231263854e-16
+   },
+   "N3_bg1": {
+    "U_vs_B": 3.9356338710530435e-16,
+    "direct_vs_A": 4.876710376793324e-16,
+    "U_vs_direct": 3.581436970058765e-16
+   }
+  },
+  "twoBodyB": [
+   0,
+   0,
+   4.9034850254277746e-17,
+   6.504056552595709e-17
+  ],
+  "twoBodyDef": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "twoBodyExtMax": {
+   "rot": 7.401486830834377e-17,
+   "trans": 3.341378648374061e-17
+  }
+ },
+ "gates": {
+  "count": true,
+  "identity": true,
+  "contrastC": true,
+  "contrastD": true,
+  "toy": true,
+  "twoBodyB": true,
+  "twoBodyDef": true,
+  "twoBodyC": true,
+  "twoBodyExt": true,
+  "libCols": true
+ },
+ "summary": {
+  "nPairs": 12000,
+  "maxAB": 1.0461057230624507e-15,
+  "maxAB_group": "N1_bg0",
+  "maxAB_byGroup": {
+   "N1_bg0": 1.0461057230624507e-15,
+   "N1_bg1": 3.9764146484441224e-16,
+   "N2_bg0": 4.344418037282322e-16,
+   "N2_bg1": 4.11309111591904e-16,
+   "N3_bg0": 4.117482738498974e-16,
+   "N3_bg1": 4.032623272133863e-16
+  },
+  "twoBodyMaxB": 6.504056552595709e-17,
+  "twoBodyB_byX": [
+   [
+    1,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    100,
+    4.9034850254277746e-17
+   ],
+   [
+    1000,
+    6.504056552595709e-17
+   ]
+  ],
+  "twoBodyCases": 4,
+  "twoBodyExtMax": {
+   "rot": 7.401486830834377e-17,
+   "trans": 3.341378648374061e-17
+  },
+  "twoBodyExtCases": 36,
+  "toyDiff": 0.9126381253333644,
+  "contrastMin": {
+   "C": 1.0270516611377,
+   "D": 0.9744464339884283
+  },
+  "settledZeroGroups": [
+   "N1_bg0",
+   "N2_bg0",
+   "N2_bg1"
+  ]
+ },
+ "ok": true,
+ "elapsedS": 0.163,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第370便a",
+  "target": "tests/exp-w370a-carryforms.mjs",
+  "targetSha256": "45cf116f85b88c54a6ec19195d52d09701eac5d408759ad664e890894f2bc1dd",
+  "generatedAt": "2026-12-13T14:40:07.810Z",
+  "inputs": [],
+  "code": [
+   {
+    "file": "tests/exp-w370a-carryforms.mjs",
+    "bytes": 18353,
+    "sha256": "45cf116f85b88c54a6ec19195d52d09701eac5d408759ad664e890894f2bc1dd",
+    "mtime": "2026-12-13T14:40:03.178Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-13T14:29:46.925Z"
+   },
+   {
+    "file": "tests/lib-w307a-sphereaxial.mjs",
+    "bytes": 9620,
+    "sha256": "b536fac7acc6c391b3841b0a8c8fdba86a89a56e07a5d834225bbc0e1d14e7c5",
+    "mtime": "2026-12-13T14:29:46.937Z"
+   },
+   {
+    "file": "tests/lib-w309a-invsq.mjs",
+    "bytes": 12684,
+    "sha256": "729de95a0832192ce777f8546c97b430727c4c0df9a20ace3dfc7158637f0bf9",
+    "mtime": "2026-12-13T14:29:46.937Z"
+   },
+   {
+    "file": "tests/lib-w310d-shell.mjs",
+    "bytes": 20604,
+    "sha256": "a34ab1789e9f2dff7b3257d3b7d5278ddb1b09136c51f60102a52255590cd63d",
+    "mtime": "2026-12-13T14:29:46.937Z"
+   },
+   {
+    "file": "tests/lib-w312a-decay.mjs",
+    "bytes": 26451,
+    "sha256": "2869e795265356b5f751641424ea42e900e0022a19e288c18a57236e57c00734",
+    "mtime": "2026-12-13T14:29:46.937Z"
+   },
+   {
+    "file": "tests/lib-w326d-axialheat.mjs",
+    "bytes": 32001,
+    "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
+    "mtime": "2026-12-13T14:29:46.941Z"
+   },
+   {
+    "file": "tests/lib-w330a-spinclass.mjs",
+    "bytes": 34905,
+    "sha256": "5d351af12e51232a7562d4e0b395f030fccf3eb8b65a92ccd1cd6534a28eb997",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w330b-dragweight.mjs",
+    "bytes": 43091,
+    "sha256": "16dc19e6e053fecf8c9dbb0a137009d99ee313575952dee677e5980c062338eb",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w331a-coordtwist.mjs",
+    "bytes": 33003,
+    "sha256": "8a9efb5c6455427b2e540034f16e6956898193a93b14430922b7e26d30fb7713",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w331b-centrifugal.mjs",
+    "bytes": 36773,
+    "sha256": "5048ac3dec520de47b7ca0bfc4974f12f6217dbd4ca3ee59c1319ec632a2288e",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w331c-k1scale.mjs",
+    "bytes": 37022,
+    "sha256": "d43190711c382b88956c5291431c4142dc4cc3188f067f39dcfcd626cdf03ada",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w332a-eqband.mjs",
+    "bytes": 47971,
+    "sha256": "9be3334518065ac9cffba8a37a9034ded7fee5dc0255876b9b3808ec23fc99e2",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w332b-transgeo2.mjs",
+    "bytes": 29461,
+    "sha256": "33e427ab6695f80e8bd57f888961e8fee1b44fd6324f4e36847fe8dce910b377",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w333a-rotdiff.mjs",
+    "bytes": 28077,
+    "sha256": "467f2829bf0e9d28d2c988d8b2bfa413ee9420ca9ea10f0c47e03be808ceb5ed",
+    "mtime": "2026-12-13T14:29:46.945Z"
+   },
+   {
+    "file": "tests/lib-w333b-axialfield.mjs",
+    "bytes": 34735,
+    "sha256": "8f82bbc80cd0fa03575f50514aa8c542a2ae88c3fdab44f114e025ed6e9c4321",
+    "mtime": "2026-12-13T14:29:46.949Z"
+   },
+   {
+    "file": "tests/lib-w334a-heightlaw.mjs",
+    "bytes": 40171,
+    "sha256": "cbece44a92603dd989b5fef6a0e502123274fa46fe2f876be0af96f907cedcf2",
+    "mtime": "2026-12-13T14:29:46.949Z"
+   },
+   {
+    "file": "tests/lib-w334b-ledger.mjs",
+    "bytes": 45562,
+    "sha256": "48f0a572c969b1b8e9c1ddb5bca469fb1f30f0dd4d5b031c393325439e2abe6e",
+    "mtime": "2026-12-13T14:29:46.949Z"
+   },
+   {
+    "file": "tests/lib-w335b-carryledger.mjs",
+    "bytes": 32539,
+    "sha256": "5c0a2f7263fa6e76f840aed4e3031639b10e40219fb0312773968da22d8ccf53",
+    "mtime": "2026-12-13T14:29:46.949Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-13T14:29:46.953Z"
+   }
+  ],
+  "codeSha256": "e3f8c3d1c2a8fa80b420b43f58c05f35139784fca3b18719fff9ece23d6af813",
+  "harnessVersion": "w370a-carryforms-1",
+  "stage": "carryforms-370a",
+  "engine": "Node(html を読まない —— 純関数・公開の lib tests/lib-w335b-carryledger.mjs の carriedVelocity を呼ぶ)・1 プロセス",
+  "node": "v22.23.5",
+  "notClaim": [
+   "2 つの書き方の一致は定義の恒等式 —— 慣性の導出ではない。丸めの桁の大小で式の採否を言わない",
+   "天体が 2 つの回る枠の一致は、この定義の座標の速さの置き方の下の数え —— 観測との照合ではない",
+   "公開の lib(carriedVelocity)・内蔵の本・エンジン・受理器は変えない"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 9,
+   "kept": 226,
+   "zeroPathsHead": [
+    "/pairs/groups/N1_bg0/maxAB",
+    "/pairs/groups/N1_bg0/lib/U_vs_B",
+    "/pairs/groups/N1_bg0/lib/direct_vs_A",
+    "/pairs/groups/N1_bg0/lib/U_vs_direct",
+    "/pairs/groups/N1_bg1/lib/U_vs_B",
+    "/pairs/groups/N2_bg0/maxAB",
+    "/pairs/groups/N2_bg1/maxAB",
+    "/pairs/groups/N3_bg0/lib/U_vs_B",
+    "/pairs/groups/N3_bg0/lib/direct_vs_A"
+   ],
+   "unstable": 0,
+   "unstableHead": []
+  }
+ }
+}
