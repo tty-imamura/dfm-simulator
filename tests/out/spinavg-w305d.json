@@ -2,7 +2,7 @@
  "version": "w305d-spinavg-1",
  "generator": "tests/exp-w305d-spinavg.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第96報)後半(回転引きずり = 移動と回転の両方に効く座標変換・軸引きずり = 引きずり元による様々な軸の回転・多粒子の平均と熱力学との類似)・統括の検証項目 R202",
  "spinVersion": "w298c-spin3-1",
  "axialLaw": "mu2-pointK",
@@ -80,7 +80,7 @@
    "dt": 0.016,
    "steps": 600,
    "drag": true,
-   "wallSec": 3.888,
+   "wallSec": 2.995,
    "axial": false,
    "kappa": 4,
    "kappaFrom": "readout",
@@ -254,7 +254,7 @@
    "dt": 0.016,
    "steps": 600,
    "drag": true,
-   "wallSec": 5.641,
+   "wallSec": 5.39,
    "axial": true,
    "kappa": 4,
    "kappaFrom": "declared",
@@ -441,7 +441,7 @@
    "dt": 0.016,
    "steps": 600,
    "drag": true,
-   "wallSec": 61.427,
+   "wallSec": 54.207,
    "axial": false,
    "kappa": 4,
    "kappaFrom": "readout",
@@ -639,7 +639,7 @@
    "dt": 0.016,
    "steps": 600,
    "drag": true,
-   "wallSec": 82.068,
+   "wallSec": 76.21,
    "axial": true,
    "kappa": 4,
    "kappaFrom": "declared",
@@ -831,7 +831,7 @@
    "dt": 0.002,
    "steps": 600,
    "drag": true,
-   "wallSec": 0.928,
+   "wallSec": 1.004,
    "axial": false,
    "kappa": 4,
    "kappaFrom": "readout",
@@ -1005,7 +1005,7 @@
    "dt": 0.58,
    "steps": 600,
    "drag": true,
-   "wallSec": 4.377,
+   "wallSec": 3.729,
    "axial": false,
    "kappa": 4,
    "kappaFrom": "readout",
@@ -1179,7 +1179,7 @@
    "dt": 0.58,
    "steps": 600,
    "drag": true,
-   "wallSec": 3.473,
+   "wallSec": 3.005,
    "axial": false,
    "kappa": 4,
    "kappaFrom": "readout",
@@ -1694,7 +1694,7 @@
       }
      ]
     },
-    "wallSec": 0.015
+    "wallSec": 0.013
    },
    {
     "geom": "ball",
@@ -1832,7 +1832,7 @@
       }
      ]
     },
-    "wallSec": 0.076
+    "wallSec": 0.057
    },
    {
     "geom": "ball",
@@ -1970,7 +1970,7 @@
       }
      ]
     },
-    "wallSec": 0.163
+    "wallSec": 0.285
    },
    {
     "geom": "ball",
@@ -2108,7 +2108,7 @@
       }
      ]
     },
-    "wallSec": 0.7
+    "wallSec": 1.076
    },
    {
     "geom": "ball",
@@ -2246,7 +2246,7 @@
       }
      ]
     },
-    "wallSec": 3.302
+    "wallSec": 3.574
    },
    {
     "geom": "ball",
@@ -2384,7 +2384,7 @@
       }
      ]
     },
-    "wallSec": 0.313
+    "wallSec": 0.175
    },
    {
     "geom": "ball",
@@ -2522,7 +2522,7 @@
       }
      ]
     },
-    "wallSec": 0.186
+    "wallSec": 0.236
    },
    {
     "geom": "ball",
@@ -2660,7 +2660,7 @@
       }
      ]
     },
-    "wallSec": 0.2
+    "wallSec": 0.239
    },
    {
     "geom": "ball",
@@ -2798,7 +2798,7 @@
       }
      ]
     },
-    "wallSec": 0.175
+    "wallSec": 0.246
    },
    {
     "geom": "ball",
@@ -2936,7 +2936,7 @@
       }
      ]
     },
-    "wallSec": 0.183
+    "wallSec": 0.238
    },
    {
     "geom": "ball",
@@ -3080,7 +3080,7 @@
      "sRotMeanAbs": 0.012370831998825724,
      "sRotRms": 0.4735902344885329
     },
-    "wallSec": 0.205
+    "wallSec": 0.232
    },
    {
     "geom": "disk",
@@ -3218,7 +3218,7 @@
       }
      ]
     },
-    "wallSec": 0.011
+    "wallSec": 0.016
    },
    {
     "geom": "disk",
@@ -3356,7 +3356,7 @@
       }
      ]
     },
-    "wallSec": 0.048
+    "wallSec": 0.068
    },
    {
     "geom": "disk",
@@ -3494,7 +3494,7 @@
       }
      ]
     },
-    "wallSec": 0.198
+    "wallSec": 0.267
    },
    {
     "geom": "disk",
@@ -3632,7 +3632,7 @@
       }
      ]
     },
-    "wallSec": 0.852
+    "wallSec": 1.095
    },
    {
     "geom": "disk",
@@ -3770,7 +3770,7 @@
       }
      ]
     },
-    "wallSec": 3.391
+    "wallSec": 4.044
    },
    {
     "geom": "disk",
@@ -3908,7 +3908,7 @@
       }
      ]
     },
-    "wallSec": 0.197
+    "wallSec": 0.171
    },
    {
     "geom": "disk",
@@ -4046,7 +4046,7 @@
       }
      ]
     },
-    "wallSec": 0.188
+    "wallSec": 0.149
    },
    {
     "geom": "disk",
@@ -4184,7 +4184,7 @@
       }
      ]
     },
-    "wallSec": 0.191
+    "wallSec": 0.161
    },
    {
     "geom": "disk",
@@ -4322,7 +4322,7 @@
       }
      ]
     },
-    "wallSec": 0.193
+    "wallSec": 0.157
    },
    {
     "geom": "disk",
@@ -4460,7 +4460,7 @@
       }
      ]
     },
-    "wallSec": 0.207
+    "wallSec": 0.155
    },
    {
     "geom": "disk",
@@ -4604,7 +4604,7 @@
      "sRotMeanAbs": 0.03967392658793669,
      "sRotRms": 2.1841012859087776
     },
-    "wallSec": 0.238
+    "wallSec": 0.16
    }
   ]
  },
@@ -4666,34 +4666,34 @@
  "ok": true,
  "timing": {
   "pass": {
-   "wallSec": 30.614
+   "wallSec": 27.571
   },
   "books": {
-   "wallSec": 261.39
+   "wallSec": 238.646
   },
   "order": {
-   "wallSec": 0.041
+   "wallSec": 0.027
   },
   "identity": {
-   "wallSec": 0.043
+   "wallSec": 0.054
   },
   "scan": {
-   "wallSec": 29.116
+   "wallSec": 29.432
   }
  },
- "elapsedS": 323.059,
+ "elapsedS": 297.593,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第305便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:21:45.711Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:35:57.595Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -4767,11 +4767,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1352,
-   "segments": 1183,
-   "closureShare": 0.2825
+   "names": 1353,
+   "segments": 1184,
+   "closureShare": 0.2829
   },
-  "scopeSha256": "4ee984ab504b5c06ade70044b02355708472b80709901c8e16131a641a163797",
+  "scopeSha256": "b22687c560ffbf47826908f54e7dd26633b9632f0c269399a5ba72001028e82e",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

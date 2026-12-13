@@ -3,7 +3,7 @@
  "libVersion": "w307a-sphereaxial-lib-1",
  "generator": "tests/exp-w307a-sphereaxial.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第100報)(軸引きずり = 受け手の球面の近い側と遠い側の回転引きずりの差分 —— 赤道で歯車の逆回転・軸へ近付くと弱まりつつ同じ向きへ)・決断事項 AN345 ①②(今の μ² の符号の反転では作れない・角度分布は分母の距離則に依る)・統括の検証項目 R209",
  "axialVersion": "w307a-axial-sphere-1",
  "axialLaw": "sphere-rigid-halfcurl",
@@ -3730,43 +3730,43 @@
  "ok": true,
  "timing": {
   "Q": {
-   "wallSec": 0.026
+   "wallSec": 0.029
   },
   "Z": {
-   "wallSec": 0.423
+   "wallSec": 0.332
   },
   "A": {
-   "wallSec": 3.292
+   "wallSec": 3.947
   },
   "L": {
-   "wallSec": 11.906
+   "wallSec": 14.936
   },
   "F": {
-   "wallSec": 6.75
+   "wallSec": 6.742
   },
   "C": {
-   "wallSec": 1.677
+   "wallSec": 1.899
   },
   "E": {
-   "wallSec": 8.061
+   "wallSec": 8.651
   },
   "R": {
-   "wallSec": 6.857
+   "wallSec": 6.01
   }
  },
- "elapsedS": 40.99,
+ "elapsedS": 44.406,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第307便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T21:20:22.487Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:27:15.179Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -3851,11 +3851,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1371,
-   "segments": 1202,
-   "closureShare": 0.2858
+   "names": 1372,
+   "segments": 1203,
+   "closureShare": 0.2863
   },
-  "scopeSha256": "592bbeda99412d3a599e1960020a27685aa8d61bb17684096f241acd952487ee",
+  "scopeSha256": "11818dde971259dd439adf2b82a8aedbab522fd2bda3389352e920f7fa75d13c",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

@@ -3,7 +3,7 @@
  "libVersion": "w333c-mercury3d-lib-2",
  "generator": "tests/exp-w333c-mercury3d.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の整理(2026-11-10)「水星は絡む要素が多く難しい天体・軌道も公転面に対して斜め」「G_loc も次数を含めて選択肢のひとつ」「新しい解釈の引きずりも検証する」・原仮定者の回答(2026-11-10 —— AN597)今の G_loc n = 2 + K1 を凍結の基準の列に・原仮定者の回答(2026-11-10 —— AN598)K1 の +5/3 は相対の並進・原仮定者の回答(2026-11-10 —— AN600)連星の +33% は残差 + 対称の G_loc n = 2 の小さな診断・統括の検証項目 R319",
  "inposVersion": "w315c-inposk1-1",
@@ -2723,25 +2723,25 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.033
+   "wallSec": 0.031
   },
   "books": {
-   "wallSec": 0.033
+   "wallSec": 0.032
   },
   "geom": {
-   "wallSec": 0.034
+   "wallSec": 0.032
   },
   "merc3d": {
-   "wallSec": 0.336
+   "wallSec": 0.197
   },
   "numeric": {
-   "wallSec": 2.931
+   "wallSec": 2.158
   },
   "controls": {
-   "wallSec": 3.295
+   "wallSec": 2.453
   },
   "bin": {
-   "wallSec": 3.974
+   "wallSec": 2.942
   }
  },
  "gates": {
@@ -2756,25 +2756,25 @@
   "binary": true
  },
  "ok": true,
- "elapsedS": 6.187,
+ "elapsedS": 4.525,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第333便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:34:58.582Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T14:17:09.567Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/inposk1-w315c.json",
-    "bytes": 81466,
-    "sha256": "50cc1a619b3ff953c30ddd07934bf3f48b34caea2ff6af4cbf5879594bfd78dc",
-    "mtime": "2026-12-09T23:27:54.108Z"
+    "bytes": 81465,
+    "sha256": "cfcea3eb4446bc07e0e56bb2798f333b9854831cc915e74dedfa060822d2930c",
+    "mtime": "2026-12-12T14:10:39.404Z"
    }
   ],
   "code": [
@@ -2891,16 +2891,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1333,
-   "segments": 1164,
-   "closureShare": 0.2789
+   "names": 1334,
+   "segments": 1165,
+   "closureShare": 0.2793
   },
-  "scopeSha256": "48b5fa6b13febf3f2dfaadadaafba0719d510bac6cdcae461df199d2afc3e224",
+  "scopeSha256": "f5f7293d6bb11079ceefd07b31cb470d7840a1a97b698a567ae98dbbd4d3fb6c",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/inposk1-w315c.json",
-    "stableSha256": "8be747cc0f10931ec639ac6da0e6759b8c714b480f53903fa6809455ec07d458",
+    "stableSha256": "e748a674b82cebb412c6f5ed67c5c588f66e25e21ed83d9c69413244d59f8d0a",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/B/systems/*/wallSec",

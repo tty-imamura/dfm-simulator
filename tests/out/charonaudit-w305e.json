@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第305便e",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T21:00:39.914Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:50:57.260Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "paper/data/solar-observations.csv",
@@ -83,11 +83,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1349,
-   "segments": 1180,
-   "closureShare": 0.2818
+   "names": 1350,
+   "segments": 1181,
+   "closureShare": 0.2822
   },
-  "scopeSha256": "cd2bac9541456bcbf0638f01da9a2beb6e9baa58768fe08262025a4c6d0e3451",
+  "scopeSha256": "ccd7394f3d6809936c2706f6a9777b7d8d753224e5848e7a202c2c02d5fa10f3",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -268,7 +268,7 @@
   "rows": [
    {
     "eps": 0.01,
-    "wallSec": 5.282,
+    "wallSec": 3.958,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -292,7 +292,7 @@
    },
    {
     "eps": 0.005,
-    "wallSec": 5.654,
+    "wallSec": 5.256,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -316,7 +316,7 @@
    },
    {
     "eps": 0.0025,
-    "wallSec": 6.302,
+    "wallSec": 4.866,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -372,7 +372,7 @@
    "M1": 551863.6598934275,
    "late": 551863.6598878212,
    "M4": 551863.6598945792,
-   "wallSec": 12.254
+   "wallSec": 9.68
   },
   "diffs": {
    "rev2MinusM1": -8.83941538631916e-7,
@@ -385,7 +385,7 @@
  "band": {
   "rows": [
    {
-    "wallSec": 5.208,
+    "wallSec": 5.892,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -408,7 +408,7 @@
     }
    },
    {
-    "wallSec": 11.042,
+    "wallSec": 11.867,
     "dt": 0.08,
     "steps": 5518637,
     "revN": 8,
@@ -431,7 +431,7 @@
     }
    },
    {
-    "wallSec": 22.68,
+    "wallSec": 20.268,
     "dt": 0.04,
     "steps": 11037274,
     "revN": 8,
@@ -578,5 +578,5 @@
   "「観測と一致した」",
   "「時計の換算で合った」"
  ],
- "elapsedS": 162.089
+ "elapsedS": 141.543
 }

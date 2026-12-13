@@ -3,7 +3,7 @@
  "libVersion": "w368b-heatbudget-lib-1",
  "generator": "tests/exp-w368b-heatbudget.mjs",
  "target": "beta/index.html",
- "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え(背景の主の列 = 金星で等大)・統括の検証項目 R567",
  "status": "未解決 —— エネルギーの収支が合えば良い",
  "notClaim": [
@@ -1065,49 +1065,49 @@
  "answer1207": "主の列を「金星で等大の大きさ」とする。ただし、連鎖的な引きずりに由来する軸引きずりとは別途、中心部に直接由来する軸引きずりも対照に残す。理由は、原始太陽系の時代は、銀河の様相も異なっていた可能性が有る為",
  "timing": {
   "decl": {
-   "wallSec": 0.023
+   "wallSec": 0.02
   },
   "main": {
-   "wallSec": 8.698
+   "wallSec": 6.728
   },
   "ext": {
-   "wallSec": 9.684
+   "wallSec": 7.385
   },
   "dir": {
-   "wallSec": 10.515
+   "wallSec": 8.751
   },
   "flip": {
-   "wallSec": 9.444
+   "wallSec": 6.833
   },
   "tau": {
-   "wallSec": 9.224
+   "wallSec": 6.681
   },
   "half": {
-   "wallSec": 17.793
+   "wallSec": 14.311
   },
   "diagNoTide": {
-   "wallSec": 25.757
+   "wallSec": 24.697
   },
   "one": {
-   "wallSec": 0.023
+   "wallSec": 0.029
   },
   "zero": {
-   "wallSec": 0
+   "wallSec": 0.001
   }
  },
- "elapsedS": 94.132,
+ "elapsedS": 77,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便b",
   "target": "beta/index.html",
-  "targetSha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
-  "generatedAt": "2026-12-09T13:40:35.663Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:12:54.190Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7813061,
-    "sha256": "06492b5f82b0721529d3ecfcca5a4b2a90536c571e54d2d62b4a5ae5d8e772e8",
-    "mtime": "2026-12-09T11:44:52.701Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -1115,43 +1115,43 @@
     "file": "tests/exp-w368b-heatbudget.mjs",
     "bytes": 20890,
     "sha256": "55ad128805a3c159e35a82c3370e4af19737e2a1662639682a30a8de8e43a873",
-    "mtime": "2026-12-09T13:38:46.518Z"
+    "mtime": "2026-12-09T16:08:12.770Z"
    },
    {
     "file": "tests/lib-w368b-heatbudget.mjs",
     "bytes": 17196,
     "sha256": "9fbd85153ea0bd937ac11e6e3ba03c85e3e46f19654b9e36519dce743c31b7d4",
-    "mtime": "2026-12-09T11:43:41.888Z"
+    "mtime": "2026-12-09T16:08:12.782Z"
    },
    {
     "file": "tests/lib-w319a-axisheat.mjs",
     "bytes": 14679,
     "sha256": "8e9e99edcfe249d94ff151b0cd8d4cd6d7df50050aaeb618781e33aef5f9f70b",
-    "mtime": "2026-12-09T08:20:05.472Z"
+    "mtime": "2026-12-06T17:18:23.674Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-09T08:20:05.460Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-09T08:20:05.456Z"
+    "mtime": "2026-12-06T17:18:23.658Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-09T08:20:05.464Z"
+    "mtime": "2026-12-06T17:18:23.662Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-09T08:20:05.492Z"
+    "mtime": "2026-12-06T17:18:23.694Z"
    }
   ],
   "codeSha256": "d8cd6aeb50e78208ea88d071b901eaf110640625e03f86bd84800d6014d88c7e",
@@ -1234,11 +1234,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1372,
-   "segments": 1203,
-   "closureShare": 0.2875
+   "names": 1373,
+   "segments": 1204,
+   "closureShare": 0.2878
   },
-  "scopeSha256": "e063a5eb455d69f866e53e4fbdcb80c2559275997fc54efb093d23d8b5649336",
+  "scopeSha256": "30ff2a3fd54704afac682e2c2ac3ab07922d2ebef54fe5fdbdcfe278d37b80b1",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

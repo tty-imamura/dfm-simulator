@@ -3,7 +3,7 @@
  "libVersion": "w307b-tide3d-lib-1",
  "generator": "tests/exp-w307b-tide3d.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第100報)「潮汐のブレーキが効く相手は慣性軸回転そのもの・失われる回転のエネルギーは内部熱・増え続けるので放射も」・決断事項 AN345 ③⑤・統括の検証項目 R210",
  "tide3Version": "w307b-tide3-1",
  "heatVersion": "w307b-tideheat-1",
@@ -1589,49 +1589,49 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0.001
+   "wallSec": 0.002
   },
   "E": {
-   "wallSec": 0.007
+   "wallSec": 0.006
   },
   "Z": {
-   "wallSec": 0.484
+   "wallSec": 0.426
   },
   "L": {
-   "wallSec": 0.078
-  },
-  "C": {
-   "wallSec": 0.024
-  },
-  "K": {
-   "wallSec": 0.031
-  },
-  "H": {
-   "wallSec": 0.073
-  },
-  "S": {
-   "wallSec": 0.356
-  },
-  "R": {
    "wallSec": 0.07
   },
+  "C": {
+   "wallSec": 0.02
+  },
+  "K": {
+   "wallSec": 0.033
+  },
+  "H": {
+   "wallSec": 0.06
+  },
+  "S": {
+   "wallSec": 0.292
+  },
+  "R": {
+   "wallSec": 0.06
+  },
   "X": {
-   "wallSec": 0.084
+   "wallSec": 0.065
   }
  },
- "elapsedS": 2.774,
+ "elapsedS": 2.655,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第307便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:08:20.518Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:57:38.055Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -1722,11 +1722,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1355,
-   "segments": 1186,
-   "closureShare": 0.2831
+   "names": 1356,
+   "segments": 1187,
+   "closureShare": 0.2836
   },
-  "scopeSha256": "98859b43e494ac5170d43201820c1dccbcc6ce0945ba20f712efe12004747421",
+  "scopeSha256": "cf06e82b6c905c8686b5acde30b92ea16904216cf2ac62b81e243880d3ee78b8",
   "scopeComplete": true,
   "inputsStable": [
    {

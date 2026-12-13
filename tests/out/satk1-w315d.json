@@ -4,7 +4,7 @@
  "apsisVersion": "w304e-apsis-1",
  "generator": "tests/exp-w315d-satk1.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の裁定(第117報)・決断事項 AN413(衛星 6 本 —— 母惑星との二体と太陽込みの三体の両方で、同じ定義・窓・刻みの引きずりの有無の差。観測の σ の無い量に 3σ の合否を付けない)・AN414(新記号 —— 引きずり係数 Y_k = 10G_0/(C_1 c_0²)・r_d = Y_k m・r_s = 2G_0 m/c_0²)・統括の検証項目 R245。確認の材料(在位へ入れない —— 近似要素の種は観測レコードではない)",
  "invSqVersion": "w310a-invsq-wbg0-1",
@@ -1117,81 +1117,6 @@
   ],
   "stepsPerOrbit": 720,
   "rows": {
-   "sat:io|two|q10|-|S=720|div=1|N=32": {
-    "key": "sat:io|two|q10|-|S=720|div=1|N=32",
-    "spec": {
-     "sat": "io",
-     "sys": "two",
-     "kind": "q10",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.00212385523199,
-    "status": "run",
-    "steps": 23041,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.00212385523199,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 12.233720805512881,
-      "sidDays": 1.7699248850567901,
-      "sidRmsDays": 6.708008338481417e-13,
-      "aps": -511614.3373633113,
-      "apsE": 0.004072039732748735,
-      "node": 5.384438532020127e-7,
-      "nodeRms": 3.765029231635069e-16,
-      "incMeanDeg": 3.169925579753005,
-      "eMean": 0.004072140429009612,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 24.4674416110158,
-      "sidDays": 1.769924885055979,
-      "sidRmsDays": 1.7562675382417675e-12,
-      "aps": -511614.3300496243,
-      "apsE": 0.004072039262158,
-      "node": 7.903386614158223e-7,
-      "nodeRms": 4.588338484446115e-16,
-      "incMeanDeg": 3.1699255797528574,
-      "eMean": 0.004072140429010079,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 48.93488322203247,
-      "sidDays": 1.7699248850558538,
-      "sidRmsDays": 2.9173649841351622e-12,
-      "aps": -511614.41732798464,
-      "apsE": 0.004072037379794639,
-      "node": -1.1442627326619066e-7,
-      "nodeRms": 1.0709229008552756e-15,
-      "incMeanDeg": 3.1699255797517956,
-      "eMean": 0.004072140429011115,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.505
-   },
    "sat:io|two|q00|-|S=720|div=1|N=32": {
     "key": "sat:io|two|q00|-|S=720|div=1|N=32",
     "spec": {
@@ -1265,7 +1190,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.434
+    "wallSec": 0.33
+   },
+   "sat:io|two|q10|-|S=720|div=1|N=32": {
+    "key": "sat:io|two|q10|-|S=720|div=1|N=32",
+    "spec": {
+     "sat": "io",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.00212385523199,
+    "status": "run",
+    "steps": 23041,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.00212385523199,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 12.233720805512881,
+      "sidDays": 1.7699248850567901,
+      "sidRmsDays": 6.708008338481417e-13,
+      "aps": -511614.3373633113,
+      "apsE": 0.004072039732748735,
+      "node": 5.384438532020127e-7,
+      "nodeRms": 3.765029231635069e-16,
+      "incMeanDeg": 3.169925579753005,
+      "eMean": 0.004072140429009612,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 24.4674416110158,
+      "sidDays": 1.769924885055979,
+      "sidRmsDays": 1.7562675382417675e-12,
+      "aps": -511614.3300496243,
+      "apsE": 0.004072039262158,
+      "node": 7.903386614158223e-7,
+      "nodeRms": 4.588338484446115e-16,
+      "incMeanDeg": 3.1699255797528574,
+      "eMean": 0.004072140429010079,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 48.93488322203247,
+      "sidDays": 1.7699248850558538,
+      "sidRmsDays": 2.9173649841351622e-12,
+      "aps": -511614.41732798464,
+      "apsE": 0.004072037379794639,
+      "node": -1.1442627326619066e-7,
+      "nodeRms": 1.0709229008552756e-15,
+      "incMeanDeg": 3.1699255797517956,
+      "eMean": 0.004072140429011115,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.31
    },
    "sat:io|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:io|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1340,7 +1340,7 @@
     },
     "betaMax": 5.342110030767153e-8,
     "isqSteps": 92161,
-    "wallSec": 61.71
+    "wallSec": 44.195
    },
    "sat:europa|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:europa|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1415,7 +1415,7 @@
     },
     "betaMax": 4.106024140556418e-8,
     "isqSteps": 92161,
-    "wallSec": 64.701
+    "wallSec": 53.797
    },
    "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1490,7 +1490,7 @@
     },
     "betaMax": 3.306651643479926e-8,
     "isqSteps": 92162,
-    "wallSec": 56.698
+    "wallSec": 43.617
    },
    "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1565,7 +1565,7 @@
     },
     "betaMax": 2.7418082410943544e-8,
     "isqSteps": 92165,
-    "wallSec": 57.186
+    "wallSec": 56.218
    },
    "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1640,7 +1640,7 @@
     },
     "betaMax": 1.4432170841076675e-8,
     "isqSteps": 92161,
-    "wallSec": 57.259
+    "wallSec": 42.727
    },
    "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1715,7 +1715,7 @@
     },
     "betaMax": 5.421827206520331e-9,
     "isqSteps": 92161,
-    "wallSec": 57.309
+    "wallSec": 42.023
    },
    "sat:io|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:io|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1790,7 +1790,7 @@
     },
     "betaMax": 3.35520196473492e-8,
     "isqSteps": 92161,
-    "wallSec": 25.64
+    "wallSec": 23.143
    },
    "sat:io|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:io|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -1865,7 +1865,7 @@
     },
     "betaMax": 5.342110030767153e-8,
     "isqSteps": 46081,
-    "wallSec": 31.653
+    "wallSec": 21.211
    },
    "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -1940,7 +1940,7 @@
     },
     "betaMax": 2.1192397306203502e-8,
     "isqSteps": 92161,
-    "wallSec": 29.497
+    "wallSec": 20.875
    },
    "sat:europa|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:europa|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -2015,7 +2015,7 @@
     },
     "betaMax": 4.106024140556418e-8,
     "isqSteps": 46081,
-    "wallSec": 31.477
+    "wallSec": 22.492
    },
    "sat:ganymede|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:ganymede|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -2090,82 +2090,7 @@
     },
     "betaMax": 1.3184383706534792e-8,
     "isqSteps": 92161,
-    "wallSec": 27.186
-   },
-   "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
-    "key": "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
-    "spec": {
-     "sat": "ganymede",
-     "sys": "three",
-     "kind": "q11",
-     "S": 720,
-     "div": 2,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0085853393697,
-    "status": "run",
-    "steps": 46081,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.00429266968485,
-    "warnings": 1,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 49.45235130655352,
-      "sidDays": 7.1545647058772,
-      "sidRmsDays": 4.0170986995833116e-8,
-      "aps": -87003.59428140183,
-      "apsE": 0.0012354150902648138,
-      "node": -30291.28531863638,
-      "nodeRms": 1.8788769425516343e-7,
-      "incMeanDeg": 3.3198570726919,
-      "eMean": 0.0012354323909468216,
-      "axSat": 0,
-      "axPar": 1.4754678130744666e-12
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 98.90470162360747,
-      "sidDays": 7.1545646344011455,
-      "sidRmsDays": 1.6957050136089326e-7,
-      "aps": -89067.46910560336,
-      "apsE": 0.0012352439111848288,
-      "node": -30504.63943558127,
-      "nodeRms": 4.436991773943644e-7,
-      "incMeanDeg": 3.3198191055044206,
-      "eMean": 0.0012352610896253855,
-      "axSat": 0,
-      "axPar": 1.4754678130744666e-12
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 197.8093991379552,
-      "sidDays": 7.154564486373111,
-      "sidRmsDays": 7.09152752442008e-7,
-      "aps": -91268.6456734587,
-      "apsE": 0.0012350322177371994,
-      "node": -30451.947534539016,
-      "nodeRms": 0.0000010901465211711136,
-      "incMeanDeg": 3.3198129016036506,
-      "eMean": 0.0012350495956789487,
-      "axSat": 0,
-      "axPar": 1.4754678130744666e-12
-     }
-    },
-    "betaMax": 3.3066485909959963e-8,
-    "isqSteps": 46081,
-    "wallSec": 30.046
+    "wallSec": 21.834
    },
    "sat:callisto|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:callisto|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -2240,12 +2165,12 @@
     },
     "betaMax": 7.541983764412541e-9,
     "isqSteps": 92161,
-    "wallSec": 26.949
+    "wallSec": 19.786
    },
-   "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
-    "key": "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
+   "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
+    "key": "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
     "spec": {
-     "sat": "callisto",
+     "sat": "ganymede",
      "sys": "three",
      "kind": "q11",
      "S": 720,
@@ -2257,65 +2182,65 @@
       32
      ]
     },
-    "h": 0.0200275609653,
+    "h": 0.0085853393697,
     "status": "run",
-    "steps": 46083,
+    "steps": 46081,
     "stop": "revMax",
     "complete": true,
     "nan": false,
     "unbound": false,
-    "dt": 0.01001378048265,
+    "dt": 0.00429266968485,
     "warnings": 1,
     "windows": {
      "8": {
       "N": 8,
       "complete": true,
-      "t1": 115.3653986635253,
-      "sidDays": 16.69059550711768,
-      "sidRmsDays": 0.0000014587881121776825,
-      "aps": -152210.44960016117,
-      "apsE": 0.007392257161309493,
-      "node": -71246.55632612415,
-      "nodeRms": 0.000001214855427646723,
-      "incMeanDeg": 3.311639050988737,
-      "eMean": 0.007392659619972454,
+      "t1": 49.45235130655352,
+      "sidDays": 7.1545647058772,
+      "sidRmsDays": 4.0170986995833116e-8,
+      "aps": -87003.59428140183,
+      "apsE": 0.0012354150902648138,
+      "node": -30291.28531863638,
+      "nodeRms": 1.8788769425516343e-7,
+      "incMeanDeg": 3.3198570726919,
+      "eMean": 0.0012354323909468216,
       "axSat": 0,
       "axPar": 1.4754678130744666e-12
      },
      "16": {
       "N": 16,
       "complete": true,
-      "t1": 230.73076938641876,
-      "sidDays": 16.69059344193464,
-      "sidRmsDays": 0.00000462073081815242,
-      "aps": -152200.6705826444,
-      "apsE": 0.007391861568368957,
-      "node": -70668.40611987577,
-      "nodeRms": 0.000005734370380031374,
-      "incMeanDeg": 3.311685475264924,
-      "eMean": 0.007392265012286085,
+      "t1": 98.90470162360747,
+      "sidDays": 7.1545646344011455,
+      "sidRmsDays": 1.6957050136089326e-7,
+      "aps": -89067.46910560336,
+      "apsE": 0.0012352439111848288,
+      "node": -30504.63943558127,
+      "nodeRms": 4.436991773943644e-7,
+      "incMeanDeg": 3.3198191055044206,
+      "eMean": 0.0012352610896253855,
       "axSat": 0,
       "axPar": 1.4754678130744666e-12
      },
      "32": {
       "N": 32,
       "complete": true,
-      "t1": 461.46148311513514,
-      "sidDays": 16.690591218909745,
-      "sidRmsDays": 0.000009361963056699379,
-      "aps": -126566.99986468296,
-      "apsE": 0.0073997612864502,
-      "node": -64217.41198905108,
-      "nodeRms": 0.00008089105816224123,
-      "incMeanDeg": 3.312545763492184,
-      "eMean": 0.007400128798650379,
+      "t1": 197.8093991379552,
+      "sidDays": 7.154564486373111,
+      "sidRmsDays": 7.09152752442008e-7,
+      "aps": -91268.6456734587,
+      "apsE": 0.0012350322177371994,
+      "node": -30451.947534539016,
+      "nodeRms": 0.0000010901465211711136,
+      "incMeanDeg": 3.3198129016036506,
+      "eMean": 0.0012350495956789487,
       "axSat": 0,
       "axPar": 1.4754678130744666e-12
      }
     },
-    "betaMax": 2.7418074234495048e-8,
-    "isqSteps": 46083,
-    "wallSec": 32.196
+    "betaMax": 3.3066485909959963e-8,
+    "isqSteps": 46081,
+    "wallSec": 21.939
    },
    "sat:titan|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:titan|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -2390,12 +2315,12 @@
     },
     "betaMax": 3.557088406094859e-9,
     "isqSteps": 92161,
-    "wallSec": 27.145
+    "wallSec": 18.34
    },
-   "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
-    "key": "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
+   "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
+    "key": "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
     "spec": {
-     "sat": "titan",
+     "sat": "callisto",
      "sys": "three",
      "kind": "q11",
      "S": 720,
@@ -2407,65 +2332,65 @@
       32
      ]
     },
-    "h": 0.0191303672326,
+    "h": 0.0200275609653,
     "status": "run",
-    "steps": 46081,
+    "steps": 46083,
     "stop": "revMax",
     "complete": true,
     "nan": false,
     "unbound": false,
-    "dt": 0.0095651836163,
+    "dt": 0.01001378048265,
     "warnings": 1,
     "windows": {
      "8": {
       "N": 8,
       "complete": true,
-      "t1": 110.19186752807443,
-      "sidDays": 15.94211027785221,
-      "sidRmsDays": 8.462991016223384e-7,
-      "aps": -15998.217331739706,
-      "apsE": 0.028800709975638727,
-      "node": -6477.779998328418,
-      "nodeRms": 5.142519023586328e-7,
-      "incMeanDeg": 27.07736303537104,
-      "eMean": 0.0288008982869841,
+      "t1": 115.3653986635253,
+      "sidDays": 16.69059550711768,
+      "sidRmsDays": 0.0000014587881121776825,
+      "aps": -152210.44960016117,
+      "apsE": 0.007392257161309493,
+      "node": -71246.55632612415,
+      "nodeRms": 0.000001214855427646723,
+      "incMeanDeg": 3.311639050988737,
+      "eMean": 0.007392659619972454,
       "axSat": 0,
-      "axPar": 0
+      "axPar": 1.4754678130744666e-12
      },
      "16": {
       "N": 16,
       "complete": true,
-      "t1": 220.38371500325977,
-      "sidDays": 15.942108823799238,
-      "sidRmsDays": 0.000003417775636459804,
-      "aps": -17994.120444166976,
-      "apsE": 0.02879519614866493,
-      "node": -6875.77529523676,
-      "nodeRms": 0.0000020022352011876836,
-      "incMeanDeg": 27.076236231017205,
-      "eMean": 0.028795394988649362,
+      "t1": 230.73076938641876,
+      "sidDays": 16.69059344193464,
+      "sidRmsDays": 0.00000462073081815242,
+      "aps": -152200.6705826444,
+      "apsE": 0.007391861568368957,
+      "node": -70668.40611987577,
+      "nodeRms": 0.000005734370380031374,
+      "incMeanDeg": 3.311685475264924,
+      "eMean": 0.007392265012286085,
       "axSat": 0,
-      "axPar": 0
+      "axPar": 1.4754678130744666e-12
      },
      "32": {
       "N": 32,
       "complete": true,
-      "t1": 440.76735535379345,
-      "sidDays": 15.942106085526683,
-      "sidRmsDays": 0.000012808199610399297,
-      "aps": -21759.741798118175,
-      "apsE": 0.028785073753682486,
-      "node": -7625.140957133286,
-      "nodeRms": 0.00000744067245011663,
-      "incMeanDeg": 27.074167234083824,
-      "eMean": 0.028785293797638615,
+      "t1": 461.46148311513514,
+      "sidDays": 16.690591218909745,
+      "sidRmsDays": 0.000009361963056699379,
+      "aps": -126566.99986468296,
+      "apsE": 0.0073997612864502,
+      "node": -64217.41198905108,
+      "nodeRms": 0.00008089105816224123,
+      "incMeanDeg": 3.312545763492184,
+      "eMean": 0.007400128798650379,
       "axSat": 0,
-      "axPar": 0
+      "axPar": 1.4754678130744666e-12
      }
     },
-    "betaMax": 1.4432162531225374e-8,
-    "isqSteps": 46081,
-    "wallSec": 30.045
+    "betaMax": 2.7418074234495048e-8,
+    "isqSteps": 46083,
+    "wallSec": 19.957
    },
    "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32": {
     "key": "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=4|N=32",
@@ -2540,7 +2465,82 @@
     },
     "betaMax": 2.1436627443970554e-9,
     "isqSteps": 92161,
-    "wallSec": 26.193
+    "wallSec": 17.966
+   },
+   "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
+    "key": "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
+    "spec": {
+     "sat": "titan",
+     "sys": "three",
+     "kind": "q11",
+     "S": 720,
+     "div": 2,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0191303672326,
+    "status": "run",
+    "steps": 46081,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.0095651836163,
+    "warnings": 1,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 110.19186752807443,
+      "sidDays": 15.94211027785221,
+      "sidRmsDays": 8.462991016223384e-7,
+      "aps": -15998.217331739706,
+      "apsE": 0.028800709975638727,
+      "node": -6477.779998328418,
+      "nodeRms": 5.142519023586328e-7,
+      "incMeanDeg": 27.07736303537104,
+      "eMean": 0.0288008982869841,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 220.38371500325977,
+      "sidDays": 15.942108823799238,
+      "sidRmsDays": 0.000003417775636459804,
+      "aps": -17994.120444166976,
+      "apsE": 0.02879519614866493,
+      "node": -6875.77529523676,
+      "nodeRms": 0.0000020022352011876836,
+      "incMeanDeg": 27.076236231017205,
+      "eMean": 0.028795394988649362,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 440.76735535379345,
+      "sidDays": 15.942106085526683,
+      "sidRmsDays": 0.000012808199610399297,
+      "aps": -21759.741798118175,
+      "apsE": 0.028785073753682486,
+      "node": -7625.140957133286,
+      "nodeRms": 0.00000744067245011663,
+      "incMeanDeg": 27.074167234083824,
+      "eMean": 0.028785293797638615,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 1.4432162531225374e-8,
+    "isqSteps": 46081,
+    "wallSec": 19.243
    },
    "sat:io|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:io|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -2615,82 +2615,7 @@
     },
     "betaMax": 3.35520196473492e-8,
     "isqSteps": 46081,
-    "wallSec": 13.625
-   },
-   "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
-    "key": "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
-    "spec": {
-     "sat": "triton",
-     "sys": "three",
-     "kind": "q11",
-     "S": 720,
-     "div": 2,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0070524495757,
-    "status": "run",
-    "steps": 46081,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.00352622478785,
-    "warnings": 1,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 40.6223761874075,
-      "sidDays": 5.877079888383336,
-      "sidRmsDays": 2.521907846595057e-10,
-      "aps": -38683.344675523025,
-      "apsE": 0.000020880448707525044,
-      "node": 109.57515615540474,
-      "nodeRms": 5.1736994012425426e-11,
-      "incMeanDeg": 174.81690080489435,
-      "eMean": 0.000021164469222044096,
-      "axSat": 2.862499213317165e-12,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 81.24475237969415,
-      "sidDays": 5.8770798886708295,
-      "sidRmsDays": 6.813416783298542e-10,
-      "aps": -38615.32130013755,
-      "apsE": 0.000020880421716733664,
-      "node": 109.68461836509363,
-      "nodeRms": 2.0169553448194676e-10,
-      "incMeanDeg": 174.8169004498296,
-      "eMean": 0.00002116443858445684,
-      "axSat": 2.862499213317165e-12,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 162.48950476672917,
-      "sidDays": 5.87707988905982,
-      "sidRmsDays": 1.686251270498417e-9,
-      "aps": -38658.15473521729,
-      "apsE": 0.00002088046366026936,
-      "node": 109.89251801317174,
-      "nodeRms": 7.811868468434914e-10,
-      "incMeanDeg": 174.81689975634217,
-      "eMean": 0.000021164472161516458,
-      "axSat": 2.862499213317165e-12,
-      "axPar": 0
-     }
-    },
-    "betaMax": 5.421822172580238e-9,
-    "isqSteps": 46081,
-    "wallSec": 30.195
+    "wallSec": 9.697
    },
    "sat:io|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:io|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -2765,7 +2690,82 @@
     },
     "betaMax": 5.342110030767153e-8,
     "isqSteps": 23041,
-    "wallSec": 18.548
+    "wallSec": 10.269
+   },
+   "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
+    "key": "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
+    "spec": {
+     "sat": "triton",
+     "sys": "three",
+     "kind": "q11",
+     "S": 720,
+     "div": 2,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0070524495757,
+    "status": "run",
+    "steps": 46081,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.00352622478785,
+    "warnings": 1,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 40.6223761874075,
+      "sidDays": 5.877079888383336,
+      "sidRmsDays": 2.521907846595057e-10,
+      "aps": -38683.344675523025,
+      "apsE": 0.000020880448707525044,
+      "node": 109.57515615540474,
+      "nodeRms": 5.1736994012425426e-11,
+      "incMeanDeg": 174.81690080489435,
+      "eMean": 0.000021164469222044096,
+      "axSat": 2.862499213317165e-12,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 81.24475237969415,
+      "sidDays": 5.8770798886708295,
+      "sidRmsDays": 6.813416783298542e-10,
+      "aps": -38615.32130013755,
+      "apsE": 0.000020880421716733664,
+      "node": 109.68461836509363,
+      "nodeRms": 2.0169553448194676e-10,
+      "incMeanDeg": 174.8169004498296,
+      "eMean": 0.00002116443858445684,
+      "axSat": 2.862499213317165e-12,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 162.48950476672917,
+      "sidDays": 5.87707988905982,
+      "sidRmsDays": 1.686251270498417e-9,
+      "aps": -38658.15473521729,
+      "apsE": 0.00002088046366026936,
+      "node": 109.89251801317174,
+      "nodeRms": 7.811868468434914e-10,
+      "incMeanDeg": 174.81689975634217,
+      "eMean": 0.000021164472161516458,
+      "axSat": 2.862499213317165e-12,
+      "axPar": 0
+     }
+    },
+    "betaMax": 5.421822172580238e-9,
+    "isqSteps": 46081,
+    "wallSec": 21.395
    },
    "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -2840,7 +2840,7 @@
     },
     "betaMax": 2.1192397306203502e-8,
     "isqSteps": 46081,
-    "wallSec": 14.985
+    "wallSec": 8.973
    },
    "sat:europa|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:europa|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -2915,7 +2915,7 @@
     },
     "betaMax": 4.106024140556418e-8,
     "isqSteps": 23041,
-    "wallSec": 15.012
+    "wallSec": 12.587
    },
    "sat:ganymede|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:ganymede|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -2990,7 +2990,7 @@
     },
     "betaMax": 1.3184383706534792e-8,
     "isqSteps": 46081,
-    "wallSec": 13.744
+    "wallSec": 9.123
    },
    "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:ganymede|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3065,7 +3065,7 @@
     },
     "betaMax": 3.3066364473981185e-8,
     "isqSteps": 23041,
-    "wallSec": 16.649
+    "wallSec": 9.555
    },
    "sat:callisto|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:callisto|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -3140,7 +3140,7 @@
     },
     "betaMax": 7.541983764412541e-9,
     "isqSteps": 46081,
-    "wallSec": 14.075
+    "wallSec": 10.035
    },
    "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:callisto|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3215,7 +3215,7 @@
     },
     "betaMax": 2.741804172577736e-8,
     "isqSteps": 23042,
-    "wallSec": 14.089
+    "wallSec": 11.578
    },
    "sat:titan|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:titan|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -3290,7 +3290,7 @@
     },
     "betaMax": 3.557088406094859e-9,
     "isqSteps": 46081,
-    "wallSec": 13.732
+    "wallSec": 9.861
    },
    "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:titan|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3365,7 +3365,7 @@
     },
     "betaMax": 1.4432129158670071e-8,
     "isqSteps": 23041,
-    "wallSec": 15.49
+    "wallSec": 10.98
    },
    "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32": {
     "key": "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=2|N=32",
@@ -3440,7 +3440,7 @@
     },
     "betaMax": 2.143662744397001e-9,
     "isqSteps": 46081,
-    "wallSec": 11.368
+    "wallSec": 10.519
    },
    "sat:io|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:io|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3515,82 +3515,7 @@
     },
     "betaMax": 3.35520196473492e-8,
     "isqSteps": 23041,
-    "wallSec": 8.498
-   },
-   "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
-    "key": "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
-    "spec": {
-     "sat": "europa",
-     "sys": "two",
-     "kind": "q11",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.00426250364952,
-    "status": "run",
-    "steps": 23041,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.00426250364952,
-    "warnings": 1,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 24.552653588673998,
-      "sidDays": 3.5521778918792646,
-      "sidRmsDays": 2.0559186179339033e-12,
-      "aps": -254119.56301843826,
-      "apsE": 0.00899388612276383,
-      "node": 5.251717845175956e-7,
-      "nodeRms": 4.376440873593152e-16,
-      "incMeanDeg": 3.589925579752899,
-      "eMean": 0.00899406816620057,
-      "axSat": 0,
-      "axPar": 1.4754678130744666e-12
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 49.105307177294186,
-      "sidDays": 3.552177891875535,
-      "sidRmsDays": 9.055412010934788e-12,
-      "aps": -254119.56580461058,
-      "apsE": 0.008993885069166567,
-      "node": -2.183639390123905e-7,
-      "nodeRms": 1.192047536022295e-15,
-      "incMeanDeg": 3.589925579752872,
-      "eMean": 0.00899406814548195,
-      "axSat": 0,
-      "axPar": 1.4754678130744666e-12
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 98.21061435431535,
-      "sidDays": 3.5521778918658864,
-      "sidRmsDays": 4.8668820705920267e-11,
-      "aps": -254119.61035537996,
-      "apsE": 0.008993880896216609,
-      "node": -2.8297245271501746e-7,
-      "nodeRms": 1.0598054647728832e-15,
-      "incMeanDeg": 3.589925579754752,
-      "eMean": 0.008994068104046446,
-      "axSat": 0,
-      "axPar": 1.4754678130744666e-12
-     }
-    },
-    "betaMax": 2.1192397306203502e-8,
-    "isqSteps": 23041,
-    "wallSec": 7.633
+    "wallSec": 4.608
    },
    "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:triton|three|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3665,7 +3590,82 @@
     },
     "betaMax": 5.421803981046071e-9,
     "isqSteps": 23041,
-    "wallSec": 18.428
+    "wallSec": 9.744
+   },
+   "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
+    "key": "sat:europa|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
+    "spec": {
+     "sat": "europa",
+     "sys": "two",
+     "kind": "q11",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.00426250364952,
+    "status": "run",
+    "steps": 23041,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.00426250364952,
+    "warnings": 1,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 24.552653588673998,
+      "sidDays": 3.5521778918792646,
+      "sidRmsDays": 2.0559186179339033e-12,
+      "aps": -254119.56301843826,
+      "apsE": 0.00899388612276383,
+      "node": 5.251717845175956e-7,
+      "nodeRms": 4.376440873593152e-16,
+      "incMeanDeg": 3.589925579752899,
+      "eMean": 0.00899406816620057,
+      "axSat": 0,
+      "axPar": 1.4754678130744666e-12
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 49.105307177294186,
+      "sidDays": 3.552177891875535,
+      "sidRmsDays": 9.055412010934788e-12,
+      "aps": -254119.56580461058,
+      "apsE": 0.008993885069166567,
+      "node": -2.183639390123905e-7,
+      "nodeRms": 1.192047536022295e-15,
+      "incMeanDeg": 3.589925579752872,
+      "eMean": 0.00899406814548195,
+      "axSat": 0,
+      "axPar": 1.4754678130744666e-12
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 98.21061435431535,
+      "sidDays": 3.5521778918658864,
+      "sidRmsDays": 4.8668820705920267e-11,
+      "aps": -254119.61035537996,
+      "apsE": 0.008993880896216609,
+      "node": -2.8297245271501746e-7,
+      "nodeRms": 1.0598054647728832e-15,
+      "incMeanDeg": 3.589925579754752,
+      "eMean": 0.008994068104046446,
+      "axSat": 0,
+      "axPar": 1.4754678130744666e-12
+     }
+    },
+    "betaMax": 2.1192397306203502e-8,
+    "isqSteps": 23041,
+    "wallSec": 4.791
    },
    "sat:ganymede|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:ganymede|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3740,7 +3740,7 @@
     },
     "betaMax": 1.3184383706534792e-8,
     "isqSteps": 23041,
-    "wallSec": 6.693
+    "wallSec": 4.573
    },
    "sat:callisto|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:callisto|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3815,7 +3815,7 @@
     },
     "betaMax": 7.541983764412541e-9,
     "isqSteps": 23041,
-    "wallSec": 6.705
+    "wallSec": 4.705
    },
    "sat:titan|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
     "key": "sat:titan|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
@@ -3890,7 +3890,7 @@
     },
     "betaMax": 3.557088406094859e-9,
     "isqSteps": 23041,
-    "wallSec": 7.55
+    "wallSec": 5.819
    },
    "sat:io|three|q00|-|S=720|div=4|N=32": {
     "key": "sat:io|three|q00|-|S=720|div=4|N=32",
@@ -3965,7 +3965,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.487
+    "wallSec": 0.415
    },
    "sat:io|three|q10|-|S=720|div=4|N=32": {
     "key": "sat:io|three|q10|-|S=720|div=4|N=32",
@@ -4040,82 +4040,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.877
-   },
-   "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
-    "key": "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
-    "spec": {
-     "sat": "triton",
-     "sys": "two",
-     "kind": "q11",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0070524495757,
-    "status": "run",
-    "steps": 23041,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.0070524495757,
-    "warnings": 1,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 40.62314801662152,
-      "sidDays": 5.877191553330465,
-      "sidRmsDays": 1.1123058325659841e-12,
-      "aps": -154287.05165439742,
-      "apsE": 0.00003512844663927563,
-      "node": 1.2826718093337476e-7,
-      "nodeRms": 1.096809583797486e-15,
-      "incMeanDeg": 174.81690113087635,
-      "eMean": 0.00003779324199645493,
-      "axSat": 2.862499213317165e-12,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 81.2462960332404,
-      "sidDays": 5.877191553331066,
-      "sidRmsDays": 3.3988078847426283e-12,
-      "aps": -154287.03114213076,
-      "apsE": 0.00003512844255955872,
-      "node": 5.801818183641127e-7,
-      "nodeRms": 1.6981841165494738e-15,
-      "incMeanDeg": 174.81690113088607,
-      "eMean": 0.000037793241988565385,
-      "axSat": 2.862499213317165e-12,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 162.49259206643114,
-      "sidDays": 5.87719155332851,
-      "sidRmsDays": 1.0232558519195416e-11,
-      "aps": -154287.05732477104,
-      "apsE": 0.00003512842625585814,
-      "node": 1.2892811550696798e-7,
-      "nodeRms": 1.925672757620928e-15,
-      "incMeanDeg": 174.8169011308627,
-      "eMean": 0.00003779324197051241,
-      "axSat": 2.862499213317165e-12,
-      "axPar": 0
-     }
-    },
-    "betaMax": 2.143662744397001e-9,
-    "isqSteps": 23041,
-    "wallSec": 7.857
+    "wallSec": 0.491
    },
    "sat:europa|three|q00|-|S=720|div=4|N=32": {
     "key": "sat:europa|three|q00|-|S=720|div=4|N=32",
@@ -4190,7 +4115,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.6
+    "wallSec": 0.484
+   },
+   "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32": {
+    "key": "sat:triton|two|q11|rdRule=kappaM|kernel=k1|S=720|div=1|N=32",
+    "spec": {
+     "sat": "triton",
+     "sys": "two",
+     "kind": "q11",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0070524495757,
+    "status": "run",
+    "steps": 23041,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.0070524495757,
+    "warnings": 1,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 40.62314801662152,
+      "sidDays": 5.877191553330465,
+      "sidRmsDays": 1.1123058325659841e-12,
+      "aps": -154287.05165439742,
+      "apsE": 0.00003512844663927563,
+      "node": 1.2826718093337476e-7,
+      "nodeRms": 1.096809583797486e-15,
+      "incMeanDeg": 174.81690113087635,
+      "eMean": 0.00003779324199645493,
+      "axSat": 2.862499213317165e-12,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 81.2462960332404,
+      "sidDays": 5.877191553331066,
+      "sidRmsDays": 3.3988078847426283e-12,
+      "aps": -154287.03114213076,
+      "apsE": 0.00003512844255955872,
+      "node": 5.801818183641127e-7,
+      "nodeRms": 1.6981841165494738e-15,
+      "incMeanDeg": 174.81690113088607,
+      "eMean": 0.000037793241988565385,
+      "axSat": 2.862499213317165e-12,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 162.49259206643114,
+      "sidDays": 5.87719155332851,
+      "sidRmsDays": 1.0232558519195416e-11,
+      "aps": -154287.05732477104,
+      "apsE": 0.00003512842625585814,
+      "node": 1.2892811550696798e-7,
+      "nodeRms": 1.925672757620928e-15,
+      "incMeanDeg": 174.8169011308627,
+      "eMean": 0.00003779324197051241,
+      "axSat": 2.862499213317165e-12,
+      "axPar": 0
+     }
+    },
+    "betaMax": 2.143662744397001e-9,
+    "isqSteps": 23041,
+    "wallSec": 4.686
    },
    "sat:europa|three|q10|-|S=720|div=4|N=32": {
     "key": "sat:europa|three|q10|-|S=720|div=4|N=32",
@@ -4265,7 +4265,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.574
+    "wallSec": 0.44
    },
    "sat:ganymede|three|q00|-|S=720|div=4|N=32": {
     "key": "sat:ganymede|three|q00|-|S=720|div=4|N=32",
@@ -4340,7 +4340,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.565
+    "wallSec": 0.414
    },
    "sat:ganymede|three|q10|-|S=720|div=4|N=32": {
     "key": "sat:ganymede|three|q10|-|S=720|div=4|N=32",
@@ -4415,7 +4415,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.818
+    "wallSec": 0.423
    },
    "sat:callisto|three|q00|-|S=720|div=4|N=32": {
     "key": "sat:callisto|three|q00|-|S=720|div=4|N=32",
@@ -4490,7 +4490,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.595
+    "wallSec": 0.422
    },
    "sat:callisto|three|q10|-|S=720|div=4|N=32": {
     "key": "sat:callisto|three|q10|-|S=720|div=4|N=32",
@@ -4565,7 +4565,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.645
+    "wallSec": 0.486
    },
    "sat:titan|three|q00|-|S=720|div=4|N=32": {
     "key": "sat:titan|three|q00|-|S=720|div=4|N=32",
@@ -4640,7 +4640,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.659
+    "wallSec": 0.365
    },
    "sat:titan|three|q10|-|S=720|div=4|N=32": {
     "key": "sat:titan|three|q10|-|S=720|div=4|N=32",
@@ -4715,7 +4715,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.733
+    "wallSec": 0.395
    },
    "sat:triton|three|q00|-|S=720|div=4|N=32": {
     "key": "sat:triton|three|q00|-|S=720|div=4|N=32",
@@ -4790,7 +4790,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.718
+    "wallSec": 0.407
    },
    "sat:triton|three|q10|-|S=720|div=4|N=32": {
     "key": "sat:triton|three|q10|-|S=720|div=4|N=32",
@@ -4865,7 +4865,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.758
+    "wallSec": 0.428
    },
    "sat:io|two|q00|-|S=720|div=4|N=32": {
     "key": "sat:io|two|q00|-|S=720|div=4|N=32",
@@ -4940,82 +4940,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.582
-   },
-   "sat:io|three|q00|-|S=720|div=2|N=32": {
-    "key": "sat:io|three|q00|-|S=720|div=2|N=32",
-    "spec": {
-     "sat": "io",
-     "sys": "three",
-     "kind": "q00",
-     "S": 720,
-     "div": 2,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.00212385523199,
-    "status": "run",
-    "steps": 46081,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.001061927615995,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 12.233493961595705,
-      "sidDays": 1.7698920661695472,
-      "sidRmsDays": 1.6863878074599267e-10,
-      "aps": -143581.859927158,
-      "apsE": 0.004058168723840131,
-      "node": -7428.516587842714,
-      "nodeRms": 3.6754787617892633e-9,
-      "incMeanDeg": 3.16992108288097,
-      "eMean": 0.0040581916973301815,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 24.46698791917015,
-      "sidDays": 1.7698920658776907,
-      "sidRmsDays": 6.890953649110314e-10,
-      "aps": -143721.0350200105,
-      "apsE": 0.004058142315598197,
-      "node": -7452.597836567033,
-      "nodeRms": 1.3361034741147738e-8,
-      "incMeanDeg": 3.1699173413735244,
-      "eMean": 0.004058165335896301,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 48.93397582202702,
-      "sidDays": 1.7698920652804295,
-      "sidRmsDays": 2.802547170938421e-9,
-      "aps": -143970.63547486425,
-      "apsE": 0.0040580958126392,
-      "node": -7493.559322791382,
-      "nodeRms": 4.429812099056275e-8,
-      "incMeanDeg": 3.1699108473931252,
-      "eMean": 0.004058118998153678,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.34
+    "wallSec": 0.352
    },
    "sat:io|two|q10|-|S=720|div=4|N=32": {
     "key": "sat:io|two|q10|-|S=720|div=4|N=32",
@@ -5090,16 +5015,16 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.833
+    "wallSec": 0.378
    },
-   "sat:europa|two|q00|-|S=720|div=4|N=32": {
-    "key": "sat:europa|two|q00|-|S=720|div=4|N=32",
+   "sat:io|three|q00|-|S=720|div=2|N=32": {
+    "key": "sat:io|three|q00|-|S=720|div=2|N=32",
     "spec": {
-     "sat": "europa",
-     "sys": "two",
+     "sat": "io",
+     "sys": "three",
      "kind": "q00",
      "S": 720,
-     "div": 4,
+     "div": 2,
      "N": 32,
      "wins": [
       8,
@@ -5107,65 +5032,65 @@
       32
      ]
     },
-    "h": 0.00426250364952,
+    "h": 0.00212385523199,
     "status": "run",
-    "steps": 92161,
+    "steps": 46081,
     "stop": "revMax",
     "complete": true,
     "nan": false,
     "unbound": false,
-    "dt": 0.00106562591238,
+    "dt": 0.001061927615995,
     "warnings": 0,
     "windows": {
      "8": {
       "N": 8,
       "complete": true,
-      "t1": 24.552063424706194,
-      "sidDays": 3.5520925093614637,
-      "sidRmsDays": 3.1660159264328896e-12,
-      "aps": -16305.191617452887,
-      "apsE": 0.008975759717406086,
-      "node": -6.098868608741015e-7,
-      "nodeRms": 1.2004831086071556e-15,
-      "incMeanDeg": 3.589925579752899,
-      "eMean": 0.008975770743428105,
+      "t1": 12.233493961595705,
+      "sidDays": 1.7698920661695472,
+      "sidRmsDays": 1.6863878074599267e-10,
+      "aps": -143581.859927158,
+      "apsE": 0.004058168723840131,
+      "node": -7428.516587842714,
+      "nodeRms": 3.6754787617892633e-9,
+      "incMeanDeg": 3.16992108288097,
+      "eMean": 0.0040581916973301815,
       "axSat": 0,
       "axPar": 0
      },
      "16": {
       "N": 16,
       "complete": true,
-      "t1": 49.10412684944418,
-      "sidDays": 3.552092509362813,
-      "sidRmsDays": 9.615130864481705e-12,
-      "aps": -16305.192012922305,
-      "apsE": 0.008975759713163497,
-      "node": -9.037075017129146e-7,
-      "nodeRms": 1.1948185479102357e-15,
-      "incMeanDeg": 3.589925579752872,
-      "eMean": 0.00897577074342925,
+      "t1": 24.46698791917015,
+      "sidDays": 1.7698920658776907,
+      "sidRmsDays": 6.890953649110314e-10,
+      "aps": -143721.0350200105,
+      "apsE": 0.004058142315598197,
+      "node": -7452.597836567033,
+      "nodeRms": 1.3361034741147738e-8,
+      "incMeanDeg": 3.1699173413735244,
+      "eMean": 0.004058165335896301,
       "axSat": 0,
       "axPar": 0
      },
      "32": {
       "N": 32,
       "complete": true,
-      "t1": 98.20825369873944,
-      "sidDays": 3.552092509360035,
-      "sidRmsDays": 3.82850362003344e-11,
-      "aps": -16305.19222507956,
-      "apsE": 0.008975759696189838,
-      "node": -9.931882768675277e-7,
-      "nodeRms": 1.3780669355689644e-15,
-      "incMeanDeg": 3.589925579754752,
-      "eMean": 0.008975770743430596,
+      "t1": 48.93397582202702,
+      "sidDays": 1.7698920652804295,
+      "sidRmsDays": 2.802547170938421e-9,
+      "aps": -143970.63547486425,
+      "apsE": 0.0040580958126392,
+      "node": -7493.559322791382,
+      "nodeRms": 4.429812099056275e-8,
+      "incMeanDeg": 3.1699108473931252,
+      "eMean": 0.004058118998153678,
       "axSat": 0,
       "axPar": 0
      }
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.411
+    "wallSec": 0.357
    },
    "sat:io|three|q10|-|S=720|div=2|N=32": {
     "key": "sat:io|three|q10|-|S=720|div=2|N=32",
@@ -5240,7 +5165,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.67
+    "wallSec": 0.305
+   },
+   "sat:europa|two|q00|-|S=720|div=4|N=32": {
+    "key": "sat:europa|two|q00|-|S=720|div=4|N=32",
+    "spec": {
+     "sat": "europa",
+     "sys": "two",
+     "kind": "q00",
+     "S": 720,
+     "div": 4,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.00426250364952,
+    "status": "run",
+    "steps": 92161,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.00106562591238,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 24.552063424706194,
+      "sidDays": 3.5520925093614637,
+      "sidRmsDays": 3.1660159264328896e-12,
+      "aps": -16305.191617452887,
+      "apsE": 0.008975759717406086,
+      "node": -6.098868608741015e-7,
+      "nodeRms": 1.2004831086071556e-15,
+      "incMeanDeg": 3.589925579752899,
+      "eMean": 0.008975770743428105,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 49.10412684944418,
+      "sidDays": 3.552092509362813,
+      "sidRmsDays": 9.615130864481705e-12,
+      "aps": -16305.192012922305,
+      "apsE": 0.008975759713163497,
+      "node": -9.037075017129146e-7,
+      "nodeRms": 1.1948185479102357e-15,
+      "incMeanDeg": 3.589925579752872,
+      "eMean": 0.00897577074342925,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 98.20825369873944,
+      "sidDays": 3.552092509360035,
+      "sidRmsDays": 3.82850362003344e-11,
+      "aps": -16305.19222507956,
+      "apsE": 0.008975759696189838,
+      "node": -9.931882768675277e-7,
+      "nodeRms": 1.3780669355689644e-15,
+      "incMeanDeg": 3.589925579754752,
+      "eMean": 0.008975770743430596,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.377
    },
    "sat:europa|two|q10|-|S=720|div=4|N=32": {
     "key": "sat:europa|two|q10|-|S=720|div=4|N=32",
@@ -5315,7 +5315,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.607
+    "wallSec": 0.366
    },
    "sat:europa|three|q00|-|S=720|div=2|N=32": {
     "key": "sat:europa|three|q00|-|S=720|div=2|N=32",
@@ -5390,82 +5390,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.546
-   },
-   "sat:ganymede|two|q00|-|S=720|div=4|N=32": {
-    "key": "sat:ganymede|two|q00|-|S=720|div=4|N=32",
-    "spec": {
-     "sat": "ganymede",
-     "sys": "two",
-     "kind": "q00",
-     "S": 720,
-     "div": 4,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0085853393697,
-    "status": "run",
-    "steps": 92161,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.002146334842425,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 49.451637607329594,
-      "sidDays": 7.154461459393815,
-      "sidRmsDays": 6.2788142747164915e-12,
-      "aps": -7959.509154537158,
-      "apsE": 0.0012231713909461258,
-      "node": 2.8605305958836408e-8,
-      "nodeRms": 8.776038567284564e-16,
-      "incMeanDeg": 3.31992557975351,
-      "eMean": 0.0012231731589871714,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 98.90327521460779,
-      "sidDays": 7.154461459388838,
-      "sidRmsDays": 1.0202196748214987e-11,
-      "aps": -7959.50894264855,
-      "apsE": 0.0012231713903864804,
-      "node": -2.2789882765756266e-7,
-      "nodeRms": 1.0683449382066547e-15,
-      "incMeanDeg": 3.319925579754127,
-      "eMean": 0.0012231731589866046,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 197.80655042916106,
-      "sidDays": 7.154461459386907,
-      "sidRmsDays": 1.0027816535297567e-11,
-      "aps": -7959.509085209152,
-      "apsE": 0.0012231713881465354,
-      "node": 2.220278645089066e-7,
-      "nodeRms": 2.0549281092958363e-15,
-      "incMeanDeg": 3.319925579752918,
-      "eMean": 0.001223173158982959,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.46
+    "wallSec": 0.252
    },
    "sat:europa|three|q10|-|S=720|div=2|N=32": {
     "key": "sat:europa|three|q10|-|S=720|div=2|N=32",
@@ -5540,14 +5465,14 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.559
+    "wallSec": 0.322
    },
-   "sat:ganymede|two|q10|-|S=720|div=4|N=32": {
-    "key": "sat:ganymede|two|q10|-|S=720|div=4|N=32",
+   "sat:ganymede|two|q00|-|S=720|div=4|N=32": {
+    "key": "sat:ganymede|two|q00|-|S=720|div=4|N=32",
     "spec": {
      "sat": "ganymede",
      "sys": "two",
-     "kind": "q10",
+     "kind": "q00",
      "S": 720,
      "div": 4,
      "N": 32,
@@ -5570,52 +5495,52 @@
      "8": {
       "N": 8,
       "complete": true,
-      "t1": 49.45163812888067,
-      "sidDays": 7.154461534849711,
-      "sidRmsDays": 6.181975866310647e-12,
-      "aps": -7976.933387830747,
-      "apsE": 0.001223176659436812,
-      "node": -5.80144049912198e-7,
-      "nodeRms": 7.019072715877275e-16,
+      "t1": 49.451637607329594,
+      "sidDays": 7.154461459393815,
+      "sidRmsDays": 6.2788142747164915e-12,
+      "aps": -7959.509154537158,
+      "apsE": 0.0012231713909461258,
+      "node": 2.8605305958836408e-8,
+      "nodeRms": 8.776038567284564e-16,
       "incMeanDeg": 3.31992557975351,
-      "eMean": 0.0012231784365338372,
+      "eMean": 0.0012231731589871714,
       "axSat": 0,
       "axPar": 0
      },
      "16": {
       "N": 16,
       "complete": true,
-      "t1": 98.90327625771154,
-      "sidDays": 7.15446153484482,
-      "sidRmsDays": 9.976128975006607e-12,
-      "aps": -7976.932924329788,
-      "apsE": 0.0012231766588724972,
-      "node": 8.790748281272853e-8,
-      "nodeRms": 1.514545432710657e-15,
+      "t1": 98.90327521460779,
+      "sidDays": 7.154461459388838,
+      "sidRmsDays": 1.0202196748214987e-11,
+      "aps": -7959.50894264855,
+      "apsE": 0.0012231713903864804,
+      "node": -2.2789882765756266e-7,
+      "nodeRms": 1.0683449382066547e-15,
       "incMeanDeg": 3.319925579754127,
-      "eMean": 0.0012231784365310536,
+      "eMean": 0.0012231731589866046,
       "axSat": 0,
       "axPar": 0
      },
      "32": {
       "N": 32,
       "complete": true,
-      "t1": 197.80655251537658,
-      "sidDays": 7.154461534843257,
-      "sidRmsDays": 9.004413108148484e-12,
-      "aps": -7976.932903589024,
-      "apsE": 0.0012231766566253154,
-      "node": -8.875571814449453e-8,
-      "nodeRms": 1.560447384078271e-15,
+      "t1": 197.80655042916106,
+      "sidDays": 7.154461459386907,
+      "sidRmsDays": 1.0027816535297567e-11,
+      "aps": -7959.509085209152,
+      "apsE": 0.0012231713881465354,
+      "node": 2.220278645089066e-7,
+      "nodeRms": 2.0549281092958363e-15,
       "incMeanDeg": 3.319925579752918,
-      "eMean": 0.001223178436529992,
+      "eMean": 0.001223173158982959,
       "axSat": 0,
       "axPar": 0
      }
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.468
+    "wallSec": 0.381
    },
    "sat:ganymede|three|q00|-|S=720|div=2|N=32": {
     "key": "sat:ganymede|three|q00|-|S=720|div=2|N=32",
@@ -5690,7 +5615,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.43
+    "wallSec": 0.244
+   },
+   "sat:ganymede|two|q10|-|S=720|div=4|N=32": {
+    "key": "sat:ganymede|two|q10|-|S=720|div=4|N=32",
+    "spec": {
+     "sat": "ganymede",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 4,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0085853393697,
+    "status": "run",
+    "steps": 92161,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.002146334842425,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 49.45163812888067,
+      "sidDays": 7.154461534849711,
+      "sidRmsDays": 6.181975866310647e-12,
+      "aps": -7976.933387830747,
+      "apsE": 0.001223176659436812,
+      "node": -5.80144049912198e-7,
+      "nodeRms": 7.019072715877275e-16,
+      "incMeanDeg": 3.31992557975351,
+      "eMean": 0.0012231784365338372,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 98.90327625771154,
+      "sidDays": 7.15446153484482,
+      "sidRmsDays": 9.976128975006607e-12,
+      "aps": -7976.932924329788,
+      "apsE": 0.0012231766588724972,
+      "node": 8.790748281272853e-8,
+      "nodeRms": 1.514545432710657e-15,
+      "incMeanDeg": 3.319925579754127,
+      "eMean": 0.0012231784365310536,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 197.80655251537658,
+      "sidDays": 7.154461534843257,
+      "sidRmsDays": 9.004413108148484e-12,
+      "aps": -7976.932903589024,
+      "apsE": 0.0012231766566253154,
+      "node": -8.875571814449453e-8,
+      "nodeRms": 1.560447384078271e-15,
+      "incMeanDeg": 3.319925579752918,
+      "eMean": 0.001223178436529992,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.356
    },
    "sat:ganymede|three|q10|-|S=720|div=2|N=32": {
     "key": "sat:ganymede|three|q10|-|S=720|div=2|N=32",
@@ -5765,7 +5765,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.451
+    "wallSec": 0.355
    },
    "sat:callisto|two|q00|-|S=720|div=4|N=32": {
     "key": "sat:callisto|two|q00|-|S=720|div=4|N=32",
@@ -5840,82 +5840,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.546
-   },
-   "sat:callisto|two|q10|-|S=720|div=4|N=32": {
-    "key": "sat:callisto|two|q10|-|S=720|div=4|N=32",
-    "spec": {
-     "sat": "callisto",
-     "sys": "two",
-     "kind": "q10",
-     "S": 720,
-     "div": 4,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0200275609653,
-    "status": "run",
-    "steps": 92161,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.005006890241325,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 115.3589440578584,
-      "sidDays": 16.689662045406386,
-      "sidRmsDays": 1.3207564859091962e-11,
-      "aps": -3391.7421518303213,
-      "apsE": 0.007344134179435711,
-      "node": 4.244928784291504e-7,
-      "nodeRms": 7.269752912928872e-16,
-      "incMeanDeg": 3.311925579753098,
-      "eMean": 0.007344143023474691,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 230.71788811591662,
-      "sidDays": 16.68966204542027,
-      "sidRmsDays": 4.282124610988574e-11,
-      "aps": -3391.7422258306533,
-      "apsE": 0.007344134176119874,
-      "node": 1.4302764652072956e-7,
-      "nodeRms": 1.5306766409284621e-15,
-      "incMeanDeg": 3.3119255797528226,
-      "eMean": 0.007344143023475812,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 461.43577623093995,
-      "sidDays": 16.689662045393117,
-      "sidRmsDays": 1.7375222388270236e-10,
-      "aps": -3391.742232500639,
-      "apsE": 0.0073441341628533606,
-      "node": -3.630532430569382e-9,
-      "nodeRms": 1.7226296395225926e-15,
-      "incMeanDeg": 3.3119255797518097,
-      "eMean": 0.0073441430234771074,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.581
+    "wallSec": 0.403
    },
    "sat:callisto|three|q00|-|S=720|div=2|N=32": {
     "key": "sat:callisto|three|q00|-|S=720|div=2|N=32",
@@ -5990,7 +5915,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.421
+    "wallSec": 0.288
+   },
+   "sat:callisto|two|q10|-|S=720|div=4|N=32": {
+    "key": "sat:callisto|two|q10|-|S=720|div=4|N=32",
+    "spec": {
+     "sat": "callisto",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 4,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0200275609653,
+    "status": "run",
+    "steps": 92161,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.005006890241325,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 115.3589440578584,
+      "sidDays": 16.689662045406386,
+      "sidRmsDays": 1.3207564859091962e-11,
+      "aps": -3391.7421518303213,
+      "apsE": 0.007344134179435711,
+      "node": 4.244928784291504e-7,
+      "nodeRms": 7.269752912928872e-16,
+      "incMeanDeg": 3.311925579753098,
+      "eMean": 0.007344143023474691,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 230.71788811591662,
+      "sidDays": 16.68966204542027,
+      "sidRmsDays": 4.282124610988574e-11,
+      "aps": -3391.7422258306533,
+      "apsE": 0.007344134176119874,
+      "node": 1.4302764652072956e-7,
+      "nodeRms": 1.5306766409284621e-15,
+      "incMeanDeg": 3.3119255797528226,
+      "eMean": 0.007344143023475812,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 461.43577623093995,
+      "sidDays": 16.689662045393117,
+      "sidRmsDays": 1.7375222388270236e-10,
+      "aps": -3391.742232500639,
+      "apsE": 0.0073441341628533606,
+      "node": -3.630532430569382e-9,
+      "nodeRms": 1.7226296395225926e-15,
+      "incMeanDeg": 3.3119255797518097,
+      "eMean": 0.0073441430234771074,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.383
    },
    "sat:callisto|three|q10|-|S=720|div=2|N=32": {
     "key": "sat:callisto|three|q10|-|S=720|div=2|N=32",
@@ -6065,7 +6065,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.485
+    "wallSec": 0.315
    },
    "sat:titan|two|q00|-|S=720|div=4|N=32": {
     "key": "sat:titan|two|q00|-|S=720|div=4|N=32",
@@ -6140,82 +6140,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.538
-   },
-   "sat:titan|two|q10|-|S=720|div=4|N=32": {
-    "key": "sat:titan|two|q10|-|S=720|div=4|N=32",
-    "spec": {
-     "sat": "titan",
-     "sys": "two",
-     "kind": "q10",
-     "S": 720,
-     "div": 4,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0191303672326,
-    "status": "run",
-    "steps": 92161,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.00478259180815,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 110.1910935121037,
-      "sidDays": 15.941998482654588,
-      "sidRmsDays": 2.1050472677868514e-13,
-      "aps": -3574.6630804740958,
-      "apsE": 0.02880123888998274,
-      "node": -8.06871103543254e-8,
-      "nodeRms": 4.108270194630002e-16,
-      "incMeanDeg": 27.07855321560183,
-      "eMean": 0.02880127360433032,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 220.38218702421335,
-      "sidDays": 15.94199848265461,
-      "sidRmsDays": 4.5162363395668246e-13,
-      "aps": -3574.664214101615,
-      "apsE": 0.02880123887679819,
-      "node": -7.13134689947583e-8,
-      "nodeRms": 6.733756747267798e-16,
-      "incMeanDeg": 27.078553215604305,
-      "eMean": 0.028801273604328933,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 440.76437404733326,
-      "sidDays": 15.941998482616548,
-      "sidRmsDays": 2.1258918019974548e-10,
-      "aps": -3574.6644880275144,
-      "apsE": 0.02880123882406839,
-      "node": 8.789668839559977e-8,
-      "nodeRms": 1.4785404346734696e-15,
-      "incMeanDeg": 27.078553215599207,
-      "eMean": 0.028801273604332576,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.465
+    "wallSec": 0.345
    },
    "sat:titan|three|q00|-|S=720|div=2|N=32": {
     "key": "sat:titan|three|q00|-|S=720|div=2|N=32",
@@ -6290,7 +6215,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.409
+    "wallSec": 0.367
+   },
+   "sat:titan|two|q10|-|S=720|div=4|N=32": {
+    "key": "sat:titan|two|q10|-|S=720|div=4|N=32",
+    "spec": {
+     "sat": "titan",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 4,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0191303672326,
+    "status": "run",
+    "steps": 92161,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.00478259180815,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 110.1910935121037,
+      "sidDays": 15.941998482654588,
+      "sidRmsDays": 2.1050472677868514e-13,
+      "aps": -3574.6630804740958,
+      "apsE": 0.02880123888998274,
+      "node": -8.06871103543254e-8,
+      "nodeRms": 4.108270194630002e-16,
+      "incMeanDeg": 27.07855321560183,
+      "eMean": 0.02880127360433032,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 220.38218702421335,
+      "sidDays": 15.94199848265461,
+      "sidRmsDays": 4.5162363395668246e-13,
+      "aps": -3574.664214101615,
+      "apsE": 0.02880123887679819,
+      "node": -7.13134689947583e-8,
+      "nodeRms": 6.733756747267798e-16,
+      "incMeanDeg": 27.078553215604305,
+      "eMean": 0.028801273604328933,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 440.76437404733326,
+      "sidDays": 15.941998482616548,
+      "sidRmsDays": 2.1258918019974548e-10,
+      "aps": -3574.6644880275144,
+      "apsE": 0.02880123882406839,
+      "node": 8.789668839559977e-8,
+      "nodeRms": 1.4785404346734696e-15,
+      "incMeanDeg": 27.078553215599207,
+      "eMean": 0.028801273604332576,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.412
    },
    "sat:titan|three|q10|-|S=720|div=2|N=32": {
     "key": "sat:titan|three|q10|-|S=720|div=2|N=32",
@@ -6365,7 +6365,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.404
+    "wallSec": 0.322
    },
    "sat:triton|two|q00|-|S=720|div=4|N=32": {
     "key": "sat:triton|two|q00|-|S=720|div=4|N=32",
@@ -6440,82 +6440,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.524
-   },
-   "sat:triton|two|q10|-|S=720|div=4|N=32": {
-    "key": "sat:triton|two|q10|-|S=720|div=4|N=32",
-    "spec": {
-     "sat": "triton",
-     "sys": "two",
-     "kind": "q10",
-     "S": 720,
-     "div": 4,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0070524495757,
-    "status": "run",
-    "steps": 92161,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.001763112393925,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 40.6221811397229,
-      "sidDays": 5.87705166951964,
-      "sidRmsDays": 2.4940840643639014e-12,
-      "aps": -10547.492330421943,
-      "apsE": 0.000017277749151998886,
-      "node": 7.330842660213493e-7,
-      "nodeRms": 9.202743245009858e-16,
-      "incMeanDeg": 174.81690113087635,
-      "eMean": 0.000017302610496032364,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 81.24436227950342,
-      "sidDays": 5.877051669522215,
-      "sidRmsDays": 1.6448441305570787e-11,
-      "aps": -10547.476077526799,
-      "apsE": 0.000017277749143786668,
-      "node": 7.600986264838875e-9,
-      "nodeRms": 1.855174983900895e-15,
-      "incMeanDeg": 174.81690113088607,
-      "eMean": 0.000017302610497177264,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 162.48872455897333,
-      "sidDays": 5.877051669528238,
-      "sidRmsDays": 5.2490563020818055e-11,
-      "aps": -10547.471754185892,
-      "apsE": 0.0000172777491044113,
-      "node": -7.066843989610987e-7,
-      "nodeRms": 3.4782115901512604e-15,
-      "incMeanDeg": 174.8169011308627,
-      "eMean": 0.000017302610495240215,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.485
+    "wallSec": 0.32
    },
    "sat:triton|three|q00|-|S=720|div=2|N=32": {
     "key": "sat:triton|three|q00|-|S=720|div=2|N=32",
@@ -6590,7 +6515,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.505
+    "wallSec": 0.323
+   },
+   "sat:triton|two|q10|-|S=720|div=4|N=32": {
+    "key": "sat:triton|two|q10|-|S=720|div=4|N=32",
+    "spec": {
+     "sat": "triton",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 4,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0070524495757,
+    "status": "run",
+    "steps": 92161,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.001763112393925,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 40.6221811397229,
+      "sidDays": 5.87705166951964,
+      "sidRmsDays": 2.4940840643639014e-12,
+      "aps": -10547.492330421943,
+      "apsE": 0.000017277749151998886,
+      "node": 7.330842660213493e-7,
+      "nodeRms": 9.202743245009858e-16,
+      "incMeanDeg": 174.81690113087635,
+      "eMean": 0.000017302610496032364,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 81.24436227950342,
+      "sidDays": 5.877051669522215,
+      "sidRmsDays": 1.6448441305570787e-11,
+      "aps": -10547.476077526799,
+      "apsE": 0.000017277749143786668,
+      "node": 7.600986264838875e-9,
+      "nodeRms": 1.855174983900895e-15,
+      "incMeanDeg": 174.81690113088607,
+      "eMean": 0.000017302610497177264,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 162.48872455897333,
+      "sidDays": 5.877051669528238,
+      "sidRmsDays": 5.2490563020818055e-11,
+      "aps": -10547.471754185892,
+      "apsE": 0.0000172777491044113,
+      "node": -7.066843989610987e-7,
+      "nodeRms": 3.4782115901512604e-15,
+      "incMeanDeg": 174.8169011308627,
+      "eMean": 0.000017302610495240215,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.376
    },
    "sat:triton|three|q10|-|S=720|div=2|N=32": {
     "key": "sat:triton|three|q10|-|S=720|div=2|N=32",
@@ -6665,7 +6665,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.418
+    "wallSec": 0.317
    },
    "sat:io|two|q00|-|S=720|div=2|N=32": {
     "key": "sat:io|two|q00|-|S=720|div=2|N=32",
@@ -6740,82 +6740,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.363
-   },
-   "sat:io|two|q10|-|S=720|div=2|N=32": {
-    "key": "sat:io|two|q10|-|S=720|div=2|N=32",
-    "spec": {
-     "sat": "io",
-     "sys": "two",
-     "kind": "q10",
-     "S": 720,
-     "div": 2,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.00212385523199,
-    "status": "run",
-    "steps": 46081,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.001061927615995,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 12.233487163891867,
-      "sidDays": 1.7698910827388812,
-      "sidRmsDays": 2.928189279169608e-13,
-      "aps": -129737.22699410682,
-      "apsE": 0.0040576733143724815,
-      "node": 7.996964837594364e-7,
-      "nodeRms": 5.497030445079133e-16,
-      "incMeanDeg": 3.169925579753005,
-      "eMean": 0.004057694497515105,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 24.466974327796223,
-      "sidDays": 1.7698910827397216,
-      "sidRmsDays": 2.9738576673528516e-12,
-      "aps": -129737.22600970752,
-      "apsE": 0.0040576732842181815,
-      "node": -5.82015284465229e-8,
-      "nodeRms": 9.640089785744097e-16,
-      "incMeanDeg": 3.1699255797528574,
-      "eMean": 0.00405769449751535,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 48.933948655560236,
-      "sidDays": 1.769891082739253,
-      "sidRmsDays": 9.368235750681628e-12,
-      "aps": -129737.22698751194,
-      "apsE": 0.0040576731636010705,
-      "node": -5.586496231501759e-7,
-      "nodeRms": 1.0321229999061034e-15,
-      "incMeanDeg": 3.1699255797517956,
-      "eMean": 0.004057694497516438,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.459
+    "wallSec": 0.257
    },
    "sat:io|three|q00|-|S=720|div=1|N=32": {
     "key": "sat:io|three|q00|-|S=720|div=1|N=32",
@@ -6890,7 +6815,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.39
+    "wallSec": 0.3
+   },
+   "sat:io|two|q10|-|S=720|div=2|N=32": {
+    "key": "sat:io|two|q10|-|S=720|div=2|N=32",
+    "spec": {
+     "sat": "io",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 2,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.00212385523199,
+    "status": "run",
+    "steps": 46081,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.001061927615995,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 12.233487163891867,
+      "sidDays": 1.7698910827388812,
+      "sidRmsDays": 2.928189279169608e-13,
+      "aps": -129737.22699410682,
+      "apsE": 0.0040576733143724815,
+      "node": 7.996964837594364e-7,
+      "nodeRms": 5.497030445079133e-16,
+      "incMeanDeg": 3.169925579753005,
+      "eMean": 0.004057694497515105,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 24.466974327796223,
+      "sidDays": 1.7698910827397216,
+      "sidRmsDays": 2.9738576673528516e-12,
+      "aps": -129737.22600970752,
+      "apsE": 0.0040576732842181815,
+      "node": -5.82015284465229e-8,
+      "nodeRms": 9.640089785744097e-16,
+      "incMeanDeg": 3.1699255797528574,
+      "eMean": 0.00405769449751535,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 48.933948655560236,
+      "sidDays": 1.769891082739253,
+      "sidRmsDays": 9.368235750681628e-12,
+      "aps": -129737.22698751194,
+      "apsE": 0.0040576731636010705,
+      "node": -5.586496231501759e-7,
+      "nodeRms": 1.0321229999061034e-15,
+      "incMeanDeg": 3.1699255797517956,
+      "eMean": 0.004057694497516438,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.294
    },
    "sat:io|three|q10|-|S=720|div=1|N=32": {
     "key": "sat:io|three|q10|-|S=720|div=1|N=32",
@@ -6965,7 +6965,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.341
+    "wallSec": 0.262
    },
    "sat:europa|two|q00|-|S=720|div=2|N=32": {
     "key": "sat:europa|two|q00|-|S=720|div=2|N=32",
@@ -7040,7 +7040,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.416
+    "wallSec": 0.306
    },
    "sat:europa|three|q00|-|S=720|div=1|N=32": {
     "key": "sat:europa|three|q00|-|S=720|div=1|N=32",
@@ -7115,7 +7115,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.407
+    "wallSec": 0.267
    },
    "sat:europa|two|q10|-|S=720|div=2|N=32": {
     "key": "sat:europa|two|q10|-|S=720|div=2|N=32",
@@ -7190,7 +7190,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.576
+    "wallSec": 0.399
    },
    "sat:europa|three|q10|-|S=720|div=1|N=32": {
     "key": "sat:europa|three|q10|-|S=720|div=1|N=32",
@@ -7265,7 +7265,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.374
+    "wallSec": 0.262
    },
    "sat:ganymede|two|q00|-|S=720|div=2|N=32": {
     "key": "sat:ganymede|two|q00|-|S=720|div=2|N=32",
@@ -7340,82 +7340,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.412
-   },
-   "sat:ganymede|three|q00|-|S=720|div=1|N=32": {
-    "key": "sat:ganymede|three|q00|-|S=720|div=1|N=32",
-    "spec": {
-     "sat": "ganymede",
-     "sys": "three",
-     "kind": "q00",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0085853393697,
-    "status": "run",
-    "steps": 23041,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.0085853393697,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 49.45328901297705,
-      "sidDays": 7.15470036938314,
-      "sidRmsDays": 4.028703402028355e-8,
-      "aps": -181522.98193044547,
-      "apsE": 0.0012496715698087958,
-      "node": -30292.150987889574,
-      "nodeRms": 1.8788805874444002e-7,
-      "incMeanDeg": 3.319857071406492,
-      "eMean": 0.0012497456664964557,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 98.90657703382665,
-      "sidDays": 7.154700297727743,
-      "sidRmsDays": 1.7000487728214016e-7,
-      "aps": -183595.68832711558,
-      "apsE": 0.001249499217097453,
-      "node": -30505.51002572797,
-      "nodeRms": 4.4370314348119407e-7,
-      "incMeanDeg": 3.3198191032974527,
-      "eMean": 0.0012495728192305482,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 197.8131499448239,
-      "sidDays": 7.1547001492233715,
-      "sidRmsDays": 7.114946069109706e-7,
-      "aps": -185776.31308523408,
-      "apsE": 0.0012492872311003272,
-      "node": -30452.815360494995,
-      "nodeRms": 0.0000010902032253086394,
-      "incMeanDeg": 3.319812899326007,
-      "eMean": 0.0012493621358962673,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.258
+    "wallSec": 0.405
    },
    "sat:ganymede|two|q10|-|S=720|div=2|N=32": {
     "key": "sat:ganymede|two|q10|-|S=720|div=2|N=32",
@@ -7490,7 +7415,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.388
+    "wallSec": 0.299
+   },
+   "sat:ganymede|three|q00|-|S=720|div=1|N=32": {
+    "key": "sat:ganymede|three|q00|-|S=720|div=1|N=32",
+    "spec": {
+     "sat": "ganymede",
+     "sys": "three",
+     "kind": "q00",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0085853393697,
+    "status": "run",
+    "steps": 23041,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.0085853393697,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 49.45328901297705,
+      "sidDays": 7.15470036938314,
+      "sidRmsDays": 4.028703402028355e-8,
+      "aps": -181522.98193044547,
+      "apsE": 0.0012496715698087958,
+      "node": -30292.150987889574,
+      "nodeRms": 1.8788805874444002e-7,
+      "incMeanDeg": 3.319857071406492,
+      "eMean": 0.0012497456664964557,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 98.90657703382665,
+      "sidDays": 7.154700297727743,
+      "sidRmsDays": 1.7000487728214016e-7,
+      "aps": -183595.68832711558,
+      "apsE": 0.001249499217097453,
+      "node": -30505.51002572797,
+      "nodeRms": 4.4370314348119407e-7,
+      "incMeanDeg": 3.3198191032974527,
+      "eMean": 0.0012495728192305482,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 197.8131499448239,
+      "sidDays": 7.1547001492233715,
+      "sidRmsDays": 7.114946069109706e-7,
+      "aps": -185776.31308523408,
+      "apsE": 0.0012492872311003272,
+      "node": -30452.815360494995,
+      "nodeRms": 0.0000010902032253086394,
+      "incMeanDeg": 3.319812899326007,
+      "eMean": 0.0012493621358962673,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.254
    },
    "sat:ganymede|three|q10|-|S=720|div=1|N=32": {
     "key": "sat:ganymede|three|q10|-|S=720|div=1|N=32",
@@ -7565,7 +7565,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.428
+    "wallSec": 0.377
    },
    "sat:callisto|two|q00|-|S=720|div=2|N=32": {
     "key": "sat:callisto|two|q00|-|S=720|div=2|N=32",
@@ -7640,82 +7640,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.418
-   },
-   "sat:callisto|three|q00|-|S=720|div=1|N=32": {
-    "key": "sat:callisto|three|q00|-|S=720|div=1|N=32",
-    "spec": {
-     "sat": "callisto",
-     "sys": "three",
-     "kind": "q00",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0200275609653,
-    "status": "run",
-    "steps": 23042,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.0200275609653,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 115.3675988571027,
-      "sidDays": 16.69091382185709,
-      "sidRmsDays": 0.0000014592887734281584,
-      "aps": -192727.75410773093,
-      "apsE": 0.007406656188796901,
-      "node": -71248.5947429816,
-      "nodeRms": 0.0000012148582485821905,
-      "incMeanDeg": 3.3116390455262477,
-      "eMean": 0.007407151342070817,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 230.73516978828368,
-      "sidDays": 16.69091175763091,
-      "sidRmsDays": 0.000004617761161422598,
-      "aps": -192678.99314450487,
-      "apsE": 0.007406272823714834,
-      "node": -70670.42433513438,
-      "nodeRms": 0.0000057346914932538455,
-      "incMeanDeg": 3.3116854716534947,
-      "eMean": 0.007406773595255842,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 461.4702841665172,
-      "sidDays": 16.690909543177334,
-      "sidRmsDays": 0.00000932164377810163,
-      "aps": -166826.02001356063,
-      "apsE": 0.007414227743544328,
-      "node": -64219.25285935613,
-      "nodeRms": 0.00008089344647409576,
-      "incMeanDeg": 3.312545785893283,
-      "eMean": 0.007414711486863586,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.309
+    "wallSec": 0.356
    },
    "sat:callisto|two|q10|-|S=720|div=2|N=32": {
     "key": "sat:callisto|two|q10|-|S=720|div=2|N=32",
@@ -7790,14 +7715,14 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.46
+    "wallSec": 0.348
    },
-   "sat:callisto|three|q10|-|S=720|div=1|N=32": {
-    "key": "sat:callisto|three|q10|-|S=720|div=1|N=32",
+   "sat:callisto|three|q00|-|S=720|div=1|N=32": {
+    "key": "sat:callisto|three|q00|-|S=720|div=1|N=32",
     "spec": {
      "sat": "callisto",
      "sys": "three",
-     "kind": "q10",
+     "kind": "q00",
      "S": 720,
      "div": 1,
      "N": 32,
@@ -7820,52 +7745,52 @@
      "8": {
       "N": 8,
       "complete": true,
-      "t1": 115.36760140192168,
-      "sidDays": 16.69091418996807,
-      "sidRmsDays": 0.0000014596361026979478,
-      "aps": -192732.59127266472,
-      "apsE": 0.007406667631679742,
-      "node": -71248.59527278504,
-      "nodeRms": 0.0000012148580438768616,
-      "incMeanDeg": 3.3116390455371727,
-      "eMean": 0.007407162860901043,
+      "t1": 115.3675988571027,
+      "sidDays": 16.69091382185709,
+      "sidRmsDays": 0.0000014592887734281584,
+      "aps": -192727.75410773093,
+      "apsE": 0.007406656188796901,
+      "node": -71248.5947429816,
+      "nodeRms": 0.0000012148582485821905,
+      "incMeanDeg": 3.3116390455262477,
+      "eMean": 0.007407151342070817,
       "axSat": 0,
       "axPar": 0
      },
      "16": {
       "N": 16,
       "complete": true,
-      "t1": 230.7351748693674,
-      "sidDays": 16.690912125124147,
-      "sidRmsDays": 0.00000461922724644907,
-      "aps": -192683.03234783225,
-      "apsE": 0.007406284768154546,
-      "node": -70670.42483232859,
-      "nodeRms": 0.000005734692071516989,
-      "incMeanDeg": 3.31168547167609,
-      "eMean": 0.007406785616420628,
+      "t1": 230.73516978828368,
+      "sidDays": 16.69091175763091,
+      "sidRmsDays": 0.000004617761161422598,
+      "aps": -192678.99314450487,
+      "apsE": 0.007406272823714834,
+      "node": -70670.42433513438,
+      "nodeRms": 0.0000057346914932538455,
+      "incMeanDeg": 3.3116854716534947,
+      "eMean": 0.007406773595255842,
       "axSat": 0,
       "axPar": 0
      },
      "32": {
       "N": 32,
       "complete": true,
-      "t1": 461.47029428366113,
-      "sidDays": 16.690909909106583,
-      "sidRmsDays": 0.000009328885189070009,
-      "aps": -166828.50378469686,
-      "apsE": 0.0074142406574694095,
-      "node": -64219.25326241106,
-      "nodeRms": 0.00008089344796367402,
-      "incMeanDeg": 3.312545785944386,
-      "eMean": 0.007414724482602573,
+      "t1": 461.4702841665172,
+      "sidDays": 16.690909543177334,
+      "sidRmsDays": 0.00000932164377810163,
+      "aps": -166826.02001356063,
+      "apsE": 0.007414227743544328,
+      "node": -64219.25285935613,
+      "nodeRms": 0.00008089344647409576,
+      "incMeanDeg": 3.312545785893283,
+      "eMean": 0.007414711486863586,
       "axSat": 0,
       "axPar": 0
      }
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.351
+    "wallSec": 0.23
    },
    "sat:titan|two|q00|-|S=720|div=2|N=32": {
     "key": "sat:titan|two|q00|-|S=720|div=2|N=32",
@@ -7940,7 +7865,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.381
+    "wallSec": 0.252
+   },
+   "sat:callisto|three|q10|-|S=720|div=1|N=32": {
+    "key": "sat:callisto|three|q10|-|S=720|div=1|N=32",
+    "spec": {
+     "sat": "callisto",
+     "sys": "three",
+     "kind": "q10",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0200275609653,
+    "status": "run",
+    "steps": 23042,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.0200275609653,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 115.36760140192168,
+      "sidDays": 16.69091418996807,
+      "sidRmsDays": 0.0000014596361026979478,
+      "aps": -192732.59127266472,
+      "apsE": 0.007406667631679742,
+      "node": -71248.59527278504,
+      "nodeRms": 0.0000012148580438768616,
+      "incMeanDeg": 3.3116390455371727,
+      "eMean": 0.007407162860901043,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 230.7351748693674,
+      "sidDays": 16.690912125124147,
+      "sidRmsDays": 0.00000461922724644907,
+      "aps": -192683.03234783225,
+      "apsE": 0.007406284768154546,
+      "node": -70670.42483232859,
+      "nodeRms": 0.000005734692071516989,
+      "incMeanDeg": 3.31168547167609,
+      "eMean": 0.007406785616420628,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 461.47029428366113,
+      "sidDays": 16.690909909106583,
+      "sidRmsDays": 0.000009328885189070009,
+      "aps": -166828.50378469686,
+      "apsE": 0.0074142406574694095,
+      "node": -64219.25326241106,
+      "nodeRms": 0.00008089344796367402,
+      "incMeanDeg": 3.312545785944386,
+      "eMean": 0.007414724482602573,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.269
    },
    "sat:titan|two|q10|-|S=720|div=2|N=32": {
     "key": "sat:titan|two|q10|-|S=720|div=2|N=32",
@@ -8015,7 +8015,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.397
+    "wallSec": 0.28
    },
    "sat:titan|three|q00|-|S=720|div=1|N=32": {
     "key": "sat:titan|three|q00|-|S=720|div=1|N=32",
@@ -8090,7 +8090,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.327
+    "wallSec": 0.32
    },
    "sat:titan|three|q10|-|S=720|div=1|N=32": {
     "key": "sat:titan|three|q10|-|S=720|div=1|N=32",
@@ -8165,7 +8165,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.358
+    "wallSec": 0.259
    },
    "sat:triton|two|q00|-|S=720|div=2|N=32": {
     "key": "sat:triton|two|q00|-|S=720|div=2|N=32",
@@ -8240,82 +8240,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.371
-   },
-   "sat:triton|three|q00|-|S=720|div=1|N=32": {
-    "key": "sat:triton|three|q00|-|S=720|div=1|N=32",
-    "spec": {
-     "sat": "triton",
-     "sys": "three",
-     "kind": "q00",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0070524495757,
-    "status": "run",
-    "steps": 23041,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.0070524495757,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 40.623148936872504,
-      "sidDays": 5.877191686379519,
-      "sidRmsDays": 1.7041636822453682e-10,
-      "aps": -154667.7172238333,
-      "apsE": 0.00003515163962063095,
-      "node": 109.55437554154621,
-      "nodeRms": 5.402360758065089e-11,
-      "incMeanDeg": 174.81690080491816,
-      "eMean": 0.0000378116376024547,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 81.24629788113859,
-      "sidDays": 5.877191686975284,
-      "sidRmsDays": 1.4371981594903736e-9,
-      "aps": -154501.6873354489,
-      "apsE": 0.000035151617442309936,
-      "node": 109.66880844941755,
-      "nodeRms": 2.1079275428552373e-10,
-      "incMeanDeg": 174.81690044953612,
-      "eMean": 0.000037811612800808105,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 162.49259576690923,
-      "sidDays": 5.877191687304107,
-      "sidRmsDays": 1.6669689601505895e-9,
-      "aps": -154551.84134669742,
-      "apsE": 0.00003515155509870696,
-      "node": 109.89279788533952,
-      "nodeRms": 8.317490330596501e-10,
-      "incMeanDeg": 174.8168997552744,
-      "eMean": 0.00003781155490304225,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.287
+    "wallSec": 0.261
    },
    "sat:triton|two|q10|-|S=720|div=2|N=32": {
     "key": "sat:triton|two|q10|-|S=720|div=2|N=32",
@@ -8390,13 +8315,13 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.394
+    "wallSec": 0.249
    },
-   "sat:europa|two|q00|-|S=720|div=1|N=32": {
-    "key": "sat:europa|two|q00|-|S=720|div=1|N=32",
+   "sat:triton|three|q00|-|S=720|div=1|N=32": {
+    "key": "sat:triton|three|q00|-|S=720|div=1|N=32",
     "spec": {
-     "sat": "europa",
-     "sys": "two",
+     "sat": "triton",
+     "sys": "three",
      "kind": "q00",
      "S": 720,
      "div": 1,
@@ -8407,65 +8332,65 @@
       32
      ]
     },
-    "h": 0.00426250364952,
+    "h": 0.0070524495757,
     "status": "run",
     "steps": 23041,
     "stop": "revMax",
     "complete": true,
     "nan": false,
     "unbound": false,
-    "dt": 0.00426250364952,
+    "dt": 0.0070524495757,
     "warnings": 0,
     "windows": {
      "8": {
       "N": 8,
       "complete": true,
-      "t1": 24.552652108251415,
-      "sidDays": 3.55217767769802,
-      "sidRmsDays": 9.094926635200574e-13,
-      "aps": -254203.55330320346,
-      "apsE": 0.008993856008121413,
-      "node": -1.316136616816906e-7,
-      "nodeRms": 3.8894929752609253e-16,
-      "incMeanDeg": 3.589925579752899,
-      "eMean": 0.008994038176757597,
+      "t1": 40.623148936872504,
+      "sidDays": 5.877191686379519,
+      "sidRmsDays": 1.7041636822453682e-10,
+      "aps": -154667.7172238333,
+      "apsE": 0.00003515163962063095,
+      "node": 109.55437554154621,
+      "nodeRms": 5.402360758065089e-11,
+      "incMeanDeg": 174.81690080491816,
+      "eMean": 0.0000378116376024547,
       "axSat": 0,
       "axPar": 0
      },
      "16": {
       "N": 16,
       "complete": true,
-      "t1": 49.10530421647625,
-      "sidDays": 3.5521776776962666,
-      "sidRmsDays": 4.4276799966112046e-12,
-      "aps": -254203.55593425606,
-      "apsE": 0.00899385497456418,
-      "node": -4.4408623425809136e-7,
-      "nodeRms": 6.188504546071522e-16,
-      "incMeanDeg": 3.589925579752872,
-      "eMean": 0.00899403817675884,
+      "t1": 81.24629788113859,
+      "sidDays": 5.877191686975284,
+      "sidRmsDays": 1.4371981594903736e-9,
+      "aps": -154501.6873354489,
+      "apsE": 0.000035151617442309936,
+      "node": 109.66880844941755,
+      "nodeRms": 2.1079275428552373e-10,
+      "incMeanDeg": 174.81690044953612,
+      "eMean": 0.000037811612800808105,
       "axSat": 0,
       "axPar": 0
      },
      "32": {
       "N": 32,
       "complete": true,
-      "t1": 98.21060843278872,
-      "sidDays": 3.5521776776905485,
-      "sidRmsDays": 3.00656715289075e-11,
-      "aps": -254203.60035958496,
-      "apsE": 0.008993850840329732,
-      "node": -2.7205136259560717e-7,
-      "nodeRms": 7.470091084285043e-16,
-      "incMeanDeg": 3.589925579754752,
-      "eMean": 0.008994038176757195,
+      "t1": 162.49259576690923,
+      "sidDays": 5.877191687304107,
+      "sidRmsDays": 1.6669689601505895e-9,
+      "aps": -154551.84134669742,
+      "apsE": 0.00003515155509870696,
+      "node": 109.89279788533952,
+      "nodeRms": 8.317490330596501e-10,
+      "incMeanDeg": 174.8168997552744,
+      "eMean": 0.00003781155490304225,
       "axSat": 0,
       "axPar": 0
      }
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.257
+    "wallSec": 0.293
    },
    "sat:triton|three|q10|-|S=720|div=1|N=32": {
     "key": "sat:triton|three|q10|-|S=720|div=1|N=32",
@@ -8540,7 +8465,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.317
+    "wallSec": 0.367
+   },
+   "sat:europa|two|q00|-|S=720|div=1|N=32": {
+    "key": "sat:europa|two|q00|-|S=720|div=1|N=32",
+    "spec": {
+     "sat": "europa",
+     "sys": "two",
+     "kind": "q00",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.00426250364952,
+    "status": "run",
+    "steps": 23041,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.00426250364952,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 24.552652108251415,
+      "sidDays": 3.55217767769802,
+      "sidRmsDays": 9.094926635200574e-13,
+      "aps": -254203.55330320346,
+      "apsE": 0.008993856008121413,
+      "node": -1.316136616816906e-7,
+      "nodeRms": 3.8894929752609253e-16,
+      "incMeanDeg": 3.589925579752899,
+      "eMean": 0.008994038176757597,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 49.10530421647625,
+      "sidDays": 3.5521776776962666,
+      "sidRmsDays": 4.4276799966112046e-12,
+      "aps": -254203.55593425606,
+      "apsE": 0.00899385497456418,
+      "node": -4.4408623425809136e-7,
+      "nodeRms": 6.188504546071522e-16,
+      "incMeanDeg": 3.589925579752872,
+      "eMean": 0.00899403817675884,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 98.21060843278872,
+      "sidDays": 3.5521776776905485,
+      "sidRmsDays": 3.00656715289075e-11,
+      "aps": -254203.60035958496,
+      "apsE": 0.008993850840329732,
+      "node": -2.7205136259560717e-7,
+      "nodeRms": 7.470091084285043e-16,
+      "incMeanDeg": 3.589925579754752,
+      "eMean": 0.008994038176757195,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.279
    },
    "sat:europa|two|q10|-|S=720|div=1|N=32": {
     "key": "sat:europa|two|q10|-|S=720|div=1|N=32",
@@ -8615,7 +8615,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.341
+    "wallSec": 0.325
    },
    "sat:ganymede|two|q00|-|S=720|div=1|N=32": {
     "key": "sat:ganymede|two|q00|-|S=720|div=1|N=32",
@@ -8690,82 +8690,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.276
-   },
-   "sat:ganymede|two|q10|-|S=720|div=1|N=32": {
-    "key": "sat:ganymede|two|q10|-|S=720|div=1|N=32",
-    "spec": {
-     "sat": "ganymede",
-     "sys": "two",
-     "kind": "q10",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0085853393697,
-    "status": "run",
-    "steps": 23041,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.0085853393697,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 49.452816033069816,
-      "sidDays": 7.1546319492286505,
-      "sidRmsDays": 1.0369533809095446e-12,
-      "aps": -126059.95650002618,
-      "apsE": 0.0012410576118206831,
-      "node": 2.4219368353668656e-8,
-      "nodeRms": 4.685266999983686e-16,
-      "incMeanDeg": 3.31992557975351,
-      "eMean": 0.0012411545849613068,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 98.90563206614227,
-      "sidDays": 7.15463194922917,
-      "sidRmsDays": 1.1809038512903375e-12,
-      "aps": -126059.95379810352,
-      "apsE": 0.0012410574695362953,
-      "node": 1.6669229411067184e-7,
-      "nodeRms": 5.747312905921554e-16,
-      "incMeanDeg": 3.319925579754127,
-      "eMean": 0.0012411545849615817,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 197.81126413215364,
-      "sidDays": 7.154631949224964,
-      "sidRmsDays": 2.7542755474731083e-11,
-      "aps": -126059.97462083011,
-      "apsE": 0.001241056900398689,
-      "node": 5.977787541972435e-8,
-      "nodeRms": 1.247029576975986e-15,
-      "incMeanDeg": 3.319925579752918,
-      "eMean": 0.0012411545849623099,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.38
+    "wallSec": 0.21
    },
    "sat:callisto|two|q00|-|S=720|div=1|N=32": {
     "key": "sat:callisto|two|q00|-|S=720|div=1|N=32",
@@ -8840,7 +8765,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.383
+    "wallSec": 0.254
+   },
+   "sat:ganymede|two|q10|-|S=720|div=1|N=32": {
+    "key": "sat:ganymede|two|q10|-|S=720|div=1|N=32",
+    "spec": {
+     "sat": "ganymede",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0085853393697,
+    "status": "run",
+    "steps": 23041,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.0085853393697,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 49.452816033069816,
+      "sidDays": 7.1546319492286505,
+      "sidRmsDays": 1.0369533809095446e-12,
+      "aps": -126059.95650002618,
+      "apsE": 0.0012410576118206831,
+      "node": 2.4219368353668656e-8,
+      "nodeRms": 4.685266999983686e-16,
+      "incMeanDeg": 3.31992557975351,
+      "eMean": 0.0012411545849613068,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 98.90563206614227,
+      "sidDays": 7.15463194922917,
+      "sidRmsDays": 1.1809038512903375e-12,
+      "aps": -126059.95379810352,
+      "apsE": 0.0012410574695362953,
+      "node": 1.6669229411067184e-7,
+      "nodeRms": 5.747312905921554e-16,
+      "incMeanDeg": 3.319925579754127,
+      "eMean": 0.0012411545849615817,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 197.81126413215364,
+      "sidDays": 7.154631949224964,
+      "sidRmsDays": 2.7542755474731083e-11,
+      "aps": -126059.97462083011,
+      "apsE": 0.001241056900398689,
+      "node": 5.977787541972435e-8,
+      "nodeRms": 1.247029576975986e-15,
+      "incMeanDeg": 3.319925579752918,
+      "eMean": 0.0012411545849623099,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.343
    },
    "sat:callisto|two|q10|-|S=720|div=1|N=32": {
     "key": "sat:callisto|two|q10|-|S=720|div=1|N=32",
@@ -8915,7 +8915,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.309
+    "wallSec": 0.331
    },
    "sat:titan|two|q00|-|S=720|div=1|N=32": {
     "key": "sat:titan|two|q00|-|S=720|div=1|N=32",
@@ -8990,82 +8990,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.309
-   },
-   "sat:titan|two|q10|-|S=720|div=1|N=32": {
-    "key": "sat:titan|two|q10|-|S=720|div=1|N=32",
-    "spec": {
-     "sat": "titan",
-     "sys": "two",
-     "kind": "q10",
-     "S": 720,
-     "div": 1,
-     "N": 32,
-     "wins": [
-      8,
-      16,
-      32
-     ]
-    },
-    "h": 0.0191303672326,
-    "status": "run",
-    "steps": 23041,
-    "stop": "revMax",
-    "complete": true,
-    "nan": false,
-    "unbound": false,
-    "dt": 0.0191303672326,
-    "warnings": 0,
-    "windows": {
-     "8": {
-      "N": 8,
-      "complete": true,
-      "t1": 110.19379508725258,
-      "sidDays": 15.94238933553452,
-      "sidRmsDays": 2.1613651032385544e-11,
-      "aps": -56710.78479162719,
-      "apsE": 0.02881994350587113,
-      "node": 7.539237315242181e-8,
-      "nodeRms": 3.2043838632068567e-16,
-      "incMeanDeg": 27.07855321560183,
-      "eMean": 0.02882049849307881,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "16": {
-      "N": 16,
-      "complete": true,
-      "t1": 220.38759017396438,
-      "sidDays": 15.94238933549566,
-      "sidRmsDays": 9.152566884839345e-11,
-      "aps": -56710.8016728872,
-      "apsE": 0.028819940185651937,
-      "node": 6.604565939179787e-8,
-      "nodeRms": 7.270491963965417e-16,
-      "incMeanDeg": 27.078553215604305,
-      "eMean": 0.028820498493079303,
-      "axSat": 0,
-      "axPar": 0
-     },
-     "32": {
-      "N": 32,
-      "complete": true,
-      "t1": 440.77518034602406,
-      "sidDays": 15.94238933542511,
-      "sidRmsDays": 3.258791319719381e-10,
-      "aps": -56710.81564681067,
-      "apsE": 0.028819926904776333,
-      "node": 3.287792928583418e-8,
-      "nodeRms": 7.516685089401499e-16,
-      "incMeanDeg": 27.078553215599207,
-      "eMean": 0.028820498493079136,
-      "axSat": 0,
-      "axPar": 0
-     }
-    },
-    "betaMax": 0,
-    "isqSteps": 0,
-    "wallSec": 0.362
+    "wallSec": 0.225
    },
    "sat:triton|two|q00|-|S=720|div=1|N=32": {
     "key": "sat:triton|two|q00|-|S=720|div=1|N=32",
@@ -9140,7 +9065,82 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.371
+    "wallSec": 0.187
+   },
+   "sat:titan|two|q10|-|S=720|div=1|N=32": {
+    "key": "sat:titan|two|q10|-|S=720|div=1|N=32",
+    "spec": {
+     "sat": "titan",
+     "sys": "two",
+     "kind": "q10",
+     "S": 720,
+     "div": 1,
+     "N": 32,
+     "wins": [
+      8,
+      16,
+      32
+     ]
+    },
+    "h": 0.0191303672326,
+    "status": "run",
+    "steps": 23041,
+    "stop": "revMax",
+    "complete": true,
+    "nan": false,
+    "unbound": false,
+    "dt": 0.0191303672326,
+    "warnings": 0,
+    "windows": {
+     "8": {
+      "N": 8,
+      "complete": true,
+      "t1": 110.19379508725258,
+      "sidDays": 15.94238933553452,
+      "sidRmsDays": 2.1613651032385544e-11,
+      "aps": -56710.78479162719,
+      "apsE": 0.02881994350587113,
+      "node": 7.539237315242181e-8,
+      "nodeRms": 3.2043838632068567e-16,
+      "incMeanDeg": 27.07855321560183,
+      "eMean": 0.02882049849307881,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "16": {
+      "N": 16,
+      "complete": true,
+      "t1": 220.38759017396438,
+      "sidDays": 15.94238933549566,
+      "sidRmsDays": 9.152566884839345e-11,
+      "aps": -56710.8016728872,
+      "apsE": 0.028819940185651937,
+      "node": 6.604565939179787e-8,
+      "nodeRms": 7.270491963965417e-16,
+      "incMeanDeg": 27.078553215604305,
+      "eMean": 0.028820498493079303,
+      "axSat": 0,
+      "axPar": 0
+     },
+     "32": {
+      "N": 32,
+      "complete": true,
+      "t1": 440.77518034602406,
+      "sidDays": 15.94238933542511,
+      "sidRmsDays": 3.258791319719381e-10,
+      "aps": -56710.81564681067,
+      "apsE": 0.028819926904776333,
+      "node": 3.287792928583418e-8,
+      "nodeRms": 7.516685089401499e-16,
+      "incMeanDeg": 27.078553215599207,
+      "eMean": 0.028820498493079136,
+      "axSat": 0,
+      "axPar": 0
+     }
+    },
+    "betaMax": 0,
+    "isqSteps": 0,
+    "wallSec": 0.277
    },
    "sat:triton|two|q10|-|S=720|div=1|N=32": {
     "key": "sat:triton|two|q10|-|S=720|div=1|N=32",
@@ -9215,7 +9215,7 @@
     },
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 0.244
+    "wallSec": 0.234
    }
   }
  },
@@ -19743,100 +19743,100 @@
    "two|nodrag|h/1": {
     "n": 12,
     "steps": 276492,
-    "wallSec": 4.171
+    "wallSec": 3.305
    },
    "three|drag|h/4": {
     "n": 6,
     "steps": 552971,
-    "wallSec": 354.86300000000006
+    "wallSec": 282.577
    },
    "two|drag|h/4": {
     "n": 6,
     "steps": 552966,
-    "wallSec": 162.61
+    "wallSec": 121.94400000000002
    },
    "three|drag|h/2": {
     "n": 6,
     "steps": 276488,
-    "wallSec": 185.61199999999997
+    "wallSec": 126.23699999999998
    },
    "two|drag|h/2": {
     "n": 6,
     "steps": 276486,
-    "wallSec": 81.529
+    "wallSec": 58.208000000000006
    },
    "three|drag|h/1": {
     "n": 6,
     "steps": 138247,
-    "wallSec": 98.216
+    "wallSec": 64.71300000000001
    },
    "two|drag|h/1": {
     "n": 6,
     "steps": 138246,
-    "wallSec": 44.93599999999999
+    "wallSec": 29.182
    },
    "three|nodrag|h/4": {
     "n": 12,
     "steps": 1105942,
-    "wallSec": 8.029
+    "wallSec": 5.170000000000001
    },
    "two|nodrag|h/4": {
     "n": 12,
     "steps": 1105932,
-    "wallSec": 6.5
+    "wallSec": 4.449000000000001
    },
    "three|nodrag|h/2": {
     "n": 12,
     "steps": 552976,
-    "wallSec": 5.638
+    "wallSec": 3.767
    },
    "two|nodrag|h/2": {
     "n": 12,
     "steps": 552972,
-    "wallSec": 5.035
+    "wallSec": 3.706
    },
    "three|nodrag|h/1": {
     "n": 12,
     "steps": 276494,
-    "wallSec": 4.147
+    "wallSec": 3.46
    }
   },
   "rate": {
    "two|nodrag|h/1": {
-    "rateStepsPerSec": 66289.13929513306
+    "rateStepsPerSec": 83658.69894099848
    },
    "three|drag|h/4": {
-    "rateStepsPerSec": 1558.2661477809743
+    "rateStepsPerSec": 1956.8860876858344
    },
    "two|drag|h/4": {
-    "rateStepsPerSec": 3400.5657708628005
+    "rateStepsPerSec": 4534.589647707144
    },
    "three|drag|h/2": {
-    "rateStepsPerSec": 1489.601965390169
+    "rateStepsPerSec": 2190.2294889770833
    },
    "two|drag|h/2": {
-    "rateStepsPerSec": 3391.2595518159183
+    "rateStepsPerSec": 4749.965640461792
    },
    "three|drag|h/1": {
-    "rateStepsPerSec": 1407.581249490918
+    "rateStepsPerSec": 2136.309551403891
    },
    "two|drag|h/1": {
-    "rateStepsPerSec": 3076.5088125333814
+    "rateStepsPerSec": 4737.372352820232
    },
    "three|nodrag|h/4": {
-    "rateStepsPerSec": 137743.4300660107
+    "rateStepsPerSec": 213915.2804642166
    },
    "two|nodrag|h/4": {
-    "rateStepsPerSec": 170143.38461538462
+    "rateStepsPerSec": 248579.90559676327
    },
    "three|nodrag|h/2": {
-    "rateStepsPerSec": 98080.1702731465
+    "rateStepsPerSec": 146794.79692062648
    },
    "two|nodrag|h/2": {
-    "rateStepsPerSec": 109825.62065541212
+    "rateStepsPerSec": 149209.92984349703
    },
    "three|nodrag|h/1": {
-    "rateStepsPerSec": 66673.25777670604
+    "rateStepsPerSec": 79911.56069364162
    }
   }
  },
@@ -19852,41 +19852,41 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0.157
+   "wallSec": 0.143
   },
   "T": {
    "wallSec": 0.001
   },
   "E": {
-   "wallSec": 500.34
+   "wallSec": 367.562
   },
   "K": {
-   "wallSec": 0.004
+   "wallSec": 0.001
   },
   "W": {
    "wallSec": 0.001
   },
   "B": {
-   "wallSec": 0.003
+   "wallSec": 0.001
   }
  },
  "stats": {
   "runs": 108,
   "steps": 5806212
  },
- "elapsedS": 502.757,
+ "elapsedS": 369.652,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第315便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T19:28:20.271Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:36:32.239Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w306a-decl305.json",
@@ -19973,11 +19973,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1357,
-   "segments": 1188,
-   "closureShare": 0.2844
+   "names": 1358,
+   "segments": 1189,
+   "closureShare": 0.2848
   },
-  "scopeSha256": "4b716315cc2b350ccb3677986a3764a801a8de620dd567d67d4ee55f9531b836",
+  "scopeSha256": "7fa217bf4930e7bfda43d35e555cbd64454cf71d4a7eb0ec389ea8252fbdf096",
   "scopeComplete": true,
   "inputsStable": [
    {

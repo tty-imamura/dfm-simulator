@@ -51,7 +51,8 @@ const REALMASS_IDS_325 = (() => { try { const j = JSON.parse(fs.readFileSync(pat
 //   (凍結の写し tests/fixtures/xklock-w326a.json の分類 1〔X_k := G_0/c_0²〕・分類 2〔G_0 := X_k c_0²〕—— 宣言から)。読むのは ids だけ(正本の入力には入れない —— 凍結の写し)
 const XKLOCK_FILE_326 = 'tests/fixtures/xklock-w326a.json';
 const XKLOCK_IDS_326 = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, XKLOCK_FILE_326), 'utf8')); return Object.entries(j.books || {}).filter(([, v]) => v && (v.kind === 'class1' || v.kind === 'class2')).map(([k]) => k); } catch { return []; } })();
-export const HARNESS_VERSION = 'w291b-pnsources-9';   // 第326便(統括 —— AN530): 物理対応ロックの移行で宣言を変えた本の差を記録だけ(changedByXkLock326・sigChangedByXkLock326)
+export const HARNESS_VERSION = 'w291b-pnsources-10';   // 第369便(統括 —— 鎖の後の転記照合で拾った): 第369便が宣言を変えた本の差を記録だけ —— geoPN の宣言を基点の 0 から 1 へ変えた本の署名の差(sigChangedByGeoPnDecl369)と、天体の数の宣言が基点と違う本の軌道の差・署名の差(changedByBodyCount369・sigChangedByBodyCount369)。どちらも宣言から導く(行の欄 geoPnDecl369・bodyCount369 —— ID の一覧を持たない)
+// 旧: 'w291b-pnsources-9';   // 第326便(統括): 物理対応ロックの移行で宣言を変えた本の差を記録だけ(changedByXkLock326・sigChangedByXkLock326)
 // 旧: 'w291b-pnsources-8';   // 第325便(統括 —— 原仮定者の回答(2026-11-03 —— AN528)「実在天体なら、f=1に質量を修正」): 質量の倍率を観測の値(倍率 1)へ戻した実在天体の本(凍結の写し tests/fixtures/realmass-w325e.json の ids —— 宣言から)の軌道の差・署名の差は 1PN の源集合の契約の外 —— 源が増えていない本だけ changedByRealMass325・sigChangedByRealMass325 に記録(差に数えない)
 // 以前の版: w291b-pnsources-7 —— 下の注   // 第302便h(原仮定者の裁定(第92報)AN304 ②・R186 —— 第302便a): 慣性決定力の本の強さの鍵を gain から Wbg へ同値移行した本(宣言から —— 基点の relativeDrag.gain が今の Wbg の移行〔1/Wbg が同じ double・gain 0 は OFF〕で、署名の差が relativeDrag の強さの鍵だけ)の署名の差は記録だけ(sigChangedByWbg302 —— 差に数えない)
 // 以前の版の記録:   // w291b-pnsources-6 —— 第299便e(原仮定者の裁定(第89報)④・R174): 次元の宣言を基点の二次元から三次元(physics.coord:"3d")へ変えた本(参照模型 8 本 —— 宣言から導く)のうち 1PN の源が増えていない本の差・署名の差は、1PN の源集合の契約の外(別の步 dfmStep3・倍精度の状態)—— 記録だけ(changedByCoord3d299・sigChangedByCoord3d299)
@@ -217,7 +218,11 @@ if (IS_MAIN) {
       // 第325便(AN528): 質量の倍率を観測の値へ戻した実在天体の本(凍結の写しの ids —— 宣言から)
       realMass325: bm.has(r.id) && REALMASS_IDS_325.includes(r.id),
       // 第326便(AN530): 物理対応ロックの移行で宣言を変えた在位の本(凍結の写しの分類 1・2 —— 宣言から)
-      xkLock326: bm.has(r.id) && XKLOCK_IDS_326.includes(r.id) };
+      xkLock326: bm.has(r.id) && XKLOCK_IDS_326.includes(r.id),
+      // 第369便(統括): geoPN の宣言を基点の 0 から 1 へ変えた本(宣言から —— 基点の geoPN が 0・いまの geoPN が 1)
+      geoPnDecl369: bm.has(r.id) && b.geoPN === 0 && r.geoPN === 1,
+      // 第369便(統括): 天体の数の宣言が基点と違う本(宣言から —— 基点の n といまの n。置き方を作り直した本)
+      bodyCount369: bm.has(r.id) && Number.isInteger(b.n) && Number.isInteger(r.n) && r.n !== b.n };
   });
   // 第292便(統合): 基点の html に無い本(新設の本)は「前後」の判定の外(newInNow に記録だけ・差にも署名の不一致にも数えない)
   const newInNow = rows.filter((r) => !r.inBase).map((r) => r.id);
@@ -250,9 +255,17 @@ if (IS_MAIN) {
   const sigChangedByRealMass325 = rows.filter((r) => r.inBase && r.sigSame === false && r.realMass325 && !r.srcIncreased).map((r) => r.id);
   // 第326便(統括 —— AN530): 物理対応ロックの移行で宣言を変えた本 —— X_k(と分類 2 の G_0)が変わったので署名が動き、G_0 が効く本は軌道も動く。
   //   1PN の源集合の契約(源の数)の外。源が増えていない本だけ軌道の差を changedByXkLock326 に・署名の差は源の増減に依らず sigChangedByXkLock326 に記録(差に数えない)
-  const changedByXkLock326 = rows.filter((r) => r.inBase && !r.bitSame && !r.inertialLaw && r.xkLock326 && !r.srcIncreased && changedByLambdaPn297.indexOf(r.id) < 0 && changedByCoord3d299.indexOf(r.id) < 0 && changedByRealMass325.indexOf(r.id) < 0).map((r) => r.id);
+  // 第369便(統括): 天体の数の宣言が基点と違う本(置き方を作り直した本)—— 基点と今で天体の数が違うので、軌道の指紋も署名も違う。1PN の源集合の契約(源の数)の外。
+  //   源が増えていない本だけ軌道の差を changedByBodyCount369 に・署名の差を sigChangedByBodyCount369 に記録(差に数えない)。物理対応ロックの移行の本でもある時は、
+  //   軌道の差をこちらに記録する(移行だけの時の軌道は、作り直しの前の正本で基点と同じだった —— 軌道の差は作り直しから来る)
+  const changedByBodyCount369 = rows.filter((r) => r.inBase && !r.bitSame && !r.inertialLaw && r.bodyCount369 && !r.srcIncreased && changedByLambdaPn297.indexOf(r.id) < 0 && changedByCoord3d299.indexOf(r.id) < 0 && changedByRealMass325.indexOf(r.id) < 0).map((r) => r.id);
+  const sigChangedByBodyCount369 = rows.filter((r) => r.inBase && r.sigSame === false && r.bodyCount369).map((r) => r.id);
+  // 第369便(統括): geoPN の宣言を基点の 0 から 1 へ変えた本 —— 宣言が変わったので署名が動く。軌道の差は「1PN の源が増えた本」の差のまま(changed に数える)。
+  //   署名の差だけを sigChangedByGeoPnDecl369 に記録(署名の不一致に数えない)
+  const sigChangedByGeoPnDecl369 = rows.filter((r) => r.inBase && r.sigSame === false && r.geoPnDecl369).map((r) => r.id);
+  const changedByXkLock326 = rows.filter((r) => r.inBase && !r.bitSame && !r.inertialLaw && r.xkLock326 && !r.srcIncreased && changedByLambdaPn297.indexOf(r.id) < 0 && changedByCoord3d299.indexOf(r.id) < 0 && changedByRealMass325.indexOf(r.id) < 0 && changedByBodyCount369.indexOf(r.id) < 0).map((r) => r.id);
   const sigChangedByXkLock326 = rows.filter((r) => r.inBase && r.sigSame === false && r.xkLock326).map((r) => r.id);
-  const changed = rows.filter((r) => r.inBase && !r.bitSame && !r.inertialLaw && changedByLambdaPn297.indexOf(r.id) < 0 && changedByCoord3d299.indexOf(r.id) < 0 && changedByRealMass325.indexOf(r.id) < 0 && changedByXkLock326.indexOf(r.id) < 0).map((r) => r.id);
+  const changed = rows.filter((r) => r.inBase && !r.bitSame && !r.inertialLaw && changedByLambdaPn297.indexOf(r.id) < 0 && changedByCoord3d299.indexOf(r.id) < 0 && changedByRealMass325.indexOf(r.id) < 0 && changedByXkLock326.indexOf(r.id) < 0 && changedByBodyCount369.indexOf(r.id) < 0).map((r) => r.id);
   const increased = rows.filter((r) => r.srcIncreased).map((r) => r.id);
   const changedNotIncreased = changed.filter((id) => !increased.includes(id));
   const increasedUnchanged = increased.filter((id) => !changed.includes(id));
@@ -263,8 +276,8 @@ if (IS_MAIN) {
   const A = { n: rows.length, kf0Books: rows.filter((r) => r.kf0).length, increased, increasedN: increased.length };
   const B = { steps: SPEC.bitSteps, dt: HN.evalExpr('DT'), bitSame: rows.filter((r) => r.bitSame).length, changed, changedNotIncreased, increasedUnchanged,
     sigSame: rows.filter((r) => r.sigSame === true).length,
-    sigDiff: rows.filter((r) => r.inBase && !r.sigSame && sigChangedByGeo4Migration.indexOf(r.id) < 0 && sigChangedByLambdaPn297.indexOf(r.id) < 0 && sigChangedByTimeStd297.indexOf(r.id) < 0 && sigChangedByCoord3d299.indexOf(r.id) < 0 && sigChangedByWbg302.indexOf(r.id) < 0 && sigChangedByRealMass325.indexOf(r.id) < 0 && sigChangedByXkLock326.indexOf(r.id) < 0).map((r) => r.id),
-    newInNow, changedByInertialLaw, sigChangedByGeo4Migration, changedByLambdaPn297, sigChangedByLambdaPn297, sigChangedByTimeStd297, changedByCoord3d299, sigChangedByCoord3d299, sigChangedByWbg302, changedByRealMass325, sigChangedByRealMass325, changedByXkLock326, sigChangedByXkLock326, nullPhysicsKF0: nullPhysics,
+    sigDiff: rows.filter((r) => r.inBase && !r.sigSame && sigChangedByGeo4Migration.indexOf(r.id) < 0 && sigChangedByLambdaPn297.indexOf(r.id) < 0 && sigChangedByTimeStd297.indexOf(r.id) < 0 && sigChangedByCoord3d299.indexOf(r.id) < 0 && sigChangedByWbg302.indexOf(r.id) < 0 && sigChangedByRealMass325.indexOf(r.id) < 0 && sigChangedByXkLock326.indexOf(r.id) < 0 && sigChangedByGeoPnDecl369.indexOf(r.id) < 0 && sigChangedByBodyCount369.indexOf(r.id) < 0).map((r) => r.id),
+    newInNow, changedByInertialLaw, sigChangedByGeo4Migration, changedByLambdaPn297, sigChangedByLambdaPn297, sigChangedByTimeStd297, changedByCoord3d299, sigChangedByCoord3d299, sigChangedByWbg302, changedByRealMass325, sigChangedByRealMass325, changedByXkLock326, sigChangedByXkLock326, sigChangedByGeoPnDecl369, changedByBodyCount369, sigChangedByBodyCount369, nullPhysicsKF0: nullPhysics,
     errors: rows.filter((r) => r.err && r.inBase).map((r) => r.id + ': ' + r.err), nanNow: rows.filter((r) => r.nan).map((r) => r.id) };
   const F = { conformant: confRows.filter((r) => r.conf.ok).map((r) => r.id), outside: confRows.filter((r) => !r.conf.ok).map((r) => ({ id: r.id, reasons: r.conf.reasons })),
     reasonTally, note: '表示だけ(実行は禁止しない)—— 条件内でも観測一致の主張ではない' };

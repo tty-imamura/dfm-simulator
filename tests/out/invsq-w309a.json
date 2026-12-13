@@ -3,7 +3,7 @@
  "libVersion": "w309a-invsq-lib-1",
  "generator": "tests/exp-w309a-invsq.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第103報)正確な引きずり(修正版)①球体による引きずり ②各引きずりは慣性決定力(質量に比例・距離の二乗に反比例)に比例しトータルの慣性決定力(背景・自分自身の体積平均を含む)で割る ③球の半径は dragCore の半径 ⑤回転は引きずる側の球の近い側と遠い側の移動の差分 ⑥軸は引きずられる側の球の近い側と遠い側の回転引きずりの差分 ⑦鏡映の向き ⑧軸方向で弱い・第104報 AN363(dragCore の既定)・決断事項 AN359・AN363・統括の検証項目 R218",
  "invSqVersion": "w310a-invsq-wbg0-1",
  "invSqLaw": "invsq-ball-total-ratio",
@@ -2406,43 +2406,43 @@
  "ok": true,
  "timing": {
   "Q": {
-   "wallSec": 1.059
+   "wallSec": 1.179
   },
   "P": {
-   "wallSec": 0.006
+   "wallSec": 0.011
   },
   "A": {
-   "wallSec": 0.256
+   "wallSec": 0.369
   },
   "E": {
-   "wallSec": 0.416
+   "wallSec": 0.443
   },
   "T": {
-   "wallSec": 0.026
+   "wallSec": 0.041
   },
   "B": {
-   "wallSec": 0.133
+   "wallSec": 0.127
   },
   "D": {
-   "wallSec": 0.226
+   "wallSec": 0.171
   },
   "G": {
-   "wallSec": 0.051
+   "wallSec": 0.043
   }
  },
- "elapsedS": 4.086,
+ "elapsedS": 4.514,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第309便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:33.246Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:03:14.208Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -2452,9 +2452,9 @@
    },
    {
     "file": "tests/out/bevel-w308a.json",
-    "bytes": 87044,
-    "sha256": "7ee780637a373a9085e5e58a49ee68d5d7afee63abadbf33852be3a306669e1b",
-    "mtime": "2026-12-09T21:21:24.267Z"
+    "bytes": 87047,
+    "sha256": "fdbf20a650b35aa65a0fa970044c0764ff1231444d2e737d9c34398a77e6b11e",
+    "mtime": "2026-12-12T15:27:13.952Z"
    }
   ],
   "code": [
@@ -2567,11 +2567,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1363,
-   "segments": 1194,
-   "closureShare": 0.286
+   "names": 1364,
+   "segments": 1195,
+   "closureShare": 0.2865
   },
-  "scopeSha256": "bfecd353559f560440a16c1cb799e0669c0d17f4ed0ab3e5d8ae77388be4e364",
+  "scopeSha256": "1a5872dae28904c6b702e575aba72ef8448138f9960382f133d427a63deae0b8",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -2582,7 +2582,7 @@
    },
    {
     "file": "tests/out/bevel-w308a.json",
-    "stableSha256": "1d7ba557ee5ddb28ece744a980aa05b4146b618558ecb6ee0ec74b446816f1fc",
+    "stableSha256": "6b4d44f4aff5aba116bb8b225fdc823a32c5961ad39dbb2434a3cbb1b919bb2b",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",

@@ -282,7 +282,7 @@
      "max": 0
     }
    },
-   "wallSec": 88.224
+   "wallSec": 78.72
   },
   "m5h2": {
    "key": "m5h2",
@@ -508,7 +508,7 @@
      "max": 0
     }
    },
-   "wallSec": 89.953
+   "wallSec": 77.074
   },
   "h": {
    "key": "h",
@@ -734,7 +734,7 @@
      "max": 0
     }
    },
-   "wallSec": 47.651
+   "wallSec": 36.429
   },
   "m5": {
    "key": "m5",
@@ -960,7 +960,7 @@
      "max": 0
     }
    },
-   "wallSec": 46.235
+   "wallSec": 36.144
   },
   "transfer": {
    "key": "transfer",
@@ -1186,7 +1186,7 @@
      "max": 0.006420567838183037
     }
    },
-   "wallSec": 57.44
+   "wallSec": 47.69
   },
   "flat2d": {
    "key": "flat2d",
@@ -1399,7 +1399,7 @@
    },
    "conserved": null,
    "drag": null,
-   "wallSec": 4.946
+   "wallSec": 3.935
   },
   "flat2dh2": {
    "key": "flat2dh2",
@@ -1612,7 +1612,7 @@
    },
    "conserved": null,
    "drag": null,
-   "wallSec": 9.932
+   "wallSec": 6.81
   },
   "probe": {
    "key": "probe",
@@ -1678,7 +1678,7 @@
      ]
     }
    },
-   "wallSec": 1.968
+   "wallSec": 1.322
   }
  },
  "stepDependence": {
@@ -1924,28 +1924,28 @@
  "ok": true,
  "timing": {
   "h2": {
-   "wallSec": 88.224
+   "wallSec": 78.72
   },
   "m5h2": {
-   "wallSec": 89.953
+   "wallSec": 77.074
   },
   "h": {
-   "wallSec": 47.651
+   "wallSec": 36.429
   },
   "m5": {
-   "wallSec": 46.235
+   "wallSec": 36.144
   },
   "transfer": {
-   "wallSec": 57.44
+   "wallSec": 47.69
   },
   "flat2d": {
-   "wallSec": 4.946
+   "wallSec": 3.935
   },
   "flat2dh2": {
-   "wallSec": 9.932
+   "wallSec": 6.81
   },
   "probe": {
-   "wallSec": 1.968
+   "wallSec": 1.322
   }
  },
  "notClaim": [
@@ -1957,14 +1957,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第300便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T18:59:44.639Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:14:07.870Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -2053,11 +2053,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1389,
-   "segments": 1220,
-   "closureShare": 0.2907
+   "names": 1390,
+   "segments": 1221,
+   "closureShare": 0.2912
   },
-  "scopeSha256": "085acef53cc9867b2fbe777d0b75b0ffcf1ac2efc232f88645b02beeab3adb42",
+  "scopeSha256": "27e6647ad21f889af748f8ba2abcc28652422698dda44d859fe80e28947f3c4b",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -2069,5 +2069,5 @@
   ],
   "stableHashVersion": "w282e-stable-1"
  },
- "elapsedS": 194.732
+ "elapsedS": 162.52
 }

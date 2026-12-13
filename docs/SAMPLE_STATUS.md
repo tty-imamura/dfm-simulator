@@ -1,4 +1,4 @@
-# サンプル状況一覧(v1.50-b368・第279便a)
+# サンプル状況一覧(v1.50-b369・第279便a)
 
 > **この文書は生成物である —— 手で直さない。** 器 `tests/exp-w279a-samplestatus.mjs` が、原稿 `tests/data-w279a-samplestatus-src.json`(目的・状況・根拠 ID)と正本 `tests/out/calaudit-w249.json`(verdictLedger)・`tests/out/charonwin-w278b.json`(冥王星–カロンの同一定義の比較値)から作り、`beta/index.html` の生成領域 `sample-status` と正本 `tests/out/samplestatus-w279a.json` を同時に書く。QA `docs.sampleStatus-sync`(この表 ↔ html ↔ 正本)と `preset.statusLedger-sync`(html の較正欄 ↔ calaudit)が照合する。
 > 原仮定者の裁定(第69報)「各サンプルについて目的と状況を一覧化する(一覧の情報はサンプルの『概要』で利用する)」への対応。アプリの「説明」タブの 🔖概要(1 行 3 節「目的。状況。較正。」)と状態チップは、この表と同じ宣言から出ている。
@@ -15,13 +15,13 @@
 ## 集計
 
 - 掲載 **126 本**(サンプル一覧に出る在位の本 —— 群 14・うち 0 本の群 4)。状況と較正の集計は掲載の本で数える。
-- 状況: **達 87・部分 37・未達 2・対象外 0**。
+- 状況: **達 88・部分 36・未達 2・対象外 0**。
 - 較正: 4 値(合/量限定合/否/保留)**0/2/1/16**(台帳の転記)・判定保留(量定義不一致)**0**・較正対象外 **107**。
 - 量の 5 区分(正本 `tests/out/calaudit-w249.json` の summary.tally の転記 —— 来歴の欄であって合否ではない): 合 **48**・窓 **0**・否 **3**・従 **2**・転 **117**。
 
 | 群 | 本数 | 達 | 部分 | 未達 | 4 値の本 | 判定保留(量定義不一致) | 較正対象外 |
 |---|---|---|---|---|---|---|---|
-| 🧭 運動と時空 | 11 | 9 | 2 | 0 | 0 | 0 | 11 |
+| 🧭 運動と時空 | 11 | 10 | 1 | 0 | 0 | 0 | 11 |
 | 🌌 銀河の力学 | 9 | 9 | 0 | 0 | 0 | 0 | 9 |
 | 🪐 天体の機構 | 16 | 14 | 2 | 0 | 0 | 0 | 16 |
 | ⏱️ 時計と重力 | 5 | 5 | 0 | 0 | 0 | 0 | 5 |
@@ -46,7 +46,7 @@
 | 🐌 | `inertialDragPair` | 慣性引きずりの 2 体 — 座標の差分で動かす並進引きずり | 法則版 inertial の並進引きずりを宣言した本だけで走らせ近点移動と上界を測る | 達・合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装(根拠: `tests/out/inertial-w290c.json`) | 較正対象外 | — | — | — |
 | 🌐 | `coord3dKeplerTilt` | 傾いた軌道面の二体 — 三次元の楕円(原理) | 三次元の座標で傾いた軌道面の楕円を走らせ周期と軌道面の保存を測る | 達・零試験で二次元とビット同一・周期の差は相対 7.9e-4(刻み 1/2 で 2.1e-4)・軌道面のずれ 4.1e-5°・三次元の引きずりは第 2 段(根拠: `tests/out/coord3d-w298a.json`) | 較正対象外 | — | — | — |
 | 🎲 | `coord3dSpinPrecess` | 自転軸の歳差 — 1 粒子だけ軸を有効化(原理) | 三次元で 1 粒子だけ自転軸を有効化し宣言した歳差で回す表示を確かめる | 達・軸は解析値と 2.5e-16 で一致・傾きは保存・歳差は規定運動でトルクからは求めない・軸は力に入らない(根拠: `tests/out/coord3d-w298a.json`) | 較正対象外 | — | — | — |
-| 🔄 | `twoBodyGyro3d` | ジャイロトルク効果 —— 天体が 2 つ(起こす/倒すと歳差の 2 つの経路・比率のノブ・三次元) | 天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る | 部分・歳差 +25.31°/周・8 周の後の傾き 167.56°・共回転の受け手が倒れる —— 読みは 2 つ・未決(根拠: `tests/out/gyro-w368a.json`) | 較正対象外 | — | — | — |
+| 🔄 | `twoBodyGyro3d` | ジャイロトルク効果 —— 天体が 2 つ(起こす/倒すと歳差の 2 つの経路・比率のノブ・三次元) | 天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る | 達・歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは観測未照合(根拠: `tests/out/gyro-w368a.json`) | 較正対象外 | — | — | — |
 | 👥 | `twoBodyOnly3d` | 天体が 2 つだけの宇宙 — 互いに慣性と座標を決め合う(質量比 1:10・三次元) | 天体が 2 つだけの宇宙で、互いの引きずりと局所重力の決まり方を見る | 達・引きずりと局所重力の比 = 質量の比 10・共通の並進は門 1e-10 の内・近点の比 1.1100(h/4)(根拠: `tests/out/twobody-w357e.json`) | 較正対象外 | — | — | — |
 | ♊ | `binaryCheckEqualInertial3d` | 連星の検証サンプル(等質量・三次元)— K1 の規則と (1 + (4/3)η) の物差し | 連星の geoPN=3 三次元の検証サンプル(等質量)—— OFF を差し引いた近点の移動の比を 1 + (4/3)η と並べる | 達・比 1.3331(h/4・c₀ = 30)・1 + (4/3)η = 1.33333(根拠: `tests/out/binbooks-w322b.json`) | 較正対象外 | — | — | — |
 | ⚖️ | `binaryCheckRatio3Inertial3d` | 連星の検証サンプル(質量比 1:3・三次元)— K1 の規則と (1 + (4/3)η) の物差し | 連星の geoPN=3 三次元の検証サンプル(質量比 1:3)—— 近点の移動の比が質量比で変わるのを 1 + (4/3)η と並べる | 達・比 1.2498(h/4・c₀ = 30)・1 + (4/3)η = 1.25000(根拠: `tests/out/binbooks-w322b.json`) | 較正対象外 | — | — | — |
@@ -93,8 +93,8 @@
 |---|---|---|---|---|---|---|---|---|
 | ⏱️ | `gclock` | 重力による時計の遅れ | 重力の強さだけを変えて時計の遅れを比べる | 達・τ/t と解析値の差 1.1×10⁻⁵(根拠: `new.gclock`) | 較正対象外 | — | — | — |
 | 🛰️ | `grcal` | 弱場GR較正 — GPS・光・シャピロ | 時計・光の偏向・遅延を 1 本の弱場則で出す | 達・式の値 5 つが事前登録窓 ±1% 内(縮尺模型)(根拠: `behavior.grcal3`, `grcal.clocks`) | 較正対象外 | — | — | — |
-| 🕰️ | `grcalGps` | GPS 時計差 — 重力項と速度項の分解 | GPS の時計差を重力項と速度項に分ける | 達・式の値 正味 38.50 μs/日が窓 ±1% 内(根拠: `behavior.grcal3`) | 較正対象外 | — | — | — |
-| 🌟 | `grcalLight` | 太陽縁の光偏向 — 1.75″ | 太陽縁の光の偏向を同じ場から出す | 達・式の値 1.7509″ が窓 ±1% 内(根拠: `behavior.grcal3`) | 較正対象外 | — | — | — |
+| 🕰️ | `grcalGps` | GPS 時計差 — 重力項と速度項の分解 | GPS の時計差を重力項と速度項に分ける | 達・式の値 正味 38.61 μs/日(地上の自転を含む)が窓 ±1% 内(根拠: `behavior.grcal3`) | 較正対象外 | — | — | — |
+| 🌟 | `grcalLight` | 太陽縁の光偏向 — 1.75″ | 太陽縁の光の偏向を同じ場から出す | 達・式の値 1.7510″ が窓 ±1% 内(根拠: `behavior.grcal3`) | 較正対象外 | — | — | — |
 | ⏲️ | `grcalShapiro` | シャピロ遅延 — 太陽の近くを往復する信号 | 太陽の近くを往復する信号の遅れを見せる | 達・式の値 281.0 μs が窓 ±1% 内(根拠: `behavior.grcal3`) | 較正対象外 | — | — | — |
 
 ## 💡 光の伝播(5 本)
@@ -105,7 +105,7 @@
 | 🌗 | `spinlens` | 回る星のレンズ — 非対称湾曲 | 回る星の場で光の曲がりが非対称になるかを見る | 達・非対称度 0.678・kF0 対照で 0(根拠: `spinlens.kframe-control`) | 較正対象外 | — | — | — |
 | 🔭 | `blens` | 連星重力レンズ | 上下の連星で光線束が曲がる向きを見る | 達・上下で偏向の符号が反転し門を通過(根拠: `behavior.blens`) | 較正対象外 | — | — | — |
 | 🌆 | `reddening` | 暗黒雲の赤化 — 体積吸収と波長依存 | 波長ごとの吸収で雲越しの光が赤へ寄るかを見る | 達・青/赤の比 0.0154 が窓内・用量反応は一定(根拠: `claim.reddening`) | 較正対象外 | — | — | — |
-| 🪞 | `mmPhaseToy` | 2腕の往復位相 — 正対照が先 | 2 本の腕を往復した光の位相差を正対照から測る | 達・正対照の位相差が解析式どおり(根拠: `behavior.mmPhase`) | 較正対象外 | — | — | — |
+| 🪞 | `mmPhaseToy` | 2腕の往復位相 — 水平の面・回転台 | 2 本の水平の腕の位相を、腕に並ぶ波長の数で数える | 達・正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)(根拠: `tests/out/mmphasedef-w369m.json`) | 較正対象外 | — | — | — |
 
 ## 📦 箱宇宙の実験(11 本)
 
@@ -113,7 +113,7 @@
 |---|---|---|---|---|---|---|---|---|
 | ☝️ | `boxone` | 箱宇宙 — 天体が 1 つだけの箱 | 天体が 1 つだけの箱で、並進が内部の相対の量に出ないかを見る | 達・並進ありと並進を引いた写しの 600 步の相対の量の差が門 1e-3 の内・走り直しで指紋が同じ(根拠: `tests/out/boxone-w357d.json`) | 較正対象外 | — | — | — |
 | 📦 | `boxtrans` | 箱宇宙 — 並進する箱 | 並進する箱の中で共動と時計を比べる | 達・共動 τ/t 0.9994・固有運動 0.9881 が門内(根拠: `box.trans-clocks`) | 較正対象外 | — | — | — |
-| 🌀 | `boxrot` | 箱宇宙 — 回る箱と空間の支え | 回る壁が軌道を支えるかを kF で比べる | 達・半径比 kF1 0.988・kF0 3.71(外部駆動)(根拠: `box.rot-support`) | 較正対象外 | — | — | — |
+| 🌀 | `boxrot` | 箱宇宙 — 回る背景の箱(座標変換) | 回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる | 達・1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60(根拠: `box.rot-support`, `tests/out/boxrot-w369q.json`) | 較正対象外 | — | — | — |
 | 📈 | `boxexpand` | 箱宇宙 — 膨張する箱(質点リング) | 膨張させた壁に内側がどこまで追随するかを測る | 達・追随は a でなく √a(比 0.9996)(根拠: `box.expand-sqrt`) | 較正対象外 | — | — | — |
 | 🫧 | `boxcomoving` | 箱宇宙 — UniverseBoxの完全共動 | 連続背景で完全共動と膨張の時計を見せる | 達・赤方偏移が規定 a(t) と相対 1e-6 未満(根拠: `box.redshift`) | 較正対象外 | — | — | — |
 | 🪢 | `boxbound` | 箱宇宙 — 束縛系は膨張に逆らえるか | 膨張の中で連星の束縛が残るかを測る | 達・宣言した膨張率と時間窓の門を通過(根拠: `behavior.boxbound`) | 較正対象外 | — | — | — |
@@ -233,144 +233,144 @@
 > **測った値の転記であって判定ではない**(第282便・原仮定者の指示 2026-09-26)。時間は html の生成領域に入れない(時間で html を変えない)。数は `tests/lib-w281a-regentable.mjs`(段の実測秒)・`tests/out/calaudit-w249.json`(各本の壁時計)・`tests/out/qa-results-full-beta.json`(試験ごとの所要 ms)の転記で、走行のたびに変わる。
 
 - **較正走行(calaudit)**: 較正母集団の各本を calaudit が走らせた壁時計(段 dt / dt/2 / dt/4 の和・`presets[].run.timeBudget[].wallSec`。第283便c: dt/8 は常時の鎖から外した —— 旧形式の記録だけ dt/8 を 1 回数える・転記した段〔再利用〕は和に入れず「元 N s」を添える)。母集団の外の本は「—」。
-- **再利用 h2/h4 の内訳**(第284便c): 転記した段は **h2**(dt/2 の同一便の再走の転記 —— h の生の走行がビット一致・`skippedBy:"reuse-dt2"`)17 段(元の走行 409 s)・**h4**(同一契約の dt/4 の転記 —— `skippedBy:"reuse"`)3 段(元の走行 92.3 s)。第284便c から dt/4 は常時の鎖では例外の登録簿の本だけ(登録の外の本は dt/4 の段が無い)。**転記は収束の証明ではない**。
+- **再利用 h2/h4 の内訳**(第284便c): 転記した段は **h2**(dt/2 の同一便の再走の転記 —— h の生の走行がビット一致・`skippedBy:"reuse-dt2"`)3 段(元の走行 35.9 s)・**h4**(同一契約の dt/4 の転記 —— `skippedBy:"reuse"`)0 段(元の走行 0.00 s)。第284便c から dt/4 は常時の鎖では例外の登録簿の本だけ(登録の外の本は dt/4 の段が無い)。**転記は収束の証明ではない**。
 - **再生成の段**: 下の「再生成の段の表」に段ごとの実測秒と対象の本を置いた(第318便 —— 本の表の段の列は外した)。段の所要は対象の本で共有する(本ごとに足し上げない)。
-- **宣言の無い段**(どの本に関与するかを宣言していない 181 段・実測 10051 s —— うち **html を読まない段** 173 段・実測 9843 s〔対象が lib・CSV・正本 —— html の変更では作り直さない〕・**物理の部分(htmlPhys)の段** 7 段・実測 208 s〔第325便a —— 段が読むと宣言した html の部分だけで比べる。版名・説明だけの差では作り直さない〕・**html の全文を文字列で読むと宣言した段** 1 段・実測 0.00 s〔第327便c —— 物理は読まず全文の語を数える(理由を宣言)〕・**対象 html の全体に縛られる段** 0 段・実測 0.00 s)と**常時群**(14 段・実測 1035 s・毎回走る)は下の「再生成の段の表」で区分「html を読まない」「物理の部分(htmlPhys)」「html の全文(宣言)」「宣言なし(html 全体)」「常時群」として載せる。現行の段 398 段の実測秒の和 86156 s(23.93 h・逐次の上限。履歴の段は除く)。
-- **保存 QA の来歴**(第320便d): 保存物は版名 `v1.50-b368`・commit 971c6ec・2026-12-10T09:21:54.772Z・対象 html の sha f9dd10e13373 —— 今の html(版名 `v1.50-b368`)に対して この html の QA の保存物。
-- **保存 QA**: `tests/out/qa-results-full-beta.json`(2004 試験・全体 11499 s・commit 971c6ec)のうち、**その本の claims が挙げる testId と、原稿 `tests/data-w279a-samplestatus-src.json` の `qaTargets` がその本を挙げた試験**(帰属 w283e-1 —— 試験の id の部分文字列では帰属させない)の所要の和と本数(1 つの試験が複数の本に数えられうる —— 本ごとの列は重なりを含む)。どちらにも無い本は「帰属なし」(6 本)。内訳は所要の上位 3。
+- **宣言の無い段**(どの本に関与するかを宣言していない 181 段・実測 10051 s —— うち **html を読まない段** 173 段・実測 9843 s〔対象が lib・CSV・正本 —— html の変更では作り直さない〕・**物理の部分(htmlPhys)の段** 7 段・実測 208 s〔第325便a —— 段が読むと宣言した html の部分だけで比べる。版名・説明だけの差では作り直さない〕・**html の全文を文字列で読むと宣言した段** 1 段・実測 0.00 s〔第327便c —— 物理は読まず全文の語を数える(理由を宣言)〕・**対象 html の全体に縛られる段** 0 段・実測 0.00 s)と**常時群**(14 段・実測 1035 s・毎回走る)は下の「再生成の段の表」で区分「html を読まない」「物理の部分(htmlPhys)」「html の全文(宣言)」「宣言なし(html 全体)」「常時群」として載せる。現行の段 400 段の実測秒の和 86189 s(23.94 h・逐次の上限。履歴の段は除く)。
+- **保存 QA の来歴**(第320便d): 保存物は版名 `v1.50-b369`・commit 54526a0・2026-12-13T04:56:16.045Z・対象 html の sha 542f76a1fc6c —— 今の html(版名 `v1.50-b369`)に対して この html の QA の保存物。
+- **保存 QA**: `tests/out/qa-results-full-beta.json`(2013 試験・全体 8436 s・commit 54526a0)のうち、**その本の claims が挙げる testId と、原稿 `tests/data-w279a-samplestatus-src.json` の `qaTargets` がその本を挙げた試験**(帰属 w283e-1 —— 試験の id の部分文字列では帰属させない)の所要の和と本数(1 つの試験が複数の本に数えられうる —— 本ごとの列は重なりを含む)。どちらにも無い本は「帰属なし」(6 本)。内訳は所要の上位 3。
 
 | 本 | 較正走行(s) | 段別(s) | 保存 QA(s・本数) | QA の内訳(上位 3) |
 |---|---|---|---|---|
-| ⚾ `projectile` | — | — | 0.02・2 | `preset.projectile` 0.02・`projectile.layout` 0.00 |
-| ⏪ `echo` | — | — | 2.00・8 | `echo.leapfrog-return` 1.48・`echo.hud` 0.31・`shot.regress-echo` 0.14 |
+| ⚾ `projectile` | — | — | 0.01・2 | `preset.projectile` 0.01・`projectile.layout` 0.00 |
+| ⏪ `echo` | — | — | 1.47・8 | `echo.leapfrog-return` 0.94・`echo.hud` 0.36・`shot.regress-echo` 0.14 |
 | 🪗 `compactForceToy` | — | — | 0.01・1 | `preset.compactForceToy` 0.01 |
-| 🐌 `inertialDragPair` | — | — | 2.71・3 | `preset.inertialDragPair` 2.30・`behavior.inertialDragGate` 0.39・`preset.inertialDragPair` 0.02 |
-| 🌐 `coord3dKeplerTilt` | — | — | 7.93・3 | `ui.selEdit299` 4.00・`ui.paramTab299` 2.70・`ui.axisGizmo307` 1.23 |
-| 🎲 `coord3dSpinPrecess` | — | — | 4.00・1 | `ui.selEdit299` 4.00 |
-| 🔄 `twoBodyGyro3d` | — | — | 3.46・2 | `behavior.gyro368a` 3.44・`docs.gyro368a` 0.03 |
-| 👥 `twoBodyOnly3d` | — | — | 77.4・2 | `behavior.twobody357e` 77.3・`docs.twobody357e` 0.06 |
-| ♊ `binaryCheckEqualInertial3d` | — | — | 0.28・2 | `behavior.binBooks322b` 0.26・`docs.binBooks322b` 0.03 |
-| ⚖️ `binaryCheckRatio3Inertial3d` | — | — | 0.28・2 | `behavior.binBooks322b` 0.26・`docs.binBooks322b` 0.03 |
+| 🐌 `inertialDragPair` | — | — | 2.07・3 | `preset.inertialDragPair` 1.74・`behavior.inertialDragGate` 0.33・`preset.inertialDragPair` 0.01 |
+| 🌐 `coord3dKeplerTilt` | — | — | 5.53・3 | `ui.selEdit299` 2.81・`ui.paramTab299` 1.79・`ui.axisGizmo307` 0.93 |
+| 🎲 `coord3dSpinPrecess` | — | — | 2.81・1 | `ui.selEdit299` 2.81 |
+| 🔄 `twoBodyGyro3d` | — | — | 2.75・2 | `behavior.gyro368a` 2.73・`docs.gyro368a` 0.02 |
+| 👥 `twoBodyOnly3d` | — | — | 50.4・2 | `behavior.twobody357e` 50.4・`docs.twobody357e` 0.06 |
+| ♊ `binaryCheckEqualInertial3d` | — | — | 0.20・2 | `behavior.binBooks322b` 0.17・`docs.binBooks322b` 0.03 |
+| ⚖️ `binaryCheckRatio3Inertial3d` | — | — | 0.20・2 | `behavior.binBooks322b` 0.17・`docs.binBooks322b` 0.03 |
 | 🫂 `boxBinaryToy` | — | — | 0.02・1 | `preset.boxBinaryToy` 0.02 |
-| 🌌 `galaxy` | — | — | 97.3・3 | `preset.galaxy` 49.9・`shot.regress-galaxy` 47.4・`claim.galaxy-outerboost` 0.00 |
-| 🎡 `galaxyStd` | — | — | 42.0・2 | `preset.galaxyStd` 42.0・`claim.galaxystd-outerboost` 0.00 |
-| 💫 `galaxyGeo2` | — | — | 63.5・2 | `preset.galaxyGeo2` 63.5・`claim.galaxygeo2-outerboost` 0.00 |
-| 🫓 `galaxyGeo2Flat3d` | — | — | 5.60・2 | `behavior.geo2flat322a` 5.58・`docs.geo2flat322a` 0.02 |
-| 🥞 `galaxyGeo2Thick3d` | — | — | 49.6・2 | `behavior.geo2thick324a` 49.5・`docs.geo2thick324a` 0.10 |
-| 🧇 `galaxyGeo2ThickTilt3d` | — | — | 49.6・2 | `behavior.geo2thick324a` 49.5・`docs.geo2thick324a` 0.10 |
-| 🍳 `galaxyDB` | — | — | 19.3・2 | `preset.galaxyDB` 19.3・`claim.galaxydb-contrast` 0.00 |
-| 🌫️ `collapse` | — | — | 216・3 | `collapse.rotation` 202・`preset.collapse` 14.1・`behavior.collapse-cooling` 0.00 |
-| 🎠 `galaxyMeshSpiral` | — | — | 20.7・2 | `preset.galaxyMeshSpiral` 20.7・`behavior.galaxyMesh` 0.00 |
-| 🌘 `earthMoonRealKF1` | — | — | 0.03・1 | `preset.earthMoonRealKF1` 0.03 |
-| ☿ `mercury` | — | — | 0.91・2 | `behavior.mercury-builtin` 0.90・`preset.mercury` 0.02 |
-| ⭐ `binary` | — | — | 20.2・4 | `preset.binary` 20.1・`ai.obs-binary` 0.10・`behavior.binary` 0.00 |
-| ♾️ `fig8` | — | — | 0.13・2 | `shot.regress-fig8` 0.11・`preset.fig8` 0.02 |
-| 💥 `counterring` | — | — | 3.72・2 | `preset.counterring` 3.72・`new.counterring` 0.00 |
-| 🌪️ `spinup` | — | — | 13.3・3 | `shot.regress-spinup` 6.71・`preset.spinup` 6.63・`behavior.spinup` 0.00 |
-| 🏮 `pulsarSolo` | — | — | 0.02・1 | `preset.pulsarSolo` 0.02 |
-| 🎇 `supernovaCore` | — | — | 0.02・1 | `preset.supernovaCore` 0.02 |
+| 🌌 `galaxy` | — | — | 63.8・3 | `shot.regress-galaxy` 33.1・`preset.galaxy` 30.7・`claim.galaxy-outerboost` 0.00 |
+| 🎡 `galaxyStd` | — | — | 28.8・2 | `preset.galaxyStd` 28.8・`claim.galaxystd-outerboost` 0.00 |
+| 💫 `galaxyGeo2` | — | — | 47.9・2 | `preset.galaxyGeo2` 47.9・`claim.galaxygeo2-outerboost` 0.00 |
+| 🫓 `galaxyGeo2Flat3d` | — | — | 3.82・2 | `behavior.geo2flat322a` 3.80・`docs.geo2flat322a` 0.02 |
+| 🥞 `galaxyGeo2Thick3d` | — | — | 37.1・2 | `behavior.geo2thick324a` 37.1・`docs.geo2thick324a` 0.07 |
+| 🧇 `galaxyGeo2ThickTilt3d` | — | — | 37.1・2 | `behavior.geo2thick324a` 37.1・`docs.geo2thick324a` 0.07 |
+| 🍳 `galaxyDB` | — | — | 16.4・2 | `preset.galaxyDB` 16.4・`claim.galaxydb-contrast` 0.00 |
+| 🌫️ `collapse` | — | — | 149・3 | `collapse.rotation` 137・`preset.collapse` 11.6・`behavior.collapse-cooling` 0.00 |
+| 🎠 `galaxyMeshSpiral` | — | — | 14.3・2 | `preset.galaxyMeshSpiral` 14.3・`behavior.galaxyMesh` 0.00 |
+| 🌘 `earthMoonRealKF1` | — | — | 0.01・1 | `preset.earthMoonRealKF1` 0.01 |
+| ☿ `mercury` | — | — | 0.67・2 | `behavior.mercury-builtin` 0.66・`preset.mercury` 0.01 |
+| ⭐ `binary` | — | — | 15.3・4 | `preset.binary` 15.2・`ai.obs-binary` 0.08・`preset.kframe-binary-default` 0.00 |
+| ♾️ `fig8` | — | — | 0.12・2 | `shot.regress-fig8` 0.10・`preset.fig8` 0.02 |
+| 💥 `counterring` | — | — | 3.00・2 | `preset.counterring` 3.00・`new.counterring` 0.00 |
+| 🌪️ `spinup` | — | — | 9.58・3 | `shot.regress-spinup` 4.81・`preset.spinup` 4.77・`behavior.spinup` 0.00 |
+| 🏮 `pulsarSolo` | — | — | 0.01・1 | `preset.pulsarSolo` 0.01 |
+| 🎇 `supernovaCore` | — | — | 0.01・1 | `preset.supernovaCore` 0.01 |
 | ⚪ `whiteDwarfDFM` | — | — | 0.01・1 | `preset.whiteDwarfDFM` 0.01 |
-| 🔘 `whiteDwarfBareDFM` | — | — | 0.04・1 | `preset.whiteDwarfBareDFM` 0.04 |
-| 🎆 `envelopeShedDFM` | — | — | 0.02・1 | `preset.envelopeShedDFM` 0.02 |
-| 🐮 `lfbotTrap` | — | — | 0.15・2 | `preset.lfbotTrap` 0.08・`preset.lfbotTrap` 0.07 |
-| 🧅 `layeredCoreDFM` | — | — | 0.02・1 | `preset.layeredCoreDFM` 0.02 |
+| 🔘 `whiteDwarfBareDFM` | — | — | 0.01・1 | `preset.whiteDwarfBareDFM` 0.01 |
+| 🎆 `envelopeShedDFM` | — | — | 0.01・1 | `preset.envelopeShedDFM` 0.01 |
+| 🐮 `lfbotTrap` | — | — | 0.11・2 | `preset.lfbotTrap` 0.06・`preset.lfbotTrap` 0.06 |
+| 🧅 `layeredCoreDFM` | — | — | 0.01・1 | `preset.layeredCoreDFM` 0.01 |
 | ⚙️ `spinDipoleBinary` | — | — | 0.01・1 | `preset.spinDipoleBinary` 0.01 |
-| 🌬️ `gasCohSurface` | — | — | 0.55・2 | `behavior.gasCohSurface` 0.53・`preset.gasCohSurface` 0.02 |
-| 🛟 `saturnRotVertExplore3d` | — | — | 9.64・2 | `behavior.rotvert339a` 9.58・`docs.rotvert339a` 0.07 |
-| ⏱️ `gclock` | — | — | 0.21・3 | `shot.regress-gclock` 0.18・`preset.gclock` 0.03・`new.gclock` 0.00 |
-| 🛰️ `grcal` | — | — | 0.04・4 | `preset.grcal` 0.03・`grcal.clocks` 0.01・`grcal.calib-text` 0.00 |
-| 🕰️ `grcalGps` | — | — | 0.15・2 | `behavior.grcal3` 0.13・`preset.grcalGps` 0.03 |
-| 🌟 `grcalLight` | — | — | 0.16・2 | `behavior.grcal3` 0.13・`preset.grcalLight` 0.03 |
-| ⏲️ `grcalShapiro` | — | — | 0.15・2 | `behavior.grcal3` 0.13・`preset.grcalShapiro` 0.02 |
-| 💡 `lensing` | — | — | 0.17・2 | `shot.regress-lensing` 0.14・`preset.lensing` 0.03 |
-| 🌗 `spinlens` | — | — | 0.02・2 | `preset.spinlens` 0.02・`spinlens.kframe-control` 0.00 |
-| 🔭 `blens` | — | — | 0.05・2 | `preset.blens` 0.03・`behavior.blens` 0.02 |
-| 🌆 `reddening` | — | — | 0.30・2 | `preset.reddening` 0.28・`claim.reddening` 0.03 |
-| 🪞 `mmPhaseToy` | — | — | 0.02・1 | `preset.mmPhaseToy` 0.02 |
-| ☝️ `boxone` | — | — | 4.30・2 | `behavior.boxone357d` 4.21・`docs.boxone357d` 0.08 |
-| 📦 `boxtrans` | — | — | 0.06・1 | `preset.boxtrans` 0.06 |
-| 🌀 `boxrot` | — | — | 0.35・1 | `preset.boxrot` 0.35 |
-| 📈 `boxexpand` | — | — | 0.84・1 | `preset.boxexpand` 0.84 |
-| 🫧 `boxcomoving` | — | — | 0.64・2 | `shot.regress-boxcomoving` 0.38・`preset.boxcomoving` 0.26 |
-| 🪢 `boxbound` | — | — | 2.36・2 | `behavior.boxbound` 2.22・`preset.boxbound` 0.14 |
-| 🫁 `boxbreath` | — | — | 0.12・1 | `preset.boxbreath` 0.12 |
-| 🔦 `boxredshift` | — | — | 0.16・3 | `shot.regress-boxredshift` 0.12・`box.photon-abc` 0.03・`preset.boxredshift` 0.01 |
-| 🧭 `probeH` | — | — | 0.55・2 | `behavior.probeH` 0.44・`preset.probeH` 0.11 |
-| 🕊️ `freebox` | — | — | 7.02・11 | `freebox.pressure-expand` 4.53・`freebox.graph-measured` 0.98・`shot.regress-freebox` 0.79 |
-| 🕸️ `cosmicweb` | — | — | 28.9・2 | `preset.cosmicweb` 28.9・`behavior.cosmicweb` 0.00 |
-| 🔥 `gas` | — | — | 23.7・3 | `preset.gas` 11.9・`shot.regress-gas` 11.8・`behavior.gas` 0.00 |
-| 🎈 `pressure` | — | — | 15.6・3 | `preset.pressure` 11.1・`freebox.pressure-expand` 4.53・`behavior.pressure` 0.00 |
-| 📏 `conduction` | — | — | 4.76・4 | `behavior.conduction` 4.44・`preset.conduction` 0.23・`conduction.pinned-zero-cost` 0.08 |
-| 🛷 `frictionHeat` | — | — | 5.22・1 | `preset.frictionHeat` 5.22 |
-| 🌈 `coolrace` | — | — | 0.02・2 | `preset.coolrace` 0.02・`new.coolrace` 0.00 |
-| ♨️ `convection` | — | — | 21.5・4 | `shot.regress-convection` 11.6・`preset.convection` 9.92・`perf.convection-timescale` 0.01 |
-| 🧪 `buoyancy` | — | — | 12.6・2 | `preset.buoyancy` 12.6・`behavior.buoyancy` 0.00 |
-| ☕ `cooling` | — | — | 9.20・2 | `preset.cooling` 9.20・`behavior.collapse-cooling` 0.00 |
-| 🧬 `emergent` | — | — | 3.58・3 | `preset.emergent` 3.58・`phasechange.emergent` 0.00・`behavior.phase-multiseed` 0.00 |
-| 🧊 `emergent2` | — | — | 7.83・3 | `preset.emergent2` 7.83・`phasechange.emergent2` 0.00・`behavior.phase-multiseed` 0.00 |
-| ⛓️ `chain2` | — | — | 6.65・3 | `preset.chain2` 6.65・`phasechange.chain2` 0.00・`behavior.phase-multiseed` 0.00 |
-| ♻️ `chaincycle` | — | — | 8.71・3 | `preset.chaincycle` 8.71・`claim.chaincycle` 0.00・`behavior.phase-multiseed` 0.00 |
-| 🥢 `axisBarStill` | — | — | 28.5・1 | `preset.axisBarStill` 28.5 |
-| 🎏 `axisBarArms` | — | — | 25.4・1 | `preset.axisBarArms` 25.4 |
-| 🎚️ `axisBarReach` | — | — | 25.3・1 | `preset.axisBarReach` 25.3 |
-| 🔮 `shapeToyCluster` | — | — | 0.27・1 | `preset.shapeToyCluster` 0.27 |
-| 🥏 `shapeToyDisk` | — | — | 0.41・1 | `preset.shapeToyDisk` 0.41 |
-| 🧵 `shapeToyArm` | — | — | 0.23・1 | `preset.shapeToyArm` 0.23 |
-| 🍭 `shapeToySpiral` | — | — | 5.86・4 | `behavior.spiralGeometry` 4.53・`preset.shapeToySpiral` 1.26・`preset.shapeToySpiral` 0.06 |
-| 🎱 `shapeToyClusterCore` | — | — | 0.40・1 | `preset.shapeToyClusterCore` 0.40 |
-| 📀 `shapeToyDiskCore` | — | — | 0.35・1 | `preset.shapeToyDiskCore` 0.35 |
-| 🧹 `shapeToyArmCore` | — | — | 0.16・1 | `preset.shapeToyArmCore` 0.16 |
-| 🎢 `shapeToySpiralCore` | — | — | 5.86・4 | `behavior.spiralGeometry` 4.53・`preset.shapeToySpiral` 1.26・`preset.shapeToySpiral` 0.06 |
-| 🌙 `earthMoonReal` | 33.4 | dt 33.4・dt/2 再利用〔h2〕(元 87.7) | 0.02・1 | `preset.earthMoonReal` 0.02 |
-| 🔆 `emAuditSolar` | 1.03 | dt 1.03・dt/2 再利用〔h2〕(元 2.13) | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
-| 🌦️ `earthMoonSunInertial3d` | — | — | 36.5・10 | `behavior.gLocNull307` 28.2・`behavior.wbgDirect302` 2.33・`behavior.shell304` 1.38 |
-| 🌔 `earthMoonOnly3d` | — | — | 2.18・3 | `behavior.wbgEstimate302` 1.35・`preset.earthReorg300` 0.78・`behavior.dragNorm301` 0.06 |
-| 📶 `qLockRadialAudit` | — | — | 1.45・2 | `behavior.qlockRadial` 1.40・`preset.qLockRadialAudit` 0.05 |
-| 📐 `qLockRadialAuditQ3` | — | — | 1.45・2 | `behavior.qlockRadial` 1.40・`preset.qLockRadialAuditQ3` 0.04 |
-| ☄️ `mercuryReal` | 2.17 | dt 2.17・dt/2 再利用〔h2〕(元 5.04) | 0.03・1 | `preset.mercuryReal` 0.03 |
-| 🟫 `mercurySunInertialFit` | — | — | 102・8 | `ui.liveMeasure297` 93.3・`behavior.gLoc302` 5.38・`ui.wbgSlider302` 1.36 |
-| 🌡️ `mercurySunInertial3d` | — | — | 12.6・11 | `behavior.gLoc302` 5.38・`behavior.shell304` 1.38・`behavior.wbgEstimate302` 1.35 |
-| 🌋 `venusSunInertial3d` | — | — | 0.09・1 | `preset.planets306` 0.09 |
-| 🔴 `marsSunInertial3d` | — | — | 0.09・1 | `preset.planets306` 0.09 |
-| 🏀 `jupiterSunInertial3d` | — | — | 1.10・3 | `behavior.initObs309` 0.70・`behavior.invSq309` 0.31・`preset.planets306` 0.09 |
-| 🟡 `saturnSunInertial3d` | — | — | 0.09・1 | `preset.planets306` 0.09 |
-| 🍩 `saturnRingInertial3d` | — | — | 8.63・8 | `behavior.wbgDirect302` 2.33・`behavior.shell304` 1.38・`ui.wbgSlider302` 1.36 |
-| 🔷 `uranusSunInertial3d` | — | — | 0.09・1 | `preset.planets306` 0.09 |
-| 💙 `neptuneSunInertial3d` | — | — | 0.09・1 | `preset.planets306` 0.09 |
-| 🗺️ `solarSystem16Inertial3d` | — | — | 6.69・3 | `behavior.solar16Builtin318c` 4.70・`preset.solarSystem16Inertial3d` 1.97・`docs.solar16Builtin318c` 0.03 |
-| 📒 `internalHeatBudget3d` | — | — | 0.18・2 | `behavior.heatBudget368b` 0.16・`docs.heatBudget368b` 0.02 |
-| 🟠 `jupiterGalilean` | 12.2 | dt 12.2・dt/2 再利用〔h2〕(元 32.3) | 0.99・2 | `behavior.jupiter` 0.97・`preset.jupiterGalilean` 0.02 |
-| 🌇 `venusReal` | 5.74 | dt 5.74・dt/2 再利用〔h2〕(元 16.0) | 10.8・2 | `behavior.venusReal` 10.8・`preset.venusReal` 0.01 |
-| 🥔 `marsMoonsReal` | 4.54 | dt 4.54・dt/2 再利用〔h2〕(元 11.8) | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
-| 🥶 `plutoCharonDiagInput` | 57.9 | dt 57.9・dt/2 再利用〔h2〕(元 159) | 0.01・1 | `preset.plutoCharonDiagInput` 0.01 |
-| 🟪 `plutoCharonInertialFit` | — | — | 7.45・8 | `behavior.wbgDirect302` 2.33・`behavior.shell304` 1.38・`behavior.wbgEstimate302` 1.35 |
-| 💠 `uranusReal` | 42.6 | dt 42.6 | 0.12・2 | `preset.uranusReal` 0.12・`behavior.uranusReal` 0.00 |
-| 🌊 `neptuneReal` | 1.56 | dt 1.56・dt/2 再利用〔h2〕(元 3.62) | 0.02・2 | `preset.neptuneReal` 0.02・`behavior.neptuneReal` 0.00 |
-| ✨ `alphaCenAB` | 8.67 | dt 8.67・dt/2 再利用〔h2〕(元 19.6)・dt/4 再利用〔h4〕(元 40.3) | 6.88・2 | `behavior.alphaCenAB` 6.86・`preset.alphaCenAB` 0.03 |
-| 🌟 `siriusAB` | 4.70 | dt 4.70・dt/2 再利用〔h2〕(元 11.5)・dt/4 再利用〔h4〕(元 26.6) | 5.22・2 | `behavior.siriusAB` 5.20・`preset.siriusAB` 0.02 |
-| 🌠 `siriusABInertial3d` | — | — | 0.28・2 | `behavior.binBooks322b` 0.26・`docs.binBooks322b` 0.03 |
-| 🔶 `alphaCenABInertial3d` | — | — | 0.28・2 | `behavior.binBooks322b` 0.26・`docs.binBooks322b` 0.03 |
-| 🔸 `alphaCenABInertial3dJ` | — | — | 0.80・2 | `behavior.obsSpin324b` 0.77・`docs.obsSpin324b` 0.04 |
-| 📟 `psrDoubleABInertial3d` | — | — | 0.80・2 | `behavior.obsSpin324b` 0.77・`docs.obsSpin324b` 0.04 |
-| 📻 `psrDoubleAB` | 2.80 | dt 2.80・dt/2 再利用〔h2〕(元 7.03) | 0.02・2 | `preset.psrDoubleAB` 0.02・`behavior.psrDoubleAB` 0.00 |
-| 🧮 `psrJ1757DFM` | 1.79 | dt 1.79・dt/2 再利用〔h2〕(元 4.82) | 0.02・1 | `preset.psrJ1757DFM` 0.02 |
-| 🩺 `psrJ1946DFM` | 0.82 | dt 0.82・dt/2 再利用〔h2〕(元 1.97) | 0.01・1 | `preset.psrJ1946DFM` 0.01 |
-| 📿 `psrB1534` | 12.4 | dt 12.4・dt/2 再利用〔h2〕(元 32.0) | 0.01・1 | `preset.psrB1534` 0.01 |
-| 🎐 `gw150914` | 0.46 | dt 0.46・dt/2 再利用〔h2〕(元 1.17) | 8.55・2 | `behavior.gw150914` 8.54・`preset.gw150914` 0.01 |
-| ⏰ `gw150914Merge4s` | 0.07 | dt 0.07・dt/2 再利用〔h2〕(元 0.10) | 0.02・1 | `preset.gw150914Merge4s` 0.02 |
-| ⚛️ `gw150914SpinDipole` | — | — | 0.02・1 | `preset.gw150914SpinDipole` 0.02 |
-| 📡 `saturnZonalD68` | 5.17 | dt 5.17・dt/2 再利用〔h2〕(元 13.3)・dt/4 再利用〔h4〕(元 25.4) | 15.6・4 | `zonal.d68-realunit` 15.6・`preset.saturnZonalD68` 0.02・`zonal.analytic-d68` 0.02 |
-| 🧷 `saturnD68Consistent` | — | — | 0.01・1 | `preset.saturnD68Consistent` 0.01 |
-| 📎 `saturnD68ObsOrbit` | — | — | 0.03・1 | `preset.saturnD68ObsOrbit` 0.03 |
-| 💍 `saturnRingReal` | 98.9 | dt 98.9 | 0.26・2 | `preset.saturnRingReal` 0.23・`wave121.ui` 0.04 |
-| 🍇 `tuc47` | — | — | 0.82・2 | `preset.tuc47` 0.82・`behavior.tuc47` 0.00 |
-| 🌃 `ngc3198` | — | — | 1.55・2 | `preset.ngc3198` 1.55・`behavior.ngc3198` 0.00 |
-| 🥀 `supernovaProg` | — | — | 0.02・1 | `preset.supernovaProg` 0.02 |
-| 🦀 `crabRemnant` | — | — | 1.01・1 | `preset.crabRemnant` 1.01 |
+| 🌬️ `gasCohSurface` | — | — | 0.43・2 | `behavior.gasCohSurface` 0.41・`preset.gasCohSurface` 0.02 |
+| 🛟 `saturnRotVertExplore3d` | — | — | 9.60・2 | `behavior.rotvert339a` 9.54・`docs.rotvert339a` 0.06 |
+| ⏱️ `gclock` | — | — | 77.1・3 | `new.gclock` 76.8・`shot.regress-gclock` 0.25・`preset.gclock` 0.03 |
+| 🛰️ `grcal` | — | — | 0.05・4 | `preset.grcal` 0.03・`grcal.clocks` 0.02・`grcal.calib-text` 0.00 |
+| 🕰️ `grcalGps` | — | — | 0.13・2 | `behavior.grcal3` 0.10・`preset.grcalGps` 0.04 |
+| 🌟 `grcalLight` | — | — | 0.13・2 | `behavior.grcal3` 0.10・`preset.grcalLight` 0.03 |
+| ⏲️ `grcalShapiro` | — | — | 0.12・2 | `behavior.grcal3` 0.10・`preset.grcalShapiro` 0.02 |
+| 💡 `lensing` | — | — | 0.20・2 | `shot.regress-lensing` 0.16・`preset.lensing` 0.03 |
+| 🌗 `spinlens` | — | — | 0.05・2 | `preset.spinlens` 0.05・`spinlens.kframe-control` 0.00 |
+| 🔭 `blens` | — | — | 0.04・2 | `preset.blens` 0.02・`behavior.blens` 0.02 |
+| 🌆 `reddening` | — | — | 0.23・2 | `preset.reddening` 0.22・`claim.reddening` 0.02 |
+| 🪞 `mmPhaseToy` | — | — | 0.01・1 | `preset.mmPhaseToy` 0.01 |
+| ☝️ `boxone` | — | — | 4.01・2 | `behavior.boxone357d` 3.94・`docs.boxone357d` 0.07 |
+| 📦 `boxtrans` | — | — | 0.07・1 | `preset.boxtrans` 0.07 |
+| 🌀 `boxrot` | — | — | 0.17・1 | `preset.boxrot` 0.17 |
+| 📈 `boxexpand` | — | — | 0.54・1 | `preset.boxexpand` 0.54 |
+| 🫧 `boxcomoving` | — | — | 0.66・2 | `shot.regress-boxcomoving` 0.47・`preset.boxcomoving` 0.20 |
+| 🪢 `boxbound` | — | — | 1.66・2 | `behavior.boxbound` 1.53・`preset.boxbound` 0.13 |
+| 🫁 `boxbreath` | — | — | 0.16・1 | `preset.boxbreath` 0.16 |
+| 🔦 `boxredshift` | — | — | 0.17・3 | `shot.regress-boxredshift` 0.12・`box.photon-abc` 0.04・`preset.boxredshift` 0.01 |
+| 🧭 `probeH` | — | — | 0.53・2 | `behavior.probeH` 0.42・`preset.probeH` 0.12 |
+| 🕊️ `freebox` | — | — | 5.30・11 | `freebox.pressure-expand` 3.37・`freebox.graph-measured` 0.80・`shot.regress-freebox` 0.62 |
+| 🕸️ `cosmicweb` | — | — | 20.7・2 | `preset.cosmicweb` 20.7・`behavior.cosmicweb` 0.00 |
+| 🔥 `gas` | — | — | 17.6・3 | `preset.gas` 8.85・`shot.regress-gas` 8.78・`behavior.gas` 0.00 |
+| 🎈 `pressure` | — | — | 11.9・3 | `preset.pressure` 8.51・`freebox.pressure-expand` 3.37・`behavior.pressure` 0.00 |
+| 📏 `conduction` | — | — | 3.14・4 | `behavior.conduction` 2.91・`preset.conduction` 0.16・`conduction.pinned-zero-cost` 0.06 |
+| 🛷 `frictionHeat` | — | — | 4.04・1 | `preset.frictionHeat` 4.04 |
+| 🌈 `coolrace` | — | — | 0.01・2 | `preset.coolrace` 0.01・`new.coolrace` 0.00 |
+| ♨️ `convection` | — | — | 15.2・4 | `shot.regress-convection` 8.60・`preset.convection` 6.60・`perf.convection-timescale` 0.02 |
+| 🧪 `buoyancy` | — | — | 9.28・2 | `preset.buoyancy` 9.28・`behavior.buoyancy` 0.00 |
+| ☕ `cooling` | — | — | 7.13・2 | `preset.cooling` 7.13・`behavior.collapse-cooling` 0.00 |
+| 🧬 `emergent` | — | — | 2.37・3 | `preset.emergent` 2.37・`phasechange.emergent` 0.00・`behavior.phase-multiseed` 0.00 |
+| 🧊 `emergent2` | — | — | 5.00・3 | `preset.emergent2` 5.00・`phasechange.emergent2` 0.00・`behavior.phase-multiseed` 0.00 |
+| ⛓️ `chain2` | — | — | 4.67・3 | `preset.chain2` 4.67・`phasechange.chain2` 0.00・`behavior.phase-multiseed` 0.00 |
+| ♻️ `chaincycle` | — | — | 5.46・3 | `preset.chaincycle` 5.46・`claim.chaincycle` 0.00・`behavior.phase-multiseed` 0.00 |
+| 🥢 `axisBarStill` | — | — | 21.3・1 | `preset.axisBarStill` 21.3 |
+| 🎏 `axisBarArms` | — | — | 19.7・1 | `preset.axisBarArms` 19.7 |
+| 🎚️ `axisBarReach` | — | — | 19.4・1 | `preset.axisBarReach` 19.4 |
+| 🔮 `shapeToyCluster` | — | — | 0.24・1 | `preset.shapeToyCluster` 0.24 |
+| 🥏 `shapeToyDisk` | — | — | 0.33・1 | `preset.shapeToyDisk` 0.33 |
+| 🧵 `shapeToyArm` | — | — | 0.15・1 | `preset.shapeToyArm` 0.15 |
+| 🍭 `shapeToySpiral` | — | — | 3.72・4 | `behavior.spiralGeometry` 3.05・`preset.shapeToySpiral` 0.61・`preset.shapeToySpiral` 0.06 |
+| 🎱 `shapeToyClusterCore` | — | — | 0.28・1 | `preset.shapeToyClusterCore` 0.28 |
+| 📀 `shapeToyDiskCore` | — | — | 0.30・1 | `preset.shapeToyDiskCore` 0.30 |
+| 🧹 `shapeToyArmCore` | — | — | 0.14・1 | `preset.shapeToyArmCore` 0.14 |
+| 🎢 `shapeToySpiralCore` | — | — | 3.72・4 | `behavior.spiralGeometry` 3.05・`preset.shapeToySpiral` 0.61・`preset.shapeToySpiral` 0.06 |
+| 🌙 `earthMoonReal` | 101 | dt 35.1・dt/2 66.1 | 0.01・1 | `preset.earthMoonReal` 0.01 |
+| 🔆 `emAuditSolar` | 3.60 | dt 1.50・dt/2 2.10 | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
+| 🌦️ `earthMoonSunInertial3d` | — | — | 23.3・10 | `behavior.gLocNull307` 17.7・`behavior.wbgDirect302` 1.39・`behavior.wbgEstimate302` 1.06 |
+| 🌔 `earthMoonOnly3d` | — | — | 1.62・3 | `behavior.wbgEstimate302` 1.06・`preset.earthReorg300` 0.52・`behavior.dragNorm301` 0.04 |
+| 📶 `qLockRadialAudit` | — | — | 1.07・2 | `behavior.qlockRadial` 1.04・`preset.qLockRadialAudit` 0.03 |
+| 📐 `qLockRadialAuditQ3` | — | — | 1.07・2 | `behavior.qlockRadial` 1.04・`preset.qLockRadialAuditQ3` 0.03 |
+| ☄️ `mercuryReal` | 6.67 | dt 2.02・dt/2 4.65 | 0.01・1 | `preset.mercuryReal` 0.01 |
+| 🟫 `mercurySunInertialFit` | — | — | 72.8・8 | `ui.liveMeasure297` 66.3・`behavior.gLoc302` 4.17・`ui.wbgSlider302` 1.10 |
+| 🌡️ `mercurySunInertial3d` | — | — | 9.19・11 | `behavior.gLoc302` 4.17・`behavior.wbgEstimate302` 1.06・`ui.softeningFloorSlider305` 0.99 |
+| 🌋 `venusSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
+| 🔴 `marsSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
+| 🏀 `jupiterSunInertial3d` | — | — | 0.65・3 | `behavior.initObs309` 0.41・`behavior.invSq309` 0.19・`preset.planets306` 0.06 |
+| 🟡 `saturnSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
+| 🍩 `saturnRingInertial3d` | — | — | 5.93・8 | `behavior.wbgDirect302` 1.39・`ui.wbgSlider302` 1.10・`behavior.wbgEstimate302` 1.06 |
+| 🔷 `uranusSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
+| 💙 `neptuneSunInertial3d` | — | — | 0.06・1 | `preset.planets306` 0.06 |
+| 🗺️ `solarSystem16Inertial3d` | — | — | 4.72・3 | `behavior.solar16Builtin318c` 3.21・`preset.solarSystem16Inertial3d` 1.49・`docs.solar16Builtin318c` 0.03 |
+| 📒 `internalHeatBudget3d` | — | — | 0.17・2 | `behavior.heatBudget368b` 0.15・`docs.heatBudget368b` 0.02 |
+| 🟠 `jupiterGalilean` | 40.5 | dt 11.5・dt/2 28.9 | 0.70・2 | `behavior.jupiter` 0.69・`preset.jupiterGalilean` 0.01 |
+| 🌇 `venusReal` | 19.4 | dt 7.55・dt/2 11.8 | 8.04・2 | `behavior.venusReal` 8.03・`preset.venusReal` 0.01 |
+| 🥔 `marsMoonsReal` | 15.6 | dt 5.98・dt/2 9.64 | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
+| 🥶 `plutoCharonDiagInput` | 173 | dt 60.5・dt/2 112 | 0.02・1 | `preset.plutoCharonDiagInput` 0.02 |
+| 🟪 `plutoCharonInertialFit` | — | — | 4.93・8 | `behavior.wbgDirect302` 1.39・`behavior.wbgEstimate302` 1.06・`behavior.shell304` 0.94 |
+| 💠 `uranusReal` | 44.2 | dt 44.2 | 0.08・2 | `preset.uranusReal` 0.08・`behavior.uranusReal` 0.00 |
+| 🌊 `neptuneReal` | 6.42 | dt 2.63・dt/2 3.78 | 0.01・2 | `preset.neptuneReal` 0.01・`behavior.neptuneReal` 0.00 |
+| ✨ `alphaCenAB` | 41.2 | dt 8.30・dt/2 再利用〔h2〕(元 15.6)・dt/4 32.9 | 4.60・2 | `behavior.alphaCenAB` 4.59・`preset.alphaCenAB` 0.02 |
+| 🌟 `siriusAB` | 23.8 | dt 4.51・dt/2 再利用〔h2〕(元 8.47)・dt/4 19.3 | 3.89・2 | `behavior.siriusAB` 3.88・`preset.siriusAB` 0.01 |
+| 🌠 `siriusABInertial3d` | — | — | 0.20・2 | `behavior.binBooks322b` 0.17・`docs.binBooks322b` 0.03 |
+| 🔶 `alphaCenABInertial3d` | — | — | 0.20・2 | `behavior.binBooks322b` 0.17・`docs.binBooks322b` 0.03 |
+| 🔸 `alphaCenABInertial3dJ` | — | — | 0.46・2 | `behavior.obsSpin324b` 0.42・`docs.obsSpin324b` 0.04 |
+| 📟 `psrDoubleABInertial3d` | — | — | 0.46・2 | `behavior.obsSpin324b` 0.42・`docs.obsSpin324b` 0.04 |
+| 📻 `psrDoubleAB` | 7.79 | dt 2.34・dt/2 5.45 | 0.02・2 | `preset.psrDoubleAB` 0.01・`behavior.psrDoubleAB` 0.00 |
+| 🧮 `psrJ1757DFM` | 5.39 | dt 1.92・dt/2 3.46 | 0.01・1 | `preset.psrJ1757DFM` 0.01 |
+| 🩺 `psrJ1946DFM` | 2.53 | dt 0.95・dt/2 1.58 | 0.01・1 | `preset.psrJ1946DFM` 0.01 |
+| 📿 `psrB1534` | 41.5 | dt 12.4・dt/2 29.1 | 0.01・1 | `preset.psrB1534` 0.01 |
+| 🎐 `gw150914` | 1.20 | dt 0.40・dt/2 0.80 | 6.64・2 | `behavior.gw150914` 6.62・`preset.gw150914` 0.02 |
+| ⏰ `gw150914Merge4s` | 0.17 | dt 0.11・dt/2 0.07 | 0.01・1 | `preset.gw150914Merge4s` 0.01 |
+| ⚛️ `gw150914SpinDipole` | — | — | 0.01・1 | `preset.gw150914SpinDipole` 0.01 |
+| 📡 `saturnZonalD68` | 25.0 | dt 5.39・dt/2 再利用〔h2〕(元 11.8)・dt/4 19.7 | 11.9・4 | `zonal.d68-realunit` 11.8・`preset.saturnZonalD68` 0.03・`zonal.analytic-d68` 0.02 |
+| 🧷 `saturnD68Consistent` | — | — | 0.02・1 | `preset.saturnD68Consistent` 0.02 |
+| 📎 `saturnD68ObsOrbit` | — | — | 0.01・1 | `preset.saturnD68ObsOrbit` 0.01 |
+| 💍 `saturnRingReal` | 104 | dt 104 | 0.13・2 | `preset.saturnRingReal` 0.10・`wave121.ui` 0.03 |
+| 🍇 `tuc47` | — | — | 0.76・2 | `preset.tuc47` 0.76・`behavior.tuc47` 0.00 |
+| 🌃 `ngc3198` | — | — | 1.21・2 | `preset.ngc3198` 1.21・`behavior.ngc3198` 0.00 |
+| 🥀 `supernovaProg` | — | — | 0.01・1 | `preset.supernovaProg` 0.01 |
+| 🦀 `crabRemnant` | — | — | 0.77・1 | `preset.crabRemnant` 0.77 |
 
 ### 再生成の段の表
 
-> 段 398(履歴の段を除く)・実測秒の和 86156 s。実測秒は `tests/lib-w281a-regentable.mjs` の段の秒(段 1 回の実測 —— 対象の本で共有する)。区分: **常時群** = 毎回走る段・**領域の宣言** = REGEN_SCOPE の presets で対象の本を宣言した段・**物理の部分(htmlPhys)** = 領域の宣言は無いが段が読む html の部分(第325便a の宣言 —— 版名・説明の欄・注釈を外した部分)だけで刻印の html と比べる段(第326便e)・**html の全文(宣言)** = 物理を読まず html の全文を文字列で読むと理由つきで宣言した段(第327便c —— 外部名の出現数など)・**宣言なし(html 全体)** = 対象 html の全体に縛られる段・**html を読まない** = 宣言は無いが対象が lib・CSV・正本の段(第320便d —— html の変更では作り直さない)。対象: **all** = 内蔵の全本(191 本)・それ以外は宣言した本のうち掲載の本の列挙(掲載の外の本は数だけ)。並びは実測秒の大きい順。
+> 段 400(履歴の段を除く)・実測秒の和 86189 s。実測秒は `tests/lib-w281a-regentable.mjs` の段の秒(段 1 回の実測 —— 対象の本で共有する)。区分: **常時群** = 毎回走る段・**領域の宣言** = REGEN_SCOPE の presets で対象の本を宣言した段・**物理の部分(htmlPhys)** = 領域の宣言は無いが段が読む html の部分(第325便a の宣言 —— 版名・説明の欄・注釈を外した部分)だけで刻印の html と比べる段(第326便e)・**html の全文(宣言)** = 物理を読まず html の全文を文字列で読むと理由つきで宣言した段(第327便c —— 外部名の出現数など)・**宣言なし(html 全体)** = 対象 html の全体に縛られる段・**html を読まない** = 宣言は無いが対象が lib・CSV・正本の段(第320便d —— html の変更では作り直さない)。対象: **all** = 内蔵の全本(191 本)・それ以外は宣言した本のうち掲載の本の列挙(掲載の外の本は数だけ)。並びは実測秒の大きい順。
 
 | 段 | 実測(s) | 区分 | 対象の本 |
 |---|---|---|---|
@@ -539,6 +539,7 @@
 | fluid-337e | 30.0 | html を読まない | — |
 | diskaxis-348d | 30.0 | html を読まない | — |
 | wallforce-361e | 30.0 | html を読まない | — |
+| boxrot-369q | 30.0 | 領域の宣言 | 1 本: 🌀 `boxrot` |
 | d0audit | 28.0 | 領域の宣言 | all(内蔵の全 191 本) |
 | bgbudget | 28.0 | 領域の宣言 | 2 本: 🌘 `earthMoonRealKF1`・📻 `psrDoubleAB`(ほかに掲載の外の本 1 本) |
 | moonapsis-335e | 27.0 | 領域の宣言 | 2 本: 🌔 `earthMoonOnly3d`・🌦️ `earthMoonSunInertial3d` |
@@ -671,6 +672,7 @@
 | obsradius-352o | 3.00 | html を読まない | — |
 | twobg-352r | 3.00 | html を読まない | — |
 | bgrange-355b | 3.00 | html を読まない | — |
+| paper1decl-369p | 3.00 | 領域の宣言 | 6 本: 🔭 `blens`・⏱️ `gclock`・🛰️ `grcal`・🕰️ `grcalGps`・🌟 `grcalLight`・⏲️ `grcalShapiro` |
 | qsplit | 2.00 | 領域の宣言 | all(内蔵の全 191 本) |
 | rpar | 2.00 | 領域の宣言 | 0 本 |
 | nslockledger | 2.00 | 領域の宣言 | all(内蔵の全 191 本) |
@@ -704,7 +706,6 @@
 | suntilt-352l | 2.00 | html を読まない | — |
 | response-352q | 2.00 | html を読まない | — |
 | satring-352s | 2.00 | html を読まない | — |
-| paper1prep-352t | 2.00 | 領域の宣言 | 5 本: ⏱️ `gclock`・🛰️ `grcal`・🕰️ `grcalGps`・🌟 `grcalLight`・⏲️ `grcalShapiro` |
 | cancelmap-352v | 2.00 | html を読まない | — |
 | sconseq-352za | 2.00 | html を読まない | — |
 | maincol-353b | 2.00 | html を読まない | — |
@@ -721,6 +722,7 @@
 | ringsurf-353y | 2.00 | html を読まない | — |
 | lockdef-353zk | 2.00 | html を読まない | — |
 | p3tables-359c | 2.00 | html を読まない | — |
+| mmphasedef-369m | 2.00 | 領域の宣言 | 1 本: 🪞 `mmPhaseToy` |
 | recordid | 1.00 | html を読まない | — |
 | plutostates | 1.00 | html を読まない | — |
 | assessed | 1.00 | 常時群 | — |

@@ -3,7 +3,7 @@
  "libVersion": "w309c-recheck-lib-1",
  "generator": "tests/exp-w309c-recheck.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第103報)AN355(慣性自転の初期値 = 観測値の自転 − 引きずり軸回転の初期値)・AN357(正確な引きずりの修正版で再確認)・(第104報)AN362・AN363・(第105報)AN364(慣性移動の初期値 = 観測値の移動 − 引きずり移動の初期値)・決断事項 AN355・AN357・AN362・AN363・AN364・統括の検証項目 R220",
  "initObsVersion": "w309c-initobs-1",
  "ok": true,
@@ -4190,31 +4190,31 @@
  },
  "timing": {
   "K": {
-   "wallSec": 0.034
+   "wallSec": 0.035
   },
   "E": {
-   "wallSec": 0.123
+   "wallSec": 0.11
   },
   "P": {
-   "wallSec": 0.146
+   "wallSec": 0.162
   },
   "R": {
-   "wallSec": 1.566
+   "wallSec": 1.081
   }
  },
- "elapsedS": 3.456,
+ "elapsedS": 2.818,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第309便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:08:15.650Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:14:00.826Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -4352,11 +4352,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1354,
-   "segments": 1185,
-   "closureShare": 0.2834
+   "names": 1355,
+   "segments": 1186,
+   "closureShare": 0.2838
   },
-  "scopeSha256": "1798ed26e5a7c38826f6f4aa8f36c0496d5f9445f2db32e98d539d3149cb550b",
+  "scopeSha256": "417007e3b91ec7214f4243b876ef1ceba782e159290fab3e45f822ca60053eed",
   "scopeComplete": true,
   "inputsStable": [
    {

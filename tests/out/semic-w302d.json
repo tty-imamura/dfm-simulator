@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第302便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:25:22.311Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:00:30.738Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -211,11 +211,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1416,
-   "segments": 1245,
-   "closureShare": 0.2934
+   "names": 1417,
+   "segments": 1246,
+   "closureShare": 0.2938
   },
-  "scopeSha256": "c6d60cd4c5e03a8540f5373107987c49cb0f8d8dafddb65c8f68a278c046d228",
+  "scopeSha256": "c0b30e4527e522e705d66a8d6c884367e12e656c3270427b7f1aad9965a13289",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -382,7 +382,7 @@
   "split": {
    "steps": 600,
    "dt": 0.016,
-   "baseFrom": "carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(beta/_w302_base.html))))))))))))))))))))))))",
+   "baseFrom": "carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(beta/_w302_base.html)))))))))))))))))))))))))",
    "fpSplit": {
     "earthMoonInertial": "232cfc51",
     "earthMoonSunInertial": "bf61fc85",
@@ -520,7 +520,7 @@
    "gain0Same": true,
    "ledger": true
   },
-  "wallSec": 41.053
+  "wallSec": 38.017
  },
  "fit": {
   "rows": [
@@ -670,7 +670,7 @@
     "boundMaxSemic": 0.002065939296275486
    }
   ],
-  "wallSec": 77.987
+  "wallSec": 64.432
  },
  "chain": {
   "w296c": {
@@ -682,7 +682,7 @@
    "split": {
     "code": 0,
     "ok": true,
-    "wallSec": 12.367,
+    "wallSec": 10.341,
     "bools": {
      "part5.accept.ok": true,
      "part5.gates.noNaN": true,
@@ -709,7 +709,7 @@
    "semic": {
     "code": 0,
     "ok": true,
-    "wallSec": 12.045,
+    "wallSec": 11.139,
     "bools": {
      "part5.accept.ok": true,
      "part5.gates.noNaN": true,
@@ -2610,7 +2610,7 @@
    "split": {
     "code": 0,
     "ok": true,
-    "wallSec": 19.12,
+    "wallSec": 16.797,
     "bools": {
      "part5.spinSource3d.ok": true,
      "part5.dragCore3d.ok": true,
@@ -2643,7 +2643,7 @@
    "semic": {
     "code": 0,
     "ok": true,
-    "wallSec": 20.557,
+    "wallSec": 16.516,
     "bools": {
      "part5.spinSource3d.ok": true,
      "part5.dragCore3d.ok": true,
@@ -4561,7 +4561,7 @@
    "split": {
     "code": 0,
     "ok": true,
-    "wallSec": 4.19,
+    "wallSec": 3.714,
     "bools": {
      "selfTest.ok": true,
      "gateB.rows.0.allSame": true,
@@ -4610,7 +4610,7 @@
    "semic": {
     "code": 0,
     "ok": true,
-    "wallSec": 5.91,
+    "wallSec": 3.551,
     "bools": {
      "selfTest.ok": true,
      "gateB.rows.0.allSame": true,
@@ -6007,7 +6007,7 @@
    "env": null,
    "split": {
     "code": 0,
-    "wallSec": 327.809,
+    "wallSec": 272.444,
     "bools": {
      "gate.stableAll": true,
      "gate.migrateAll": true,
@@ -6018,7 +6018,7 @@
    },
    "semic": {
     "code": 0,
-    "wallSec": 310.459,
+    "wallSec": 260.335,
     "bools": {
      "gate.stableAll": true,
      "gate.migrateAll": true,
@@ -9181,7 +9181,7 @@
    },
    "split": {
     "code": 0,
-    "wallSec": 48.344,
+    "wallSec": 38.994,
     "bools": {},
     "numbers": {
      "A.base": {
@@ -9208,7 +9208,7 @@
    },
    "semic": {
     "code": 0,
-    "wallSec": 48.589,
+    "wallSec": 34.384,
     "bools": {},
     "numbers": {
      "A.base": {
@@ -9238,8 +9238,8 @@
    "rawSplit": null,
    "rawSemic": null
   },
-  "wallSec": 809.417
+  "wallSec": 668.233
  },
  "ok": true,
- "elapsedS": 930.361
+ "elapsedS": 772.535
 }

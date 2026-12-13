@@ -2,12 +2,12 @@
  "version": "w302e-statecontract-1",
  "generator": "tests/exp-w302e-statecontract.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "DECISIONS v60 AN305 ②⑧(新しい状態の鍵の登録の lint・前の本の持ち越しの検出)・統括の検証項目 R189",
  "books": 126,
  "steps": 3,
  "registry": {
-  "names": 664,
+  "names": 688,
   "regex": [
    "/^(inertialDrag|_rd|rdPrev)|^rdEpoch$/",
    "/^gLoc[A-Z]/",
@@ -16,7 +16,7 @@
    "/^g3[A-Z]/",
    "/^(shapeToy|coreField|spiral)[A-Z0-9]/"
   ],
-  "derived": 14,
+  "derived": 16,
   "copyFns": [
    "ckSnapOne",
    "inertialDragCkSnap",
@@ -25,17 +25,13 @@
  },
  "static": {
   "assigned": 1040,
-  "outside": 248,
-  "outsideSeen": 220,
+  "outside": 222,
+  "outsideSeen": 199,
   "outsideStepChanged": 0,
   "outsideUnseen": [
    "_capInto",
    "_fixInto",
    "_galTracerStale",
-   "_mcPreL",
-   "_mcPreS",
-   "_mcSnap4",
-   "_mcSnap5",
    "_p90",
    "_psRperi",
    "_pwAcc",
@@ -46,7 +42,6 @@
    "_smAncErr",
    "_smAx",
    "_smAy",
-   "_smBd",
    "_smDraw",
    "_smDrawKey",
    "_smKeepMode",
@@ -60,7 +55,7 @@
   ]
  },
  "dynamic": {
-  "stepChangedKeys": 440,
+  "stepChangedKeys": 456,
   "leaks": [],
   "carried": []
  },
@@ -74,7 +69,7 @@
   {
    "key": "boxA",
    "kind": "cache",
-   "changed": 6,
+   "changed": 7,
    "seen": true
   },
   {
@@ -148,6 +143,18 @@
    "kind": "cache",
    "changed": 0,
    "seen": true
+  },
+  {
+   "key": "_mc",
+   "kind": "work",
+   "changed": 1,
+   "seen": true
+  },
+  {
+   "key": "_mcRec",
+   "kind": "work",
+   "changed": 1,
+   "seen": true
   }
  ],
  "detections": 0,
@@ -157,19 +164,19 @@
   "carried0": true
  },
  "ok": true,
- "elapsedS": 10.929,
+ "elapsedS": 10.227,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第302便e",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T21:21:37.604Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:13:47.810Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -243,11 +250,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1337,
-   "segments": 1168,
-   "closureShare": 0.28
+   "names": 1338,
+   "segments": 1169,
+   "closureShare": 0.2805
   },
-  "scopeSha256": "6d9681fb9bd95bc46a6fce7244a864b531674d90dd131a5996b8b3a65aa99392",
+  "scopeSha256": "b75360ddfddefffe79650741c839e9d507269788b4a342f738f0260ee74a9b6d",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

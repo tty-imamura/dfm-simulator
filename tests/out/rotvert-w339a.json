@@ -3,7 +3,7 @@
  "libVersion": "w339a-rotvert-lib-1",
  "generator": "tests/exp-w339a-rotvert.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の回答(2026-11-14 —— AN712)「2 つ以上の量を同じノブで満たした候補だけを、既定 OFF の設定と『探索用・未較正』の本として入れる」・統括の検証項目 R355",
  "decl": {
   "candidate": {
@@ -426,10 +426,10 @@
  "pageErrors": [],
  "timing": {
   "candidate": {
-   "wallSec": 0.131
+   "wallSec": 0.133
   },
   "measure": {
-   "wallSec": 9.503
+   "wallSec": 7.562
   }
  },
  "gates": {
@@ -443,19 +443,19 @@
   "self": true
  },
  "ok": true,
- "elapsedS": 11.979,
+ "elapsedS": 9.525,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第339便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:29:41.278Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T14:12:15.190Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -579,11 +579,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1349,
-   "segments": 1180,
-   "closureShare": 0.2818
+   "names": 1350,
+   "segments": 1181,
+   "closureShare": 0.2822
   },
-  "scopeSha256": "91348930aa832be50e0e702b220be4952791c890f5b53b35aa4fb53ff4f3987b",
+  "scopeSha256": "7700f57b566c8e06c065ca6d9c9e86759b2bd4d905b60d992501337ce35808a2",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

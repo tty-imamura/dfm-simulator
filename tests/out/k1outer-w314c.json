@@ -10,7 +10,7 @@
  "emxVersion": "w303c-emx4-1",
  "generator": "tests/exp-w314c-k1outer.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の裁定(第116報)の補足(太陽系の各天体の検証の後に 16 体の三次元サンプル)・決断事項 AN410(全系に一様の門 abs(r_1PN) ≤ min(ε_fit, 1e-2 q_1PN)・帯 ≤ min(ε_num, 1e-2 q_1PN) —— 第315便d)・AN405(有限質量比は既知の寄与)・AN401(比例定数は 1PN だけ・A1 は暦表ごとの列)・AN396′(ε_fit・ε_num)・AN336・統括の検証項目 R240。κ は一次の値 κ₀ = 10G/(C₁c²) に固定(合わせない)。確認の材料(在位へ入れない)",
  "invSqVersion": "w310a-invsq-wbg0-1",
@@ -572,7 +572,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 4.168
+    "wallSec": 3.1
    },
    "outer:saturn|q10|-|div=1|N=16": {
     "key": "outer:saturn|q10|-|div=1|N=16",
@@ -622,57 +622,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 4.309
-   },
-   "outer:uranus|q11|kappa0E|kernel=k1|div=4|N=16": {
-    "key": "outer:uranus|q11|kappa0E|kernel=k1|div=4|N=16",
-    "spec": {
-     "via": "outer",
-     "planet": "uranus",
-     "kind": "q11",
-     "div": 4,
-     "N": 16,
-     "wins": [
-      4,
-      8,
-      16
-     ]
-    },
-    "status": "run",
-    "h": 0.5581,
-    "dt": 0.139525,
-    "warnings": 1,
-    "windows": {
-     "4": {
-      "apsNew": 0.0012559816968378983,
-      "detB": 0.0012552858767123335,
-      "nPeri": 4,
-      "complete": true,
-      "periodDays": 30702.406267654576,
-      "ecc": 0.047248774001951
-     },
-     "8": {
-      "apsNew": 0.0012560046537087816,
-      "detB": 0.0012554769121578676,
-      "nPeri": 8,
-      "complete": true,
-      "periodDays": 30702.40626765862,
-      "ecc": 0.04724877400192702
-     },
-     "16": {
-      "apsNew": 0.001256003190603351,
-      "detB": 0.0012557417890362505,
-      "nPeri": 16,
-      "complete": true,
-      "periodDays": 30702.40626766019,
-      "ecc": 0.047248774001902215
-     }
-    },
-    "steps": 3041965,
-    "nan": false,
-    "betaMax": 5.398955780893419e-9,
-    "isqSteps": 3041965,
-    "wallSec": 772.562
+    "wallSec": 3.353
    },
    "outer:saturn|q11|kappa0E|kernel=k1|div=4|N=16": {
     "key": "outer:saturn|q11|kappa0E|kernel=k1|div=4|N=16",
@@ -722,7 +672,57 @@
     "nan": false,
     "betaMax": 1.093953258690001e-8,
     "isqSteps": 3039035,
-    "wallSec": 784.64
+    "wallSec": 821.12
+   },
+   "outer:uranus|q11|kappa0E|kernel=k1|div=4|N=16": {
+    "key": "outer:uranus|q11|kappa0E|kernel=k1|div=4|N=16",
+    "spec": {
+     "via": "outer",
+     "planet": "uranus",
+     "kind": "q11",
+     "div": 4,
+     "N": 16,
+     "wins": [
+      4,
+      8,
+      16
+     ]
+    },
+    "status": "run",
+    "h": 0.5581,
+    "dt": 0.139525,
+    "warnings": 1,
+    "windows": {
+     "4": {
+      "apsNew": 0.0012559816968378983,
+      "detB": 0.0012552858767123335,
+      "nPeri": 4,
+      "complete": true,
+      "periodDays": 30702.406267654576,
+      "ecc": 0.047248774001951
+     },
+     "8": {
+      "apsNew": 0.0012560046537087816,
+      "detB": 0.0012554769121578676,
+      "nPeri": 8,
+      "complete": true,
+      "periodDays": 30702.40626765862,
+      "ecc": 0.04724877400192702
+     },
+     "16": {
+      "apsNew": 0.001256003190603351,
+      "detB": 0.0012557417890362505,
+      "nPeri": 16,
+      "complete": true,
+      "periodDays": 30702.40626766019,
+      "ecc": 0.047248774001902215
+     }
+    },
+    "steps": 3041965,
+    "nan": false,
+    "betaMax": 5.398955780893419e-9,
+    "isqSteps": 3041965,
+    "wallSec": 840.77
    },
    "outer:saturn|q11|kappa0E|kernel=k1|div=2|N=16": {
     "key": "outer:saturn|q11|kappa0E|kernel=k1|div=2|N=16",
@@ -772,57 +772,7 @@
     "nan": false,
     "betaMax": 1.0939668255003412e-8,
     "isqSteps": 1519521,
-    "wallSec": 398.956
-   },
-   "outer:uranus|q11|kappa0E|kernel=k1|div=2|N=16": {
-    "key": "outer:uranus|q11|kappa0E|kernel=k1|div=2|N=16",
-    "spec": {
-     "via": "outer",
-     "planet": "uranus",
-     "kind": "q11",
-     "div": 2,
-     "N": 16,
-     "wins": [
-      4,
-      8,
-      16
-     ]
-    },
-    "status": "run",
-    "h": 0.5581,
-    "dt": 0.27905,
-    "warnings": 1,
-    "windows": {
-     "4": {
-      "apsNew": -0.00001611722795262176,
-      "detB": -0.000019024049393376107,
-      "nPeri": 4,
-      "complete": true,
-      "periodDays": 30702.36844214544,
-      "ecc": 0.047240092721572334
-     },
-     "8": {
-      "apsNew": -0.000016135329500642378,
-      "detB": -0.000014852357924320785,
-      "nPeri": 8,
-      "complete": true,
-      "periodDays": 30702.36844216371,
-      "ecc": 0.047240092721520716
-     },
-     "16": {
-      "apsNew": -0.000016134941462192197,
-      "detB": -0.000015706535030785618,
-      "nPeri": 16,
-      "complete": true,
-      "periodDays": 30702.368442169678,
-      "ecc": 0.047240092721401644
-     }
-    },
-    "steps": 1520981,
-    "nan": false,
-    "betaMax": 5.398911021193703e-9,
-    "isqSteps": 1520981,
-    "wallSec": 414.509
+    "wallSec": 404.322
    },
    "outer:neptune|q11|kappa0E|kernel=k1|div=4|N=16": {
     "key": "outer:neptune|q11|kappa0E|kernel=k1|div=4|N=16",
@@ -872,7 +822,57 @@
     "nan": false,
     "betaMax": 3.3110563239753912e-9,
     "isqSteps": 3041343,
-    "wallSec": 846.204
+    "wallSec": 832.299
+   },
+   "outer:uranus|q11|kappa0E|kernel=k1|div=2|N=16": {
+    "key": "outer:uranus|q11|kappa0E|kernel=k1|div=2|N=16",
+    "spec": {
+     "via": "outer",
+     "planet": "uranus",
+     "kind": "q11",
+     "div": 2,
+     "N": 16,
+     "wins": [
+      4,
+      8,
+      16
+     ]
+    },
+    "status": "run",
+    "h": 0.5581,
+    "dt": 0.27905,
+    "warnings": 1,
+    "windows": {
+     "4": {
+      "apsNew": -0.00001611722795262176,
+      "detB": -0.000019024049393376107,
+      "nPeri": 4,
+      "complete": true,
+      "periodDays": 30702.36844214544,
+      "ecc": 0.047240092721572334
+     },
+     "8": {
+      "apsNew": -0.000016135329500642378,
+      "detB": -0.000014852357924320785,
+      "nPeri": 8,
+      "complete": true,
+      "periodDays": 30702.36844216371,
+      "ecc": 0.047240092721520716
+     },
+     "16": {
+      "apsNew": -0.000016134941462192197,
+      "detB": -0.000015706535030785618,
+      "nPeri": 16,
+      "complete": true,
+      "periodDays": 30702.368442169678,
+      "ecc": 0.047240092721401644
+     }
+    },
+    "steps": 1520981,
+    "nan": false,
+    "betaMax": 5.398911021193703e-9,
+    "isqSteps": 1520981,
+    "wallSec": 427.437
    },
    "outer:saturn|q11|kappa0E|kernel=k1|div=1|N=16": {
     "key": "outer:saturn|q11|kappa0E|kernel=k1|div=1|N=16",
@@ -922,7 +922,7 @@
     "nan": false,
     "betaMax": 1.0939939669553132e-8,
     "isqSteps": 759764,
-    "wallSec": 227.058
+    "wallSec": 190.069
    },
    "outer:neptune|q11|kappa0E|kernel=k1|div=2|N=16": {
     "key": "outer:neptune|q11|kappa0E|kernel=k1|div=2|N=16",
@@ -972,7 +972,7 @@
     "nan": false,
     "betaMax": 3.311109406922595e-9,
     "isqSteps": 1520673,
-    "wallSec": 457.42
+    "wallSec": 352.739
    },
    "outer:uranus|q11|kappa0E|kernel=k1|div=1|N=16": {
     "key": "outer:uranus|q11|kappa0E|kernel=k1|div=1|N=16",
@@ -1022,7 +1022,7 @@
     "nan": false,
     "betaMax": 5.39882153795605e-9,
     "isqSteps": 760489,
-    "wallSec": 229.635
+    "wallSec": 182.534
    },
    "outer:saturn|q00|-|div=4|N=16": {
     "key": "outer:saturn|q00|-|div=4|N=16",
@@ -1072,7 +1072,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 13.563
+    "wallSec": 10.277
    },
    "outer:saturn|q10|-|div=4|N=16": {
     "key": "outer:saturn|q10|-|div=4|N=16",
@@ -1122,7 +1122,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 14.963
+    "wallSec": 12.147
    },
    "outer:uranus|q00|-|div=4|N=16": {
     "key": "outer:uranus|q00|-|div=4|N=16",
@@ -1172,7 +1172,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 12.771
+    "wallSec": 10.277
    },
    "outer:uranus|q10|-|div=4|N=16": {
     "key": "outer:uranus|q10|-|div=4|N=16",
@@ -1222,7 +1222,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 14.153
+    "wallSec": 11.117
    },
    "outer:neptune|q00|-|div=4|N=16": {
     "key": "outer:neptune|q00|-|div=4|N=16",
@@ -1272,7 +1272,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 12.436
+    "wallSec": 11.037
    },
    "outer:neptune|q10|-|div=4|N=16": {
     "key": "outer:neptune|q10|-|div=4|N=16",
@@ -1322,7 +1322,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 14.409
+    "wallSec": 9.791
    },
    "outer:saturn|q00|-|div=2|N=16": {
     "key": "outer:saturn|q00|-|div=2|N=16",
@@ -1372,7 +1372,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 7.543
+    "wallSec": 6.038
    },
    "outer:saturn|q10|-|div=2|N=16": {
     "key": "outer:saturn|q10|-|div=2|N=16",
@@ -1422,7 +1422,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 7.072
+    "wallSec": 4.949
    },
    "outer:uranus|q00|-|div=2|N=16": {
     "key": "outer:uranus|q00|-|div=2|N=16",
@@ -1472,7 +1472,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 6.25
+    "wallSec": 5.959
    },
    "outer:uranus|q10|-|div=2|N=16": {
     "key": "outer:uranus|q10|-|div=2|N=16",
@@ -1522,7 +1522,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 5.819
+    "wallSec": 4.803
    },
    "outer:neptune|q00|-|div=2|N=16": {
     "key": "outer:neptune|q00|-|div=2|N=16",
@@ -1572,7 +1572,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 5.759
+    "wallSec": 5.29
    },
    "outer:neptune|q10|-|div=2|N=16": {
     "key": "outer:neptune|q10|-|div=2|N=16",
@@ -1622,7 +1622,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 6.222
+    "wallSec": 5.938
    },
    "outer:uranus|q00|-|div=1|N=16": {
     "key": "outer:uranus|q00|-|div=1|N=16",
@@ -1672,7 +1672,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 3.076
+    "wallSec": 3.478
    },
    "outer:uranus|q10|-|div=1|N=16": {
     "key": "outer:uranus|q10|-|div=1|N=16",
@@ -1722,7 +1722,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 3.371
+    "wallSec": 3.01
    },
    "outer:neptune|q00|-|div=1|N=16": {
     "key": "outer:neptune|q00|-|div=1|N=16",
@@ -1772,7 +1772,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 4.267
+    "wallSec": 2.306
    },
    "outer:neptune|q10|-|div=1|N=16": {
     "key": "outer:neptune|q10|-|div=1|N=16",
@@ -1822,7 +1822,7 @@
     "nan": false,
     "betaMax": 0,
     "isqSteps": 0,
-    "wallSec": 3.937
+    "wallSec": 2.374
    },
    "outer:neptune|q11|kappa0E|kernel=k1|div=1|N=16": {
     "key": "outer:neptune|q11|kappa0E|kernel=k1|div=1|N=16",
@@ -1872,7 +1872,7 @@
     "nan": false,
     "betaMax": 3.311215577565629e-9,
     "isqSteps": 760337,
-    "wallSec": 223.533
+    "wallSec": 203.241
    }
   }
  },
@@ -2755,96 +2755,96 @@
    "saturn|nodrag|h/1": {
     "n": 2,
     "steps": 1519528,
-    "wallSec": 8.477
-   },
-   "uranus|drag|h/4": {
-    "n": 1,
-    "steps": 3041965,
-    "wallSec": 772.562
+    "wallSec": 6.453
    },
    "saturn|drag|h/4": {
     "n": 1,
     "steps": 3039035,
-    "wallSec": 784.64
+    "wallSec": 821.12
+   },
+   "uranus|drag|h/4": {
+    "n": 1,
+    "steps": 3041965,
+    "wallSec": 840.77
    },
    "saturn|drag|h/2": {
     "n": 1,
     "steps": 1519521,
-    "wallSec": 398.956
-   },
-   "uranus|drag|h/2": {
-    "n": 1,
-    "steps": 1520981,
-    "wallSec": 414.509
+    "wallSec": 404.322
    },
    "neptune|drag|h/4": {
     "n": 1,
     "steps": 3041343,
-    "wallSec": 846.204
+    "wallSec": 832.299
+   },
+   "uranus|drag|h/2": {
+    "n": 1,
+    "steps": 1520981,
+    "wallSec": 427.437
    },
    "saturn|drag|h/1": {
     "n": 1,
     "steps": 759764,
-    "wallSec": 227.058
+    "wallSec": 190.069
    },
    "neptune|drag|h/2": {
     "n": 1,
     "steps": 1520673,
-    "wallSec": 457.42
+    "wallSec": 352.739
    },
    "uranus|drag|h/1": {
     "n": 1,
     "steps": 760489,
-    "wallSec": 229.635
+    "wallSec": 182.534
    },
    "saturn|nodrag|h/4": {
     "n": 2,
     "steps": 6078070,
-    "wallSec": 28.526
+    "wallSec": 22.424
    },
    "uranus|nodrag|h/4": {
     "n": 2,
     "steps": 6083930,
-    "wallSec": 26.924
+    "wallSec": 21.394
    },
    "neptune|nodrag|h/4": {
     "n": 2,
     "steps": 6082686,
-    "wallSec": 26.845
+    "wallSec": 20.828000000000003
    },
    "saturn|nodrag|h/2": {
     "n": 2,
     "steps": 3039042,
-    "wallSec": 14.615
+    "wallSec": 10.987
    },
    "uranus|nodrag|h/2": {
     "n": 2,
     "steps": 3041962,
-    "wallSec": 12.068999999999999
+    "wallSec": 10.762
    },
    "neptune|nodrag|h/2": {
     "n": 2,
     "steps": 3041346,
-    "wallSec": 11.981000000000002
+    "wallSec": 11.228
    },
    "uranus|nodrag|h/1": {
     "n": 2,
     "steps": 1520978,
-    "wallSec": 6.447
+    "wallSec": 6.4879999999999995
    },
    "neptune|nodrag|h/1": {
     "n": 2,
     "steps": 1520674,
-    "wallSec": 8.204
+    "wallSec": 4.68
    },
    "neptune|drag|h/1": {
     "n": 1,
     "steps": 760337,
-    "wallSec": 223.533
+    "wallSec": 203.241
    }
   },
   "rate": {
-   "rateStepsPerSec": 3666.103037374753
+   "rateStepsPerSec": 3752.260354901633
   }
  },
  "gates": {
@@ -2858,19 +2858,19 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0.075
+   "wallSec": 0.055
   },
   "T": {
-   "wallSec": 0.011
+   "wallSec": 0.008
   },
   "E": {
-   "wallSec": 2285.863
+   "wallSec": 2214.405
   },
   "K": {
    "wallSec": 0.001
   },
   "W": {
-   "wallSec": 0.001
+   "wallSec": 0
   },
   "G": {
    "wallSec": 0
@@ -2883,19 +2883,19 @@
   "runs": 27,
   "steps": 47892324
  },
- "elapsedS": 2287.496,
+ "elapsedS": 2215.763,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第314便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T22:33:58.898Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:21:39.568Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -2911,9 +2911,9 @@
    },
    {
     "file": "tests/out/an336-w306a.json",
-    "bytes": 89979,
-    "sha256": "686b601f6eb9cad94896f04b11af33245a71471f7bc800335c57a0eae5fbd37f",
-    "mtime": "2026-12-09T21:23:25.831Z"
+    "bytes": 89977,
+    "sha256": "4baa8dfe1f657bcf6b56e6af1c740629eaad82302555bb98d53969c7ae577496",
+    "mtime": "2026-12-12T12:13:35.595Z"
    },
    {
     "file": "paper/data/pn1-ephemeris-candidates.csv",
@@ -3112,11 +3112,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1395,
-   "segments": 1226,
-   "closureShare": 0.2925
+   "names": 1396,
+   "segments": 1227,
+   "closureShare": 0.2929
   },
-  "scopeSha256": "8fa76e154b612af11a656346cee531a606204c3699696c6bfa8eb7a5a381dfff",
+  "scopeSha256": "9397c31505e212364f075ef0c5912a2273b640c12377889e4356202fda7404d5",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -3133,7 +3133,7 @@
    },
    {
     "file": "tests/out/an336-w306a.json",
-    "stableSha256": "bfabc6f34b7a1c8e936a9e75eb7f7a5693df2282e6792a04a0a50faefa2d40ae",
+    "stableSha256": "540058cce17ad977e1591ac706e990879c7c3862009115ba27eba4019f1141f2",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",

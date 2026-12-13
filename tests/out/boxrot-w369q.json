@@ -1,0 +1,301 @@
+{
+ "version": "w369q-boxrot-2",
+ "libVersion": "w369q-boxrot-lib-3",
+ "generator": "tests/exp-w369q-boxrot.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+ "ruling": "原仮定者の 2026-12-06 のお答え(🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す —— 選び直さない)",
+ "decl": {
+  "bookId": "boxrot",
+  "omega": 0.05,
+  "turn": 0.25,
+  "body": {
+   "m": 200
+  },
+  "nWatch": 26,
+  "bodyMin": 100,
+  "watchM": 0.05,
+  "nRing": 24,
+  "rotTol": 0.001,
+  "flyMin": 1.5,
+  "keepTol": 0.05,
+  "photonAims": [
+   1,
+   25
+  ],
+  "rebuildTol": 1e-9
+ },
+ "notClaim": [
+  "「背景の回転は、どの量でも内部から検知できない」とは主張しない —— 門で見たのは相対の位置・相対の速さ・時計の比の 3 つの量だけ",
+  "光線のずれ(箱の座標での光子のずれ ÷ 飛んだ距離)は読みで、門ではない —— 読みの割れる所で、どちらの読みも選ばない",
+  "現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)",
+  "G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)"
+ ],
+ "count": {
+  "test": 0,
+  "massive": 1,
+  "watch": 26,
+  "other": 0,
+  "watchMass": 1.300000019,
+  "n": 27,
+  "coordInertia": true,
+  "testParticleOn": false,
+  "deny": null,
+  "warnings": 0,
+  "inertiaKey": "coordinate",
+  "omega": 0.05,
+  "frameWeight": "pull",
+  "G": 0,
+  "D0": 0,
+  "kFrame": 1,
+  "geoPN": 0,
+  "spaceMesh": null,
+  "universeBox": {
+   "mode": "exp",
+   "H0": 0,
+   "D": 80,
+   "dPower": 0,
+   "L": 260,
+   "cx": 0,
+   "cy": 0,
+   "vx": 0,
+   "vy": 0,
+   "omega": 0.05,
+   "amp": 0,
+   "freq": 0,
+   "phase": 0,
+   "inertia": "coordinate"
+  }
+ },
+ "steps": 4909,
+ "dt": 0.0064,
+ "t": 31.417599999997584,
+ "rot": {
+  "n": 26,
+  "dPos": 0.0002906469,
+  "dVel": 0.0002277711,
+  "dTau": 6.070956e-8,
+  "ok": true,
+  "steps": 4909,
+  "nanA": false,
+  "nanB": false,
+  "tauOverT": {
+   "comovingRing": 0.999942589,
+   "properClocks": [
+    0.999849218,
+    0.999882426
+   ]
+  }
+ },
+ "kf0": {
+  "n": 24,
+  "maxRatio": 1.862307,
+  "maxDev": 0.8623075,
+  "nan": false,
+  "stop": "noU"
+ },
+ "keep": {
+  "n": 24,
+  "maxRatio": 0.9997378,
+  "maxDev": 0.0002906459
+ },
+ "rerun": {
+  "steps": 4909,
+  "same": true
+ },
+ "readings": {
+  "label": "読み —— 門ではない",
+  "photonShiftOverFlown": 0.05725918,
+  "photonArrivalsA": [
+   {
+    "to": 1,
+    "tO": 2.1375999999999955
+   },
+   {
+    "to": 25,
+    "tO": 2.2912
+   }
+  ],
+  "photonArrivalsB": [
+   {
+    "to": 1,
+    "tO": 2.182399999999997
+   },
+   {
+    "to": 25,
+    "tO": 2.323200000000001
+   }
+  ],
+  "momentum": {
+   "B": {
+    "dP": 0.000007840911,
+    "dErel": 0.006096166
+   },
+   "A": {
+    "dP": 2.167186e-15,
+    "dErel": 5.310922e-14
+   }
+  },
+  "coordChiMax": 0.9999984,
+  "coordN": 27,
+  "coordStop": null
+ },
+ "book": {
+  "id": "boxrot",
+  "emoji": "🌀",
+  "name": "箱宇宙 — 回る背景の箱(座標変換)",
+  "group": "箱宇宙の実験",
+  "nBodies": 27
+ },
+ "selfTest": {
+  "ok": true,
+  "cases": 19,
+  "bad": []
+ },
+ "settleUnstable": 0,
+ "gates": {
+  "count": true,
+  "rot": true,
+  "kf0": true,
+  "keep": true,
+  "rerun": true,
+  "self": true,
+  "settle": true
+ },
+ "ok": true,
+ "pageErrors": [],
+ "timing": {
+  "wallSec": 19.392
+ },
+ "elapsedS": 20.725,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第369便q",
+  "target": "beta/index.html",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T09:15:56.944Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:14:58.175Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w369q-boxrot.mjs",
+    "bytes": 14022,
+    "sha256": "65708075d861bb1f51c00c72a1da4ed5e24c43e354b1bc9ad9a408adc0a9b5f9",
+    "mtime": "2026-12-12T09:14:58.188Z"
+   },
+   {
+    "file": "tests/lib-w369q-boxrot.mjs",
+    "bytes": 8825,
+    "sha256": "74dd5b8da68ed45f4a94d8b7f0a5aab84ea37b6663092d7d310a8ca7321e88c5",
+    "mtime": "2026-12-12T05:59:11.325Z"
+   },
+   {
+    "file": "tests/lib-w279b-headless.mjs",
+    "bytes": 6003,
+    "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
+    "mtime": "2026-12-12T05:59:00.682Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-12T05:59:00.678Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-12T05:59:00.686Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-12T05:59:00.710Z"
+   }
+  ],
+  "codeSha256": "0a633fa229c19a444ac212aef0aaa1c8472e0f5bf05456e17856a3277eb634cc",
+  "harnessVersion": "w369q-boxrot-2",
+  "stage": "boxrot-369q",
+  "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・🌀 の宣言と回転を 0 にした写しと kFrame 0 の写しと光子の写しを走らせる",
+  "notClaim": [
+   "「背景の回転は、どの量でも内部から検知できない」とは主張しない —— 門で見たのは相対の位置・相対の速さ・時計の比の 3 つの量だけ",
+   "光線のずれ(箱の座標での光子のずれ ÷ 飛んだ距離)は読みで、門ではない —— 読みの割れる所で、どちらの読みも選ばない",
+   "現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)",
+   "G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 43,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "3 量の比べ・輪の比・読み・門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll —— 本と写し 6 本)は 1 回だけ(Math をずらさない)",
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "boxrot"
+   ],
+   "roots": [
+    "HP.allPresets",
+    "HP.validatePreset",
+    "T",
+    "appStepDt",
+    "ctx",
+    "makeSim",
+    "xkLockPhysicsCopy"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "names": 1334,
+   "segments": 1165,
+   "closureShare": 0.2793
+  },
+  "scopeSha256": "e69376b01441bcd8f09fedc24147c2629d2858fb612137c1116e00bb6d79dca3",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}

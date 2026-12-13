@@ -1,0 +1,2249 @@
+{
+ "version": "w369p-paper1decl-1",
+ "libVersion": "w369p-paper1decl-lib-1",
+ "generator": "tests/exp-w369p-paper1decl.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+ "decl": {
+  "geoPNDecl": 1,
+  "geoPNCopy": 0,
+  "lawDecl": "eih-kf0",
+  "lawCopy": "newton",
+  "books": [
+   {
+    "id": "gclock",
+    "key": "(時計の本)",
+    "steps": 1000,
+    "dt": 0.016,
+    "what": "4 つの時計の τ/t"
+   },
+   {
+    "id": "grcal",
+    "key": "grcal.clocks・grcal.rays",
+    "steps": 1000,
+    "dt": 0.016,
+    "what": "地上の時計と周回の衛星の τ/t・解析の式との相対の差"
+   },
+   {
+    "id": "grcalGps",
+    "key": "behavior.grcal3",
+    "steps": 3200,
+    "dt": 0.01,
+    "what": "3 つの時計の τ/t・重力項 ÷ 運動項"
+   },
+   {
+    "id": "grcalLight",
+    "key": "behavior.grcal3",
+    "steps": 6000,
+    "dt": 0.01,
+    "what": "まっすぐ狙った光子の偏向 ÷ 4GM/(c₀²b)"
+   },
+   {
+    "id": "grcalShapiro",
+    "key": "behavior.grcal3",
+    "steps": 6000,
+    "dt": 0.01,
+    "what": "x = 300 を通る時刻の X_k 有無の差 ÷ 有限の幾何のシャピロ形"
+   },
+   {
+    "id": "blens",
+    "key": "behavior.blens",
+    "steps": 600,
+    "dt": 0.016,
+    "what": "光線 36 本の終端と向き(y0 = −350〜350・20 刻み)・上下の 2 本の向き・600 步の後の天体の位置"
+   }
+  ],
+  "FLOOR": 1e-9,
+  "shapiroX": 300,
+  "blens": {
+   "camScale": 300,
+   "maxSteps": 2400,
+   "y0s": [
+    -350,
+    -330,
+    -310,
+    -290,
+    -270,
+    -250,
+    -230,
+    -210,
+    -190,
+    -170,
+    -150,
+    -130,
+    -110,
+    -90,
+    -70,
+    -50,
+    -30,
+    -10,
+    10,
+    30,
+    50,
+    70,
+    90,
+    110,
+    130,
+    150,
+    170,
+    190,
+    210,
+    230,
+    250,
+    270,
+    290,
+    310,
+    330,
+    350
+   ],
+   "pair": [
+    200,
+    -200
+   ]
+  },
+  "ratioWin": 0.03,
+  "relWin": 0.01
+ },
+ "printedRefs": {
+  "gpsNetWithGround": {
+   "v": 38.6,
+   "half": 0.05,
+   "unit": "μs/日",
+   "label": "GPS の正味の時計の進み(衛星 − 地上・地上の時計の自転を含む)"
+  },
+  "gpsGravity": {
+   "v": 45.7,
+   "half": 0.05,
+   "unit": "μs/日",
+   "label": "GPS の重力項"
+  },
+  "gpsMotionWithGround": {
+   "v": -7.1,
+   "half": 0.05,
+   "unit": "μs/日",
+   "label": "GPS の運動項(衛星の運動 + 地上の時計の自転)"
+  },
+  "deflectionArcsec": {
+   "v": 1.751,
+   "half": 0.00005,
+   "unit": "″",
+   "label": "太陽縁の光の偏向"
+  },
+  "shapiroMicros": {
+   "v": 281,
+   "half": 0.5,
+   "unit": "μs",
+   "label": "シャピロ遅延(往復・カッシーニの上合の幾何の理想化)"
+  }
+ },
+ "prevRefs": {
+  "gpsNet": {
+   "v": 38.5,
+   "half": 0.05,
+   "unit": "μs/日",
+   "label": "GPS の正味(地上の時計を止める)"
+  },
+  "gpsMotion": {
+   "v": -7.2,
+   "half": 0.05,
+   "unit": "μs/日",
+   "label": "GPS の運動項(衛星だけ)"
+  },
+  "deflectionArcsec": {
+   "v": 1.7512,
+   "half": 0.00005,
+   "unit": "″",
+   "label": "太陽縁の光の偏向(前の印字)"
+  }
+ },
+ "plan": {
+  "t1": "本 6 つ × geoPN 1(宣言)・0(写し)—— 受理・走る法則・既存の鍵の量の差と相対の差",
+  "t2": "式の値(地上の時計の自転を含む欄)÷ 印字・印字の最後の桁の半分・説明文の数・前の欄 ÷ 前の印字・名目の値の組の偏向"
+ },
+ "amend": [],
+ "notClaim": [
+  "1PN 準拠の宣言で観測の値に届いたという結論は書かない —— 宣言のままの値と geoPN だけを 0 にした写しの値を並べただけ",
+  "論文の主張が確かめられたとは書かない —— 照合の表は、式の値・印字・印字の最後の桁の半分を並べただけ",
+  "国際天文学連合の名目の値の組は文献の値・未照合 —— 入力の組(M☉ 1.989e30・R☉ 6.96e8)は替えていない",
+  "内蔵の本・エンジン・受理器は変えない(geoPN=0 の写しは器の中だけ)"
+ ],
+ "pure": {
+  "scenes": {
+   "rel": true,
+   "floor": true,
+   "within": true,
+   "outside": true,
+   "canon": true,
+   "iau": true,
+   "ms": true,
+   "decl": true
+  },
+  "gates": {
+   "rel": true,
+   "floor": true,
+   "within": true,
+   "outside": true,
+   "canon": true,
+   "iau": true,
+   "ms": true,
+   "decl": true
+  }
+ },
+ "t1": {
+  "rows": [
+   {
+    "book": "gclock",
+    "q": "粒子 0 の τ/t",
+    "vDecl": 0.9998203516006463,
+    "vCopy": 0.9998203516006463,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "gclock",
+    "q": "粒子 1 の τ/t",
+    "vDecl": 0.9309648871421807,
+    "vCopy": 0.9309648871421807,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "gclock",
+    "q": "粒子 2 の τ/t",
+    "vDecl": 0.9647610187530511,
+    "vCopy": 0.9647610187530511,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "gclock",
+    "q": "粒子 3 の τ/t",
+    "vDecl": 0.9792898893356317,
+    "vCopy": 0.9792898893356317,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "gclock",
+    "q": "NaN",
+    "vDecl": false,
+    "vCopy": false,
+    "diff": null,
+    "rel": null,
+    "same": true
+   },
+   {
+    "book": "grcal",
+    "q": "地上の時計 τ/t",
+    "vDecl": 0.9930738806724542,
+    "vCopy": 0.9930738806724542,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcal",
+    "q": "衛星の時計 τ/t",
+    "vDecl": 0.9965264797210687,
+    "vCopy": 0.9965264797210687,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcal",
+    "q": "地上の時計 ÷ e^(−ψ) − 1 の大きさ",
+    "vDecl": 0.000004997590736404952,
+    "vCopy": 0.000004997590736404952,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcal",
+    "q": "衛星の時計 ÷ √(N² − A²v²/c₀²) − 1 の大きさ",
+    "vDecl": 0.000008917491448940553,
+    "vCopy": 0.000009189277883315372,
+    "diff": -2.717864343748191e-7,
+    "rel": 0.0295764735625518,
+    "same": false
+   },
+   {
+    "book": "grcal",
+    "q": "衛星が地上より速く進む",
+    "vDecl": true,
+    "vCopy": true,
+    "diff": null,
+    "rel": null,
+    "same": true
+   },
+   {
+    "book": "grcal",
+    "q": "衛星の軌道の半径(終わり)",
+    "vDecl": 180.00450540431254,
+    "vCopy": 179.99411512213513,
+    "diff": 0.010390282177411336,
+    "rel": 0.00005772567714428332,
+    "same": false
+   },
+   {
+    "book": "grcal",
+    "q": "NaN",
+    "vDecl": false,
+    "vCopy": false,
+    "diff": null,
+    "rel": null,
+    "same": true
+   },
+   {
+    "book": "grcalGps",
+    "q": "地上の時計 τ/t",
+    "vDecl": 0.9460062980651204,
+    "vCopy": 0.9460062980651204,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalGps",
+    "q": "衛星の時計 τ/t",
+    "vDecl": 0.9798025488852781,
+    "vCopy": 0.9798025488852781,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalGps",
+    "q": "参照の時計 τ/t",
+    "vDecl": 0.9867174625396049,
+    "vCopy": 0.9867174625396049,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalGps",
+    "q": "順 地上 < 衛星 < 参照",
+    "vDecl": true,
+    "vCopy": true,
+    "diff": null,
+    "rel": null,
+    "same": true
+   },
+   {
+    "book": "grcalGps",
+    "q": "重力項 ÷ 運動項(一次)",
+    "vDecl": 6.364751926368681,
+    "vCopy": 6.320162695126858,
+    "diff": 0.044589231241823235,
+    "rel": 0.00705507648975613,
+    "same": false
+   },
+   {
+    "book": "grcalGps",
+    "q": "衛星の軌道の半径(終わり)",
+    "vDecl": 250.95379680742607,
+    "vCopy": 249.98553785893307,
+    "diff": 0.968258948493002,
+    "rel": 0.003873259856493742,
+    "same": false
+   },
+   {
+    "book": "grcalGps",
+    "q": "NaN",
+    "vDecl": false,
+    "vCopy": false,
+    "diff": null,
+    "rel": null,
+    "same": true
+   },
+   {
+    "book": "grcalLight",
+    "q": "光子の偏向(rad)",
+    "vDecl": 0.09403647890177612,
+    "vCopy": 0.09403647890177612,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalLight",
+    "q": "弱場一次 4GM/(c₀²b)(rad)",
+    "vDecl": 0.09259259259259259,
+    "vCopy": 0.09259259259259259,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalLight",
+    "q": "偏向 ÷ 弱場一次",
+    "vDecl": 1.0155939721391822,
+    "vCopy": 1.0155939721391822,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalLight",
+    "q": "観測者を外す距離",
+    "vDecl": 35.370630348061454,
+    "vCopy": 35.370630348061454,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalLight",
+    "q": "NaN",
+    "vDecl": false,
+    "vCopy": false,
+    "diff": null,
+    "rel": null,
+    "same": true
+   },
+   {
+    "book": "grcalShapiro",
+    "q": "x = 300 を通る時刻(X_k 宣言)",
+    "vDecl": 23.29000000000084,
+    "vCopy": 23.29000000000084,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalShapiro",
+    "q": "x = 300 を通る時刻(X_k = 0)",
+    "vDecl": 22.670000000000744,
+    "vCopy": 22.670000000000744,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalShapiro",
+    "q": "遅れ",
+    "vDecl": 0.6200000000000969,
+    "vCopy": 0.6200000000000969,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalShapiro",
+    "q": "有限の幾何のシャピロ形",
+    "vDecl": 0.5746621594723371,
+    "vCopy": 0.5746621594723371,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalShapiro",
+    "q": "遅れ ÷ シャピロ形",
+    "vDecl": 1.0788947728338154,
+    "vCopy": 1.0788947728338154,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "grcalShapiro",
+    "q": "NaN",
+    "vDecl": false,
+    "vCopy": false,
+    "diff": null,
+    "rel": null,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-350 の終端 x",
+    "vDecl": 661.3698782113191,
+    "vCopy": 661.3698782113191,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-350 の終端 y",
+    "vDecl": -192.6216556196518,
+    "vCopy": -192.6216556196518,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-350 の向き cx",
+    "vDecl": 0.9698822568636214,
+    "vCopy": 0.9698822568636214,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-350 の向き cy",
+    "vDecl": 0.24357423472347897,
+    "vCopy": 0.24357423472347897,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-330 の終端 x",
+    "vDecl": 660.8741799114185,
+    "vCopy": 660.8741799114185,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-330 の終端 y",
+    "vDecl": -157.44925034707623,
+    "vCopy": -157.44925034707623,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-330 の向き cx",
+    "vDecl": 0.963853639173167,
+    "vCopy": 0.963853639173167,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-330 の向き cy",
+    "vDecl": 0.26643228455396023,
+    "vCopy": 0.26643228455396023,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-310 の終端 x",
+    "vDecl": 661.9709730521577,
+    "vCopy": 661.9709730521577,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-310 の終端 y",
+    "vDecl": -118.7892739960755,
+    "vCopy": -118.7892739960755,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-310 の向き cx",
+    "vDecl": 0.9559905378572727,
+    "vCopy": 0.9559905378572727,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-310 の向き cy",
+    "vDecl": 0.29339749747971994,
+    "vCopy": 0.29339749747971994,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-290 の終端 x",
+    "vDecl": 661.5320425750061,
+    "vCopy": 661.5320425750061,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-290 の終端 y",
+    "vDecl": -76.45205554977763,
+    "vCopy": -76.45205554977763,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-290 の向き cx",
+    "vDecl": 0.9455193711357753,
+    "vCopy": 0.9455193711357753,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-290 の向き cy",
+    "vDecl": 0.32556584404235,
+    "vCopy": 0.32556584404235,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-270 の終端 x",
+    "vDecl": 661.2980633985154,
+    "vCopy": 661.2980633985154,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-270 の終端 y",
+    "vDecl": -28.19088108485238,
+    "vCopy": -28.19088108485238,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-270 の向き cx",
+    "vDecl": 0.9310861776630401,
+    "vCopy": 0.9310861776630401,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-270 の向き cy",
+    "vDecl": 0.3647993006638445,
+    "vCopy": 0.3647993006638445,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-250 の終端 x",
+    "vDecl": 662.178240573368,
+    "vCopy": 662.178240573368,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-250 の終端 y",
+    "vDecl": 29.437782192756437,
+    "vCopy": 29.437782192756437,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-250 の向き cx",
+    "vDecl": 0.9103391870996886,
+    "vCopy": 0.9103391870996886,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-250 の向き cy",
+    "vDecl": 0.4138629778449361,
+    "vCopy": 0.4138629778449361,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-230 の終端 x",
+    "vDecl": 660.8957017845679,
+    "vCopy": 660.8957017845679,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-230 の終端 y",
+    "vDecl": 100.66406503967607,
+    "vCopy": 100.66406503967607,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-230 の向き cx",
+    "vDecl": 0.8788842270382767,
+    "vCopy": 0.8788842270382767,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-230 の向き cy",
+    "vDecl": 0.4770351302192857,
+    "vCopy": 0.4770351302192857,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-210 の終端 x",
+    "vDecl": 661.6822859807685,
+    "vCopy": 661.6822859807685,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-210 の終端 y",
+    "vDecl": 200.35988360953576,
+    "vCopy": 200.35988360953576,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-210 の向き cx",
+    "vDecl": 0.8272034390795233,
+    "vCopy": 0.8272034390795233,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-210 の向き cy",
+    "vDecl": 0.5619025452647546,
+    "vCopy": 0.5619025452647546,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-190 の終端 x",
+    "vDecl": 660.8171285809921,
+    "vCopy": 660.8171285809921,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-190 の終端 y",
+    "vDecl": 363.3001733126159,
+    "vCopy": 363.3001733126159,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-190 の向き cx",
+    "vDecl": 0.7316953823452226,
+    "vCopy": 0.7316953823452226,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-190 の向き cy",
+    "vDecl": 0.6816317682258353,
+    "vCopy": 0.6816317682258353,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-170 の終端 x",
+    "vDecl": 585.4876729677048,
+    "vCopy": 585.4876729677048,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-170 の終端 y",
+    "vDecl": 661.5580376873471,
+    "vCopy": 661.5580376873471,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-170 の向き cx",
+    "vDecl": 0.5156063227804393,
+    "vCopy": 0.5156063227804393,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-170 の向き cy",
+    "vDecl": 0.856825606473589,
+    "vCopy": 0.856825606473589,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-150 の終端 x",
+    "vDecl": -86.40544502322513,
+    "vCopy": -86.40544502322513,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-150 の終端 y",
+    "vDecl": 660.2774556566864,
+    "vCopy": 660.2774556566864,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-150 の向き cx",
+    "vDecl": -0.3222536154109514,
+    "vCopy": -0.3222536154109514,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-150 の向き cy",
+    "vDecl": 0.9466533723357092,
+    "vCopy": 0.9466533723357092,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-130 の終端 x",
+    "vDecl": -604.0567420144233,
+    "vCopy": -604.0567420144233,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-130 の終端 y",
+    "vDecl": -660.9239418922058,
+    "vCopy": -660.9239418922058,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-130 の向き cx",
+    "vDecl": -0.6875179936285284,
+    "vCopy": -0.6875179936285284,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-130 の向き cy",
+    "vDecl": -0.7261673418964826,
+    "vCopy": -0.7261673418964826,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-110 の終端 x",
+    "vDecl": -53.35085434643935,
+    "vCopy": -53.35085434643935,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-110 の終端 y",
+    "vDecl": 661.9326840804862,
+    "vCopy": 661.9326840804862,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-110 の向き cx",
+    "vDecl": 0.04872733922997921,
+    "vCopy": 0.04872733922997921,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-110 の向き cy",
+    "vDecl": 0.9988121176735727,
+    "vCopy": 0.9988121176735727,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-90 の終端 x",
+    "vDecl": -662.036930880169,
+    "vCopy": -662.036930880169,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-90 の終端 y",
+    "vDecl": 637.0560857416256,
+    "vCopy": 637.0560857416256,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-90 の向き cx",
+    "vDecl": -0.7644284455137748,
+    "vCopy": -0.7644284455137748,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-90 の向き cy",
+    "vDecl": 0.6447085788861461,
+    "vCopy": 0.6447085788861461,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-70 の終端 x",
+    "vDecl": -249.08036978841983,
+    "vCopy": -249.08036978841983,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-70 の終端 y",
+    "vDecl": 661.6973785258331,
+    "vCopy": 661.6973785258331,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-70 の向き cx",
+    "vDecl": -0.2567116572665097,
+    "vCopy": -0.2567116572665097,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-70 の向き cy",
+    "vDecl": 0.9664880366685777,
+    "vCopy": 0.9664880366685777,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-50 の終端 x",
+    "vDecl": 660.7057448450345,
+    "vCopy": 660.7057448450345,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-50 の終端 y",
+    "vDecl": 597.552238561431,
+    "vCopy": 597.552238561431,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-50 の向き cx",
+    "vDecl": 0.6814148938488744,
+    "vCopy": 0.6814148938488744,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-50 の向き cy",
+    "vDecl": 0.7318973578589606,
+    "vCopy": 0.7318973578589606,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-30 の終端 x",
+    "vDecl": -269.54560792958864,
+    "vCopy": -269.54560792958864,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-30 の終端 y",
+    "vDecl": -660.2093098458323,
+    "vCopy": -660.2093098458323,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-30 の向き cx",
+    "vDecl": -0.49699828539409413,
+    "vCopy": -0.49699828539409413,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-30 の向き cy",
+    "vDecl": -0.8677515222201171,
+    "vCopy": -0.8677515222201171,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-10 の終端 x",
+    "vDecl": 660.9685229118012,
+    "vCopy": 660.9685229118012,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-10 の終端 y",
+    "vDecl": -233.02283723293814,
+    "vCopy": -233.02283723293814,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-10 の向き cx",
+    "vDecl": 0.941482596945125,
+    "vCopy": 0.941482596945125,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=-10 の向き cy",
+    "vDecl": -0.33706159622458254,
+    "vCopy": -0.33706159622458254,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=10 の終端 x",
+    "vDecl": 660.9685229118012,
+    "vCopy": 660.9685229118012,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=10 の終端 y",
+    "vDecl": 233.02283723293814,
+    "vCopy": 233.02283723293814,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=10 の向き cx",
+    "vDecl": 0.941482596945125,
+    "vCopy": 0.941482596945125,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=10 の向き cy",
+    "vDecl": 0.33706159622458254,
+    "vCopy": 0.33706159622458254,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=30 の終端 x",
+    "vDecl": -269.54560792958864,
+    "vCopy": -269.54560792958864,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=30 の終端 y",
+    "vDecl": 660.2093098458323,
+    "vCopy": 660.2093098458323,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=30 の向き cx",
+    "vDecl": -0.49699828539409413,
+    "vCopy": -0.49699828539409413,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=30 の向き cy",
+    "vDecl": 0.8677515222201171,
+    "vCopy": 0.8677515222201171,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=50 の終端 x",
+    "vDecl": 660.7057448450345,
+    "vCopy": 660.7057448450345,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=50 の終端 y",
+    "vDecl": -597.552238561431,
+    "vCopy": -597.552238561431,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=50 の向き cx",
+    "vDecl": 0.6814148938488744,
+    "vCopy": 0.6814148938488744,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=50 の向き cy",
+    "vDecl": -0.7318973578589606,
+    "vCopy": -0.7318973578589606,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=70 の終端 x",
+    "vDecl": -249.08036978841983,
+    "vCopy": -249.08036978841983,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=70 の終端 y",
+    "vDecl": -661.6973785258331,
+    "vCopy": -661.6973785258331,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=70 の向き cx",
+    "vDecl": -0.2567116572665097,
+    "vCopy": -0.2567116572665097,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=70 の向き cy",
+    "vDecl": -0.9664880366685777,
+    "vCopy": -0.9664880366685777,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=90 の終端 x",
+    "vDecl": -662.036930880169,
+    "vCopy": -662.036930880169,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=90 の終端 y",
+    "vDecl": -637.0560857416256,
+    "vCopy": -637.0560857416256,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=90 の向き cx",
+    "vDecl": -0.7644284455137748,
+    "vCopy": -0.7644284455137748,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=90 の向き cy",
+    "vDecl": -0.6447085788861461,
+    "vCopy": -0.6447085788861461,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=110 の終端 x",
+    "vDecl": -53.35085434643935,
+    "vCopy": -53.35085434643935,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=110 の終端 y",
+    "vDecl": -661.9326840804862,
+    "vCopy": -661.9326840804862,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=110 の向き cx",
+    "vDecl": 0.04872733922997921,
+    "vCopy": 0.04872733922997921,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=110 の向き cy",
+    "vDecl": -0.9988121176735727,
+    "vCopy": -0.9988121176735727,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=130 の終端 x",
+    "vDecl": -604.0567420144233,
+    "vCopy": -604.0567420144233,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=130 の終端 y",
+    "vDecl": 660.9239418922058,
+    "vCopy": 660.9239418922058,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=130 の向き cx",
+    "vDecl": -0.6875179936285284,
+    "vCopy": -0.6875179936285284,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=130 の向き cy",
+    "vDecl": 0.7261673418964826,
+    "vCopy": 0.7261673418964826,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=150 の終端 x",
+    "vDecl": -86.40544502322513,
+    "vCopy": -86.40544502322513,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=150 の終端 y",
+    "vDecl": -660.2774556566864,
+    "vCopy": -660.2774556566864,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=150 の向き cx",
+    "vDecl": -0.3222536154109514,
+    "vCopy": -0.3222536154109514,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=150 の向き cy",
+    "vDecl": -0.9466533723357092,
+    "vCopy": -0.9466533723357092,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=170 の終端 x",
+    "vDecl": 585.4876729677048,
+    "vCopy": 585.4876729677048,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=170 の終端 y",
+    "vDecl": -661.5580376873471,
+    "vCopy": -661.5580376873471,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=170 の向き cx",
+    "vDecl": 0.5156063227804393,
+    "vCopy": 0.5156063227804393,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=170 の向き cy",
+    "vDecl": -0.856825606473589,
+    "vCopy": -0.856825606473589,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=190 の終端 x",
+    "vDecl": 660.8171285809921,
+    "vCopy": 660.8171285809921,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=190 の終端 y",
+    "vDecl": -363.3001733126159,
+    "vCopy": -363.3001733126159,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=190 の向き cx",
+    "vDecl": 0.7316953823452226,
+    "vCopy": 0.7316953823452226,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=190 の向き cy",
+    "vDecl": -0.6816317682258353,
+    "vCopy": -0.6816317682258353,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=210 の終端 x",
+    "vDecl": 661.6822859807685,
+    "vCopy": 661.6822859807685,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=210 の終端 y",
+    "vDecl": -200.35988360953576,
+    "vCopy": -200.35988360953576,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=210 の向き cx",
+    "vDecl": 0.8272034390795233,
+    "vCopy": 0.8272034390795233,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=210 の向き cy",
+    "vDecl": -0.5619025452647546,
+    "vCopy": -0.5619025452647546,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=230 の終端 x",
+    "vDecl": 660.8957017845679,
+    "vCopy": 660.8957017845679,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=230 の終端 y",
+    "vDecl": -100.66406503967607,
+    "vCopy": -100.66406503967607,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=230 の向き cx",
+    "vDecl": 0.8788842270382767,
+    "vCopy": 0.8788842270382767,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=230 の向き cy",
+    "vDecl": -0.4770351302192857,
+    "vCopy": -0.4770351302192857,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=250 の終端 x",
+    "vDecl": 662.178240573368,
+    "vCopy": 662.178240573368,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=250 の終端 y",
+    "vDecl": -29.437782192756437,
+    "vCopy": -29.437782192756437,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=250 の向き cx",
+    "vDecl": 0.9103391870996886,
+    "vCopy": 0.9103391870996886,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=250 の向き cy",
+    "vDecl": -0.4138629778449361,
+    "vCopy": -0.4138629778449361,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=270 の終端 x",
+    "vDecl": 661.2980633985154,
+    "vCopy": 661.2980633985154,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=270 の終端 y",
+    "vDecl": 28.19088108485238,
+    "vCopy": 28.19088108485238,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=270 の向き cx",
+    "vDecl": 0.9310861776630401,
+    "vCopy": 0.9310861776630401,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=270 の向き cy",
+    "vDecl": -0.3647993006638445,
+    "vCopy": -0.3647993006638445,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=290 の終端 x",
+    "vDecl": 661.5320425750061,
+    "vCopy": 661.5320425750061,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=290 の終端 y",
+    "vDecl": 76.45205554977763,
+    "vCopy": 76.45205554977763,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=290 の向き cx",
+    "vDecl": 0.9455193711357753,
+    "vCopy": 0.9455193711357753,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=290 の向き cy",
+    "vDecl": -0.32556584404235,
+    "vCopy": -0.32556584404235,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=310 の終端 x",
+    "vDecl": 661.9709730521577,
+    "vCopy": 661.9709730521577,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=310 の終端 y",
+    "vDecl": 118.7892739960755,
+    "vCopy": 118.7892739960755,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=310 の向き cx",
+    "vDecl": 0.9559905378572727,
+    "vCopy": 0.9559905378572727,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=310 の向き cy",
+    "vDecl": -0.29339749747971994,
+    "vCopy": -0.29339749747971994,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=330 の終端 x",
+    "vDecl": 660.8741799114185,
+    "vCopy": 660.8741799114185,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=330 の終端 y",
+    "vDecl": 157.44925034707623,
+    "vCopy": 157.44925034707623,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=330 の向き cx",
+    "vDecl": 0.963853639173167,
+    "vCopy": 0.963853639173167,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=330 の向き cy",
+    "vDecl": -0.26643228455396023,
+    "vCopy": -0.26643228455396023,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=350 の終端 x",
+    "vDecl": 661.3698782113191,
+    "vCopy": 661.3698782113191,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=350 の終端 y",
+    "vDecl": 192.6216556196518,
+    "vCopy": 192.6216556196518,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=350 の向き cx",
+    "vDecl": 0.9698822568636214,
+    "vCopy": 0.9698822568636214,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "光線 y0=350 の向き cy",
+    "vDecl": -0.24357423472347897,
+    "vCopy": -0.24357423472347897,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "上下 y0=200 の向き cy",
+    "vDecl": -0.6162106574425462,
+    "vCopy": -0.6162106574425462,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "上下 y0=200 の向き cx",
+    "vDecl": 0.7875813771631636,
+    "vCopy": 0.7875813771631636,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "上下 y0=−200 の向き cy",
+    "vDecl": 0.6162106574425462,
+    "vCopy": 0.6162106574425462,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "上下 y0=−200 の向き cx",
+    "vDecl": 0.7875813771631636,
+    "vCopy": 0.7875813771631636,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "天体 0 の x(600 步の後)",
+    "vDecl": 0,
+    "vCopy": 0,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "天体 0 の y(600 步の後)",
+    "vDecl": -65,
+    "vCopy": -65,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "天体 1 の x(600 步の後)",
+    "vDecl": 0,
+    "vCopy": 0,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "天体 1 の y(600 步の後)",
+    "vDecl": 65,
+    "vCopy": 65,
+    "diff": 0,
+    "rel": 0,
+    "same": true
+   },
+   {
+    "book": "blens",
+    "q": "NaN",
+    "vDecl": false,
+    "vCopy": false,
+    "diff": null,
+    "rel": null,
+    "same": true
+   }
+  ],
+  "books": [
+   {
+    "id": "gclock",
+    "key": "(時計の本)",
+    "steps": 1000,
+    "dt": 0.016,
+    "decl": 1,
+    "kFrameDecl": 0,
+    "okDecl": true,
+    "warnDecl": "なし",
+    "lawDecl": "eih-kf0",
+    "geoPNRunDecl": 1,
+    "okCopy": true,
+    "warnCopy": "なし",
+    "lawCopy": "newton",
+    "geoPNRunCopy": 0
+   },
+   {
+    "id": "grcal",
+    "key": "grcal.clocks・grcal.rays",
+    "steps": 1000,
+    "dt": 0.016,
+    "decl": 1,
+    "kFrameDecl": 0,
+    "okDecl": true,
+    "warnDecl": "なし",
+    "lawDecl": "eih-kf0",
+    "geoPNRunDecl": 1,
+    "okCopy": true,
+    "warnCopy": "なし",
+    "lawCopy": "newton",
+    "geoPNRunCopy": 0
+   },
+   {
+    "id": "grcalGps",
+    "key": "behavior.grcal3",
+    "steps": 3200,
+    "dt": 0.01,
+    "decl": 1,
+    "kFrameDecl": 0,
+    "okDecl": true,
+    "warnDecl": "なし",
+    "lawDecl": "eih-kf0",
+    "geoPNRunDecl": 1,
+    "okCopy": true,
+    "warnCopy": "なし",
+    "lawCopy": "newton",
+    "geoPNRunCopy": 0
+   },
+   {
+    "id": "grcalLight",
+    "key": "behavior.grcal3",
+    "steps": 6000,
+    "dt": 0.01,
+    "decl": 1,
+    "kFrameDecl": 0,
+    "okDecl": true,
+    "warnDecl": "なし",
+    "lawDecl": "eih-kf0",
+    "geoPNRunDecl": 1,
+    "okCopy": true,
+    "warnCopy": "なし",
+    "lawCopy": "newton",
+    "geoPNRunCopy": 0
+   },
+   {
+    "id": "grcalShapiro",
+    "key": "behavior.grcal3",
+    "steps": 6000,
+    "dt": 0.01,
+    "decl": 1,
+    "kFrameDecl": 0,
+    "okDecl": true,
+    "warnDecl": "なし",
+    "lawDecl": "eih-kf0",
+    "geoPNRunDecl": 1,
+    "okCopy": true,
+    "warnCopy": "なし",
+    "lawCopy": "newton",
+    "geoPNRunCopy": 0
+   },
+   {
+    "id": "blens",
+    "key": "behavior.blens",
+    "steps": 600,
+    "dt": 0.016,
+    "decl": 1,
+    "kFrameDecl": 0,
+    "okDecl": true,
+    "warnDecl": "なし",
+    "lawDecl": "eih-kf0",
+    "geoPNRunDecl": 1,
+    "okCopy": true,
+    "warnCopy": "なし",
+    "lawCopy": "newton",
+    "geoPNRunCopy": 0
+   }
+  ],
+  "nRows": 183,
+  "nSame": 179,
+  "nChanged": 4,
+  "nNonBlens": 25,
+  "nChangedNonBlens": 4,
+  "ratioDecl": 6.364751926368681,
+  "ratioCopy": 6.320162695126858,
+  "siRatio": 6.338408413121959,
+  "ratioOverSI": 1.0041561716332739,
+  "ratioCopyOverSI": 0.9971214038594723
+ },
+ "t2": {
+  "rows": [
+   {
+    "q": "gpsNetWithGround",
+    "label": "GPS の正味の時計の進み(衛星 − 地上・地上の時計の自転を含む)",
+    "unit": "μs/日",
+    "model": 38.60908778245933,
+    "printed": 38.6,
+    "half": 0.05,
+    "dPrinted": 0.009087782459332061,
+    "within": true,
+    "canon": 38.6,
+    "relCanon": 0.00023543477873917256
+   },
+   {
+    "q": "gpsGravity",
+    "label": "GPS の重力項",
+    "unit": "μs/日",
+    "model": 45.71800919812762,
+    "printed": 45.7,
+    "half": 0.05,
+    "dPrinted": 0.018009198127614923,
+    "within": true,
+    "canon": 45.7,
+    "relCanon": 0.00039407435727822584
+   },
+   {
+    "q": "gpsMotionWithGround",
+    "label": "GPS の運動項(衛星の運動 + 地上の時計の自転)",
+    "unit": "μs/日",
+    "model": -7.108921415668289,
+    "printed": -7.1,
+    "half": 0.05,
+    "dPrinted": 0.008921415668289079,
+    "within": true,
+    "canon": 7.1,
+    "relCanon": 0.0012565374180688845
+   },
+   {
+    "q": "deflectionArcsec",
+    "label": "太陽縁の光の偏向",
+    "unit": "″",
+    "model": 1.7509550043330613,
+    "printed": 1.751,
+    "half": 0.00005,
+    "dPrinted": 0.00004499566693860757,
+    "within": true,
+    "canon": 1.751,
+    "relCanon": 0.000025697125607428655
+   },
+   {
+    "q": "shapiroMicros",
+    "label": "シャピロ遅延(往復・カッシーニの上合の幾何の理想化)",
+    "unit": "μs",
+    "model": 281.01037643046584,
+    "printed": 281,
+    "half": 0.5,
+    "dPrinted": 0.010376430465839803,
+    "within": true,
+    "canon": 281,
+    "relCanon": 0.000036926798810817804
+   }
+  ],
+  "prev": [
+   {
+    "q": "gpsNet",
+    "label": "GPS の正味(地上の時計を止める)",
+    "unit": "μs/日",
+    "model": 38.50515603084341,
+    "printed": 38.5,
+    "half": 0.05,
+    "dPrinted": 0.0051560308434090985,
+    "within": true,
+    "rel": 0.00013392287904958697
+   },
+   {
+    "q": "gpsMotion",
+    "label": "GPS の運動項(衛星だけ)",
+    "unit": "μs/日",
+    "model": -7.212853167284212,
+    "printed": -7.2,
+    "half": 0.05,
+    "dPrinted": 0.012853167284212041,
+    "within": true,
+    "rel": 0.001785162122807228
+   },
+   {
+    "q": "deflectionArcsec",
+    "label": "太陽縁の光の偏向(前の印字)",
+    "unit": "″",
+    "model": 1.7509550043330613,
+    "printed": 1.7512,
+    "half": 0.00005,
+    "dPrinted": 0.0002449956669388076,
+    "within": false,
+    "rel": 0.00013990159144518477
+   }
+  ],
+  "iau": {
+   "arcsec": 1.7511903255599846,
+   "round4": 1.7512,
+   "status": "文献の値・未照合"
+  },
+  "groundRot": 0.10393175161592366,
+  "sumCheck": {
+   "net": 7.105427357601002e-15,
+   "motion": 0
+  },
+  "inputs": {
+   "G": 6.6743e-11,
+   "c": 299792458,
+   "Mearth": 5.972e+24,
+   "Rearth": 6371000,
+   "rGPS": 26562000,
+   "vGround": 465,
+   "Msun": 1.989e+30,
+   "Rsun": 696000000,
+   "au": 149600000000,
+   "r2au": 8.43,
+   "secPerDay": 86400
+  },
+  "si": {
+   "gpsGravity": 45.71800919812762,
+   "gpsMotion": -7.212853167284212,
+   "gpsNet": 38.50515603084341,
+   "gpsMotionWithGround": -7.108921415668289,
+   "gpsNetWithGround": 38.60908778245933,
+   "gpsGroundRotation": 0.10393175161592366,
+   "gpsSatSpeed": 3873.7570101895813,
+   "deflectionArcsec": 1.7509550043330613,
+   "shapiroMicros": 281.01037643046584
+  },
+  "iauNote": {
+   "ja": true,
+   "en": true
+  }
+ },
+ "settleUnstable": 0,
+ "gates": {
+  "pure": true,
+  "books": true,
+  "noNaN": true,
+  "base": true,
+  "blensSame": true,
+  "printed": true,
+  "canon": true,
+  "prev": true,
+  "iau": true,
+  "sums": true,
+  "settle": true
+ },
+ "ok": true,
+ "pageErrors": [],
+ "elapsedS": 3.305,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第369便p",
+  "target": "beta/index.html",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:03:19.609Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w369p-paper1decl.mjs",
+    "bytes": 15487,
+    "sha256": "74b3bfb3d5185b61cd45b4d16e3e45e2bd2413f4ece14bc49d4dbb4ad1bf9121",
+    "mtime": "2026-12-12T03:08:15.598Z"
+   },
+   {
+    "file": "tests/lib-w369p-paper1decl.mjs",
+    "bytes": 17483,
+    "sha256": "9d9dcc580d90ce2429026ab4e0c961065d77837add65e102ff63c4f5203a21b3",
+    "mtime": "2026-12-12T03:08:15.606Z"
+   },
+   {
+    "file": "tests/lib-w279b-headless.mjs",
+    "bytes": 6003,
+    "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
+    "mtime": "2026-12-06T17:18:23.658Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-06T17:18:23.658Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-06T17:18:23.662Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-06T17:18:23.694Z"
+   }
+  ],
+  "codeSha256": "0b74511387a8348afdc146ea64b008f493f42c5344cc4198d193f5c6bccd4847",
+  "harnessVersion": "w369p-paper1decl-1",
+  "stage": "paper1decl-369p",
+  "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・本の宣言の写し(geoPN だけを 0)を走らせる・1 プロセス",
+  "notClaim": [
+   "1PN 準拠の宣言で観測の値に届いたという結論は書かない —— 宣言のままの値と geoPN だけを 0 にした写しの値を並べただけ",
+   "論文の主張が確かめられたとは書かない —— 照合の表は、式の値・印字・印字の最後の桁の半分を並べただけ",
+   "国際天文学連合の名目の値の組は文献の値・未照合 —— 入力の組(M☉ 1.989e30・R☉ 6.96e8)は替えていない",
+   "内蔵の本・エンジン・受理器は変えない(geoPN=0 の写しは器の中だけ)"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 457,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "走り直しで Math をずらすのは器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)",
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "blens",
+    "gclock",
+    "grcal",
+    "grcalGps",
+    "grcalLight",
+    "grcalShapiro"
+   ],
+   "roots": [
+    "$",
+    "HP.GR_SI_INPUTS",
+    "HP.allPresets",
+    "HP.geoLawOfSim",
+    "HP.grSI",
+    "HP.sim",
+    "HP.validatePreset",
+    "T",
+    "camScale",
+    "ch",
+    "traceRay"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "abBody": false,
+   "keepProse": [
+    "description",
+    "en"
+   ],
+   "names": 1337,
+   "segments": 1168,
+   "closureShare": 0.2799
+  },
+  "scopeSha256": "68bac859d12125a4e999bbf80f26b3a2e531020229a086916dbcffc50e66c3e4",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}

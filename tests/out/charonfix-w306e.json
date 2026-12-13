@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第306便e",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:05:19.082Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:59:23.780Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "paper/data/solar-observations.csv",
@@ -114,11 +114,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1351,
-   "segments": 1182,
-   "closureShare": 0.282
+   "names": 1352,
+   "segments": 1183,
+   "closureShare": 0.2825
   },
-  "scopeSha256": "48722f985cd7d51fbd02d90f191bc248a5e00dc5c5e9effd47fef5b32a574a48",
+  "scopeSha256": "537fe384122ee1080fff565b73897bba121e17e241ff494e63136df9006e7f17",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -292,11 +292,11 @@
    "M1_16": 551856.44309496,
    "late": 551856.4430958406,
    "eProxy": 3.989633641573282e-9,
-   "wallSec": 10.421,
+   "wallSec": 12.538,
    "steps": 2759283
   },
   "h2": {
-   "wallSec": 10.57,
+   "wallSec": 13.177,
    "dt": 0.08,
    "steps": 5518565,
    "revN": 8,
@@ -319,7 +319,7 @@
    }
   },
   "h4": {
-   "wallSec": 22.175,
+   "wallSec": 29.562,
    "dt": 0.04,
    "steps": 11037129,
    "revN": 8,
@@ -367,7 +367,7 @@
     "d": 0.0011411890154704452,
     "nan": false,
     "revN": 8,
-    "wallSec": 5.667
+    "wallSec": 7.246
    },
    {
     "eps": 0.0025,
@@ -375,7 +375,7 @@
     "d": 0.0003335564397275448,
     "nan": false,
     "revN": 8,
-    "wallSec": 5.268
+    "wallSec": 5.905
    }
   ],
   "extrapolated": 551856.4387835835,
@@ -572,5 +572,5 @@
   "「観測と一致した」",
   "「時計の換算で合った」"
  ],
- "elapsedS": 144.784
+ "elapsedS": 153.811
 }

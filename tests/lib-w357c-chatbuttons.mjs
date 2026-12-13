@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loadApp, checkText } from './lib-w355h-aichat-validate.mjs';
 
-export const LIB_VERSION = 'w357c-chatbuttons-lib-2';   // 統合の後の直し: 並びに aiChatUnread(リンクの後ろ・貼付欄の前)
+export const LIB_VERSION = 'w357c-chatbuttons-lib-3';   // 2 → 3: 前の版との比べ(⑤)を同じ入力に(前の版の内蔵の本の先頭から作った文を今の版にも読ませる —— 内蔵の本の先頭の宣言が版の間で違っても、取り込みの比べになる)・その変異 2 つ   // 統合の後の直し: 並びに aiChatUnread(リンクの後ろ・貼付欄の前)
 export const CHAT_URL = 'https://tty-imamura.github.io/dfm-simulator/docs/AI_CHAT.md';
 export const README_HEAD = '## AI チャットと対話しながら使う';
 export const README_EN_LEAD = 'English (the text copied when the app is in English):';
@@ -126,7 +126,10 @@ export function intakeOne(app, c) {
   return { id: c.id, exit: res.exit, error: res.parse.error, lines: lines(res), preset: res.preset, direct, msg };
 }
 // 判定(後の版): 題ごとの文。before が在れば前の版の文と値も見る
-export function judgeIntake(now, before, T) {
+//   nowSame —— 前の版の題の文(前の版の内蔵の本の先頭から作った文)を今の版に読ませた結果。版をまたぐ比べ(⑤ の値 2 題・判定 3 題)はこれと before で見る
+//   (同じ文を両方の版に読ませる —— 内蔵の本の先頭の宣言が版の間で違うと、題の文も違うので)。既定は now(題の文が版の間で同じなら同じこと)。
+//   nDiff —— 版の間で文が違う題の数(在れば ⑤ の行に書く)
+export function judgeIntake(now, before, T, nowSame = now, nDiff = null) {
   const why = [], cases = [];
   const by = (arr, id) => arr && arr.find((x) => x.id === id);
   const has = (r, s) => r.lines.some((l) => l.indexOf(s) >= 0);
@@ -154,12 +157,13 @@ export function judgeIntake(now, before, T) {
   if (!(n3.preset && n3.preset.bodies.filter((b) => b.type === 'disk').every((b) => b.n === 299))) why.push('⑤ 上限の題の取り込む値(disk の n = 299)');
   if (before) {
     const b1 = by(before, 'i1-unquoted-key'), b3 = by(before, 'i3-cap'), b4 = by(before, 'i4-rejected'), b5 = by(before, 'i5-valid');
-    for (const [n, b] of [[n3, b3], [n5, b5]]) if (JSON.stringify(n.preset) !== JSON.stringify(b.preset)) why.push('⑤ ' + n.id + ' の取り込む値が前の版と違う');
-    for (const id of ['i1-unquoted-key', 'i2-cut-off', 'i4-rejected']) if (by(now, id).exit !== by(before, id).exit) why.push('⑤ ' + id + ' の判定が前の版と違う');
+    for (const [n, b] of [[by(nowSame, 'i3-cap'), b3], [by(nowSame, 'i5-valid'), b5]]) if (JSON.stringify(n.preset) !== JSON.stringify(b.preset)) why.push('⑤ ' + n.id + ' の取り込む値が前の版と違う');
+    for (const id of ['i1-unquoted-key', 'i2-cut-off', 'i4-rejected']) if (by(nowSame, id).exit !== by(before, id).exit) why.push('⑤ ' + id + ' の判定が前の版と違う');
     // 前の版では 3 つの文が無かった(題が効いていること)
     const pre = [/^コードブロックの中の/.test(b1.error || ''), b3.lines.some((l) => /5000 → 299/.test(l)), !b4.lines.some((l) => l.indexOf(T.stabNoChange) >= 0)];
     if (pre.some((x) => x)) why.push('⑥ 前の版でも同じ文が出る(題が効いていない): ' + pre.join(','));
-    cases.push(`⑤ 取り込む値: 前の版と同じ(2 題)・判定も同じ(3 題)/⑥ 前の版の文: 位置 ${pre[0] ? 'あり' : 'なし'}・上限 ${pre[1] ? 'あり' : 'なし'}・拒否で「そのまま」${pre[2] ? 'なし' : 'あり'}`);
+    const same = '同じ入力で比べる(前の版の内蔵の本の先頭から作った文を今の版にも読ませる' + (nDiff === null ? '' : '・版の間で文が違う題 ' + nDiff) + ')';
+    cases.push(`⑤ 取り込む値: 前の版と同じ(2 題)・判定も同じ(3 題)—— ${same}/⑥ 前の版の文: 位置 ${pre[0] ? 'あり' : 'なし'}・上限 ${pre[1] ? 'あり' : 'なし'}・拒否で「そのまま」${pre[2] ? 'なし' : 'あり'}`);
   } else cases.push('⑤ 取り込む値: 内蔵の本の題は stabilizePreset のじかの値と同じ・上限の題は disk の n = 299 —— 前の版の html が無い所では、前の版との比べは省く');
   return { why, cases };
 }
@@ -184,10 +188,18 @@ export function runIntakeText(target, base, opts = {}) {
   if (app.missing.length) return { why: ['アプリの関数が無い: ' + app.missing.join(',')], cases };
   const ev = app.H.evalExpr;
   const T = { stabNoChange: ev('T("stabNoChange")'), stabNoChangeCheck: ev('T("stabNoChangeCheck")'), aiResHeadNg: ev('T("aiResHeadNg")'), aiResHeadCheck: ev('T("aiResHeadCheck")'), retry: ev('T("retryFixMsg")("")').slice(0, 12) };
-  const now = intakeCases(app).map((c) => intakeOne(app, c));
-  let before = null;
-  if (base && fs.existsSync(base)) { const bapp = loadApp(base); if (!bapp.missing.length) before = intakeCases(bapp).map((c) => intakeOne(bapp, c)); }
-  const J = judgeIntake(now, before, T);
+  const cs = intakeCases(app);
+  const now = cs.map((c) => intakeOne(app, c));
+  let before = null, bcs = null, nowSame = now, nDiff = null;
+  if (base && fs.existsSync(base)) { const bapp = loadApp(base); if (!bapp.missing.length) { bcs = intakeCases(bapp); before = bcs.map((c) => intakeOne(bapp, c)); } }
+  // 同じ入力: 前の版の題の文を今の版に読ませる(文が今の版の同じ題と 1 字も同じなら、今の版の結果をそのまま使う —— 走らせ直さない)
+  const sameRun = (a, own, ownRes, ref, only = null) => ref.map((c) => {
+    const o = own.find((x) => x.id === c.id), r = ownRes.find((x) => x.id === c.id);
+    if (o && o.text === c.text && r) return r;
+    return (only && !only.includes(c.id)) ? null : intakeOne(a, c);
+  });
+  if (before) { nowSame = sameRun(app, cs, now, bcs); nDiff = bcs.filter((c) => { const o = cs.find((x) => x.id === c.id); return !(o && o.text === c.text); }).length; }
+  const J = judgeIntake(now, before, T, nowSame, nDiff);
   why.push(...J.why); cases.push(...J.cases);
   const et = errAtTable(app);
   if (et.length) why.push('⑦ 走査の表が JSON.parse と違う: ' + et.slice(0, 4).join(' '));
@@ -215,6 +227,44 @@ export function runIntakeText(target, base, opts = {}) {
       }
     } finally { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) { /* */ } }
     cases.push('⑧ 変異 ' + MUT.length + ': ' + sc.join(' / '));
+    // ⑨ 変異: 前の版との比べ(⑤)が同じ入力で効くこと(前の版の html が在る所だけ)
+    //   (a) 取り込みが同じ文の値を変える(stabilizePreset の中でカメラの縮尺を +1)⇒ ⑤ が落ちる
+    //   (b) 内蔵の本の先頭の宣言だけが違う(geoPN の 0 と 1 を入れ替える)⇒ 同じ入力の ⑤ は通る(題の文は違うので、版ごとの文で比べると落ちる —— 題が空でないこと)
+    if (before) {
+      const sc9 = [];
+      const tmp9 = fs.mkdtempSync(path.join(os.tmpdir(), 'w357c-mut9-'));
+      try {
+        const reA = /^⑤ i5-valid の取り込む値が前の版と違う$/, reX = /^⑤ .*前の版と違う$/;
+        const HA = H.replace('  const v1=validatePreset(p, XK_INTAKE_OPTS);   // 第327便d(AN545)', '  p.camera.scale+=1; const v1=validatePreset(p, XK_INTAKE_OPTS);   // 第327便d(AN545)');
+        if (HA === H) { why.push('⑨ 変異「取り込みが値を変える」の種が無い'); sc9.push('(a) 空振り'); }
+        else {
+          const f = path.join(tmp9, 'a.html'); fs.writeFileSync(f, HA);
+          const ma = loadApp(f), mcs = intakeCases(ma), ids = ['i5-valid'];
+          const mr = mcs.map((c) => (ids.includes(c.id) ? intakeOne(ma, c) : now.find((x) => x.id === c.id)));
+          const mSame = sameRun(ma, mcs, mr, bcs, ids).map((r, k) => r || nowSame[k]);
+          const hit = judgeIntake(mr, before, T, mSame).why.some((w) => reA.test(w));
+          if (!hit) why.push('⑨ 変異「取り込みが値を変える」で ⑤ が落ちない');
+          sc9.push('(a) 取り込みが値を変える → ' + (hit ? '落ちる' : '落ちない'));
+        }
+        const i0 = H.indexOf('{ id:"gclock",'), mB = i0 >= 0 ? /geoPN:([01]),/.exec(H.slice(i0)) : null;
+        const HB = mB ? H.slice(0, i0) + H.slice(i0).replace(mB[0], 'geoPN:' + (1 - Number(mB[1])) + ',') : H;
+        if (HB === H) { why.push('⑨ 変異「内蔵の本の先頭の宣言だけが違う」の種が無い'); sc9.push('(b) 空振り'); }
+        else {
+          // 今の版を「前の版」に、宣言だけを変えた html を「今の版」に置く
+          const f = path.join(tmp9, 'b.html'); fs.writeFileSync(f, HB);
+          const mb = loadApp(f), mcs = intakeCases(mb), ids = ['i1-unquoted-key', 'i2-cut-off', 'i4-rejected', 'i5-valid'];
+          const mr = mcs.map((c) => (ids.includes(c.id) ? intakeOne(mb, c) : now.find((x) => x.id === c.id)));
+          const mSame = sameRun(mb, mcs, mr, cs, ids).map((r, k) => r || now[k]);
+          const nd = cs.filter((c) => { const o = mcs.find((x) => x.id === c.id); return !(o && o.text === c.text); }).length;
+          const passSame = !judgeIntake(mr, now, T, mSame).why.some((w) => reX.test(w));
+          const failOwn = judgeIntake(mr, now, T).why.some((w) => reX.test(w));
+          if (!passSame) why.push('⑨ 変異「内蔵の本の先頭の宣言だけが違う」で、同じ入力の ⑤ が落ちる');
+          if (!(nd > 0 && failOwn)) why.push('⑨ 変異「内蔵の本の先頭の宣言だけが違う」が題の文を変えない(試しが空)');
+          sc9.push(`(b) 内蔵の本の先頭の宣言だけが違う(文が違う題 ${nd})→ 同じ入力 ${passSame ? '通る' : '落ちる'}・版ごとの文 ${failOwn ? '落ちる' : '通る'}`);
+        }
+      } finally { try { fs.rmSync(tmp9, { recursive: true, force: true }); } catch (e) { /* */ } }
+      cases.push('⑨ 前の版との比べの変異: ' + sc9.join(' / '));
+    }
   }
   return { why, cases, now, before };
 }

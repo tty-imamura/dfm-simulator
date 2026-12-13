@@ -363,7 +363,7 @@
   "axf": "tests/out/axialfield-w333b.json",
   "axfVersion": "w333b-axialfield-1",
   "axfLibVersion": "w333b-axialfield-lib-1",
-  "axfTargetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd"
+  "axfTargetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
  },
  "pure": {
   "scenes": {
@@ -19983,25 +19983,25 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.111
+   "wallSec": 0.106
   },
   "inputs": {
-   "wallSec": 0.136
+   "wallSec": 0.123
   },
   "push": {
-   "wallSec": 0.338
+   "wallSec": 0.249
   },
   "epoch": {
-   "wallSec": 0.353
+   "wallSec": 0.259
   },
   "windows": {
-   "wallSec": 33.761
+   "wallSec": 28.261
   },
   "tide": {
-   "wallSec": 33.769
+   "wallSec": 28.262
   },
   "self": {
-   "wallSec": 33.77
+   "wallSec": 28.263
   }
  },
  "gates": {
@@ -20019,19 +20019,19 @@
   "self": true
  },
  "ok": true,
- "elapsedS": 33.772,
+ "elapsedS": 28.265,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第334便b",
   "target": "tests/lib-w334b-ledger.mjs",
   "targetSha256": "48f0a572c969b1b8e9c1ddb5bca469fb1f30f0dd4d5b031c393325439e2abe6e",
-  "generatedAt": "2026-12-09T23:29:13.219Z",
+  "generatedAt": "2026-12-12T14:11:46.476Z",
   "inputs": [
    {
     "file": "tests/out/axialfield-w333b.json",
     "bytes": 1450946,
-    "sha256": "424817b6cd61b1ccbce1614c3ade703da8b08ffb8aab399eddfca42b6587db06",
-    "mtime": "2026-12-09T20:54:23.651Z"
+    "sha256": "cf6942473ee3582889b05d008f8fc4d512526f0d56cb29ea5acfabe348617139",
+    "mtime": "2026-12-12T12:05:28.991Z"
    }
   ],
   "code": [
@@ -20161,7 +20161,7 @@
   "inputsStable": [
    {
     "file": "tests/out/axialfield-w333b.json",
-    "stableSha256": "22464ac00389dc13bd4025e6aa389edf7da8407589455f8e633e7162589b907a",
+    "stableSha256": "b4720c50de901d410d51a313e24dde0198124a2c4e05a5885f37e269d83cfcef",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",

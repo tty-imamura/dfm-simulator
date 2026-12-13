@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第298便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T18:28:26.350Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T09:50:09.927Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -102,11 +102,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1387,
-   "segments": 1218,
-   "closureShare": 0.2898
+   "names": 1388,
+   "segments": 1219,
+   "closureShare": 0.2902
   },
-  "scopeSha256": "4ce863b49c747f537ad2c433d4cae0164382fc3d8877c10a237d646766f9bab4",
+  "scopeSha256": "47c92691552c2c8b6d304452d6ff18647730c07b50a5400c5fa45e869e09a8f5",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -128,7 +128,7 @@
    "eMean": 0.05494176955119052,
    "revN": 354,
    "kind": "ref3d",
-   "wallSec": 5.016
+   "wallSec": 2.347
   },
   "incl": {
    "key": "ref3d-inc",
@@ -139,7 +139,7 @@
    "eMean": 0.05518676069409869,
    "revN": 354,
    "kind": "ref3d",
-   "wallSec": 4.449
+   "wallSec": 1.652
   },
   "rp": 3.5704925,
   "e0": 0.0755658
@@ -923,241 +923,241 @@
  "ok": true,
  "timing": {
   "ref3d-inc": {
-   "wallSec": 4.449
+   "wallSec": 1.652
   },
   "ref3d-0": {
-   "wallSec": 5.016
+   "wallSec": 2.347
   },
   "flat-2d": {
-   "wallSec": 22.957
+   "wallSec": 17.164
   },
   "flat-3d": {
-   "wallSec": 23.525
+   "wallSec": 17.424
   },
   "ic-g0-it0": {
-   "wallSec": 11.565
-  },
-  "ic-g0-it0-de": {
-   "wallSec": 11.672
+   "wallSec": 7.811
   },
   "ic-g0-it0-dr": {
-   "wallSec": 12.037
+   "wallSec": 7.853
+  },
+  "ic-g0-it0-de": {
+   "wallSec": 8.042
   },
   "ic-g0-it0-di": {
-   "wallSec": 7.87
+   "wallSec": 6.026
   },
   "ic-g0-it1": {
-   "wallSec": 10.558
-  },
-  "ic-g0-it1-dr": {
-   "wallSec": 10.763
+   "wallSec": 8.431
   },
   "ic-g0-it1-de": {
-   "wallSec": 10.846
+   "wallSec": 8.974
+  },
+  "ic-g0-it1-dr": {
+   "wallSec": 9.027
   },
   "ic-g0-it1-di": {
-   "wallSec": 6.636
+   "wallSec": 5.695
   },
   "ic-g0-it2": {
-   "wallSec": 10.8
+   "wallSec": 9.619
   },
   "ic-g0-it2-dr": {
-   "wallSec": 10.847
+   "wallSec": 10.529
   },
   "ic-g0-it2-de": {
-   "wallSec": 11.789
+   "wallSec": 10.572
   },
   "ic-g0-it2-di": {
-   "wallSec": 7.329
+   "wallSec": 5.666
   },
   "fix-h": {
-   "wallSec": 12.421
+   "wallSec": 9.073
   },
   "fix-h2": {
-   "wallSec": 21.845
-  },
-  "fix-h4": {
-   "wallSec": 42.912
+   "wallSec": 17.674
   },
   "fix-long": {
-   "wallSec": 31.072
+   "wallSec": 21.332
+  },
+  "fix-h4": {
+   "wallSec": 32.662
   },
   "fix-inc0": {
-   "wallSec": 26.403
+   "wallSec": 20.918
   },
   "grid0-h": {
-   "wallSec": 8.334
+   "wallSec": 5.853
   },
   "grid1-h": {
-   "wallSec": 9.101
+   "wallSec": 8.084
   },
   "grid0-h2": {
-   "wallSec": 18.156
+   "wallSec": 16.491
   },
   "grid2-h": {
-   "wallSec": 11.641
+   "wallSec": 10.807
   },
   "grid1-h2": {
-   "wallSec": 24.603
+   "wallSec": 21.248
   },
   "grid3-h": {
-   "wallSec": 12.447
+   "wallSec": 8.936
   },
   "grid2-h2": {
-   "wallSec": 23.662
+   "wallSec": 19.175
   },
   "grid4-h": {
-   "wallSec": 11.191
+   "wallSec": 8.348
   },
   "grid3-h2": {
-   "wallSec": 21.247
+   "wallSec": 16.495
   },
   "grid5-h": {
-   "wallSec": 11.136
+   "wallSec": 7.244
   },
   "grid4-h2": {
-   "wallSec": 21.685
+   "wallSec": 13.96
   },
   "grid6-h": {
-   "wallSec": 10.063
-  },
-  "grid5-h2": {
-   "wallSec": 18.346
+   "wallSec": 6.782
   },
   "grid7-h": {
-   "wallSec": 9.965
+   "wallSec": 6.06
+  },
+  "grid5-h2": {
+   "wallSec": 14.938
   },
   "grid6-h2": {
-   "wallSec": 20.084
+   "wallSec": 13.276
   },
   "grid8-h": {
-   "wallSec": 10.296
+   "wallSec": 7.818
   },
   "grid7-h2": {
-   "wallSec": 20.57
+   "wallSec": 14.146
   },
   "grid9-h": {
-   "wallSec": 9.906
+   "wallSec": 7.359
   },
   "grid8-h2": {
-   "wallSec": 17.533
+   "wallSec": 11.89
   },
   "grid10-h": {
-   "wallSec": 7.123
+   "wallSec": 7.453
   },
   "grid9-h2": {
-   "wallSec": 18.206
-  },
-  "grid11-h": {
-   "wallSec": 8.157
+   "wallSec": 14.59
   },
   "grid10-h2": {
-   "wallSec": 19.493
+   "wallSec": 15.818
+  },
+  "grid11-h": {
+   "wallSec": 8.835
   },
   "grid12-h": {
-   "wallSec": 9.935
+   "wallSec": 7.018
   },
   "grid11-h2": {
-   "wallSec": 19.815
+   "wallSec": 15.462
   },
   "grid13-h": {
-   "wallSec": 10.25
+   "wallSec": 7.277
   },
   "grid12-h2": {
-   "wallSec": 17.02
+   "wallSec": 15.504
   },
   "grid13-h2": {
-   "wallSec": 12.294
+   "wallSec": 9.509
   },
   "o0-it0": {
-   "wallSec": 4.774
-  },
-  "ic-o0-it0-dr": {
-   "wallSec": 8.034
+   "wallSec": 3.444
   },
   "ic-o0-it0-de": {
-   "wallSec": 9.777
+   "wallSec": 5.046
+  },
+  "ic-o0-it0-dr": {
+   "wallSec": 6.567
   },
   "ic-o0-it0": {
-   "wallSec": 10.073
+   "wallSec": 7.329
   },
   "ic-o0-it0-di": {
-   "wallSec": 6.926
-  },
-  "ic-o0-it1-dr": {
-   "wallSec": 9.369
-  },
-  "ic-o0-it1-de": {
-   "wallSec": 10.11
+   "wallSec": 4.336
   },
   "ic-o0-it1": {
-   "wallSec": 10.822
+   "wallSec": 6.081
+  },
+  "ic-o0-it1-de": {
+   "wallSec": 8.402
+  },
+  "ic-o0-it1-dr": {
+   "wallSec": 8.702
   },
   "ic-o0-it1-di": {
-   "wallSec": 5.824
-  },
-  "ic-o0-it2": {
-   "wallSec": 8.899
-  },
-  "ic-o0-it2-dr": {
-   "wallSec": 9.622
+   "wallSec": 4.375
   },
   "ic-o0-it2-de": {
-   "wallSec": 10.076
+   "wallSec": 5.642
+  },
+  "ic-o0-it2": {
+   "wallSec": 6.375
+  },
+  "ic-o0-it2-dr": {
+   "wallSec": 6.696
   },
   "ic-o0-it2-di": {
-   "wallSec": 6.269
+   "wallSec": 4.064
   },
   "o0-br-0.2353464": {
-   "wallSec": 5.042
+   "wallSec": 3.327
   },
   "o0-br-0.28764560000000006": {
-   "wallSec": 5.319
+   "wallSec": 3.598
   },
   "o1-it0": {
-   "wallSec": 5.465
-  },
-  "ic-o1-it0-de": {
-   "wallSec": 7.569
+   "wallSec": 3.997
   },
   "ic-o1-it0-dr": {
-   "wallSec": 8.403
+   "wallSec": 5.572
   },
   "ic-o1-it0": {
-   "wallSec": 8.52
+   "wallSec": 5.889
+  },
+  "ic-o1-it0-de": {
+   "wallSec": 6.112
   },
   "ic-o1-it0-di": {
-   "wallSec": 4.224
-  },
-  "ic-o1-it1": {
-   "wallSec": 7.262
-  },
-  "ic-o1-it1-de": {
-   "wallSec": 7.199
+   "wallSec": 4.792
   },
   "ic-o1-it1-dr": {
-   "wallSec": 8.969
+   "wallSec": 5.34
+  },
+  "ic-o1-it1-de": {
+   "wallSec": 6.18
+  },
+  "ic-o1-it1": {
+   "wallSec": 6.49
   },
   "ic-o1-it1-di": {
-   "wallSec": 6.657
+   "wallSec": 3.623
   },
   "o1-br-0.23340149999999998": {
-   "wallSec": 5.173
+   "wallSec": 3.182
   },
   "o1-br-0.2852685": {
-   "wallSec": 4.94
+   "wallSec": 3.215
   },
   "final-h": {
-   "wallSec": 7.858
+   "wallSec": 6.162
   },
   "final-h2": {
-   "wallSec": 16.954
+   "wallSec": 10.626
   },
   "final-h4": {
-   "wallSec": 28.161
+   "wallSec": 20.835
   },
   "final-long": {
-   "wallSec": 21.548
+   "wallSec": 16.467
   }
  },
  "notClaim": [
@@ -1167,5 +1167,5 @@
   "「gain は普遍定数」",
   "「参照積分で fitted」"
  ],
- "elapsedS": 426.338
+ "elapsedS": 320.195
 }

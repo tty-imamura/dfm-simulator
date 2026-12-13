@@ -2210,6 +2210,10 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.p5progress367e"
 #   lib の宣言 24.22.3 と同じ字・数 7・.nvmrc なし・零試験の、正本との差の幅を読む qa の 2 か所の字・変異 / docs.nodePin367f —— PHYSICS〔第367便f〕・AI_SPEC §457・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.nodePin367f docs.nodePin367f"
 # ==== 第367便f の塊(ここまで)====
+# ==== 第369便(統括)の塊(ここから)====
+# 第369便(統括の検証項目 R574 —— 文書だけ): 新設 1 本(docs.dfmSummarySync369 —— docs/DFM_SUMMARY.md と .html の「」の中の字の数と字・版の字が同じ・変異)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.dfmSummarySync369"
+# ==== 第369便(統括)の塊(ここまで)====
 # ==== 第368便a の塊(ここから)====
 # 第368便a(統括の検証項目 R566 —— beta の html の計算の核を変える: ジャイロトルク効果の本の鍵 spinDrag.gyro と天体の gyro:{g, rho}・本 🔄 twoBodyGyro3d を 1 本足す・鍵を宣言しない本は前と 1 bit も同じ):
 #   枝 a の新設 2 本(behavior.gyro368a —— 門を正本から作り直して全部真・軽い部分〔g 0・写し・受けない 9 例〕を対象の html で測り直して正本と同じ・本の宣言と観測カードの数 /
@@ -2226,6 +2230,27 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.heatBudget368b behavior.solar16Tabl
 #   link alternate が docs/DFM_SUMMARY.md を指す・前の名 0 か所・変異 / docs.diskdrag368c —— PHYSICS〔第368便c〕・AI_SPEC §460・構成案の論文 3 の ⑪・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.aiEntry368c docs.diskdrag368c"
 # ==== 第368便c の塊(ここまで)====
+# ==== 第369便p の塊(ここから)====
+# 第369便p(統括の検証項目 R570): 枝 p の新設 2 本(behavior.paper1decl369p —— 零試験 8・器を走らせ直して正本と照合・6 本の宣言と走る法則・照合の表を QA の中で別に数える /
+#   docs.paper1decl369p —— 今の原稿の照合の表と要旨の字・変異・段の行・.gitignore・この塊・書かない語)と、凍結の形へ替えた behavior.paper1prep352t・原稿を読む所を移した docs.p1figs356a
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.paper1decl369p docs.paper1decl369p"
+# ==== 第369便p の塊(ここまで)====
+# ==== 第369便q の塊(ここから)====
+# 第369便q: 枝 q の新設 2 本(behavior.boxrot369q —— 回る背景の箱の本 🌀 の作り直し・受け手の受理と拒否・旧い置き場所と同じ指紋・保存が通る・変異の写し /
+#   docs.boxrot369q —— 本の文・段の行・.gitignore・この塊)と、🌀 の添字を付け替えた box.rot-support
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxrot369q docs.boxrot369q box.rot-support"
+# ==== 第369便q の塊(ここまで)====
+# ==== 第369便m の塊(ここから)====
+# 第369便m(統括の検証項目 R572 —— 🪞 の作り直し: 水平の面の回転台・定義の器 HP.dfmMMPhaseDef・比べる列の名 classicalMedium): 枝 m の新設 2 本
+#   (behavior.mmPhaseDef369m —— 定義の器・正対照・別の道・到着の時刻の差・走っている本の 12 の方位・字 / docs.mmPhaseDef369m —— PHYSICS〔第369便m〕・AI_SPEC §463・この塊)と、
+#   凍結の写し tests/data-w369m-mmphase-old.json を読む世代へ切り替えた behavior.mmPhase・解析器を同じ所で読む behavior.mmPhaseCount
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.mmPhaseDef369m docs.mmPhaseDef369m behavior.mmPhase behavior.mmPhaseCount"
+# ==== 第369便m の塊(ここまで)====
+# ==== 第369便r の塊(ここから)====
+# 第369便r(字と UI —— 鍵の名・計算・受理の判定・既定の値は変えない・器と段は作らない): 枝 r の新設 2 本(docs.equations369r —— 計算式の一覧の EQ-195・EQ-196 と EQ-39 の 2 行の分け /
+#   docs.text369r —— アプリの字: 鍵 rot の表示の名(HUD・受理の文)・分布の字・🛟 の句・ヘルプ・🔄 の向きの字・〈反比例〉の句)と、世代を足した ui.selEditXY326c(選択粒子の編集の並び)・lint.diskDragName346b(名の世代)・docs.equations355e(EQ-194 までの写し)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.equations369r docs.text369r ui.selEditXY326c lint.diskDragName346b docs.equations355e"
+# ==== 第369便r の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

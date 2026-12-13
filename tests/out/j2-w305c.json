@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第305便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:35:08.423Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:30:14.357Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -168,11 +168,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1404,
-   "segments": 1235,
-   "closureShare": 0.2909
+   "names": 1405,
+   "segments": 1236,
+   "closureShare": 0.2914
   },
-  "scopeSha256": "6a3c4efcd5044b59bb406ec5f8b070f7efa33c193f9f74f6a92aa416c4135923",
+  "scopeSha256": "9b85d3bef7dd89fd1fd3c41f263954394b41e1285dae5bccf5a8e45be878b3bf",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -369,7 +369,7 @@
    "ok": true
   },
   "ok": true,
-  "wallSec": 1.248
+  "wallSec": 0.723
  },
  "analytic": {
   "note": "試験粒子(質量比 1e-6・中心 pinned)・J₂ 0.01・R 0.1・a 1(J₂(R/a)² = 1e-4)・400 公転・接触要素 25 步ごと。J₂ の分 = J₂ あり − J₂ なし(同じ刻み —— 積分器の近点の偽の回転を引く)。解析は一次の永年の式に走行の平均の a・e・i を入れた",
@@ -636,7 +636,7 @@
   ],
   "ok": true,
   "maxRel": 0.0003079275952162508,
-  "wallSec": 24.298
+  "wallSec": 20.094
  },
  "em": {
   "note": "🌦️ の写し: J₂ なし(本の宣言から j2 を外した写し)と J₂ あり(地球に EARTH_J2)・長窓 [0,1062] の M4・恒星月(調和)・交点・近点月。参照積分は器の中の速度 Verlet(EM.refRun)",
@@ -1177,7 +1177,7 @@
     "uMax": 0.0000036319267904653293
    }
   },
-  "wallSec": 495.152,
+  "wallSec": 447.216,
   "allWithin": true
  },
  "emo": {
@@ -1221,7 +1221,7 @@
       "nPeri": 354
      }
     ],
-    "wallSec": 27.637
+    "wallSec": 16.556
    },
    "j2h2": {
     "key": "j2-h2",
@@ -1243,7 +1243,7 @@
       "nPeri": 118
      }
     ],
-    "wallSec": 14.35
+    "wallSec": 12.359
    },
    "noJ2": {
     "key": "noJ2-h",
@@ -1274,7 +1274,7 @@
       "nPeri": 354
      }
     ],
-    "wallSec": 18.968
+    "wallSec": 14.696
    }
   },
   "j2Effect": {
@@ -1287,7 +1287,7 @@
    "synUniform": 0.000003839755343904017
   },
   "t1Note": "近点の 118 公転窓の傾きは数値の誤差か J₂ の遅い回転(解析で 10⁵ 年の桁)で、118 窓では周期として読めない —— 観測カードへ転記しない(第305便c の契約)",
-  "wallSec": 60.958
+  "wallSec": 43.613
  },
  "record": {
   "record": {
@@ -1485,5 +1485,5 @@
   "「交点を再現した」",
   "「現実を再現した」"
  ],
- "elapsedS": 581.789
+ "elapsedS": 511.746
 }

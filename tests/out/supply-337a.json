@@ -11844,34 +11844,34 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.047
+   "wallSec": 0.069
   },
   "book": {
-   "wallSec": 0.047
+   "wallSec": 0.069
   },
   "t1": {
-   "wallSec": 0.05
+   "wallSec": 0.071
   },
   "axial": {
-   "wallSec": 0.211
+   "wallSec": 0.252
   },
   "complement": {
-   "wallSec": 0.256
+   "wallSec": 0.34
   },
   "background": {
-   "wallSec": 0.274
+   "wallSec": 0.362
   },
   "t2": {
-   "wallSec": 0.274
+   "wallSec": 0.363
   },
   "t3": {
-   "wallSec": 0.322
+   "wallSec": 0.434
   },
   "t4": {
-   "wallSec": 0.325
+   "wallSec": 0.443
   },
   "t5": {
-   "wallSec": 0.326
+   "wallSec": 0.443
   }
  },
  "gates": {
@@ -11892,19 +11892,19 @@
   "t5": true
  },
  "ok": true,
- "elapsedS": 0.328,
+ "elapsedS": 0.448,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第337便a",
   "target": "tests/lib-w337a-supply.mjs",
   "targetSha256": "d937eea65840c54d89ce87d6f1ba5467fdb3a6c075d692b77b5fe340830ff583",
-  "generatedAt": "2026-12-09T23:29:19.332Z",
+  "generatedAt": "2026-12-12T14:11:51.864Z",
   "inputs": [
    {
     "file": "tests/out/carryledger-w335b.json",
-    "bytes": 198106,
-    "sha256": "c9319b0d729bdc8fdf9131a08ceae1e34290caec531f9123480bcc60f61b1138",
-    "mtime": "2026-12-09T23:29:18.424Z"
+    "bytes": 198108,
+    "sha256": "cf980a2335e31950792946755e95fc76950b3764d920d2c8f63aed659ecf139a",
+    "mtime": "2026-12-12T14:11:50.920Z"
    }
   ],
   "code": [
@@ -12003,7 +12003,7 @@
   "inputsStable": [
    {
     "file": "tests/out/carryledger-w335b.json",
-    "stableSha256": "7b47852d136a4b495893c5021df159d16dd485f7fe936608c4362157a1d0af6f",
+    "stableSha256": "a59852506bf4ab6e75fd49bb3b15d2becde945e5f64d7691028b44eb29017453",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",

@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第289便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T18:55:14.364Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:09:26.048Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -96,11 +96,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1336,
-   "segments": 1167,
-   "closureShare": 0.2794
+   "names": 1337,
+   "segments": 1168,
+   "closureShare": 0.2798
   },
-  "scopeSha256": "1176ca6c50d5a536bba1f1b4f7bc885e849ec8e1a39902186132c8ee12df2b3e",
+  "scopeSha256": "34093a490a7237be623dd9dd9e309e8567ff768e82c530e6c9675064fd5f39a6",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -423,7 +423,7 @@
     "end": "maxSteps",
     "steps": 200000,
     "secondOrderRef": 0.00002945243112740431,
-    "wallSec": 0.062
+    "wallSec": 0.036
    },
    {
     "b": 20000,
@@ -435,7 +435,7 @@
     "end": "maxSteps",
     "steps": 200000,
     "secondOrderRef": 0.000014726215563702155,
-    "wallSec": 0.049
+    "wallSec": 0.026
    }
   ],
   "clocksOk": true,
@@ -494,8 +494,8 @@
   "n": 191,
   "tally": {
    "active:default(pull)": 4,
-   "active:pull": 20,
-   "active:share": 102,
+   "active:pull": 21,
+   "active:share": 101,
    "retired:default(pull)": 2,
    "retired:pull": 16,
    "retired:share": 47
@@ -584,14 +584,16 @@
   "analogiesNoComplexP2": true
  },
  "record": {
-  "gpsGravity": 45.71595424064002,
-  "gpsMotion": -7.2125289601089,
-  "gpsNet": 38.503425280531125,
+  "gpsGravity": 45.71800919812762,
+  "gpsMotion": -7.212853167284212,
+  "gpsNet": 38.50515603084341,
+  "gpsMotionWithGround": -7.108921415668289,
+  "gpsNetWithGround": 38.60908778245933,
   "gpsGroundRotation": 0.10393175161592366,
-  "gpsSatSpeed": 3873.669949362054,
-  "deflectionArcsec": 1.7508763014726416,
-  "shapiroMicros": 280.9977454260266
+  "gpsSatSpeed": 3873.7570101895813,
+  "deflectionArcsec": 1.7509550043330613,
+  "shapiroMicros": 281.01037643046584
  },
  "recordNote": "HP.grSI() の式レベル出力の引用(🛰 grcal —— 再測ではない)",
- "elapsedS": 1.794
+ "elapsedS": 1.12
 }

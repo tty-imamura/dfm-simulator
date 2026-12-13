@@ -109,7 +109,7 @@ headless Chromium + HP フック駆動(依存は `npm ci` の playwright のみ)
 - [x] 著者所属行の確定(Independent Researcher, Tokyo, Japan)
 - [x] 英文校閲(v0.3)・第6次外部AI査読の裁定(v0.5)・タイトル確定(v0.6)
 - [x] Table I/IV の標準資料引用(v0.8: CODATA 2022 / IAU 2015 B3(Prša+16)/
-      Ashby 2003 — 一次資料照合済み。第6次査読 Major 12)
+      Ashby 2003 — 値を引いた。照合の手順の記録(ファイルと SHA-256)は未。第6次査読 Major 12)
 - [x] pdflatex 2パス+ページ数確定(エラー0・未解決参照0。arXiv Comments 欄の
       頁数は下の「頁数(ローカルビルド実測)」の値を用いる)
 - [x] リポジトリ提出版タグ+Zenodo DOI の挿入(v0.9: タグ `paper-v1`・

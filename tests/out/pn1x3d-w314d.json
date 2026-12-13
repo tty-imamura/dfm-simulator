@@ -2,7 +2,7 @@
  "version": "w314d-pn1x3d-1",
  "generator": "tests/exp-w314d-pn1x3d.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "ruling": "原仮定者の裁定(第116報)の補足 —— 太陽と全惑星とトリトン以上の 7 大衛星を 1 つにまとめた三次元サンプルの対照に geoPN=1 と geoPN=3 の両方・統括の検証項目 R241",
  "coord3dPn1Version": "w314d-pn1-3d-1",
  "pn1EihVersion": "w291b-eih-2",
@@ -291,7 +291,7 @@
   },
   "approxManyHalted": true,
   "switch2dGeoPN1": {
-   "n2dGeoPN1": 21,
+   "n2dGeoPN1": 27,
    "switchable": [
     "earthMoonReal",
     "emAuditSolar",
@@ -301,6 +301,48 @@
     "marsMoonsReal"
    ],
    "still": [
+    {
+     "id": "gclock",
+     "keys": [
+      "overlays"
+     ]
+    },
+    {
+     "id": "grcal",
+     "keys": [
+      "rays",
+      "overlays"
+     ]
+    },
+    {
+     "id": "grcalGps",
+     "keys": [
+      "overlays"
+     ]
+    },
+    {
+     "id": "grcalLight",
+     "keys": [
+      "photonEmit",
+      "rays",
+      "overlays"
+     ]
+    },
+    {
+     "id": "grcalShapiro",
+     "keys": [
+      "photonEmit",
+      "rays",
+      "overlays"
+     ]
+    },
+    {
+     "id": "blens",
+     "keys": [
+      "rays",
+      "overlays"
+     ]
+    },
     {
      "id": "venusReal",
      "keys": [
@@ -461,7 +503,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.13
+    "wallSec": 0.175
    },
    {
     "variant": "pinned",
@@ -495,7 +537,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.119
+    "wallSec": 0.16999999999999998
    },
    {
     "variant": "free",
@@ -529,7 +571,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.07200000000000001
+    "wallSec": 0.08
    },
    {
     "variant": "free",
@@ -563,7 +605,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.079
+    "wallSec": 0.122
    },
    {
     "variant": "freeLeapfrog",
@@ -597,7 +639,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.122
+    "wallSec": 0.157
    }
   ],
   "deltaRows": [
@@ -661,7 +703,7 @@
     "absRate": 1.1559763563040448e-15,
     "planeDrift": 5.158807480286034e-16,
     "zEnd": 5.56178033683275e-16,
-    "wallSec": 0.019
+    "wallSec": 0.052
    },
    {
     "rot": [
@@ -678,7 +720,7 @@
     "absRate": 1.0325941490751944e-15,
     "planeDrift": 1.128084379585066e-15,
     "zEnd": 6.257002878936875e-16,
-    "wallSec": 0.015
+    "wallSec": 0.023
    },
    {
     "rot": [
@@ -695,7 +737,7 @@
     "absRate": 5.526178473158616e-16,
     "planeDrift": 1.6709682002982022e-15,
     "zEnd": 1.6685341010498433e-15,
-    "wallSec": 0.016
+    "wallSec": 0.038000000000000006
    }
   ],
   "worst": {
@@ -743,7 +785,7 @@
     "dP1PN1": 1.251329749593879e-10,
     "dPNewton0": 2.350705041291402e-16,
     "dP1PN0": 1.2010388781322307e-9,
-    "wallSec": 0.047
+    "wallSec": 0.064
    },
    {
     "conf": "3dFlat",
@@ -759,7 +801,7 @@
     "dP1PN1": 1.251329749593879e-10,
     "dPNewton0": 2.350705041291402e-16,
     "dP1PN0": 1.2010388781322307e-9,
-    "wallSec": 0.023
+    "wallSec": 0.045
    },
    {
     "conf": "3dTilt",
@@ -775,7 +817,7 @@
     "dP1PN1": 1.2407094393283631e-10,
     "dPNewton0": 2.5549813317505944e-16,
     "dP1PN0": 1.2199301375669954e-9,
-    "wallSec": 0.027
+    "wallSec": 0.033
    }
   ],
   "flatBits": {
@@ -796,42 +838,42 @@
     "hDiv": 1,
     "steps": 2000,
     "dP1PN": 1.2407094393283631e-10,
-    "wallSec": 0.014
+    "wallSec": 0.022
    },
    {
     "integrator": "leapfrog",
     "hDiv": 2,
     "steps": 4000,
     "dP1PN": 6.205482279704377e-11,
-    "wallSec": 0.026
+    "wallSec": 0.027
    },
    {
     "integrator": "leapfrog",
     "hDiv": 4,
     "steps": 8000,
     "dP1PN": 3.103087936039365e-11,
-    "wallSec": 0.051
+    "wallSec": 0.045
    },
    {
     "integrator": "semi",
     "hDiv": 1,
     "steps": 2000,
     "dP1PN": 2.4686594446597114e-10,
-    "wallSec": 0.01
+    "wallSec": 0.009
    },
    {
     "integrator": "semi",
     "hDiv": 2,
     "steps": 4000,
     "dP1PN": 1.236796257120483e-10,
-    "wallSec": 0.017
+    "wallSec": 0.015
    },
    {
     "integrator": "semi",
     "hDiv": 4,
     "steps": 8000,
     "dP1PN": 6.189856618130918e-11,
-    "wallSec": 0.037
+    "wallSec": 0.032
    }
   ],
   "hOrder": {
@@ -878,15 +920,15 @@
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 0.014
+     "wallSec": 0.024
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 200,
-     "wallSec": 0.04,
-     "rateStepsPerSec": 5000
+     "wallSec": 0.039,
+     "rateStepsPerSec": 5128.205128205128
     },
     "pn1": {
      "version": "w314d-pn1-3d-1",
@@ -907,21 +949,21 @@
     "warnings": 0,
     "deny": [],
     "build": {
-     "wallSec": 0.001
+     "wallSec": 0.002
     },
     "h": 0.00421862799335,
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 0.001
+     "wallSec": 0
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 200,
-     "wallSec": 0.009,
-     "rateStepsPerSec": 22222.222222222223
+     "wallSec": 0.013,
+     "rateStepsPerSec": 15384.615384615385
     }
    },
    "g3": {
@@ -930,21 +972,21 @@
     "warnings": 0,
     "deny": [],
     "build": {
-     "wallSec": 0.605
+     "wallSec": 0.489
     },
     "h": 0.00421862799335,
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 2.319
+     "wallSec": 2.081
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 20,
-     "wallSec": 2.319,
-     "rateStepsPerSec": 8.624407072013799
+     "wallSec": 2.081,
+     "rateStepsPerSec": 9.610764055742433
     }
    }
   },
@@ -1020,34 +1062,34 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.059
+   "wallSec": 0.1
   },
   "P": {
-   "wallSec": 0.551
+   "wallSec": 0.737
   },
   "R": {
-   "wallSec": 0.072
+   "wallSec": 0.155
   },
   "N": {
-   "wallSec": 0.253
+   "wallSec": 0.293
   },
   "X": {
-   "wallSec": 3.042
+   "wallSec": 2.687
   }
  },
- "elapsedS": 5.652,
+ "elapsedS": 5.866,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第314便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:15.417Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:03:02.329Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -1130,11 +1172,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1349,
-   "segments": 1180,
-   "closureShare": 0.2818
+   "names": 1350,
+   "segments": 1181,
+   "closureShare": 0.2822
   },
-  "scopeSha256": "98d087194f9f0268a2cad53e2e2da8c1fbcf3bc183774d27b2153236bca10e45",
+  "scopeSha256": "0024378369cb747fd9b8cd91cfb5238539478c9e43f275c6302b4a6c645b3804",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

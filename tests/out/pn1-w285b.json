@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第285便b",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T19:01:06.425Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:15:04.892Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/exp-w249b-calaudit.mjs",
@@ -20,9 +20,9 @@
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732245,
-    "sha256": "aaa1249c3d6743b8df2e8ed06173deacbadfc2cd7d470622ae2c18abc5cb1ca1",
-    "mtime": "2026-12-09T18:55:40.411Z"
+    "bytes": 1732794,
+    "sha256": "1db9b41674ae8954167c8744252850e72ac691cf751597fe0913039c3ba7d5e0",
+    "mtime": "2026-12-12T10:10:47.551Z"
    }
   ],
   "code": [
@@ -175,21 +175,27 @@
     "countAll": true,
     "harnessExpr": "HP.allPresets().filter((p)=>{ const g=(p.physics||{}).geoPN; return g>0 && g<3; })"
    },
-   "names": 1336,
-   "segments": 1167,
-   "closureShare": 0.2794,
+   "names": 1337,
+   "segments": 1168,
+   "closureShare": 0.2798,
    "presetSelect": {
     "selector": "w329c-presetselect-1",
     "ok": true,
     "fallback": null,
     "nAll": 191,
-    "nSelected": 50,
-    "nHashed": 55,
+    "nSelected": 56,
+    "nHashed": 60,
     "selected": [
+     "gclock",
+     "grcal",
+     "grcalGps",
+     "grcalLight",
+     "grcalShapiro",
      "galaxyGeo2",
      "galaxyGeo2Flat3d",
      "galaxyGeo2Thick3d",
      "galaxyGeo2ThickTilt3d",
+     "blens",
      "earthMoonReal",
      "earthMoonTide",
      "earthMoonRealKF1",
@@ -239,10 +245,15 @@
     ],
     "hashed": [
      "gclock",
+     "grcal",
+     "grcalGps",
+     "grcalLight",
+     "grcalShapiro",
      "galaxyGeo2",
      "galaxyGeo2Flat3d",
      "galaxyGeo2Thick3d",
      "galaxyGeo2ThickTilt3d",
+     "blens",
      "earthMoonReal",
      "earthMoonTide",
      "earthMoonRealKF1",
@@ -308,12 +319,12 @@
     ]
    }
   },
-  "scopeSha256": "e377e8d6562797a86da7853cd09de66f49bedaf792ccddf266af51ff0bffeed9",
+  "scopeSha256": "11db2169565608cece180d931aadc150b76e7e2e63930b11f406462dd9af5512",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "a25d747849719fc38e14ea457d939dbd53878102448b780c862d06cad6d0834a",
+    "stableSha256": "9edc27c3883e5d879fdbb8635e8f79519a66756e7ff0fa4f08c41bc80b147ffa",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -377,7 +388,7 @@
    },
    {
     "file": "tests/out/calaudit-w249-diag.json",
-    "stableSha256": "f5a7ec6fd0c84c3d956af25a91595938cde7e0af1e8fc5ecd54b544af315c9e5",
+    "stableSha256": "9b909d2d893d7a04b0c9392bd80863cf86127f217f551acb4eae77f129f73322",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/carriedOverFrom",
@@ -444,7 +455,7 @@
   "sha256": "91df05f2633203a71df60b6d4f11904b735c4e3e5e24055a3a4f33d64f0b0ca0",
   "note": "基点 html は git show の一時ファイル(終了後に削除)"
  },
- "nowSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "nowSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "note": "geoPN はアプリのモード番号(標準理論の 2PN・3PN ではない)。kF0 の 1PN は PPN(β=1・γ=α−½)の N 体 1PN(α=1.5 で EIH)—— DFM から導出した項ではない。S._core は 1 命令も変えていない(geoCoreDispatch が kF0 の役割に core=1 を渡し、差分 Δ を _core の前に当てる)。Σm·v は状態変数の和で、相対論的な全運動量ではない。",
  "A": {
   "cond": {
@@ -1479,6 +1490,61 @@
   "dt": 0.016,
   "rows": [
    {
+    "id": "gclock",
+    "geoPN": 1,
+    "kFrame": 0,
+    "pn1": "eih",
+    "bitSame1": true,
+    "bitSame128": true,
+    "maxPos128": 0,
+    "sigSame": false,
+    "nan": false
+   },
+   {
+    "id": "grcal",
+    "geoPN": 1,
+    "kFrame": 0,
+    "pn1": "eih",
+    "bitSame1": false,
+    "bitSame128": false,
+    "maxPos128": 0.0001678473570116422,
+    "sigSame": false,
+    "nan": false
+   },
+   {
+    "id": "grcalGps",
+    "geoPN": 1,
+    "kFrame": 0,
+    "pn1": "eih",
+    "bitSame1": false,
+    "bitSame128": false,
+    "maxPos128": 0.004043772783904051,
+    "sigSame": false,
+    "nan": false
+   },
+   {
+    "id": "grcalLight",
+    "geoPN": 1,
+    "kFrame": 0,
+    "pn1": "eih",
+    "bitSame1": true,
+    "bitSame128": true,
+    "maxPos128": 0,
+    "sigSame": false,
+    "nan": false
+   },
+   {
+    "id": "grcalShapiro",
+    "geoPN": 1,
+    "kFrame": 0,
+    "pn1": "eih",
+    "bitSame1": true,
+    "bitSame128": true,
+    "maxPos128": 0,
+    "sigSame": false,
+    "nan": false
+   },
+   {
     "id": "galaxyGeo2",
     "geoPN": 2,
     "kFrame": 1,
@@ -1486,6 +1552,17 @@
     "bitSame1": false,
     "bitSame128": false,
     "maxPos128": 1.7939842411462832,
+    "sigSame": false,
+    "nan": false
+   },
+   {
+    "id": "blens",
+    "geoPN": 1,
+    "kFrame": 0,
+    "pn1": "eih",
+    "bitSame1": true,
+    "bitSame128": true,
+    "maxPos128": 0,
     "sigSame": false,
     "nan": false
    },
@@ -1986,6 +2063,8 @@
    }
   ],
   "diff1": [
+   "grcal",
+   "grcalGps",
    "galaxyGeo2",
    "earthMoonReal",
    "earthMoonRealKF1",
@@ -2034,6 +2113,8 @@
    "binary"
   ],
   "diff128": [
+   "grcal",
+   "grcalGps",
    "galaxyGeo2",
    "earthMoonReal",
    "earthMoonRealKF1",
@@ -2082,7 +2163,13 @@
    "binary"
   ],
   "sigDiff": [
+   "gclock",
+   "grcal",
+   "grcalGps",
+   "grcalLight",
+   "grcalShapiro",
    "galaxyGeo2",
+   "blens",
    "earthMoonReal",
    "earthMoonRealKF1",
    "emAuditDFM",
@@ -2128,12 +2215,18 @@
    "saturnRingRealKF1",
    "binary"
   ],
-  "scope": "geoPN 1/2 の内蔵(50 本)—— 0・3 は geoCoreDispatch の変わらない行を通る",
+  "scope": "geoPN 1/2 の内蔵(56 本)—— 0・3 は geoCoreDispatch の変わらない行を通る",
   "nAll": 191,
-  "n": 46,
-  "bitSame128": 0,
+  "n": 52,
+  "bitSame128": 4,
   "sigSame": 1,
   "eihBooks": [
+   "gclock",
+   "grcal",
+   "grcalGps",
+   "grcalLight",
+   "grcalShapiro",
+   "blens",
    "earthMoonReal",
    "emAuditNewton",
    "emAuditSolar",
@@ -2162,7 +2255,12 @@
    "saturnRingReal",
    "binary"
   ],
-  "eihUnchanged": [],
+  "eihUnchanged": [
+   "gclock",
+   "grcalLight",
+   "grcalShapiro",
+   "blens"
+  ],
   "changedNotEih": [
    "galaxyGeo2",
    "earthMoonRealKF1",
@@ -2354,13 +2452,13 @@
  ],
  "headless": {
   "now": {
-   "wallSec": 0.098,
+   "wallSec": 0.072,
    "errors": 0
   },
   "base": {
-   "wallSec": 0.14,
+   "wallSec": 0.099,
    "errors": 0
   }
  },
- "elapsedS": 321.352
+ "elapsedS": 252.854
 }

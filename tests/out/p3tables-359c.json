@@ -83,7 +83,7 @@
    "version": "w322b-binbooks-2",
    "libVersion": "w322b-binbooks-lib-2",
    "wave": "第322便b",
-   "generatedAt": "2026-12-09T20:49:10.563Z",
+   "generatedAt": "2026-12-12T11:47:26.831Z",
    "codeSha256": "df8985a2457ae726614ac3005f94a7df4308497e936e78b150d54653e4cb9a1b",
    "ok": true
   }
@@ -3452,25 +3452,25 @@
  "ok": true,
  "timing": {
   "pure": {
-   "wallSec": 0.001
-  },
-  "build": {
    "wallSec": 0.009
   },
+  "build": {
+   "wallSec": 0.028
+  },
   "check": {
-   "wallSec": 0.01
+   "wallSec": 0.031
   },
   "mutate": {
-   "wallSec": 0.058
+   "wallSec": 0.097
   }
  },
- "elapsedS": 0.16,
+ "elapsedS": 0.241,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第359便c",
   "target": "tests/lib-w359c-p3tables.mjs",
   "targetSha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
-  "generatedAt": "2026-12-10T01:36:53.786Z",
+  "generatedAt": "2026-12-12T16:03:29.568Z",
   "inputs": [
    {
     "file": "tests/out/convbody-347b.json",
@@ -3493,8 +3493,8 @@
    {
     "file": "tests/out/binbooks-w322b.json",
     "bytes": 93888,
-    "sha256": "86a7383b319ab605b44e7ee511117271de9f96bec5654ff27c10aa5d72ef1300",
-    "mtime": "2026-12-09T20:49:10.563Z"
+    "sha256": "19ba44a22ea48da724208aa2636ac406b9871b3ad570b428eddec0e0bd9d805c",
+    "mtime": "2026-12-12T11:47:26.827Z"
    }
   ],
   "code": [

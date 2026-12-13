@@ -5,7 +5,7 @@
  "transferVersion": "w328a-directslip-1",
  "generator": "tests/exp-w328a-fieldcontract.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の回答(2026-11-05 —— AN551・AN552・AN553 —— 推奨の案で閉じた: AN551 = A 直接の滑りを本の宣言の型・剛体/半渦度/シア/K1 の幾何は対照・AN552 = A 定数の Ω_field〔太陽系近傍の局所〕・AN553 = B 枠・Ω_field・収束の印だけを場の API に足し、帳簿は第326便d の lib に残す)・統括の検証項目 R301",
  "decl": {
@@ -1077,25 +1077,25 @@
  },
  "timing": {
   "base327b": {
-   "wallSec": 7.469
+   "wallSec": 6.003
   },
   "old": {
-   "wallSec": 13.576
+   "wallSec": 10.893
   },
   "contract": {
-   "wallSec": 14.939
+   "wallSec": 12.071
   },
   "directControls": {
-   "wallSec": 14.939
+   "wallSec": 12.072
   },
   "dual": {
-   "wallSec": 15.083
+   "wallSec": 12.203
   },
   "convDegHand": {
-   "wallSec": 15.084
+   "wallSec": 12.203
   },
   "pure": {
-   "wallSec": 17.924
+   "wallSec": 14.782
   }
  },
  "gates": {
@@ -1115,19 +1115,19 @@
   "handoff": true
  },
  "ok": true,
- "elapsedS": 19.73,
+ "elapsedS": 16.159,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第328便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T21:20:44.265Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T13:55:54.150Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -1268,11 +1268,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1358,
-   "segments": 1189,
-   "closureShare": 0.2849
+   "names": 1359,
+   "segments": 1190,
+   "closureShare": 0.2853
   },
-  "scopeSha256": "221f16b3d9c4fb0f9c5fa38963f01a00a85c5e1c6faaf6292a97b586d65b48a7",
+  "scopeSha256": "9be1a5cf53ac6f9faaa63e18ad9839beb710e439a3e4252e92e2cc0d21b67b55",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第287便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:33:27.954Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T15:59:38.023Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -144,11 +144,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1337,
-   "segments": 1168,
-   "closureShare": 0.2803
+   "names": 1338,
+   "segments": 1169,
+   "closureShare": 0.2807
   },
-  "scopeSha256": "c14e605a42d1ea81aa61efa7ff5b7e5618a7bc606f6037b946c42e0650f747fd",
+  "scopeSha256": "180bf609b5a63197746c2e03fb2b1b0c08a80f4c9e4c2ad1f0806c0d4870c2a9",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -1933,8 +1933,8 @@
     "tailMeanAbs": 0.044485377540646576,
     "restored": false
    },
-   "wallSec": 5.036,
-   "spentSec": 13.494
+   "wallSec": 5.356,
+   "spentSec": 14.66
   },
   {
    "key": "pro-seed1",
@@ -3205,8 +3205,8 @@
     "tailMeanAbs": 0.03247381796737653,
     "restored": false
    },
-   "wallSec": 4.219,
-   "spentSec": 13.125
+   "wallSec": 4.682,
+   "spentSec": 13.772
   },
   {
    "key": "pro-seed2",
@@ -4312,8 +4312,8 @@
     "tailMeanAbs": 0.1573876522343127,
     "restored": false
    },
-   "wallSec": 4.619,
-   "spentSec": 13.153
+   "wallSec": 5.472,
+   "spentSec": 14.236
   },
   {
    "key": "retro-seed0",
@@ -5451,8 +5451,8 @@
     "tailMeanAbs": 0.03154688204668693,
     "restored": false
    },
-   "wallSec": 4.439,
-   "spentSec": 12.495
+   "wallSec": 4.795,
+   "spentSec": 12.967
   },
   {
    "key": "retro-seed1",
@@ -6603,8 +6603,8 @@
     "tailMeanAbs": 0.02359946254238976,
     "restored": true
    },
-   "wallSec": 4.541,
-   "spentSec": 13.632
+   "wallSec": 4.616,
+   "spentSec": 12.844
   },
   {
    "key": "retro-seed2",
@@ -8313,8 +8313,8 @@
     "tailMeanAbs": 0.035020675601269036,
     "restored": false
    },
-   "wallSec": 7.637,
-   "spentSec": 20.744
+   "wallSec": 7.858,
+   "spentSec": 19.125
   },
   {
    "key": "head-seed0",
@@ -9587,8 +9587,8 @@
     "tailMeanAbs": 0.031909783563752236,
     "restored": false
    },
-   "wallSec": 4.906,
-   "spentSec": 13.718
+   "wallSec": 4.796,
+   "spentSec": 12.059
   },
   {
    "key": "head-seed1",
@@ -10814,8 +10814,8 @@
     "tailMeanAbs": 0.03311070649280923,
     "restored": false
    },
-   "wallSec": 5.843,
-   "spentSec": 14.845
+   "wallSec": 5.452,
+   "spentSec": 13.786
   },
   {
    "key": "head-seed2",
@@ -11911,8 +11911,8 @@
     "tailMeanAbs": 0.028245444946178144,
     "restored": false
    },
-   "wallSec": 5.171,
-   "spentSec": 12.168
+   "wallSec": 4.402,
+   "spentSec": 10.775
   }
  ],
  "radiusRun": {
@@ -13633,8 +13633,8 @@
    "tailMeanAbs": 0.03296121516296241,
    "restored": false
   },
-  "wallSec": 3.093,
-  "spentSec": 7.006
+  "wallSec": 2.6,
+  "spentSec": 5.759
  },
  "summary": {
   "nDeclared": 3,
@@ -13646,21 +13646,21 @@
    {
     "key": "pro-seed0",
     "steps": 9248,
-    "wallSec": 5.036,
+    "wallSec": 5.356,
     "verdict": "未達",
     "n0": 85
    },
    {
     "key": "pro-seed1",
     "steps": 9248,
-    "wallSec": 4.219,
+    "wallSec": 4.682,
     "verdict": "未達",
     "n0": 85
    },
    {
     "key": "pro-seed2",
     "steps": 8092,
-    "wallSec": 4.619,
+    "wallSec": 5.472,
     "verdict": "未達",
     "n0": 85
    }
@@ -13693,7 +13693,7 @@
   "growthSteps": 26588,
   "jeansSteps": 21111,
   "growthTotal": {
-   "wallSec": 13.873999999999999
+   "wallSec": 15.510000000000002
   },
   "jeansTotal": {
    "wallSec": 1781.887
@@ -13701,6 +13701,6 @@
   "growthPass": 0,
   "jeansPass": 0
  },
- "elapsedS": 61.008,
+ "elapsedS": 56.893,
  "verdict": "未達"
 }

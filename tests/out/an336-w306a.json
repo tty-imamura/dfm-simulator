@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第306便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T21:23:25.814Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:13:35.578Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -38,9 +38,9 @@
    },
    {
     "file": "tests/out/gfamily-w305b.json",
-    "bytes": 110612,
-    "sha256": "4ad14f7cadc9a67dc3f616e527b911af19e1e8b53a53d384b7d4e3b7c2a32c40",
-    "mtime": "2026-12-09T21:09:58.087Z"
+    "bytes": 110609,
+    "sha256": "d9528b332ce5579f405e4393e2bbba25568d67f9f4c72083d3618471f11da7fc",
+    "mtime": "2026-12-12T12:03:34.239Z"
    },
    {
     "file": "tests/data-w308d-decl307.json",
@@ -265,11 +265,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1405,
-   "segments": 1236,
-   "closureShare": 0.2918
+   "names": 1406,
+   "segments": 1237,
+   "closureShare": 0.2922
   },
-  "scopeSha256": "79f72aed5792ac7b65a37a1332f87e52a6b1015fc49d379c5b5f1d8190ff5fdb",
+  "scopeSha256": "9356536425c40545fcd2017bb10e777e5e40bf5e46418a7d02aac4b7155e5167",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -286,7 +286,7 @@
    },
    {
     "file": "tests/out/gfamily-w305b.json",
-    "stableSha256": "6731a1aa8b2961e3e03f421c9cdb83fd2fbea910be19c196c482e2795cb6d4d3",
+    "stableSha256": "f27ff0b9e031c26b59eb1b68bbec1dab0e60ed703b21fba4f672d8c037622a99",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -3444,19 +3444,19 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.035
+   "wallSec": 0.025
   },
   "M": {
-   "wallSec": 120.067
+   "wallSec": 75.466
   },
   "T": {
-   "wallSec": 615.714
+   "wallSec": 455.789
   },
   "R": {
-   "wallSec": 0.038
+   "wallSec": 0.08
   },
   "G": {
-   "wallSec": 35.294
+   "wallSec": 34.435
   }
  },
  "stats": {
@@ -3510,11 +3510,11 @@
    }
   },
   "prev": {
-   "generatedAt": "2026-11-26T17:14:57.942Z",
-   "targetSha256": "74d6903dc9016272bedc1d0f7dfbcd33f137916ee7de524fcc98e7a355d192b9",
-   "fileSha256": "9eddeea81fc3b486bf91333b976d442f7fa86249cc561b97becffb5538e64704"
+   "generatedAt": "2026-12-09T21:23:25.814Z",
+   "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+   "fileSha256": "686b601f6eb9cad94896f04b11af33245a71471f7bc800335c57a0eae5fbd37f"
   },
   "env": "H4_CARRY=1 は比較の実験だけ(既定は全部測る)"
  },
- "elapsedS": 805.464
+ "elapsedS": 598.949
 }

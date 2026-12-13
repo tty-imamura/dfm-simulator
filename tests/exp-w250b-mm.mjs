@@ -47,7 +47,12 @@ const has = await page.evaluate(() => !!(window.HP && typeof HP.dfmMMWavelength 
   && typeof HP.dfmMMPhase === 'function'));
 if (!has) { console.log('SKIP: 対象に HP.dfmMMWavelength がありません'); await browser.close(); process.exit(0); }
 
-const out = await page.evaluate(() => {
+// 第369便m(世代の切替): 🪞 は水平の面の回転台へ作り直した。この器が読む古い置き方(中心天体の上の装置 —— χ の源)は、
+// 凍結の写し tests/data-w369m-mmphase-old.json の宣言を読む(内蔵の 🪞 が古い世代〔abBody の kFrame 0〕なら内蔵を読む —— 数は同じ)
+const OLD369m = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w369m-mmphase-old.json'), 'utf8')).preset;
+const out = await page.evaluate((OLD369m) => {
+  const CUR369m = HP.allPresets().find((q) => q.id === 'mmPhaseToy');
+  const BASE369m = (CUR369m && CUR369m.abBody && CUR369m.abBody.physicsPatch && CUR369m.abBody.physicsPatch.kFrame === 0) ? CUR369m : OLD369m;
   const C = 299792458, LAM = 5e-7, L = 11, V = 29979.2458;   // 1887 年の装置・地球の公転速度(β=1e-4)
   const W = (o) => HP.dfmMMWavelength(o);
   const base = { c: C, lambda0: LAM, L1: L, L2: L };
@@ -101,9 +106,9 @@ const out = await page.evaluate(() => {
 
   // ---- 系統② エンジンの χ(🪞 mmPhaseToy を build して HP.dfmFrameAt で読む)---------------
   let eng = null;
-  if (HP.allPresets().some((q) => q.id === 'mmPhaseToy')) {
+  if (BASE369m) {
     const chiAt = (patch, gas) => {
-      const pd = JSON.parse(JSON.stringify(HP.allPresets().find((q) => q.id === 'mmPhaseToy')));
+      const pd = JSON.parse(JSON.stringify(BASE369m));
       if (patch) pd.physics = Object.assign({}, pd.physics, patch);
       if (gas) pd.bodies[0].shell = 'gas';
       const v = HP.validatePreset(pd); const S = HP.sim; S.build(v.preset);
@@ -122,7 +127,7 @@ const out = await page.evaluate(() => {
   return { si: { W1: pick(W1), W2: pick(W2), dL, W3: pick(W3), W3o: pick(W3o), W3r: pick(W3r),
     W4: pick(W4), W5: pick(W5), W5s: pick(W5s), nu0: W1.nu0 },
     iterStab, gate, det, eng };
-});
+}, OLD369m);
 
 fs.writeFileSync(path.join(OUT_DIR, 'exp-w250b-mm.json'), JSON.stringify(out, null, 1));
 const S = out.si, nm = (x) => (x * 1e9).toFixed(9) + ' nm';

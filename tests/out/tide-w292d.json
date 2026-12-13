@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第292便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T21:17:50.963Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:15:22.076Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -98,11 +98,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1377,
-   "segments": 1208,
-   "closureShare": 0.2884
+   "names": 1378,
+   "segments": 1209,
+   "closureShare": 0.2888
   },
-  "scopeSha256": "713d2d144a17cc19e85e5a17d3e133763182a26152c3678afe5beb7acd7e0e88",
+  "scopeSha256": "5c65a07ccc0123adb79a771efc44867ce4456c9e41e75271d03f7ab8bc247a74",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -373,7 +373,7 @@
    "dt": 0.016,
    "steps": 1475370,
    "T": 23605.920000000002,
-   "wallSec": 4.838,
+   "wallSec": 3.362,
    "inertia": [
     12.155147777125288,
     0.011120375007752413
@@ -423,7 +423,7 @@
    "dt": 0.008,
    "steps": 2950740,
    "T": 23605.920000000002,
-   "wallSec": 9.732,
+   "wallSec": 6.985,
    "inertia": [
     12.155147777125288,
     0.011120375007752413
@@ -502,7 +502,7 @@
    "gain": 0,
    "tide": false,
    "velocity": "v",
-   "wallSec": 5.223,
+   "wallSec": 3.986,
    "dJEarth": 0,
    "dJMoon": 0,
    "tideHeat": 0,
@@ -520,7 +520,7 @@
    "gain": 0,
    "tide": true,
    "velocity": "v",
-   "wallSec": 6.293,
+   "wallSec": 4.95,
    "dJEarth": -1.074392193823668e-12,
    "dJMoon": 5.87666900494468e-16,
    "tideHeat": 7.543641534915281e-15,
@@ -744,71 +744,71 @@
     "gain": 0,
     "tide": false,
     "velocity": "v",
-    "wallSec": 5.223
+    "wallSec": 3.986
    },
    {
     "gain": 0,
     "tide": true,
     "velocity": "v",
-    "wallSec": 6.293
+    "wallSec": 4.95
    },
    {
     "gain": 100,
     "tide": false,
     "velocity": "v",
-    "wallSec": 5.064
+    "wallSec": 4.305
    },
    {
     "gain": 100,
     "tide": true,
     "velocity": "v",
-    "wallSec": 7.662
+    "wallSec": 6.174
    },
    {
     "gain": 100,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 7.951
+    "wallSec": 6.406
    },
    {
     "gain": 1000,
     "tide": false,
     "velocity": "v",
-    "wallSec": 5.814
+    "wallSec": 4.288
    },
    {
     "gain": 1000,
     "tide": true,
     "velocity": "v",
-    "wallSec": 7.838
+    "wallSec": 6.39
    },
    {
     "gain": 1000,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 8.017
+    "wallSec": 6.357
    },
    {
     "gain": 10000,
     "tide": false,
     "velocity": "v",
-    "wallSec": 6.039
+    "wallSec": 4.922
    },
    {
     "gain": 10000,
     "tide": true,
     "velocity": "v",
-    "wallSec": 7.336
+    "wallSec": 5.66
    },
    {
     "gain": 10000,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 8.594
+    "wallSec": 5.448
    }
   ],
   "ok": true
  },
  "ok": true,
- "elapsedS": 93.299
+ "elapsedS": 71.149
 }

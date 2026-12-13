@@ -3112,7 +3112,9 @@ export const REGEN_STEPS = [
   //   **論文1 の本文の改訂の前に要る検証(docs/PAPER_PLAN.md §2 ⑧ の V1-1・V1-4・V1-3)—— geoPN だけを 1 にした写しの量・照合の表・水星の近点の一次の項の表の写し**
   //   (段 paper1prep-352t —— 正本 tests/out/paper1prep-352t.json・lib tests/lib-w352t-paper1prep.mjs)。**診断だけ**。html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま・
   //   本 5 本の宣言の写し)。入力のファイルは第344便b の正本と論文1 の日本語版の本文(読むだけ —— after に partyconv-344b)。1 プロセス。所要は第352便t の枝の実測 2 s
-  S('paper1prep-352t', 'node tests/exp-w352t-paper1prep.mjs', ['tests/out/paper1prep-352t.json'], 2, { secSource: 'w352t-branch', node: true,
+  // 第369便p: **履歴**(role:'history' —— 計画は常に「履歴」・走らせない)。主役の本の宣言を geoPN=1 にし、SI の G を 6.6743e-11 にした世代では、
+  //   器は〈宣言 0 の本の、1 にした写し〉を作れない —— 正本は記録として凍結し、今の宣言の数は段 paper1decl-369p
+  S('paper1prep-352t', 'node tests/exp-w352t-paper1prep.mjs', ['tests/out/paper1prep-352t.json'], 2, { secSource: 'w352t-branch(第369便p から履歴 —— 走らせない)', node: true, role: 'history',
     after: ['suntilt-352l', 'partyconv-344b'],
     quickVerify: false, quickVerifyWhy: '本 5 本 × geoPN 2 の走行と表の写しを全部走らせても数 s の桁で、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/paper1prep-352t.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
@@ -3888,6 +3890,36 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/solar16table-w368b.json': META_RUN.concat(['/elapsedS', '/wallSec']) },
     note: '第368便b: 太陽系 16 体の照合の表(接触要素の周期・自転の向き・観測の周期 —— 〈合う〉の列を作らない・アプリは変えない)' }),
   // ==== 第368便b の塊(ここまで)====
+  // ==== 第369便p の塊(ここから)====
+  // ---- 第369便p(統括の検証項目 R570): **論文1 の主役の本 6 本(⏱️🛰️🕰️🌟⏲️🔭)の宣言 geoPN=1(1PN 準拠)と照合の表の器**(段 paper1decl-369p —— 正本 tests/out/paper1decl-369p.json・
+  //   lib tests/lib-w369p-paper1decl.mjs。t1 = 6 本の宣言のままと geoPN だけを 0 にした写しの量・走る法則/t2 = 式の値〔地上の時計の自転を含む欄〕÷ 印字・印字の最後の桁の半分・
+  //   地上を止めた前の欄 ÷ 前の印字)。html だけを読む・1 プロセス。段 paper1prep-352t(履歴)の代わり —— after は同じ形(第352便t の段の after を写す)。所要は第369便p の枝の実測 3 s
+  S('paper1decl-369p', 'node tests/exp-w369p-paper1decl.mjs', ['tests/out/paper1decl-369p.json'], 3, { secSource: 'w369p-branch', node: true,
+    after: ['suntilt-352l'],
+    quickVerify: false, quickVerifyWhy: '本 6 本 × geoPN 2 の走行と照合の表を全部数えても数 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/paper1decl-369p.json': META_RUN.concat(['/elapsedS']) },
+    note: '第369便p: 零試験 8/t1 本 6 × geoPN 1・0(受理・走る法則・既存の鍵の量・🔭 の光線 36 本)/t2 照合の表(印字の最後の桁の半分・説明文の数・前の欄・名目の値の組の偏向)' }),
+  // ==== 第369便p の塊(ここまで)====
+  // ==== 第369便q の塊(ここから)====
+  // ---- 第369便q(原仮定者の文(2026-10-01)「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。…」):
+  //   **回る背景の箱の本 🌀 boxrot の器**(段 boxrot-369q —— 正本 tests/out/boxrot-w369q.json・lib tests/lib-w369q-boxrot.mjs。座標変換慣性 universeBox.inertia:"coordinate")。
+  //   html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・引く本は 🌀 の 1 本(presets ["boxrot"])。他の正本は読まない。1 プロセス。所要は第369便q の枝の実測 28 s
+  S('boxrot-369q', 'node tests/exp-w369q-boxrot.mjs', ['tests/out/boxrot-w369q.json'], 30, { secSource: 'w369q-branch', node: true, after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '本と写し 5 本の 1/4 回転(4909 步)を全部走らせて門にする(短い窓を持たない —— 全部で 28 s の桁)',
+    volatilePaths: { 'tests/out/boxrot-w369q.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第369便q: 回る背景の箱(箱の Ω)と回転を 0 にした写しの 1/4 回転の相対の量(位置・速さ・時計の比)/kFrame 0 の写しの輪の飛び/共動の輪の保ち/走り直しの指紋/'
+      + '読み(箱の座標での光子のずれ・運動量とエネルギーの変化・座標変換慣性の追従比)' }),
+  // ==== 第369便q の塊(ここまで)====
+  // ==== 第369便m の塊(ここから)====
+  // ---- 第369便m(統括の検証項目 R572): **🪞 mmPhaseToy(水平の面の回転台)と定義の器 HP.dfmMMPhaseDef の器**(段 mmphasedef-369m —— 正本 tests/out/mmphasedef-w369m.json・
+  //   lib tests/lib-w369m-mmphasedef.mjs)。12 の方位の腕の長さ・直交・器の位相の差/殺しの試験/stretch との一致/比べる列の名/到着の時刻の差。html だけを読む・1 プロセス。
+  //   ほかの段の正本も lib も読まない(順序の依存なし)。所要は第369便m の枝の実測 2 s
+  S('mmphasedef-369m', 'node tests/exp-w369m-mmphasedef.mjs', ['tests/out/mmphasedef-w369m.json'], 2, { secSource: 'w369m-branch', node: true,
+    after: [],
+    quickVerify: false, quickVerifyWhy: '本 1 本の 12 の方位と純関数の数を全部数えても 2 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
+    note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
+  // ==== 第369便m の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

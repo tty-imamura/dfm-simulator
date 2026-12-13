@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第277便d",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:08:20.959Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T12:14:03.177Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/lib-w277d-selfinertia.mjs",
@@ -485,19 +485,19 @@
     "what": "`S._core` の対ループ(j=i+1 —— **自己は対に現れない**)",
     "hits": [
      {
-      "line": 31152,
+      "line": 31178,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      },
      {
-      "line": 31206,
+      "line": 31232,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      },
      {
-      "line": 35349,
+      "line": 35379,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      },
      {
-      "line": 60494,
+      "line": 60564,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      }
     ],
@@ -508,15 +508,15 @@
     "what": "重み和 W(i には相手の w_j だけ・j には w_i だけ を積む)",
     "hits": [
      {
-      "line": 31165,
+      "line": 31191,
       "text": "sumW[i]+=wj; sumW[j]+=wi;"
      },
      {
-      "line": 31219,
+      "line": 31245,
       "text": "sumW[i]+=wj; sumW[j]+=wi;"
      },
      {
-      "line": 35363,
+      "line": 35393,
       "text": "sumW[i]+=wj; sumW[j]+=wi;"
      }
     ],
@@ -527,15 +527,15 @@
     "what": "フレーム分子 A(同上 —— **自己速度は積まれない**)",
     "hits": [
      {
-      "line": 31171,
+      "line": 31197,
       "text": "uAx[i]+=wj*(vx[j]+omj*(-dy)); uAy[i]+=wj*(vy[j]+omj*(dx));"
      },
      {
-      "line": 31265,
+      "line": 31291,
       "text": "uAx[i]+=wj*(vx[j]+omj*(-dy)); uAy[i]+=wj*(vy[j]+omj*(dx));"
      },
      {
-      "line": 35439,
+      "line": 35469,
       "text": "uAx[i]+=wj*(vx[j]+omj*(-dy)); uAy[i]+=wj*(vy[j]+omj*(dx));"
      }
     ],
@@ -546,7 +546,7 @@
     "what": "E6′ 輸送項の宣言コメント(「自分自身は除外して評価」)",
     "hits": [
      {
-      "line": 35960,
+      "line": 35990,
       "text": "// E6′ 輸送項(自分自身は除外して評価。1サブステップの引きずり量は0.8に制限)"
      }
     ],
@@ -557,19 +557,19 @@
     "what": "時計 ψ の宣言コメント(「外部の決定力のみ=自己場除外」)",
     "hits": [
      {
-      "line": 35818,
+      "line": 35848,
       "text": "//     自星の光を外へ出さない(=掻き出す)状態になる。W_ext は E7R の時計と同じ自己場除外の"
      },
      {
-      "line": 36431,
+      "line": 36461,
       "text": "// ψ = W_ext·κ(外部の決定力のみ=自己場除外。第128便: κ 正準)。u は E3 と同じ自己除外フレーム。"
      },
      {
-      "line": 52154,
+      "line": 52191,
       "text": "const cLoc=(a)=>c0*Math.exp(-2*(D/a)/Kt);   // 単独粒子なので ψ=W_B/Kt(自己場除外で sumW=0)"
      },
      {
-      "line": 52186,
+      "line": 52223,
       "text": "const cLoc=(a)=>c0*Math.exp(-2*(D/a)/Kt);   // V28 と同じ(単独粒子・自己場除外で ψ=W_B/Kt)"
      }
     ],
@@ -580,11 +580,11 @@
     "what": "`dfmField` の `excludeBodyId` フィルタ(源集合から自己を外す)",
     "hits": [
      {
-      "line": 56257,
+      "line": 56327,
       "text": "if(exId!==null && (hasId? (id===exId) : (i===exId))) continue;"
      },
      {
-      "line": 56609,
+      "line": 56679,
       "text": "if(exId!==null && (hasId? (id===exId) : (i===exId))) continue;"
      }
     ],
@@ -595,19 +595,19 @@
     "what": "`dfmGeoToyStep` の 2 巡(`excludeBodyId:i`)",
     "hits": [
      {
-      "line": 57245,
+      "line": 57315,
       "text": "const f=dfmField(BD,x[i],y[i],{excludeBodyId:i, need:\"gravity\", G, eps, p:pw, D0:D0p,"
      },
      {
-      "line": 57317,
+      "line": 57387,
       "text": "const f=dfmField(BD,px,py,{excludeBodyId:i, lawVersion:law, p:pw, eps, D0:D0p, G, need:\"mesh\","
      },
      {
-      "line": 57398,
+      "line": 57468,
       "text": "const f=dfmField(BD,x[i],y[i],{excludeBodyId:i, need:\"gravity\", G, eps, p:pw, D0:0,"
      },
      {
-      "line": 58003,
+      "line": 58073,
       "text": "const f=dfmField(BD,x[i],y[i],{excludeBodyId:i, need:\"gravity\", G, eps, p:pw, D0:D0p,"
      }
     ],
@@ -618,7 +618,7 @@
     "what": "空間メッシュ T2 の源集合(頂点 a には b だけ・b には a だけ)",
     "hits": [
      {
-      "line": 33890,
+      "line": 33920,
       "text": "SRC=[SA,SB]; SRCa=[SB]; SRCb=[SA];"
      }
     ],
@@ -629,159 +629,159 @@
     "what": "`dfmMeshScalarField` の `OPT.exclude=i` と ∂ₜW の `j===i` 飛ばし",
     "hits": [
      {
-      "line": 33353,
+      "line": 33382,
       "text": "OPT.exclude=i;"
      },
      {
-      "line": 33915,
+      "line": 33945,
       "text": "OPT.exclude=i;"
      },
      {
-      "line": 10280,
+      "line": 10287,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 12191,
+      "line": 12198,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 30719,
+      "line": 30745,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 31861,
+      "line": 31887,
       "text": "for(let j=0;j<P.length;j++){ if(j===i) continue; const dx=P[j].x-o.x, dy=P[j].y-o.y, d2=dx*dx+dy*dy;"
      },
      {
-      "line": 31875,
+      "line": 31901,
       "text": "for(const i of R.idx){ const o=P[i]; for(let j=0;j<P.length;j++){ if(j===i) continue;"
      },
      {
-      "line": 31879,
+      "line": 31905,
       "text": "let Win=0; for(const i of R.idx){ const o=P[i]; for(const j of R.idx){ if(j===i) continue;"
      },
      {
-      "line": 33061,
+      "line": 33090,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 33359,
+      "line": 33388,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 33383,
+      "line": 33412,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 33919,
+      "line": 33949,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 57295,
+      "line": 57365,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 57901,
+      "line": 57971,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 59743,
+      "line": 59813,
       "text": "if(S.coord3d===true && S.z){ for(let j=0;j<N;j++){ if(j===i) continue; const z=Math.hypot(S.x[j]-S.x[i], S.y[j]-S.y[i], S.z[j]-S.z[i]); if(z>far) far="
      },
      {
-      "line": 59744,
+      "line": 59814,
       "text": "else for(let j=0;j<N;j++){ if(j===i) continue; const z=Math.hypot(S.x[j]-S.x[i], S.y[j]-S.y[i]); if(z>far) far=z; }"
      },
      {
-      "line": 59871,
+      "line": 59941,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 59976,
+      "line": 60046,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ rx+=a*UX[j]; ry+=a*UY[j]; } }"
      },
      {
-      "line": 60000,
+      "line": 60070,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ qx-=a*PX[j]; qy-=a*PY[j]; } }"
      },
      {
-      "line": 60071,
+      "line": 60141,
       "text": "if(j===i) continue;                                   // 自己項を計算しない"
      },
      {
-      "line": 60176,
+      "line": 60246,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ sx+=a*UX[j]; sy+=a*UY[j]; } }"
      },
      {
-      "line": 60188,
+      "line": 60258,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ rx-=a*UX[j]; ry-=a*UY[j]; } }"
      },
      {
-      "line": 60241,
+      "line": 60311,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 60260,
+      "line": 60330,
       "text": "if(j===i) continue;                                   // (iv) 自己項を計算しない"
      },
      {
-      "line": 60911,
+      "line": 60981,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 61006,
+      "line": 61076,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 61090,
+      "line": 61160,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ sx+=a*UX[j]; sy+=a*UY[j]; sz+=a*UZ[j]; } }"
      },
      {
-      "line": 61101,
+      "line": 61171,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ rx-=a*UX[j]; ry-=a*UY[j]; rz-=a*UZ[j]; } }"
      },
      {
-      "line": 61264,
+      "line": 61334,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 61382,
+      "line": 61452,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 62411,
+      "line": 62481,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 62599,
+      "line": 62669,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 62991,
+      "line": 63061,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ sx-=a*WX[j]; sy-=a*WY[j]; } }"
      },
      {
-      "line": 63119,
+      "line": 63189,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a===0) continue; sA+=a; nx+=a*(V[0][j]-V[0][i]); ny+=a*(V[1][j]-V[1][i]); nz+=a*(V[2][j"
      },
      {
-      "line": 63951,
+      "line": 64021,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 64014,
+      "line": 64084,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 64454,
+      "line": 64524,
       "text": "for(let k=0;k<ns;k++){ const j=src[k]; if(j===i) continue;"
      },
      {
-      "line": 64579,
+      "line": 64649,
       "text": "for(let k=0;k<ns;k++){ const j=src[k]; if(j===i) continue;"
      },
      {
-      "line": 64865,
+      "line": 64935,
       "text": "if(j===i) continue;"
      }
     ],
@@ -792,7 +792,7 @@
     "what": "`dfmLocalMeshField` は **自己の概念を持たない**(渡された源をすべて足す)—— 除外は呼び出し側(`dfmField`)の責務である",
     "hits": [
      {
-      "line": 56018,
+      "line": 56088,
       "text": "function dfmLocalMeshField(sources,px,py,opts){"
      }
     ],
@@ -803,7 +803,7 @@
     "what": "`dfmFrameAt(px,py,S)` は **任意の点で評価する読み取り専用の診断器**で、自己除外を持たない(粒子位置で呼べば自己が入る)。**力学はこの関数を通らない**(呼び出しは表示・診断のみ)",
     "hits": [
      {
-      "line": 53443,
+      "line": 53513,
       "text": "function dfmFrameAt(px,py,S){"
      }
     ],

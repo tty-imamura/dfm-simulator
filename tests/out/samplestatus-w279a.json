@@ -2,7 +2,7 @@
  "meta": {
   "wave": "第279便a",
   "statusVersion": "w279a-1",
-  "betaBuild": "v1.50-b368",
+  "betaBuild": "v1.50-b369",
   "rule": "較正の語・合わない量・見込みは正本(calaudit verdictLedger / charonwin grid)から機械で作る。状況の語は根拠 ID(保存 QA で PASS・正本の存在)で裏づくものだけ。",
   "doNotWrite": [
    "較正した",
@@ -13,32 +13,32 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T10:53:59.132Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-13T05:53:03.542Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
-    "bytes": 131572,
-    "sha256": "f61b3754bc3a570bbc13bdaa861ae53b5d71fc2fa5c5ec969fcc5ab6f3ff3ed8",
-    "mtime": "2026-12-09T18:19:12.891Z"
+    "bytes": 131916,
+    "sha256": "a359c57380ff1de4493717688f6ea82089d4b048b9d9a0d97a9b8d29d344273f",
+    "mtime": "2026-12-12T09:43:12.427Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1749437,
-    "sha256": "0b24a6321e362b1ed2f5957be9cc39831af04c04664a5e8556521513baafac55",
-    "mtime": "2026-12-10T04:16:30.077Z"
+    "bytes": 1732794,
+    "sha256": "1db9b41674ae8954167c8744252850e72ac691cf751597fe0913039c3ba7d5e0",
+    "mtime": "2026-12-12T10:10:47.551Z"
    },
    {
     "file": "tests/out/charonwin-w278b.json",
-    "bytes": 90716,
-    "sha256": "e702abb1858c6af1a4e147d6a270929395bc929334f8735337bf491c52dae415",
-    "mtime": "2026-12-09T18:23:19.387Z"
+    "bytes": 90748,
+    "sha256": "0ec50813e039fa1920ebe0ad1468e71ee3f346973ab3c6003612992dfe24e3ba",
+    "mtime": "2026-12-12T09:46:14.027Z"
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 124675,
-    "sha256": "cbd183323e6c1de69ac33b7b271d2ea8467c40ddff1a868bf3db7ab5d5215d80",
-    "mtime": "2026-12-10T10:53:59.114Z"
+    "bytes": 124723,
+    "sha256": "63961050f1e46d4222a16c09212c74bc997d91ddd48448e381116da98d0f6664",
+    "mtime": "2026-12-13T05:53:03.524Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -112,15 +112,15 @@
   "codeSha256": "fd485c9c33b0ac9b2ddd4e326949679abf7a9deb8bbdbff4c0f2fb296b0b8946",
   "evidenceQa": {
    "file": "tests/out/qa-results-full-beta.json",
-   "commit": "971c6ec5419bd3b5db0fa66f397c92a0c7d82a0a",
-   "date": "2026-12-10T09:21:54.772Z",
-   "pass": 1999
+   "commit": "54526a07f8244d44220348dc70e06b7e8220029c",
+   "date": "2026-12-13T04:56:16.045Z",
+   "pass": 2008
   }
  },
  "tally": {
   "objective": {
-   "met": 87,
-   "partial": 37,
+   "met": 88,
+   "partial": 36,
    "unmet": 2,
    "n/a": 0
   },
@@ -216,8 +216,8 @@
   "builtin": {
    "n": 191,
    "objective": {
-    "met": 121,
-    "partial": 62,
+    "met": 122,
+    "partial": 61,
     "unmet": 8,
     "n/a": 0
    },
@@ -631,9 +631,9 @@
       "always": false
      },
      {
-      "key": "paper1prep-352t",
-      "sec": 2,
-      "share": 5,
+      "key": "paper1decl-369p",
+      "sec": 3,
+      "share": 6,
       "always": false
      },
      {
@@ -646,25 +646,25 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 211,
+     "ms": 77110,
      "tests": [
       {
+       "id": "new.gclock",
+       "ms": 76837,
+       "pass": true,
+       "via": "claims+targetIds"
+      },
+      {
        "id": "shot.regress-gclock",
-       "ms": 177,
+       "ms": 246,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.gclock",
-       "ms": 33,
+       "ms": 27,
        "pass": true,
        "via": "targetIds"
-      },
-      {
-       "id": "new.gclock",
-       "ms": 1,
-       "pass": true,
-       "via": "claims+targetIds"
       }
      ]
     }
@@ -977,9 +977,9 @@
       "always": false
      },
      {
-      "key": "paper1prep-352t",
-      "sec": 2,
-      "share": 5,
+      "key": "paper1decl-369p",
+      "sec": 3,
+      "share": 6,
       "always": false
      },
      {
@@ -992,17 +992,17 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 40,
+     "ms": 51,
      "tests": [
       {
        "id": "preset.grcal",
-       "ms": 28,
+       "ms": 29,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "grcal.clocks",
-       "ms": 12,
+       "ms": 22,
        "pass": true,
        "via": "targetIds"
       },
@@ -1031,7 +1031,7 @@
    "status": {
     "purpose": "GPS の時計差を重力項と速度項に分ける",
     "objective": "met",
-    "state": "式の値 正味 38.50 μs/日が窓 ±1% 内",
+    "state": "式の値 正味 38.61 μs/日(地上の自転を含む)が窓 ±1% 内",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -1040,12 +1040,12 @@
     ],
     "en": {
      "purpose": "Split the GPS clock offset into a gravity term and a speed term",
-     "state": "the formula-level net 38.50 μs/day lies in the ±1% window",
+     "state": "the formula-level net 38.61 μs/day (including the ground rotation) lies in the ±1% window",
      "mismatch": null,
      "outlook": null,
-     "brief": "Split the GPS clock offset into a gravity term and a speed term. Met: the formula-level net 38.50 μs/day lies in the ±1% window. Out of calibration scope."
+     "brief": "Split the GPS clock offset into a gravity term and a speed term. Met: the formula-level net 38.61 μs/day (including the ground rotation) lies in the ±1% window. Out of calibration scope."
     },
-    "brief": "GPS の時計差を重力項と速度項に分ける。達・式の値 正味 38.50 μs/日が窓 ±1% 内。較正対象外。"
+    "brief": "GPS の時計差を重力項と速度項に分ける。達・式の値 正味 38.61 μs/日(地上の自転を含む)が窓 ±1% 内。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -1328,9 +1328,9 @@
       "always": false
      },
      {
-      "key": "paper1prep-352t",
-      "sec": 2,
-      "share": 5,
+      "key": "paper1decl-369p",
+      "sec": 3,
+      "share": 6,
       "always": false
      },
      {
@@ -1343,17 +1343,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 153,
+     "ms": 133,
      "tests": [
       {
        "id": "behavior.grcal3",
-       "ms": 126,
+       "ms": 96,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.grcalGps",
-       "ms": 27,
+       "ms": 37,
        "pass": true,
        "via": "targetIds"
       }
@@ -1370,7 +1370,7 @@
    "status": {
     "purpose": "太陽縁の光の偏向を同じ場から出す",
     "objective": "met",
-    "state": "式の値 1.7509″ が窓 ±1% 内",
+    "state": "式の値 1.7510″ が窓 ±1% 内",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -1379,12 +1379,12 @@
     ],
     "en": {
      "purpose": "Get light bending at the solar limb from the same field",
-     "state": "the formula-level 1.7509″ lies in the ±1% window",
+     "state": "the formula-level 1.7510″ lies in the ±1% window",
      "mismatch": null,
      "outlook": null,
-     "brief": "Get light bending at the solar limb from the same field. Met: the formula-level 1.7509″ lies in the ±1% window. Out of calibration scope."
+     "brief": "Get light bending at the solar limb from the same field. Met: the formula-level 1.7510″ lies in the ±1% window. Out of calibration scope."
     },
-    "brief": "太陽縁の光の偏向を同じ場から出す。達・式の値 1.7509″ が窓 ±1% 内。較正対象外。"
+    "brief": "太陽縁の光の偏向を同じ場から出す。達・式の値 1.7510″ が窓 ±1% 内。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -1667,9 +1667,9 @@
       "always": false
      },
      {
-      "key": "paper1prep-352t",
-      "sec": 2,
-      "share": 5,
+      "key": "paper1decl-369p",
+      "sec": 3,
+      "share": 6,
       "always": false
      },
      {
@@ -1682,17 +1682,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 159,
+     "ms": 125,
      "tests": [
       {
        "id": "behavior.grcal3",
-       "ms": 126,
+       "ms": 96,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.grcalLight",
-       "ms": 33,
+       "ms": 29,
        "pass": true,
        "via": "targetIds"
       }
@@ -2006,9 +2006,9 @@
       "always": false
      },
      {
-      "key": "paper1prep-352t",
-      "sec": 2,
-      "share": 5,
+      "key": "paper1decl-369p",
+      "sec": 3,
+      "share": 6,
       "always": false
      },
      {
@@ -2021,17 +2021,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 146,
+     "ms": 119,
      "tests": [
       {
        "id": "behavior.grcal3",
-       "ms": 126,
+       "ms": 96,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.grcalShapiro",
-       "ms": 20,
+       "ms": 23,
        "pass": true,
        "via": "targetIds"
       }
@@ -2355,11 +2355,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 24,
+     "ms": 15,
      "tests": [
       {
        "id": "preset.projectile",
-       "ms": 24,
+       "ms": 15,
        "pass": true,
        "via": "targetIds"
       },
@@ -2689,35 +2689,35 @@
     "qa": {
      "attributed": true,
      "n": 8,
-     "ms": 1999,
+     "ms": 1472,
      "tests": [
       {
        "id": "echo.leapfrog-return",
-       "ms": 1476,
+       "ms": 935,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "echo.hud",
-       "ms": 313,
+       "ms": 358,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "shot.regress-echo",
-       "ms": 135,
+       "ms": 137,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.echo",
-       "ms": 58,
+       "ms": 37,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "echo.schema-clamp",
-       "ms": 17,
+       "ms": 5,
        "pass": true,
        "via": "targetIds"
       }
@@ -3046,17 +3046,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 4298,
+     "ms": 4014,
      "tests": [
       {
        "id": "behavior.boxone357d",
-       "ms": 4214,
+       "ms": 3945,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.boxone357d",
-       "ms": 84,
+       "ms": 69,
        "pass": true,
        "via": "targetIds"
       }
@@ -3379,11 +3379,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 59,
+     "ms": 68,
      "tests": [
       {
        "id": "preset.boxtrans",
-       "ms": 59,
+       "ms": 68,
        "pass": true,
        "via": "targetIds"
       }
@@ -3394,27 +3394,28 @@
   {
    "id": "boxrot",
    "emoji": "🌀",
-   "name": "箱宇宙 — 回る箱と空間の支え",
+   "name": "箱宇宙 — 回る背景の箱(座標変換)",
    "group": "箱宇宙の実験",
    "sampleClass": "principle",
    "status": {
-    "purpose": "回る壁が軌道を支えるかを kF で比べる",
+    "purpose": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる",
     "objective": "met",
-    "state": "半径比 kF1 0.988・kF0 3.71(外部駆動)",
+    "state": "1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
     "evidence": [
-     "box.rot-support"
+     "box.rot-support",
+     "tests/out/boxrot-w369q.json"
     ],
     "en": {
-     "purpose": "Compare, by kF, whether a rotating wall supports orbits",
-     "state": "radius ratio 0.988 with kF1 and 3.71 with kF0 (externally driven)",
+     "purpose": "Compare a rotating box with an unrotated copy",
+     "state": "after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60",
      "mismatch": null,
      "outlook": null,
-     "brief": "Compare, by kF, whether a rotating wall supports orbits. Met: radius ratio 0.988 with kF1 and 3.71 with kF0 (externally driven). Out of calibration scope."
+     "brief": "Compare a rotating box with an unrotated copy. Met: after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60. Out of calibration scope."
     },
-    "brief": "回る壁が軌道を支えるかを kF で比べる。達・半径比 kF1 0.988・kF0 3.71(外部駆動)。較正対象外。"
+    "brief": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる。達・1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -3697,6 +3698,12 @@
       "always": false
      },
      {
+      "key": "boxrot-369q",
+      "sec": 30,
+      "share": 1,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -3706,11 +3713,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 348,
+     "ms": 173,
      "tests": [
       {
        "id": "preset.boxrot",
-       "ms": 348,
+       "ms": 173,
        "pass": true,
        "via": "targetIds"
       }
@@ -4033,11 +4040,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 845,
+     "ms": 535,
      "tests": [
       {
        "id": "preset.boxexpand",
-       "ms": 845,
+       "ms": 535,
        "pass": true,
        "via": "targetIds"
       }
@@ -4360,17 +4367,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 641,
+     "ms": 664,
      "tests": [
       {
        "id": "shot.regress-boxcomoving",
-       "ms": 382,
+       "ms": 466,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.boxcomoving",
-       "ms": 259,
+       "ms": 198,
        "pass": true,
        "via": "targetIds"
       }
@@ -4693,17 +4700,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 2358,
+     "ms": 1658,
      "tests": [
       {
        "id": "behavior.boxbound",
-       "ms": 2217,
+       "ms": 1531,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.boxbound",
-       "ms": 141,
+       "ms": 127,
        "pass": true,
        "via": "targetIds"
       }
@@ -5026,11 +5033,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 115,
+     "ms": 162,
      "tests": [
       {
        "id": "preset.boxbreath",
-       "ms": 115,
+       "ms": 162,
        "pass": true,
        "via": "targetIds"
       }
@@ -5353,7 +5360,7 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 158,
+     "ms": 166,
      "tests": [
       {
        "id": "shot.regress-boxredshift",
@@ -5363,7 +5370,7 @@
       },
       {
        "id": "box.photon-abc",
-       "ms": 31,
+       "ms": 39,
        "pass": true,
        "via": "claims"
       },
@@ -5692,17 +5699,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 551,
+     "ms": 533,
      "tests": [
       {
        "id": "behavior.probeH",
-       "ms": 442,
+       "ms": 416,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.probeH",
-       "ms": 109,
+       "ms": 117,
        "pass": true,
        "via": "targetIds"
       }
@@ -6025,35 +6032,35 @@
     "qa": {
      "attributed": true,
      "n": 11,
-     "ms": 7021,
+     "ms": 5304,
      "tests": [
       {
        "id": "freebox.pressure-expand",
-       "ms": 4527,
+       "ms": 3368,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "freebox.graph-measured",
-       "ms": 977,
+       "ms": 798,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "shot.regress-freebox",
-       "ms": 786,
+       "ms": 618,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.freebox",
-       "ms": 702,
+       "ms": 505,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "freebox.no-rail-badge",
-       "ms": 22,
+       "ms": 10,
        "pass": true,
        "via": "targetIds"
       }
@@ -6376,11 +6383,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 28878,
+     "ms": 20718,
      "tests": [
       {
        "id": "preset.cosmicweb",
-       "ms": 28878,
+       "ms": 20718,
        "pass": true,
        "via": "targetIds"
       },
@@ -6781,23 +6788,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 97349,
+     "ms": 63784,
      "tests": [
       {
-       "id": "preset.galaxy",
-       "ms": 49937,
+       "id": "shot.regress-galaxy",
+       "ms": 33071,
        "pass": true,
        "via": "targetIds"
       },
       {
-       "id": "shot.regress-galaxy",
-       "ms": 47411,
+       "id": "preset.galaxy",
+       "ms": 30713,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "claim.galaxy-outerboost",
-       "ms": 1,
+       "ms": 0,
        "pass": true,
        "via": "claims+targetIds"
       }
@@ -7162,11 +7169,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 41951,
+     "ms": 28768,
      "tests": [
       {
        "id": "preset.galaxyStd",
-       "ms": 41951,
+       "ms": 28768,
        "pass": true,
        "via": "targetIds"
       },
@@ -7561,11 +7568,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 63510,
+     "ms": 47881,
      "tests": [
       {
        "id": "preset.galaxyGeo2",
-       "ms": 63510,
+       "ms": 47881,
        "pass": true,
        "via": "targetIds"
       },
@@ -7906,17 +7913,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 5598,
+     "ms": 3822,
      "tests": [
       {
        "id": "behavior.geo2flat322a",
-       "ms": 5578,
+       "ms": 3804,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.geo2flat322a",
-       "ms": 20,
+       "ms": 18,
        "pass": true,
        "via": "targetIds"
       }
@@ -8245,17 +8252,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 49633,
+     "ms": 37143,
      "tests": [
       {
        "id": "behavior.geo2thick324a",
-       "ms": 49534,
+       "ms": 37069,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.geo2thick324a",
-       "ms": 99,
+       "ms": 74,
        "pass": true,
        "via": "targetIds"
       }
@@ -8584,17 +8591,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 49633,
+     "ms": 37143,
      "tests": [
       {
        "id": "behavior.geo2thick324a",
-       "ms": 49534,
+       "ms": 37069,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.geo2thick324a",
-       "ms": 99,
+       "ms": 74,
        "pass": true,
        "via": "targetIds"
       }
@@ -8923,11 +8930,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 19252,
+     "ms": 16371,
      "tests": [
       {
        "id": "preset.galaxyDB",
-       "ms": 19252,
+       "ms": 16371,
        "pass": true,
        "via": "targetIds"
       },
@@ -9256,29 +9263,29 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 68480,
+     "ms": 47266,
      "tests": [
       {
-       "id": "shot.regress-darkrotor",
-       "ms": 35856,
+       "id": "preset.darkrotor",
+       "ms": 23998,
        "pass": true,
        "via": "targetIds"
       },
       {
-       "id": "preset.darkrotor",
-       "ms": 32582,
+       "id": "shot.regress-darkrotor",
+       "ms": 23231,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "darkrotor.uphi",
-       "ms": 24,
+       "ms": 21,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "darkrotor.allfree",
-       "ms": 18,
+       "ms": 16,
        "pass": true,
        "via": "targetIds"
       }
@@ -9601,17 +9608,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 4953,
+     "ms": 3143,
      "tests": [
       {
        "id": "behavior.rotorSolo",
-       "ms": 4762,
+       "ms": 2981,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.rotorSolo",
-       "ms": 191,
+       "ms": 162,
        "pass": true,
        "via": "targetIds"
       }
@@ -9934,17 +9941,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 30651,
+     "ms": 23783,
      "tests": [
       {
        "id": "claim.nebularotor-contrast",
-       "ms": 28059,
+       "ms": 22408,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.nebulaRotor",
-       "ms": 2592,
+       "ms": 1375,
        "pass": true,
        "via": "targetIds"
       }
@@ -10267,17 +10274,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 28407,
+     "ms": 21953,
      "tests": [
       {
        "id": "claim.nebulashell-stress",
-       "ms": 26082,
+       "ms": 20303,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.nebulaShell",
-       "ms": 2325,
+       "ms": 1650,
        "pass": true,
        "via": "targetIds"
       }
@@ -10600,23 +10607,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 134948,
+     "ms": 106582,
      "tests": [
       {
        "id": "claim.nebulabipolar-multiseed",
-       "ms": 102882,
+       "ms": 79938,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "claim.nebulabipolar-polar",
-       "ms": 30526,
+       "ms": 25558,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.nebulaBipolar",
-       "ms": 1540,
+       "ms": 1086,
        "pass": true,
        "via": "targetIds"
       }
@@ -10939,17 +10946,17 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 30887,
+     "ms": 20946,
      "tests": [
       {
        "id": "preset.bhCore",
-       "ms": 30886,
+       "ms": 20946,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "claim.bhcore-selfdrive",
-       "ms": 1,
+       "ms": 0,
        "pass": true,
        "via": "claims+targetIds"
       },
@@ -11284,11 +11291,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 28644,
+     "ms": 20640,
      "tests": [
       {
        "id": "preset.bhCoreTilt",
-       "ms": 28644,
+       "ms": 20640,
        "pass": true,
        "via": "targetIds"
       }
@@ -11611,17 +11618,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 31062,
+     "ms": 23867,
      "tests": [
       {
        "id": "claim.massladder",
-       "ms": 27287,
+       "ms": 21441,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.massLadder",
-       "ms": 3775,
+       "ms": 2426,
        "pass": true,
        "via": "targetIds"
       }
@@ -11944,17 +11951,17 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 215867,
+     "ms": 148884,
      "tests": [
       {
        "id": "collapse.rotation",
-       "ms": 201800,
+       "ms": 137246,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.collapse",
-       "ms": 14067,
+       "ms": 11638,
        "pass": true,
        "via": "targetIds"
       },
@@ -12284,11 +12291,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 28468,
+     "ms": 21267,
      "tests": [
       {
        "id": "preset.axisBarStill",
-       "ms": 28468,
+       "ms": 21267,
        "pass": true,
        "via": "targetIds"
       }
@@ -12612,11 +12619,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 25383,
+     "ms": 19657,
      "tests": [
       {
        "id": "preset.axisBarArms",
-       "ms": 25383,
+       "ms": 19657,
        "pass": true,
        "via": "targetIds"
       }
@@ -12940,11 +12947,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 25349,
+     "ms": 19358,
      "tests": [
       {
        "id": "preset.axisBarReach",
-       "ms": 25349,
+       "ms": 19358,
        "pass": true,
        "via": "targetIds"
       }
@@ -13267,11 +13274,11 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 8486,
+     "ms": 5487,
      "tests": [
       {
        "id": "preset.selfRotor",
-       "ms": 8486,
+       "ms": 5487,
        "pass": true,
        "via": "targetIds"
       },
@@ -13624,11 +13631,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 20749,
+     "ms": 14311,
      "tests": [
       {
        "id": "preset.galaxyMeshSpiral",
-       "ms": 20749,
+       "ms": 14311,
        "pass": true,
        "via": "targetIds"
       },
@@ -13988,11 +13995,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 6755,
+     "ms": 4454,
      "tests": [
       {
        "id": "preset.galaxyMeshSpiralGeoToy",
-       "ms": 6755,
+       "ms": 4454,
        "pass": true,
        "via": "targetIds"
       }
@@ -14333,11 +14340,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 1519,
+     "ms": 1105,
      "tests": [
       {
        "id": "preset.galaxyMeshSpiralGeoToyLite",
-       "ms": 1519,
+       "ms": 1105,
        "pass": true,
        "via": "targetIds"
       }
@@ -14726,11 +14733,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 1652,
+     "ms": 1200,
      "tests": [
       {
        "id": "preset.galaxyAnalogyBH",
-       "ms": 1652,
+       "ms": 1200,
        "pass": true,
        "via": "targetIds"
       }
@@ -15397,11 +15404,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 66,
+     "ms": 68,
      "tests": [
       {
        "id": "behavior.tilt90Copy",
-       "ms": 66,
+       "ms": 68,
        "pass": true,
        "via": "targetIds"
       }
@@ -15730,11 +15737,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 7142,
+     "ms": 5010,
      "tests": [
       {
        "id": "behavior.tilt90LayersCopy",
-       "ms": 7142,
+       "ms": 5010,
        "pass": true,
        "via": "targetIds"
       }
@@ -17122,11 +17129,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 268,
+     "ms": 242,
      "tests": [
       {
        "id": "preset.shapeToyCluster",
-       "ms": 268,
+       "ms": 242,
        "pass": true,
        "via": "targetIds"
       }
@@ -17469,11 +17476,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 406,
+     "ms": 334,
      "tests": [
       {
        "id": "preset.shapeToyDisk",
-       "ms": 406,
+       "ms": 334,
        "pass": true,
        "via": "targetIds"
       }
@@ -17828,11 +17835,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 228,
+     "ms": 154,
      "tests": [
       {
        "id": "preset.shapeToyArm",
-       "ms": 228,
+       "ms": 154,
        "pass": true,
        "via": "targetIds"
       }
@@ -18168,29 +18175,29 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 5862,
+     "ms": 3723,
      "tests": [
       {
        "id": "behavior.spiralGeometry",
-       "ms": 4525,
+       "ms": 3049,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.shapeToySpiral",
-       "ms": 1264,
+       "ms": 607,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.shapeToySpiral",
-       "ms": 62,
+       "ms": 55,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.spiralRef",
-       "ms": 11,
+       "ms": 12,
        "pass": true,
        "via": "targetIds"
       }
@@ -18527,11 +18534,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 400,
+     "ms": 284,
      "tests": [
       {
        "id": "preset.shapeToyClusterCore",
-       "ms": 400,
+       "ms": 284,
        "pass": true,
        "via": "targetIds"
       }
@@ -18874,11 +18881,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 347,
+     "ms": 300,
      "tests": [
       {
        "id": "preset.shapeToyDiskCore",
-       "ms": 347,
+       "ms": 300,
        "pass": true,
        "via": "targetIds"
       }
@@ -19227,11 +19234,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 159,
+     "ms": 140,
      "tests": [
       {
        "id": "preset.shapeToyArmCore",
-       "ms": 159,
+       "ms": 140,
        "pass": true,
        "via": "targetIds"
       }
@@ -19567,29 +19574,29 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 5862,
+     "ms": 3723,
      "tests": [
       {
        "id": "behavior.spiralGeometry",
-       "ms": 4525,
+       "ms": 3049,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.shapeToySpiral",
-       "ms": 1264,
+       "ms": 607,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.shapeToySpiral",
-       "ms": 62,
+       "ms": 55,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.spiralRef",
-       "ms": 11,
+       "ms": 12,
        "pass": true,
        "via": "targetIds"
       }
@@ -19913,17 +19920,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 175,
+     "ms": 196,
      "tests": [
       {
        "id": "shot.regress-lensing",
-       "ms": 143,
+       "ms": 163,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.lensing",
-       "ms": 32,
+       "ms": 33,
        "pass": true,
        "via": "targetIds"
       }
@@ -20246,11 +20253,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 22,
+     "ms": 46,
      "tests": [
       {
        "id": "preset.spinlens",
-       "ms": 22,
+       "ms": 46,
        "pass": true,
        "via": "targetIds"
       },
@@ -20570,6 +20577,12 @@
       "always": false
      },
      {
+      "key": "paper1decl-369p",
+      "sec": 3,
+      "share": 6,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -20579,17 +20592,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 47,
+     "ms": 42,
      "tests": [
       {
        "id": "preset.blens",
-       "ms": 29,
+       "ms": 21,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.blens",
-       "ms": 18,
+       "ms": 21,
        "pass": true,
        "via": "targetIds"
       }
@@ -20912,17 +20925,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 302,
+     "ms": 234,
      "tests": [
       {
        "id": "preset.reddening",
-       "ms": 276,
+       "ms": 216,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "claim.reddening",
-       "ms": 26,
+       "ms": 18,
        "pass": true,
        "via": "claims+targetIds"
       }
@@ -21329,17 +21342,17 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 23693,
+     "ms": 17630,
      "tests": [
       {
        "id": "preset.gas",
-       "ms": 11854,
+       "ms": 8848,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "shot.regress-gas",
-       "ms": 11839,
+       "ms": 8782,
        "pass": true,
        "via": "targetIds"
       },
@@ -21668,17 +21681,17 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 15644,
+     "ms": 11880,
      "tests": [
       {
        "id": "preset.pressure",
-       "ms": 11117,
+       "ms": 8512,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "freebox.pressure-expand",
-       "ms": 4527,
+       "ms": 3368,
        "pass": true,
        "via": "targetIds"
       },
@@ -22007,29 +22020,29 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 4758,
+     "ms": 3142,
      "tests": [
       {
        "id": "behavior.conduction",
-       "ms": 4436,
+       "ms": 2911,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.conduction",
-       "ms": 228,
+       "ms": 161,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "conduction.pinned-zero-cost",
-       "ms": 78,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "conduction.pinned-bath",
-       "ms": 16,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       }
@@ -22352,11 +22365,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 5223,
+     "ms": 4038,
      "tests": [
       {
        "id": "preset.frictionHeat",
-       "ms": 5223,
+       "ms": 4038,
        "pass": true,
        "via": "targetIds"
       }
@@ -22679,11 +22692,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 19,
+     "ms": 12,
      "tests": [
       {
        "id": "preset.coolrace",
-       "ms": 19,
+       "ms": 12,
        "pass": true,
        "via": "targetIds"
       },
@@ -23012,23 +23025,23 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 21487,
+     "ms": 15224,
      "tests": [
       {
        "id": "shot.regress-convection",
-       "ms": 11550,
+       "ms": 8603,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.convection",
-       "ms": 9922,
+       "ms": 6603,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "perf.convection-timescale",
-       "ms": 15,
+       "ms": 18,
        "pass": true,
        "via": "targetIds"
       },
@@ -23357,11 +23370,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 12603,
+     "ms": 9276,
      "tests": [
       {
        "id": "preset.buoyancy",
-       "ms": 12603,
+       "ms": 9276,
        "pass": true,
        "via": "targetIds"
       },
@@ -23690,11 +23703,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 9195,
+     "ms": 7129,
      "tests": [
       {
        "id": "preset.cooling",
-       "ms": 9195,
+       "ms": 7129,
        "pass": true,
        "via": "targetIds"
       },
@@ -24023,11 +24036,11 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 3577,
+     "ms": 2373,
      "tests": [
       {
        "id": "preset.emergent",
-       "ms": 3577,
+       "ms": 2373,
        "pass": true,
        "via": "targetIds"
       },
@@ -24362,11 +24375,11 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 7835,
+     "ms": 4998,
      "tests": [
       {
        "id": "preset.emergent2",
-       "ms": 7835,
+       "ms": 4998,
        "pass": true,
        "via": "targetIds"
       },
@@ -24701,11 +24714,11 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 6653,
+     "ms": 4672,
      "tests": [
       {
        "id": "preset.chain2",
-       "ms": 6653,
+       "ms": 4672,
        "pass": true,
        "via": "targetIds"
       },
@@ -25041,11 +25054,11 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 8710,
+     "ms": 5458,
      "tests": [
       {
        "id": "preset.chaincycle",
-       "ms": 8710,
+       "ms": 5458,
        "pass": true,
        "via": "targetIds"
       },
@@ -25410,23 +25423,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 543,
+     "ms": 593,
      "tests": [
       {
        "id": "behavior.earthMoon",
-       "ms": 383,
+       "ms": 467,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "shot.regress-earthMoon",
-       "ms": 117,
+       "ms": 102,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.earthMoon",
-       "ms": 43,
+       "ms": 24,
        "pass": true,
        "via": "targetIds"
       }
@@ -25755,17 +25768,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 1694,
+     "ms": 1592,
      "tests": [
       {
        "id": "behavior.earthMoonFree",
-       "ms": 1651,
+       "ms": 1579,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.earthMoonFree",
-       "ms": 43,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       }
@@ -25811,23 +25824,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 33.423,
+     "wallSec": 101.225,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 33.423,
+       "wallSec": 35.148,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 87.718,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 66.077,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 87.718,
-     "reusedH2Sec": 87.718,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -26147,11 +26160,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 23,
+     "ms": 15,
      "tests": [
       {
        "id": "preset.earthMoonReal",
-       "ms": 23,
+       "ms": 15,
        "pass": true,
        "via": "targetIds"
       }
@@ -26480,23 +26493,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 2436,
+     "ms": 1956,
      "tests": [
       {
        "id": "behavior.tideGate",
-       "ms": 2398,
+       "ms": 1930,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.earthMoonTide",
-       "ms": 23,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.earthMoonTide",
-       "ms": 15,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       }
@@ -26882,11 +26895,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 29,
+     "ms": 13,
      "tests": [
       {
        "id": "preset.earthMoonRealKF1",
-       "ms": 29,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       }
@@ -27275,29 +27288,29 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 404,
+     "ms": 302,
      "tests": [
       {
        "id": "behavior.dragCoreGate",
-       "ms": 344,
+       "ms": 266,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.earthMoonInertial",
-       "ms": 38,
+       "ms": 23,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.earthMoonInertial",
-       "ms": 21,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.dragCoreFit",
-       "ms": 1,
+       "ms": 0,
        "pass": true,
        "via": "targetIds"
       }
@@ -27632,11 +27645,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 39,
+     "ms": 25,
      "tests": [
       {
        "id": "preset.emAuditNewton",
-       "ms": 39,
+       "ms": 25,
        "pass": true,
        "via": "targetIds"
       },
@@ -27991,11 +28004,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 39,
+     "ms": 28,
      "tests": [
       {
        "id": "preset.emAuditDFM",
-       "ms": 39,
+       "ms": 28,
        "pass": true,
        "via": "targetIds"
       },
@@ -28047,23 +28060,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 1.027,
+     "wallSec": 3.598,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 1.027,
+       "wallSec": 1.502,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 2.134,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 2.096,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 2.134,
-     "reusedH2Sec": 2.134,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -28413,11 +28426,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 12,
+     "ms": 13,
      "tests": [
       {
        "id": "preset.emAuditSolar",
-       "ms": 12,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       },
@@ -28788,11 +28801,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 156,
+     "ms": 128,
      "tests": [
       {
        "id": "preset.inertial3_295",
-       "ms": 153,
+       "ms": 125,
        "pass": true,
        "via": "targetIds"
       },
@@ -29779,35 +29792,35 @@
     "qa": {
      "attributed": true,
      "n": 10,
-     "ms": 36493,
+     "ms": 23254,
      "tests": [
       {
        "id": "behavior.gLocNull307",
-       "ms": 28220,
+       "ms": 17737,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.wbgDirect302",
-       "ms": 2334,
-       "pass": true,
-       "via": "targetIds"
-      },
-      {
-       "id": "behavior.shell304",
-       "ms": 1377,
+       "ms": 1393,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.wbgEstimate302",
-       "ms": 1348,
+       "ms": 1056,
+       "pass": true,
+       "via": "targetIds"
+      },
+      {
+       "id": "behavior.shell304",
+       "ms": 938,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.inertialR2_303",
-       "ms": 1270,
+       "ms": 803,
        "pass": true,
        "via": "targetIds"
       }
@@ -30257,23 +30270,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 2182,
+     "ms": 1616,
      "tests": [
       {
        "id": "behavior.wbgEstimate302",
-       "ms": 1348,
+       "ms": 1056,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.earthReorg300",
-       "ms": 775,
+       "ms": 522,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.dragNorm301",
-       "ms": 59,
+       "ms": 38,
        "pass": true,
        "via": "targetIds"
       }
@@ -30609,11 +30622,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 23,
+     "ms": 17,
      "tests": [
       {
        "id": "preset.earthMoonDiagOne",
-       "ms": 23,
+       "ms": 17,
        "pass": true,
        "via": "targetIds"
       }
@@ -30948,17 +30961,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 1447,
+     "ms": 1070,
      "tests": [
       {
        "id": "behavior.qlockRadial",
-       "ms": 1401,
+       "ms": 1044,
        "pass": true,
        "via": "claims"
       },
       {
        "id": "preset.qLockRadialAudit",
-       "ms": 46,
+       "ms": 26,
        "pass": true,
        "via": "targetIds"
       }
@@ -31293,17 +31306,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 1445,
+     "ms": 1073,
      "tests": [
       {
        "id": "behavior.qlockRadial",
-       "ms": 1401,
+       "ms": 1044,
        "pass": true,
        "via": "claims"
       },
       {
        "id": "preset.qLockRadialAuditQ3",
-       "ms": 44,
+       "ms": 29,
        "pass": true,
        "via": "targetIds"
       }
@@ -31866,17 +31879,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 914,
+     "ms": 668,
      "tests": [
       {
        "id": "behavior.mercury-builtin",
-       "ms": 898,
+       "ms": 660,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.mercury",
-       "ms": 16,
+       "ms": 8,
        "pass": true,
        "via": "targetIds"
       }
@@ -31923,23 +31936,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 2.166,
+     "wallSec": 6.67,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 2.166,
+       "wallSec": 2.024,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 5.043,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 4.646,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 5.043,
-     "reusedH2Sec": 5.043,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -32391,11 +32404,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 28,
+     "ms": 11,
      "tests": [
       {
        "id": "preset.mercuryReal",
-       "ms": 28,
+       "ms": 11,
        "pass": true,
        "via": "targetIds"
       }
@@ -32760,11 +32773,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 156,
+     "ms": 128,
      "tests": [
       {
        "id": "preset.inertial3_295",
-       "ms": 153,
+       "ms": 125,
        "pass": true,
        "via": "targetIds"
       },
@@ -33208,35 +33221,35 @@
     "qa": {
      "attributed": true,
      "n": 8,
-     "ms": 101913,
+     "ms": 72775,
      "tests": [
       {
        "id": "ui.liveMeasure297",
-       "ms": 93270,
+       "ms": 66274,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.gLoc302",
-       "ms": 5375,
+       "ms": 4172,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "ui.wbgSlider302",
-       "ms": 1359,
+       "ms": 1103,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.retire298",
-       "ms": 843,
+       "ms": 547,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.fitCond298",
-       "ms": 816,
+       "ms": 512,
        "pass": true,
        "via": "targetIds"
       }
@@ -33873,35 +33886,35 @@
     "qa": {
      "attributed": true,
      "n": 11,
-     "ms": 12551,
+     "ms": 9190,
      "tests": [
       {
        "id": "behavior.gLoc302",
-       "ms": 5375,
-       "pass": true,
-       "via": "targetIds"
-      },
-      {
-       "id": "behavior.shell304",
-       "ms": 1377,
+       "ms": 4172,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.wbgEstimate302",
-       "ms": 1348,
-       "pass": true,
-       "via": "targetIds"
-      },
-      {
-       "id": "behavior.inertialR2_303",
-       "ms": 1270,
+       "ms": 1056,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "ui.softeningFloorSlider305",
-       "ms": 1270,
+       "ms": 988,
+       "pass": true,
+       "via": "targetIds"
+      },
+      {
+       "id": "behavior.shell304",
+       "ms": 938,
+       "pass": true,
+       "via": "targetIds"
+      },
+      {
+       "id": "behavior.inertialR2_303",
+       "ms": 803,
        "pass": true,
        "via": "targetIds"
       }
@@ -34544,11 +34557,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 93,
+     "ms": 57,
      "tests": [
       {
        "id": "preset.planets306",
-       "ms": 93,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       }
@@ -35155,11 +35168,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 93,
+     "ms": 57,
      "tests": [
       {
        "id": "preset.planets306",
-       "ms": 93,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       }
@@ -35778,23 +35791,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 1105,
+     "ms": 653,
      "tests": [
       {
        "id": "behavior.initObs309",
-       "ms": 700,
+       "ms": 406,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.invSq309",
-       "ms": 312,
+       "ms": 190,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.planets306",
-       "ms": 93,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       }
@@ -36359,11 +36372,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 93,
+     "ms": 57,
      "tests": [
       {
        "id": "preset.planets306",
-       "ms": 93,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       }
@@ -36717,35 +36730,35 @@
     "qa": {
      "attributed": true,
      "n": 8,
-     "ms": 8626,
+     "ms": 5934,
      "tests": [
       {
        "id": "behavior.wbgDirect302",
-       "ms": 2334,
-       "pass": true,
-       "via": "targetIds"
-      },
-      {
-       "id": "behavior.shell304",
-       "ms": 1377,
+       "ms": 1393,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "ui.wbgSlider302",
-       "ms": 1359,
+       "ms": 1103,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.wbgEstimate302",
-       "ms": 1348,
+       "ms": 1056,
+       "pass": true,
+       "via": "targetIds"
+      },
+      {
+       "id": "behavior.shell304",
+       "ms": 938,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.inertialR2_303",
-       "ms": 1270,
+       "ms": 803,
        "pass": true,
        "via": "targetIds"
       }
@@ -37310,11 +37323,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 93,
+     "ms": 57,
      "tests": [
       {
        "id": "preset.planets306",
-       "ms": 93,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       }
@@ -37879,11 +37892,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 93,
+     "ms": 57,
      "tests": [
       {
        "id": "preset.planets306",
-       "ms": 93,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       }
@@ -38344,23 +38357,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 6691,
+     "ms": 4723,
      "tests": [
       {
        "id": "behavior.solar16Builtin318c",
-       "ms": 4697,
+       "ms": 3206,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.solarSystem16Inertial3d",
-       "ms": 1966,
+       "ms": 1491,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.solar16Builtin318c",
-       "ms": 28,
+       "ms": 26,
        "pass": true,
        "via": "targetIds"
       }
@@ -38689,11 +38702,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 177,
+     "ms": 166,
      "tests": [
       {
        "id": "behavior.heatBudget368b",
-       "ms": 158,
+       "ms": 147,
        "pass": true,
        "via": "targetIds"
       },
@@ -39035,11 +39048,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 28,
+     "ms": 20,
      "tests": [
       {
        "id": "preset.mercuryGeoToy3",
-       "ms": 28,
+       "ms": 20,
        "pass": true,
        "via": "targetIds"
       }
@@ -39702,11 +39715,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 37,
+     "ms": 28,
      "tests": [
       {
        "id": "preset.mercuryRealKF1",
-       "ms": 37,
+       "ms": 28,
        "pass": true,
        "via": "targetIds"
       }
@@ -40044,17 +40057,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 4485,
+     "ms": 3362,
      "tests": [
       {
        "id": "behavior.solarInner",
-       "ms": 4365,
+       "ms": 3265,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.solarInner",
-       "ms": 120,
+       "ms": 97,
        "pass": true,
        "via": "targetIds"
       }
@@ -40100,23 +40113,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 12.177,
+     "wallSec": 40.480000000000004,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 12.177,
+       "wallSec": 11.543,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 32.309,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 28.937,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 32.309,
-     "reusedH2Sec": 32.309,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -40688,17 +40701,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 992,
+     "ms": 703,
      "tests": [
       {
        "id": "behavior.jupiter",
-       "ms": 971,
+       "ms": 689,
        "pass": true,
        "via": "claims"
       },
       {
        "id": "preset.jupiterGalilean",
-       "ms": 21,
+       "ms": 14,
        "pass": true,
        "via": "targetIds"
       }
@@ -40744,23 +40757,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 5.737,
+     "wallSec": 19.359,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 5.737,
+       "wallSec": 7.549,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 15.981,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 11.81,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 15.981,
-     "reusedH2Sec": 15.981,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -41236,17 +41249,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 10776,
+     "ms": 8045,
      "tests": [
       {
        "id": "behavior.venusReal",
-       "ms": 10763,
+       "ms": 8031,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.venusReal",
-       "ms": 13,
+       "ms": 14,
        "pass": true,
        "via": "targetIds"
       }
@@ -41292,23 +41305,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 4.538,
+     "wallSec": 15.619,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 4.538,
+       "wallSec": 5.981,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 11.796,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 9.638,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 11.796,
-     "reusedH2Sec": 11.796,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -42179,11 +42192,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 26,
+     "ms": 24,
      "tests": [
       {
        "id": "preset.plutoCharonReal",
-       "ms": 26,
+       "ms": 24,
        "pass": true,
        "via": "targetIds"
       },
@@ -42542,17 +42555,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 27176,
+     "ms": 21240,
      "tests": [
       {
        "id": "behavior.plutoCharonDFM",
-       "ms": 27124,
+       "ms": 21192,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.plutoCharonDFM",
-       "ms": 52,
+       "ms": 48,
        "pass": true,
        "via": "targetIds"
       }
@@ -42900,11 +42913,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 48,
+     "ms": 36,
      "tests": [
       {
        "id": "preset.plutoCharonKF0Control",
-       "ms": 48,
+       "ms": 36,
        "pass": true,
        "via": "targetIds"
       }
@@ -42964,23 +42977,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 57.898,
+     "wallSec": 172.84199999999998,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 57.898,
+       "wallSec": 60.479,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 158.87,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 112.363,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 158.87,
-     "reusedH2Sec": 158.87,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -43408,11 +43421,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 14,
+     "ms": 16,
      "tests": [
       {
        "id": "preset.plutoCharonDiagInput",
-       "ms": 14,
+       "ms": 16,
        "pass": true,
        "via": "targetIds"
       }
@@ -43777,11 +43790,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 156,
+     "ms": 128,
      "tests": [
       {
        "id": "preset.inertial3_295",
-       "ms": 153,
+       "ms": 125,
        "pass": true,
        "via": "targetIds"
       },
@@ -44225,35 +44238,35 @@
     "qa": {
      "attributed": true,
      "n": 8,
-     "ms": 7448,
+     "ms": 4935,
      "tests": [
       {
        "id": "behavior.wbgDirect302",
-       "ms": 2334,
-       "pass": true,
-       "via": "targetIds"
-      },
-      {
-       "id": "behavior.shell304",
-       "ms": 1377,
+       "ms": 1393,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.wbgEstimate302",
-       "ms": 1348,
+       "ms": 1056,
+       "pass": true,
+       "via": "targetIds"
+      },
+      {
+       "id": "behavior.shell304",
+       "ms": 938,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.inertialR2_303",
-       "ms": 1270,
+       "ms": 803,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.retire298",
-       "ms": 843,
+       "ms": 547,
        "pass": true,
        "via": "targetIds"
       }
@@ -44582,11 +44595,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 37,
+     "ms": 44,
      "tests": [
       {
        "id": "preset.plutoCharonSyncZero",
-       "ms": 37,
+       "ms": 44,
        "pass": true,
        "via": "targetIds"
       }
@@ -44922,11 +44935,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 20,
+     "ms": 17,
      "tests": [
       {
        "id": "preset.charonGeoToy3",
-       "ms": 20,
+       "ms": 17,
        "pass": true,
        "via": "targetIds"
       }
@@ -44974,11 +44987,11 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 42.648,
+     "wallSec": 44.221,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 42.648,
+       "wallSec": 44.221,
        "reused": false,
        "reusedBy": null
       }
@@ -45412,11 +45425,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 120,
+     "ms": 79,
      "tests": [
       {
        "id": "preset.uranusReal",
-       "ms": 120,
+       "ms": 79,
        "pass": true,
        "via": "targetIds"
       },
@@ -45468,23 +45481,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 1.564,
+     "wallSec": 6.416,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 1.564,
+       "wallSec": 2.635,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 3.616,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 3.781,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 3.616,
-     "reusedH2Sec": 3.616,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -45960,11 +45973,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 21,
+     "ms": 14,
      "tests": [
       {
        "id": "preset.neptuneReal",
-       "ms": 21,
+       "ms": 14,
        "pass": true,
        "via": "targetIds"
       },
@@ -46014,30 +46027,30 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 8.666,
+     "wallSec": 41.223,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 8.666,
+       "wallSec": 8.297,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 19.637,
+       "wallSec": 15.627,
        "reused": true,
        "reusedBy": "reuse-dt2"
       },
       {
        "tag": "dt/4",
-       "wallSec": 40.313,
-       "reused": true,
-       "reusedBy": "reuse"
+       "wallSec": 32.926,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 59.95,
-     "reusedH2Sec": 19.637,
-     "reusedH4Sec": 40.313
+     "reusedSec": 15.627,
+     "reusedH2Sec": 15.627,
+     "reusedH4Sec": 0
     },
     "regenSteps": [
      {
@@ -46404,17 +46417,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 6885,
+     "ms": 4604,
      "tests": [
       {
        "id": "behavior.alphaCenAB",
-       "ms": 6859,
+       "ms": 4586,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.alphaCenAB",
-       "ms": 26,
+       "ms": 18,
        "pass": true,
        "via": "targetIds"
       }
@@ -46768,17 +46781,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 6896,
+     "ms": 4619,
      "tests": [
       {
        "id": "behavior.alphaCenAB",
-       "ms": 6859,
+       "ms": 4586,
        "pass": true,
        "via": "claims"
       },
       {
        "id": "preset.alphaCenABDFM",
-       "ms": 37,
+       "ms": 33,
        "pass": true,
        "via": "targetIds"
       }
@@ -46822,30 +46835,30 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 4.7,
+     "wallSec": 23.846,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 4.7,
+       "wallSec": 4.512,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 11.539,
+       "wallSec": 8.47,
        "reused": true,
        "reusedBy": "reuse-dt2"
       },
       {
        "tag": "dt/4",
-       "wallSec": 26.588,
-       "reused": true,
-       "reusedBy": "reuse"
+       "wallSec": 19.334,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 38.127,
-     "reusedH2Sec": 11.539,
-     "reusedH4Sec": 26.588
+     "reusedSec": 8.47,
+     "reusedH2Sec": 8.47,
+     "reusedH4Sec": 0
     },
     "regenSteps": [
      {
@@ -47212,17 +47225,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 5216,
+     "ms": 3894,
      "tests": [
       {
        "id": "behavior.siriusAB",
-       "ms": 5199,
+       "ms": 3879,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.siriusAB",
-       "ms": 17,
+       "ms": 15,
        "pass": true,
        "via": "targetIds"
       }
@@ -47576,17 +47589,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 5236,
+     "ms": 3910,
      "tests": [
       {
        "id": "behavior.siriusAB",
-       "ms": 5199,
+       "ms": 3879,
        "pass": true,
        "via": "claims"
       },
       {
        "id": "preset.siriusABDFM",
-       "ms": 37,
+       "ms": 31,
        "pass": true,
        "via": "targetIds"
       }
@@ -47933,17 +47946,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 285,
+     "ms": 195,
      "tests": [
       {
        "id": "behavior.binBooks322b",
-       "ms": 255,
+       "ms": 167,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.binBooks322b",
-       "ms": 30,
+       "ms": 28,
        "pass": true,
        "via": "targetIds"
       }
@@ -48302,17 +48315,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 285,
+     "ms": 195,
      "tests": [
       {
        "id": "behavior.binBooks322b",
-       "ms": 255,
+       "ms": 167,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.binBooks322b",
-       "ms": 30,
+       "ms": 28,
        "pass": true,
        "via": "targetIds"
       }
@@ -48653,17 +48666,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 804,
+     "ms": 457,
      "tests": [
       {
        "id": "behavior.obsSpin324b",
-       "ms": 766,
+       "ms": 420,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.obsSpin324b",
-       "ms": 38,
+       "ms": 37,
        "pass": true,
        "via": "targetIds"
       }
@@ -49010,17 +49023,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 804,
+     "ms": 457,
      "tests": [
       {
        "id": "behavior.obsSpin324b",
-       "ms": 766,
+       "ms": 420,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.obsSpin324b",
-       "ms": 38,
+       "ms": 37,
        "pass": true,
        "via": "targetIds"
       }
@@ -49067,23 +49080,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 2.797,
+     "wallSec": 7.7860000000000005,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 2.797,
+       "wallSec": 2.338,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 7.032,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 5.448,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 7.032,
-     "reusedH2Sec": 7.032,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -49433,17 +49446,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 23,
+     "ms": 16,
      "tests": [
       {
        "id": "preset.psrDoubleAB",
-       "ms": 23,
+       "ms": 15,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.psrDoubleAB",
-       "ms": 0,
+       "ms": 1,
        "pass": true,
        "via": "claims+targetIds"
       }
@@ -49833,17 +49846,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 17310,
+     "ms": 11967,
      "tests": [
       {
        "id": "behavior.psrF1",
-       "ms": 17273,
+       "ms": 11938,
        "pass": true,
        "via": "claims"
       },
       {
        "id": "preset.psrDoubleABDFM",
-       "ms": 37,
+       "ms": 29,
        "pass": true,
        "via": "targetIds"
       }
@@ -50167,11 +50180,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 25,
+     "ms": 18,
      "tests": [
       {
        "id": "preset.psrDoubleABGeoToy",
-       "ms": 25,
+       "ms": 18,
        "pass": true,
        "via": "targetIds"
       }
@@ -50513,11 +50526,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 47,
+     "ms": 33,
      "tests": [
       {
        "id": "preset.psrDoubleABSpinCal",
-       "ms": 47,
+       "ms": 33,
        "pass": true,
        "via": "targetIds"
       }
@@ -50564,482 +50577,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 1.79,
+     "wallSec": 5.388999999999999,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 1.79,
+       "wallSec": 1.924,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 4.817,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
-      }
-     ],
-     "reusedSec": 4.817,
-     "reusedH2Sec": 4.817,
-     "reusedH4Sec": 0
-    },
-    "regenSteps": [
-     {
-      "key": "nslock",
-      "sec": 766,
-      "share": 9,
-      "always": false
-     },
-     {
-      "key": "d0audit",
-      "sec": 28,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "charon-h",
-      "sec": 913,
-      "share": 10,
-      "always": false
-     },
-     {
-      "key": "charon-h2",
-      "sec": 1583,
-      "share": 10,
-      "always": false
-     },
-     {
-      "key": "charon-h4",
-      "sec": 657,
-      "share": 10,
-      "always": false
-     },
-     {
-      "key": "charoneps-h",
-      "sec": 320,
-      "share": 10,
-      "always": false
-     },
-     {
-      "key": "charoneps-h2",
-      "sec": 697,
-      "share": 10,
-      "always": false
-     },
-     {
-      "key": "charoneps-h4",
-      "sec": 804,
-      "share": 10,
-      "always": false
-     },
-     {
-      "key": "qsplit",
-      "sec": 2,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "nslockledger",
-      "sec": 2,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "shapecrit",
-      "sec": 85,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "presetaxes",
-      "sec": 2,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "bgpredict",
-      "sec": 2,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "d68",
-      "sec": 152,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "geo3",
-      "sec": 820,
-      "share": 35,
-      "always": false
-     },
-     {
-      "key": "rotorledger",
-      "sec": 2,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "calcontract",
-      "sec": 4,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "obscompare",
-      "sec": 6,
-      "share": 38,
-      "always": false
-     },
-     {
-      "key": "mercury",
-      "sec": 358,
-      "share": 35,
-      "always": true
-     },
-     {
-      "key": "dragprofile",
-      "sec": 5,
-      "share": 21,
-      "always": false
-     },
-     {
-      "key": "clusterAnalogy",
-      "sec": 159,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "pn1",
-      "sec": 560,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "pnsource286",
-      "sec": 612,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "eihdiag287",
-      "sec": 15,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "families",
-      "sec": 6,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "tpsign",
-      "sec": 153,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "bgfield284",
-      "sec": 16,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "contact285",
-      "sec": 365,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "bgdiff286",
-      "sec": 3,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "bgtime287",
-      "sec": 53,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "bgrange288",
-      "sec": 20,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "pnsources291",
-      "sec": 240,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "weakfield289",
-      "sec": 3,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "contractrange289",
-      "sec": 10,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "calcause292",
-      "sec": 2,
-      "share": 19,
-      "always": false
-     },
-     {
-      "key": "corecensus293",
-      "sec": 7,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "compose293",
-      "sec": 492,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "geo4-295b",
-      "sec": 165,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "fit-297b",
-      "sec": 534,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "chain-296c",
-      "sec": 17,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "refit-297a",
-      "sec": 1926,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "timestd-297c",
-      "sec": 430,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "dragnorm-301a",
-      "sec": 129,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "approxmany-301b",
-      "sec": 6,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "clone-301f",
-      "sec": 258,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "statecontract-302e",
-      "sec": 15,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "wbglaw-301g",
-      "sec": 264,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "semic-302d",
-      "sec": 741,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "wbgest-302c",
-      "sec": 470,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "refit-303a",
-      "sec": 423,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "invsq-309a",
-      "sec": 5,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "invsq-310a",
-      "sec": 8,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "pn1x3d-314d",
-      "sec": 8,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "symbols-315a",
-      "sec": 5,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "rsexcess-315b",
-      "sec": 14,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "geo3bin-321b",
-      "sec": 40,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "binbooks-322b",
-      "sec": 22,
-      "share": 19,
-      "always": false
-     },
-     {
-      "key": "obsspin-324b",
-      "sec": 46,
-      "share": 18,
-      "always": false
-     },
-     {
-      "key": "binarylaw-334d",
-      "sec": 38,
-      "share": 10,
-      "always": false
-     },
-     {
-      "key": "binarytilt-335d",
-      "sec": 11,
-      "share": 11,
-      "always": false
-     },
-     {
-      "key": "rotvert-339a",
-      "sec": 15,
-      "share": "all",
-      "always": false
-     },
-     {
-      "key": "twobody-357e",
-      "sec": 65,
-      "share": 20,
-      "always": false
-     },
-     {
-      "key": "gyro-368a",
-      "sec": 555,
-      "share": 37,
-      "always": false
-     },
-     {
-      "key": "timing294",
-      "sec": 231,
-      "share": "all",
-      "always": false
-     }
-    ],
-    "qa": {
-     "attributed": true,
-     "n": 1,
-     "ms": 16,
-     "tests": [
-      {
-       "id": "preset.psrJ1757DFM",
-       "ms": 16,
-       "pass": true,
-       "via": "targetIds"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "psrJ1946DFM",
-   "emoji": "🩺",
-   "name": "PSR J1946+2052(実単位)— 観測質量の銀河系で最短周期の中性子星連星",
-   "group": "現実較正",
-   "sampleClass": "calibration",
-   "status": {
-    "purpose": "J1946 を観測質量・geoPN=1 で照合",
-    "objective": "partial",
-    "state": "焦点はタイミングの公転周期・同一解と同一元期の入力が先",
-    "calibration": "hold",
-    "mismatch": "周期 +0.00495%(1.9×10⁵σ)",
-    "outlook": "数値未解決・写像未確定",
-    "evidence": [
-     "tests/out/calaudit-w249.json",
-     "docs.calibration-verdict-sync"
-    ],
-    "en": {
-     "purpose": "J1946 at the observed masses (geoPN=1)",
-     "state": "focus: the timing orbital period",
-     "mismatch": "period +0.00495% (1.9×10⁵σ)",
-     "outlook": "numerics unresolved; mapping unresolved",
-     "holdRemedy": "the orbital period differs by 1e5 σ: align the input with the timing solution's Pb at the same solution and epoch (a 1PN-consistent initial state) first; this is not a fix of the EIH equation or its source set. Show convergence of the apsidal advance over h/h2/h4, and declare the e_T ↔ eProxy mapping",
-     "brief": "J1946 at the observed masses (geoPN=1). Partial: focus: the timing orbital period. Calibration: hold — period +0.00495% (1.9×10⁵σ); numerics unresolved; mapping unresolved."
-    },
-    "holdRemedy": "公転周期は σ の 10⁵ 倍の差で、タイミング解の Pb と同一解・同一元期の入力(1PN で一貫した初期状態)を揃えるのが先 —— EIH の式・源集合の是正ではない。近点は h/h2/h4 の収束を示す。離心率は e_T↔eProxy の写像を宣言する",
-    "brief": "J1946 を観測質量・geoPN=1 で照合。部分・焦点はタイミングの公転周期・同一解と同一元期の入力が先。較正は保留・周期 +0.00495%(1.9×10⁵σ)・数値未解決・写像未確定。"
-   },
-   "ledgerSource": {
-    "row": "verdictLedger.rows[13]",
-    "mismatch": "verdictLedger.representative",
-    "lastDiffInSigma": 526.5506149288302,
-    "missing": [
-     "写像未確定",
-     "数値精度"
-    ]
-   },
-   "timing": {
-    "calaudit": {
-     "wallSec": 0.819,
-     "stages": [
-      {
-       "tag": "dt",
-       "wallSec": 0.819,
+       "wallSec": 3.465,
        "reused": false,
        "reusedBy": null
-      },
-      {
-       "tag": "dt/2",
-       "wallSec": 1.967,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
       }
      ],
-     "reusedSec": 1.967,
-     "reusedH2Sec": 1.967,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -51434,8 +50988,467 @@
      "ms": 14,
      "tests": [
       {
-       "id": "preset.psrJ1946DFM",
+       "id": "preset.psrJ1757DFM",
        "ms": 14,
+       "pass": true,
+       "via": "targetIds"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "psrJ1946DFM",
+   "emoji": "🩺",
+   "name": "PSR J1946+2052(実単位)— 観測質量の銀河系で最短周期の中性子星連星",
+   "group": "現実較正",
+   "sampleClass": "calibration",
+   "status": {
+    "purpose": "J1946 を観測質量・geoPN=1 で照合",
+    "objective": "partial",
+    "state": "焦点はタイミングの公転周期・同一解と同一元期の入力が先",
+    "calibration": "hold",
+    "mismatch": "周期 +0.00495%(1.9×10⁵σ)",
+    "outlook": "数値未解決・写像未確定",
+    "evidence": [
+     "tests/out/calaudit-w249.json",
+     "docs.calibration-verdict-sync"
+    ],
+    "en": {
+     "purpose": "J1946 at the observed masses (geoPN=1)",
+     "state": "focus: the timing orbital period",
+     "mismatch": "period +0.00495% (1.9×10⁵σ)",
+     "outlook": "numerics unresolved; mapping unresolved",
+     "holdRemedy": "the orbital period differs by 1e5 σ: align the input with the timing solution's Pb at the same solution and epoch (a 1PN-consistent initial state) first; this is not a fix of the EIH equation or its source set. Show convergence of the apsidal advance over h/h2/h4, and declare the e_T ↔ eProxy mapping",
+     "brief": "J1946 at the observed masses (geoPN=1). Partial: focus: the timing orbital period. Calibration: hold — period +0.00495% (1.9×10⁵σ); numerics unresolved; mapping unresolved."
+    },
+    "holdRemedy": "公転周期は σ の 10⁵ 倍の差で、タイミング解の Pb と同一解・同一元期の入力(1PN で一貫した初期状態)を揃えるのが先 —— EIH の式・源集合の是正ではない。近点は h/h2/h4 の収束を示す。離心率は e_T↔eProxy の写像を宣言する",
+    "brief": "J1946 を観測質量・geoPN=1 で照合。部分・焦点はタイミングの公転周期・同一解と同一元期の入力が先。較正は保留・周期 +0.00495%(1.9×10⁵σ)・数値未解決・写像未確定。"
+   },
+   "ledgerSource": {
+    "row": "verdictLedger.rows[13]",
+    "mismatch": "verdictLedger.representative",
+    "lastDiffInSigma": 526.5506149288302,
+    "missing": [
+     "写像未確定",
+     "数値精度"
+    ]
+   },
+   "timing": {
+    "calaudit": {
+     "wallSec": 2.5309999999999997,
+     "stages": [
+      {
+       "tag": "dt",
+       "wallSec": 0.954,
+       "reused": false,
+       "reusedBy": null
+      },
+      {
+       "tag": "dt/2",
+       "wallSec": 1.577,
+       "reused": false,
+       "reusedBy": null
+      }
+     ],
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
+     "reusedH4Sec": 0
+    },
+    "regenSteps": [
+     {
+      "key": "nslock",
+      "sec": 766,
+      "share": 9,
+      "always": false
+     },
+     {
+      "key": "d0audit",
+      "sec": 28,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "charon-h",
+      "sec": 913,
+      "share": 10,
+      "always": false
+     },
+     {
+      "key": "charon-h2",
+      "sec": 1583,
+      "share": 10,
+      "always": false
+     },
+     {
+      "key": "charon-h4",
+      "sec": 657,
+      "share": 10,
+      "always": false
+     },
+     {
+      "key": "charoneps-h",
+      "sec": 320,
+      "share": 10,
+      "always": false
+     },
+     {
+      "key": "charoneps-h2",
+      "sec": 697,
+      "share": 10,
+      "always": false
+     },
+     {
+      "key": "charoneps-h4",
+      "sec": 804,
+      "share": 10,
+      "always": false
+     },
+     {
+      "key": "qsplit",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "nslockledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "shapecrit",
+      "sec": 85,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "presetaxes",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgpredict",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "d68",
+      "sec": 152,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo3",
+      "sec": 820,
+      "share": 35,
+      "always": false
+     },
+     {
+      "key": "rotorledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "calcontract",
+      "sec": 4,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "obscompare",
+      "sec": 6,
+      "share": 38,
+      "always": false
+     },
+     {
+      "key": "mercury",
+      "sec": 358,
+      "share": 35,
+      "always": true
+     },
+     {
+      "key": "dragprofile",
+      "sec": 5,
+      "share": 21,
+      "always": false
+     },
+     {
+      "key": "clusterAnalogy",
+      "sec": 159,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1",
+      "sec": 560,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsource286",
+      "sec": 612,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "eihdiag287",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "families",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "tpsign",
+      "sec": 153,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgfield284",
+      "sec": 16,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contact285",
+      "sec": 365,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgdiff286",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgtime287",
+      "sec": 53,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgrange288",
+      "sec": 20,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsources291",
+      "sec": 240,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "weakfield289",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contractrange289",
+      "sec": 10,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "calcause292",
+      "sec": 2,
+      "share": 19,
+      "always": false
+     },
+     {
+      "key": "corecensus293",
+      "sec": 7,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "compose293",
+      "sec": 492,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo4-295b",
+      "sec": 165,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "fit-297b",
+      "sec": 534,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "chain-296c",
+      "sec": 17,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-297a",
+      "sec": 1926,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "timestd-297c",
+      "sec": 430,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "dragnorm-301a",
+      "sec": 129,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "approxmany-301b",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "clone-301f",
+      "sec": 258,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "statecontract-302e",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbglaw-301g",
+      "sec": 264,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "semic-302d",
+      "sec": 741,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbgest-302c",
+      "sec": 470,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-303a",
+      "sec": 423,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-309a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-310a",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1x3d-314d",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "symbols-315a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rsexcess-315b",
+      "sec": 14,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo3bin-321b",
+      "sec": 40,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "binbooks-322b",
+      "sec": 22,
+      "share": 19,
+      "always": false
+     },
+     {
+      "key": "obsspin-324b",
+      "sec": 46,
+      "share": 18,
+      "always": false
+     },
+     {
+      "key": "binarylaw-334d",
+      "sec": 38,
+      "share": 10,
+      "always": false
+     },
+     {
+      "key": "binarytilt-335d",
+      "sec": 11,
+      "share": 11,
+      "always": false
+     },
+     {
+      "key": "rotvert-339a",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "twobody-357e",
+      "sec": 65,
+      "share": 20,
+      "always": false
+     },
+     {
+      "key": "gyro-368a",
+      "sec": 555,
+      "share": 37,
+      "always": false
+     },
+     {
+      "key": "timing294",
+      "sec": 231,
+      "share": "all",
+      "always": false
+     }
+    ],
+    "qa": {
+     "attributed": true,
+     "n": 1,
+     "ms": 11,
+     "tests": [
+      {
+       "id": "preset.psrJ1946DFM",
+       "ms": 11,
        "pass": true,
        "via": "targetIds"
       }
@@ -51777,11 +51790,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 35,
+     "ms": 32,
      "tests": [
       {
        "id": "preset.psrDoubleABPN",
-       "ms": 35,
+       "ms": 32,
        "pass": true,
        "via": "targetIds"
       }
@@ -52123,11 +52136,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 35,
+     "ms": 34,
      "tests": [
       {
        "id": "preset.psrJ1757PN",
-       "ms": 35,
+       "ms": 34,
        "pass": true,
        "via": "targetIds"
       }
@@ -52815,11 +52828,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 43,
+     "ms": 40,
      "tests": [
       {
        "id": "preset.psrDoubleABCF",
-       "ms": 43,
+       "ms": 40,
        "pass": true,
        "via": "targetIds"
       }
@@ -53161,11 +53174,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 41,
+     "ms": 40,
      "tests": [
       {
        "id": "preset.psrJ1757CF",
-       "ms": 41,
+       "ms": 40,
        "pass": true,
        "via": "targetIds"
       }
@@ -53507,11 +53520,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 40,
+     "ms": 31,
      "tests": [
       {
        "id": "preset.psrJ1946CF",
-       "ms": 40,
+       "ms": 31,
        "pass": true,
        "via": "targetIds"
       }
@@ -53558,23 +53571,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 12.418,
+     "wallSec": 41.477000000000004,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 12.418,
+       "wallSec": 12.358,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 31.953,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 29.119,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 31.953,
-     "reusedH2Sec": 31.953,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -53918,11 +53931,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 15,
+     "ms": 11,
      "tests": [
       {
        "id": "preset.psrB1534",
-       "ms": 15,
+       "ms": 11,
        "pass": true,
        "via": "targetIds"
       }
@@ -54312,11 +54325,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 33,
+     "ms": 30,
      "tests": [
       {
        "id": "preset.psrB1534DFM",
-       "ms": 33,
+       "ms": 30,
        "pass": true,
        "via": "targetIds"
       }
@@ -54658,11 +54671,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 37,
+     "ms": 31,
      "tests": [
       {
        "id": "preset.psrB1534CF",
-       "ms": 37,
+       "ms": 31,
        "pass": true,
        "via": "targetIds"
       }
@@ -55009,11 +55022,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 14,
+     "ms": 12,
      "tests": [
       {
        "id": "preset.compactForceToy",
-       "ms": 14,
+       "ms": 12,
        "pass": true,
        "via": "targetIds"
       }
@@ -55384,23 +55397,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 2707,
+     "ms": 2074,
      "tests": [
       {
        "id": "preset.inertialDragPair",
-       "ms": 2296,
+       "ms": 1735,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.inertialDragGate",
-       "ms": 389,
+       "ms": 327,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.inertialDragPair",
-       "ms": 22,
+       "ms": 12,
        "pass": true,
        "via": "targetIds"
       }
@@ -55741,17 +55754,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 254,
+     "ms": 411,
      "tests": [
       {
        "id": "behavior.chain296",
-       "ms": 216,
+       "ms": 381,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.chainContract296",
-       "ms": 38,
+       "ms": 30,
        "pass": true,
        "via": "targetIds"
       }
@@ -56164,35 +56177,35 @@
     "qa": {
      "attributed": true,
      "n": 8,
-     "ms": 12132,
+     "ms": 7517,
      "tests": [
       {
        "id": "behavior.meshField298",
-       "ms": 3441,
+       "ms": 2192,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.wbgDirect302",
-       "ms": 2334,
+       "ms": 1393,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.sphereAxial307",
-       "ms": 1795,
+       "ms": 976,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.shell304",
-       "ms": 1377,
+       "ms": 938,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.inertialR2_303",
-       "ms": 1270,
+       "ms": 803,
        "pass": true,
        "via": "targetIds"
       }
@@ -56563,35 +56576,35 @@
     "qa": {
      "attributed": true,
      "n": 7,
-     "ms": 13734,
+     "ms": 8750,
      "tests": [
       {
        "id": "lint.stateContract302",
-       "ms": 8115,
+       "ms": 5448,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.wbgDirect302",
-       "ms": 2334,
+       "ms": 1393,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.sphereAxial307",
-       "ms": 1795,
+       "ms": 976,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.bevel308",
-       "ms": 1070,
+       "ms": 656,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "behavior.axisHold308",
-       "ms": 274,
+       "ms": 184,
        "pass": true,
        "via": "targetIds"
       }
@@ -56951,23 +56964,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 24626,
+     "ms": 15884,
      "tests": [
       {
        "id": "behavior.geo4Stable299",
-       "ms": 24579,
+       "ms": 15849,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.approxMany301",
-       "ms": 36,
+       "ms": 28,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.chainSpread299",
-       "ms": 11,
+       "ms": 7,
        "pass": true,
        "via": "targetIds"
       }
@@ -57302,11 +57315,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 1,
+     "ms": 0,
      "tests": [
       {
        "id": "preset.chainBurstShell301",
-       "ms": 1,
+       "ms": 0,
        "pass": true,
        "via": "targetIds"
       }
@@ -57653,23 +57666,23 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 7932,
+     "ms": 5532,
      "tests": [
       {
        "id": "ui.selEdit299",
-       "ms": 4001,
+       "ms": 2813,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "ui.paramTab299",
-       "ms": 2703,
+       "ms": 1794,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "ui.axisGizmo307",
-       "ms": 1228,
+       "ms": 925,
        "pass": true,
        "via": "targetIds"
       }
@@ -58022,11 +58035,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 4001,
+     "ms": 2813,
      "tests": [
       {
        "id": "ui.selEdit299",
-       "ms": 4001,
+       "ms": 2813,
        "pass": true,
        "via": "targetIds"
       }
@@ -58042,8 +58055,8 @@
    "sampleClass": "principle",
    "status": {
     "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
-    "objective": "partial",
-    "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・共回転の受け手が倒れる —— 読みは 2 つ・未決",
+    "objective": "met",
+    "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは観測未照合",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -58052,12 +58065,12 @@
     ],
     "en": {
      "purpose": "Two bodies: both gyro-torque routes in the motion",
-     "state": "precession +25.31 deg/orbit; tilt 167.56 deg after 8 orbits; co-rotating receiver tilts over (two readings open)",
+     "state": "precession +25.31 deg/orbit; tilt 167.56 deg at 8 orbits; prograde receiver tilts over; planets' precession untested",
      "mismatch": null,
      "outlook": null,
-     "brief": "Two bodies: both gyro-torque routes in the motion. Partial: precession +25.31 deg/orbit; tilt 167.56 deg after 8 orbits; co-rotating receiver tilts over (two readings open). Out of calibration scope."
+     "brief": "Two bodies: both gyro-torque routes in the motion. Met: precession +25.31 deg/orbit; tilt 167.56 deg at 8 orbits; prograde receiver tilts over; planets' precession untested. Out of calibration scope."
     },
-    "brief": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。部分・歳差 +25.31°/周・8 周の後の傾き 167.56°・共回転の受け手が倒れる —— 読みは 2 つ・未決。較正対象外。"
+    "brief": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。達・歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは観測未照合。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -58355,17 +58368,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 3462,
+     "ms": 2753,
      "tests": [
       {
        "id": "behavior.gyro368a",
-       "ms": 3436,
+       "ms": 2730,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.gyro368a",
-       "ms": 26,
+       "ms": 23,
        "pass": true,
        "via": "targetIds"
       }
@@ -58700,11 +58713,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 77388,
+     "ms": 50443,
      "tests": [
       {
        "id": "behavior.twobody357e",
-       "ms": 77326,
+       "ms": 50381,
        "pass": true,
        "via": "targetIds"
       },
@@ -59063,17 +59076,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 285,
+     "ms": 195,
      "tests": [
       {
        "id": "behavior.binBooks322b",
-       "ms": 255,
+       "ms": 167,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.binBooks322b",
-       "ms": 30,
+       "ms": 28,
        "pass": true,
        "via": "targetIds"
       }
@@ -59426,17 +59439,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 285,
+     "ms": 195,
      "tests": [
       {
        "id": "behavior.binBooks322b",
-       "ms": 255,
+       "ms": 167,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.binBooks322b",
-       "ms": 30,
+       "ms": 28,
        "pass": true,
        "via": "targetIds"
       }
@@ -59783,11 +59796,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 21,
+     "ms": 22,
      "tests": [
       {
        "id": "preset.boxBinaryToy",
-       "ms": 21,
+       "ms": 22,
        "pass": true,
        "via": "targetIds"
       }
@@ -60122,11 +60135,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 24,
+     "ms": 36,
      "tests": [
       {
        "id": "preset.spaceMeshBinaryToy",
-       "ms": 24,
+       "ms": 36,
        "pass": true,
        "via": "targetIds"
       }
@@ -60172,23 +60185,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 0.457,
+     "wallSec": 1.2040000000000002,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 0.457,
+       "wallSec": 0.403,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 1.171,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 0.801,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 1.171,
-     "reusedH2Sec": 1.171,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -60508,17 +60521,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 8555,
+     "ms": 6639,
      "tests": [
       {
        "id": "behavior.gw150914",
-       "ms": 8543,
+       "ms": 6621,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.gw150914",
-       "ms": 12,
+       "ms": 18,
        "pass": true,
        "via": "targetIds"
       }
@@ -60878,11 +60891,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 8572,
+     "ms": 6650,
      "tests": [
       {
        "id": "behavior.gw150914",
-       "ms": 8543,
+       "ms": 6621,
        "pass": true,
        "via": "claims"
       },
@@ -60934,23 +60947,23 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 0.066,
+     "wallSec": 0.174,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 0.066,
+       "wallSec": 0.109,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 0.099,
-       "reused": true,
-       "reusedBy": "reuse-dt2"
+       "wallSec": 0.065,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 0.099,
-     "reusedH2Sec": 0.099,
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
      "reusedH4Sec": 0
     },
     "regenSteps": [
@@ -61246,11 +61259,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 18,
+     "ms": 11,
      "tests": [
       {
        "id": "preset.gw150914Merge4s",
-       "ms": 18,
+       "ms": 11,
        "pass": true,
        "via": "targetIds"
       }
@@ -61573,11 +61586,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 18,
+     "ms": 11,
      "tests": [
       {
        "id": "preset.gw150914SpinDipole",
-       "ms": 18,
+       "ms": 11,
        "pass": true,
        "via": "targetIds"
       }
@@ -61906,11 +61919,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 819,
+     "ms": 758,
      "tests": [
       {
        "id": "preset.tuc47",
-       "ms": 819,
+       "ms": 758,
        "pass": true,
        "via": "targetIds"
       },
@@ -62245,11 +62258,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 25341,
+     "ms": 17669,
      "tests": [
       {
        "id": "preset.tuc47DFM",
-       "ms": 25341,
+       "ms": 17669,
        "pass": true,
        "via": "targetIds"
       }
@@ -62590,11 +62603,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 1548,
+     "ms": 1214,
      "tests": [
       {
        "id": "preset.ngc3198",
-       "ms": 1548,
+       "ms": 1214,
        "pass": true,
        "via": "targetIds"
       },
@@ -62959,11 +62972,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 30467,
+     "ms": 20839,
      "tests": [
       {
        "id": "preset.ngc3198DFM",
-       "ms": 30467,
+       "ms": 20839,
        "pass": true,
        "via": "targetIds"
       }
@@ -63286,11 +63299,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 21,
+     "ms": 14,
      "tests": [
       {
        "id": "preset.supernovaProg",
-       "ms": 21,
+       "ms": 14,
        "pass": true,
        "via": "targetIds"
       }
@@ -63613,11 +63626,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 24,
+     "ms": 22,
      "tests": [
       {
        "id": "preset.supernovaProgDFM",
-       "ms": 24,
+       "ms": 22,
        "pass": true,
        "via": "targetIds"
       }
@@ -63940,11 +63953,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 1015,
+     "ms": 766,
      "tests": [
       {
        "id": "preset.crabRemnant",
-       "ms": 1015,
+       "ms": 766,
        "pass": true,
        "via": "targetIds"
       }
@@ -64543,17 +64556,17 @@
     "qa": {
      "attributed": true,
      "n": 6,
-     "ms": 38863,
+     "ms": 26917,
      "tests": [
       {
        "id": "shot.regress-saturn",
-       "ms": 20879,
+       "ms": 13947,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.saturn",
-       "ms": 17983,
+       "ms": 12969,
        "pass": true,
        "via": "targetIds"
       },
@@ -64894,23 +64907,23 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 44236,
+     "ms": 28162,
      "tests": [
       {
        "id": "shot.regress-saturnLayered",
-       "ms": 23069,
+       "ms": 14677,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.saturnLayered",
-       "ms": 21153,
+       "ms": 13469,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "core.twolayer",
-       "ms": 14,
+       "ms": 16,
        "pass": true,
        "via": "claims"
       },
@@ -64960,30 +64973,30 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 5.168,
+     "wallSec": 25.041,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 5.168,
+       "wallSec": 5.39,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 13.309,
+       "wallSec": 11.832,
        "reused": true,
        "reusedBy": "reuse-dt2"
       },
       {
        "tag": "dt/4",
-       "wallSec": 25.42,
-       "reused": true,
-       "reusedBy": "reuse"
+       "wallSec": 19.651,
+       "reused": false,
+       "reusedBy": null
       }
      ],
-     "reusedSec": 38.729,
-     "reusedH2Sec": 13.309,
-     "reusedH4Sec": 25.42
+     "reusedSec": 11.832,
+     "reusedH2Sec": 11.832,
+     "reusedH4Sec": 0
     },
     "regenSteps": [
      {
@@ -65296,17 +65309,17 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 15637,
+     "ms": 11895,
      "tests": [
       {
        "id": "zonal.d68-realunit",
-       "ms": 15587,
+       "ms": 11837,
        "pass": true,
        "via": "claims"
       },
       {
        "id": "preset.saturnZonalD68",
-       "ms": 24,
+       "ms": 32,
        "pass": true,
        "via": "targetIds"
       },
@@ -65641,11 +65654,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 12,
+     "ms": 16,
      "tests": [
       {
        "id": "preset.saturnD68Consistent",
-       "ms": 12,
+       "ms": 16,
        "pass": true,
        "via": "targetIds"
       }
@@ -65968,11 +65981,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 29,
+     "ms": 11,
      "tests": [
       {
        "id": "preset.saturnD68ObsOrbit",
-       "ms": 29,
+       "ms": 11,
        "pass": true,
        "via": "targetIds"
       }
@@ -66020,11 +66033,11 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 98.858,
+     "wallSec": 103.813,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 98.858,
+       "wallSec": 103.813,
        "reused": false,
        "reusedBy": null
       }
@@ -66590,17 +66603,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 264,
+     "ms": 133,
      "tests": [
       {
        "id": "preset.saturnRingReal",
-       "ms": 228,
+       "ms": 104,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "wave121.ui",
-       "ms": 36,
+       "ms": 29,
        "pass": true,
        "via": "claims"
       }
@@ -66938,11 +66951,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 342,
+     "ms": 245,
      "tests": [
       {
        "id": "preset.saturnRingRealKF1",
-       "ms": 342,
+       "ms": 245,
        "pass": true,
        "via": "targetIds"
       }
@@ -67283,28 +67296,28 @@
     "qa": {
      "attributed": true,
      "n": 4,
-     "ms": 20166,
+     "ms": 15253,
      "tests": [
       {
        "id": "preset.binary",
-       "ms": 20065,
+       "ms": 15176,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "ai.obs-binary",
-       "ms": 100,
-       "pass": true,
-       "via": "targetIds"
-      },
-      {
-       "id": "behavior.binary",
-       "ms": 1,
+       "ms": 77,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.kframe-binary-default",
+       "ms": 0,
+       "pass": true,
+       "via": "targetIds"
+      },
+      {
+       "id": "behavior.binary",
        "ms": 0,
        "pass": true,
        "via": "targetIds"
@@ -67647,17 +67660,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 129,
+     "ms": 117,
      "tests": [
       {
        "id": "shot.regress-fig8",
-       "ms": 110,
+       "ms": 97,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.fig8",
-       "ms": 19,
+       "ms": 20,
        "pass": true,
        "via": "targetIds"
       }
@@ -67980,11 +67993,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 3722,
+     "ms": 3002,
      "tests": [
       {
        "id": "preset.counterring",
-       "ms": 3722,
+       "ms": 3002,
        "pass": true,
        "via": "targetIds"
       },
@@ -68313,17 +68326,17 @@
     "qa": {
      "attributed": true,
      "n": 3,
-     "ms": 13343,
+     "ms": 9580,
      "tests": [
       {
        "id": "shot.regress-spinup",
-       "ms": 6710,
+       "ms": 4808,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.spinup",
-       "ms": 6633,
+       "ms": 4772,
        "pass": true,
        "via": "targetIds"
       },
@@ -68652,11 +68665,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 19,
+     "ms": 13,
      "tests": [
       {
        "id": "preset.pulsarSolo",
-       "ms": 19,
+       "ms": 13,
        "pass": true,
        "via": "targetIds"
       }
@@ -68979,11 +68992,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 18,
+     "ms": 14,
      "tests": [
       {
        "id": "preset.supernovaCore",
-       "ms": 18,
+       "ms": 14,
        "pass": true,
        "via": "targetIds"
       }
@@ -69306,11 +69319,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 12,
+     "ms": 8,
      "tests": [
       {
        "id": "preset.whiteDwarfDFM",
-       "ms": 12,
+       "ms": 8,
        "pass": true,
        "via": "targetIds"
       }
@@ -69633,11 +69646,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 39,
+     "ms": 12,
      "tests": [
       {
        "id": "preset.whiteDwarfBareDFM",
-       "ms": 39,
+       "ms": 12,
        "pass": true,
        "via": "targetIds"
       }
@@ -69960,11 +69973,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 17,
+     "ms": 8,
      "tests": [
       {
        "id": "preset.envelopeShedDFM",
-       "ms": 17,
+       "ms": 8,
        "pass": true,
        "via": "targetIds"
       }
@@ -70287,17 +70300,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 153,
+     "ms": 113,
      "tests": [
       {
        "id": "preset.lfbotTrap",
-       "ms": 79,
+       "ms": 57,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "preset.lfbotTrap",
-       "ms": 74,
+       "ms": 56,
        "pass": true,
        "via": "targetIds"
       }
@@ -70626,11 +70639,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 16,
+     "ms": 9,
      "tests": [
       {
        "id": "preset.layeredCoreDFM",
-       "ms": 16,
+       "ms": 9,
        "pass": true,
        "via": "targetIds"
       }
@@ -70971,11 +70984,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 14,
+     "ms": 7,
      "tests": [
       {
        "id": "preset.spinDipoleBinary",
-       "ms": 14,
+       "ms": 7,
        "pass": true,
        "via": "targetIds"
       }
@@ -71298,11 +71311,11 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 548,
+     "ms": 428,
      "tests": [
       {
        "id": "behavior.gasCohSurface",
-       "ms": 530,
+       "ms": 410,
        "pass": true,
        "via": "targetIds"
       },
@@ -71319,27 +71332,27 @@
   {
    "id": "mmPhaseToy",
    "emoji": "🪞",
-   "name": "2腕の往復位相 — 正対照が先",
+   "name": "2腕の往復位相 — 水平の面・回転台",
    "group": "光の伝播",
    "sampleClass": "principle",
    "status": {
-    "purpose": "2 本の腕を往復した光の位相差を正対照から測る",
+    "purpose": "2 本の水平の腕の位相を、腕に並ぶ波長の数で数える",
     "objective": "met",
-    "state": "正対照の位相差が解析式どおり",
+    "state": "正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
     "evidence": [
-     "behavior.mmPhase"
+     "tests/out/mmphasedef-w369m.json"
     ],
     "en": {
-     "purpose": "Measure the round-trip phase difference of two arms from positive controls up",
-     "state": "the positive-control phases follow the analytic formula",
+     "purpose": "Count two horizontal arms' phase as the wavelengths along each arm",
+     "state": "the positive-control phases follow the analytic formula; equal arms: 0 at 12 azimuths",
      "mismatch": null,
      "outlook": null,
-     "brief": "Measure the round-trip phase difference of two arms from positive controls up. Met: the positive-control phases follow the analytic formula. Out of calibration scope."
+     "brief": "Count two horizontal arms' phase as the wavelengths along each arm. Met: the positive-control phases follow the analytic formula; equal arms: 0 at 12 azimuths. Out of calibration scope."
     },
-    "brief": "2 本の腕を往復した光の位相差を正対照から測る。達・正対照の位相差が解析式どおり。較正対象外。"
+    "brief": "2 本の水平の腕の位相を、腕に並ぶ波長の数で数える。達・正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -71622,6 +71635,12 @@
       "always": false
      },
      {
+      "key": "mmphasedef-369m",
+      "sec": 2,
+      "share": 1,
+      "always": false
+     },
+     {
       "key": "timing294",
       "sec": 231,
       "share": "all",
@@ -71631,11 +71650,11 @@
     "qa": {
      "attributed": true,
      "n": 1,
-     "ms": 21,
+     "ms": 10,
      "tests": [
       {
        "id": "preset.mmPhaseToy",
-       "ms": 21,
+       "ms": 10,
        "pass": true,
        "via": "targetIds"
       }
@@ -71958,17 +71977,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 108,
+     "ms": 82,
      "tests": [
       {
        "id": "claim.starseed-powerball",
-       "ms": 93,
+       "ms": 68,
        "pass": true,
        "via": "claims+targetIds"
       },
       {
        "id": "preset.starSeed",
-       "ms": 15,
+       "ms": 14,
        "pass": true,
        "via": "targetIds"
       }
@@ -72297,17 +72316,17 @@
     "qa": {
      "attributed": true,
      "n": 2,
-     "ms": 9645,
+     "ms": 9599,
      "tests": [
       {
        "id": "behavior.rotvert339a",
-       "ms": 9580,
+       "ms": 9540,
        "pass": true,
        "via": "targetIds"
       },
       {
        "id": "docs.rotvert339a",
-       "ms": 65,
+       "ms": 59,
        "pass": true,
        "via": "targetIds"
       }
@@ -72319,20 +72338,20 @@
  "timingNote": {
   "since": "第282便(原仮定者の指示 2026-09-26)",
   "what": "各本の較正走行の壁時計(calaudit の段別)・関与する再生成の段(実測秒/宣言本数・共有)・保存 QA の所要(claims の testId+原稿の qaTargets —— 第283便e・重なりあり)。判定ではない",
-  "regenSteps": 398,
-  "regenSecSum": 86156,
+  "regenSteps": 400,
+  "regenSecSum": 86189,
   "alwaysSec": 1035,
   "undeclaredSteps": 181,
   "undeclaredSec": 10051,
-  "qaTotal": 2004,
-  "qaDurationMs": 11499268,
+  "qaTotal": 2013,
+  "qaDurationMs": 8435974,
   "qaProvenance": {
    "since": "第320便d(R265)",
    "file": "tests/out/qa-results-full-beta.json",
-   "commit": "971c6ec5419bd3b5db0fa66f397c92a0c7d82a0a",
-   "date": "2026-12-10T09:21:54.772Z",
-   "betaBuild": "v1.50-b368",
-   "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+   "commit": "54526a07f8244d44220348dc70e06b7e8220029c",
+   "date": "2026-12-13T04:56:16.045Z",
+   "betaBuild": "v1.50-b369",
+   "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
    "sameBuild": true,
    "sameHtml": true,
    "rule": "鎖の常時群の段 samplestatus はゲートの QA の前に走る —— 保存 QA の時間は前の便のゲートの保存物(1 便遅れる)。版名が同じでも html の sha が違えば同じ便の中の前の html の QA"
@@ -72521,12 +72540,12 @@
   "reuse": {
    "since": "第284便c",
    "h2": {
-    "n": 17,
-    "sec": 408.99099999999993
+    "n": 3,
+    "sec": 35.929
    },
    "h4": {
-    "n": 3,
-    "sec": 92.32100000000001
+    "n": 0,
+    "sec": 0
    },
    "rule": "h2 = skippedBy \"reuse-dt2\"(同一便の dt/2 の転記)・h4 = skippedBy \"reuse\"(同一契約の dt/4 の転記)。秒は元の走行の壁時計(この走行では掛かっていない)"
   },
@@ -74603,6 +74622,14 @@
      "presets": null
     },
     {
+     "key": "boxrot-369q",
+     "sec": 30,
+     "kind": "領域の宣言",
+     "presets": [
+      "boxrot"
+     ]
+    },
+    {
      "key": "d0audit",
      "sec": 28,
      "kind": "領域の宣言",
@@ -75727,6 +75754,19 @@
      "presets": null
     },
     {
+     "key": "paper1decl-369p",
+     "sec": 3,
+     "kind": "領域の宣言",
+     "presets": [
+      "blens",
+      "gclock",
+      "grcal",
+      "grcalGps",
+      "grcalLight",
+      "grcalShapiro"
+     ]
+    },
+    {
      "key": "qsplit",
      "sec": 2,
      "kind": "領域の宣言",
@@ -75979,18 +76019,6 @@
      "presets": null
     },
     {
-     "key": "paper1prep-352t",
-     "sec": 2,
-     "kind": "領域の宣言",
-     "presets": [
-      "gclock",
-      "grcal",
-      "grcalGps",
-      "grcalLight",
-      "grcalShapiro"
-     ]
-    },
-    {
      "key": "cancelmap-352v",
      "sec": 2,
      "kind": "html を読まない",
@@ -76085,6 +76113,14 @@
      "sec": 2,
      "kind": "html を読まない",
      "presets": null
+    },
+    {
+     "key": "mmphasedef-369m",
+     "sec": 2,
+     "kind": "領域の宣言",
+     "presets": [
+      "mmPhaseToy"
+     ]
     },
     {
      "key": "recordid",

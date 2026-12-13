@@ -139,7 +139,7 @@
  "w330bLibVersion": "w330b-dragweight-lib-1",
  "generator": "tests/exp-w331a-coordtwist.mjs",
  "target": "beta/index.html",
- "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
+ "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
  "reuseFrom": null,
  "ruling": "原仮定者の決断(2026-11-09 —— AN586)「並進引きずりと回転引きずりは一緒に処理しても構わない座標変換であり、m/r² の重み付けをする。先に検証を行う」・原仮定者の決断(2026-11-09 —— AN587)「慣性由来の引きずりは重力由来の潮汐力と別ルート」・原仮定者の決断(2026-11-09 —— AN588・AN589)「金星は太陽と地球の両方にロック・水星は太陽だけにロックしていない・シミュレーションの時間スケールでは無視かノブ」・原仮定者の決断(2026-11-09 —— AN590)「地球と火星は合成後の引きずりの影響が近い —— 比較の対象」・原仮定者の回答(2026-11-09 —— AN591)・原仮定者の整理(2026-11-09)・統括の検証項目 R310",
  "decl": {
@@ -12259,28 +12259,28 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.02
-  },
-  "inputs": {
    "wallSec": 0.024
   },
+  "inputs": {
+   "wallSec": 0.028
+  },
   "engine": {
-   "wallSec": 0.265
+   "wallSec": 0.227
   },
   "apsis": {
-   "wallSec": 0.366
+   "wallSec": 0.301
   },
   "rotTide": {
-   "wallSec": 0.38
+   "wallSec": 0.313
   },
   "heat": {
-   "wallSec": 0.38
+   "wallSec": 0.314
   },
   "lock": {
-   "wallSec": 0.381
+   "wallSec": 0.314
   },
   "earthMars": {
-   "wallSec": 0.393
+   "wallSec": 0.326
   }
  },
  "gates": {
@@ -12297,31 +12297,31 @@
   "earthMarsRows": true
  },
  "ok": true,
- "elapsedS": 1.995,
+ "elapsedS": 2.425,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第331便a",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-10T01:36:39.257Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T16:03:14.349Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/spinclass-w330a.json",
-    "bytes": 390173,
-    "sha256": "92577666af508dfff10ef76e3f77bae2c281963457349aa07fc9adc7cb4a97ad",
-    "mtime": "2026-12-10T01:13:15.060Z"
+    "bytes": 390174,
+    "sha256": "18663d3531281c3576ed882d904876b6e53127ebc13692d9ba375849a1a4a82c",
+    "mtime": "2026-12-12T13:57:33.876Z"
    },
    {
     "file": "tests/out/inposk1-w315c.json",
-    "bytes": 81466,
-    "sha256": "50cc1a619b3ff953c30ddd07934bf3f48b34caea2ff6af4cbf5879594bfd78dc",
-    "mtime": "2026-12-09T23:27:54.108Z"
+    "bytes": 81465,
+    "sha256": "cfcea3eb4446bc07e0e56bb2798f333b9854831cc915e74dedfa060822d2930c",
+    "mtime": "2026-12-12T14:10:39.404Z"
    }
   ],
   "code": [
@@ -12422,16 +12422,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1357,
-   "segments": 1188,
-   "closureShare": 0.2844
+   "names": 1358,
+   "segments": 1189,
+   "closureShare": 0.2848
   },
-  "scopeSha256": "4db0d52bae230fd961aab4cce1a60c3a1124285bf62d414931debcf1aed82639",
+  "scopeSha256": "a14340b5142fb7b3d7d36cbc80a980980de600949b102f55c9b91b5806d28940",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/spinclass-w330a.json",
-    "stableSha256": "c99c11cab1077418bd067cf25454975977a2f41408c721551356e53761985edf",
+    "stableSha256": "343d3de09fddfa69d8996f332a21e98bb818eedf2788e56eb29da01e59122a3a",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -12443,7 +12443,7 @@
    },
    {
     "file": "tests/out/inposk1-w315c.json",
-    "stableSha256": "8be747cc0f10931ec639ac6da0e6759b8c714b480f53903fa6809455ec07d458",
+    "stableSha256": "e748a674b82cebb412c6f5ed67c5c588f66e25e21ed83d9c69413244d59f8d0a",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/B/systems/*/wallSec",

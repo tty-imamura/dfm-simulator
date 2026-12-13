@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第295便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T19:07:32.266Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T10:19:10.980Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    },
    {
     "file": "tests/out/swing-w293d.json",
-    "bytes": 538362,
-    "sha256": "21765a6d6d20507bbcf70ecaaa1d63b30356cf3a6e7be7e193e374df85f195e9",
-    "mtime": "2026-12-09T19:06:10.463Z"
+    "bytes": 538383,
+    "sha256": "caf5052a587c0fcd4efaf2fcaa010a8a5e0a61cea86fd217688da23a248cbd84",
+    "mtime": "2026-12-12T10:18:10.147Z"
    }
   ],
   "code": [
@@ -118,16 +118,16 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1372,
-   "segments": 1203,
-   "closureShare": 0.2872
+   "names": 1373,
+   "segments": 1204,
+   "closureShare": 0.2876
   },
-  "scopeSha256": "3fee837b8b3deeaf4c97b89971dba297bd82572230bfed54ff3423398fa59305",
+  "scopeSha256": "2bb9b3f03520a08ce1ec48d5f65e7781adc05bf682a64f66ae365c75513fcac0",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/swing-w293d.json",
-    "stableSha256": "2d9877fae0f8f3389d5aa8347376415e24d51d49f2cec711b2665098b0c10a7f",
+    "stableSha256": "cbbd380fd676e0f504dc6ab294c250177c572c53b258043efbb5c7f61896a37d",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -1967,49 +1967,49 @@
  "ok": true,
  "timing": {
   "em-G0-0.008": {
-   "wallSec": 16.743
+   "wallSec": 10.076
   },
   "em-A1-0.008": {
-   "wallSec": 18.245
+   "wallSec": 11.692
   },
   "em-A2-0.008": {
-   "wallSec": 18.79
+   "wallSec": 12.236
   },
   "em-A1-0.016": {
-   "wallSec": 8.353
+   "wallSec": 5.713
   },
   "em-G0-0.016": {
-   "wallSec": 7.034
+   "wallSec": 5.038
   },
   "em-A2-0.016": {
-   "wallSec": 7.751
+   "wallSec": 6.008
   },
   "mer-gain0-h2": {
-   "wallSec": 2.62
+   "wallSec": 2.493
   },
   "mer-gain-h2": {
-   "wallSec": 2.396
+   "wallSec": 1.998
   },
   "mer-gain0-h": {
-   "wallSec": 2.515
+   "wallSec": 2.425
   },
   "mer-gain-h": {
-   "wallSec": 3.067
+   "wallSec": 2.75
   },
   "plu-gain-h2": {
-   "wallSec": 23.987
+   "wallSec": 18.145
   },
   "plu-gain0-h2": {
-   "wallSec": 25.092
+   "wallSec": 19.374
   },
   "plu-gain0-h": {
-   "wallSec": 25.913
+   "wallSec": 17.549
   },
   "plu-gain-h": {
-   "wallSec": 23.539
+   "wallSec": 18.16
   }
  },
  "inputMapping": "🟤・🟣 は親の vx/vy を力学速度 v にそのまま与えた(ẋ=v+u)—— 観測の座標速度と同一の比較ではない(🌤️ も 🔆 の状態を v に与えた)。gain 0 の行だけが親と同じ座標速度で始まる",
  "notTarget": "合否・年数の約束は書かない(値の記録)。gain はフィットしない —— 8.85 年・43″/世紀・公転周期のどれにも合わせない",
- "elapsedS": 77.968
+ "elapsedS": 57.773
 }

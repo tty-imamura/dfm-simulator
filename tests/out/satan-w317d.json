@@ -3235,16 +3235,16 @@
  "ok": true,
  "timing": {
   "R": {
-   "wallSec": 0.008
+   "wallSec": 0.007
   },
   "Y": {
    "wallSec": 0.003
   },
   "M": {
-   "wallSec": 0.001
+   "wallSec": 0
   },
   "B": {
-   "wallSec": 0
+   "wallSec": 0.001
   },
   "V": {
    "wallSec": 0.001
@@ -3289,25 +3289,25 @@
   "mSumInBand": "6/6",
   "mRef315InBand": "2/6"
  },
- "elapsedS": 0.038,
+ "elapsedS": 0.036,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第317便d",
   "target": "tests/lib-w317d-satan.mjs",
   "targetSha256": "48b55f2cdb4e05b2bf1f3856bd2b93da840f8d5d7f2dedb6e24a111375c9baeb",
-  "generatedAt": "2026-12-09T23:08:21.743Z",
+  "generatedAt": "2026-12-12T13:57:38.705Z",
   "inputs": [
    {
     "file": "tests/out/sath-w316d.json",
-    "bytes": 2245321,
-    "sha256": "be6f4b603e87708160af0f94bcc9e61dff0f9d204bf88235f6cc10288fe40ca9",
-    "mtime": "2026-12-09T19:43:55.923Z"
+    "bytes": 2245327,
+    "sha256": "431b612a928a4d65796bf4d7311f47d5d26c4730f518256d6e8bbfec7b05ce4e",
+    "mtime": "2026-12-12T10:49:28.543Z"
    },
    {
     "file": "tests/out/satk1-w315d.json",
-    "bytes": 495449,
-    "sha256": "8b49bc84b37df0da3a18b93ff0ae92577b228a2b6d317995bc60e78242055452",
-    "mtime": "2026-12-09T19:28:20.279Z"
+    "bytes": 495483,
+    "sha256": "2add3262d10bb75d8aea5cee725ebf9d80cfc5a802c4c86d25ad41da4fe332a1",
+    "mtime": "2026-12-12T10:36:32.247Z"
    },
    {
     "file": "tests/data-w306a-decl305.json",
@@ -3396,7 +3396,7 @@
   "inputsStable": [
    {
     "file": "tests/out/sath-w316d.json",
-    "stableSha256": "70227cb635ebf6d28d06cfc2b5cb2c4419819fd946edc5d3fa364f3120b72e7b",
+    "stableSha256": "405647c8f7302e594915b4f85855ce3c1d31dab6288798749650e7122f2ca41f",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/E/rows/*/wallSec",
@@ -3411,7 +3411,7 @@
    },
    {
     "file": "tests/out/satk1-w315d.json",
-    "stableSha256": "28f08c0221b26d5427f70383197b81f089258fb425fe6c4eea1cfccc8c0be602",
+    "stableSha256": "013abfb82d169e660e2bc9a23f336123c348b6a661b05cc39df89c8f7fedf3d0",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/E/rows/*/wallSec",

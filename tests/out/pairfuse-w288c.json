@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第288便c",
   "target": "beta/index.html",
-  "targetSha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-  "generatedAt": "2026-12-09T23:32:16.151Z",
+  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "generatedAt": "2026-12-12T14:14:45.953Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7815290,
-    "sha256": "f9dd10e13373bbd4cb48076dfd534288dbf165ad41f9cc4b00b69c510673b2cd",
-    "mtime": "2026-12-09T18:19:12.779Z"
+    "bytes": 7821012,
+    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+    "mtime": "2026-12-12T09:43:12.323Z"
    }
   ],
   "code": [
@@ -128,11 +128,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1337,
-   "segments": 1168,
-   "closureShare": 0.2803
+   "names": 1338,
+   "segments": 1169,
+   "closureShare": 0.2807
   },
-  "scopeSha256": "5df87127b86fa31dfeae1acd9c19a10f8ab3e1c350fcb87c278d67793730b376",
+  "scopeSha256": "56092e655928371c517630a79d3ad490aa8680d1f1af8376f680007132125a16",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -153,10 +153,10 @@
     "stop": null,
     "nCap": null,
     "off": {
-     "wallSec": 5.079691413
+     "wallSec": 3.528237459
     },
     "on": {
-     "wallSec": 2.395763589
+     "wallSec": 1.5733558
     }
    },
    {
@@ -172,10 +172,10 @@
     "stop": null,
     "nCap": null,
     "off": {
-     "wallSec": 11.849699134
+     "wallSec": 11.52338872
     },
     "on": {
-     "wallSec": 5.179297147
+     "wallSec": 4.632105197
     }
    },
    {
@@ -191,10 +191,10 @@
     "stop": null,
     "nCap": 1,
     "off": {
-     "wallSec": 0.717060753
+     "wallSec": 0.894631854
     },
     "on": {
-     "wallSec": 0.295598018
+     "wallSec": 0.234864947
     }
    },
    {
@@ -210,10 +210,10 @@
     "stop": null,
     "nCap": null,
     "off": {
-     "wallSec": 3.647368507
+     "wallSec": 2.980244281
     },
     "on": {
-     "wallSec": 3.589385859
+     "wallSec": 2.921026532
     }
    }
   ],
@@ -240,10 +240,10 @@
     "resultSha": "4b822c211dff5b55500988f7960ec5d53af46c909f5c2e71f79f940527ea017c",
     "sameResult": true,
     "off": {
-     "wallSec": 9.08
+     "wallSec": 7.763
     },
     "on": {
-     "wallSec": 3.639
+     "wallSec": 3.922
     }
    },
    {
@@ -253,10 +253,10 @@
     "resultSha": "be446ff4e41dd77841891da1ea7aa8f479c3cc4b468a0c57c4d8999adb31c461",
     "sameResult": true,
     "off": {
-     "wallSec": 8.183
+     "wallSec": 7.795
     },
     "on": {
-     "wallSec": 3.704
+     "wallSec": 4.629
     }
    },
    {
@@ -266,19 +266,19 @@
     "resultSha": "5a44f54fc1e91a3629a4415b3ee4fbce643d1b882c34801dafabbdf8155af033",
     "sameResult": true,
     "off": {
-     "wallSec": 9.681
+     "wallSec": 8.865
     },
     "on": {
-     "wallSec": 4.456
+     "wallSec": 2.785
     }
    }
   ],
   "steps": 26588,
   "off": {
-   "wallSec": 26.943999999999996
+   "wallSec": 24.423000000000002
   },
   "on": {
-   "wallSec": 11.799
+   "wallSec": 11.336
   },
   "ok": true
  },
@@ -346,10 +346,10 @@
    "steps": 26588,
    "sameResult": true,
    "off": {
-    "wallSec": 26.943999999999996
+    "wallSec": 24.423000000000002
    },
    "on": {
-    "wallSec": 11.799
+    "wallSec": 11.336
    }
   },
   "jeans": {
@@ -364,6 +364,6 @@
   },
   "note": "壁時計は同じ機械・同じ時間帯の OFF/ON(機械の負荷で動く —— 鍵 wallSec は安定 hash の除外語彙)。改善率は同じ N・同じ門でだけ"
  },
- "elapsedS": 150.187,
+ "elapsedS": 133.94,
  "ok": true
 }
