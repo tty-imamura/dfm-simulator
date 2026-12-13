@@ -143493,7 +143493,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 }
 // ---- 第370便c: docs.gyrodir370c は別の最上位のブロック。世代切替は上と同じ
 // ----   docs.gyrodir370c: ① PHYSICS〔第370便c〕の位置(〔第369便 — 統括〕の節の後・「## 7.」の前)・原仮定者の文(2026-12-13)2 つが逐語・必須の語・9 行の表の行が正本の印字と同じ
-// ----     ② AI_SPEC §465(ファイルの末)・必須の語 ③ 段の行・.gitignore・post-merge の塊 ④ 書かない語(鉤括弧と山括弧の中は除く)と禁句と private の名の型・変異 4
+// ----     ② AI_SPEC §465(在る事 —— 統合で §466・§467 が後ろに並ぶ)・必須の語 ③ 段の行・.gitignore・post-merge の塊 ④ 書かない語(鉤括弧と山括弧の中は除く)と禁句と private の名の型・変異 4
 {
   await (async () => {   // 第310便c(heap)
   const wHarn = path.join(ROOT, 'tests', 'exp-w370c-gyrodir.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'gyrodir-w370c.json');
@@ -143533,7 +143533,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         }
         const a0 = ASx.indexOf('\n## 465. 第370便c'), a1 = ASx.indexOf('\n## ', a0 + 5);
         const s465 = a0 >= 0 ? ASx.slice(a0 + 1, a1 > a0 ? a1 : undefined) : '';
-        if (!(s465 && a1 < 0)) b.push('② AI_SPEC §465 が無いか、ファイルの末でない');
+        if (!s465) b.push('② AI_SPEC §465 が無い');
         for (const w of ['R577', '`tests/exp-w370c-gyrodir.mjs`', '`gyrodir-370c`', '開いている問い', 'どの読みも選ばない', '61.69°', '`behavior.gyrodir370c`', '`docs.gyrodir370c`'])
           if (s465 && s465.indexOf(w) < 0) b.push('② AI_SPEC §465 に「' + w + '」が無い');
         for (const [nm, tx] of [['PHYSICS〔第370便c〕', sec], ['AI_SPEC §465', s465]]) {
