@@ -19405,7 +19405,9 @@ if (!FAST) {
       m.full.L > 0 && m.full.drift > 0.03 &&            // 公転と同じ向きに前進(較正0.066)
       Math.abs(m.zero.drift) < 0.03 &&                  // λ=0 は数値基線のみ(較正−0.011)
       Math.abs(ratio - 3) < 0.6,                        // 基線差し引きで全量/時間率のみ≈3(較正2.96)
-      `Δϖ/周: λ1=${f(m.full.drift)}° λ0=${f(m.zero.drift)}° α0.5=${f(m.half.drift)}° 比(基線差引)=${ratio.toFixed(2)}(理論3±0.6)`);
+      `Δϖ/周: λ1=${f(m.full.drift)}° λ0=${f(m.zero.drift)}° α0.5=${f(m.half.drift)}° 比(基線差引)=${ratio.toFixed(2)}(理論3±0.6)`
+      // 第370便e: 案内の字だけを足した(式・幅・合否は変えない)—— 説明の比べる値 42.98″/世紀の入力の組
+      + ' / 説明の比べる値 42.98″/世紀(V18〜V20 の字)の入力の組(GM・a・e・c・公転の周期)は、公開の木で 1 組に決まっていない(木に在る値と、式に入れた組は docs/PHYSICS.md の本の表の ☿ の行)');
   }
 } else {
   console.log('SKIP behavior.* (QA_FAST=1)');
