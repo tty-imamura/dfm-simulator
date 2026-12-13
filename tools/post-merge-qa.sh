@@ -2264,6 +2264,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.twistdesk370b"
 #   docs.gyrodir370c —— PHYSICS〔第370便c〕・AI_SPEC §465・段の行・.gitignore・この塊・書かない語)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyrodir370c docs.gyrodir370c"
 # ==== 第370便c の塊(ここまで)====
+# ==== 第370便d の塊(ここから)====
+# 第370便d(統括の検証項目 R578 —— ドップラーの式と、局所光速・重力赤方偏移の机: 器と正本と文書だけ・アプリは変えない): 枝 d の新設 2 本
+#   (behavior.dopplershift370d —— 作り直しが正本と同じ・別に書いた式・門の作り直しと変異 / docs.dopplershift370d —— PHYSICS〔第370便d〕・AI_SPEC §466・主の列の入力・この塊)と、新しい段 dopplershift-370d
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.dopplershift370d docs.dopplershift370d"
+# ==== 第370便d の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
