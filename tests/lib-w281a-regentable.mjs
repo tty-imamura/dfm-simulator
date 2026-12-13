@@ -3927,7 +3927,7 @@ export const REGEN_STEPS = [
   S('keplerdesk-370f', 'node tests/exp-w370f-keplerdesk.mjs', ['tests/out/keplerdesk-w370f.json'], 2, { secSource: 'w370f-branch', node: true,
     after: [],
     quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 式と測距を全部数えても 0.1 s の桁で、簡易一致の窓を持たない',
-    volatilePaths: { 'tests/out/keplerdesk-w370f.json': META_RUN.concat(['/elapsedS']) },
+    volatilePaths: { 'tests/out/keplerdesk-w370f.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイルは 0 本(/meta/inputs/*/mtime は当たる所が無い)
     note: '第370便f: 門 10(Δk = −11 ちょうど 15 点・水星の k と内訳・円の極限・長半径の差・測距の 3 例と比べる列・零試験・否定の対照・在位の字の印字の桁)—— 状態の札は変えない' }),
   // ==== 第370便f の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
