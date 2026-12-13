@@ -143305,6 +143305,105 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第370便a の塊(ここまで)====
+// ==== 第370便b の塊(ここから —— behavior.twistdesk370b の 1 ブロック。root は SKIP)====
+// ---- 第370便b(原仮定者の文(2026-12-07)「軸引きずりの捻れ: …」・統括の検証項目 R576): **〈捻れ〉の試しの形の机の器 —— 6 つの形 × 読み 2 × 背景 5 × k₂/Q 2 × 物差し 2**
+// ----   (新設 —— 器 tests/exp-w370b-twistdesk.mjs〔html を読まない —— 公開の lib 11 本を相対の import で呼ぶ純関数〕・正本 tests/out/twistdesk-w370b.json・段 twistdesk-370b。
+// ----   入力のファイルは無い。html・本の宣言・エンジン・受理器・lib の本文は変えない)。世代切替 = beta 対象 ∧ 器がある。
+// ----   behavior.twistdesk370b(正本と照合 —— html を読まない・照合は第338便c の recheckRun):
+// ----     ① 版・来歴(target は器・入力のファイル 0・settleRun の尺度で構造が変わる葉 0・仮の値の印)・宣言と記録の数が器の定数と同じ
+// ----     ② 器の runAll を走らせ直して正本と同じ ③ 作り直した門が全部真(零の場面 4・手順の差 ≤ 1e-9・4 つの比べの欄数が記録と同じ・地球 ÷ 金星 の比が記録の桁で同じ・有限)
+// ----     ④ QA の中で別に書いた数: 地球 ÷ 金星 の比を正本の数の表から・観測の熱流の桁の差を正本の熱と観測の値から・観測の値が公開の内部熱の本の lib の値と同じ
+// ----     ⑤ 器の import は './lib-*.mjs' と 'node:*' だけ・来歴の閉包に html を読む lib(lib-w279b-headless.mjs)が無い・閉包は tests/ の lib だけ
+// ----     ⑥ 段の表の行・.gitignore の例外・post-merge の塊・終了コードの一覧(一行の型)
+// ----   順が立つか(どの形が〈正しい〉か)は、合格の条件にしない(数えの結果を記録するだけ)。
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w370b-twistdesk.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'twistdesk-w370b.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn))) {
+    console.log('SKIP behavior.twistdesk370b(第370便b の〈捻れ〉の試しの形の机の器の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, R338 = null, PV = null, HB = null, U61 = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); R338 = await import('file://' + path.join(ROOT, 'tests', 'lib-w338c-recheck.mjs'));
+    PV = await import('file://' + path.join(ROOT, 'tests', 'lib-w352b-provisional.mjs')); HB = await import('file://' + path.join(ROOT, 'tests', 'lib-w368b-heatbudget.mjs'));
+    U61 = await import('file://' + path.join(ROOT, 'tests', 'lib-w361f-unstablefix.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/twistdesk-w370b.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x);
+        const FORMS = ['min', 'brake', 'product', 'opposite', 'hold', 'offset'];
+        // ① 版・来歴・宣言
+        if (!(J.version === X.HARNESS_VERSION && /^w370b-twistdesk-\d+$/.test(X.HARNESS_VERSION) && J.meta && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.provenanceVersion && J.meta.stage === 'twistdesk'
+          && J.target === 'tests/exp-w370b-twistdesk.mjs' && J.meta.scope === undefined && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 0
+          && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION && J.meta.recheck.unstable === 0))
+          bad.push('① 版・来歴(html を読まない —— target は器・領域の宣言なし・入力のファイルは無い・settleRun の尺度で構造が変わる葉 0)');
+        if (PV.outMarkProblems(J).length) bad.push('① 仮の値の印: ' + PV.outMarkProblems(J).join('・'));
+        if (!(js(J.decl) === js(X.DECL370B) && js(J.record) === js(X.RECORD370B) && js(J.obsHeatW) === js(X.OBS_HEAT370B) && js(J.notClaim) === js(X.NOT_CLAIM)))
+          bad.push('① 正本の宣言・記録の数・観測の値・言わないことが器と違う(器を走らせ直す)');
+        if (!(js(Object.keys(X.DECL370B.forms)) === js(FORMS) && X.DECL370B.q === 1e-5 && js(Object.keys(X.DECL370B.cols)) === js(['Ug', 'U', 'Cg', 'G1', 'C']) && X.DECL370B.bodies.length === 8
+          && X.DECL370B.stepTol === 1e-9 && X.DECL370B.zeroTol === 1e-12 && X.DECL370B.marsGrid.massRatio.length === 8 && X.DECL370B.marsGrid.radiiMars.length === 7
+          && Object.keys(X.RECORD370B.all4).length === 12 && Object.keys(X.RECORD370B.ev).length === 7))
+          bad.push('① 宣言(6 つの形・q 1e-5・背景 5 列・天体 8・幅 1e-9 と 1e-12・火星の格子 8 × 7・記録の数 12 と 7)');
+        cases.push(`① 器 ${X.HARNESS_VERSION}・来歴(入力のファイル 0・不安定 ${J.meta.recheck.unstable}・0 と書いた葉 ${J.meta.recheck.zeroed})・仮の値の印・宣言と記録の数`);
+        // ② 器を走らせ直して正本と同じ
+        const parts = ['all4', 'orders', 'nums', 'ev', 'list', 'marsGrid', 'marsNow', 'ecc', 'zero', 'checks', 'srcMag', 'obsHeat', 'bg'];
+        const RC = R338.recheckRun(() => { const q = X.runAll(); delete q.wallSec; return q; }, J, parts), diffs = RC.diffs, badParts = parts.filter((k) => diffs[k].n > 0);
+        if (badParts.length) bad.push('② 作り直しが正本と違う(' + badParts.map((k) => k + ' ' + diffs[k].n + ' 葉・' + diffs[k].first + '・' + js(diffs[k].hits[0])).join('・') + ')—— 器を走らせ直す');
+        if (RC.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RC.unstable.length + '(' + RC.unstable.slice(0, 3).join('・') + ')');
+        cases.push(`② 器を走らせ直して ${parts.length} 部分が正本と同じ(第338便c の量ごとの尺度の照合 —— 葉 ${RC.nLeaves}・0 と書いた葉 ${RC.nZero})`);
+        // ③ 門
+        const G2 = X.gatesOf(J);
+        if (!(js(G2) === js(J.gates) && js(Object.keys(G2)) === js(['zero', 'steps', 'all4', 'ev', 'finite']) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('③ 門(作り直して同じ・5 つとも真)');
+        for (const [k, v] of Object.entries(X.RECORD370B.all4)) if (!(J.all4[k] && J.all4[k].cells === 20 && J.all4[k].all4 === v)) bad.push('③ 4 つの比べの欄数 ' + k);
+        cases.push(`③ 門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・4 つの比べの欄数(各 20 欄)保つ ${J.all4['hold|R1'].all4}/${J.all4['hold|R2'].all4}・積 ${J.all4['product|R1'].all4}/${J.all4['product|R2'].all4}・小さい方 ${J.all4['min|R1'].all4}/${J.all4['min|R2'].all4}`);
+        // ④ QA の中で別に書いた数
+        let n4 = 0;
+        for (const key of ['Ug|R1|K1|-', 'Ug|R2|K1|-', 'Ug|R1|K2|-']) for (const f of FORMS) for (const m of ['PM', 'PA']) {
+          const v = J.nums[key].Earth[f][m] / J.nums[key].Venus[f][m], w = J.ev[key + '|' + f + '|' + m]; n4++;
+          if (!(v === w || Math.abs(v / w - 1) <= 1e-12)) bad.push('④ 地球 ÷ 金星 を数の表から作り直して違う ' + key + ' ' + f + ' ' + m);
+        }
+        const OBS = { Venus: HB.OBS_HEAT['金星'].mid, Earth: HB.OBS_HEAT['地球'].mid, Jupiter: HB.OBS_HEAT['木星'].mid, Io: HB.OBS_HEAT['イオ'].mid };
+        if (js(OBS) !== js(X.OBS_HEAT370B)) bad.push('④ 観測の熱流の値が、公開の内部熱の本の lib の値と違う(公開の文書に在る値だけを置く)');
+        for (const key of ['Ug|R1|K1|-', 'Cg|R1|K1|-']) for (const id of Object.keys(OBS)) for (const f of FORMS) {
+          const p = J.nums[key][id][f].P, w = J.obsHeat[key][id][f]; n4++;
+          if (!(p > 0 ? Math.abs(Math.log10(OBS[id] / p) - w) <= 1e-12 : w === null)) bad.push('④ 観測の熱流との桁の差 ' + key + ' ' + id + ' ' + f);
+        }
+        for (const id of ['Io', 'Earth', 'Venus', 'Jupiter', 'Mars', 'Mercury', 'Moon', 'Saturn', 'Europa']) for (const f of FORMS) {
+          const r = J.nums['Ug|R1|K1|-'][id][f]; n4++;
+          if (!(r.P >= 0 && Number.isFinite(r.PM) && Number.isFinite(r.PA) && (r.P === 0 || (r.PM > 0 && r.PA > 0)))) bad.push('④ 熱の表の行 ' + id + ' ' + f);
+        }
+        cases.push(`④ 別に書いた数 ${n4}(地球 ÷ 金星 の比・観測の熱流〈文献の値・未照合 —— 公開の文書に在る値〉との桁の差・熱の表の符号)`);
+        // ⑤ import と閉包
+        const src = rd('tests/exp-w370b-twistdesk.mjs');
+        const imps = [...src.matchAll(/^import [^\n]* from '([^']+)';$/gm)].map((m) => m[1]);
+        if (!(imps.length === 16 && imps.every((s) => /^node:(fs|path|url)$/.test(s) || /^\.\/lib-w\d+[a-z]*-[A-Za-z0-9]+\.mjs$/.test(s)) && imps.filter((s) => s.startsWith('./lib-')).length === 13)) bad.push('⑤ 器の import(node の 3 本と ./lib-*.mjs の 13 本 —— 公開の lib 11 本・来歴・尺度の照合)');
+        const code = (J.meta.code || []).map((c) => c.file);
+        if (!(code.length > 0 && code.every((f) => f === 'tests/exp-w370b-twistdesk.mjs' || /^tests\/lib-w[0-9a-z-]+\.mjs$/.test(f)) && !code.includes('tests/lib-w279b-headless.mjs') && !/\bbeta\/|index\.html/.test(js(J.meta.inputs))))
+          bad.push('⑤ 来歴の閉包(器と tests/ の lib だけ・html を読む lib が無い)');
+        if (/loadHtml|readFileSync\([^)]*beta|index\.html/.test(src.replace(/^\/\/.*$/gm, ''))) bad.push('⑤ 器のコードに html を読む字');
+        cases.push(`⑤ 器の import ${imps.length}・来歴の閉包 ${code.length} 本(html を読む lib なし)`);
+      } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 300)); }
+    }
+    // ⑥ 段の表・.gitignore・post-merge・終了コードの一覧
+    const RT = rd('tests/lib-w281a-regentable.mjs'), GI = rd('.gitignore'), PM = rd('tools/post-merge-qa.sh');
+    if (!(RT.indexOf("S('twistdesk-370b', 'node tests/exp-w370b-twistdesk.mjs', ['tests/out/twistdesk-w370b.json']") >= 0 && RT.indexOf('// ==== 第370便b の塊(ここから)====') > RT.indexOf('// ==== 第369便m の塊(ここまで)====') && RT.indexOf('// ==== 第369便m の塊(ここまで)====') >= 0))
+      bad.push('⑥ 段の表の行(第369便m の塊の後)');
+    if (!(GI.indexOf('!tests/out/twistdesk-w370b.json') >= 0 && GI.indexOf('# ==== 第370便b の塊(ここから)====') > GI.indexOf('# ==== 第369便m の塊(ここまで)===='))) bad.push('⑥ .gitignore の例外(第369便m の塊の後)');
+    if (!(PM.indexOf('# ==== 第370便b の塊(ここから)====') >= 0 && /behavior\.twistdesk370b/.test(PM))) bad.push('⑥ post-merge の塊');
+    if (!(U61 && U61.LIST['exp-w370b-twistdesk.mjs'] === 'one')) bad.push('⑥ 終了コードの一覧(一行の型)');
+    cases.push('⑥ 段の表の行・.gitignore の例外・post-merge の塊・終了コードの一覧');
+    add('behavior.twistdesk370b', bad.length === 0,
+      `**〈捻れ〉の試しの形の机の器(6 つの形 × 読み 2 × 背景 5 × k₂/Q 2 × 物差し 2 —— 数えの結果の記録・順が立つかは門にしない)**(第370便b・原仮定者の文(2026-12-07)・R576): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第370便b の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
