@@ -29,6 +29,7 @@ export const LIST = Object.freeze({
   'exp-w369p-paper1decl.mjs': 'pass',   // 第369便p の器(渡す型)
   'exp-w369q-boxrot.mjs': 'pass',   // 第369便q の器(渡す型)
   'exp-w369m-mmphasedef.mjs': 'pass',   // 第369便m の器(渡す型)
+  'exp-w370f-keplerdesk.mjs': 'one',   // 第370便f の器(一行の型)
 });
 export const FIXED_361F = Object.freeze(Object.keys(LIST).filter((n) => LIST[n] === 'two'));
 export const GATE_LINE = '  if (!out.ok) process.exitCode = 1;';
