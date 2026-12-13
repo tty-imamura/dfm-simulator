@@ -27,6 +27,7 @@
 //   ① 組の数 = 12 000 ② 6 群とも差の最大 ≤ 1e-12 ③ (C)・(D) の群ごとの最大 ≥ 0.5 ④ 玩具の差 > 0.5 ⑤ 天体が 2 つ: (B) ≤ 1e-12・定義の列 = 0・(C) = 1/(1 + 1.5 x) と相対 1e-12
 //   ⑤′ 足した場合の (B) ≤ 1e-12 ⑥ 走らせ直し(settleRun の照合)⑦ (b) の列 ≤ 1e-12。どの数が〈立つ〉かは合格の条件にしない —— 差の最大は恒等式の丸めの桁の記録(全桁)。
 // ■ 言わないこと: 2 つの書き方の一致は定義の恒等式(慣性の導出ではない)。丸めの桁の大小で式の採否を言わない。天体が 2 つの回る枠の一致は、この定義の座標の速さの置き方の下の数え(観測との照合ではない)。
+// ■ 全桁の記録: 差の最大は丸めの桁の量 —— settleRun は尺度(Math の関数を ±1〜2 ulp ずらした走り直しの差)の 4 倍の内の葉を 0 と書く。生の値は record に全桁で残し、門と summary は生の値で見る。
 // 標準の形(二行の型 —— tests/lib-w361f-unstablefix.mjs の LIST): 測りの本体を第338便c の settleRun で包む。門が落ちたら終了コード 1・尺度の走り直しで構造が変わる葉が在れば終了コード 1。
 // 使い方: node tests/exp-w370a-carryforms.mjs   W370A_OUT=<json>(試走)
 import fs from 'node:fs';
@@ -152,29 +153,39 @@ export function runAll() {
   const P = pairs(), pS = runToy('split'), pO = runToy('overwrite');
   return { pairs: P, toy: { split: pS, overwrite: pO, diff: norm(sub(pS, pO)) }, twoBody: twoBody() };
 }
-/** まとめと門(settle の後の値から) */
-export function finish(J) {
-  const D = DECL, G = J.pairs.groups, keys = D.groups;
+/** 全桁の記録(settle の前の生の値 —— 差の最大は丸めの桁の量なので、settle は尺度の 4 倍の内の葉を 0 と書く。その値を、ここに全桁で残す) */
+export function recordOf(R) {
+  const G = R.pairs.groups;
+  return { node: process.version,
+    why: 'settle の前の生の値(JSON の数の全桁)。同じ版の Node の走らせ直しではビットで同じ・違う版の Node では Math.pow の末尾の bit で丸めの桁が動き得る(照合は尺度の内)',
+    maxAB: Object.fromEntries(DECL.groups.map((k) => [k, G[k].maxAB])),
+    lib: Object.fromEntries(DECL.groups.map((k) => [k, G[k].lib])),
+    twoBodyB: R.twoBody.rows.map((r) => r.B_self), twoBodyDef: R.twoBody.rows.map((r) => r.def_self0), twoBodyExtMax: R.twoBody.extMax };
+}
+/** まとめと門(門は生の値で見る —— settle の後の値〔0 と書いた葉を含む〕は正本の木) */
+export function finish(J, R) {
+  const D = DECL, G = R.pairs.groups, keys = D.groups;
   const maxAB = Math.max(...keys.map((k) => G[k].maxAB));
   const argMax = keys.find((k) => G[k].maxAB === maxAB);
-  const tb = J.twoBody.rows;
+  const tb = R.twoBody.rows;
   const maxB2 = Math.max(...tb.map((r) => r.B_self));
   const gates = {
-    count: J.pairs.n === D.nPairs && keys.every((k) => G[k].n === D.perGroup),
+    count: R.pairs.n === D.nPairs && keys.every((k) => G[k].n === D.perGroup) && J.pairs.n === D.nPairs,
     identity: keys.every((k) => G[k].maxAB <= D.widthAB),
-    contrastC: keys.every((k) => G[k].maxC_vs_B >= D.contrastMin),
-    contrastD: keys.every((k) => G[k].maxD_vs_B >= D.contrastMin),
-    toy: J.toy.diff > D.toyMin,
+    contrastC: keys.every((k) => G[k].maxC_vs_B >= D.contrastMin && J.pairs.groups[k].maxC_vs_B >= D.contrastMin),
+    contrastD: keys.every((k) => G[k].maxD_vs_B >= D.contrastMin && J.pairs.groups[k].maxD_vs_B >= D.contrastMin),
+    toy: R.toy.diff > D.toyMin && J.toy.diff > D.toyMin,
     twoBodyB: tb.every((r) => r.B_self <= D.twoBodyWidth),
     twoBodyDef: tb.every((r) => r.def_self0 === 0),
     twoBodyC: tb.every((r) => Math.abs(r.contrast_C - r.contrast_C_closed) <= D.twoBodyCRel * r.contrast_C_closed),
-    twoBodyExt: J.twoBody.extMax.rot <= D.twoBodyWidth && J.twoBody.extMax.trans <= D.twoBodyWidth && J.twoBody.extN === 36,
+    twoBodyExt: R.twoBody.extMax.rot <= D.twoBodyWidth && R.twoBody.extMax.trans <= D.twoBodyWidth && R.twoBody.extN === 36,
     libCols: keys.every((k) => G[k].lib.U_vs_B <= D.libWidth && G[k].lib.direct_vs_A <= D.libWidth && G[k].lib.U_vs_direct <= D.libWidth),
   };
-  const summary = { nPairs: J.pairs.n, maxAB, maxAB_group: argMax, maxAB_byGroup: Object.fromEntries(keys.map((k) => [k, G[k].maxAB])),
+  const summary = { nPairs: R.pairs.n, maxAB, maxAB_group: argMax, maxAB_byGroup: Object.fromEntries(keys.map((k) => [k, G[k].maxAB])),
     twoBodyMaxB: maxB2, twoBodyB_byX: tb.map((r) => [r.r_over_R, r.B_self]), twoBodyCases: tb.length,
-    twoBodyExtMax: J.twoBody.extMax, twoBodyExtCases: J.twoBody.extN, toyDiff: J.toy.diff,
-    contrastMin: { C: Math.min(...keys.map((k) => G[k].maxC_vs_B)), D: Math.min(...keys.map((k) => G[k].maxD_vs_B)) } };
+    twoBodyExtMax: R.twoBody.extMax, twoBodyExtCases: R.twoBody.extN, toyDiff: R.toy.diff,
+    contrastMin: { C: Math.min(...keys.map((k) => G[k].maxC_vs_B)), D: Math.min(...keys.map((k) => G[k].maxD_vs_B)) },
+    settledZeroGroups: keys.filter((k) => J.pairs.groups[k].maxAB === 0) };
   return { gates, summary };
 }
 export function codeClosure(start = TARGET) {
@@ -187,9 +198,9 @@ export async function main() {
   const OUT = process.env.W370A_OUT ? (path.isAbsolute(process.env.W370A_OUT) ? process.env.W370A_OUT : path.join(ROOT, process.env.W370A_OUT)) : path.join(ROOT, OUT_MAIN);
   const t0 = Date.now();
   console.log('第370便a carryforms(版 ' + HARNESS_VERSION + ')・1 プロセス');
-  const St = settleRun(runAll);
-  const F = finish(St.value);
-  const out = { version: HARNESS_VERSION, generator: TARGET, decl: DECL, notClaim: NOT_CLAIM, ...St.value, ...F, ok: Object.values(F.gates).every(Boolean) };
+  const St = settleRun(runAll), raw = runAll();
+  const F = finish(St.value, raw);
+  const out = { version: HARNESS_VERSION, generator: TARGET, decl: DECL, notClaim: NOT_CLAIM, ...St.value, record: recordOf(raw), ...F, ok: Object.values(F.gates).every(Boolean) };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第370便a', target: TARGET, code: codeClosure(), inputs: [] }), {
     harnessVersion: HARNESS_VERSION, stage: 'carryforms-370a', engine: 'Node(html を読まない —— 純関数・公開の lib tests/lib-w335b-carryledger.mjs の carriedVelocity を呼ぶ)・1 プロセス', node: process.version, notClaim: NOT_CLAIM, recheck: St.meta });

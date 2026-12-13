@@ -3920,6 +3920,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
     note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
+  // ==== 第370便a の塊(ここから)====
+  // ---- 第370便a: **論文 2 の 2 つの検査の器**(段 carryforms-370a —— 正本 tests/out/carryforms-w370a.json)。自己を運ぶ式の 2 つの書き方(分子に自分を入れた平均と v を分けた形)の差 6 群 × 2000 組/
+  //   否定の対照/玩具/天体が 2 つ(回る枠 4 配置と足した場合 36・並進の枠)/公開の lib carriedVelocity の列。html を読まない純関数・入力のファイルは無い・1 プロセス。
+  //   after は import する tests/lib-w335b-carryledger.mjs を使う段 carryledger-335b の after を写す(順序だけ)。所要は第370便a の枝の実測 0.2 s
+  S('carryforms-370a', 'node tests/exp-w370a-carryforms.mjs', ['tests/out/carryforms-w370a.json'], 1, { secSource: 'w370a-branch', node: true,
+    after: ['obscompare', 'samplestatus', 'inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'axialfield-333b', 'ledger-334b', 'binarylaw-334d'],
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 12 000 組と天体が 2 つの 40 場合を全部数えても 0.2 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/carryforms-w370a.json': META_RUN.concat(['/elapsedS']) },
+    note: '第370便a: 2 つの書き方の差の最大(全桁 —— record)・否定の対照 (C)(D)・玩具の 2 つの運び方/天体が 2 つ((B)・定義の列・(C) の閉じた形・足した場合 36)/公開の lib の列' }),
+  // ==== 第370便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
