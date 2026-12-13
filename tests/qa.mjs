@@ -143216,6 +143216,159 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第369便(統括)の塊(ここまで)====
+// ==== 第370便f の塊(ここから —— behavior.keplerdesk370f・docs.keplerdesk370f の 2 ブロック。root は SKIP)====
+// ---- 第370便f(統括の検証項目 R580): **周期と長半径の関係の机の器**(tests と文書だけ —— アプリ・エンジン・内蔵の本・状態の札〈立っていない〉は変えない)
+// ----   (新設 —— 器 tests/exp-w370f-keplerdesk.mjs〔html を読まない・ファイルを読まない純関数〕・正本 tests/out/keplerdesk-w370f.json・段 keplerdesk-370f)。世代切替 = beta 対象 ∧ 器が在る。
+// ----   behavior.keplerdesk370f: ① 版・宣言・入力の定数 ② 器を走らせ直して正本と同じ(第338便c の recheckRun)③ QA の中で別に書いた式(k・Δk・内訳・Δa・測距の 3 例)
+// ----     ④ 門の作り直しと全部真・呼ぶだけ(import 2 本・html とファイルを読まない・乱数なし・失敗で終了コード 1)⑤ 変異(正本の数・宣言の幅・否定の対照)
+{
+  await (async () => {   // 第310便c(heap)
+  const kHarn = path.join(ROOT, 'tests', 'exp-w370f-keplerdesk.mjs'), kOut = path.join(ROOT, 'tests', 'out', 'keplerdesk-w370f.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kHarn))) {
+    console.log('SKIP behavior.keplerdesk370f(第370便f の周期と長半径の机の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, R338 = null, J = null, err0 = null;
+  try { X = await import('file://' + kHarn); R338 = await import('file://' + path.join(ROOT, 'tests', 'lib-w338c-recheck.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(kOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/keplerdesk-w370f.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x);
+        // ① 版・宣言・入力の定数
+        if (!(X.HARNESS_VERSION === J.version && /^w370f-keplerdesk-\d+$/.test(X.HARNESS_VERSION) && J.meta && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.stage === 'keplerdesk'
+          && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION && J.meta.recheck.unstable === 0 && J.target === 'tests/exp-w370f-keplerdesk.mjs')) bad.push('① 版・来歴(html を読まない —— target は器・尺度の走り直しで構造が変わる葉 0)');
+        if (!(js(J.decl) === js(X.DECL) && js(J.input) === js(X.INPUT) && js(J.printedDecl) === js(X.PRINTED) && js(J.notHere) === js(X.NOT_HERE) && js(J.notClaim) === js(X.NOT_CLAIM))) bad.push('① 正本の宣言・入力・在位の字の表が器と違う(器を走らせ直す)');
+        const IN = X.INPUT;
+        if (!(IN.GM === 1.32712440018e20 && IN.c === 299792458 && IN.AU === 149597870700 && IN.eMercury === 0.20563593 && IN.nPhi === 16384 && js(IN.NOW) === js({ L: -14, B: 10, mu: 0 }) && js(IN.PN) === js({ L: -4, B: 4, mu: 1 })
+          && js(IN.aAU) === js({ mars: 1.523679, venus: 0.723332, mercury: 0.387098 }))) bad.push('① 入力の定数(GM・c・au・長半径・水星の離心率・等分・2 つの組)');
+        cases.push(`① 器 ${X.HARNESS_VERSION}・宣言と入力の定数が正本と同じ`);
+        // ② 走らせ直し
+        const parts = ['grid', 'numerDiff', 'mercury', 'limit', 'length', 'ranging', 'singles', 'zero', 'neg', 'printed', 'engineK', 'gates', 'ok'], canon = Object.fromEntries(parts.map((k) => [k, J[k]]));
+        const RCk = R338.recheckRun(() => { const T = X.runAll(); return Object.fromEntries(parts.map((k) => [k, T[k]])); }, canon, parts);
+        const badParts = parts.filter((k) => RCk.diffs[k].n > 0);
+        if (badParts.length) bad.push('② 作り直しが正本と違う(' + badParts.map((k) => k + ' ' + RCk.diffs[k].n + ' 葉・' + RCk.diffs[k].first).join('・') + ')—— 器を走らせ直して正本を書き直す');
+        if (RCk.unstable.length) bad.push('② 尺度の走り直しで構造が変わる葉 ' + RCk.unstable.length);
+        cases.push(`② 器を走らせ直して正本と同じ(葉 ${RCk.nLeaves})`);
+        // ③ QA の中で別に書いた式
+        const e2 = IN.eMercury * IN.eMercury, kNow = (-14 + 20 * e2) / (1 - e2), kPN = (-3 + 9 * e2) / (1 - e2);
+        if (!(Math.abs(J.mercury.kNow - kNow) <= 1e-12 && Math.abs(J.mercury.kPN - kPN) <= 1e-12 && Math.abs(J.mercury.local + J.mercury.transl - kNow) <= 1e-12)) bad.push('③ 水星の k と内訳(別に書いた式・内訳の和 = k)');
+        if (!(J.grid.length === 15 && J.grid.every((r, i) => r.e === 7 * i / 100 && r.dk === '-11/1'))) bad.push('③ Δk の 15 点(分子の差 −11 (1 − e²) ÷ (1 − e²))');
+        const rg = IN.GM / (IN.c * IN.c), D = 11 / 3 * rg;
+        if (!(Math.abs(J.length.daKm + D / 1e3) <= 1e-12 && Math.abs(J.length.rtUs - 4 * D / IN.c * 1e6) <= 1e-9 && J.length.ratioOverRg === -11 / 3)) bad.push('③ 長半径の差と往復の時間(別に書いた式)');
+        { // 測距 —— 角を半分ずつの和で(cos φ = 1 − 2 sin²(φ/2))別に書く
+          const A = IN.AU, B = ['mars', 'venus', 'mercury'].map((n) => IN.aAU[n] * IN.AU), N = IN.nPhi;
+          const x = D * B.reduce((s, b) => s + A + b, 0) / B.reduce((s, b) => s + A * A + b * b, 0);
+          let s = 0; for (const b of B) for (let i = 0; i < N; i++) { const h = Math.sin(Math.PI * i / N), om = 2 * h * h, r = Math.sqrt((A - b) ** 2 + 2 * A * b * om), d = x * r - D * (A + b) * om / r; s += d * d; }
+          const rms = Math.sqrt(s / (3 * N)) / 1e3;
+          if (!(Math.abs(rms - J.ranging[2].rmsKm) <= 1e-9 * rms && Math.abs(3 * x - J.ranging[2].dmu) <= 1e-12 * 3 * x)) bad.push('③ 測距の 3 例め(別に書いた和 —— 相対 1e-9)');
+        }
+        cases.push('③ 別に書いた式(水星の k と内訳の和・Δk 15 点・Δa と往復・測距の 3 例めを半角の正弦で)');
+        // ④ 門・呼ぶだけ
+        if (!(js(X.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 10 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('④ 門(作り直して同じ・10 個・全部真)');
+        const th = rd('tests/exp-w370f-keplerdesk.mjs'), imps = [...th.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]).sort();
+        if (!(js(imps) === js(['lib-w272e-provenance.mjs', 'lib-w338c-recheck.mjs']) && !/loadHtml|index\.html|readFileSync|Math\.random|\bfetch\(|child_process/.test(th)
+          && /if \(!out\.ok \|\| St\.meta\.unstable > 0\) \{[^\n]*process\.exitCode = 1; \}/.test(th) && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 0)) bad.push('④ 呼ぶだけ(import 2 本・html とファイルを読まない・乱数なし・失敗と不安定で終了コード 1・入力のファイル 0)');
+        cases.push(`④ 門 ${Object.keys(J.gates).length} が全部真・呼ぶだけ`);
+        // ⑤ 変異
+        const cp = () => JSON.parse(JSON.stringify(J)), sc = [];
+        const MUT = [
+          ['正本の水星の k を 1e-5 ずらす', () => { const K = cp(); K.mercury.kNow += 1e-5; return R338.recheckRun(() => { const T = X.runAll(); return { mercury: T.mercury }; }, { mercury: K.mercury }, ['mercury']).diffs.mercury.n > 0; }],
+          ['測距の 1 例めを 1e-6 km ずらす(宣言の幅の外)', () => { const K = cp(); K.ranging[0].rmsKm += 1e-6; return X.gatesOf(K).ranging6 === false; }],
+          ['Δk の 1 点を −10 に', () => { const K = cp(); K.grid[3].isMinus11 = false; return X.gatesOf(K).dkExact15 === false; }],
+          ['否定の対照を消す', () => { const K = cp(); K.neg.notMinus11 = 0; return X.gatesOf(K).negControl === false; }],
+          ['在位の字の印字の 1 つを違える', () => { const K = cp(); K.printed[2].sameAtPrinted = false; return X.gatesOf(K).printedDigits === false; }],
+        ];
+        for (const [nm, f] of MUT) { const hit = f(); if (!hit) bad.push('⑤ 変異「' + nm + '」で落ちない'); sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない')); }
+        { const g = X.kFrac(IN.NEG, [49n, 100n]), h = X.kFrac(IN.PN, [49n, 100n]); if (g[0] * h[1] - h[0] * g[1] === -11n * g[1] * h[1]) bad.push('⑤ 否定の対照の組で Δk が −11 のまま'); }
+        cases.push(`⑤ 変異 ${MUT.length} 種: ` + sc.join(' / ') + '・否定の対照の組(B = 9)で e = 0.7 の Δk が −11 でない');
+      } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.keplerdesk370f', bad.length === 0,
+      `**周期と長半径の関係の机**(第370便f・R580 —— Δk = −11 の 15 点・水星の k と内訳・円の極限・長半径の差・模した測距の 3 例・零試験・否定の対照・在位の字の印字の桁 —— html を読まない・状態の札は変えない): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- 第370便f: docs.keplerdesk370f は別の最上位のブロック。世代切替は上と同じ
+// ----   docs.keplerdesk370f: ① PHYSICS〔第370便f〕の位置(〔第369便 — 統括〕の後・「## 7. 論文 ↔」の前)と、正本の数の印字・引いた原仮定者の文・必須の語 ② 〔第368便c〕の段が在位のまま
+// ----     ③ AI_SPEC §467(§464 の後)・段の行・.gitignore・post-merge の塊 ④ 書かない語・private の字 ⑤ 変異(数の 1 字・引いた文の 1 字・書かない語)
+{
+  await (async () => {   // 第310便c(heap)
+  const kHarn = path.join(ROOT, 'tests', 'exp-w370f-keplerdesk.mjs'), kOut = path.join(ROOT, 'tests', 'out', 'keplerdesk-w370f.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kHarn))) {
+    console.log('SKIP docs.keplerdesk370f(第370便f の周期と長半径の机の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let J = null, DF = null, err0 = null;
+  try { DF = await import('file://' + path.join(ROOT, 'tests', 'lib-w359f-docfix.mjs')); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(kOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    const F0 = { ph: rd('docs/PHYSICS.md'), as: rd('docs/AI_SPEC.md'), rt: rd('tests/lib-w281a-regentable.mjs'), gi: rd('.gitignore'), pm: rd('tools/post-merge-qa.sh') };
+    const QUOTE = '「DFMは、光学と力学の作用を分けている」2026-10-09';
+    const f = (x, d) => x.toFixed(d).replace('-', '−'), fe = (x) => { const [m, e] = x.toExponential(5).split('e'); return m + '×10' + String(Number(e)).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); };
+    const chk = (F) => {
+      const b = [];
+      const i0 = F.ph.indexOf('\n〔第370便f — '), iT = F.ph.indexOf('\n〔第369便 — 統括'), i7 = F.ph.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表〔第146便〕');
+      if (!(i0 >= 0 && iT >= 0 && iT < i0 && i7 > i0)) b.push('① PHYSICS〔第370便f〕が無いか〔第369便 — 統括〕の前か「## 7. 論文 ↔」の後ろ');
+      const sec = i0 >= 0 ? secUntilNext329c(F.ph, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n## /) : '';
+      const m = J.mercury, L = J.length;
+      const want = ['R580', '状態の札〈周期と長半径の関係は、立っていない〉も変えていない', '15 点の全部で −11 ちょうど', f(m.kNow, 5) + '・' + f(m.kPN, 5) + '・' + f(m.dk, 5), f(m.local, 4) + '・' + f(m.transl, 4),
+        J.limit.map((r) => f(r.transl, 4) + ' 対 +' + r.pnSpeed.toFixed(4)).join('・'), L.rgM.toFixed(3) + ' m・' + f(L.daKm, 3) + ' km', L.conjKm.toFixed(3) + ' km・' + L.rtUs.toFixed(2) + ' マイクロ秒',
+        J.ranging.map((r) => r.rmsKm.toFixed(6)).join('・') + ' km', J.ranging.map((r) => fe(r.dmu)).join('・'), J.ranging.map((r) => r.rawKm.toFixed(4)).join('・') + ' km',
+        J.singles.map((r) => r.rmsKm.toFixed(4)).join('・') + ' km', '−13.73508 を小数 2 桁にすると ' + f(J.engineK.formulaRounded2, 2), '15 点のうち ' + J.neg.notMinus11 + ' 点で −11 でない(e = 0.98 で ' + J.neg.dkAt098.replace('-', '−') + ')',
+        '**暦の要素を全部合わせ直した後に、何が残るかは、まだ測っていない**', '〈円軌道で、合わせるのは GM だけ〉の条件つきの数', QUOTE, '`behavior.keplerdesk370f`', '`docs.keplerdesk370f`'];
+      for (const w of want) if (sec.indexOf(w) < 0) b.push('① PHYSICS〔第370便f〕に「' + w.slice(0, 40) + '」が無い');
+      if (F.ph.indexOf('「DFMは、光学と力学の作用を分けている」') < 0) b.push('① 引いた文の字が PHYSICS の在位の字に無い');
+      const p368 = F.ph.indexOf('**太陽系の照合 —— 周期と長半径の関係(検証の経過)。**'), c368 = F.ph.indexOf('\n〔第368便c — ');
+      if (!(p368 > c368 && c368 >= 0 && F.ph.indexOf('在位の計算の k は −13.73(水星のサンプルを、エンジンそのもので測った値。円軌道の式では −14)') > p368 && p368 < i0)) b.push('② 〔第368便c〕の〈周期と長半径の関係〉の段が在位の字のまま無い');
+      const a0 = F.as.indexOf('\n## 467. 第370便f'), a4 = F.as.indexOf('\n## 464. 第369便r');
+      if (!(a0 > a4 && a4 >= 0 && F.as.indexOf('`behavior.keplerdesk370f`', a0) > a0)) b.push('③ AI_SPEC §467 が無いか §464 の前');
+      if (!(/S\('keplerdesk-370f', 'node tests\/exp-w370f-keplerdesk\.mjs', \['tests\/out\/keplerdesk-w370f\.json'\]/.test(F.rt) && F.rt.indexOf('// ==== 第370便f の塊(ここから)====') > F.rt.indexOf('// ==== 第369便m の塊(ここまで)====') && F.rt.indexOf('// ==== 第369便m の塊(ここまで)====') >= 0)) b.push('③ 段の行(第369便m の塊の後)');
+      if (!(F.gi.indexOf('!tests/out/keplerdesk-w370f.json') >= 0 && F.gi.indexOf('# ==== 第370便f の塊(ここから)====') > F.gi.indexOf('# ==== 第369便m の塊(ここまで)====') && F.gi.indexOf('# ==== 第369便m の塊(ここまで)====') >= 0)) b.push('③ .gitignore の例外(第369便m の塊の後)');
+      if (!(F.pm.indexOf('# ==== 第370便f の塊(ここから)====') > F.pm.indexOf('# ==== 第369便r の塊(ここまで)====') && F.pm.indexOf('# ==== 第369便r の塊(ここまで)====') >= 0 && /behavior\.keplerdesk370f docs\.keplerdesk370f/.test(F.pm))) b.push('③ post-merge に第370便f の塊(第369便r の塊の後)');
+      const aSec = a0 >= 0 ? secUntilNext329c(F.as, a0 + 1, '\n## ') : '';
+      for (const [nm, tx] of [['PHYSICS〔第370便f〕', sec], ['AI_SPEC §467', aSec]]) {
+        for (const w of DF.NOT_SAY.concat(DF.NG)) if (tx.indexOf(w) >= 0) b.push('④ ' + nm + ' に書かない語(' + w.length + ' 字)');
+        if (/第\d+報|\bAN\d+|\bBL-\d+|裁定 ?\d+|\bKC-\d+|枝 [a-z]{1,2}\b|dfm-simulator-private|roadmap_handoff|wip-wave|desk_/.test(tx)) b.push('④ ' + nm + ' に報・台帳・裁定の番号か private の字');
+      }
+      return { b, sec };
+    };
+    if (err0) bad.push('文書の lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/keplerdesk-w370f.json が読めない');
+    else {
+      try {
+        const R0 = chk(F0); bad.push(...R0.b);
+        cases.push('① 節の位置・正本の数の印字・引いた文・必須の語 / ② 〔第368便c〕の段が在位のまま / ③ §467・段の行・.gitignore・post-merge / ④ 書かない語・private の字');
+        const sec = R0.sec, inSec = (a, z) => { const y = sec.replace(a, z); return y === sec ? null : Object.assign({}, F0, { ph: F0.ph.replace(sec, y) }); };
+        const MUT = [
+          ['数の 1 字を変える', inSec('2.024852 km', '2.024853 km'), /^① PHYSICS〔第370便f〕に/],
+          ['引いた文の 1 字を変える', inSec('作用を分けている」2026-10-09', '作用を分けた」2026-10-09'), /^① PHYSICS〔第370便f〕に「「DFMは/],
+          ['節に言い切りの語', inSec('**⑧ 言わないこと。**', '**⑧ 言わないこと。** 測距は' + ['た', 'し', '致', '一'].reverse().join('') + '。'), /^④ PHYSICS〔第370便f〕 ?に書かない語/],
+        ];
+        const sc = [];
+        for (const [nm, Fm, re] of MUT) {
+          if (!Fm) { bad.push('⑤ 変異「' + nm + '」の種が無い(空振り)'); sc.push(nm + ' → 種なし'); continue; }
+          const hit = chk(Fm).b.some((x) => re.test(x));
+          if (!hit) bad.push('⑤ 変異「' + nm + '」が期待の違反で落ちない');
+          sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+        }
+        cases.push(`⑤ 変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+      } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('docs.keplerdesk370f', bad.length === 0,
+      `**PHYSICS〔第370便f〕(周期と長半径の関係の机 —— 検証の経過)と AI_SPEC §467・段の行・.gitignore・post-merge の塊**(第370便f・R580): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第370便f の塊(ここまで)====
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
