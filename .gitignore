@@ -2145,3 +2145,8 @@ tests/out/regen-plan-w281a.json
 # 第370便b(統括の検証項目 R576): 〈捻れ〉の試しの形の机の器の正本(段 twistdesk-370b —— html を読まない)。QA behavior.twistdesk370b が読むのでコミットする
 !tests/out/twistdesk-w370b.json
 # ==== 第370便b の塊(ここまで)====
+# ==== 第370便c の塊(ここから)====
+# 第370便c(統括の検証項目 R577): 歳差の向きの器の正本(段 gyrodir-370c —— html を読まない・入力は tests/data-w318c-solar16-input.json と tests/out/heatbudget-w368b.json)。
+#   QA behavior.gyrodir370c・docs.gyrodir370c が読むのでコミットする
+!tests/out/gyrodir-w370c.json
+# ==== 第370便c の塊(ここまで)====

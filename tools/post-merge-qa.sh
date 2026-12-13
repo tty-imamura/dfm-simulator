@@ -2259,6 +2259,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.carryforms370a"
 # 第370便b(統括の検証項目 R576): 枝 b の新設 1 本(behavior.twistdesk370b —— 〈捻れ〉の試しの形の机の器: 版・来歴・宣言・走らせ直し・門・別に書いた数・import と閉包・段と例外と終了コードの一覧)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.twistdesk370b"
 # ==== 第370便b の塊(ここまで)====
+# ==== 第370便c の塊(ここから)====
+# 第370便c(統括の検証項目 R577 —— 歳差の向きの器・html を読まない): 枝 c の新設 2 本(behavior.gyrodir370c —— 器を走らせ直して正本と照合・零試験と否定の対照・門 /
+#   docs.gyrodir370c —— PHYSICS〔第370便c〕・AI_SPEC §465・段の行・.gitignore・この塊・書かない語)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyrodir370c docs.gyrodir370c"
+# ==== 第370便c の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
