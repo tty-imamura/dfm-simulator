@@ -3926,8 +3926,8 @@ export const REGEN_STEPS = [
   //   after は import する tests/lib-w335b-carryledger.mjs を使う段 carryledger-335b の after を写す(順序だけ)。所要は第370便a の枝の実測 0.2 s
   S('carryforms-370a', 'node tests/exp-w370a-carryforms.mjs', ['tests/out/carryforms-w370a.json'], 1, { secSource: 'w370a-branch', node: true,
     after: ['obscompare', 'samplestatus', 'inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'axialfield-333b', 'ledger-334b', 'binarylaw-334d'],
-    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 12 000 組と天体が 2 つの 40 場合を全部数えても 0.2 s の桁で、簡易一致の窓を持たない',
-    volatilePaths: { 'tests/out/carryforms-w370a.json': META_RUN.concat(['/elapsedS']) },
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力のファイルが無い)—— 12 000 組と天体が 2 つの 40 場合を全部数えても 0.2 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/carryforms-w370a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
     note: '第370便a: 2 つの書き方の差の最大(全桁 —— record)・否定の対照 (C)(D)・玩具の 2 つの運び方/天体が 2 つ((B)・定義の列・(C) の閉じた形・足した場合 36)/公開の lib の列' }),
   // ==== 第370便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
