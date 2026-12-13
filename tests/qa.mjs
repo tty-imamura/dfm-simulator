@@ -73393,6 +73393,18 @@ await w5bRun('shapeToys', true); async function W5B_shapeToys(page, add, fpRun, 
         const L369 = await import('file://' + path.join(ROOT, 'tests', 'lib-w369p-paper1decl.mjs'));
         P1D369CL = await page.evaluate((a) => HP.allPresets().filter((p) => a.ids.includes(p.id) && p.physics && p.physics.geoPN === a.g).map((p) => p.id),
           { ids: L369.DECL.books.map((b) => b.id), g: L369.DECL.geoPNDecl });
+        // 第369便(統括 —— 手元の全 QA の、公開版の頁に向けた走行で拾った): 正本の (G) は、検証版の線の鎖が作る(第325便の教訓 (i) —— 上の第326便と同じ扱い)。
+        //   対象の html が、正本を作った html でない時(公開版の頁 —— 一覧の本の宣言は、変える前の geoPN 0 のまま)は、宣言を、同じ線の鎖が作った宣言の器の正本
+        //   tests/out/paper1decl-369p.json の t1.books の decl(器が、html の本から読んだ宣言の geoPN)から読む。条件(一覧の内・宣言が一覧の値・署名だけの差)は同じ
+        //   (宣言から —— 手書きの ID 一覧は持たない。正本が読めない・線が違う時は、足さない)
+        if (J.meta && typeof J.meta.target === 'string' && J.meta.target !== TARGET) {
+          try {
+            const D369CL = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'out', 'paper1decl-369p.json'), 'utf8'));
+            const ids369CL = L369.DECL.books.map((b) => b.id);
+            if (D369CL.target === J.meta.target) for (const b of ((D369CL.t1 || {}).books || []))
+              if (ids369CL.includes(b.id) && b.decl === L369.DECL.geoPNDecl && !P1D369CL.includes(b.id)) P1D369CL.push(b.id);
+          } catch (e) { /* 足さない */ }
+        }
       } catch (e) { P1D369CL = []; }
       const ok369CL = (id) => P1D369CL.includes(id) && !diffManyCL.has(id) && sigDiffCL.has(id);
       const undecl297 = [...new Set(((J.G || {}).changedUndeclared || []).filter((id) => !W291B.includes(id) && !W295B.includes(id) && !W299E3.includes(id) && !XK326CL.includes(id) && ok297CL(id)))];
