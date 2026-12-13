@@ -143645,6 +143645,32 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           && /process\.exitCode = 1/.test(th) && /St\.meta\.unstable > 0/.test(th) && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 0))
           bad.push('③ 呼ぶだけ(import は来歴と照合の lib の 2 本・html とファイルを読まない・Math.random なし・失敗と不安定で終了コード 1・入力のファイル 0)');
         cases.push(`③ 門 ${Object.keys(J.gates).length} の作り直し・変異 ${caught}/${mut.length} が落ちる・呼ぶだけ`);
+        // ④ 追記(2026-12-13)—— 拡張した式の列と門 5(宣言の幅・QA の中で別に書いた式・門の作り直しと変異 5)
+        const E = D.ext;
+        if (!(E && E.formula === 'f_2=((c_2-v_2)/c_2)/((c_1-v_1)/c_1)*f_1*((1-(v_1/c_1)^2)^(1/2))/((1-(v_2/c_2)^2)^(1/2))'
+          && E.relTwoInputs === 1e-12 && E.relSameField === 1e-9 && E.relFieldDiffN === 1e-9 && E.staticOneExact === true && E.relNsqrtC === 1e-12
+          && js(E.sameField) === js(['e', 'f']) && js(E.fieldDiff) === js(['a', 'b', 'c', 'd']))) bad.push('④ 宣言 DECL.ext(式の字・門の幅 5・例の分け)');
+        let nExt = 0;
+        for (const [n, [f1, f2, k]] of Object.entries(def)) {
+          const C = J.cases[n], rr = C.rRecv, c1 = Math.exp(-2 * k / 1), c2 = Math.exp(-2 * k / rr), v1 = f1 * c1, v2 = k === 0 ? f2 : f2 * Math.exp(-2 * k / 5);
+          const u1 = v1 / c1, u2 = v2 / c2, ex = (1 - u2) / (1 - u1) * Math.sqrt(1 - u1 * u1) / Math.sqrt(1 - u2 * u2);   // (c − v)/c = 1 − v/c の形で別に
+          const exM = (1 - v2 / c2) / (1 - v1 / c1) * Math.sqrt((1 - u1 * u1) / (1 - u2 * u2)), NN = Math.exp(k / rr - k);
+          if (!(rel(ex, C.ext) <= 1e-12 && rel(exM, C.extMeasured) <= 1e-12 && rel(ex * NN, C.extN) <= 1e-12 && rel(Math.sqrt(c1 / c2), C.sqrtC1overC2) <= 1e-12
+            && C.dExt === C.ext - C.carried && C.dExtN === C.extN - C.carried)) bad.push('④ 拡張した式の列(閉じた式・差の列)' + n);
+          else nExt++;
+        }
+        for (const col of ['main', 'nominal']) for (const r of ['gps', 'tower', 'sun']) { const x = J.real[col][r]; if (!(x.extMinus1 === 0 && x.extNMinus1 === x.clockMinus1)) bad.push('④ 実の数の拡張した式の列 ' + col + ' ' + r); }
+        const GE = X.gatesExtOf(J);
+        if (!(js(GE) === js(J.gatesExt) && Object.keys(GE).length === 5 && Object.values(J.gatesExt).every((v) => v === true))) bad.push('④ 門 5(gatesExt)を正本の値で作り直して違うか、門が偽');
+        if (!(J.ok === (Object.values(J.gates).every(Boolean) && Object.values(J.gatesExt).every(Boolean)))) bad.push('④ ok が門 7 と門 5 の全部でない');
+        if (js(X.recordOf(J).ext) !== js(J.record.ext) || !(J.record.ext.maxAbsTwoInputs <= 1e-12 && J.record.ext.maxAbsDExtNFieldDiff <= 1e-9 * 2)) bad.push('④ 記録 record.ext');
+        const mutE = [
+          ['extTwoInputs', (K) => { K.cases.d.extMeasured *= 1 + 1e-11; }], ['extSameField', (K) => { K.cases.e.ext *= 1 + 1e-8; }],
+          ['extFieldDiffN', (K) => { K.cases.c.extN *= 1 + 1e-8; }], ['extStaticOne', (K) => { K.real.main.tower.extMinus1 = 1e-16; }],
+          ['extNsqrtC', (K) => { K.cases.b.sqrtC1overC2 *= 1 + 1e-11; }]];
+        let caughtE = 0;
+        for (const [g, f] of mutE) { const K = JSON.parse(JSON.stringify(J)); f(K); if (X.gatesExtOf(K)[g] === false) caughtE++; else bad.push('④ 変異が門 ' + g + ' で落ちない'); }
+        cases.push(`④ 拡張した式(2026-12-13)の列 6 例のうち ${nExt} 例が別に書いた式と 1e-12・実の数 6 行で式 = 1・門 ${Object.keys(J.gatesExt).length} の作り直し・変異 ${caughtE}/${mutE.length} が落ちる`);
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.dopplershift370d', bad.length === 0,
@@ -143680,15 +143706,24 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     else if (!J) bad.push('正本 tests/out/dopplershift-w370d.json が読めない');
     else {
       const pm = (x) => (x < 0 ? '−' : '+') + Math.abs(x).toExponential();
+      const fm = (x) => (x < 0 ? '−' + String(-x) : String(x));   // 追記(2026-12-13)の表の字(負は U+2212)
       const WANT = ['「ドップラー効果の式については、局所光速と重力赤方偏移の関係を比較する検証を行う」', '「質量の無い光は、純粋な空間の定規になる。質量を持つと成立しない」',
         '「ガリレイ変換による光のドップラー効果は「f_2=(c_2-v_2)/(c_1-v_1)*f_1」である。」', '「修正すると「f_2=(c_2-v_2)/(c_1-v_1)*f_1*((1-(v_1/c_1)^2)^(1/2))/((1-(v_2/c_2)^2)^(1/2))」になり、「f_2/f_1=2*0.75^(1/2)≒1.732」となる」',
         '「光の波長は空間の伸び縮みの影響を受ける」2026-12-11', '「DFMは、光学と力学の作用を分けている」2026-10-09', '**⑧ 開いている問い。**', 'どれも選ばない', '読み 1 =', '読み 2 =', '読み 3 =',
         'c₀ e^(−2ψ)', 'N = e^(−ψ)', '`tests/exp-w370d-dopplershift.mjs`', '`tests/out/dopplershift-w370d.json`', '`dopplershift-370d`', '`behavior.dopplershift370d`', '`docs.dopplershift370d`', '`GR_SI_INPUTS`', 'R578']
         .concat(Object.keys(J.cases).flatMap((n) => [String(J.cases[n].carried), String(J.cases[n].read1), String(J.cases[n].read3)]))
         .concat(['main', 'nominal'].flatMap((col) => ['gps', 'tower', 'sun'].flatMap((r) => [pm(J.real[col][r].clockMinus1), pm(J.real[col][r].read1Minus1), String(J.real[col][r].usPerDay)])))
-        .concat([String(J.record.movingMaxAbsDiff.read3)]);
+        .concat([String(J.record.movingMaxAbsDiff.read3)])
+        // 追記(2026-12-13)の部 —— 原仮定者の文・式・列の名・門・開いている所・正本の数
+        .concat(['**追記(2026-12-13)—— 拡張した式での再計算。**', '「式を拡張する。光のドップラー効果の式を「f_2=((c_2-v_2)/c_2)/((c_1-v_1)/c_1)*f_1*((1-(v_1/c_1)^2)^(1/2))/((1-(v_2/c_2)^2)^(1/2))」として再計算する」(2026-12-13)',
+          '`ext`', '`extMeasured`', '`extN`', '`sqrtC1overC2`', '`dExt`', '`dExtN`', '`extMinus1`', '`extNMinus1`', '`gatesExt`', '`DECL.ext`', '√(c₁/c₂)', '**開いている所。**', 'どちらも選んでいない', '横向きの運動と、動く場は、数えていない', '観測と合った、とは言わない'])
+        .concat(Object.keys(J.cases).flatMap((n) => [fm(J.cases[n].ext), fm(J.cases[n].extMeasured), fm(J.cases[n].dExtN), fm(J.cases[n].sqrtC1overC2)]))
+        .concat(['main', 'nominal'].flatMap((col) => ['gps', 'tower', 'sun'].map((r) => pm(J.real[col][r].extNMinus1))))
+        .concat([String(J.record.ext.maxAbsTwoInputs), String(J.record.ext.maxAbsDExtNFieldDiff), String(J.record.ext.maxAbsNminusSqrtC)]);
       const WANT_A = ['PHYSICS〔第370便d〕', '`tests/exp-w370d-dopplershift.mjs`', '`dopplershift-370d`', '`behavior.dopplershift370d`', '`docs.dopplershift370d`', '開いている問い', 'どれも選ばない', 'SYSTEM_PROMPT は変えない', 'c₀ e^(−2ψ)']
-        .concat(['main', 'nominal'].flatMap((col) => ['gps', 'tower', 'sun'].flatMap((r) => [pm(J.real[col][r].clockMinus1), pm(J.real[col][r].read1Minus1)])));
+        .concat(['main', 'nominal'].flatMap((col) => ['gps', 'tower', 'sun'].flatMap((r) => [pm(J.real[col][r].clockMinus1), pm(J.real[col][r].read1Minus1)])))
+        .concat(['**追記(2026-12-13)—— 拡張した式での再計算**', '「式を拡張する。光のドップラー効果の式を「f_2=((c_2-v_2)/c_2)/((c_1-v_1)/c_1)*f_1*((1-(v_1/c_1)^2)^(1/2))/((1-(v_2/c_2)^2)^(1/2))」として再計算する」(2026-12-13)',
+          '`extMeasured`', '`extN`', '`gatesExt`', '`DECL.ext`', 'どちらも選んでいない', String(J.record.ext.maxAbsTwoInputs), String(J.record.ext.maxAbsDExtNFieldDiff)]);
       const strip = (x) => x.replace(/「[^」]*」/g, '').split('\n').filter((l) => !/^\*\*⑩ 言わないこと。\*\*|^- \*\*言わないこと\*\*/.test(l)).join('\n');
       const NOT = [/直した/, /確かめた/, /確認した/, /示した/, /再現した/, /解決した/, /照合した/, /導いた/, /反比例/, /無限速度/, /電荷/, /クーロン/, /伺って/, /κ/, /採用/];
       const cp = (a) => String.fromCodePoint(...a), rv = (x) => x.split('').reverse().join('');
@@ -143706,8 +143741,9 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const b0 = chk(sec, a466); bad.push(...b0);
       // 変異 2(原仮定者の文の 1 字・書かない語)
       const m1 = chk(sec.split('質量を持つと成立しない').join('質量を持つと成立しません'), a466).length > 0, m2 = chk(sec.replace('**⑨ 数えた範囲。**', '**⑨ 数えた範囲(直した)。**'), a466).length > 0;
-      if (!(m1 && m2)) bad.push('⑤ 変異が落ちない(' + [m1, m2].join(',') + ')');
-      cases.push(`① PHYSICS〔第370便d〕${sec.length} 字・必須の語 ${WANT.length} / ② AI_SPEC §466 ${a466.length} 字・${WANT_A.length} / ⑤ 書かない語 ${NOT.length}・名 ${NG.length}・変異 2`);
+      const m3 = chk(sec.split('として再計算する」').join('として再計算した」'), a466).length > 0;   // 追記(2026-12-13): 原仮定者の文の 1 字
+      if (!(m1 && m2 && m3)) bad.push('⑤ 変異が落ちない(' + [m1, m2, m3].join(',') + ')');
+      cases.push(`① PHYSICS〔第370便d〕${sec.length} 字・必須の語 ${WANT.length} / ② AI_SPEC §466 ${a466.length} 字・${WANT_A.length} / ⑤ 書かない語 ${NOT.length}・名 ${NG.length}・変異 3(追記の部を含む)`);
       // ③ 主の列の入力 = html の GR_SI_INPUTS の字
       const gi = HT.indexOf('const GR_SI_INPUTS={'), gb = gi >= 0 ? HT.slice(gi, HT.indexOf('};', gi)) : '';
       const num = (k) => { const m = new RegExp('\\b' + k + ':([0-9.eE+-]+)').exec(gb); return m ? Number(m[1]) : NaN; };
