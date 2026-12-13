@@ -3920,6 +3920,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
     note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
+  // ==== 第370便d の塊(ここから)====
+  // ---- 第370便d(原仮定者の文 2026-12-13「ドップラー効果の式については、局所光速と重力赤方偏移の関係を比較する検証を行う」):
+  //   **ドップラー効果の式(2026-12-12)と、局所光速・重力赤方偏移の机の器**(段 dopplershift-370d —— 正本 tests/out/dopplershift-w370d.json)。純関数の算術だけ —— **html を読まない**・
+  //   ほかの段の正本も lib も読まない(順序の依存なし)。1 プロセス。所要は第370便d の枝の実測 0.02 s(settleRun の 3 回を含む)
+  S('dopplershift-370d', 'node tests/exp-w370d-dopplershift.mjs', ['tests/out/dopplershift-w370d.json'], 1, { secSource: 'w370d-branch', node: true,
+    after: [],
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 6 例の山を運ぶ数えと実の数の 6 行を全部数えても 0.1 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/dopplershift-w370d.json': META_RUN.concat(['/elapsedS']) },
+    note: '第370便d: 門 7(運んだ比が宣言の値と 1e-9・場が同じ 2 例で読み 3 つが同じ・止まった 2 つの時計で運んだ比 = N1/N2・零試験・実の数 2 列 × 3 行が宣言の値と 1e-12・印字 7 桁・1 日のマイクロ秒)/読みの差は記録' }),
+  // ==== 第370便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
