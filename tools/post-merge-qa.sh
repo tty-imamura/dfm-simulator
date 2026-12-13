@@ -2269,6 +2269,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyrodir370c docs.gyrodir370c"
 #   (behavior.dopplershift370d —— 作り直しが正本と同じ・別に書いた式・門の作り直しと変異 / docs.dopplershift370d —— PHYSICS〔第370便d〕・AI_SPEC §466・主の列の入力・この塊)と、新しい段 dopplershift-370d
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.dopplershift370d docs.dopplershift370d"
 # ==== 第370便d の塊(ここまで)====
+# ==== 第370便f の塊(ここから)====
+# 第370便f(統括の検証項目 R580 —— 周期と長半径の関係の机の器・html を読まない・状態の札は変えない): 枝 f の新設 2 本
+#   (behavior.keplerdesk370f —— 器を走らせ直して正本と同じ・QA の中で別に書いた式・門・呼ぶだけ・変異 / docs.keplerdesk370f —— PHYSICS〔第370便f〕・AI_SPEC §467・段の行・.gitignore・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.keplerdesk370f docs.keplerdesk370f"
+# ==== 第370便f の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

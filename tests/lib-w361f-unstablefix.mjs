@@ -33,6 +33,7 @@ export const LIST = Object.freeze({
   'exp-w370b-twistdesk.mjs': 'one',   // 第370便b の器(一行の型)
   'exp-w370c-gyrodir.mjs': 'one',   // 第370便c の器(一行の型)
   'exp-w370d-dopplershift.mjs': 'one',   // 第370便d の器(一行の型)
+  'exp-w370f-keplerdesk.mjs': 'one',   // 第370便f の器(一行の型)
 });
 export const FIXED_361F = Object.freeze(Object.keys(LIST).filter((n) => LIST[n] === 'two'));
 export const GATE_LINE = '  if (!out.ok) process.exitCode = 1;';
