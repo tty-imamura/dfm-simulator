@@ -3920,6 +3920,17 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
     note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
+  // ==== 第370便c の塊(ここから)====
+  // ---- 第370便c(原仮定者の文(2026-12-13)の確認事項 1・2・統括の検証項目 R577): **歳差の向きの器**(段 gyrodir-370c —— 正本 tests/out/gyrodir-w370c.json。
+  //   16 体の〈自転軸を軸引きずりの回転軸へ向ける力〉を自転の向きに 90 度進めた向きと、今の式の歳差の経路の向きの差・太陽と 8 惑星の表・こま 3 例・零試験と否定の対照)。
+  //   **html を読まない**(純関数)。入力は tests/data-w318c-solar16-input.json(追跡)と、段 heatbudget-368b の正本 tests/out/heatbudget-w368b.json(/nums/C/g0・/nums/Lhat)・
+  //   その lib tests/lib-w368b-heatbudget.mjs の galaxyDeclOf を import する。1 プロセス。所要は第370便c の枝の実測 0.01 s の桁
+  S('gyrodir-370c', 'node tests/exp-w370c-gyrodir.mjs', ['tests/out/gyrodir-w370c.json'], 1, { secSource: 'w370c-branch', node: true,
+    after: ['heatbudget-368b'],   // 入力の正本を書く段(銀河の極と公転の極を読む)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 16 体の行とこまと零試験を全部数えても 1 s に満たず、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/gyrodir-w370c.json': META_RUN.concat(['/elapsedS']) },
+    note: '第370便c: 門 7(名の当て 16/16・16 体の差 ≤ 1e-14・9 行の角の印字・Ω̂ と L̂ の角・こま 3 例・零試験・否定の対照)/太陽と 8 惑星の表と、Ω̂ を L̂ に替えた比べる列(記録 —— 門にしない)' }),
+  // ==== 第370便c の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
