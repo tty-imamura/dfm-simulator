@@ -2251,6 +2251,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.mmPhaseDef369m docs.mmPhaseDef369m 
 #   docs.text369r —— アプリの字: 鍵 rot の表示の名(HUD・受理の文)・分布の字・🛟 の句・ヘルプ・🔄 の向きの字・〈反比例〉の句)と、世代を足した ui.selEditXY326c(選択粒子の編集の並び)・lint.diskDragName346b(名の世代)・docs.equations355e(EQ-194 までの写し)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.equations369r docs.text369r ui.selEditXY326c lint.diskDragName346b docs.equations355e"
 # ==== 第369便r の塊(ここまで)====
+# ==== 第370便f の塊(ここから)====
+# 第370便f(統括の検証項目 R580 —— 周期と長半径の関係の机の器・html を読まない・状態の札は変えない): 枝 f の新設 2 本
+#   (behavior.keplerdesk370f —— 器を走らせ直して正本と同じ・QA の中で別に書いた式・門・呼ぶだけ・変異 / docs.keplerdesk370f —— PHYSICS〔第370便f〕・AI_SPEC §467・段の行・.gitignore・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.keplerdesk370f docs.keplerdesk370f"
+# ==== 第370便f の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
