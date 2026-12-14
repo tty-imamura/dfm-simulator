@@ -1,0 +1,650 @@
+{
+ "version": "w370f-keplerdesk-1",
+ "generator": "tests/exp-w370f-keplerdesk.mjs",
+ "target": "tests/exp-w370f-keplerdesk.mjs",
+ "ruling": "統括の検証項目 R580",
+ "input": {
+  "GM": 132712440018000000000,
+  "c": 299792458,
+  "AU": 149597870700,
+  "aAU": {
+   "mars": 1.523679,
+   "venus": 0.723332,
+   "mercury": 0.387098
+  },
+  "eMercury": 0.20563593,
+  "nPhi": 16384,
+  "NOW": {
+   "L": -14,
+   "B": 10,
+   "mu": 0
+  },
+  "PN": {
+   "L": -4,
+   "B": 4,
+   "mu": 1
+  },
+  "NEG": {
+   "L": -14,
+   "B": 9,
+   "mu": 0
+  },
+  "eGrid": {
+   "from": 0,
+   "step": 7,
+   "below": 100,
+   "den": 100
+  },
+  "eTable": [
+   0,
+   0.01,
+   0.20563593,
+   0.5
+  ],
+  "sets": [
+   [
+    "mars"
+   ],
+   [
+    "mars",
+    "venus"
+   ],
+   [
+    "mars",
+    "venus",
+    "mercury"
+   ]
+  ],
+  "singles": [
+   "venus",
+   "mercury"
+  ]
+ },
+ "decl": {
+  "dkExact": "15 点の全部で、Δk = −11 ちょうど(整数の分数で等しい)",
+  "mercury": {
+   "kNow": [
+    -13.73508,
+    0.000005
+   ],
+   "kPN": [
+    -2.73508,
+    0.000005
+   ],
+   "dk": [
+    -11,
+    0.000005
+   ],
+   "local": [
+    -4.1766,
+    0.00005
+   ],
+   "transl": [
+    -9.5585,
+    0.00005
+   ]
+  },
+  "limit": [
+   [
+    -10,
+    1
+   ],
+   [
+    -9.999,
+    1.001
+   ],
+   [
+    -9.5585,
+    1.4415
+   ],
+   [
+    -6.6667,
+    4.3333
+   ]
+  ],
+  "limitH": 0.00005,
+  "length": {
+   "rgM": [
+    1476.625,
+    0.0005
+   ],
+   "daKm": [
+    -5.414,
+    0.0005
+   ],
+   "conjKm": [
+    10.829,
+    0.0005
+   ],
+   "rtUs": [
+    72.24,
+    0.005
+   ]
+  },
+  "ranging": [
+   {
+    "rmsKm": [
+     0.829993,
+     5e-7
+    ],
+    "dmu": [
+     8.24944e-8,
+     5e-13
+    ],
+    "rawKm": [
+     7.5431,
+     0.00005
+    ]
+   },
+   {
+    "rmsKm": [
+     1.62288,
+     5e-7
+    ],
+    "dmu": [
+     9.51797e-8,
+     5e-13
+    ],
+    "rawKm": [
+     7.5632,
+     0.00005
+    ]
+   },
+   {
+    "rmsKm": [
+     2.024852,
+     5e-7
+    ],
+    "dmu": [
+     1.02047e-7,
+     5e-13
+    ],
+    "rawKm": [
+     7.4728,
+     0.00005
+    ]
+   }
+  ],
+  "singles": {
+   "venus": [
+    0.5926,
+    0.00005
+   ],
+   "mercury": [
+    2.0177,
+    0.00005
+   ]
+  },
+  "why": "幅は、前に数えた数の印字の最後の桁の半分(印字の桁で合う事を見る)。〈立つ/立たない〉は門にしない"
+ },
+ "printedDecl": [
+  [
+   "円軌道の式の k(今の計算)",
+   "−14",
+   0
+  ],
+  [
+   "円軌道の k(1PN)",
+   "−3",
+   0
+  ],
+  [
+   "水星の k(1PN)",
+   "−2.74",
+   2
+  ],
+  [
+   "係数の差",
+   "−11",
+   0
+  ],
+  [
+   "局所重力の分",
+   "−4.18",
+   2
+  ],
+  [
+   "並進引きずりの分",
+   "−9.56",
+   2
+  ],
+  [
+   "円の極限の並進引きずり",
+   "−10",
+   0
+  ],
+  [
+   "円の極限の 1PN の速さの項",
+   "+1",
+   0
+  ],
+  [
+   "長半径の差(km)",
+   "5.4",
+   1
+  ],
+  [
+   "外合の片道の差(km)",
+   "10.8",
+   1
+  ],
+  [
+   "往復の時間(マイクロ秒)",
+   "72",
+   0
+  ],
+  [
+   "二乗平均の根の下の端(km)",
+   "0.8",
+   1
+  ],
+  [
+   "二乗平均の根の上の端(km)",
+   "2.0",
+   1
+  ]
+ ],
+ "notHere": [
+  {
+   "what": "水星の k −13.73(在位の字 —— 水星のサンプルを、エンジンそのもので測った値)",
+   "why": "この器は一次の式の値だけを数える(エンジンを走らせない)。式の値は −13.73508 で、小数 2 桁の印字は −13.74 —— 在位の印字 −13.73 と最後の桁で違う。k は e だけに依るので、入力の組の違いではない(別の量)"
+  },
+  {
+   "what": "近点から近点の周期で取った k の −20 対 −9(在位の字)",
+   "why": "この器の式は恒星の周期の k だけ(近点から近点の周期への置き換えの式を、この器は持たない —— 新しい式を足さない)"
+  },
+  {
+   "what": "連星の 2 つの置き方の k と近点(等質量・離心率 0.2)",
+   "why": "試験粒子の式だけ(2 体の質量の比の項を、この器は持たない)"
+  },
+  {
+   "what": "比べる形の規則を光に当てた曲がり",
+   "why": "光の則を、この器は持たない"
+  }
+ ],
+ "notClaim": [
+  "周期と長半径の関係が立った/立たない、とは書かない(状態の札は、立っていない、のまま —— 数えの結果の記録)",
+  "暦の要素を全部合わせ直した後に何が残るかは、この器は測らない",
+  "測距の数は、円軌道で、合わせるのは GM だけ、の条件つきの数(実の測距の残りとは、比べる条件が違う)",
+  "1PN と同じ形の比べる列を、今の計算とは書かない・観測の値と照らさない"
+ ],
+ "grid": [
+  {
+   "e": 0,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.07,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.14,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.21,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.28,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.35,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.42,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.49,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.56,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.63,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.7,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.77,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.84,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.91,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  },
+  {
+   "e": 0.98,
+   "dk": "-11/1",
+   "isMinus11": true,
+   "isZero": false
+  }
+ ],
+ "numerDiff": "(Λ + μ の差 -11) + e² × (2B + μ の差 11)",
+ "mercury": {
+  "e": 0.20563593,
+  "kNow": -13.735080775478721,
+  "kPN": -2.73508077547872,
+  "dk": -11.000000000000002,
+  "local": -4.176612816347521,
+  "transl": -9.558467959131201
+ },
+ "limit": [
+  {
+   "e": 0,
+   "transl": -10,
+   "pnSpeed": 1
+  },
+  {
+   "e": 0.01,
+   "transl": -9.998999899989998,
+   "pnSpeed": 1.0010001000100008
+  },
+  {
+   "e": 0.20563593,
+   "transl": -9.558467959131201,
+   "pnSpeed": 1.4415320408688004
+  },
+  {
+   "e": 0.5,
+   "transl": -6.666666666666667,
+   "pnSpeed": 4.333333333333333
+  }
+ ],
+ "length": {
+  "rgM": 1476.6250382504018,
+  "daKm": -5.41429180691814,
+  "conjKm": 10.82858361383628,
+  "rtUs": 72.24053390853669,
+  "infKm": 0,
+  "ratioOverRg": -3.6666666666666665
+ },
+ "ranging": [
+  {
+   "names": "mars",
+   "dmu": 8.249442214671252e-8,
+   "rmsKm": 0.8299930552772009,
+   "rawKm": 7.543057369770151
+  },
+  {
+   "names": "mars+venus",
+   "dmu": 9.517971876106677e-8,
+   "rmsKm": 1.6228798575469787,
+   "rawKm": 7.563229535652511
+  },
+  {
+   "names": "mars+venus+mercury",
+   "dmu": 1.0204665850852816e-7,
+   "rmsKm": 2.024852245737323,
+   "rawKm": 7.472795188929306
+  }
+ ],
+ "singles": [
+  {
+   "name": "venus",
+   "rmsKm": 0.5926110680519344
+  },
+  {
+   "name": "mercury",
+   "rmsKm": 2.0176562033202243
+  }
+ ],
+ "zero": {
+  "dkAllZero": true,
+  "daKm": 0,
+  "rmsKm": [
+   0,
+   0,
+   0
+  ]
+ },
+ "neg": {
+  "notMinus11": 14,
+  "dkAt0": "-11/1",
+  "dkAt098": "-5891/99"
+ },
+ "printed": [
+  {
+   "name": "円軌道の式の k(今の計算)",
+   "printed": "−14",
+   "digits": 0,
+   "value": -14,
+   "rounded": -14,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "円軌道の k(1PN)",
+   "printed": "−3",
+   "digits": 0,
+   "value": -3,
+   "rounded": -3,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "水星の k(1PN)",
+   "printed": "−2.74",
+   "digits": 2,
+   "value": -2.73508077547872,
+   "rounded": -2.74,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "係数の差",
+   "printed": "−11",
+   "digits": 0,
+   "value": -11.000000000000002,
+   "rounded": -11,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "局所重力の分",
+   "printed": "−4.18",
+   "digits": 2,
+   "value": -4.176612816347521,
+   "rounded": -4.18,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "並進引きずりの分",
+   "printed": "−9.56",
+   "digits": 2,
+   "value": -9.558467959131201,
+   "rounded": -9.56,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "円の極限の並進引きずり",
+   "printed": "−10",
+   "digits": 0,
+   "value": -10,
+   "rounded": -10,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "円の極限の 1PN の速さの項",
+   "printed": "+1",
+   "digits": 0,
+   "value": 1,
+   "rounded": 1,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "長半径の差(km)",
+   "printed": "5.4",
+   "digits": 1,
+   "value": 5.41429180691814,
+   "rounded": 5.4,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "外合の片道の差(km)",
+   "printed": "10.8",
+   "digits": 1,
+   "value": 10.82858361383628,
+   "rounded": 10.8,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "往復の時間(マイクロ秒)",
+   "printed": "72",
+   "digits": 0,
+   "value": 72.24053390853669,
+   "rounded": 72,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "二乗平均の根の下の端(km)",
+   "printed": "0.8",
+   "digits": 1,
+   "value": 0.8299930552772009,
+   "rounded": 0.8,
+   "sameAtPrinted": true
+  },
+  {
+   "name": "二乗平均の根の上の端(km)",
+   "printed": "2.0",
+   "digits": 1,
+   "value": 2.024852245737323,
+   "rounded": 2,
+   "sameAtPrinted": true
+  }
+ ],
+ "engineK": {
+  "printed": "−13.73",
+  "formulaRounded2": -13.74,
+  "sameAtPrinted": false
+ },
+ "gates": {
+  "dkExact15": true,
+  "mercury5": true,
+  "limit4": true,
+  "length": true,
+  "ranging6": true,
+  "singles4": true,
+  "zero": true,
+  "negControl": true,
+  "printedDigits": true,
+  "finite": true
+ },
+ "ok": true,
+ "elapsedS": 0.117,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第370便f",
+  "target": "tests/exp-w370f-keplerdesk.mjs",
+  "targetSha256": "d82709ce2992cdb18fe790aeaa74a0309f9f4a1037fc18eb64d9036d43491b87",
+  "generatedAt": "2026-12-13T15:26:24.639Z",
+  "inputs": [],
+  "code": [
+   {
+    "file": "tests/exp-w370f-keplerdesk.mjs",
+    "bytes": 16542,
+    "sha256": "d82709ce2992cdb18fe790aeaa74a0309f9f4a1037fc18eb64d9036d43491b87",
+    "mtime": "2026-12-13T15:26:24.480Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-13T14:29:50.769Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-13T14:29:50.741Z"
+   }
+  ],
+  "codeSha256": "033ba5fd41c1c871639d6850c7ab0c5a254fcb76fb9e91171f69d4aad0438a66",
+  "harnessVersion": "w370f-keplerdesk-1",
+  "stage": "keplerdesk",
+  "engine": "Node(html を読まない —— 純関数の式と、整数の分数)・1 プロセス",
+  "notClaim": [
+   "周期と長半径の関係が立った/立たない、とは書かない(状態の札は、立っていない、のまま —— 数えの結果の記録)",
+   "暦の要素を全部合わせ直した後に何が残るかは、この器は測らない",
+   "測距の数は、円軌道で、合わせるのは GM だけ、の条件つきの数(実の測距の残りとは、比べる条件が違う)",
+   "1PN と同じ形の比べる列を、今の計算とは書かない・観測の値と照らさない"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 82,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  }
+ }
+}

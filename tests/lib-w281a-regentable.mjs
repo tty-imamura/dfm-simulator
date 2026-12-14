@@ -3920,6 +3920,58 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
     note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
+  // ==== 第370便a の塊(ここから)====
+  // ---- 第370便a: **論文 2 の 2 つの検査の器**(段 carryforms-370a —— 正本 tests/out/carryforms-w370a.json)。自己を運ぶ式の 2 つの書き方(分子に自分を入れた平均と v を分けた形)の差 6 群 × 2000 組/
+  //   否定の対照/玩具/天体が 2 つ(回る枠 4 配置と足した場合 36・並進の枠)/公開の lib carriedVelocity の列。html を読まない純関数・入力のファイルは無い・1 プロセス。
+  //   after は import する tests/lib-w335b-carryledger.mjs を使う段 carryledger-335b の after を写す(順序だけ)。所要は第370便a の枝の実測 0.2 s
+  S('carryforms-370a', 'node tests/exp-w370a-carryforms.mjs', ['tests/out/carryforms-w370a.json'], 1, { secSource: 'w370a-branch', node: true,
+    after: ['obscompare', 'samplestatus', 'inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'axialfield-333b', 'ledger-334b', 'binarylaw-334d'],
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力のファイルが無い)—— 12 000 組と天体が 2 つの 40 場合を全部数えても 0.2 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/carryforms-w370a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第370便a: 2 つの書き方の差の最大(全桁 —— record)・否定の対照 (C)(D)・玩具の 2 つの運び方/天体が 2 つ((B)・定義の列・(C) の閉じた形・足した場合 36)/公開の lib の列' }),
+  // ==== 第370便a の塊(ここまで)====
+  // ==== 第370便b の塊(ここから)====
+  // ---- 第370便b(原仮定者の文(2026-12-07)「軸引きずりの捻れ: …」・統括の検証項目 R576): **〈捻れ〉の試しの形の机の器**(段 twistdesk-370b —— 正本 tests/out/twistdesk-w370b.json)。
+  //   公開の lib 11 本(第347便e・h・第348便h・c・第350便b・第351便c・第352便k・第353便p・zf・zk・第337便c)を相対の import で呼ぶ。入力のファイルは無い・順序 after に lockdef-353zk・cancelstd-353p
+  //   (同じ lib を import する段 —— lockdef-353zk の after は threecols-353zf ほか)。**診断だけ**。**html を読まない**(来歴の対象は純関数の lib —— 領域の宣言なし)。1 プロセス。
+  //   正本は第338便c の settleRun で書く。仮の値の lib が閉包に入る(正本の最上位に provisional: true)。所要は第370便b の枝の実測 1 s
+  S('twistdesk-370b', 'node tests/exp-w370b-twistdesk.mjs', ['tests/out/twistdesk-w370b.json'], 2, { secSource: 'w370b-branch', node: true,
+    after: ['lockdef-353zk', 'cancelstd-353p'],
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない・入力のファイルが無い)—— 全部を走らせても数 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/twistdesk-w370b.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS', '/wallSec'] },   // 入力のファイルが無い器 —— /meta/inputs/*/mtime は外す
+    note: '第370便b: 零の場面 4/手順と lib の数の相対の差 4/6 つの形 × 読み 2 の 4 つの比べの欄数(各 20 欄)/地球 ÷ 金星の比/並べる列/火星の仮の衛星の格子 56 点 × 2/観測の熱流との桁の差(並べるだけ)' }),
+  // ==== 第370便b の塊(ここまで)====
+  // ==== 第370便c の塊(ここから)====
+  // ---- 第370便c(原仮定者の文(2026-12-13)の確認事項 1・2・統括の検証項目 R577): **歳差の向きの器**(段 gyrodir-370c —— 正本 tests/out/gyrodir-w370c.json。
+  //   16 体の〈自転軸を軸引きずりの回転軸へ向ける力〉を自転の向きに 90 度進めた向きと、今の式の歳差の経路の向きの差・太陽と 8 惑星の表・こま 3 例・零試験と否定の対照)。
+  //   **html を読まない**(純関数)。入力は tests/data-w318c-solar16-input.json(追跡)と、段 heatbudget-368b の正本 tests/out/heatbudget-w368b.json(/nums/C/g0・/nums/Lhat)・
+  //   その lib tests/lib-w368b-heatbudget.mjs の galaxyDeclOf を import する。1 プロセス。所要は第370便c の枝の実測 0.01 s の桁
+  S('gyrodir-370c', 'node tests/exp-w370c-gyrodir.mjs', ['tests/out/gyrodir-w370c.json'], 1, { secSource: 'w370c-branch', node: true,
+    after: ['heatbudget-368b'],   // 入力の正本を書く段(銀河の極と公転の極を読む)
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 16 体の行とこまと零試験を全部数えても 1 s に満たず、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/gyrodir-w370c.json': META_RUN.concat(['/elapsedS']) },
+    note: '第370便c: 門 7(名の当て 16/16・16 体の差 ≤ 1e-14・9 行の角の印字・Ω̂ と L̂ の角・こま 3 例・零試験・否定の対照)/太陽と 8 惑星の表と、Ω̂ を L̂ に替えた比べる列(記録 —— 門にしない)' }),
+  // ==== 第370便c の塊(ここまで)====
+  // ==== 第370便d の塊(ここから)====
+  // ---- 第370便d(原仮定者の文 2026-12-13「ドップラー効果の式については、局所光速と重力赤方偏移の関係を比較する検証を行う」):
+  //   **ドップラー効果の式(2026-12-12)と、局所光速・重力赤方偏移の机の器**(段 dopplershift-370d —— 正本 tests/out/dopplershift-w370d.json)。純関数の算術だけ —— **html を読まない**・
+  //   ほかの段の正本も lib も読まない(順序の依存なし)。1 プロセス。所要は第370便d の枝の実測 0.02 s(settleRun の 3 回を含む)
+  S('dopplershift-370d', 'node tests/exp-w370d-dopplershift.mjs', ['tests/out/dopplershift-w370d.json'], 1, { secSource: 'w370d-branch', node: true,
+    after: [],
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 6 例の山を運ぶ数えと実の数の 6 行を全部数えても 0.1 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/dopplershift-w370d.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイル 0(/meta/inputs は空 —— META_RUN の inputs の Pointer は当たらない)
+    note: '第370便d: 門 7(運んだ比が宣言の値と 1e-9・場が同じ 2 例で読み 3 つが同じ・止まった 2 つの時計で運んだ比 = N1/N2・零試験・実の数 2 列 × 3 行が宣言の値と 1e-12・印字 7 桁・1 日のマイクロ秒)/読みの差は記録' }),
+  // ==== 第370便d の塊(ここまで)====
+  // ==== 第370便f の塊(ここから)====
+  // ---- 第370便f(統括の検証項目 R580): **周期と長半径の関係の机の器**(段 keplerdesk-370f —— 正本 tests/out/keplerdesk-w370f.json。係数 k の一次の式の差〔整数の分数で 15 点〕・
+  //   水星の e での内訳・円の極限・長半径の一定の差・模した測距の 3 例・零試験・否定の対照・公開の文書の在位の字の印字の桁)。**html を読まない**・ファイルを読まない・1 プロセス。
+  //   ほかの段の正本も lib も読まない(順序の依存なし)。所要は第370便f の枝の実測 0.1 s
+  S('keplerdesk-370f', 'node tests/exp-w370f-keplerdesk.mjs', ['tests/out/keplerdesk-w370f.json'], 2, { secSource: 'w370f-branch', node: true,
+    after: [],
+    quickVerify: false, quickVerifyWhy: '純関数だけ(html を読まない)—— 式と測距を全部数えても 0.1 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/keplerdesk-w370f.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイルは 0 本(/meta/inputs/*/mtime は当たる所が無い)
+    note: '第370便f: 門 10(Δk = −11 ちょうど 15 点・水星の k と内訳・円の極限・長半径の差・測距の 3 例と比べる列・零試験・否定の対照・在位の字の印字の桁)—— 状態の札は変えない' }),
+  // ==== 第370便f の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
