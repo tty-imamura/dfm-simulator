@@ -143952,7 +143952,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const head = htmlTx371e.slice(Math.max(0, i0 - 4000), i0);
         const WANT = ['f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)',
           'f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)', 'f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))',
-          '「λ_0 = c_0 / f_0」', '(2026-12-19)', '視線に沿った 1 次元', '開いている問い'];
+          '「λ_0 = c_0 / f_0」', '原仮定者の文(2026-12-19 —— 原文のまま)', '視線に沿った 1 次元', '開いている問い'];
         const miss = WANT.filter((w) => head.indexOf(w) < 0);
         if (typeof D !== 'function') bad.push('① HP.dfmDoppler1d が無い');
         if (miss.length) bad.push('① 読み口の注に原文の字が無い: ' + miss.join(' / '));
