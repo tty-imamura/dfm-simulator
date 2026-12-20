@@ -2274,6 +2274,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.dopplershift370d docs.dopplershift3
 #   (behavior.keplerdesk370f —— 器を走らせ直して正本と同じ・QA の中で別に書いた式・門・呼ぶだけ・変異 / docs.keplerdesk370f —— PHYSICS〔第370便f〕・AI_SPEC §467・段の行・.gitignore・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.keplerdesk370f docs.keplerdesk370f"
 # ==== 第370便f の塊(ここまで)====
+# ==== 第371便e の塊(ここから)====
+# 第371便e(統括の検証項目 R585 —— 光のドップラー効果の読み口・ドップラーの器の 2026-12-19 の列・回る箱の器の記録の欄・ダイモスの行): 枝 e の新設 2 本
+#   (behavior.doppler1d371e —— 読み口 HP.dfmDoppler1d と器の正本の列がビットで同じ・零試験・拒否の文・計算の物理に繋がない / behavior.boxrotlong371e —— 記録の欄 long の形・門は今のまま)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.doppler1d371e behavior.boxrotlong371e"
+# ==== 第371便e の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

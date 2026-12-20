@@ -17,6 +17,14 @@
 // ■ 言わないこと: 「背景の回転は、どの量でも検知できない」とは書かない(門で見たのは 3 つの量だけ)。光線のずれは読み(門ではない)—— 2 つの読みのどちらも選ばない。
 //   現実の宇宙が箱である・回っている、とは書かない。G > 0 の軌道・閉じた系の全部を回す形は、この本の外。
 //
+// ■ 追記(第371便e —— 記録の欄 long を足す。**門は今のまま —— 1/4 回転の終わりで幅の内(lib の gatesOf)。欄 long には閾を置かない・並べるだけ**):
+//   ① 本の刻み(appStepDt)で 1 回転まで延ばした走り —— 1/8 回転ごとの 3 量(相対の位置 ÷ 距離・相対の速さ・時計の比の差 —— lib の rotCompare)と、
+//      3 量それぞれが幅(lib の rotTol)を初めて越えた歩と時刻
+//   ② 刻み 2 倍・1/2・1/4 の同じ走り(1/4 回転の終わりと 1 回転の終わり —— 歩の数は、門と同じ式 round(2π·回転/Ω/刻み)。4 × 1/4 回転の歩でも並べる)
+//   ③ 座標変換慣性の鍵(universeBox.inertia)だけを外した写しの、同じ 2 走行(回る・回らない)の 1/4 回転 —— 共動の輪 24 粒と固有運動の 2 粒に分けた 3 量
+//      (鍵ありの同じ分けも並べる)
+//   延ばした走りは、背景の回転の検知の可否を言わない(差の原因 —— 刻みの誤差・座標変換慣性の近似・ほか —— は分けていない)。
+//   重い走り(本と写しの步)は、門を作る runAll と別の関数 runLong(1 回だけ)。QA の作り直しの比べは、今の欄のまま(long は器の記録)。
 // 使い方: node tests/exp-w369q-boxrot.mjs   W369Q_OUT=<json>(試走)・W369Q_TARGET=<html>(既定 beta/index.html)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +39,7 @@ import * as L from './lib-w369q-boxrot.mjs';
 const REGEN_SCOPE = {"presets":["boxrot"],"roots":["HP.allPresets","HP.validatePreset","T","appStepDt","ctx","makeSim","xkLockPhysicsCopy"],"core":true,"consts":[],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w369q-boxrot-2';
+export const HARNESS_VERSION = 'w369q-boxrot-3';
 export const OUT_MAIN = 'tests/out/boxrot-w369q.json';
 export const BOOK_ID = 'boxrot';
 const SELF = fileURLToPath(import.meta.url);
@@ -42,7 +50,20 @@ export const NOT_CLAIM = Object.freeze([
   '「背景の回転は、どの量でも内部から検知できない」とは主張しない —— 門で見たのは相対の位置・相対の速さ・時計の比の 3 つの量だけ',
   '光線のずれ(箱の座標での光子のずれ ÷ 飛んだ距離)は読みで、門ではない —— 読みの割れる所で、どちらの読みも選ばない',
   '現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)',
-  'G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)']);
+  'G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)',
+  // 追記(記録の欄 long)
+  '延ばした走り(1 回転・刻みを変えた走り・座標変換慣性を外した写し)は記録で、門ではない —— 閾を置かない。背景の回転が検知できる・できない、とは書かない(差の原因は分けていない)']);
+
+// 記録の欄 long の宣言(走らせる前に置いた —— 閾ではない)
+export const LONG_DECL = Object.freeze({
+  dtFactors: Object.freeze([2, 1, 0.5, 0.25]),   // 本の刻み(appStepDt)に掛ける数
+  turns: 1,                                       // 延ばす先(1 回転)
+  marksPerTurn: 8,                                // 本の刻みの走りの印(1/8 回転ごと)
+  ringIdx: Object.freeze([1, 24]),                // 共動の輪の粒の添字(両端を含む)
+  properIdx: Object.freeze([25, 26]),             // 固有運動の粒の添字
+  dropQuarterDtOneTurn: true,                     // 刻み 1/4 の 1 回転(78 540 歩)を落とす —— 落とさない走りの所要が 243 s(1/4 の刻みの 1 回転だけで 114 s)で、
+                                                  //   器の所要が数分を越えたため(記録の欄 droppedOneTurn に書く)。落とした刻みも、1/4 回転の終わりまでは走らせる
+});
 
 /** 本を組む(受理器 → 物理対応ロックの写し → makeSim → build)—— loadPreset の build の前と同じ並び */
 function buildBook(H, preset) {
@@ -112,6 +133,72 @@ export function runAll(H) {
     timing: { wallSec: (Date.now() - t0) / 1000 } };
 }
 
+/** 3 量の比べの行(回る走行 B を箱の座標へ戻す —— deriveAll と同じ式)。idx = 見張りの添字の範囲 */
+function rowsOf(A, B, om, lo = 1, hi = B.n - 1) {
+  const ang = -om * B.t, rows = [];
+  for (let i = lo; i <= hi; i++) {
+    const rA = [A.x[i] - A.x[0], A.y[i] - A.y[0]], rB = L.rotate(B.x[i] - B.x[0], B.y[i] - B.y[0], ang);
+    const vbi = [B.vx[i] + om * B.y[i], B.vy[i] - om * B.x[i]], vb0 = [B.vx[0] + om * B.y[0], B.vy[0] - om * B.x[0]];
+    const vB = L.rotate(vbi[0] - vb0[0], vbi[1] - vb0[1], ang), vA = [A.vx[i] - A.vx[0], A.vy[i] - A.vy[0]];
+    rows.push({ rA, rB, vA, vB, tauA: A.tau[i] / A.t, tauB: B.tau[i] / B.t });
+  }
+  return rows;
+}
+const q3 = (c) => ({ dPos: c.dPos, dVel: c.dVel, dTau: c.dTau });
+
+/** 記録の欄 long の重い走り(html の步 —— 1 回だけ)。生の値を返す(閾は置かない) */
+export function runLong(H) {
+  const book = clone(H.HP.allPresets().find((q) => q.id === BOOK_ID)), om = book.universeBox.omega;
+  const appDt = H.evalExpr('appStepDt')(buildBook(H, book).S), tol = L.DECL.rotTol, LD = LONG_DECL;
+  const t0 = Date.now(), runs = [];
+  for (const f of LD.dtFactors) {
+    const dt = appDt * f, Nq = Math.round((2 * Math.PI * L.DECL.turn) / om / dt), N1 = Math.round((2 * Math.PI * LD.turns) / om / dt);
+    const drop = LD.dropQuarterDtOneTurn && f === 0.25, Nrun = drop ? Nq : Math.max(N1, 4 * Nq);
+    const marksAt = f === 1 ? Array.from({ length: LD.marksPerTurn }, (_, j) => Math.round((j + 1) * N1 / LD.marksPerTurn)) : [];
+    const B = buildBook(H, book).S, A = buildBook(H, unRotated(book)).S;
+    const first = { dPos: null, dVel: null, dTau: null }, at = {}, marks = [], tr = Date.now();
+    let nanAt = null;
+    for (let k = 1; k <= Nrun; k++) {
+      B.step(dt); A.step(dt);
+      const c = L.rotCompare(rowsOf(A, B, om));
+      for (const q of ['dPos', 'dVel', 'dTau']) if (first[q] === null && k <= N1 && !(c[q] < tol)) first[q] = { step: k, t: B.t, value: c[q] };
+      if (k === Nq) at.quarter = { step: k, t: B.t, ...q3(c) };
+      if (k === N1) at.oneTurn = { step: k, t: B.t, ...q3(c) };
+      if (k === 4 * Nq) at.fourQuarters = { step: k, t: B.t, ...q3(c) };
+      if (marksAt.includes(k)) marks.push({ step: k, t: B.t, turns: B.t * om / (2 * Math.PI), ...q3(c) });
+      if (A.hasNaN() || B.hasNaN()) { nanAt = k; break; }
+    }
+    runs.push({ dtFactor: f, dt, stepsQuarter: Nq, stepsOneTurn: N1, stepsRun: Nrun, droppedOneTurn: drop, at, first, marks, nanAt, wallSec: (Date.now() - tr) / 1000 });
+  }
+  // ③ 座標変換慣性の鍵だけを外した写し(回る・回らない)の 1/4 回転 —— 本の刻み
+  const noKey = clone(book); delete noKey.universeBox.inertia;
+  const Nq = Math.round((2 * Math.PI * L.DECL.turn) / om / appDt);
+  const BN = buildBook(H, noKey), AN = buildBook(H, unRotated(noKey));
+  for (let k = 0; k < Nq; k++) { BN.S.step(appDt); AN.S.step(appDt); }
+  const BK = buildBook(H, book).S, AK = buildBook(H, unRotated(book)).S;
+  for (let k = 0; k < Nq; k++) { BK.step(appDt); AK.step(appDt); }
+  const split = (A, B) => ({ ring: q3(L.rotCompare(rowsOf(A, B, om, LD.ringIdx[0], LD.ringIdx[1]))), proper: q3(L.rotCompare(rowsOf(A, B, om, LD.properIdx[0], LD.properIdx[1]))), all: q3(L.rotCompare(rowsOf(A, B, om))) });
+  const noInertia = { steps: Nq, dt: appDt, coordInertia: { withKey: BK.hasCoordInertia === true, withoutKey: BN.S.hasCoordInertia === true }, warningsWithoutKey: BN.warnings,
+    withKey: split(AK, BK), withoutKey: split(AN.S, BN.S), nan: BN.S.hasNaN() || AN.S.hasNaN() };
+  return { appDt, rotTol: tol, runs, noInertia, wallSec: (Date.now() - t0) / 1000 };
+}
+
+/** 記録の欄 long の形を整える(数は変えない —— 印字の桁は 7 桁の指数) */
+export function deriveLong(raw) {
+  const fx = (x) => (typeof x === 'number' && Number.isFinite(x) ? Number(x.toExponential(6)) : x);
+  const ft = (x) => Number(x.toFixed(6));
+  const pt = (o) => (o ? { step: o.step, t: ft(o.t), dPos: fx(o.dPos), dVel: fx(o.dVel), dTau: fx(o.dTau) } : null);
+  return {
+    label: '記録 —— 門ではない・閾を置かない(背景の回転の検知の可否は言わない —— 差の原因は分けていない)',
+    decl: LONG_DECL, appDt: raw.appDt, rotTol: raw.rotTol,
+    runs: raw.runs.map((r) => ({ dtFactor: r.dtFactor, dt: r.dt, stepsQuarter: r.stepsQuarter, stepsOneTurn: r.stepsOneTurn, stepsRun: r.stepsRun, droppedOneTurn: r.droppedOneTurn,
+      quarter: pt(r.at.quarter), oneTurn: pt(r.at.oneTurn), fourQuarters: pt(r.at.fourQuarters),
+      firstOverTol: Object.fromEntries(Object.entries(r.first).map(([q, v]) => [q, v ? { step: v.step, t: ft(v.t), value: fx(v.value) } : null])),
+      marks: r.marks.map((m) => ({ step: m.step, t: ft(m.t), turns: Number(m.turns.toFixed(4)), dPos: fx(m.dPos), dVel: fx(m.dVel), dTau: fx(m.dTau) })), nanAt: r.nanAt })),
+    noInertia: raw.noInertia,
+  };
+}
+
 /** 生の値から 3 量の比べ・輪の比・読みを導く(器と lib の式だけ —— 標準の形で settleRun が包む部分) */
 export function deriveAll(raw) {
   const { A, B, K } = raw, om = raw.count.omega, ang = -om * B.t, rows = [];
@@ -147,7 +234,10 @@ export async function main() {
   const H = loadHtmlHeadless(html);
   console.log('第369便q boxrot(版 ' + HARNESS_VERSION + ')・1 プロセス');
   const raw = runAll(H), timing = raw.timing; delete raw.timing;
-  const St = settleRun(() => deriveAll(clone(raw)));
+  // 記録の欄 long の所要は、正本に書かない(秒は走りごとに動く —— 段の表の揮発の欄は /elapsedS と /timing/wallSec だけ)。標準出力にだけ出す
+  const rawLong = runLong(H), longSec = { all: rawLong.wallSec, runs: rawLong.runs.map((r) => [r.dtFactor, r.wallSec]) }; delete rawLong.wallSec; for (const r of rawLong.runs) delete r.wallSec;
+  console.log('記録の欄 long の所要(秒): ' + JSON.stringify(longSec));
+  const St = settleRun(() => ({ ...deriveAll(clone(raw)), long: deriveLong(clone(rawLong)) }));
   St.value.selfTest = L.selfTest();
   L.finish(St.value, St.meta.unstable);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w369q-boxrot.mjs', target: TARGET, targetSha256,

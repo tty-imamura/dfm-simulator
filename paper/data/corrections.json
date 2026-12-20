@@ -48,7 +48,8 @@
     "第273便e": { "commit": null, "parent": "33ca33a", "note": "本便(コミット前に書いた台帳なので commit は null)" },
     "第277便a": { "commit": null, "parent": "410f028", "note": "本便(コミット前に書いた台帳なので commit は null)。取得依頼 C の回答・2 系統の外部調査の転写便。" },
     "第278便a": { "commit": null, "parent": "d09f2ea", "note": "本便(コミット前に書いた台帳なので commit は null)。確認依頼 第 5 回の回答と取得依頼 D の回答(2 系統の外部調査)の転写便。" },
-    "第279便e": { "commit": null, "parent": "0624159", "note": "本便(コミット前に書いた台帳なので commit は null)。第69報で閉じた観測レコードの裁定(AM7′・AN1・AN2・AN3・AM8′)の転写便。" }
+    "第279便e": { "commit": null, "parent": "0624159", "note": "本便(コミット前に書いた台帳なので commit は null)。第69報で閉じた観測レコードの裁定(AM7′・AN1・AN2・AN3・AM8′)の転写便。" },
+    "第371便e": { "commit": null, "parent": "8f7e857", "note": "本便(コミット前に書いた台帳なので commit は null)。ダイモスの周期の候補行(2026-09-15 の intake)の値の訂正 1 件。" }
   },
   "records": {
     "SOL-89b3bd11": {
@@ -5060,6 +5061,19 @@
           "reason": "AN3: 公表の膨らませた ± を sigma 列に置き、形式 1σ を note に置く規約(`formal_sigma=`・`uncertainty_kind=published-inflated`)を書き足した。値は動いていない。",
           "sourceHash": "1408757d47f818e266abe753d221caf0ab722d0f026f41827a782e639202e45a",
           "previousSourceHash": "3022e46cfcbe151428036c48d8c65e5a3045efe50fd625bf59d210ccfcaadbd4"
+        }
+      ]
+    },
+    "SOL-d88bc21a": {
+      "file": "solar-observations.csv", "body": "Deimos", "quantity": "orbital_period_candidate",
+      "revisions": [
+        {
+          "revision": 1, "date": "2026-12-20", "wave": "第371便e", "commit": null,
+          "field": "value", "previous": "109114.816", "current": "109074.816",
+          "markKey": "corrected", "kind": "correction",
+          "reason": "転写者側の訂正。行の値 109114.816 s は、同じ行の note の orig 1.26244 d を 1 d = 86400 s で換算した 109074.816 s(1.26244 × 86400 = 109074.816)と 40 s 違っていた。同じ量の 2026-09-14 の intake の候補行(SOL-cbd2c240)の値も 109074.816 s である。**外の資料(一次資料・NSSDC の表)は、この訂正のために照らしていない** —— 照らしたのは、行の中の note の値と、その換算だけである。note の他の欄(differs from requester-held 109123.2 s・spread=30.41 ほか)は、前の値のときに書かれた字のまま残した。アプリの状況の表の値(109074.885274 s)は、この行の外で、触っていない。",
+          "sourceHash": "01af0f2188c6e77f7676fe3089022147ab0a58c45dae6e7c3a655b634da39435",
+          "previousSourceHash": "56e194b1d39a0512ec18c77b8248bf894ce5454a2dfebaeb6305e94cfba89ff2"
         }
       ]
     }
