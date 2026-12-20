@@ -142319,7 +142319,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (!(js(J.decl) === js(D) && D.angTol === 1e-10 && D.closedTol === 1e-10 && D.workTol === 1e-12 && D.heatRatio === 0.7 && D.heatTol === 1e-6 && D.tiltTol === 1e-10 && D.destTol === 1e-6
           && D.mainRateTol === 1e-6 && D.mainTiltTol === 1e-9 && D.zeroBooks.length === 5 && D.rejectCases.length === 9 && js(D.stepList) === js([360, 720, 1440, 2880]))) bad.push('① 門の宣言(角 1e-10・閉じた形 1e-10・仕事 1e-12・熱の比 0.7 ± 1e-6・刻み 1e-10・行き先 1e-6 rad・本 5 本・受けない 9 例)');
         const G = L.gatesFrom(J);
-        if (!(js(G) === js(J.gates) && Object.keys(G).length === 28 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
+        if (!(js(G) === js(J.gates) && Object.keys(G).length === 36 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
         cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・門 ${Object.values(G).filter(Boolean).length}/${Object.keys(G).length}(歳差の率 ÷ |Ω| ${J.uniform.rho0.rateOverOm}・閉じた形との差 ${J.uniform.closed.maxDev}・熱の比 ${J.ledger.heatRatio}・本の主 ${J.book.main.azPerOrbitDeg}°/公転)`);
         // ② 軽い部分の測り直し
         const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
@@ -142333,8 +142333,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const P = H.HP.allPresets(), bk = P.find((q) => q.id === 'twoBodyGyro3d');
         const sd = bk && bk.physics && bk.physics.relativeDrag && bk.physics.relativeDrag.spinDrag;
         const okDecl = !!bk && bk.emoji === '🔄' && sd && sd.gyro === 'on' && sd.axial === 'on' && !sd.axisHold && bk.bodies.length === 2
-          && js(bk.bodies[0].gyro) === js({ g: 1, rho: 0.5 }) && !bk.bodies[1].gyro && !bk.claims && !bk.fitRecord;
-        if (!okDecl) bad.push('③ 本の宣言(🔄・本の鍵 gyro:"on" と axial:"on"・axisHold なし・2 体・受け手の gyro {g 1, rho 0.5}・源に gyro なし・claims と fitRecord なし)');
+          && js(bk.bodies[0].gyro) === js({ g: 1, rho: 0 }) && !bk.bodies[1].gyro && !bk.claims && !bk.fitRecord;   // 第371便ab: 受け手の主は ρ 0(前は ρ 0.5 —— 今は器の比べる列)
+        if (!okDecl) bad.push('③ 本の宣言(🔄・本の鍵 gyro:"on" と axial:"on"・axisHold なし・2 体・受け手の gyro {g 1, rho 0}・源に gyro なし・claims と fitRecord なし)');
         // ③′ 源のモーメントの宣言(名指しで外した本の照合 —— 第324便b の作法): (ア) 🔄 の sourceMoment は字のとおり {kind:"obs"}(鍵は kind だけ)
         //   (イ) 内蔵の本で sourceMoment を宣言する本の id の集合は字のとおり 3 本 —— 変異の写し(宣言を外す・kind を変える・別の本に足す)で落ちる
         const SM_IDS368 = ['alphaCenABInertial3dJ', 'psrDoubleABInertial3d', 'twoBodyGyro3d'];
@@ -142398,6 +142398,52 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           cases.push(`④ 名指しで外した守りの照合: (ア) 🔄 の spinDrag ${js(sd4(bk))}・invSq・理論の参照 ${H.HP.extractLawRefs(bk.description || '').join(',')} / (イ) bevel ${sets4(P).bevel.join('・')}・新しい鍵 ${sets4(P).newKeys.join('・')}・在位の axial:"on" ${sets4(P).axialOn.join('・')} / (ウ) 変異 ${res4.filter((x) => /落ちる$/.test(x)).length}/${res4.length} で落ちる`);
         }
         // ==== 第368便(統合の後の直し 2)の塊(ここまで)====
+        // ==== 第371便ab の塊(ここから —— 動かなかった分を自転のエネルギーへ: 帳簿の列・零試験・自転の列の型と往復)====
+        // ⑤ (ア) 帳簿の列 6 つが状態の契約の一覧 INERTIAL_DRAG3_GYRO_SC に在る・読み口の版 w371a-1 と列(q・spinE・spinK・spinL)
+        //   (イ) 対象の html で軽く測り直す(🔄 の写し・受け手 g 0.3・ρ 0 / g 1・ρ 0 / g 0.3・ρ 1 × 360 步): 帳簿の閉じ |熱 + Σ Q_B − Σ Q| ÷ Σ Q ≤ 1e-12・
+        //       g 1 は s が 1 bit 同じで Σ Q = 0・ρ 1 は熱 = Σ Q(1 bit)で s が 1 bit 同じ・ρ 0 は熱 0 で s が増える
+        //   (ウ) 正本の spin の欄(Z2〜Z5・Z9)が門 s_* の元(門は ① で作り直し済み)・Z9 の写しの欄 2 つ(宣言した軸の + へ・受理で拒否)が在る
+        {
+          const SC5 = H.evalExpr('INERTIAL_DRAG3_GYRO_SC'), need5 = ['inertialDrag3GyroQ', 'inertialDrag3GyroSpinE', 'inertialDrag3GyroSpinK', 'inertialDrag3GyroSpinLx', 'inertialDrag3GyroSpinLy', 'inertialDrag3GyroSpinLz'];
+          const miss5 = need5.filter((k) => SC5.indexOf(k) < 0);
+          if (miss5.length) bad.push('⑤(ア) 状態の契約の一覧に帳簿の列が無い: ' + miss5.join(','));
+          const run5 = (g, rho) => { const q = cl368(bk); q.bodies[0].gyro = { g, rho }; const v = H.HP.validatePreset(q); if (!v.ok) return { err: (v.errors || []).join('/') };
+            const S = H.HP.coord3d.makeSim(); S.build(v.preset); const s0 = S.spin[0]; for (let k = 0; k < 360; k++) S.step(q.physics.stepDt);
+            return { s0, s1: S.spin[0], st: H.evalExpr('inertialDrag3GyroStateOf')(S) }; };
+          const a5 = run5(0.3, 0), b5 = run5(1, 0), c5 = run5(0.3, 1);
+          if (a5.err || b5.err || c5.err) bad.push('⑤(イ) 写しを受理しない: ' + [a5.err, b5.err, c5.err].filter(Boolean).join(' ; '));
+          else {
+            const st = a5.st, okV = st && st.version === 'w371a-1' && ['q', 'spinE', 'spinK'].every((k) => typeof st[k] === 'number') && Array.isArray(st.spinL) && st.spinL.length === 3;
+            if (!okV) bad.push('⑤(ア) 読み口の版と列: ' + (st ? st.version : 'null'));
+            const cl5 = st.q > 0 ? Math.abs(st.heat + st.spinE - st.q) / st.q : NaN;
+            if (!(cl5 <= 1e-12 && st.heat === 0 && a5.s1 > a5.s0)) bad.push('⑤(イ) g 0.3・ρ 0: 閉じ ' + cl5 + '・熱 ' + st.heat + '・s ' + a5.s0 + ' → ' + a5.s1);
+            if (!(Object.is(b5.s0, b5.s1) && b5.st.q === 0 && b5.st.spinE === 0)) bad.push('⑤(イ) g 1: s が動いた/Σ Q が 0 でない');
+            if (!(Object.is(c5.s0, c5.s1) && Object.is(c5.st.heat, c5.st.q) && c5.st.spinE === 0)) bad.push('⑤(イ) ρ 1: 熱 ≠ Σ Q か s が動いた');
+            cases.push(`⑤ 帳簿の列 ${need5.length - miss5.length}/${need5.length}・読み口 ${st.version}・g 0.3 ρ 0 の 360 步: 閉じ ${cl5}・s ${a5.s0} → ${a5.s1}・g 1 と ρ 1 は s が 1 bit 同じ`);
+          }
+          const Z5 = J.spin || {};
+          if (!(Z5.z9 && Z5.z9.a && !Z5.z9.a.err && Z5.z9.u && Z5.z9.u.acceptedNow === true && Array.isArray(Z5.cases) && Z5.cases.length === 6)) bad.push('⑤(ウ) 正本の spin の欄(6 例・Z9 の写しの欄 2 つ)');
+        }
+        // ⑥ 受け手の自転の列の型(gyro を宣言した本だけ Float64 —— 本の鍵だけの写しは Float32 のまま)と、チェックポイント(ckSnapOne → ckRestoreOne)・
+        //   複製(simStateCopyInto + inertialDragCkSnap/Restore)・宣言の保存と読み込み(validatePreset → build)の往復: 型と値が 1 bit 同じ(g 0.3・ρ 0 —— 120 步 + 120 步)
+        {
+          const mk6 = (noBody) => { const q = cl368(bk); if (noBody) delete q.bodies[0].gyro; else q.bodies[0].gyro = { g: 0.3, rho: 0 }; const v = H.HP.validatePreset(q); const S = H.HP.coord3d.makeSim(); S.build(v.preset); return { S, dt: q.physics.stepDt, pre: v.preset }; };
+          const st6 = (S) => [S.spin.constructor.name, ...Array.from(S.spin), S.sax[0], S.say[0], S.saz[0], S.x[0], S.inertialDrag3GyroSpinE, S.inertialDrag3GyroQ, S.inertialDrag3GyroHeat];
+          const A6 = mk6(false); for (let k = 0; k < 120; k++) A6.S.step(A6.dt);
+          const ck6 = H.evalExpr('ckSnapOne')(A6.S), C6 = mk6(false);
+          H.evalExpr('simStateCopyInto')(C6.S, A6.S); H.evalExpr('inertialDragCkRestore')(C6.S, H.evalExpr('inertialDragCkSnap')(A6.S));
+          for (let k = 0; k < 120; k++) A6.S.step(A6.dt);
+          const B6 = mk6(false); H.evalExpr('ckRestoreOne')(B6.S, ck6); for (let k = 0; k < 120; k++) B6.S.step(B6.dt);
+          for (let k = 0; k < 120; k++) C6.S.step(C6.dt);
+          const re6 = H.HP.validatePreset(cl368(A6.pre)), R6 = H.HP.coord3d.makeSim(); R6.build(re6.preset);
+          const a6 = st6(A6.S), same6 = (x) => a6.length === x.length && a6.every((v, i) => Object.is(v, x[i]));
+          const typ6 = [A6.S.spin.constructor.name, ck6.arrs.spin.constructor.name, R6.spin.constructor.name, mk6(true).S.spin.constructor.name];
+          if (!(typ6.join(',') === 'Float64Array,Float64Array,Float64Array,Float32Array')) bad.push('⑥ 自転の列の型(本・チェックポイント・読み込み・本の鍵だけ): ' + typ6.join(','));
+          if (!same6(st6(B6.S))) bad.push('⑥ チェックポイントの往復が 1 bit 同じでない');
+          if (!same6(st6(C6.S))) bad.push('⑥ 複製の往復が 1 bit 同じでない');
+          cases.push(`⑥ 自転の列の型 ${typ6.join('・')}・チェックポイントと複製の往復 ${same6(st6(B6.S)) && same6(st6(C6.S)) ? '1 bit 同じ' : '違う'}(s ${a6[1]})`);
+        }
+        // ==== 第371便ab の塊(ここまで)====
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.gyro368a', bad.length === 0,

@@ -3,8 +3,11 @@
 //   式 dŝ/dt = g [ ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ ](g = 効き具合・ρ = 2 つの経路の比率・Ω = 受け手に掛かる軸引きずり回転の合成)。
 //   原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し):「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」
 //   原仮定者の文(2026-12-06):「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」
+//   第371便ab(版 lib-2): 歳差の経路の動かなかった分を自転のエネルギーへ —— 原仮定者の文(2026-12-13)「自転軸が安定した天体では、全て歳差の経路になる」
+//   「歳差の経路で、歳差運動に繋がらなかったエネルギーが、パワーボール効果で回転エネルギーになる」。式は Q = (1 − g) I|ω_T||Ω⊥|² dt・Q_A = ρQ(熱)・Q_B = (1 − ρ)Q(自転へ)・
+//   s′ = sgn(s)√(s² + 2Q_B/I)・s = 0 の間は Q_B も熱の列へ(向きの決め方は原仮定者の文に無い —— 開いている問い)。門の幅は走らせる前に置いた(DECL の spin・main の欄)。
 // ■ 門の幅は、走らせる前に置いた(結果を見て変えない)。
-export const LIB_VERSION = 'w368a-gyro-lib-1';
+export const LIB_VERSION = 'w368a-gyro-lib-3';
 export const BOOK_ID = 'twoBodyGyro3d';
 const D2R = Math.PI / 180;
 
@@ -18,8 +21,8 @@ export const DECL = Object.freeze({
   angTol: 1e-10, ratioTol: 1e-3, libRateTol: 1e-3,
   /** (c″) 経路 A の閉じた形 tan(θ/2) = tan(θ₀/2) e^(−g|Ω|t) との角の最大(ρ = 1) */
   closedTol: 1e-10,
-  /** (d) 仕事の比・熱の比 g 0.3 ÷ g 0(ρ = 0)= 0.7 の幅 */
-  workTol: 1e-12, heatRatio: 0.7, heatTol: 1e-6,
+  /** (d) 仕事の比・熱の比 g 0.3 ÷ g 0(ρ = 0)= 0.7 の幅(第371便ab: 熱の列は ρ 0 で 0 に成ったので、比は Σ(ΔQ ÷ |ω_T|)—— 步ごとの Q の (1 − g) の因子 —— で読む。幅は前のまま) */
+  workTol: 1e-12, heatRatio: 0.7, heatTol: 1e-6, heatRatioRead: 'sum(dQ/|wT|)',
   /** (e) 刻み(步/公転)と傾きのずれ(ρ = 0) */
   stepList: Object.freeze([360, 720, 1440, 2880]), tiltTol: 1e-10,
   /** 本 🔄(宣言 A2)の走り: 8 公転・360 步/公転 */
@@ -40,6 +43,13 @@ export const DECL = Object.freeze({
   destRatios: Object.freeze([0.5, 0.9, 1, 1.1, 2]), destSunTiltDeg: 6, destRk4Steps: 200000, destRk4T: 2000, destTol: 1e-6,
   /** 拒否の表(受理器が拒否する宣言) */
   rejectCases: Object.freeze(['oldRule', 'withAxisHold', 'gOut', 'rhoOut', 'onlyG', 'onlyRho', 'unknownKey', 'noBookKey', 'bookKeyBad']),
+  /** 第371便ab: 動かなかった分を自転へ(本 🔄 の写し・8 公転・360 步/公転)。Z5 = g × ρ の 6 例・閉じ 2 つ(帳簿 = (熱 + Σ Q_B − Σ Q) ÷ Σ Q・
+   *  エネルギー = (状態の s から数えた ½I(s_end² − s_0²) − Σ Q_B) ÷ Σ Q_B)の幅。Z9 = s 0・g 0.3・ρ 0 の 1 体(本の動きは〈熱の列へ〉だけ —— 宣言した軸の + へ・受理で拒否は写しの欄) */
+  spinG: Object.freeze([0.3, 0.7]), spinRho: Object.freeze([0, 0.5, 1]), spinOrbits: 8, closeTol: 1e-12, z9: Object.freeze({ g: 0.3, rho: 0, spin: 0 }), z3Spin: Math.fround(0.05),
+  /** 本 🔄 の主(g 1・ρ 0)の門: 1 公転の歳差の角 50.62° ± 1%(rho0Deg・rho0Tol と同じ幅)・8 公転の終わりの傾き 30° ± 1e-6° */
+  mainDeg: 50.62, mainDegTol: 0.01, mainTiltDeg: 30, mainTiltTolDeg: 1e-6,
+  /** 比べる列 ρ 0.5(本の前の主の宣言 —— 器の中の例だけ) */
+  rhoCtl: 0.5,
 });
 
 export const NOT_CLAIM = Object.freeze([
@@ -47,6 +57,7 @@ export const NOT_CLAIM = Object.freeze([
   '実在の天体の歳差の率・自転軸の傾きを説明したとは言わない・再現したとは言わない',
   '〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない',
   '軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)',
+  's = 0 の天体で、動かなかった分がどちら向きの自転に成るかは決めていない(本の動きは熱の列へ —— 開いている問い)・自転の増えは、実在の天体の自転を説明したとは言わない',
 ]);
 
 /* ───────── 小さな道具 ───────── */
@@ -109,11 +120,21 @@ export function gatesFrom(J, D = DECL) {
   g.c4_k1 = !!(J.k1 && J.k1.length === 2 && J.k1.every((r) => r.same === true));
   g.d_work = !!(J.ledger && J.ledger.workRatioMax <= D.workTol);
   g.d_heat = !!(J.ledger && Math.abs(J.ledger.heatRatio - D.heatRatio) <= D.heatTol);
+  // 第371便ab: 動かなかった分を自転へ(Z2・Z3・Z4・帳簿の閉じ・Z5・Z9)
+  const P = J.spin || {}, cs = P.cases || [], fin = (x) => typeof x === 'number' && Number.isFinite(x);
+  g.s_z2 = !!(P.z2 && P.z2.spinSame === true && P.z2.q === 0 && P.z2.spinE === 0);
+  g.s_z3 = !!(P.z3 && P.z3.heatIsQ === true && P.z3.spinSame === true && (P.z3.baseHeatSame === null || P.z3.baseHeatSame === true));
+  g.s_z4 = !!(P.z4 && P.z4.heat === 0 && fin(P.z4.eClose) && Math.abs(P.z4.eClose) <= D.closeTol);
+  g.s_ledger = cs.length === D.spinG.length * D.spinRho.length && cs.every((r) => fin(r.ledgerClose) && Math.abs(r.ledgerClose) <= D.closeTol);
+  g.s_z5 = cs.length === D.spinG.length * D.spinRho.length && cs.every((r) => r.spinE === 0 ? r.spinSame === true : (fin(r.eClose) && Math.abs(r.eClose) <= D.closeTol));
+  g.s_z9 = !!(P.z9 && P.z9.i && P.z9.i.heatIsQ === true && P.z9.i.spinZero === true && P.z9.i.q > 0 && fin(P.z9.i.ledgerClose) && Math.abs(P.z9.i.ledgerClose) <= D.closeTol);
   g.e_step = !!(J.steps && J.steps.every((r) => r.tiltDev <= D.tiltTol));
   g.f_copy = !!(J.copy && J.copy.canon === true && J.copy.toParticle === true && J.copy.moved > 0);
   g.reject = !!(J.reject && J.reject.length === D.rejectCases.length && J.reject.every((r) => r.rejected === true));
   const B = J.book || {};
-  g.book_main_rate = !!(B.main && B.rho0 && Math.abs(B.main.azPerOrbitDeg / (0.5 * B.rho0.azPerOrbitDeg) - 1) <= D.mainRateTol);
+  g.book_main_rate = !!(B.main && B.rho0 && Math.abs(B.main.azPerOrbitDeg / ((1 - B.main.rho) * B.rho0.azPerOrbitDeg) - 1) <= D.mainRateTol);   // 第371便ab: (1 − ρ) は主の宣言の値から(前は 0.5 の字)
+  g.book_main_deg = !!(B.main && B.main.firstOrbitDeg > 0 && Math.abs(B.main.firstOrbitDeg - D.mainDeg) <= D.mainDeg * D.mainDegTol);
+  g.book_main_keep = !!(B.main && Math.abs(B.main.tiltEndDeg - D.mainTiltDeg) <= D.mainTiltTolDeg);
   g.book_main_tilt = !!(B.main && Math.abs(B.main.thetaEnd - B.main.thetaClosed) <= D.mainTiltTol);
   g.book_rho0 = !!(B.rho0 && B.rho0.firstOrbitDeg > 0 && Math.abs(B.rho0.firstOrbitDeg - D.rho0Deg) <= D.rho0Deg * D.rho0Tol);
   g.book_gratio = !!(B.g03 && B.rho0 && Math.abs(B.g03.firstOrbitDeg / B.rho0.firstOrbitDeg - D.gRatio) <= D.gRatio * D.gRatioTol);
