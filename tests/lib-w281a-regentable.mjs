@@ -3868,7 +3868,7 @@ export const REGEN_STEPS = [
   // ---- 第368便a(原仮定者の文(2026-11-24)・(2026-12-06)・統括の検証項目 R566): **ジャイロトルク効果を運動の計算に —— 2 つの経路(起こす/倒す・歳差)と比率のノブ の器**
   //   (段 gyro-368a —— 正本 tests/out/gyro-w368a.json・lib tests/lib-w368a-gyro.mjs —— 〔第359便c〕の lib の率と照らす)。html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・
   //   歳差だけの形の写し(経路 A を外した html)を一時の場所に書いて読む。他の正本は読まない。1 プロセス。所要は第368便a の枝の実測 167 s
-  S('gyro-368a', 'node tests/exp-w368a-gyro.mjs', ['tests/out/gyro-w368a.json'], 555, { secSource: 'w368a-branch', node: true,
+  S('gyro-368a', 'node tests/exp-w368a-gyro.mjs', ['tests/out/gyro-w368a.json'], 567, { secSource: 'w368a-branch', node: true,
     after: ['inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'supply-337a', 'charonInput'],   // 順序だけ(〔第359便c〕の lib を import する —— その閉包の第331便c・第337便l・第341便g の lib が、出典の正本の名を書くだけ。段 gyroadopt-359c と同じ 10 段。この器は、その正本を読まない)
     quickVerify: false, quickVerifyWhy: '零試験・符号の表・刻み・本の 8 公転の列を全部走らせて 3 分の桁で、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/gyro-w368a.json': META_RUN.concat(['/elapsedS', '/timing/*/wallSec']) },
@@ -3904,7 +3904,7 @@ export const REGEN_STEPS = [
   // ---- 第369便q(原仮定者の文(2026-10-01)「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。…」):
   //   **回る背景の箱の本 🌀 boxrot の器**(段 boxrot-369q —— 正本 tests/out/boxrot-w369q.json・lib tests/lib-w369q-boxrot.mjs。座標変換慣性 universeBox.inertia:"coordinate")。
   //   html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・引く本は 🌀 の 1 本(presets ["boxrot"])。他の正本は読まない。1 プロセス。所要は第369便q の枝の実測 28 s
-  S('boxrot-369q', 'node tests/exp-w369q-boxrot.mjs', ['tests/out/boxrot-w369q.json'], 30, { secSource: 'w369q-branch', node: true, after: ['obscompare', 'samplestatus'],
+  S('boxrot-369q', 'node tests/exp-w369q-boxrot.mjs', ['tests/out/boxrot-w369q.json'], 158, { secSource: 'w369q-branch', node: true, after: ['obscompare', 'samplestatus'],
     quickVerify: false, quickVerifyWhy: '本と写し 5 本の 1/4 回転(4909 步)を全部走らせて門にする(短い窓を持たない —— 全部で 28 s の桁)',
     volatilePaths: { 'tests/out/boxrot-w369q.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
     note: '第369便q: 回る背景の箱(箱の Ω)と回転を 0 にした写しの 1/4 回転の相対の量(位置・速さ・時計の比)/kFrame 0 の写しの輪の飛び/共動の輪の保ち/走り直しの指紋/'
