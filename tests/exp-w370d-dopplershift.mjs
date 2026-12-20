@@ -22,6 +22,18 @@
 //   extN(ext × N₁/N₂)・sqrtC1overC2(√(c₁/c₂))・dExt(ext − 運んだ比)・dExtN(extN − 運んだ比)。実の数の行に extMinus1・extNMinus1。
 //   門 5 つ(gatesExt —— 幅は DECL.ext に、走らせる前に置いた)。前の読み 1・2・3 の列と、前の門 7 つは、そのまま(経過)。
 //   重力の成分を、式の隣に時計の則として書くか、式の中に √(c₁/c₂) として入れるかは、選ばない(数は同じ —— 書き方の違い)。
+// 追記(第371便e —— 原仮定者の文 2026-12-19。字のまま):
+//   「決定力場を局所光速で進む光の方向を正とした場合の、「移動速度による変換」は「f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2)」と定義する。これにより、発光体から見て、自分の速度に関わらず、相対的に同じ距離は同じ位相の数で光が届く」
+//   「光速に近付く事による当事者時間の遅れによるローレンツ変換は「f_2 = f_1 * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2)」」・「重力による赤方偏移は「f_2 = f_1 * (c_1/c_2)^(1/2)」」
+//   「これらを合わせると、光のドップラー効果の式は「f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」となる」
+//   「基準光速での周波数は「f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)」であり、受け手では「f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))」となる」・「λ_0 = c_0 / f_0」
+//   例ごとに足す列 —— d1219Motion・d1219Lorentz・d1219Gravity(3 つの因子)・d1219(合わせた比)・d1219F0・d1219Lambda0・d1219F2FromF0(c₀ を介した鎖)・
+//   dD1219(d1219 − 運んだ比)・d1219OverCarried(d1219 ÷ 運んだ比)。入力は前の列 ext と同じ(c = その場の局所光速・v = 絶対時間の速度・視線に沿った 1 次元)。
+//   **記録の動く例が、この式と合わない事は、数えの結果の記録 —— 門にしない・閾を置かない・合わせに行かない**(記録の運んだ比は、発光体の時計の 1 周期ごとに山を 1 つ発する数え方)。
+//   **記録の動く例を、式の確かめとして書かない。** 斜めや直交する光での v の読みと、動く発光体を止まった受け手が読む振動数にこの式を当てるかは、開いている問い(どの読みも選ばない)。
+//   干渉計の計算の段(2026-12-19 の原文 —— l = c = f_1 = 6・v = 0 と v = 3 の往復の位相の数 12)を、原文の字の算術のまま、欄 mm1219 に再び数える。
+//   門 3 つ(gates1219 —— 零試験・c₀ を介した鎖の閉じ・干渉計の原文の数)。前の列(読み 1・2・3・拡張した式)と、前の門 12 は、そのまま(経過)。
+//   アプリの読み口 HP.dfmDoppler1d(beta/index.html)は、同じ字の式の純関数 —— この器は html を読まない。同じ入力で同じ値に成る事は、QA が html の読み口と、この正本の列を照らす。
 // 使い方: node tests/exp-w370d-dopplershift.mjs   W370D_OUT=<json>(試走)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +42,7 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { settleRun } from './lib-w338c-recheck.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w370d-dopplershift-1';
+export const HARNESS_VERSION = 'w370d-dopplershift-2';
 export const OUT_MAIN = 'tests/out/dopplershift-w370d.json';
 export const TARGET = 'tests/exp-w370d-dopplershift.mjs';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -42,7 +54,11 @@ export const NOT_CLAIM = Object.freeze([
   '確かめた範囲は、止まった点質量の場・視線に沿った運動だけ',
   // 追記(2026-12-13)
   '拡張した式(2026-12-13)の重力の成分を、式の隣に時計の則として書くか、式の中に √(c₁/c₂) として入れるかは、選ばない(数は同じ)',
-  '拡張した式で数えたのは、止まった点質量の場・視線に沿った運動だけ(横向きの運動・動く場は数えていない)']);
+  '拡張した式で数えたのは、止まった点質量の場・視線に沿った運動だけ(横向きの運動・動く場は数えていない)',
+  // 追記(2026-12-19 の式)
+  '2026-12-19 の式と、記録の運んだ比の差は、数えの結果の記録(門にしない・閾を置かない・合わせに行かない)—— 記録の動く例を、式の確かめとして書かない',
+  '2026-12-19 の式は、視線に沿った 1 次元の入力だけで数えた —— 斜めや直交する光での v の読みと、動く発光体を止まった受け手が読む振動数にこの式を当てるかは、開いている問い(どの読みも選ばない)',
+  '式を光の則から導いた、とは書かない(2026-12-19 の式は、置かれた定義)']);
 
 // 宣言(走らせる前に置いた —— 門の幅と、比べる値)
 export const DECL = Object.freeze({
@@ -89,6 +105,18 @@ export const DECL = Object.freeze({
     staticOneExact: true,    // (iv) 止まった a と、実の数 2 列 × 3 行で ext = 1(丁度)
     relNsqrtC: 1e-12,        // (v) 6 例で N₁/N₂ = √(c₁/c₂)
     sameField: Object.freeze(['e', 'f']), fieldDiff: Object.freeze(['a', 'b', 'c', 'd']) }),
+  // 追記(2026-12-19 の式 —— 走らせる前に置いた門の幅と、原文の数)。式の字は、2026-12-19 の文の式のまま。
+  d1219: Object.freeze({
+    formula: 'f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)',
+    f0: 'f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)',
+    f2FromF0: 'f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))',
+    lambda0: 'λ_0 = c_0 / f_0',
+    inputs: 'c = その場の局所光速 c₀ e^(−2ψ)・v = 絶対時間の速度(光の進む向きを正)・視線に沿った 1 次元・c₀ = DECL.c0・f_1 = 1',
+    relChain: 1e-12,         // (i) 6 例で f₀ を介した f₂ と、合わせた比が相対 1e-12 の内
+    zeroExact: true,         // (ii) 零試験(場が同じ・止まる)で、3 つの因子と合わせた比が 1(丁度)
+    relMM: 1e-12,            // (iii) 干渉計の計算の段の数(原文の値)と相対 1e-12 の内
+    mm: Object.freeze({ l: 6, c: 6, f1: 6, vs: Object.freeze([0, 3]),
+      ref: Object.freeze({ v0: Object.freeze({ out: 6, back: 6, total: 12 }), v3: Object.freeze({ out: 6, back: 6, total: 12 }) }) }) }),
 });
 
 // ガウス・ルジャンドル(n 点)の節と重み
@@ -129,6 +157,26 @@ export function extFormula(c1, v1, c2, v2) {
   return ((c2 - v2) / c2) / ((c1 - v1) / c1) * Math.sqrt(1 - (v1 / c1) ** 2) / Math.sqrt(1 - (v2 / c2) ** 2);
 }
 
+/** 2026-12-19 の式(字のまま —— 3 つの因子・合わせた比・c₀ を介した鎖。f_1 = 1)。アプリの読み口 HP.dfmDoppler1d と同じ字の式。 */
+export function doppler1219(c1, v1, c2, v2, c0 = DECL.c0, f1 = 1) {
+  const motion = ((c1 - v1) / c1) / ((c2 - v2) / c2);
+  const lorentz = ((1 - (v1 / c1) ** 2) / (1 - (v2 / c2) ** 2)) ** (1 / 2);
+  const gravity = (c1 / c2) ** (1 / 2);
+  const ratio = motion * lorentz * gravity;
+  const f0 = f1 * ((c1 - v1) / c1) * (1 - (v1 / c1) ** 2) ** (1 / 2) * (c1 / c0) ** (1 / 2);
+  const f2FromF0 = f0 / (((c2 - v2) / c2) * (1 - (v2 / c2) ** 2) ** (1 / 2) * (c2 / c0) ** (1 / 2));
+  return { motion, lorentz, gravity, ratio, f0, lambda0: c0 / f0, f2FromF0 };
+}
+
+/** 干渉計の計算の段(2026-12-19 の原文の算術のまま —— 往路 f_a = f_1 (c−v)/c・鏡 f_2 = f_a c/(c−v)・復路 f_b = f_1 (c+v)/c・
+ *  往路の距離 l_a = l (1 + v/(c−v))・復路 l_b = l (1 − v/(c+v))・位相の数 = 距離 × 周波数 ÷ 光速)。 */
+export function mm1219(l, c, f1, v) {
+  const fa = f1 * (c - v) / c, fMirror = fa * c / (c - v), fb = f1 * (c + v) / c;
+  const la = l * (1 + v / (c - v)), lb = l * (1 - v / (c + v));
+  const out = la * fa / c, back = lb * fb / c;
+  return { v, fa, fMirror, fb, la, lb, out, back, total: out + back };
+}
+
 /** 1 例: 運んだ比(Richardson 2 段)と、読み 1・2・3(受け手の場は、着いた時の位置で読む)。 */
 export function caseRow(r1, v1, r2, v2, k, c0 = DECL.c0, delta = DECL.delta) {
   const K = carryKit(k, c0);
@@ -141,9 +189,14 @@ export function caseRow(r1, v1, r2, v2, k, c0 = DECL.c0, delta = DECL.delta) {
   const read1 = (c2 - v2) / (c1 - v1) * g, read2 = (1 - b2) / (1 - b1) * g, NN = K.N(r1) / K.N(rr), read3 = read2 * NN;
   // 追記(2026-12-13): 拡張した式 —— 2 つの入れ方と、時計の重力の成分の比を掛けた値
   const ext = extFormula(c1, v1, c2, v2), extMeasured = extFormula(c0, v1 * c0 / c1, c0, v2 * c0 / c2), extN = ext * NN;
+  // 追記(2026-12-19 の式): 3 つの因子・合わせた比・c₀ を介した鎖(入力は ext と同じ)
+  const D9 = doppler1219(c1, v1, c2, v2, c0);
   return { carried: m, read1, read2, read3, N1overN2: NN, c2overc1: c2 / c1, rRecv: rr,
     d1: read1 - m, d2: read2 - m, d3: read3 - m, carriedDelta1: R1,
-    ext, extMeasured, extN, sqrtC1overC2: Math.sqrt(c1 / c2), dExt: ext - m, dExtN: extN - m };
+    ext, extMeasured, extN, sqrtC1overC2: Math.sqrt(c1 / c2), dExt: ext - m, dExtN: extN - m,
+    in1219: { c1, v1, c2, v2, c0 },
+    d1219Motion: D9.motion, d1219Lorentz: D9.lorentz, d1219Gravity: D9.gravity, d1219: D9.ratio,
+    d1219F0: D9.f0, d1219Lambda0: D9.lambda0, d1219F2FromF0: D9.f2FromF0, dD1219: D9.ratio - m, d1219OverCarried: D9.ratio / m };
 }
 
 /** 実の数の 1 行(止まった 2 つの時計・発光体が下): d = ψ₁ − ψ₂ を差の式で。r2 = null は遠方。 */
@@ -151,8 +204,12 @@ export function realRow(GM, r1, r2, c = DECL.cLight) {
   const d = r2 === null ? GM / (c * c * r1) : GM / (c * c) * (r2 - r1) / (r1 * r2);
   // 追記(2026-12-13): 拡張した式(止まった 2 つの時計 —— c₁ = c・c₂ = c e^(2d) の局所光速・v = 0)と、それに N₁/N₂ = e^(−d) を掛けた値の − 1(log と expm1 で桁を落とさない)
   const ext = extFormula(c, 0, c * Math.exp(2 * d), 0);
+  // 追記(2026-12-19 の式): 止まった 2 つの時計(v = 0)では、移動速度とローレンツの因子は 1・重力の因子は (c₁/c₂)^(1/2) = e^(−d)。
+  //   − 1 は、桁を落とさない様に log と expm1 で(log((c₁/c₂)^(1/2)) = −d —— c₂/c₁ = e^(2d) の作り方から)。
+  const D9 = doppler1219(c, 0, c * Math.exp(2 * d), 0, c);
   return { dpsi: d, clockMinus1: Math.expm1(-d), read1Minus1: Math.expm1(2 * d), read2Minus1: 0, read3Minus1: Math.expm1(-d), usPerDay: d * DECL.secPerDay * 1e6,
-    extMinus1: ext - 1, extNMinus1: Math.expm1(Math.log(ext) - d) };
+    extMinus1: ext - 1, extNMinus1: Math.expm1(Math.log(ext) - d),
+    d1219MotionLorentzMinus1: D9.motion * D9.lorentz - 1, d1219Minus1: Math.expm1(Math.log(D9.motion * D9.lorentz) - d) };
 }
 
 export function realCols() {
@@ -176,7 +233,11 @@ export function compute() {
     f: caseRow(r1, 0.3, r2, 0.3, 0),
   };
   const zero = caseRow(r1, 0, r2, 0, 0);
-  return { cases, zero: { carried: zero.carried, read1: zero.read1, read2: zero.read2, read3: zero.read3 }, real: realCols() };
+  const M = DECL.d1219.mm;
+  return { cases, zero: { carried: zero.carried, read1: zero.read1, read2: zero.read2, read3: zero.read3 }, real: realCols(),
+    // 追記(2026-12-19 の式): 零試験(場が同じ・止まる)の 3 つの因子と合わせた比・干渉計の計算の段
+    zero1219: { motion: zero.d1219Motion, lorentz: zero.d1219Lorentz, gravity: zero.d1219Gravity, ratio: zero.d1219 },
+    mm1219: Object.fromEntries(M.vs.map((v) => ['v' + v, mm1219(M.l, M.c, M.f1, v)])) };
 }
 
 const relOk = (x, y, tol) => Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) <= tol * Math.max(Math.abs(x), Math.abs(y));
@@ -207,6 +268,16 @@ export function gatesExtOf(V) {
   };
 }
 
+/** 追記(2026-12-19 の式)の門 3 つ(幅は DECL.d1219 —— 走らせる前に置いた)。記録の動く例と式の差は、門にしない。 */
+export function gates1219Of(V) {
+  const C = V.cases, E = DECL.d1219, all = Object.keys(DECL.carryRef), Z = V.zero1219;
+  return {
+    d1219Chain: all.every((n) => relOk(C[n].d1219F2FromF0, C[n].d1219, E.relChain) && C[n].d1219 === C[n].d1219Motion * C[n].d1219Lorentz * C[n].d1219Gravity),
+    d1219Zero: Z.motion === 1 && Z.lorentz === 1 && Z.gravity === 1 && Z.ratio === 1,
+    d1219MM: Object.entries(E.mm.ref).every(([k, r]) => V.mm1219[k] && relOk(V.mm1219[k].out, r.out, E.relMM) && relOk(V.mm1219[k].back, r.back, E.relMM) && relOk(V.mm1219[k].total, r.total, E.relMM)),
+  };
+}
+
 /** 記録の表(門ではない —— 数えの結果): 読みと運んだ比の差の最大、読み 1 ÷ 時計の則(実の数)。 */
 export function recordOf(V) {
   const moving = ['b', 'c', 'd'], C = V.cases;
@@ -226,6 +297,12 @@ export function recordOf(V) {
       dExtFieldDiff: Object.fromEntries(DECL.ext.fieldDiff.map((n) => [n, C[n].dExt])),
       maxAbsNminusSqrtC: Math.max(...Object.keys(C).map((n) => Math.abs(C[n].N1overN2 - C[n].sqrtC1overC2))),
     },
+    // 追記(2026-12-19 の式)—— 数えの結果の記録(門にしない・閾を置かない)。例ごとの、合わせた比・運んだ比・差・比を並べる
+    d1219: {
+      label: '数えの結果の記録 —— 門ではない・閾を置かない(記録の運んだ比は、発光体の時計の 1 周期ごとに山を 1 つ発する数え方)',
+      rows: Object.fromEntries(Object.keys(C).map((n) => [n, { d1219: C[n].d1219, carried: C[n].carried, dD1219: C[n].dD1219, d1219OverCarried: C[n].d1219OverCarried, extN: C[n].extN }])),
+      maxAbsChain: Math.max(...Object.keys(C).map((n) => Math.abs(C[n].d1219F2FromF0 - C[n].d1219))),
+    },
   };
 }
 
@@ -236,16 +313,16 @@ export async function main() {
   const t0 = Date.now();
   console.log('第370便d dopplershift(版 ' + HARNESS_VERSION + ')・1 プロセス');
   const St = settleRun(() => compute());
-  const gates = gatesOf(St.value), gatesExt = gatesExtOf(St.value);
+  const gates = gatesOf(St.value), gatesExt = gatesExtOf(St.value), gates1219 = gates1219Of(St.value);
   const out = { version: HARNESS_VERSION, generator: 'tests/exp-w370d-dopplershift.mjs', target: TARGET,
-    ruling: '原仮定者の文(2026-12-12・2026-12-13)', decl: DECL, notClaim: NOT_CLAIM, ...St.value, record: recordOf(St.value), gates, gatesExt,
-    ok: Object.values(gates).every(Boolean) && Object.values(gatesExt).every(Boolean) };
+    ruling: '原仮定者の文(2026-12-12・2026-12-13・2026-12-19)', decl: DECL, notClaim: NOT_CLAIM, ...St.value, record: recordOf(St.value), gates, gatesExt, gates1219,
+    ok: Object.values(gates).every(Boolean) && Object.values(gatesExt).every(Boolean) && Object.values(gates1219).every(Boolean) };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第370便d', target: TARGET, code: codeClosure(), inputs: [] }), {
     harnessVersion: HARNESS_VERSION, stage: 'dopplershift-370d', engine: 'Node(html を読まない —— 純関数の算術)・1 プロセス', notClaim: NOT_CLAIM, recheck: St.meta });
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
-  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), JSON.stringify(out.gatesExt), '0 と書いた葉 ' + St.meta.zeroed + '・不安定 ' + St.meta.unstable, out.elapsedS + ' s');
+  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), JSON.stringify(out.gatesExt), JSON.stringify(out.gates1219), '0 と書いた葉 ' + St.meta.zeroed + '・不安定 ' + St.meta.unstable, out.elapsedS + ' s');
   if (!out.ok || St.meta.unstable > 0) { console.error('門が落ちた(または尺度の走り直しで構造が変わる葉が在る)—— 終了コード 1'); process.exitCode = 1; }
 }
 if (IS_MAIN) { try { await main(); } catch (e) { console.error('第370便d dopplershift: 失敗 —', e && e.stack ? e.stack : e); process.exitCode = 1; } }
