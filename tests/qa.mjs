@@ -142398,7 +142398,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           cases.push(`④ 名指しで外した守りの照合: (ア) 🔄 の spinDrag ${js(sd4(bk))}・invSq・理論の参照 ${H.HP.extractLawRefs(bk.description || '').join(',')} / (イ) bevel ${sets4(P).bevel.join('・')}・新しい鍵 ${sets4(P).newKeys.join('・')}・在位の axial:"on" ${sets4(P).axialOn.join('・')} / (ウ) 変異 ${res4.filter((x) => /落ちる$/.test(x)).length}/${res4.length} で落ちる`);
         }
         // ==== 第368便(統合の後の直し 2)の塊(ここまで)====
-        // ==== 第371便ab の塊(ここから —— 動かなかった分を自転のエネルギーへ: 帳簿の列・零試験)====
+        // ==== 第371便ab の塊(ここから —— 動かなかった分を自転のエネルギーへ: 帳簿の列・零試験・自転の列の型と往復)====
         // ⑤ (ア) 帳簿の列 6 つが状態の契約の一覧 INERTIAL_DRAG3_GYRO_SC に在る・読み口の版 w371a-1 と列(q・spinE・spinK・spinL)
         //   (イ) 対象の html で軽く測り直す(🔄 の写し・受け手 g 0.3・ρ 0 / g 1・ρ 0 / g 0.3・ρ 1 × 360 步): 帳簿の閉じ |熱 + Σ Q_B − Σ Q| ÷ Σ Q ≤ 1e-12・
         //       g 1 は s が 1 bit 同じで Σ Q = 0・ρ 1 は熱 = Σ Q(1 bit)で s が 1 bit 同じ・ρ 0 は熱 0 で s が増える
@@ -142423,6 +142423,25 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           }
           const Z5 = J.spin || {};
           if (!(Z5.z9 && Z5.z9.a && !Z5.z9.a.err && Z5.z9.u && Z5.z9.u.acceptedNow === true && Array.isArray(Z5.cases) && Z5.cases.length === 6)) bad.push('⑤(ウ) 正本の spin の欄(6 例・Z9 の写しの欄 2 つ)');
+        }
+        // ⑥ 受け手の自転の列の型(gyro を宣言した本だけ Float64 —— 本の鍵だけの写しは Float32 のまま)と、チェックポイント(ckSnapOne → ckRestoreOne)・
+        //   複製(simStateCopyInto + inertialDragCkSnap/Restore)・宣言の保存と読み込み(validatePreset → build)の往復: 型と値が 1 bit 同じ(g 0.3・ρ 0 —— 120 步 + 120 步)
+        {
+          const mk6 = (noBody) => { const q = cl368(bk); if (noBody) delete q.bodies[0].gyro; else q.bodies[0].gyro = { g: 0.3, rho: 0 }; const v = H.HP.validatePreset(q); const S = H.HP.coord3d.makeSim(); S.build(v.preset); return { S, dt: q.physics.stepDt, pre: v.preset }; };
+          const st6 = (S) => [S.spin.constructor.name, ...Array.from(S.spin), S.sax[0], S.say[0], S.saz[0], S.x[0], S.inertialDrag3GyroSpinE, S.inertialDrag3GyroQ, S.inertialDrag3GyroHeat];
+          const A6 = mk6(false); for (let k = 0; k < 120; k++) A6.S.step(A6.dt);
+          const ck6 = H.evalExpr('ckSnapOne')(A6.S), C6 = mk6(false);
+          H.evalExpr('simStateCopyInto')(C6.S, A6.S); H.evalExpr('inertialDragCkRestore')(C6.S, H.evalExpr('inertialDragCkSnap')(A6.S));
+          for (let k = 0; k < 120; k++) A6.S.step(A6.dt);
+          const B6 = mk6(false); H.evalExpr('ckRestoreOne')(B6.S, ck6); for (let k = 0; k < 120; k++) B6.S.step(B6.dt);
+          for (let k = 0; k < 120; k++) C6.S.step(C6.dt);
+          const re6 = H.HP.validatePreset(cl368(A6.pre)), R6 = H.HP.coord3d.makeSim(); R6.build(re6.preset);
+          const a6 = st6(A6.S), same6 = (x) => a6.length === x.length && a6.every((v, i) => Object.is(v, x[i]));
+          const typ6 = [A6.S.spin.constructor.name, ck6.arrs.spin.constructor.name, R6.spin.constructor.name, mk6(true).S.spin.constructor.name];
+          if (!(typ6.join(',') === 'Float64Array,Float64Array,Float64Array,Float32Array')) bad.push('⑥ 自転の列の型(本・チェックポイント・読み込み・本の鍵だけ): ' + typ6.join(','));
+          if (!same6(st6(B6.S))) bad.push('⑥ チェックポイントの往復が 1 bit 同じでない');
+          if (!same6(st6(C6.S))) bad.push('⑥ 複製の往復が 1 bit 同じでない');
+          cases.push(`⑥ 自転の列の型 ${typ6.join('・')}・チェックポイントと複製の往復 ${same6(st6(B6.S)) && same6(st6(C6.S)) ? '1 bit 同じ' : '違う'}(s ${a6[1]})`);
         }
         // ==== 第371便ab の塊(ここまで)====
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }

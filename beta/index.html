@@ -9082,7 +9082,8 @@ const REL_DRAG_SPIN3_ROT = ["surfaceFlip", "off"];
 //   天体の鍵 bodies[i].gyro:{g, rho}(2 つとも省けない・値域 0〜1)。g = 効き具合・rho = 2 つの経路の比率(0 = 歳差だけ・1 = 起こす/倒すだけ)。
 //   式 dŝ/dt = g [ ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ ](Ω = 受け手に掛かる軸引きずり回転の合成・s = 符号つきの自転)。向きを選ぶノブは置かない(経路 B はこまの式)。
 //   1 步(inertialDrag3AxialApply の傾いた受け手の枝): 経路 B = ŝ を全 ω のまわりに −g(1 − ρ)|ω|dt(Rodrigues の全項)/経路 A = ŝ_eff = sgn(s) ŝ を ω̂ へ寄せる
-//   閉じた形 tan(θ/2) → tan(θ/2) e^(−gρ|ω|dt)。動かなかった分 Q = (1 − g) I|ω_T||Ω⊥|²(I = ½mR²・ω_T = s + ω∥)を受け手の熱の列 _rdGyroQ へ。
+//   閉じた形 tan(θ/2) → tan(θ/2) e^(−gρ|ω|dt)。動かなかった分 Q = (1 − g) I|ω_T||Ω⊥|²(I = ½mR²・ω_T = s + ω∥)は、ρQ を受け手の熱の列 _rdGyroQ へ・(1 − ρ)Q を自転のエネルギーへ
+//   (第371便ab —— s′ = sgn(s)√(s² + 2Q_B/I)・s = 0 の間は熱の列へ・gyro を宣言した本は S.spin が Float64)。
 //   L の帳簿は I ω_T Δŝ(経路 A の変位も同じ帳簿)。鍵を宣言しない本は、式も和の順も今のまま(状態はビット同一)
 const REL_DRAG_GYRO_ON = "on";
 const REL_DRAG_GYRO_BODY_KEYS = ["g", "rho"];
@@ -31983,7 +31984,9 @@ function makeSim(){
     { const __rdh=phys[REL_DRAG_KEY], __sdh=(__rdh && typeof __rdh==="object" && !Array.isArray(__rdh))? __rdh.spinDrag : null;
       if(__rdh && __rdh.law==="inertial" && __sdh && typeof __sdh==="object" && __sdh.axial==="on" && __sdh[REL_DRAG_AXIS_HOLD_KEY]){ S.spin=new Float64Array(P.length); S.spinPrec="double"; }
       // 第309便c(R220・AN355): spinDrag.initSpin を宣言した本も S.spin を Float64 へ(Ω_I = Ω_obs − ω_D の小さい差を Float32 の丸めで消さない —— 宣言した本だけ)
-      else if(__rdh && __rdh.law==="inertial" && __sdh && typeof __sdh==="object" && __sdh.axial==="on" && __sdh[REL_DRAG_INIT_SPIN_KEY]!==undefined && __sdh[REL_DRAG_INIT_SPIN_KEY]!==null){ S.spin=new Float64Array(P.length); S.spinPrec="double"; } }
+      else if(__rdh && __rdh.law==="inertial" && __sdh && typeof __sdh==="object" && __sdh.axial==="on" && __sdh[REL_DRAG_INIT_SPIN_KEY]!==undefined && __sdh[REL_DRAG_INIT_SPIN_KEY]!==null){ S.spin=new Float64Array(P.length); S.spinPrec="double"; }
+      // 第371便ab(R582): spinDrag.gyro:"on" を宣言した本(天体の gyro を 1 つ以上宣言した本 —— 本の鍵だけの本は今のまま)も S.spin を Float64 へ(歳差の経路の動かなかった分 Q_B を自転のエネルギーへ移す帳簿を Float32 の丸めで崩さない —— 宣言した本だけ)
+      if(__rdh && __rdh.law==="inertial" && __sdh && typeof __sdh==="object" && __sdh.axial==="on" && __sdh.gyro===REL_DRAG_GYRO_ON && Array.isArray(preset.bodies) && preset.bodies.some((b)=>b && b.gyro)){ S.spin=new Float64Array(P.length); S.spinPrec="double"; } }
     if(phys[STATE_CARRY_KEY]==="double"){
       S.ax=new Float64Array(P.length); S.ay=new Float64Array(P.length);
       S.x=new Float64Array(P.length); S.y=new Float64Array(P.length);
