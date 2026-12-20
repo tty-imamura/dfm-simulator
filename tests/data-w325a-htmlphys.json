@@ -3,17 +3,17 @@
  "partsVersion": "w327c-htmlphys-2",
  "note": "第325便a(R284): html の sha → 物理の部分の hash(tests/lib-w325a-htmlphys.mjs)。正本の刻印の html を引くための台帳 —— node tools/regen-plan.mjs --htmlphys-record が作る(手で直さない)",
  "entries": {
-  "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c": {
+  "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7": {
    "version": "w327c-htmlphys-2",
    "complete": true,
-   "rev": null,
-   "from": "html",
+   "rev": "8106ab97e2e8360716f9a7733325cd67b46deb39",
+   "from": "git",
    "parts": {
-    "code": "207e6d32f51b57961b07c164dd2ae16f7f6854644eac0b21b9308f39f0061719",
-    "presets": "2609e08c8626c21862333c5283ac02528e4801a4dbc593bdf36aae28f442b2a6",
+    "code": "c83e86f444bc50a9183cc4aad6b4c822eb3900aba98ac4974797ba01ed530faf",
+    "presets": "4477a6be25106464c68599ad5060f29be8f5341ca174844f62d8435d7994178b",
     "markup": "f9c66e073eba2499c864272f0535c97be7c4ab68e1083276fe989fa3eb67a50a",
-    "comments": "67213d4764db9043fecfb47371879c0f5fc8644ea89fff792d6437536edbd229",
-    "build": "e792c452df2fa5e10923f447d920d6ab2d2df9cb373d6f83b6e4305fc58237a1",
+    "comments": "1d84c8218b46af708bd8abe528540915bab3a97ff120e6f5cd18d17cee178c7a",
+    "build": "cdc832fb4467f46cc728a87a3595a2b2ebc470b559e88ca3b7cc1a1cfcf451f4",
     "textPairs": "a08dd0690b2a06176983406749903cc64712983edde832a181215f161e8dd249",
     "presetIds": "6d62206527c29d148fe5a64e0eb0a97d7af00e84f42c202a67f71e91244a5231",
     "presetPhys": {
@@ -118,7 +118,7 @@
      "uranusSunInertial3d": "2073ce6bde699e5e20d763efe21845804da0aa3dbbb1950a13e10dad9e1f776a",
      "neptuneSunInertial3d": "1836b0356103f4bd5a77b66b53e5e7c87e5ec09985d3c00fd3bcb634d8c5a107",
      "solarSystem16Inertial3d": "bfafc3053d0ba2c79f01d588371e0d079243701bda6488873dc1f73a16d8c7d9",
-     "internalHeatBudget3d": "3ac7e1cf8b9328adab01a79165373e3aaa4c284ef90fc4d4192ef315e77a47ca",
+     "internalHeatBudget3d": "0d1e3bd2371151c1d0075b9d14153570c44297c0eb5420fcffde5e9fb910b6b8",
      "mercuryGeoToy3": "b2b921ca20a035f6b1310f8ddcb484083983c6b0982476dfdc9917f09223fa31",
      "mercuryMeshMigrate3d": "df217f46ec8251ec69d1e9b5c55417c6824fb6f3601efdc214995fdf33fde64a",
      "mercuryRealKF1": "8afae28ef9113dcfcd0a2b6b3b2998b6393c4fe48acc583461d22e6ff6e1594f",
@@ -168,7 +168,7 @@
      "chainBurstShell3d": "54a4baa043cd482744bc91d1b8027e7baa49ed4c641eca3b39e0ff09e7a44431",
      "coord3dKeplerTilt": "da74da70e315a375dd8d3ff95316113b3d82b8c8a3752ab4c2bf6bf6dfc218fd",
      "coord3dSpinPrecess": "f471f53511274663f2367f1c6c68c2794f915e01c30eff6e79ee2a94ea01fc90",
-     "twoBodyGyro3d": "5877f6c6dbfeed4c992515b0faa8fb6ec9201cbed7c9b1f58520a08f05358d80",
+     "twoBodyGyro3d": "f2aa51e2f908ab7cae995a0e820785d9afd09d462033df3368e8dc2c9585a0f8",
      "twoBodyOnly3d": "9d39589c92cd440559831d1b8ed85dd42a5ade538be576f2c98c27cfd02fb1d8",
      "binaryCheckEqualInertial3d": "7c830ce00f11e637313e842b05f963adb4d74543f9ed5647901628100d763f16",
      "binaryCheckRatio3Inertial3d": "c3246a4b22e46861a0e3644ba430331ac93b8625d35321688c8f4c8f3fd86dc0",
@@ -324,7 +324,7 @@
      "uranusSunInertial3d": "0b85fde0562e032dc1e35e95237bdc36ca05dc864e2d7eb1b5b05b56007597cf",
      "neptuneSunInertial3d": "b70a960dc9655e4ad791f58fcda0959089df74b761cf5dac0061288c0c32f705",
      "solarSystem16Inertial3d": "c9b8e192e58814224d2cb8ec6b81bb07969631b826287c30407191e36df6688b",
-     "internalHeatBudget3d": "9daba20fdb2663dedc8e2013211f920600f51af30180cfe8f6ff5e7a106520e5",
+     "internalHeatBudget3d": "1a9bcf09bfde5d2296dfffe48abf65685e467c90c77f7c5ef056889eba2c9938",
      "mercuryGeoToy3": "508c0c5aa6b59edb03bb0f4ab40f8bb78ec145af974d8a0a312fee44842731c2",
      "mercuryMeshMigrate3d": "8a92e6b771e41f6f1cc566d6e58f163d40c167c711e5ac18adbaffe9912703c7",
      "mercuryRealKF1": "51c60dfe021f87ee499263589b8f5ad80357f60f427437a2e9c6854d243b7ab4",
@@ -374,7 +374,7 @@
      "chainBurstShell3d": "3c2abdfbebc9c57ceb19e4c70752d18b5549203346bf5bf93197db24dd6448af",
      "coord3dKeplerTilt": "c58be78c19aae49cd3543b22380b1ddf912be1bf7bd3906bec6307b5e15cd571",
      "coord3dSpinPrecess": "7f1c251ad2d508e6c2a3db334acd9b692635aa91e5ada37df94b16c6ae8e19bb",
-     "twoBodyGyro3d": "8377302119edf84fb24cf07f5325e81a842bff11c014c6afe5387440dfd7a16f",
+     "twoBodyGyro3d": "d8cdf5d5ee7fb0ba844a81fda64e9331165137bedf3eddee99b96ed56d045af2",
      "twoBodyOnly3d": "83d98d1eaca49745262c0cb86a2227a8d83034c171afd3de7ec96c4102cf3138",
      "binaryCheckEqualInertial3d": "0443de4b411152dad454f7183d30a149123d7918325b082191e6616fd185bcfd",
      "binaryCheckRatio3Inertial3d": "7fba4a60fe6ec814c2a015a159a5730b7ac8a06b699fe4b70407f068d2fc5d7f",
@@ -417,17 +417,17 @@
     }
    }
   },
-  "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe": {
+  "be7e5e8af935fd56335383cbb3efbd43a029df59f2730be256d7d3dd628c6b49": {
    "version": "w327c-htmlphys-2",
    "complete": true,
    "rev": null,
    "from": "html",
    "parts": {
-    "code": "207e6d32f51b57961b07c164dd2ae16f7f6854644eac0b21b9308f39f0061719",
-    "presets": "2609e08c8626c21862333c5283ac02528e4801a4dbc593bdf36aae28f442b2a6",
+    "code": "c83e86f444bc50a9183cc4aad6b4c822eb3900aba98ac4974797ba01ed530faf",
+    "presets": "4477a6be25106464c68599ad5060f29be8f5341ca174844f62d8435d7994178b",
     "markup": "f9c66e073eba2499c864272f0535c97be7c4ab68e1083276fe989fa3eb67a50a",
-    "comments": "67213d4764db9043fecfb47371879c0f5fc8644ea89fff792d6437536edbd229",
-    "build": "a23f33bebab80ddadbc8c5553358745c1ea6e9cf6fa0def0e9cfc44cf71ba870",
+    "comments": "1d84c8218b46af708bd8abe528540915bab3a97ff120e6f5cd18d17cee178c7a",
+    "build": "cdc832fb4467f46cc728a87a3595a2b2ebc470b559e88ca3b7cc1a1cfcf451f4",
     "textPairs": "a08dd0690b2a06176983406749903cc64712983edde832a181215f161e8dd249",
     "presetIds": "6d62206527c29d148fe5a64e0eb0a97d7af00e84f42c202a67f71e91244a5231",
     "presetPhys": {
@@ -532,7 +532,7 @@
      "uranusSunInertial3d": "2073ce6bde699e5e20d763efe21845804da0aa3dbbb1950a13e10dad9e1f776a",
      "neptuneSunInertial3d": "1836b0356103f4bd5a77b66b53e5e7c87e5ec09985d3c00fd3bcb634d8c5a107",
      "solarSystem16Inertial3d": "bfafc3053d0ba2c79f01d588371e0d079243701bda6488873dc1f73a16d8c7d9",
-     "internalHeatBudget3d": "3ac7e1cf8b9328adab01a79165373e3aaa4c284ef90fc4d4192ef315e77a47ca",
+     "internalHeatBudget3d": "0d1e3bd2371151c1d0075b9d14153570c44297c0eb5420fcffde5e9fb910b6b8",
      "mercuryGeoToy3": "b2b921ca20a035f6b1310f8ddcb484083983c6b0982476dfdc9917f09223fa31",
      "mercuryMeshMigrate3d": "df217f46ec8251ec69d1e9b5c55417c6824fb6f3601efdc214995fdf33fde64a",
      "mercuryRealKF1": "8afae28ef9113dcfcd0a2b6b3b2998b6393c4fe48acc583461d22e6ff6e1594f",
@@ -582,7 +582,7 @@
      "chainBurstShell3d": "54a4baa043cd482744bc91d1b8027e7baa49ed4c641eca3b39e0ff09e7a44431",
      "coord3dKeplerTilt": "da74da70e315a375dd8d3ff95316113b3d82b8c8a3752ab4c2bf6bf6dfc218fd",
      "coord3dSpinPrecess": "f471f53511274663f2367f1c6c68c2794f915e01c30eff6e79ee2a94ea01fc90",
-     "twoBodyGyro3d": "5877f6c6dbfeed4c992515b0faa8fb6ec9201cbed7c9b1f58520a08f05358d80",
+     "twoBodyGyro3d": "f2aa51e2f908ab7cae995a0e820785d9afd09d462033df3368e8dc2c9585a0f8",
      "twoBodyOnly3d": "9d39589c92cd440559831d1b8ed85dd42a5ade538be576f2c98c27cfd02fb1d8",
      "binaryCheckEqualInertial3d": "7c830ce00f11e637313e842b05f963adb4d74543f9ed5647901628100d763f16",
      "binaryCheckRatio3Inertial3d": "c3246a4b22e46861a0e3644ba430331ac93b8625d35321688c8f4c8f3fd86dc0",
@@ -634,7 +634,7 @@
      "SYSTEM_PROMPT": "f3a16a7e84ef1ea2910132e60b6ab1954791c3468be42e4a14e6337eb081ee6a"
     },
     "regions": {
-     "sample-status": "6ccdbd50e04afc08c491f8bcf56878b5b2b3a06c626d38f27f045be4897f9072"
+     "sample-status": "aa8a0ca8b04e2b5e48c0584bd79209556ab19aeeb43719967dc1a7cbeba9277a"
     },
     "presetFull": {
      "gclock": "70ce0cff749683bb9e82431990172cbbc8e70fd9a1ad60051ec339e4151d3031",
@@ -738,7 +738,7 @@
      "uranusSunInertial3d": "0b85fde0562e032dc1e35e95237bdc36ca05dc864e2d7eb1b5b05b56007597cf",
      "neptuneSunInertial3d": "b70a960dc9655e4ad791f58fcda0959089df74b761cf5dac0061288c0c32f705",
      "solarSystem16Inertial3d": "c9b8e192e58814224d2cb8ec6b81bb07969631b826287c30407191e36df6688b",
-     "internalHeatBudget3d": "9daba20fdb2663dedc8e2013211f920600f51af30180cfe8f6ff5e7a106520e5",
+     "internalHeatBudget3d": "9417c9102e5268fd5dc847bfff068de4a4dfd79d64f92ab06344bad6708ac3f1",
      "mercuryGeoToy3": "508c0c5aa6b59edb03bb0f4ab40f8bb78ec145af974d8a0a312fee44842731c2",
      "mercuryMeshMigrate3d": "8a92e6b771e41f6f1cc566d6e58f163d40c167c711e5ac18adbaffe9912703c7",
      "mercuryRealKF1": "51c60dfe021f87ee499263589b8f5ad80357f60f427437a2e9c6854d243b7ab4",
@@ -788,7 +788,7 @@
      "chainBurstShell3d": "3c2abdfbebc9c57ceb19e4c70752d18b5549203346bf5bf93197db24dd6448af",
      "coord3dKeplerTilt": "c58be78c19aae49cd3543b22380b1ddf912be1bf7bd3906bec6307b5e15cd571",
      "coord3dSpinPrecess": "7f1c251ad2d508e6c2a3db334acd9b692635aa91e5ada37df94b16c6ae8e19bb",
-     "twoBodyGyro3d": "8377302119edf84fb24cf07f5325e81a842bff11c014c6afe5387440dfd7a16f",
+     "twoBodyGyro3d": "e96f436531ac858a3400cea39a00f3f789d0864cb63b141c95e626f3acda734f",
      "twoBodyOnly3d": "83d98d1eaca49745262c0cb86a2227a8d83034c171afd3de7ec96c4102cf3138",
      "binaryCheckEqualInertial3d": "0443de4b411152dad454f7183d30a149123d7918325b082191e6616fd185bcfd",
      "binaryCheckRatio3Inertial3d": "7fba4a60fe6ec814c2a015a159a5730b7ac8a06b699fe4b70407f068d2fc5d7f",
