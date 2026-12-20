@@ -322,12 +322,12 @@
 | 🧹 `shapeToyArmCore` | — | — | 0.14・1 | `preset.shapeToyArmCore` 0.14 |
 | 🎢 `shapeToySpiralCore` | — | — | 3.96・4 | `behavior.spiralGeometry` 3.26・`preset.shapeToySpiral` 0.62・`preset.shapeToySpiral` 0.06 |
 | 🌙 `earthMoonReal` | 26.8 | dt 26.8・dt/2 再利用〔h2〕(元 65.0) | 0.01・1 | `preset.earthMoonReal` 0.01 |
-| 🔆 `emAuditSolar` | 0.83 | dt 0.83・dt/2 再利用〔h2〕(元 1.75) | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
+| 🔆 `emAuditSolar` | 0.85 | dt 0.85・dt/2 再利用〔h2〕(元 1.75) | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
 | 🌦️ `earthMoonSunInertial3d` | — | — | 25.4・10 | `behavior.gLocNull307` 19.3・`behavior.wbgDirect302` 1.53・`behavior.wbgEstimate302` 1.24 |
 | 🌔 `earthMoonOnly3d` | — | — | 1.88・3 | `behavior.wbgEstimate302` 1.24・`preset.earthReorg300` 0.59・`behavior.dragNorm301` 0.04 |
 | 📶 `qLockRadialAudit` | — | — | 1.27・2 | `behavior.qlockRadial` 1.25・`preset.qLockRadialAudit` 0.02 |
 | 📐 `qLockRadialAuditQ3` | — | — | 1.27・2 | `behavior.qlockRadial` 1.25・`preset.qLockRadialAuditQ3` 0.02 |
-| ☄️ `mercuryReal` | 1.82 | dt 1.82・dt/2 再利用〔h2〕(元 4.77) | 0.01・1 | `preset.mercuryReal` 0.01 |
+| ☄️ `mercuryReal` | 1.75 | dt 1.75・dt/2 再利用〔h2〕(元 4.77) | 0.01・1 | `preset.mercuryReal` 0.01 |
 | 🟫 `mercurySunInertialFit` | — | — | 75.9・8 | `ui.liveMeasure297` 69.2・`behavior.gLoc302` 4.23・`ui.wbgSlider302` 1.03 |
 | 🌡️ `mercurySunInertial3d` | — | — | 9.84・11 | `behavior.gLoc302` 4.23・`behavior.wbgEstimate302` 1.24・`ui.softeningFloorSlider305` 1.07 |
 | 🌋 `venusSunInertial3d` | — | — | 0.05・1 | `preset.planets306` 0.05 |
@@ -339,30 +339,30 @@
 | 💙 `neptuneSunInertial3d` | — | — | 0.05・1 | `preset.planets306` 0.05 |
 | 🗺️ `solarSystem16Inertial3d` | — | — | 5.75・3 | `behavior.solar16Builtin318c` 3.81・`preset.solarSystem16Inertial3d` 1.91・`docs.solar16Builtin318c` 0.03 |
 | 📒 `internalHeatBudget3d` | — | — | 0.17・2 | `behavior.heatBudget368b` 0.15・`docs.heatBudget368b` 0.02 |
-| 🟠 `jupiterGalilean` | 10.4 | dt 10.4・dt/2 再利用〔h2〕(元 31.3) | 0.74・2 | `behavior.jupiter` 0.73・`preset.jupiterGalilean` 0.01 |
-| 🌇 `venusReal` | 4.84 | dt 4.84・dt/2 再利用〔h2〕(元 13.2) | 8.02・2 | `behavior.venusReal` 8.01・`preset.venusReal` 0.01 |
-| 🥔 `marsMoonsReal` | 3.74 | dt 3.74・dt/2 再利用〔h2〕(元 8.22) | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
-| 🥶 `plutoCharonDiagInput` | 47.0 | dt 47.0・dt/2 再利用〔h2〕(元 114) | 0.03・1 | `preset.plutoCharonDiagInput` 0.03 |
+| 🟠 `jupiterGalilean` | 10.3 | dt 10.3・dt/2 再利用〔h2〕(元 31.3) | 0.74・2 | `behavior.jupiter` 0.73・`preset.jupiterGalilean` 0.01 |
+| 🌇 `venusReal` | 5.01 | dt 5.01・dt/2 再利用〔h2〕(元 13.2) | 8.02・2 | `behavior.venusReal` 8.01・`preset.venusReal` 0.01 |
+| 🥔 `marsMoonsReal` | 4.54 | dt 4.54・dt/2 再利用〔h2〕(元 8.22) | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
+| 🥶 `plutoCharonDiagInput` | 48.0 | dt 48.0・dt/2 再利用〔h2〕(元 114) | 0.03・1 | `preset.plutoCharonDiagInput` 0.03 |
 | 🟪 `plutoCharonInertialFit` | — | — | 5.57・8 | `behavior.wbgDirect302` 1.53・`behavior.wbgEstimate302` 1.24・`behavior.shell304` 1.03 |
-| 💠 `uranusReal` | 37.4 | dt 37.4 | 0.08・2 | `preset.uranusReal` 0.08・`behavior.uranusReal` 0.00 |
+| 💠 `uranusReal` | 37.1 | dt 37.1 | 0.08・2 | `preset.uranusReal` 0.08・`behavior.uranusReal` 0.00 |
 | 🌊 `neptuneReal` | 1.30 | dt 1.30・dt/2 再利用〔h2〕(元 2.73) | 0.03・2 | `preset.neptuneReal` 0.03・`behavior.neptuneReal` 0.00 |
-| ✨ `alphaCenAB` | 6.49 | dt 6.49・dt/2 再利用〔h2〕(元 19.4)・dt/4 再利用〔h4〕(元 31.8) | 4.76・2 | `behavior.alphaCenAB` 4.74・`preset.alphaCenAB` 0.02 |
-| 🌟 `siriusAB` | 3.94 | dt 3.94・dt/2 再利用〔h2〕(元 8.78)・dt/4 再利用〔h4〕(元 17.4) | 3.96・2 | `behavior.siriusAB` 3.94・`preset.siriusAB` 0.02 |
+| ✨ `alphaCenAB` | 7.16 | dt 7.16・dt/2 再利用〔h2〕(元 19.4)・dt/4 再利用〔h4〕(元 31.8) | 4.76・2 | `behavior.alphaCenAB` 4.74・`preset.alphaCenAB` 0.02 |
+| 🌟 `siriusAB` | 4.00 | dt 4.00・dt/2 再利用〔h2〕(元 8.78)・dt/4 再利用〔h4〕(元 17.4) | 3.96・2 | `behavior.siriusAB` 3.94・`preset.siriusAB` 0.02 |
 | 🌠 `siriusABInertial3d` | — | — | 0.24・2 | `behavior.binBooks322b` 0.21・`docs.binBooks322b` 0.03 |
 | 🔶 `alphaCenABInertial3d` | — | — | 0.24・2 | `behavior.binBooks322b` 0.21・`docs.binBooks322b` 0.03 |
 | 🔸 `alphaCenABInertial3dJ` | — | — | 0.66・2 | `behavior.obsSpin324b` 0.61・`docs.obsSpin324b` 0.05 |
 | 📟 `psrDoubleABInertial3d` | — | — | 0.66・2 | `behavior.obsSpin324b` 0.61・`docs.obsSpin324b` 0.05 |
-| 📻 `psrDoubleAB` | 2.28 | dt 2.28・dt/2 再利用〔h2〕(元 5.21) | 0.02・2 | `preset.psrDoubleAB` 0.02・`behavior.psrDoubleAB` 0.00 |
-| 🧮 `psrJ1757DFM` | 1.53 | dt 1.53・dt/2 再利用〔h2〕(元 4.35) | 0.02・1 | `preset.psrJ1757DFM` 0.02 |
-| 🩺 `psrJ1946DFM` | 0.68 | dt 0.68・dt/2 再利用〔h2〕(元 1.49) | 0.03・1 | `preset.psrJ1946DFM` 0.03 |
-| 📿 `psrB1534` | 10.7 | dt 10.7・dt/2 再利用〔h2〕(元 27.4) | 0.01・1 | `preset.psrB1534` 0.01 |
+| 📻 `psrDoubleAB` | 2.30 | dt 2.30・dt/2 再利用〔h2〕(元 5.21) | 0.02・2 | `preset.psrDoubleAB` 0.02・`behavior.psrDoubleAB` 0.00 |
+| 🧮 `psrJ1757DFM` | 1.55 | dt 1.55・dt/2 再利用〔h2〕(元 4.35) | 0.02・1 | `preset.psrJ1757DFM` 0.02 |
+| 🩺 `psrJ1946DFM` | 0.66 | dt 0.66・dt/2 再利用〔h2〕(元 1.49) | 0.03・1 | `preset.psrJ1946DFM` 0.03 |
+| 📿 `psrB1534` | 10.8 | dt 10.8・dt/2 再利用〔h2〕(元 27.4) | 0.01・1 | `preset.psrB1534` 0.01 |
 | 🎐 `gw150914` | 0.41 | dt 0.41・dt/2 再利用〔h2〕(元 0.79) | 6.68・2 | `behavior.gw150914` 6.67・`preset.gw150914` 0.01 |
-| ⏰ `gw150914Merge4s` | 0.08 | dt 0.08・dt/2 再利用〔h2〕(元 0.07) | 0.01・1 | `preset.gw150914Merge4s` 0.01 |
+| ⏰ `gw150914Merge4s` | 0.06 | dt 0.06・dt/2 再利用〔h2〕(元 0.07) | 0.01・1 | `preset.gw150914Merge4s` 0.01 |
 | ⚛️ `gw150914SpinDipole` | — | — | 0.01・1 | `preset.gw150914SpinDipole` 0.01 |
-| 📡 `saturnZonalD68` | 4.07 | dt 4.07・dt/2 再利用〔h2〕(元 10.8)・dt/4 再利用〔h4〕(元 20.6) | 12.0・4 | `zonal.d68-realunit` 12.0・`preset.saturnZonalD68` 0.02・`zonal.analytic-d68` 0.02 |
+| 📡 `saturnZonalD68` | 4.34 | dt 4.34・dt/2 再利用〔h2〕(元 10.8)・dt/4 再利用〔h4〕(元 20.6) | 12.0・4 | `zonal.d68-realunit` 12.0・`preset.saturnZonalD68` 0.02・`zonal.analytic-d68` 0.02 |
 | 🧷 `saturnD68Consistent` | — | — | 0.01・1 | `preset.saturnD68Consistent` 0.01 |
 | 📎 `saturnD68ObsOrbit` | — | — | 0.01・1 | `preset.saturnD68ObsOrbit` 0.01 |
-| 💍 `saturnRingReal` | 83.1 | dt 83.1 | 0.16・2 | `preset.saturnRingReal` 0.13・`wave121.ui` 0.03 |
+| 💍 `saturnRingReal` | 85.1 | dt 85.1 | 0.16・2 | `preset.saturnRingReal` 0.13・`wave121.ui` 0.03 |
 | 🍇 `tuc47` | — | — | 0.79・2 | `preset.tuc47` 0.79・`behavior.tuc47` 0.00 |
 | 🌃 `ngc3198` | — | — | 1.20・2 | `preset.ngc3198` 1.20・`behavior.ngc3198` 0.00 |
 | 🥀 `supernovaProg` | — | — | 0.01・1 | `preset.supernovaProg` 0.01 |
