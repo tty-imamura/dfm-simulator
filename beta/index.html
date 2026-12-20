@@ -44692,7 +44692,8 @@ const CK_ARRS=["m","x","y","vx","vy","spin","R","rotA","tau","tauSurf","uPx","uP
 const INERTIAL_DRAG_SOLVE_SC=["inertialDragSolveN","inertialDragSolveResMax","inertialDragSolveTooLarge"];
 // 第368便a(R566): ジャイロトルク効果の帳簿のスカラー(本の鍵 gyro:"on" の本だけ鍵がある —— 無い本は undefined で素通り。中身は inertialDrag3GyroInit の注記)
 const INERTIAL_DRAG3_GYRO_SC=["inertialDrag3GyroN","inertialDrag3GyroAN","inertialDrag3GyroTLx","inertialDrag3GyroTLy","inertialDrag3GyroTLz",
-  "inertialDrag3GyroLx","inertialDrag3GyroLy","inertialDrag3GyroLz","inertialDrag3GyroW","inertialDrag3GyroWAbs","inertialDrag3GyroHeat"];
+  "inertialDrag3GyroLx","inertialDrag3GyroLy","inertialDrag3GyroLz","inertialDrag3GyroW","inertialDrag3GyroWAbs","inertialDrag3GyroHeat",
+  "inertialDrag3GyroQ","inertialDrag3GyroSpinE","inertialDrag3GyroSpinK","inertialDrag3GyroSpinLx","inertialDrag3GyroSpinLy","inertialDrag3GyroSpinLz"];   // 第371便a: 動かなかった分の帳簿の列(Σ Q・自転へ移した Σ Q_B・I s²/2 の増え・Σ I(s′ − s)ŝ)
 const INERTIAL_DRAG3_HOLD_SC=["inertialDrag3HoldN","inertialDrag3HoldPairN","inertialDrag3HoldSkip","inertialDrag3HoldOffN","inertialDrag3HoldAxN",
   "inertialDrag3HoldLx","inertialDrag3HoldLy","inertialDrag3HoldLz","inertialDrag3HoldW","inertialDrag3HoldTqMax",
   "inertialDrag3HoldDriveLx","inertialDrag3HoldDriveLy","inertialDrag3HoldDriveLz","inertialDrag3HoldReactLx","inertialDrag3HoldReactLy","inertialDrag3HoldReactLz",
@@ -62547,12 +62548,12 @@ function inertialDrag3AxialApply(S,n,dt){
         continue;
       }
       const gyG=(S._rdGyroOn && S._rdGyroG)? S._rdGyroG[i] : NaN, gy=(gyG===gyG);   // 第368便a(R566): 本の鍵 gyro:"on" × gyro を宣言した天体だけ(ほかは今の運び)
-      let nx, ny, nz;
+      let nx, ny, nz, qB=0;
       if(gy){   // 第368便a: 経路 B(歳差 —— こまの式)= 全 ω のまわりに −g(1 − ρ)|ω|dt(Rodrigues の全項)/経路 A(起こす/倒す)= ŝ_eff を ω̂ へ(閉じた形の角)
         const gyR=S._rdGyroRho[i], th=-gyG*(1-gyR)*om*dt, c=Math.cos(th), sn=Math.sin(th), kx=wx/om, ky=wy/om, kz=wz/om, kd=(kx*ax+ky*ay+kz*az)*(1-c);
         nx=ax*c+(ky*az-kz*ay)*sn+kx*kd; ny=ay*c+(kz*ax-kx*az)*sn+ky*kd; nz=az*c+(kx*ay-ky*ax)*sn+kz*kd;
         if(gyR>0){ inertialDrag3GyroRouteA(S, i, gyG*gyR*om*dt, kx, ky, kz, nx, ny, nz); nx=S._rdGyroA[0]; ny=S._rdGyroA[1]; nz=S._rdGyroA[2]; }
-        inertialDrag3GyroBook(S, i, gyG, gyR, ax, ay, az, px, py, pz, wq, wp, dt);
+        qB=inertialDrag3GyroBook(S, i, gyG, gyR, ax, ay, az, px, py, pz, wq, wp, dt);
       } else {
       const th=wq*dt, c=Math.cos(th), sn=Math.sin(th), qx=px/wq, qy=py/wq, qz=pz/wq;   // 今の運び(鍵なしの枝 —— 字も順も基点と同じ)
       nx=ax*c+(qy*az-qz*ay)*sn; ny=ay*c+(qz*ax-qx*az)*sn; nz=az*c+(qx*ay-qy*ax)*sn;
@@ -62562,6 +62563,7 @@ function inertialDrag3AxialApply(S,n,dt){
       S.inertialDrag3AxL[0]+=Js*(nx-ax); S.inertialDrag3AxL[1]+=Js*(ny-ay); S.inertialDrag3AxL[2]+=Js*(nz-az);
       if(gy){ const Lw=0.5*m[i]*R[i]*R[i]*(sp[i]+wp); S.inertialDrag3GyroLx+=Lw*(nx-ax); S.inertialDrag3GyroLy+=Lw*(ny-ay); S.inertialDrag3GyroLz+=Lw*(nz-az); }   // 第368便a: L = I ω_T ŝ の変化(経路 A・B の両方)
       S.sax[i]=nx; S.say[i]=ny; S.saz[i]=nz; nAx++;
+      if(qB>0) inertialDrag3GyroSpinUp(S, i, qB, nx, ny, nz);   // 第371便a: 歳差の経路の動かなかった分 Q_B を、自転のエネルギーへ(軸を回した後の ŝ の向き)
     } else { skip++; if(wq>skipMax) skipMax=wq; }
   }
   S.inertialDrag3AxN+=nOm; if(omMax>S.inertialDrag3AxOmMax) S.inertialDrag3AxOmMax=omMax;
@@ -62574,6 +62576,7 @@ function inertialDrag3AxialApply(S,n,dt){
 //   帳簿のスカラー(INERTIAL_DRAG3_GYRO_SC —— チェックポイントと複製は inertialDragCkSnap の 1 組で運ぶ): N(受け手 × 步)・AN(経路 A を回した数)・
 //   TLx..z(Σ τ dt —— τ = I ω_T dŝ/dt = g I ω_T [ρ sgn(s) Ω⊥ + (1 − ρ) ŝ × Ω⊥])・Lx..z(Σ I ω_T Δŝ)・W(Σ τ·ŝ ω_T dt —— 0 の丸め床)・WAbs(Σ|τ||ω_T|dt)・
 //   Heat(Σ Q dt —— Q = (1 − g) I|ω_T||Ω⊥|²・直交の分だけ)。受け手ごとの熱の累計は配列 _rdGyroQ(CK_ARRS)。一覧 INERTIAL_DRAG3_GYRO_SC は状態の契約の一覧の隣
+//   第371便a: Heat は熱の分(Q_A = ρQ —— s = 0 の間は Q_B も)だけ・Q(Σ Q)・SpinE(Σ Q_B —— 自転へ移した分)・SpinK(Σ ½I(s′² − s²))・SpinLx..z(Σ I(s′ − s)ŝ)。閉じ: Heat + SpinE = Q
 function inertialDrag3GyroInit(S){
   S._rdGyroOn=true; S._rdGyroA=[0,0,0];
   for(const k of INERTIAL_DRAG3_GYRO_SC) S[k]=0;
@@ -62597,14 +62600,25 @@ function inertialDrag3GyroBook(S,i,g,rho,ax,ay,az,px,py,pz,wq,wp,dt){
   const tx=kA*px+kB*(ay*pz-az*py), ty=kA*py+kB*(az*px-ax*pz), tz=kA*pz+kB*(ax*py-ay*px);
   S.inertialDrag3GyroTLx+=tx*dt; S.inertialDrag3GyroTLy+=ty*dt; S.inertialDrag3GyroTLz+=tz*dt; S.inertialDrag3GyroN++;
   S.inertialDrag3GyroW+=(tx*ax+ty*ay+tz*az)*wT*dt; S.inertialDrag3GyroWAbs+=Math.hypot(tx,ty,tz)*Math.abs(wT)*dt;
-  const Q=(1-g)*Ig*Math.abs(wT)*wq*wq*dt; S.inertialDrag3GyroHeat+=Q; if(S._rdGyroQ) S._rdGyroQ[i]+=Q;
+  const Q=(1-g)*Ig*Math.abs(wT)*wq*wq*dt, s=S.spin[i], qB=(s!==0)? (1-rho)*Q : 0, qH=Q-qB;   // 第371便a: Q_A = ρQ は熱・Q_B = (1 − ρ)Q は自転へ(s = 0 の間は、Q_B も熱の列へ —— 向きを決めない)
+  S.inertialDrag3GyroQ+=Q; S.inertialDrag3GyroHeat+=qH; if(S._rdGyroQ) S._rdGyroQ[i]+=qH;
+  return qB;
+}
+// 第371便a: 自転のエネルギーへの移し —— s′ = sgn(s)√(s² + 2Q_B/I)(I = ½mR²・Q_B > 0 の時だけ呼ぶ —— s を書かない步は 1 bit 同じ)。源の自転は減らさない。
+//   帳簿: SpinE = Σ Q_B・SpinK = Σ ½I(s′² − s²)(閉じの照らし)・SpinL = Σ I(s′ − s)ŝ(ŝ は軸を回した後の向き)
+function inertialDrag3GyroSpinUp(S,i,qB,nx,ny,nz){
+  const Ig=0.5*S.m[i]*S.R[i]*S.R[i], s=S.spin[i], s2=Math.sign(s)*Math.sqrt(s*s+2*qB/Ig), ds=s2-s;
+  S.spin[i]=s2;
+  S.inertialDrag3GyroSpinE+=qB; S.inertialDrag3GyroSpinK+=0.5*Ig*(s2*s2-s*s);
+  S.inertialDrag3GyroSpinLx+=Ig*ds*nx; S.inertialDrag3GyroSpinLy+=Ig*ds*ny; S.inertialDrag3GyroSpinLz+=Ig*ds*nz;
 }
 // 読み口(状態を動かさない —— 宣言の無い本は null)
 function inertialDrag3GyroStateOf(S){
   if(!S || !S._rdGyroOn) return null;
-  const o={version:"w368a-1", n:S.inertialDrag3GyroN, routeA:S.inertialDrag3GyroAN, tauL:[S.inertialDrag3GyroTLx,S.inertialDrag3GyroTLy,S.inertialDrag3GyroTLz],
-    L:[S.inertialDrag3GyroLx,S.inertialDrag3GyroLy,S.inertialDrag3GyroLz], work:S.inertialDrag3GyroW, workAbs:S.inertialDrag3GyroWAbs, heat:S.inertialDrag3GyroHeat, bodies:[]};
-  if(S._rdGyroG) for(let i=0;i<S._rdGyroG.length;i++) if(S._rdGyroG[i]===S._rdGyroG[i]) o.bodies.push({i, g:S._rdGyroG[i], rho:S._rdGyroRho[i], heat:S._rdGyroQ? S._rdGyroQ[i] : 0});
+  const o={version:"w371a-1", n:S.inertialDrag3GyroN, routeA:S.inertialDrag3GyroAN, tauL:[S.inertialDrag3GyroTLx,S.inertialDrag3GyroTLy,S.inertialDrag3GyroTLz],
+    L:[S.inertialDrag3GyroLx,S.inertialDrag3GyroLy,S.inertialDrag3GyroLz], work:S.inertialDrag3GyroW, workAbs:S.inertialDrag3GyroWAbs, heat:S.inertialDrag3GyroHeat,
+    q:S.inertialDrag3GyroQ, spinE:S.inertialDrag3GyroSpinE, spinK:S.inertialDrag3GyroSpinK, spinL:[S.inertialDrag3GyroSpinLx,S.inertialDrag3GyroSpinLy,S.inertialDrag3GyroSpinLz], bodies:[]};   // 第371便a: 帳簿の列(Σ Q = 熱 + Σ Q_B)
+  if(S._rdGyroG) for(let i=0;i<S._rdGyroG.length;i++) if(S._rdGyroG[i]===S._rdGyroG[i]) o.bodies.push({i, g:S._rdGyroG[i], rho:S._rdGyroRho[i], heat:S._rdGyroQ? S._rdGyroQ[i] : 0, spin:S.spin[i]});
   return o;
 }
 function inertialDrag3HoldF(S){ return (S.tide && TIDE_INERTIA_FACTOR[S.tide.inertia]) || 0.5; }
