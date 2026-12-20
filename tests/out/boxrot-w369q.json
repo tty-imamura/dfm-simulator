@@ -1,9 +1,9 @@
 {
- "version": "w369q-boxrot-2",
+ "version": "w369q-boxrot-3",
  "libVersion": "w369q-boxrot-lib-3",
  "generator": "tests/exp-w369q-boxrot.mjs",
  "target": "beta/index.html",
- "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+ "targetSha256": "506966e7a190bd7f998c1df835d66775a19909c2f5aec1dec15988041c726da8",
  "ruling": "原仮定者の 2026-12-06 のお答え(🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す —— 選び直さない)",
  "decl": {
   "bookId": "boxrot",
@@ -29,7 +29,8 @@
   "「背景の回転は、どの量でも内部から検知できない」とは主張しない —— 門で見たのは相対の位置・相対の速さ・時計の比の 3 つの量だけ",
   "光線のずれ(箱の座標での光子のずれ ÷ 飛んだ距離)は読みで、門ではない —— 読みの割れる所で、どちらの読みも選ばない",
   "現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)",
-  "G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)"
+  "G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)",
+  "延ばした走り(1 回転・刻みを変えた走り・座標変換慣性を外した写し)は記録で、門ではない —— 閾を置かない。背景の回転が検知できる・できない、とは書かない(差の原因は分けていない)"
  ],
  "count": {
   "test": 0,
@@ -147,6 +148,293 @@
   "group": "箱宇宙の実験",
   "nBodies": 27
  },
+ "long": {
+  "label": "記録 —— 門ではない・閾を置かない(背景の回転の検知の可否は言わない —— 差の原因は分けていない)",
+  "decl": {
+   "dtFactors": [
+    2,
+    1,
+    0.5,
+    0.25
+   ],
+   "turns": 1,
+   "marksPerTurn": 8,
+   "ringIdx": [
+    1,
+    24
+   ],
+   "properIdx": [
+    25,
+    26
+   ],
+   "dropQuarterDtOneTurn": true
+  },
+  "appDt": 0.0064,
+  "rotTol": 0.001,
+  "runs": [
+   {
+    "dtFactor": 2,
+    "dt": 0.0128,
+    "stepsQuarter": 2454,
+    "stepsOneTurn": 9817,
+    "stepsRun": 9817,
+    "droppedOneTurn": false,
+    "quarter": {
+     "step": 2454,
+     "t": 31.4112,
+     "dPos": 0.0005246841,
+     "dVel": 0.0002947411,
+     "dTau": 6.072193e-8
+    },
+    "oneTurn": {
+     "step": 9817,
+     "t": 125.6576,
+     "dPos": 0.002364582,
+     "dVel": 0.001103213,
+     "dTau": 0
+    },
+    "fourQuarters": {
+     "step": 9816,
+     "t": 125.6448,
+     "dPos": 0.002364353,
+     "dVel": 0.001103013,
+     "dTau": 0
+    },
+    "firstOverTol": {
+     "dPos": {
+      "step": 4514,
+      "t": 57.7792,
+      "value": 0.001000033
+     },
+     "dVel": {
+      "step": 8871,
+      "t": 113.5488,
+      "value": 0.001000188
+     },
+     "dTau": null
+    },
+    "marks": [],
+    "nanAt": null
+   },
+   {
+    "dtFactor": 1,
+    "dt": 0.0064,
+    "stepsQuarter": 4909,
+    "stepsOneTurn": 19635,
+    "stepsRun": 19636,
+    "droppedOneTurn": false,
+    "quarter": {
+     "step": 4909,
+     "t": 31.4176,
+     "dPos": 0.0002906469,
+     "dVel": 0.0002277711,
+     "dTau": 6.070956e-8
+    },
+    "oneTurn": {
+     "step": 19635,
+     "t": 125.664,
+     "dPos": 0.001631128,
+     "dVel": 0.0008757128,
+     "dTau": 0
+    },
+    "fourQuarters": {
+     "step": 19636,
+     "t": 125.6704,
+     "dPos": 0.001631269,
+     "dVel": 0.0008757343,
+     "dTau": 0
+    },
+    "firstOverTol": {
+     "dPos": {
+      "step": 13681,
+      "t": 87.5584,
+      "value": 0.001000067
+     },
+     "dVel": null,
+     "dTau": null
+    },
+    "marks": [
+     {
+      "step": 2454,
+      "t": 15.7056,
+      "turns": 0.125,
+      "dPos": 0.0001503425,
+      "dVel": 0.0001740333,
+      "dTau": 6.072193e-8
+     },
+     {
+      "step": 4909,
+      "t": 31.4176,
+      "turns": 0.25,
+      "dPos": 0.0002906469,
+      "dVel": 0.0002277711,
+      "dTau": 6.070956e-8
+     },
+     {
+      "step": 7363,
+      "t": 47.1232,
+      "turns": 0.375,
+      "dPos": 0.0004605996,
+      "dVel": 0.0003330158,
+      "dTau": 0
+     },
+     {
+      "step": 9818,
+      "t": 62.8352,
+      "turns": 0.5,
+      "dPos": 0.0006565303,
+      "dVel": 0.0004431823,
+      "dTau": 0
+     },
+     {
+      "step": 12272,
+      "t": 78.5408,
+      "turns": 0.625,
+      "dPos": 0.0008657568,
+      "dVel": 0.0005547524,
+      "dTau": 0
+     },
+     {
+      "step": 14726,
+      "t": 94.2464,
+      "turns": 0.75,
+      "dPos": 0.001103856,
+      "dVel": 0.0006750931,
+      "dTau": 0
+     },
+     {
+      "step": 17181,
+      "t": 109.9584,
+      "turns": 0.875,
+      "dPos": 0.001354851,
+      "dVel": 0.0007838505,
+      "dTau": 0
+     },
+     {
+      "step": 19635,
+      "t": 125.664,
+      "turns": 1,
+      "dPos": 0.001631128,
+      "dVel": 0.0008757128,
+      "dTau": 0
+     }
+    ],
+    "nanAt": null
+   },
+   {
+    "dtFactor": 0.5,
+    "dt": 0.0032,
+    "stepsQuarter": 9817,
+    "stepsOneTurn": 39270,
+    "stepsRun": 39270,
+    "droppedOneTurn": false,
+    "quarter": {
+     "step": 9817,
+     "t": 31.4144,
+     "dPos": 0.0002071569,
+     "dVel": 0.0003217034,
+     "dTau": 0
+    },
+    "oneTurn": {
+     "step": 39270,
+     "t": 125.664,
+     "dPos": 0.001370338,
+     "dVel": 0.001139932,
+     "dTau": 0
+    },
+    "fourQuarters": {
+     "step": 39268,
+     "t": 125.6576,
+     "dPos": 0.001370237,
+     "dVel": 0.001140105,
+     "dTau": 0
+    },
+    "firstOverTol": {
+     "dPos": {
+      "step": 29907,
+      "t": 95.7024,
+      "value": 0.001000002
+     },
+     "dVel": {
+      "step": 36097,
+      "t": 115.5104,
+      "value": 0.001000094
+     },
+     "dTau": null
+    },
+    "marks": [],
+    "nanAt": null
+   },
+   {
+    "dtFactor": 0.25,
+    "dt": 0.0016,
+    "stepsQuarter": 19635,
+    "stepsOneTurn": 78540,
+    "stepsRun": 19635,
+    "droppedOneTurn": true,
+    "quarter": {
+     "step": 19635,
+     "t": 31.416,
+     "dPos": 0.0003986336,
+     "dVel": 0.0004219755,
+     "dTau": 0
+    },
+    "oneTurn": null,
+    "fourQuarters": null,
+    "firstOverTol": {
+     "dPos": null,
+     "dVel": null,
+     "dTau": null
+    },
+    "marks": [],
+    "nanAt": null
+   }
+  ],
+  "noInertia": {
+   "steps": 4909,
+   "dt": 0.0064,
+   "coordInertia": {
+    "withKey": true,
+    "withoutKey": false
+   },
+   "warningsWithoutKey": 0,
+   "withKey": {
+    "ring": {
+     "dPos": 0.0002906469,
+     "dVel": 0.0002277711,
+     "dTau": 0
+    },
+    "proper": {
+     "dPos": 0.000228089,
+     "dVel": 0.0001466346,
+     "dTau": 6.070956e-8
+    },
+    "all": {
+     "dPos": 0.0002906469,
+     "dVel": 0.0002277711,
+     "dTau": 6.070956e-8
+    }
+   },
+   "withoutKey": {
+    "ring": {
+     "dPos": 0.0008930348,
+     "dVel": 0.003820577,
+     "dTau": 0
+    },
+    "proper": {
+     "dPos": 0.1567007,
+     "dVel": 0.8457823,
+     "dTau": 0
+    },
+    "all": {
+     "dPos": 0.1567007,
+     "dVel": 0.8457823,
+     "dTau": 0
+    }
+   },
+   "nan": false
+  }
+ },
  "selfTest": {
   "ok": true,
   "cases": 19,
@@ -165,70 +453,71 @@
  "ok": true,
  "pageErrors": [],
  "timing": {
-  "wallSec": 19.392
+  "wallSec": 18.728
  },
- "elapsedS": 20.725,
+ "elapsedS": 157.536,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第369便q",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T09:15:56.944Z",
+  "targetSha256": "506966e7a190bd7f998c1df835d66775a19909c2f5aec1dec15988041c726da8",
+  "generatedAt": "2026-12-20T04:00:47.044Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:14:58.175Z"
+    "bytes": 7825999,
+    "sha256": "506966e7a190bd7f998c1df835d66775a19909c2f5aec1dec15988041c726da8",
+    "mtime": "2026-12-20T03:48:10.319Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w369q-boxrot.mjs",
-    "bytes": 14022,
-    "sha256": "65708075d861bb1f51c00c72a1da4ed5e24c43e354b1bc9ad9a408adc0a9b5f9",
-    "mtime": "2026-12-12T09:14:58.188Z"
+    "bytes": 21997,
+    "sha256": "c0847fc6313f01bf18bb74e833c2973d22ecc47a280dfad2db87177c5b17d94d",
+    "mtime": "2026-12-20T03:58:02.387Z"
    },
    {
     "file": "tests/lib-w369q-boxrot.mjs",
     "bytes": 8825,
     "sha256": "74dd5b8da68ed45f4a94d8b7f0a5aab84ea37b6663092d7d310a8ca7321e88c5",
-    "mtime": "2026-12-12T05:59:11.325Z"
+    "mtime": "2026-12-20T03:36:04.630Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-12T05:59:00.682Z"
+    "mtime": "2026-12-20T03:36:04.566Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-12T05:59:00.678Z"
+    "mtime": "2026-12-20T03:36:04.562Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-12T05:59:00.686Z"
+    "mtime": "2026-12-20T03:36:04.570Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-12T05:59:00.710Z"
+    "mtime": "2026-12-20T03:36:04.594Z"
    }
   ],
-  "codeSha256": "0a633fa229c19a444ac212aef0aaa1c8472e0f5bf05456e17856a3277eb634cc",
-  "harnessVersion": "w369q-boxrot-2",
+  "codeSha256": "aa3b600e350736e556a2f6c4090112846fce64baefe4e9722a4eae5951a96d01",
+  "harnessVersion": "w369q-boxrot-3",
   "stage": "boxrot-369q",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・🌀 の宣言と回転を 0 にした写しと kFrame 0 の写しと光子の写しを走らせる",
   "notClaim": [
    "「背景の回転は、どの量でも内部から検知できない」とは主張しない —— 門で見たのは相対の位置・相対の速さ・時計の比の 3 つの量だけ",
    "光線のずれ(箱の座標での光子のずれ ÷ 飛んだ距離)は読みで、門ではない —— 読みの割れる所で、どちらの読みも選ばない",
    "現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)",
-   "G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)"
+   "G > 0 の軌道・閉じた系の全部の質点を回す形は、この本の外 —— 新しい力の式は足していない(連続背景 UniverseBox・座標変換慣性・重み pull —— 座標変換慣性の宣言の置き場所だけを universeBox.inertia に移した)",
+   "延ばした走り(1 回転・刻みを変えた走り・座標変換慣性を外した写し)は記録で、門ではない —— 閾を置かない。背景の回転が検知できる・できない、とは書かない(差の原因は分けていない)"
   ],
   "recheck": {
    "version": "w338c-recheck-lib-1",
@@ -266,7 +555,7 @@
     "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
    },
    "zeroed": 0,
-   "kept": 43,
+   "kept": 190,
    "zeroPathsHead": [],
    "unstable": 0,
    "unstableHead": []
@@ -291,7 +580,7 @@
    "complete": true,
    "names": 1334,
    "segments": 1165,
-   "closureShare": 0.2793
+   "closureShare": 0.2792
   },
   "scopeSha256": "e69376b01441bcd8f09fedc24147c2629d2858fb612137c1116e00bb6d79dca3",
   "scopeComplete": true,

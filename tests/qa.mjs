@@ -143984,6 +143984,138 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第370便f の塊(ここまで)====
+// ==== 第371便e の塊(ここから —— behavior.doppler1d371e・behavior.boxrotlong371e の 2 ブロック。root は SKIP)====
+// ---- 第371便e(原仮定者の文(2026-12-19)「決定力場を局所光速で進む光の方向を正とした場合の、「移動速度による変換」は「f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2)」と定義する。…」・
+// ----   統括の検証項目 R585): **光のドップラー効果の読み口 HP.dfmDoppler1d(視線に沿った 1 次元の入力だけ —— 3 つの因子と合わせた比)と、器の 2026-12-19 の列の照らし**
+// ----   世代切替 = beta 対象 ∧ 対象の html に function dfmDoppler1d が在る ∧ 器 tests/exp-w370d-dopplershift.mjs が在る。
+// ----   behavior.doppler1d371e: ① 読み口が在り、原文の字(合わせた式・f₀・f₂・λ₀)を注に持つ ② 器の正本の 6 例の入力で、読み口の 3 つの因子・合わせた比・f₀・λ₀・f₀ からの f₂ が
+// ----     正本の列とビットで同じ(同じ字の式 —— 器は html を読まない)③ 零試験(場が同じ・止まる / 同じ速度)で比が 1(丁度)④ 拒否(ベクトル・横切る成分の名・配列・
+// ----     局所光速以上の速さ・有限でない入力)の文 ⑤ 計算の物理に繋がない(関数の本文に sim・step・photon の字が無い・2 回呼んで同じ)
+// ----     ⑥ 器の版 -2・門 gates1219 の 3 つが真・記録の動く例と式の差は門にしない(正本の記録 record.d1219 の札)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
+  const htmlTx371e = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && htmlTx371e.indexOf('\nfunction dfmDoppler1d(') >= 0)) {
+    console.log('SKIP behavior.doppler1d371e(第371便e の光のドップラーの読み口の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  let X = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/dopplershift-w370d.json が読めない');
+    else {
+      try {
+        const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+        if (H.errors.length) bad.push('html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+        const D = H.HP.dfmDoppler1d;
+        // ① 読み口と原文の字
+        const i0 = htmlTx371e.indexOf('\nfunction dfmDoppler1d('), i1 = htmlTx371e.indexOf('\n}\n', i0), body = htmlTx371e.slice(i0, i1 + 2);
+        const head = htmlTx371e.slice(Math.max(0, i0 - 4000), i0);
+        const WANT = ['f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)',
+          'f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)', 'f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))',
+          '「λ_0 = c_0 / f_0」', '原仮定者の文(2026-12-19 —— 原文のまま)', '視線に沿った 1 次元', '開いている問い'];
+        const miss = WANT.filter((w) => head.indexOf(w) < 0);
+        if (typeof D !== 'function') bad.push('① HP.dfmDoppler1d が無い');
+        if (miss.length) bad.push('① 読み口の注に原文の字が無い: ' + miss.join(' / '));
+        cases.push(`① 読み口 HP.dfmDoppler1d・注に原文の字 ${WANT.length - miss.length}/${WANT.length}`);
+        // ② 器の正本の 6 例とビットで同じ
+        const KEYS = [['motion', 'd1219Motion'], ['lorentz', 'd1219Lorentz'], ['gravity', 'd1219Gravity'], ['ratio', 'd1219'], ['f0', 'd1219F0'], ['lambda0', 'd1219Lambda0'], ['f2FromF0', 'd1219F2FromF0']];
+        let nSame = 0;
+        for (const n of Object.keys(X.DECL.carryRef)) {
+          const C = J.cases[n], I = C && C.in1219;
+          if (!I) { bad.push('② 正本の例 ' + n + ' に入力 in1219 が無い'); continue; }
+          const r = D({ c1: I.c1, v1: I.v1, c2: I.c2, v2: I.v2, c0: I.c0 });
+          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a) : ['ok'];
+          if (off.length) bad.push('② 例 ' + n + ' で読み口と正本の列が違う: ' + off.join(','));
+          else nSame++;
+        }
+        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 因子・合わせた比・f₀・λ₀・f₀ からの f₂ が正本の列とビットで同じ`);
+        // ③ 零試験
+        const z1 = D({ c1: 0.8, v1: 0, c2: 0.8, v2: 0 }), z2 = D({ c1: 1, v1: 0.3, c2: 1, v2: 0.3 }), z3 = D({ c1: 1, v1: 0, c2: 1, v2: 0, c0: 1, f1: 7 });
+        if (!(z1.ok && z1.motion === 1 && z1.lorentz === 1 && z1.gravity === 1 && z1.ratio === 1)) bad.push('③ 場が同じ・止まる で比が 1 でない');
+        if (!(z2.ok && z2.ratio === 1)) bad.push('③ 場が同じ・同じ速度 で比が 1 でない');
+        if (!(z3.ok && z3.f0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromF0 === 7 && z3.f2 === 7)) bad.push('③ c₀ を介した鎖(止まる・c₁ = c₂ = c₀)で f₀ = f₂ = f₁ でない');
+        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・c₀ を介した鎖で f₀ = f₂ = f₁(丁度)');
+        // ④ 拒否
+        const rj = [[D({ c1: 1, v1: [0.5, 0.1], c2: 1, v2: 0 }), 'vector'], [D({ c1: 1, v1: { x: 0.5 }, c2: 1, v2: 0 }), 'vector'], [D([1, 0.5, 1, 0]), 'vector'],
+          [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, vPerp: 0.1 }), 'key'], [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, n: [0, 1] }), 'key'],
+          [D({ c1: 1, v1: 1, c2: 1, v2: 0 }), 'domain'], [D({ c1: 1, v1: NaN, c2: 1, v2: 0 }), 'domain'], [D({ c1: 0, v1: 0, c2: 1, v2: 0 }), 'domain']];
+        const rjBad = rj.map(([r, k], i) => (r && r.ok === false && r.reject === k && typeof r.reason === 'string' && r.reason.length > 0 ? null : i)).filter((x) => x !== null);
+        if (rjBad.length) bad.push('④ 拒否が型どおりでない(' + rjBad.join(',') + ')');
+        if (!(rj[0][0].reason.indexOf('1 次元') >= 0 && rj[3][0].reason.indexOf('横切る成分は受けない') >= 0)) bad.push('④ 拒否の文(1 次元・横切る成分は受けない)');
+        cases.push(`④ 拒否 ${rj.length - rjBad.length}/${rj.length}(ベクトル 3・横切る成分の名 2・範囲の外 3)—— 文に〈1 次元〉〈横切る成分は受けない〉`);
+        // ⑤ 計算の物理に繋がない
+        const cfg = { c1: 0.9, v1: 0.2, c2: 0.95, v2: -0.1, c0: 1, f1: 3 }, k1 = D(cfg), k2 = D(cfg);
+        if (/\bsim\b|\.step\(|photon|\bS\./.test(body)) bad.push('⑤ 関数の本文に sim・step・photon の字が在る');
+        if (JSON.stringify(k1) !== JSON.stringify(k2)) bad.push('⑤ 2 回呼んで違う');
+        cases.push('⑤ 関数の本文に sim・step・photon の字が無い・2 回呼んで同じ');
+        // ⑥ 器の版・門
+        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 2)) bad.push('⑥ 器の版が -2 より前');
+        const G9 = X.gates1219Of(J);
+        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 門 gates1219 を正本の値で作り直して違うか、門が偽');
+        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札か、干渉計の段の数');
+        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1219.toPrecision(7) + ' 対 ' + J.cases[n].carried.toPrecision(7)).join('・');
+        cases.push(`⑥ 器 ${J.version}・門 gates1219 ${Object.values(G9).filter(Boolean).length}/3・記録(門ではない —— 2026-12-19 の式 対 運んだ比)${mv}`);
+      } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.doppler1d371e', bad.length === 0,
+      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-19 の列の照らし**(第371便e・R585 —— 入力は視線に沿った 1 次元だけ・**記録の動く例が式と合わない事は、門にしない**): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+
+// ---- 第371便e: behavior.boxrotlong371e は別の最上位のブロック(html を読まない —— 正本と器だけ)
+// ----   behavior.boxrotlong371e: 回る箱の器の記録の欄 long(**門ではない・閾を置かない**)の形 —— ① 器の版 -3・宣言 LONG_DECL が正本と同じ ② 刻み 4 つ(2・1・1/2・1/4)の
+// ----     歩の数が門と同じ式 ③ 本の刻みの走りの 1/4 回転の終わりの 3 量が、門の走り(rot)とビットで同じ ④ 本の刻みの走りの印 8 つ(1/8 回転ごと)
+// ----     ⑤ 座標変換慣性の鍵を外した写し —— 印が偽・鍵ありは真・輪と固有運動に分けた 3 量 ⑥ 門は今のまま(lib の gatesOf の 7 つ —— long を読まない)
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w369q-boxrot.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w369q-boxrot.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxrot-w369q.json');
+  let X = null, L = null, J = null, err0 = null;
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib))) { console.log('SKIP behavior.boxrotlong371e(beta 対象でないか器が無い — ' + TARGET + ')'); return; }
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  if (!err0 && !X.LONG_DECL) { console.log('SKIP behavior.boxrotlong371e(回る箱の器の記録の欄 long の前の世代)'); return; }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/boxrot-w369q.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x), G = J.long;
+        if (!(X.HARNESS_VERSION === J.version && Number(J.version.split('-').pop()) >= 3 && G && js(G.decl) === js(X.LONG_DECL) && /門ではない/.test(G.label))) bad.push('① 版 -3・宣言 LONG_DECL・札(門ではない)');
+        const om = L.DECL.omega, dt0 = J.dt, runs = (G && G.runs) || [];
+        if (!(G && G.appDt === dt0 && js(runs.map((r) => r.dtFactor)) === js(X.LONG_DECL.dtFactors))) bad.push('② 刻みの並び');
+        for (const r of runs) {
+          const Nq = Math.round((2 * Math.PI * L.DECL.turn) / om / r.dt), N1 = Math.round((2 * Math.PI * X.LONG_DECL.turns) / om / r.dt);
+          if (!(r.dt === dt0 * r.dtFactor && r.stepsQuarter === Nq && r.stepsOneTurn === N1 && r.quarter && r.quarter.step === Nq && r.nanAt === null
+            && (r.droppedOneTurn ? r.oneTurn === null : (r.oneTurn && r.oneTurn.step === N1 && r.fourQuarters && r.fourQuarters.step === 4 * Nq)))) bad.push('② 刻み ×' + r.dtFactor + ' の歩の数か印');
+        }
+        const r1 = runs.find((r) => r.dtFactor === 1);
+        if (!(r1 && r1.quarter.step === J.rot.steps && r1.quarter.dPos === J.rot.dPos && r1.quarter.dVel === J.rot.dVel && r1.quarter.dTau === J.rot.dTau)) bad.push('③ 本の刻みの 1/4 回転の終わりが、門の走り(rot)とビットで同じでない');
+        if (!(r1 && r1.marks.length === X.LONG_DECL.marksPerTurn && r1.marks[r1.marks.length - 1].step === r1.stepsOneTurn)) bad.push('④ 本の刻みの印(1/8 回転ごと)');
+        const NI = G && G.noInertia;
+        if (!(NI && NI.coordInertia.withKey === true && NI.coordInertia.withoutKey === false && NI.steps === J.rot.steps && NI.withKey.all.dPos === J.rot.dPos && NI.withKey.all.dVel === J.rot.dVel
+          && ['ring', 'proper'].every((g) => ['dPos', 'dVel', 'dTau'].every((q) => typeof NI.withoutKey[g][q] === 'number')))) bad.push('⑤ 座標変換慣性の鍵を外した写し(印・歩・分けた 3 量・鍵ありが門の走りと同じ)');
+        const G2 = L.gatesOf(J);
+        if (!(js(G2) === js(J.gates) && Object.values(G2).every((v) => v === true) && J.ok === true)) bad.push('⑥ 門(今のまま)が偽');
+        if (r1) cases.push(`本の刻み ${dt0}: 1/4 回転 ${r1.quarter.step} 歩 位置 ${r1.quarter.dPos}・速さ ${r1.quarter.dVel}(門の走りと同じ)/1 回転 ${r1.stepsOneTurn} 歩 位置 ${r1.oneTurn && r1.oneTurn.dPos}・速さ ${r1.oneTurn && r1.oneTurn.dVel}・位置が幅を初めて越えた歩 ${r1.firstOverTol.dPos ? r1.firstOverTol.dPos.step : 'なし'}(記録 —— 閾ではない)`);
+        cases.push(`刻み ${runs.map((r) => '×' + r.dtFactor).join('・')}・鍵を外した写し 輪 ${NI && NI.withoutKey.ring.dPos}・${NI && NI.withoutKey.ring.dVel}/固有運動 ${NI && NI.withoutKey.proper.dPos}・${NI && NI.withoutKey.proper.dVel}・門 ${Object.values(G2).filter(Boolean).length}/${Object.keys(G2).length}(今のまま)`);
+      } catch (e) { bad.push('読めない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.boxrotlong371e', bad.length === 0,
+      `**回る箱の器の記録の欄 long の形**(第371便e・R585 —— **門ではない・閾を置かない**・背景の回転の検知の可否は言わない): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第371便e の塊(ここまで)====
+
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
