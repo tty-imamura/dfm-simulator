@@ -3,7 +3,7 @@
  "libVersion": "w368b-heatbudget-lib-1",
  "generator": "tests/exp-w368b-heatbudget.mjs",
  "target": "beta/index.html",
- "targetSha256": "27908ec62db000f0bccede85556998252ec61bc48a970ee4d187e060533906d4",
+ "targetSha256": "e791a049605227f3e59a37ac0b004473de952bc77d75177d24813442de4d7b6b",
  "ruling": "原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え(背景の主の列 = 金星で等大)・統括の検証項目 R567/版 3: 原仮定者の文「その観測結果が、太陽系の公転の向きと極である」(2026-12-13)—— 向き = 太陽系の公転の極 +L̂・統括の検証項目 R583",
  "status": "未解決 —— エネルギーの収支が合えば良い",
  "notClaim": [
@@ -1554,58 +1554,58 @@
  "answer1207": "主の列を「金星で等大の大きさ」とする。ただし、連鎖的な引きずりに由来する軸引きずりとは別途、中心部に直接由来する軸引きずりも対照に残す。理由は、原始太陽系の時代は、銀河の様相も異なっていた可能性が有る為",
  "timing": {
   "decl": {
-   "wallSec": 0.013
+   "wallSec": 0.016
   },
   "main": {
-   "wallSec": 6.134
-  },
-  "ext": {
    "wallSec": 6.306
   },
+  "ext": {
+   "wallSec": 6.304
+  },
   "dir": {
-   "wallSec": 6.226
+   "wallSec": 6.19
   },
   "flip": {
-   "wallSec": 6.028
+   "wallSec": 6.173
   },
   "prev": {
-   "wallSec": 5.981
+   "wallSec": 6.351
   },
   "perp": {
-   "wallSec": 5.966
+   "wallSec": 6.319
   },
   "perpPrev": {
-   "wallSec": 5.95
+   "wallSec": 6.107
   },
   "tau": {
-   "wallSec": 6.042
+   "wallSec": 6.766
   },
   "half": {
-   "wallSec": 12.355
+   "wallSec": 13.302
   },
   "diagNoTide": {
-   "wallSec": 18.386
+   "wallSec": 19.224
   },
   "one": {
-   "wallSec": 0.017
+   "wallSec": 0.012
   },
   "zero": {
    "wallSec": 0
   }
  },
- "elapsedS": 80.547,
+ "elapsedS": 84.409,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便b",
   "target": "beta/index.html",
-  "targetSha256": "27908ec62db000f0bccede85556998252ec61bc48a970ee4d187e060533906d4",
-  "generatedAt": "2026-12-20T03:56:48.722Z",
+  "targetSha256": "e791a049605227f3e59a37ac0b004473de952bc77d75177d24813442de4d7b6b",
+  "generatedAt": "2026-12-20T04:05:14.313Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821363,
-    "sha256": "27908ec62db000f0bccede85556998252ec61bc48a970ee4d187e060533906d4",
-    "mtime": "2026-12-20T03:53:17.915Z"
+    "bytes": 7821747,
+    "sha256": "e791a049605227f3e59a37ac0b004473de952bc77d75177d24813442de4d7b6b",
+    "mtime": "2026-12-20T04:03:40.015Z"
    }
   ],
   "code": [
