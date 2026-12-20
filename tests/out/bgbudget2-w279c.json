@@ -3,26 +3,26 @@
   "provenanceVersion": "w272e-1",
   "wave": "第279便c",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T12:04:29.985Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T08:41:41.669Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    },
    {
     "file": "tests/out/bgpredict-w276a.json",
     "bytes": 96545,
-    "sha256": "b376c883550873c2ccd704e4b723194816b7f6baf8a4c3f467d2a74484733ac4",
-    "mtime": "2026-12-12T12:02:25.311Z"
+    "sha256": "15efa511f2a08227cc5ad8f6a2fd4881c9f4b945b69e43e6d2ddf82c9476e327",
+    "mtime": "2026-12-20T08:39:51.854Z"
    },
    {
     "file": "tests/out/bgequiv-w278d.json",
     "bytes": 87334,
-    "sha256": "ef00626f6301f91f6d2a3a26a22201a630861afc41dbe47e874f613275ad5669",
-    "mtime": "2026-12-12T12:03:32.799Z"
+    "sha256": "14de6ad4355bcbc25db398a35792df04345a8736a31165e8e78eed6e2a320dc8",
+    "mtime": "2026-12-20T08:40:50.150Z"
    }
   ],
   "code": [
@@ -30,43 +30,43 @@
     "file": "tests/exp-w279c-bgbudget2.mjs",
     "bytes": 27007,
     "sha256": "673eff3af70d39289d76307d900e2b7e7c053e6f565be8736c54c287983d2763",
-    "mtime": "2026-12-06T17:18:23.598Z"
+    "mtime": "2026-12-20T05:12:54.523Z"
    },
    {
     "file": "tests/lib-w279c-bgbudget2.mjs",
     "bytes": 14214,
     "sha256": "e08bafb86e07ea250878404acb0ada9be58992b23ae77d0f0fab39ea077020fb",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w279c-bgcompose.mjs",
     "bytes": 21462,
     "sha256": "86bbcc73e9f00a5b156019d5905fc227cae2d1986fc2435f68af7f438f7c97a8",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w278d-bgequiv.mjs",
     "bytes": 34150,
     "sha256": "99005d9c84a9d978cea6af75866e2226c359282f5caca10ef2b97c1c4fbb7a71",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w278d-readaudit.mjs",
     "bytes": 4816,
     "sha256": "41f86f7bcd16c23be9d0952957b4b59a28add8a930bb1ba92386b0cc8d1c885b",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w275b-meshfield.mjs",
     "bytes": 22488,
     "sha256": "1fc47d3dfd8ed8eaac7656a8c95a7ecd48486a8e1ac9ef8466cc9fd3bb9e6534",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    }
   ],
   "codeSha256": "8325ae7e30986e0ade265c687c270e3e866c7afed25d619e5122ed7f9d5099ae",
@@ -131,16 +131,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1334,
-   "segments": 1165,
+   "names": 1335,
+   "segments": 1166,
    "closureShare": 0.2793
   },
-  "scopeSha256": "7cbb73e3dcfffd2b740bce8dd31f8e5499a2f0f60123b69568fb98f1ee00b71a",
+  "scopeSha256": "e8a2ce9524187b1e767b171e6e9c33bfec5da674cf70d6ec5e74eb14c5702e7f",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/bgpredict-w276a.json",
-    "stableSha256": "0b9626c148b0d3b7c6eb7878071ab1c4c627d1e5ab420432c4cec4d944d27699",
+    "stableSha256": "bcbe1be0a0a040a2515df463519e5afbb705f524a457cb78bc2d8b208e3c875e",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/meta/code/*/mtime",
@@ -150,7 +150,7 @@
    },
    {
     "file": "tests/out/bgequiv-w278d.json",
-    "stableSha256": "edc907d93e3e764db729ebc7d7585e6c760e4cca4519a2f147806dee92f47801",
+    "stableSha256": "594b732807a97381ca541d856a4d94be9a21b07817bb1d77f602099b301b89db",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -3990,7 +3990,7 @@
      "dt": 0.2759266514565031,
      "N": 20000,
      "unw": 6.283376537193879,
-     "ms": 63.69999999552965,
+     "ms": 65.5,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4018,7 +4018,7 @@
      "dt": 0.2759266514565031,
      "N": 20000,
      "unw": 6.283376531868876,
-     "ms": 173.39999999850988,
+     "ms": 194,
      "meshVelN": 20001,
      "meshVelUMax": 0.4740160203706734,
      "meshVelKickMax": 4.715217628827654e-24,
@@ -4046,7 +4046,7 @@
      "dt": 0.2759266514565031,
      "N": 20000,
      "unw": 3.249308648191063,
-     "ms": 189.20000000298023,
+     "ms": 188.09999999962747,
      "meshVelN": 32000,
      "meshVelUMax": 2.7730912661943297,
      "meshVelKickMax": 0.0009324681848022852,
@@ -4074,7 +4074,7 @@
      "dt": 0.2759266514565031,
      "N": 20000,
      "unw": 6.283376537213998,
-     "ms": 21.200000002980232,
+     "ms": 19.40000000037253,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4102,7 +4102,7 @@
      "dt": 0.2759266514565031,
      "N": 20000,
      "unw": 6.283376537213324,
-     "ms": 68.20000000298023,
+     "ms": 78.60000000149012,
      "meshVelN": 20001,
      "meshVelUMax": 0.4740160203706734,
      "meshVelKickMax": 4.7152176678048744e-24,
@@ -4130,7 +4130,7 @@
      "dt": 0.13796332572825154,
      "N": 40000,
      "unw": 6.283219786981357,
-     "ms": 28.799999997019768,
+     "ms": 48.19999999925494,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4158,7 +4158,7 @@
      "dt": 0.13796332572825154,
      "N": 40000,
      "unw": 6.283219781659954,
-     "ms": 112.5,
+     "ms": 77.29999999888241,
      "meshVelN": 40001,
      "meshVelUMax": 0.4740160203683489,
      "meshVelKickMax": 2.3576088421360922e-24,
@@ -4186,7 +4186,7 @@
      "dt": 0.13796332572825154,
      "N": 40000,
      "unw": 3.276250878472388,
-     "ms": 202.70000000298023,
+     "ms": 147.80000000074506,
      "meshVelN": 64000,
      "meshVelUMax": 2.895322792520311,
      "meshVelKickMax": 0.0004657993829317613,
@@ -4214,7 +4214,7 @@
      "dt": 0.13796332572825154,
      "N": 40000,
      "unw": 6.283219787001504,
-     "ms": 30.900000005960464,
+     "ms": 21.199999999254942,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4242,7 +4242,7 @@
      "dt": 0.13796332572825154,
      "N": 40000,
      "unw": 6.283219787004347,
-     "ms": 85.70000000298023,
+     "ms": 67.69999999925494,
      "meshVelN": 40001,
      "meshVelUMax": 0.4740160203683489,
      "meshVelKickMax": 2.3576088422295977e-24,
@@ -4390,7 +4390,7 @@
      "dt": 0.04417266459247326,
      "N": 20000,
      "unw": 6.283369575109118,
-     "ms": 132.09999999403954,
+     "ms": 105.5,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4418,7 +4418,7 @@
      "dt": 0.04417266459247326,
      "N": 20000,
      "unw": 6.283360910608102,
-     "ms": 76.60000000149012,
+     "ms": 43.69999999925494,
      "meshVelN": 20001,
      "meshVelUMax": 2.293279944942756,
      "meshVelKickMax": 9.230954067484948e-31,
@@ -4446,7 +4446,7 @@
      "dt": 0.04417266459247326,
      "N": 20000,
      "unw": -5.764277943853813e-13,
-     "ms": 206.79999999701977,
+     "ms": 181.40000000037253,
      "meshVelN": 32000,
      "meshVelUMax": 99.9999999998908,
      "meshVelKickMax": 1.071747995389894e-12,
@@ -4474,7 +4474,7 @@
      "dt": 0.04417266459247326,
      "N": 20000,
      "unw": 6.283449646202075,
-     "ms": 18.899999998509884,
+     "ms": 19.800000000745058,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4502,7 +4502,7 @@
      "dt": 0.04417266459247326,
      "N": 20000,
      "unw": 6.283449646201986,
-     "ms": 70.20000000298023,
+     "ms": 51.5,
      "meshVelN": 20001,
      "meshVelUMax": 2.293279944942756,
      "meshVelKickMax": 9.231215414917267e-31,
@@ -4530,7 +4530,7 @@
      "dt": 0.02208633229623663,
      "N": 40000,
      "unw": 6.283237635190497,
-     "ms": 57.80000000447035,
+     "ms": 33.40000000037253,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4558,7 +4558,7 @@
      "dt": 0.02208633229623663,
      "N": 40000,
      "unw": 6.28322897071904,
-     "ms": 105,
+     "ms": 84.69999999925494,
      "meshVelN": 40001,
      "meshVelUMax": 2.293279944942756,
      "meshVelKickMax": 4.61550016778107e-31,
@@ -4586,7 +4586,7 @@
      "dt": 0.02208633229623663,
      "N": 40000,
      "unw": -8.819611707622244e-13,
-     "ms": 207.29999999701977,
+     "ms": 180,
      "meshVelN": 64000,
      "meshVelUMax": 99.99999999989176,
      "meshVelKickMax": 5.334812070044265e-13,
@@ -4614,7 +4614,7 @@
      "dt": 0.02208633229623663,
      "N": 40000,
      "unw": 6.283185404001962,
-     "ms": 23,
+     "ms": 36.90000000037253,
      "meshVelN": 0,
      "meshVelUMax": 0,
      "meshVelKickMax": 0,
@@ -4642,7 +4642,7 @@
      "dt": 0.02208633229623663,
      "N": 40000,
      "unw": 6.283185404002273,
-     "ms": 71.60000000149012,
+     "ms": 89.5,
      "meshVelN": 40000,
      "meshVelUMax": 2.293279944942756,
      "meshVelKickMax": 4.6156113869072645e-31,
@@ -4709,5 +4709,5 @@
   }
  ],
  "pageErrors": [],
- "elapsedS": 52.819
+ "elapsedS": 47.925
 }
