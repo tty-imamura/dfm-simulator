@@ -3,32 +3,32 @@
   "provenanceVersion": "w272e-1",
   "wave": "第305便a",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T11:22:47.434Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T08:06:21.264Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
     "bytes": 194518,
     "sha256": "e724f91935066ce8205f01ad755e0e9c8eef957202c25ffbe72bdf82d19f060a",
-    "mtime": "2026-12-06T17:18:23.555Z"
+    "mtime": "2026-12-20T05:12:54.487Z"
    },
    {
     "file": "tests/data-w305a-decl304.json",
     "bytes": 16070,
     "sha256": "91e2e75e84e53d99bb4a888242301a4fc8eb2912549dc082b821fdda679c80fb",
-    "mtime": "2026-12-06T17:18:23.555Z"
+    "mtime": "2026-12-20T05:12:54.487Z"
    },
    {
     "file": "tests/out/baseline-w304c.json",
     "bytes": 80478,
-    "sha256": "91c1c6d77cfa33111998b5371197d52d8264869001d5e523532f2aebc26273c9",
-    "mtime": "2026-12-12T10:51:03.703Z"
+    "sha256": "933475efaceccd92540bcd62998081c734947c56bfb3d83829ede6d51fcb6b2e",
+    "mtime": "2026-12-20T07:36:31.106Z"
    }
   ],
   "code": [
@@ -36,49 +36,49 @@
     "file": "tests/exp-w305a-pairnorm.mjs",
     "bytes": 50275,
     "sha256": "6e1e1a2cefcaabe9d24e6f228c2a770781bf3779a1bfde85a873e1cb9db48ca6",
-    "mtime": "2026-12-06T17:18:23.614Z"
+    "mtime": "2026-12-20T05:12:54.539Z"
    },
    {
     "file": "tests/lib-w315c-legacy7.mjs",
     "bytes": 6556,
     "sha256": "a375d959d4f13ff833938bb0b3c63b1c059428f616b69d95bfb1a6f0140072fe",
-    "mtime": "2026-12-06T17:18:23.670Z"
+    "mtime": "2026-12-20T05:12:54.591Z"
    },
    {
     "file": "tests/exp-w303c-earthmoon.mjs",
     "bytes": 73463,
     "sha256": "11b93ede35632be26dbe4fc9050fafd7ea4d688c723c028c5af861d3187cd7da",
-    "mtime": "2026-12-06T17:18:23.614Z"
+    "mtime": "2026-12-20T05:12:54.535Z"
    },
    {
     "file": "tests/exp-w303b-inertialr2.mjs",
     "bytes": 88202,
     "sha256": "02011e17431932872ebb86e0a461b5828a007d832e89296fb996e90ac6c96477",
-    "mtime": "2026-12-06T17:18:23.614Z"
+    "mtime": "2026-12-20T05:12:54.535Z"
    },
    {
     "file": "tests/lib-w297b-fit.mjs",
     "bytes": 10451,
     "sha256": "bdb1a2d808d1fe0d9782e8ad28f5c1bca87732265de755e8778995e52bd9f66c",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-06T17:18:23.662Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    }
   ],
   "codeSha256": "a8d0b8cd20a18c18abdc0b33589532bde134019d33a2257f08857de4c6be72cc",
@@ -196,11 +196,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1406,
-   "segments": 1237,
+   "names": 1407,
+   "segments": 1238,
    "closureShare": 0.2922
   },
-  "scopeSha256": "61389ad1cb9164c06dbc9ad92018d8be5c411d60df556a94288fea086686eb31",
+  "scopeSha256": "1705b2300fa8375610512004e94ef5d616d73bfea1b385ce078cf83adc5b67fe",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -217,7 +217,7 @@
    },
    {
     "file": "tests/out/baseline-w304c.json",
-    "stableSha256": "a6dcc7a6083fe256ad3bae783c6a135c904c1a0d260c9086c37a3a0d8c5f4d8d",
+    "stableSha256": "930a5ea11fb9edd973a98d2bf4a9519bea11046ec81a3cd38128bbb18ca8ce7a",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -1145,7 +1145,7 @@
    "badDenomRejected": true,
    "badDenomMsg": "physics.relativeDrag.inertialR2.denom は \"row\"(既定 —— 今の式: 受け手の行の分母に Σ_k I_ik)か \"pair\"(対ごとの正規化 β_ij = D_ij/(W₀ + 自己 + I_ij))"
   },
-  "wallSec": 0.646
+  "wallSec": 0.531
  },
  "manyBody": {
   "rows": [
@@ -1316,7 +1316,7 @@
     "uPairOverNoMoon": 1891.7578127643972
    }
   ],
-  "wallSec": 0.08,
+  "wallSec": 0.073,
   "quantity": "2 步(本の stepDt の 1e-4 —— 1 步目は履歴)の後の惑星の行 —— 太陽からの β(行 D/(W_bg + Σ_k I_k)・対 D/(W_bg + I_☉))の衛星なしの写しとの比と、1 步の u の比(衛星の配置は衛星の本を惑星の位置へ平行移動 —— 面は惑星の本の xy)"
  },
  "threeBody": {
@@ -1396,7 +1396,7 @@
       "noHistory": 1,
       "uMax": 0
      },
-     "wallSec": 61.286
+     "wallSec": 54.328
     },
     "h2": {
      "dt": 0.008,
@@ -1462,7 +1462,7 @@
       "noHistory": 1,
       "uMax": 0
      },
-     "wallSec": 115.294
+     "wallSec": 109.706
     },
     "diff": {
      "apsB1": -0.0005565121041044563,
@@ -1564,7 +1564,7 @@
       "noHistory": 1,
       "uMax": 1.2129047496592417e-11
      },
-     "wallSec": 78.718
+     "wallSec": 82.147
     },
     "h2": {
      "dt": 0.008,
@@ -1630,7 +1630,7 @@
       "noHistory": 1,
       "uMax": 1.2128907661062754e-11
      },
-     "wallSec": 141.831
+     "wallSec": 151.776
     },
     "diff": {
      "apsB1": -0.0005557070878516868,
@@ -1732,7 +1732,7 @@
       "noHistory": 1,
       "uMax": 2.852404227230509e-7
      },
-     "wallSec": 87.316
+     "wallSec": 82.555
     },
     "h2": {
      "dt": 0.008,
@@ -1798,7 +1798,7 @@
       "noHistory": 1,
       "uMax": 2.852389490565123e-7
      },
-     "wallSec": 192.096
+     "wallSec": 169.063
     },
     "diff": {
      "apsB1": -0.0005585661755915794,
@@ -1900,7 +1900,7 @@
       "noHistory": 1,
       "uMax": 9.703894973170945e-12
      },
-     "wallSec": 78.354
+     "wallSec": 71.788
     },
     "h2": {
      "dt": 0.008,
@@ -1966,7 +1966,7 @@
       "noHistory": 1,
       "uMax": 9.703771512441666e-12
      },
-     "wallSec": 158.181
+     "wallSec": 136.241
     },
     "diff": {
      "apsB1": -0.0005560241897342166,
@@ -2068,7 +2068,7 @@
       "noHistory": 1,
       "uMax": 2.2820760564307273e-7
      },
-     "wallSec": 95.069
+     "wallSec": 85.119
     },
     "h2": {
      "dt": 0.008,
@@ -2134,7 +2134,7 @@
       "noHistory": 1,
       "uMax": 2.2820647881685116e-7
      },
-     "wallSec": 181.793
+     "wallSec": 174.591
     },
     "diff": {
      "apsB1": -0.000558402551972037,
@@ -2236,7 +2236,7 @@
       "noHistory": 1,
       "uMax": 7.278738838253215e-12
      },
-     "wallSec": 68.021
+     "wallSec": 64.036
     },
     "h2": {
      "dt": 0.008,
@@ -2302,7 +2302,7 @@
       "noHistory": 1,
       "uMax": 7.278655118421429e-12
      },
-     "wallSec": 133.522
+     "wallSec": 129.531
     },
     "diff": {
      "apsB1": -0.0005566502022311681,
@@ -2404,7 +2404,7 @@
       "noHistory": 1,
       "uMax": 1.7117520224734467e-7
      },
-     "wallSec": 81.099
+     "wallSec": 79.014
     },
     "h2": {
      "dt": 0.008,
@@ -2470,7 +2470,7 @@
       "noHistory": 1,
       "uMax": 1.7117435704671918e-7
      },
-     "wallSec": 178.935
+     "wallSec": 152.269
     },
     "diff": {
      "apsB1": -0.0005583373172637351,
@@ -2572,7 +2572,7 @@
       "noHistory": 1,
       "uMax": 2.852404626715048e-7
      },
-     "wallSec": 102.424
+     "wallSec": 101.02
     },
     "diff": {
      "apsB1": -0.0005585675481789565,
@@ -2671,7 +2671,7 @@
       "noHistory": 1,
       "uMax": 8.453437896489078e-7
      },
-     "wallSec": 68.713
+     "wallSec": 65.603
     },
     "diff": {
      "apsB1": -0.010227414821287084,
@@ -2770,7 +2770,7 @@
       "noHistory": 1,
       "uMax": 0.0000028592921595841824
      },
-     "wallSec": 76.742
+     "wallSec": 76.319
     },
     "diff": {
      "apsB1": -0.024976888156823307,
@@ -2788,7 +2788,7 @@
    "sidH": 0,
    "node": 0
   },
-  "wallSec": 1899.558,
+  "wallSec": 1785.268,
   "quantity": "長窓 [0,1062] の M4(調和の回帰 —— 第304便c の抽出器)の近地点の周期・恒星月(調和)・交点の周期・平均離心率。差は同じ刻みの OFF との差(機械の差分)と B1 との差"
  },
  "gates": {
@@ -2808,5 +2808,5 @@
   "「λ ∝ m + 対が唯一」",
   "「n が決まった」"
  ],
- "elapsedS": 1900.364
+ "elapsedS": 1785.964
 }
