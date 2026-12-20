@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第287便a",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T15:59:38.023Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T12:39:23.165Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    }
   ],
   "code": [
@@ -18,61 +18,61 @@
     "file": "tests/exp-w287a-growth.mjs",
     "bytes": 39315,
     "sha256": "b9f02812b2afd4f46124da09e6cdc6b628f6d90e4cd112227d285ac04dcc4aa7",
-    "mtime": "2026-12-06T17:18:23.602Z"
+    "mtime": "2026-12-20T05:12:54.527Z"
    },
    {
     "file": "tests/lib-w287a-growth.mjs",
     "bytes": 6124,
     "sha256": "53e5bc1d6bd8d7645ec35035dfc1131d35d3ccd34cb3dc6e63dd093553f2f589",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/exp-w286a-cluster.mjs",
     "bytes": 33707,
     "sha256": "e632d5b08153f65bb6ce03c3055fcc4c83b4a4936f7d5fc4448be45658adfce1",
-    "mtime": "2026-12-06T17:18:23.602Z"
+    "mtime": "2026-12-20T05:12:54.527Z"
    },
    {
     "file": "tests/exp-w285a-cluster.mjs",
     "bytes": 34556,
     "sha256": "7368ec7839a4ff62760ef75645c515728863d82406356ff632ca4e097cb8dc13",
-    "mtime": "2026-12-06T17:18:23.602Z"
+    "mtime": "2026-12-20T05:12:54.527Z"
    },
    {
     "file": "tests/exp-w284a-cluster.mjs",
     "bytes": 31877,
     "sha256": "0c1b1e09276cca3f5ab041ab290fa85417d1195fbac9f16ad04334082b38a673",
-    "mtime": "2026-12-06T17:18:23.602Z"
+    "mtime": "2026-12-20T05:12:54.527Z"
    },
    {
     "file": "tests/exp-w283f-cluster.mjs",
     "bytes": 32819,
     "sha256": "f2486e54c636e479f0328968b3e4f17eef3cf621e3845d9a3b8c7a68f61ab5df",
-    "mtime": "2026-12-06T17:18:23.598Z"
+    "mtime": "2026-12-20T05:12:54.527Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-06T17:18:23.662Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    }
   ],
   "codeSha256": "f4a8c80070766b51e1f693d5213bc69a3aafe0db61a43b758403ffeda75f010a",
@@ -144,11 +144,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1338,
-   "segments": 1169,
+   "names": 1339,
+   "segments": 1170,
    "closureShare": 0.2807
   },
-  "scopeSha256": "180bf609b5a63197746c2e03fb2b1b0c08a80f4c9e4c2ad1f0806c0d4870c2a9",
+  "scopeSha256": "e9129562cb7cfebf751458d125dec05e22be494512bc7ac6f65c00277b0163ed",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -1933,8 +1933,8 @@
     "tailMeanAbs": 0.044485377540646576,
     "restored": false
    },
-   "wallSec": 5.356,
-   "spentSec": 14.66
+   "wallSec": 5.468,
+   "spentSec": 18.139
   },
   {
    "key": "pro-seed1",
@@ -3205,8 +3205,8 @@
     "tailMeanAbs": 0.03247381796737653,
     "restored": false
    },
-   "wallSec": 4.682,
-   "spentSec": 13.772
+   "wallSec": 6.074,
+   "spentSec": 17.919
   },
   {
    "key": "pro-seed2",
@@ -4312,8 +4312,8 @@
     "tailMeanAbs": 0.1573876522343127,
     "restored": false
    },
-   "wallSec": 5.472,
-   "spentSec": 14.236
+   "wallSec": 5.891,
+   "spentSec": 18.01
   },
   {
    "key": "retro-seed0",
@@ -5451,8 +5451,8 @@
     "tailMeanAbs": 0.03154688204668693,
     "restored": false
    },
-   "wallSec": 4.795,
-   "spentSec": 12.967
+   "wallSec": 5.109,
+   "spentSec": 15.599
   },
   {
    "key": "retro-seed1",
@@ -6603,8 +6603,8 @@
     "tailMeanAbs": 0.02359946254238976,
     "restored": true
    },
-   "wallSec": 4.616,
-   "spentSec": 12.844
+   "wallSec": 5.414,
+   "spentSec": 16.694
   },
   {
    "key": "retro-seed2",
@@ -8313,8 +8313,8 @@
     "tailMeanAbs": 0.035020675601269036,
     "restored": false
    },
-   "wallSec": 7.858,
-   "spentSec": 19.125
+   "wallSec": 8.891,
+   "spentSec": 24.027
   },
   {
    "key": "head-seed0",
@@ -9587,8 +9587,8 @@
     "tailMeanAbs": 0.031909783563752236,
     "restored": false
    },
-   "wallSec": 4.796,
-   "spentSec": 12.059
+   "wallSec": 5.123,
+   "spentSec": 15.385
   },
   {
    "key": "head-seed1",
@@ -10814,8 +10814,8 @@
     "tailMeanAbs": 0.03311070649280923,
     "restored": false
    },
-   "wallSec": 5.452,
-   "spentSec": 13.786
+   "wallSec": 6.489,
+   "spentSec": 16.79
   },
   {
    "key": "head-seed2",
@@ -11911,8 +11911,8 @@
     "tailMeanAbs": 0.028245444946178144,
     "restored": false
    },
-   "wallSec": 4.402,
-   "spentSec": 10.775
+   "wallSec": 6.596,
+   "spentSec": 14.877
   }
  ],
  "radiusRun": {
@@ -13633,8 +13633,8 @@
    "tailMeanAbs": 0.03296121516296241,
    "restored": false
   },
-  "wallSec": 2.6,
-  "spentSec": 5.759
+  "wallSec": 3.518,
+  "spentSec": 7.29
  },
  "summary": {
   "nDeclared": 3,
@@ -13646,21 +13646,21 @@
    {
     "key": "pro-seed0",
     "steps": 9248,
-    "wallSec": 5.356,
+    "wallSec": 5.468,
     "verdict": "未達",
     "n0": 85
    },
    {
     "key": "pro-seed1",
     "steps": 9248,
-    "wallSec": 4.682,
+    "wallSec": 6.074,
     "verdict": "未達",
     "n0": 85
    },
    {
     "key": "pro-seed2",
     "steps": 8092,
-    "wallSec": 5.472,
+    "wallSec": 5.891,
     "verdict": "未達",
     "n0": 85
    }
@@ -13693,7 +13693,7 @@
   "growthSteps": 26588,
   "jeansSteps": 21111,
   "growthTotal": {
-   "wallSec": 15.510000000000002
+   "wallSec": 17.433
   },
   "jeansTotal": {
    "wallSec": 1781.887
@@ -13701,6 +13701,6 @@
   "growthPass": 0,
   "jeansPass": 0
  },
- "elapsedS": 56.893,
+ "elapsedS": 71.346,
  "verdict": "未達"
 }
