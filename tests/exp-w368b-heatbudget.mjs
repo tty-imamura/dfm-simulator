@@ -164,7 +164,9 @@ export function deriveAll(raw) {
   const orthL = { def: '銀河の項の、太陽系の公転の極 L̂ に直交する成分だけを置いた写し(大きさの鍵は同じ)の、銀河の源の熱 ÷ その本の熱(受け手ごと —— 記録・閾を置かない)',
     angleMainLDeg: angL(galMain), anglePrevLDeg: angL(galPrev), perpMagRelMain: nrm(ga3(perpDeclOf(galMain, Lhat))) / nrm(ga3(galMain)), perpMagRelPrev: nrm(ga3(perpDeclOf(galPrev, Lhat))) / nrm(ga3(galPrev)),
     rows: recv4.map((i) => ({ name: M.bodies[i].name, main: galHeatOf(runs.perp, i) / M.bodies[i].heat, prev: galHeatOf(runs.perpPrev, i) / runs.prev.bodies[i].heat,
-      mainGalHeat: galHeatOf(runs.perp, i), prevGalHeat: galHeatOf(runs.perpPrev, i) })) };
+      mainGalHeat: galHeatOf(runs.perp, i), prevGalHeat: galHeatOf(runs.perpPrev, i),
+      axisCostShareMain: M.bodies[i].axisCost / M.bodies[i].heat, axisCostSharePrev: runs.prev.bodies[i].axisCost / runs.prev.bodies[i].heat })),   // 直交の分(軸のコスト —— 受け手の軸に垂直な成分)÷ 熱(並べるだけ)
+    axisCostNote: '表の列 axisCost は、受け手の軸に垂直な成分の軸のコスト(エンジンの源ごとの帳簿の E_axis^cost)—— orthL の rows の axisCostShare* は、その熱に対する比(並べるだけ)' };
   // 門 ⑪ ⑫ —— 札の定数を替えた写し(数の列は同じ・札だけが入れ替わる)
   const bgAlt = Object.assign({}, L.BG_LABEL368B, { main: '仮の札', ctrlA: '(ア)仮の対照' }), stAlt = Object.assign({}, L.HEAT_STATUS368B, { src1: '仮の文 1 の字', cut1: '仮の', src2: '仮の文 2 の末の字', cut2: '末の字' });
   const tA1 = tableOf(M, bgAlt), tA2 = tableOf(M, L.BG_LABEL368B, stAlt);
