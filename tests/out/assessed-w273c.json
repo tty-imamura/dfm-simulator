@@ -1,18 +1,18 @@
 {
- "when": "2026-12-20T06:52:14.810Z",
+ "when": "2026-12-20T13:07:12.422Z",
  "wave": "第273便c(第63報・AG24)",
  "harness": "tests/exp-w273c-assessedtable.mjs",
  "input": {
   "calaudit": "tests/out/calaudit-w249.json",
-  "calauditSha256": "c9bc01890378b4dfa8f04c16812291d7af276a19ea7a2d2c94f21b7c1c890a4b",
+  "calauditSha256": "d01acc98570091514e0a379ea87f958beca8f42b072fa5217e9f313d11e64f69",
   "canonicalTarget": "beta/index.html",
-  "canonicalTargetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "canonicalTargetSha256": "be7e5e8af935fd56335383cbb3efbd43a029df59f2730be256d7d3dd628c6b49",
   "canonicalWave": "第249便b",
-  "canonicalWhen": "2026-12-20T06:46:46.086Z"
+  "canonicalWhen": "2026-12-20T13:06:30.800Z"
  },
  "stamp": {
   "inHtml": "1d1568ee5d8bba1e1be2d72ee3efddf408b5cdb2a8e1d9c7686cfa79ec8a4211",
-  "inCanonicalNow": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "inCanonicalNow": "be7e5e8af935fd56335383cbb3efbd43a029df59f2730be256d7d3dd628c6b49",
   "stampChanged": true,
   "valuesChanged": false,
   "rule": "**刻印は構造的に「現行 html の hash」にも「現行正本の刻印」にもできない** —— 刻印を html へ書けばその html の hash が動き、動いた html で判定器を回し直せば正本の刻印もまた動く(不動点が無い)。したがって刻印が言えるのは「**どの走行の正本から転記したか**」までである。鮮度の線は **① 表 ↔ 正本(1 行ずつ)** と **② 正本 ↔ 現行 html**(`lint.calauditMergeKeyHash` が見ている `meta.targetSha256` = 現行 html の SHA-256)の **2 段の鎖**で、この鎖は**エンジンだけが変わった場合も捕まえる**(html が動けば ② が落ちる)。**ページの実行時**は自分の hash を確かめられないので、渡された `targetSha256` の線だけが効く。"

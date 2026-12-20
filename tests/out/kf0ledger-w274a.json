@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第274便a(第64報・kF0 棚卸し便)",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:38:25.983Z",
+  "targetSha256": "be7e5e8af935fd56335383cbb3efbd43a029df59f2730be256d7d3dd628c6b49",
+  "generatedAt": "2026-12-20T13:12:11.280Z",
   "inputs": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732226,
-    "sha256": "c9bc01890378b4dfa8f04c16812291d7af276a19ea7a2d2c94f21b7c1c890a4b",
-    "mtime": "2026-12-20T06:46:46.294Z"
+    "bytes": 1734326,
+    "sha256": "d01acc98570091514e0a379ea87f958beca8f42b072fa5217e9f313d11e64f69",
+    "mtime": "2026-12-20T13:06:31.006Z"
    },
    {
     "file": "tests/out/charon-w272b.json",
@@ -2281,7 +2281,7 @@
    "stage": "h",
    "field": "rev2Sec",
    "why": "第272便b の列 C1 は同じ html・同じ「同方向1周(2周目)」の定義で kFrame=0 を 3 段測っている。**別の器の別の走行**なので、本便の kF0 走行と一致するかは独立の確認になる。",
-   "fileSha256": "8749750b698db1f5a403014f09de4b5e2af25987362e0b438794d3b431c9f879",
+   "fileSha256": "8401daeffba33951abe5654070422b635b82d9ee55cd3ee158cd1538584f943b",
    "citedValue": 551864.0613634596,
    "citedCfg": {
     "kFrame": 0,
@@ -2289,7 +2289,7 @@
     "geoPN": 2,
     "softening": 0.05
    },
-   "citedTargetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+   "citedTargetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
    "thisRunValue": null,
    "relDiff": null,
    "identical": null,
