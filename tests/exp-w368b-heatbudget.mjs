@@ -10,6 +10,11 @@
 // 標準の形(一行の型 —— tests/lib-w361f-unstablefix.mjs の LIST —— 第365便a の器の形): 重い測り(html の步 —— runAll)は、loadHtmlMain で読んだ html で 1 回だけ(Math をずらさない)。
 //   第338便c の settleRun が包むのは、その生の値から表・比・門を導く部分(deriveAll —— 器と lib の式)だけ(html の步に Math のずらしは届かない)。範囲は正本の meta の settleScope に 1 行。
 //   正本に書く値は St.value・門はその値から作る。門が落ちたら、または尺度の走り直しで構造が変わる葉が在れば、終了コード 1。
+// 第371便c(原仮定者の文「その観測結果が、太陽系の公転の向きと極である」(2026-12-13)・「「観測値は釣り合った結果」なので、観測値に沿った方式を採用する」(2026-11-25)・
+//   統括の検証項目 R583)—— 版 3: 本の galaxyAxial の向きを、太陽系の公転の極 +L̂(lib の refAxisOf)に置いた(大きさ・rdPow・refRadius・massPow・refMass は前のまま)。
+//   主・対照 (ア)・τ_hold × 1440・h/2 は +L̂ の向き・銀河の向きの入れ替えは −L̂。〈向き〉の比べる列(+L̂)は、主と同じ宣言(門 ⑬ —— 表の数の列が主と同じ)。
+//   比べる列(記録 —— 門にしない): 前の宣言の向き(銀河の回転の軸の逆向き −ĝ —— 版 2 までの主)。
+//   直交の分の列(記録 —— 閾を置かない): 銀河の項の、L̂ に直交する成分だけを置いた写しの、銀河の源の熱 ÷ その本の熱(主の向きと、前の宣言の向きの 2 つ)。
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -24,7 +29,7 @@ import * as L from './lib-w368b-heatbudget.mjs';
 const REGEN_SCOPE = {"presets":["galaxy","internalHeatBudget3d","solarSystem16Inertial3d"],"roots":["HP.allPresets","HP.axisHoldSourceSum","HP.coord3d","HP.dfmMeshVelocityFieldAt","HP.inertialDrag3MaintCell","HP.inertialDrag3MaintStateOf","HP.inertialDragIsqState","HP.sim","HP.tideState","HP.validatePreset","T","ctx","cw"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w368b-heatbudget-2';
+export const HARNESS_VERSION = 'w368b-heatbudget-3';
 export const OUT_MAIN = 'tests/out/heatbudget-w368b.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -32,7 +37,13 @@ const nrm = (a) => Math.hypot(a[0], a[1], a[2]);
 const ang = (a, b) => Math.atan2(nrm(L.cross(a, b)), a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
 export const NOT_CLAIM = Object.freeze(['内部熱を解いた・解決した・観測に合った・説明した・再現したとは書かない(帳簿が閉じた事を解決と書かない —— 札は未解決)',
   '金星で等大は宣言の置き方(合わせた値ではない)', 'τ_hold = h₀ は規約', '観測の熱流は文献の値・未照合(並べるだけ —— 門にしない)', '〈捻れ〉の式・量・列は作らない',
-  '対照 (イ) は数え直さない(前の計算の数・本の数ではない)', '金星の逆回転とロックは計算しない(観測の自転を置く)']);
+  '対照 (イ) は数え直さない(前の計算の数・本の数ではない)', '金星の逆回転とロックは計算しない(観測の自転を置く)',
+  '前の宣言の向き(銀河の回転の軸の逆向き)の列と、直交の分の列は、比べる列・記録(門にしない・閾を置かない)']);
+/** 第371便c: 走らせる前に置いた見込みの数(目安 —— 門にしない。版 2 の正本の〈向き〉の列の数 —— 主を +L̂ に置いた後の主と並べる) */
+export const DECLARED371 = Object.freeze({ venusOverEarthMain: 4.674e-3, galShare: Object.freeze({ 金星: 0.500, 地球: 0.713, 木星: 0.997, イオ: 0.527 }), angleMainLDeg: '0.00', anglePrevLDeg: '61.69' });
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+/** 宣言の、L̂ に直交する成分だけ(大きさの鍵は同じ) */
+export function perpDeclOf(gal, Lh) { const w = [gal.wx, gal.wy, gal.wz], p = w[0] * Lh[0] + w[1] * Lh[1] + w[2] * Lh[2], q = sub3(w, [Lh[0] * p, Lh[1] * p, Lh[2] * p]); return Object.assign({}, gal, { wx: q[0], wy: q[1], wz: q[2] }); }
 
 /* ───────── 走り ───────── */
 function build(HP, preset) {
@@ -112,7 +123,8 @@ export function runAll(HP) {
   const isq = HP.inertialDragIsqState(bq.S), ga = galaxyAxis(), U = unitsOf(bq.preset.scaleExp);
   const C = { g0: ga.g, OmRefTime: ga.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: bq.S.m[0] };
   const Lhat = L.refAxisOf(src);
-  const galMain = L.galaxyDeclOf(C, { lambda: L.LAMBDA_BAL, sign: -1 });
+  const galMain = L.galaxyDeclOf(C, { lambda: L.LAMBDA_BAL, dirVec: Lhat });   // 第371便c: 向き = 太陽系の公転の極 +L̂
+  const galPrev = L.galaxyDeclOf(C, { lambda: L.LAMBDA_BAL, sign: -1 });         // 前の宣言の向き(−ĝ —— 比べる列)
   const ref = L.bookOf(src, galMain);
   const builtin = HP.allPresets().find((p) => p.id === L.BOOK_ID) || null;
   const keysSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -122,9 +134,13 @@ export function runAll(HP) {
   const mainBook = builtin || ref; tick('decl');
   const runs = {};
   runs.main = runOf(HP, mainBook, L.STEPS); tick('main');
-  runs.ext = runOf(HP, L.bookOf(src, L.galaxyDeclOf(C, { lambda: L.LAMBDA_EXT, sign: -1 }), { suffix: '_ext' }), L.STEPS); tick('ext');
+  runs.ext = runOf(HP, L.bookOf(src, L.galaxyDeclOf(C, { lambda: L.LAMBDA_EXT, dirVec: Lhat }), { suffix: '_ext' }), L.STEPS); tick('ext');
   runs.dir = runOf(HP, L.bookOf(src, L.galaxyDeclOf(C, { lambda: L.LAMBDA_BAL, dirVec: Lhat }), { suffix: '_dir' }), L.STEPS); tick('dir');
-  runs.flip = runOf(HP, L.bookOf(src, L.galaxyDeclOf(C, { lambda: L.LAMBDA_BAL, sign: 1 }), { suffix: '_flip' }), L.STEPS); tick('flip');
+  runs.flip = runOf(HP, L.bookOf(src, L.galaxyDeclOf(C, { lambda: L.LAMBDA_BAL, dirVec: Lhat.map((x) => -x) }), { suffix: '_flip' }), L.STEPS); tick('flip');
+  // 第371便c: 比べる列(前の宣言の向き −ĝ)と、直交の分の写し 2 本(主・前の宣言の、L̂ に直交する成分だけ)
+  runs.prev = runOf(HP, L.bookOf(src, galPrev, { suffix: '_prev' }), L.STEPS); tick('prev');
+  runs.perp = runOf(HP, L.bookOf(src, perpDeclOf(galMain, Lhat), { suffix: '_perp' }), L.STEPS); tick('perp');
+  runs.perpPrev = runOf(HP, L.bookOf(src, perpDeclOf(galPrev, Lhat), { suffix: '_perpPrev' }), L.STEPS); tick('perpPrev');
   runs.tau = runOf(HP, L.bookOf(src, galMain, { suffix: '_tau', tauMul: 1440 }), L.STEPS); tick('tau');
   runs.half = runOf(HP, L.bookOf(src, galMain, { suffix: '_half', hScale: 0.5 }), 2 * L.STEPS); tick('half');
   // 記録(門にしない): 潮汐を外した写しの h/2 の比(イオの刻みの依り方が、明示潮汐の步から来るかを読む)
@@ -132,15 +148,25 @@ export function runAll(HP) {
   // 天体が 1 つ(源 0・銀河 0)—— 金星だけ・受け手 [0]・潮汐なし
   runs.one = runOf(HP, L.bookOf(src, null, { suffix: '_one', bodies: [L.bodiesOf(src)[L.VENUS]].map((b) => Object.assign(b, { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 })), receivers: [0], noTide: true }), 60, ['金星']); tick('one');
   const zp = zeroPure(HP); tick('zero');
-  return { C, Lhat, galMain, B, runs, diagNoTide, diagNoTideHalf, zp, timing: t };
+  return { C, Lhat, galMain, galPrev, B, runs, diagNoTide, diagNoTideHalf, zp, timing: t };
 }
 /** 生の値(runAll —— html の步・1 回だけ)から、表・比・門を導く(器と lib の式だけ —— 標準の形で settleRun が包む部分)。raw は呼ぶたびに写しを渡す */
 export function deriveAll(raw) {
-  const { C, Lhat, galMain, B, runs, diagNoTide, diagNoTideHalf, zp } = raw, builtin = B.present;
+  const { C, Lhat, galMain, galPrev, B, runs, diagNoTide, diagNoTideHalf, zp } = raw, builtin = B.present;
   // λ の出どころ: 対照 (ア)(λ = 1)の最後の步の比から(主の列の宣言の値と照らす —— 記録)
   const rExt = venusRatioOf(runs.ext), lamFromExt = rExt ? 1 / rExt : null;
   const M = runs.main;
-  const tbl = { main: tableOf(M), ext: tableOf(runs.ext), dir: tableOf(runs.dir) };
+  const tbl = { main: tableOf(M), ext: tableOf(runs.ext), dir: tableOf(runs.dir), prev: tableOf(runs.prev) };
+  // 第371便c: 直交の分の列(記録 —— 閾を置かない): L̂ に直交する成分だけの写しの、銀河の源の熱 ÷ その本(主・前の宣言)の熱
+  const galHeatOf = (R, i) => { const z = (R.bodies[i].sources || []).find((q) => q.src === 'galaxy'); return z ? z.heat : 0; };
+  const recv4 = [L.VENUS, L.EARTH, 3, L.IO];
+  const ga3 = (d) => [d.wx, d.wy, d.wz], angL = (d) => ang(ga3(d), Lhat) * 180 / Math.PI;
+  const orthL = { def: '銀河の項の、太陽系の公転の極 L̂ に直交する成分だけを置いた写し(大きさの鍵は同じ)の、銀河の源の熱 ÷ その本の熱(受け手ごと —— 記録・閾を置かない)',
+    angleMainLDeg: angL(galMain), anglePrevLDeg: angL(galPrev), perpMagRelMain: nrm(ga3(perpDeclOf(galMain, Lhat))) / nrm(ga3(galMain)), perpMagRelPrev: nrm(ga3(perpDeclOf(galPrev, Lhat))) / nrm(ga3(galPrev)),
+    rows: recv4.map((i) => ({ name: M.bodies[i].name, main: galHeatOf(runs.perp, i) / M.bodies[i].heat, prev: galHeatOf(runs.perpPrev, i) / runs.prev.bodies[i].heat,
+      mainGalHeat: galHeatOf(runs.perp, i), prevGalHeat: galHeatOf(runs.perpPrev, i),
+      axisCostShareMain: M.bodies[i].axisCost / M.bodies[i].heat, axisCostSharePrev: runs.prev.bodies[i].axisCost / runs.prev.bodies[i].heat })),   // 直交の分(軸のコスト —— 受け手の軸に垂直な成分)÷ 熱(並べるだけ)
+    axisCostNote: '表の列 axisCost は、受け手の軸に垂直な成分の軸のコスト(エンジンの源ごとの帳簿の E_axis^cost)—— orthL の rows の axisCostShare* は、その熱に対する比(並べるだけ)' };
   // 門 ⑪ ⑫ —— 札の定数を替えた写し(数の列は同じ・札だけが入れ替わる)
   const bgAlt = Object.assign({}, L.BG_LABEL368B, { main: '仮の札', ctrlA: '(ア)仮の対照' }), stAlt = Object.assign({}, L.HEAT_STATUS368B, { src1: '仮の文 1 の字', cut1: '仮の', src2: '仮の文 2 の末の字', cut2: '末の字' });
   const tA1 = tableOf(M, bgAlt), tA2 = tableOf(M, L.BG_LABEL368B, stAlt);
@@ -169,17 +195,22 @@ export function deriveAll(raw) {
   g.g11_bgLabel = JSON.stringify(tA1.rows) === JSON.stringify(tbl.main.rows) && tA1.head !== tbl.main.head && TA.bgHead !== T0.bgHead && TA.label === T0.label;
   g.g12_status = JSON.stringify(tA2.rows) === JSON.stringify(tbl.main.rows) && TS.label !== T0.label && TS.bgHead === T0.bgHead
     && L.HEAT_STATUS368B.src1.includes(L.HEAT_STATUS368B.cut1) && L.HEAT_STATUS368B.src2.endsWith(L.HEAT_STATUS368B.cut2) && label === '未解決 —— エネルギーの収支が合えば良い';
+  g.g13_dirSame = JSON.stringify(tbl.main.rows) === JSON.stringify(tbl.dir.rows);   // 第371便c: 〈向き〉の比べる列(+L̂)は主と同じ宣言 —— 表の数の列が主と同じ
   g.builtin = !builtin ? false : B.physicsSame && B.bodiesSame && B.timeRefSame && B.scaleExpSame;
   const nums = { closeMax, tauRel, halfRel, venusRatio: vr, lamFromExt, lamDeclared: L.LAMBDA_BAL, lamRel: lamFromExt ? Math.abs(lamFromExt / L.LAMBDA_BAL - 1) : null, nonFinite,
     halfRows: recv.map((i) => ({ name: M.bodies[i].name, rel: runs.half.bodies[i].heat / M.bodies[i].heat - 1, relNoTide: diagNoTideHalf.bodies[i].heat / diagNoTide.bodies[i].heat - 1 })),
-    flipRows, zero: zp, Lhat, galMain, C, oneBody: { heat: O.heatTotal, residualE: O.residualE, balance: O.balance } };
+    flipRows, zero: zp, Lhat, galMain, galPrev, C, oneBody: { heat: O.heatTotal, residualE: O.residualE, balance: O.balance } };
   // 宣言した比べる数との並べ(目安 —— 門にしない)
   const vs = { venusOverEarthMain: [L.DECLARED.venusOverEarthMain, tbl.main.rows[0].overEarth], axisCostVenusOverEarth: [L.DECLARED.axisCostVenusOverEarth, tbl.main.rows[0].axisCostOverEarth],
     venusOverEarthExt: [L.DECLARED.venusOverEarthExt, tbl.ext.rows[0].overEarth], galShare: Object.fromEntries(['金星', '地球', '木星'].map((k) => [k, [L.DECLARED.galShare[k], tbl.main.rows.find((r) => r.name === k).galShare]])),
-    closeMax: [L.DECLARED.closeMax, closeMax] };
+    closeMax: [L.DECLARED.closeMax, closeMax],
+    // 第371便c: lib の DECLARED は版 2 の主(−ĝ)の見込み —— 前の宣言の向きの列(prev)と並べる/版 3 の主の見込みは DECLARED371
+    prevVenusOverEarth: [L.DECLARED.venusOverEarthMain, tbl.prev.rows[0].overEarth], prevGalShare: Object.fromEntries(['金星', '地球', '木星'].map((k) => [k, [L.DECLARED.galShare[k], tbl.prev.rows.find((r) => r.name === k).galShare]])),
+    v371VenusOverEarth: [DECLARED371.venusOverEarthMain, tbl.main.rows[0].overEarth], v371GalShare: Object.fromEntries(['金星', '地球', '木星', 'イオ'].map((k) => [k, [DECLARED371.galShare[k], tbl.main.rows.find((r) => r.name === k).galShare]])),
+    v371AngleMainL: [DECLARED371.angleMainLDeg, orthL.angleMainLDeg.toFixed(2)], v371AnglePrevL: [DECLARED371.anglePrevLDeg, orthL.anglePrevLDeg.toFixed(2)] };
   const ok = Object.values(g).every(Boolean);
   for (const R of Object.values(runs)) if (R.ok) for (const b of R.bodies) delete b.sources;   // 正本は表の列だけ(源ごとの細目は落とす)
-  return { ok, gates: g, nums, declared: vs, tables: tbl, texts: T0, builtin: B, runs, ctrlB: L.CTRL_B, answer1207: L.ANSWER_1207 };
+  return { ok, gates: g, nums, declared: vs, tables: tbl, orthL, texts: T0, builtin: B, runs, ctrlB: L.CTRL_B, answer1207: L.ANSWER_1207 };
 }
 export const CODE = ['tests/exp-w368b-heatbudget.mjs', 'tests/lib-w368b-heatbudget.mjs', 'tests/lib-w319a-axisheat.mjs', 'tests/lib-w280b-emgrid.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w338c-recheck.mjs'];
 export async function main() {
@@ -194,11 +225,11 @@ export async function main() {
   const St = settleRun(() => deriveAll(clone(raw)));
   const R = St.value; R.ok = Object.values(R.gates).every(Boolean);
   const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w368b-heatbudget.mjs', target: TARGET, targetSha256,
-    ruling: '原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え(背景の主の列 = 金星で等大)・統括の検証項目 R567', status: L.textsOf().label, notClaim: NOT_CLAIM, ...R, timing };
+    ruling: '原仮定者の文(2026-12-07)「内部熱は未解決とする」・2026-12-07 のお答え(背景の主の列 = 金星で等大)・統括の検証項目 R567/版 3: 原仮定者の文「その観測結果が、太陽系の公転の向きと極である」(2026-12-13)—— 向き = 太陽系の公転の極 +L̂・統括の検証項目 R583', status: L.textsOf().label, notClaim: NOT_CLAIM, ...R, timing };
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第368便b', target: TARGET, code: CODE, inputs: [TARGET] }), {
     harnessVersion: HARNESS_VERSION, stage: 'heatbudget', engine: 'Node(tests/lib-w280b-emgrid.mjs の loadHtmlMain —— html の本文をそのまま実行・1 プロセス)', notClaim: NOT_CLAIM,
-    recheck: St.meta, settleScope: '表・比・門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll —— 本と写し 9 本・零試験)は loadHtmlMain で 1 回だけ(Math をずらさない)' });
+    recheck: St.meta, settleScope: '表・比・門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll —— 本と写し 12 本・零試験)は loadHtmlMain で 1 回だけ(Math をずらさない)' });
   Object.assign(out.meta, W281A_SCOPE, w281aStableInputs(ROOT, out.meta.inputs));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');

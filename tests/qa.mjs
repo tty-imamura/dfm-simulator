@@ -141937,7 +141937,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [];
     const near = (a, b, t) => (a === b) || Math.abs(a - b) <= t * Math.max(Math.abs(a), Math.abs(b));
     if (!(J.version === X.HARNESS_VERSION && /^w368b-heatbudget-\d+$/.test(X.HARNESS_VERSION) && J.libVersion === L.LIB_VERSION && /^w368b-heatbudget-lib-\d+$/.test(L.LIB_VERSION))) bad.push('① 版(器・lib)');
-    const G = J.gates || {}, GK = ['g01_close', 'g02_bitSame', 'g03_zero', 'g04_tau', 'g05_flip', 'g06_finite', 'g07_accept', 'g08_venusRatio', 'g09_oneBody', 'g10_axisCost', 'g11_bgLabel', 'g12_status', 'builtin'];
+    const G = J.gates || {}, GK = ['g01_close', 'g02_bitSame', 'g03_zero', 'g04_tau', 'g05_flip', 'g06_finite', 'g07_accept', 'g08_venusRatio', 'g09_oneBody', 'g10_axisCost', 'g11_bgLabel', 'g12_status', 'g13_dirSame', 'builtin'];   // 第371便c: g13_dirSame(〈向き〉の列が主と同じ)
     for (const k of GK) if (G[k] !== true) bad.push('② 正本の門 ' + k + ' が真でない');
     if (J.ok !== true) bad.push('② 正本の ok が真でない');
     for (const k of ['main', 'ext', 'dir']) {
@@ -141962,7 +141962,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     else {
       try {
         bad.push(...check(J, H));
-        cases.push(`① 器 ${X.HARNESS_VERSION}・lib ${L.LIB_VERSION} / ② 門 13(${Object.entries(J.gates).filter(([, v]) => v !== true).map(([k]) => k).join('・') || '全部 真'}) / ③ 表の比 3 列・閉じ ${J.nums.closeMax.toExponential(2)}・金星 ${J.nums.venusRatio} / ④ html の本の字`);
+        cases.push(`① 器 ${X.HARNESS_VERSION}・lib ${L.LIB_VERSION} / ② 門 14(${Object.entries(J.gates).filter(([, v]) => v !== true).map(([k]) => k).join('・') || '全部 真'}) / ③ 表の比 3 列・閉じ ${J.nums.closeMax.toExponential(2)}・金星 ${J.nums.venusRatio} / ④ html の本の字`);
         const cl = (x) => JSON.parse(JSON.stringify(x));
         const MUT = [
           ['門の偽', (j) => { j.gates.g08_venusRatio = false; }, /^② 正本の門 g08/],
@@ -141990,7 +141990,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             const v = HH.HP.validatePreset(cl6(q)); if (!v.ok) throw new Error('⑥ galaxyAxial の素の写しが受理されない');
             const Sq = HH.HP.coord3d.makeSim(); Sq.build(cl6(v.preset));
             const isq = HH.HP.inertialDragIsqState(Sq), gA = galaxyAxis(), U = unitsOf(v.preset.scaleExp);
-            return L.galaxyDeclOf({ g0: gA.g, OmRefTime: gA.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: Sq.m[0] }, { lambda: L.LAMBDA_BAL, sign: -1 });
+            return L.galaxyDeclOf({ g0: gA.g, OmRefTime: gA.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: Sq.m[0] }, { lambda: L.LAMBDA_BAL, dirVec: L.refAxisOf(src6) });   // 第371便c: 向き = 太陽系の公転の極 +L̂(器の版 3 と同じ作り方)
           })();
           const wantHold = wantPh.relativeDrag.spinDrag.axisHold, wantTide = wantPh.tide;
           const wantBodyTide = wantBk.bodies.map((b, i) => [i, b && b.tide]).filter(([, t]) => t);
@@ -143484,11 +143484,14 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           && J.meta && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION && Array.isArray(J.meta.inputs) && js(J.meta.inputs.map((q) => q.file)) === js(INS)
           && X.DECL.tolPath === 1e-14 && X.DECL.tolTop === 1e-15 && X.DECL.tolZero === 1e-15 && X.DECL.tolNeg === 1e-14 && js(X.DECL.topTilts) === js([10, 30, 60])
           && X.DECL.angOmL === '61.69' && X.DECL.dotOmL === '+0.4742' && Object.keys(X.DECL.ang9).length === 9 && js(X.NINE) === js(Object.keys(X.DECL.ang9)) && X.ORDER.length === 16)) bad.push('① 版・宣言・入力の道');
+        // 第371便c(版 2 の塊 book —— 本の向き +L̂): 宣言の幅と印字
+        if (!(X.DECL_BOOK && js(X.DECL_BOOK) === js(J.declBook) && X.DECL_BOOK.tolDir === 1e-15 && X.DECL_BOOK.tolPath === 1e-14 && X.DECL_BOOK.tolNeg === 1e-14 && X.DECL_BOOK.angOmL === '0.00' && X.DECL_BOOK.dotOmL === '+1.0000'
+          && js(X.NINE) === js(Object.keys(X.DECL_BOOK.ang9)) && js(X.DECL_BOOK.count9.lowerNames) === js(['金星', '天王星']) && js(X.DECL_BOOK.count9.differ16) === js(['トリトン']))) bad.push('① 版 2 の塊 book の宣言');
         cases.push(`① 器 ${X.HARNESS_VERSION}・宣言(幅 1e-14・1e-15・1e-15・1e-14・こま 10°・30°・60°・9 行の角の印字)・入力 2 本`);
         // ② 作り直して正本と同じ
         const Bj = JSON.parse(rd(INS[0])), Hj = JSON.parse(rd(INS[1]));
         const I = X.inputsOf(Bj, Hj);
-        const KEYS = ['Om', 'Lh', 'omL', 'rows', 'count9', 'top', 'zero', 'negWorst', 'nameHit'];
+        const KEYS = ['Om', 'Lh', 'omL', 'rows', 'count9', 'top', 'zero', 'negWorst', 'nameHit', 'book'];   // 第371便c: book(版 2)
         const RC = R338.recheckRun(() => X.runAll(I), J, KEYS);
         const nDiff = KEYS.reduce((a, k) => a + RC.diffs[k].n, 0);
         if (nDiff > 0) bad.push('② 作り直しが正本と違う(' + nDiff + ' 葉 —— ' + KEYS.filter((k) => RC.diffs[k].n).join(',') + ')—— 器を走らせ直して正本を書き直す');
@@ -143517,11 +143520,29 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (!(aOL.toFixed(2) === J.omL.angDeg.toFixed(2) && cnt.raise === J.count9.raise && cnt.lower === J.count9.lower && cnt.spinRev === J.count9.spinRev && cnt.orbRev === J.count9.orbRev && J.count9.spinSame === 9 - cnt.spinRev))
           bad.push('③ Ω̂ と L̂ の角か 9 行の数えが QA の式と違う');
         cases.push(`③ QA の式で 16 行(差の最大 ${worst.toExponential(1)}・角の 0.01° の印字・力と回り)・9 行の数え 起こす ${cnt.raise}・倒す ${cnt.lower}・自転に対して逆回り ${cnt.spinRev}・公転に対して逆回り ${cnt.orbRev}・Ω̂∠L̂ ${aOL.toFixed(2)}°(数えの記録 —— 門にしない)`);
+        // 第371便c: 版 2 の塊 book —— Ω̂ = 本の宣言の向き(入力の正本の /nums/galMain)を QA の中で単位にし、16 行と 9 行の数えを別に書いた式で
+        {
+          const gm = Hj.nums.galMain, Ob = un([gm.wx, gm.wy, gm.wz]); let wb = 0; const cb = { raise: 0, lower: 0, spinRev: 0, orbRev: 0 };
+          Bj.bodies.forEach((b, i) => {
+            const t = b.spinAxis.tiltDeg * Math.PI / 180, a = b.spinAxis.azimuthDeg * Math.PI / 180, sg = b.spin < 0 ? -1 : 1;
+            const s = [sg * Math.sin(t) * Math.cos(a), sg * Math.sin(t) * Math.sin(a), sg * Math.cos(t)], c = dt(s, Ob);
+            const d = [Ob[0] - c * s[0], Ob[1] - c * s[1], Ob[2] - c * s[2]], F = cr(s, d), B = cr(s, Ob);
+            wb = Math.max(wb, nm([F[0] - B[0], F[1] - B[1], F[2] - B[2]]));
+            const aO = Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI, r = J.book.rows[i], force = aO < 90 ? '起こす' : '倒す', sense = c > 0 ? '逆回り' : '同じ回り';
+            if (!(r && r.name === ORD[i] && aO.toFixed(2) === r.angO.toFixed(2) && r.force === force && r.senseSpin === sense && r.senseOrb === (dt(Ob, Lh) > 0 ? '逆回り' : '同じ回り'))) bad.push('③ book の ' + ORD[i] + ' の行が QA の式と違う');
+            if (NINE.includes(ORD[i])) { if (force === '起こす') cb.raise++; else cb.lower++; if (sense === '逆回り') cb.spinRev++; if (dt(Ob, Lh) > 0) cb.orbRev++; }
+          });
+          const aBL = Math.acos(Math.min(1, dt(Ob, Lh))) * 180 / Math.PI;
+          if (!(wb <= 1e-14 && aBL.toFixed(2) === '0.00' && cb.raise === J.book.count9.raise && cb.lower === J.book.count9.lower && cb.spinRev === J.book.count9.spinRev && cb.orbRev === J.book.count9.orbRev))
+            bad.push('③ book の Ω̂∠L̂ か 9 行の数えが QA の式と違う');
+          cases.push(`③ 版 2 の塊 book(Ω̂ = 本の宣言の向き): 16 行(差の最大 ${wb.toExponential(1)})・9 行の数え 起こす ${cb.raise}・倒す ${cb.lower}・自転に対して逆回り ${cb.spinRev}・公転に対して逆回り ${cb.orbRev}・Ω̂∠L̂ ${aBL.toFixed(2)}°(数えの記録 —— 門にしない)`);
+        }
         // ④ 門の作り直しと変異
         const G = X.gatesOf(J);
-        if (!(js(G) === js(J.gates) && Object.keys(G).length === 7 && Object.values(G).every(Boolean) && J.ok === true)) bad.push('④ 門が正本と違うか、偽の門が在る');
+        if (!(js(G) === js(J.gates) && Object.keys(G).length === 10 && Object.values(G).every(Boolean) && J.ok === true)) bad.push('④ 門が正本と違うか、偽の門が在る');   // 第371便c: 7 → 10(book の ⑦⑧⑨)
         const MUT = [['差', (Jm) => { Jm.rows[3].diff = 1e-13; }, 'g1_path'], ['角', (Jm) => { Jm.rows[2].angO += 0.01; }, 'g3_ang9'], ['こまの回り', (Jm) => { Jm.top[1].sense = '自転と逆回り'; }, 'g5_top'],
-          ['零試験', (Jm) => { Jm.zero[0].dMag = 1e-14; }, 'g6_zero'], ['否定の対照', (Jm) => { Jm.negWorst = 1e-13; }, 'g6_neg']];
+          ['零試験', (Jm) => { Jm.zero[0].dMag = 1e-14; }, 'g6_zero'], ['否定の対照', (Jm) => { Jm.negWorst = 1e-13; }, 'g6_neg'],
+          ['book の向き', (Jm) => { Jm.book.dirDiff = 1e-14; }, 'g7_bookDir'], ['book の角', (Jm) => { Jm.book.rows[2].angO -= 0.01; }, 'g8_bookAng9'], ['book の否定の対照', (Jm) => { Jm.book.negWorst = 1e-13; }, 'g9_bookPathNeg']];
         const sc = [];
         for (const [nmM, f, g] of MUT) { const Jm = JSON.parse(js(J)); f(Jm); const Gm = X.gatesOf(Jm); if (Gm[g] !== false) bad.push('④ 変異「' + nmM + '」で門 ' + g + ' が落ちない'); else sc.push(nmM + ' → ' + g); }
         const H = rd('tests/exp-w370c-gyrodir.mjs');

@@ -14,6 +14,10 @@
 //   銀河由来の回転軸の向き(今の式 −ĝ と、2026-12-13 の文)と、経路 A(起きる/倒れる・比率 ρ)と 90 度の文は、開いている問い —— どの読みも選ばない。式は変えていない。
 // 標準の形(一行の型 —— tests/lib-w361f-unstablefix.mjs の LIST): 本体を第338便c の settleRun で包む。正本に書く値は St.value・門はその値から。
 //   門が落ちたら、または尺度の走り直しで構造が変わる葉が在れば、終了コード 1。
+// 第371便c(原仮定者の文「その観測結果が、太陽系の公転の向きと極である」(2026-12-13)・統括の検証項目 R583)—— 版 2: 本 📒 の galaxyAxial の向きが、太陽系の公転の極 +L̂
+//   に成った(入力の正本の /nums/galMain —— 本の宣言と同じ値)。版 1 の行(rows —— Ω̂ = −ĝ・門 ①〜⑥)は、前の宣言の向きの列として、そのまま残す(公開の文書の前の節の表は、
+//   この行の印字)。足した塊 book(Ω̂ = 本の宣言の向き): 16 体の行・9 行の数え・門 ⑦(本の向きと L̂ の差・L̂ に替えた列と 16 体で同じ)・⑧(9 行の角の印字)・⑨(経路の差と否定の対照)。
+//   版 1 の門 ①〜⑥ の宣言は変えない。
 //
 // 使い方: node tests/exp-w370c-gyrodir.mjs   W370C_OUT=<json>(試走)
 import fs from 'node:fs';
@@ -24,7 +28,7 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { galaxyDeclOf } from './lib-w368b-heatbudget.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w370c-gyrodir-1';
+export const HARNESS_VERSION = 'w370c-gyrodir-2';
 export const OUT_MAIN = 'tests/out/gyrodir-w370c.json';
 export const IN_BODIES = 'tests/data-w318c-solar16-input.json';
 export const IN_AXES = 'tests/out/heatbudget-w368b.json';
@@ -49,6 +53,16 @@ export const DECL = Object.freeze({
   // ② 9 行の数え(記録 —— 門にしない。走らせる前に置いた値と並べるだけ)
   count9: Object.freeze({ raise: 7, lower: 2, lowerNames: Object.freeze(['金星', '天王星']), spinRev: 7, spinSame: 2, orbRev: 9 }),
 });
+/** 版 2 の塊 book の宣言(走らせる前に置いた —— 本の向き = +L̂。印字は、同じ式・同じ入力で、走らせる前に数えた値) */
+export const DECL_BOOK = Object.freeze({
+  tolDir: 1e-15,           // ⑦ |Ω̂_本 − L̂| の上限
+  tolPath: 1e-14,          // ⑨ 16 体の差 |σ × d −(−Ω̂ × σ)| の上限(版 1 の ① と同じ幅)
+  tolNeg: 1e-14,           // ⑨ 否定の対照: | |d × σ −(−Ω̂ × σ)| − 2|d| | の上限(版 1 の ⑥ と同じ幅)
+  angOmL: '0.00', dotOmL: '+1.0000',
+  ang9: Object.freeze({ 太陽: ['5.97', '5.97'], 水星: ['6.38', '6.38'], 金星: ['179.54', '179.54'], 地球: ['23.01', '23.01'], 火星: ['25.29', '25.29'],
+    木星: ['3.45', '3.45'], 土星: ['27.34', '27.34'], 天王星: ['96.93', '96.93'], 海王星: ['27.70', '27.70'] }),
+  count9: Object.freeze({ raise: 7, lower: 2, lowerNames: Object.freeze(['金星', '天王星']), spinRev: 7, spinSame: 2, orbRev: 9, differ16: Object.freeze(['トリトン']) }),
+});
 // 原仮定者の文(2026-12-13 —— 2 つ。言葉を変えずに —— 文書の鍵が、PHYSICS の節に逐語で在るかを見る)
 export const ORIG_1213 = Object.freeze([
   '歳差運動の向きの説明を訂正する。軸引きずりは、本来は合成した回転になる。ただし、自転している天体は自転軸が変わらない為、自転軸を軸引きずりの回転軸に向ける力が加わる。自転軸に対して加えられた力は、ジャイロトルク効果で自転の90度回転して進んだ向きの力として現れる。銀河由来の軸引きずりの回転の向きは、太陽系の公転の向きと一致している。公転と自転が同じ向きの天体は、自転軸を起こす向きの力が加わり、ジャイロトルク効果で歳差は自転に対して逆回転、つまり公転に対して逆回転になる。公転と自転が逆向きの天体は、自転軸を倒す向きの力が加わり、ジャイロトルク効果で歳差は自転に対して順回転、つまり公転に対して逆回転になる。結果、天体の自転がどちら向きでも、歳差は公転に対して逆回転になる',
@@ -56,7 +70,7 @@ export const ORIG_1213 = Object.freeze([
 export const NOT_CLAIM = Object.freeze([
   '〈照合した〉〈示した〉〈確かめた〉とは書かない —— 2026-12-13 の文の向きの行と、今の式の歳差の経路の行を、同じ入力で並べて数えただけ',
   '惑星ごとの歳差の向きの観測の記録は無い(照合の行ではない)',
-  '銀河由来の回転軸の向き(今の式は銀河の極の逆向き —— 公転の極から約 62°・2026-12-13 の文は〈一致している〉)は、開いている問い(どの読みも選ばない)',
+  '銀河由来の回転軸の向き(版 1 の行 rows は、前の宣言の向き —— 銀河の極の逆向き・公転の極から約 62°)。版 2 の本の宣言は太陽系の公転の極 +L̂(2026-12-13 の文「その観測結果が、太陽系の公転の向きと極である」—— 塊 book)',
   '経路 A(起きる/倒れる・比率 ρ —— 2026-12-07 の文)と、2026-12-13 の文(90 度進んだ向きの力)の関係は、開いている問い(どの読みも選ばない)',
   'Ω̂ を L̂ に替えた列は比べる列(今の式ではない)',
   '式・エンジン・受理器・内蔵の本・在位の正本は変えていない']);
@@ -67,6 +81,7 @@ export const PLAN = Object.freeze({
   top: '⑤ こま 3 例(傾き 10°・30°・60°): σ × d と z × σ の差(幅 1e-15)・回りは自転と同じ',
   zeroNeg: '⑥ 零試験(σ = ±Ω̂ で d = 0)と否定の対照(d × σ は経路 B と逆向き —— 差 = 2|d|)',
   compare: '比べる列: Ω̂ を L̂ に替えた力の向きと歳差の回り(記録だけ)',
+  book: '版 2 の塊 book: Ω̂ = 本の宣言の向き(+L̂)の 16 体の行・9 行の数え(記録)・⑦ 本の向きと L̂(幅 1e-15・L̂ に替えた列と 16 体で同じ)・⑧ 9 行の角の印字・⑨ 経路の差と否定の対照(幅 1e-14)',
 });
 
 /* ───────── ベクトル ───────── */
@@ -100,11 +115,12 @@ export function rowOf(sig, Om, Lh) {
 export function inputsOf(bodiesJson, axesJson) {
   const bod = bodiesJson && bodiesJson.bodies;
   if (!Array.isArray(bod) || bod.length !== ORDER.length) throw new Error('入力の天体が ' + ORDER.length + ' 体でない');
-  const C = axesJson && axesJson.nums && axesJson.nums.C, g0 = C && C.g0, Lhat = axesJson && axesJson.nums && axesJson.nums.Lhat;
+  const C = axesJson && axesJson.nums && axesJson.nums.C, g0 = C && C.g0, Lhat = axesJson && axesJson.nums && axesJson.nums.Lhat, gm = axesJson && axesJson.nums && axesJson.nums.galMain;
   const vec3 = (v) => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
-  if (!vec3(g0) || !vec3(Lhat)) throw new Error('入力の正本の道 /nums/C/g0・/nums/Lhat が無い・形が違う');
+  const book = gm ? [gm.wx, gm.wy, gm.wz] : null;
+  if (!vec3(g0) || !vec3(Lhat) || !vec3(book)) throw new Error('入力の正本の道 /nums/C/g0・/nums/Lhat・/nums/galMain が無い・形が違う');
   const names = bod.map((b, i) => (b.spinAxis && typeof b.spinAxis.source === 'string' && b.spinAxis.source.startsWith(ORDER[i])) ? ORDER[i] : null);
-  return { bod, g0, Lhat, names, nameHit: names.filter(Boolean).length };
+  return { bod, g0, Lhat, book, names, nameHit: names.filter(Boolean).length };
 }
 
 /* ───────── 本体(settleRun が包む) ───────── */
@@ -136,7 +152,18 @@ export function runAll(I) {
   const zero = [1, -1].map((s) => { const sig = mul(Om, s), d = sub(Om, mul(sig, dot(sig, Om)));
     return { sign: s, dMag: nrm(d), F90: nrm(cross(sig, d)), B: nrm(cross(Om, sig)) }; });
   const negWorst = Math.max(...rows.map((r) => Math.abs(r.negDiff - 2 * r.dMag)));
-  return { Om, Lh, omL, rows, count9, top, zero, negWorst, nameHit: I.nameHit };
+  // 版 2 の塊 book(Ω̂ = 本の宣言の向き)
+  const OmB = unit(I.book);
+  const bRows = I.bod.map((b, i) => { const sg = b.spin >= 0 ? 1 : -1, sig = mul(axisOf(b.spinAxis), sg), r = rowOf(sig, OmB, Lh), c = rowOf(sig, Lh, Lh);
+    return { name: I.names[i] || ('#' + i), planet: NINE.includes(I.names[i]), tiltDeg: b.spinAxis.tiltDeg, spinSign: sg, ...r, cmpL: { force: c.force, senseSpin: c.senseSpin, senseOrb: c.senseOrb } }; });
+  const bNine = NINE.map((nm) => bRows.find((r) => r.name === nm)).filter(Boolean);
+  const book = { Om: OmB, omL: { angDeg: degBetween(OmB, Lh), dot: dot(OmB, Lh) }, dirDiff: nrm(sub(OmB, Lh)), rows: bRows,
+    count9: { raise: bNine.filter((r) => r.force === '起こす').length, lower: bNine.filter((r) => r.force === '倒す').length, lowerNames: bNine.filter((r) => r.force === '倒す').map((r) => r.name),
+      spinRev: bNine.filter((r) => r.senseSpin === '逆回り').length, spinSame: bNine.filter((r) => r.senseSpin === '同じ回り').length, orbRev: bNine.filter((r) => r.senseOrb === '逆回り').length,
+      differ16: bRows.filter((r, k) => r.force !== rows[k].force || r.senseSpin !== rows[k].senseSpin).map((r) => r.name) },
+    negWorst: Math.max(...bRows.map((r) => Math.abs(r.negDiff - 2 * r.dMag))), dMagMin: Math.min(...bRows.map((r) => r.dMag)),
+    dMagMinName: bRows.reduce((a, r) => (r.dMag < a.d ? { d: r.dMag, n: r.name } : a), { d: Infinity, n: null }).n };
+  return { Om, Lh, omL, rows, count9, top, zero, negWorst, nameHit: I.nameHit, book };
 }
 export function gatesOf(V) {
   const nine = NINE.map((nm) => V.rows.find((r) => r.name === nm));
@@ -148,6 +175,11 @@ export function gatesOf(V) {
     g5_top: V.top.every((t) => t.diff <= DECL.tolTop && t.sense === '自転と同じ回り'),
     g6_zero: V.zero.every((q) => q.dMag <= DECL.tolZero && q.F90 <= DECL.tolZero && q.B <= DECL.tolZero),
     g6_neg: V.negWorst <= DECL.tolNeg && V.rows.every((r) => r.dMag > 0.01),
+    // 版 2 の塊 book(本の向き = +L̂)
+    g7_bookDir: !!V.book && V.book.dirDiff <= DECL_BOOK.tolDir && fix2(V.book.omL.angDeg) === DECL_BOOK.angOmL && ((V.book.omL.dot >= 0 ? '+' : '') + V.book.omL.dot.toFixed(4)) === DECL_BOOK.dotOmL
+      && V.book.rows.every((r) => r.cmpL.force === r.force && r.cmpL.senseSpin === r.senseSpin && r.cmpL.senseOrb === r.senseOrb),
+    g8_bookAng9: !!V.book && NINE.every((nm) => { const r = V.book.rows.find((q) => q.name === nm); return r && fix2(r.angO) === DECL_BOOK.ang9[nm][0] && fix2(r.angL) === DECL_BOOK.ang9[nm][1]; }),
+    g9_bookPathNeg: !!V.book && V.book.rows.every((r) => r.diff <= DECL_BOOK.tolPath) && V.book.negWorst <= DECL_BOOK.tolNeg && V.book.rows.every((r) => r.dMag > 0),
   };
 }
 export const CODE = ['tests/exp-w370c-gyrodir.mjs', 'tests/lib-w368b-heatbudget.mjs', 'tests/lib-w338c-recheck.mjs', 'tests/lib-w272e-provenance.mjs'];
@@ -163,13 +195,16 @@ export async function main() {
   const declCount = DECL.count9, c = V.count9;
   const countVsDecl = { raise: [declCount.raise, c.raise], lower: [declCount.lower, c.lower], spinRev: [declCount.spinRev, c.spinRev], spinSame: [declCount.spinSame, c.spinSame],
     orbRev: [declCount.orbRev, c.orbRev], lowerNames: [declCount.lowerNames, c.lowerNames] };
+  const dB = DECL_BOOK.count9, cB = V.book.count9;   // 版 2: 塊 book の数え(記録 —— 門にしない)
+  const bookCountVsDecl = { raise: [dB.raise, cB.raise], lower: [dB.lower, cB.lower], spinRev: [dB.spinRev, cB.spinRev], spinSame: [dB.spinSame, cB.spinSame], orbRev: [dB.orbRev, cB.orbRev],
+    lowerNames: [dB.lowerNames, cB.lowerNames], differ16: [dB.differ16, cB.differ16] };
   const out = { version: HARNESS_VERSION, generator: 'tests/exp-w370c-gyrodir.mjs', target: TARGET, inputs: [IN_BODIES, IN_AXES],
-    ruling: '原仮定者の文(2026-12-13)の確認事項 1・2・統括の検証項目 R577', decl: DECL, plan: PLAN, notClaim: NOT_CLAIM, gates, ...V, countVsDecl };
+    ruling: '原仮定者の文(2026-12-13)の確認事項 1・2・統括の検証項目 R577/版 2: 原仮定者の文「その観測結果が、太陽系の公転の向きと極である」(2026-12-13)—— 本の向き +L̂ の塊 book・統括の検証項目 R583', decl: DECL, declBook: DECL_BOOK, plan: PLAN, notClaim: NOT_CLAIM, gates, ...V, countVsDecl, bookCountVsDecl };
   out.ok = Object.values(gates).every(Boolean);
   out.elapsedS = (Date.now() - t0) / 1000;
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第370便c', target: TARGET, code: CODE, inputs: [IN_BODIES, IN_AXES] }), {
     harnessVersion: HARNESS_VERSION, stage: 'gyrodir', engine: 'Node(html を読まない —— 純関数・入力は公開の木の 2 つのファイル)・1 プロセス', notClaim: NOT_CLAIM, recheck: St.meta,
-    settleScope: '本体(runAll —— 16 体の行・こま・零試験・否定の対照)の全部(settleRun)。門は生の値で 1 回' });
+    settleScope: '本体(runAll —— 16 体の行・こま・零試験・否定の対照・版 2 の塊 book)の全部(settleRun)。門は生の値で 1 回' });
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
   console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), '0 と書いた葉 ' + St.meta.zeroed + '・不安定 ' + St.meta.unstable, out.elapsedS + ' s');
