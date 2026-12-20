@@ -13,14 +13,14 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T06:52:17.074Z",
+  "targetSha256": "be7e5e8af935fd56335383cbb3efbd43a029df59f2730be256d7d3dd628c6b49",
+  "generatedAt": "2026-12-20T12:56:04.033Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
-    "bytes": 131916,
-    "sha256": "a359c57380ff1de4493717688f6ea82089d4b048b9d9a0d97a9b8d29d344273f",
-    "mtime": "2026-12-20T05:12:54.486Z"
+    "bytes": 131894,
+    "sha256": "b9fec8d4253271533c2b520827a1baea82de9af8b7e5e3b7e3eb60f3cc8b04d3",
+    "mtime": "2026-12-20T12:55:31.229Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
@@ -36,9 +36,9 @@
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 125098,
-    "sha256": "2654f2c93076d30e29d78b1f45415ec2632483d302804ed16f974144edebaf0b",
-    "mtime": "2026-12-20T06:52:17.054Z"
+    "bytes": 125083,
+    "sha256": "674c04d0824a61cd94669ba737055da93aa58250a871129a2a98cc2453ad40a6",
+    "mtime": "2026-12-20T12:56:04.014Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -38390,7 +38390,7 @@
    "status": {
     "purpose": "太陽系 16 体の入力の 5 体で、内部熱の収支の帳簿(背景からの駆動・潮汐・放射)が合うかを見る",
     "objective": "partial",
-    "state": "帳簿の閉じ 2.3e-13(門 1e-12)・門 13 が全部 真・内部熱は未解決 —— 観測の値とは合わせない",
+    "state": "帳簿の閉じ 1.2e-13(門 1e-12)・門 14 が全部 真・内部熱は未解決 —— 観測の値とは合わせない",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -38399,12 +38399,12 @@
     ],
     "en": {
      "purpose": "Five solar bodies: does the internal-heat ledger close",
-     "state": "closure 2.3e-13 (gate 1e-12); 13 gates true; internal heat unresolved, only the budget closing is checked",
+     "state": "closure 1.2e-13 (gate 1e-12); 14 gates true; internal heat unresolved, only the budget closing is checked",
      "mismatch": null,
      "outlook": null,
-     "brief": "Five solar bodies: does the internal-heat ledger close. Partial: closure 2.3e-13 (gate 1e-12); 13 gates true; internal heat unresolved, only the budget closing is checked. Out of calibration scope."
+     "brief": "Five solar bodies: does the internal-heat ledger close. Partial: closure 1.2e-13 (gate 1e-12); 14 gates true; internal heat unresolved, only the budget closing is checked. Out of calibration scope."
     },
-    "brief": "太陽系 16 体の入力の 5 体で、内部熱の収支の帳簿(背景からの駆動・潮汐・放射)が合うかを見る。部分・帳簿の閉じ 2.3e-13(門 1e-12)・門 13 が全部 真・内部熱は未解決 —— 観測の値とは合わせない。較正対象外。"
+    "brief": "太陽系 16 体の入力の 5 体で、内部熱の収支の帳簿(背景からの駆動・潮汐・放射)が合うかを見る。部分・帳簿の閉じ 1.2e-13(門 1e-12)・門 14 が全部 真・内部熱は未解決 —— 観測の値とは合わせない。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -58056,7 +58056,7 @@
    "status": {
     "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
     "objective": "met",
-    "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは観測未照合",
+    "state": "歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -58065,12 +58065,12 @@
     ],
     "en": {
      "purpose": "Two bodies: both gyro-torque routes in the motion",
-     "state": "precession +25.31 deg/orbit; tilt 167.56 deg at 8 orbits; prograde receiver tilts over; planets' precession untested",
+     "state": "precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested",
      "mismatch": null,
      "outlook": null,
-     "brief": "Two bodies: both gyro-torque routes in the motion. Met: precession +25.31 deg/orbit; tilt 167.56 deg at 8 orbits; prograde receiver tilts over; planets' precession untested. Out of calibration scope."
+     "brief": "Two bodies: both gyro-torque routes in the motion. Met: precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested. Out of calibration scope."
     },
-    "brief": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。達・歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは観測未照合。較正対象外。"
+    "brief": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。達・歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
