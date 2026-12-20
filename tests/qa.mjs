@@ -141937,7 +141937,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [];
     const near = (a, b, t) => (a === b) || Math.abs(a - b) <= t * Math.max(Math.abs(a), Math.abs(b));
     if (!(J.version === X.HARNESS_VERSION && /^w368b-heatbudget-\d+$/.test(X.HARNESS_VERSION) && J.libVersion === L.LIB_VERSION && /^w368b-heatbudget-lib-\d+$/.test(L.LIB_VERSION))) bad.push('① 版(器・lib)');
-    const G = J.gates || {}, GK = ['g01_close', 'g02_bitSame', 'g03_zero', 'g04_tau', 'g05_flip', 'g06_finite', 'g07_accept', 'g08_venusRatio', 'g09_oneBody', 'g10_axisCost', 'g11_bgLabel', 'g12_status', 'builtin'];
+    const G = J.gates || {}, GK = ['g01_close', 'g02_bitSame', 'g03_zero', 'g04_tau', 'g05_flip', 'g06_finite', 'g07_accept', 'g08_venusRatio', 'g09_oneBody', 'g10_axisCost', 'g11_bgLabel', 'g12_status', 'g13_dirSame', 'builtin'];   // 第371便c: g13_dirSame(〈向き〉の列が主と同じ)
     for (const k of GK) if (G[k] !== true) bad.push('② 正本の門 ' + k + ' が真でない');
     if (J.ok !== true) bad.push('② 正本の ok が真でない');
     for (const k of ['main', 'ext', 'dir']) {
@@ -141962,7 +141962,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     else {
       try {
         bad.push(...check(J, H));
-        cases.push(`① 器 ${X.HARNESS_VERSION}・lib ${L.LIB_VERSION} / ② 門 13(${Object.entries(J.gates).filter(([, v]) => v !== true).map(([k]) => k).join('・') || '全部 真'}) / ③ 表の比 3 列・閉じ ${J.nums.closeMax.toExponential(2)}・金星 ${J.nums.venusRatio} / ④ html の本の字`);
+        cases.push(`① 器 ${X.HARNESS_VERSION}・lib ${L.LIB_VERSION} / ② 門 14(${Object.entries(J.gates).filter(([, v]) => v !== true).map(([k]) => k).join('・') || '全部 真'}) / ③ 表の比 3 列・閉じ ${J.nums.closeMax.toExponential(2)}・金星 ${J.nums.venusRatio} / ④ html の本の字`);
         const cl = (x) => JSON.parse(JSON.stringify(x));
         const MUT = [
           ['門の偽', (j) => { j.gates.g08_venusRatio = false; }, /^② 正本の門 g08/],
@@ -141990,7 +141990,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             const v = HH.HP.validatePreset(cl6(q)); if (!v.ok) throw new Error('⑥ galaxyAxial の素の写しが受理されない');
             const Sq = HH.HP.coord3d.makeSim(); Sq.build(cl6(v.preset));
             const isq = HH.HP.inertialDragIsqState(Sq), gA = galaxyAxis(), U = unitsOf(v.preset.scaleExp);
-            return L.galaxyDeclOf({ g0: gA.g, OmRefTime: gA.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: Sq.m[0] }, { lambda: L.LAMBDA_BAL, sign: -1 });
+            return L.galaxyDeclOf({ g0: gA.g, OmRefTime: gA.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: Sq.m[0] }, { lambda: L.LAMBDA_BAL, dirVec: L.refAxisOf(src6) });   // 第371便c: 向き = 太陽系の公転の極 +L̂(器の版 3 と同じ作り方)
           })();
           const wantHold = wantPh.relativeDrag.spinDrag.axisHold, wantTide = wantPh.tide;
           const wantBodyTide = wantBk.bodies.map((b, i) => [i, b && b.tide]).filter(([, t]) => t);
