@@ -4507,9 +4507,7 @@ lastAddAt = Date.now();
   // 第279便e(第69報の裁定 AM7′・AN1・AN2・AN3・AM8′): 145/397/58 → **159/422/63**(判定行の差し替え 10 revision
   //   〔kind `source-replacement`・旧判定行 5 行に `superseded_by=`〕・裁定の写し 15 revision〔kind `ruling`・
   //   うち AN3 の sigma 列 1 件〕—— 新しい record 14 件・器の実測値)。
-  // 第371便e: 159/422/63 → **160/423/64**(ダイモスの周期の候補行〔2026-09-15 の intake〕の値の訂正 1 件 —— kind `correction`・印 `corrected=`・
-  //   行の note の orig 1.26244 d × 86400 = 109074.816 s へ。外の資料は照らしていない —— 器の実測値)。
-  const EXPECT = { records: 160, revisions: 423, markedRows: 64, annotations: 3, annotationRows: 9 };
+  const EXPECT = { records: 159, revisions: 422, markedRows: 63, annotations: 3, annotationRows: 9 };
   let lg = null, J = null, redacted = 0;
   try { lg = JSON.parse(fs.readFileSync(path.join(ROOT, 'paper', 'data', 'corrections.json'), 'utf8')); }
   catch (e) { bad.push('①台帳が読めない: ' + String(e).slice(0, 80)); }
