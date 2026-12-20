@@ -3,7 +3,7 @@
  "generator": "tests/exp-w297a-refit.mjs",
  "ruling": "原仮定者の裁定(第87報)・統括の検証項目 R161",
  "target": "beta/index.html",
- "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+ "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
  "declared": {
   "rule": "geoPN≥2 の内蔵 = physics.lambdaPN 0(宣言から列挙)",
   "n": 67,
@@ -828,7 +828,7 @@
    "rows": [
     {
      "lambdaPN": 1,
-     "wallSec": 40.647,
+     "wallSec": 34.262,
      "dt": 0.016,
      "steps": 13278326,
      "sidMeanDays": 27.321613400739437,
@@ -839,7 +839,7 @@
     },
     {
      "lambdaPN": 0,
-     "wallSec": 32.693,
+     "wallSec": 30.211,
      "dt": 0.016,
      "steps": 13278333,
      "sidMeanDays": 27.32163005605137,
@@ -850,7 +850,7 @@
     },
     {
      "lambdaPN": 0,
-     "wallSec": 70.829,
+     "wallSec": 61.11,
      "dt": 0.008,
      "steps": 26556662,
      "sidMeanDays": 27.32162583193032,
@@ -864,7 +864,7 @@
      "history": true,
      "D0pull": 0.0000324204,
      "f": 0.9988,
-     "wallSec": 35.239,
+     "wallSec": 33.837,
      "dt": 0.016,
      "steps": 13277358,
      "sidMeanDays": 27.319623722256047,
@@ -882,7 +882,7 @@
     "h2SidMeanDays": -0.000004224121049389851,
     "h2ApsPeriodYr": -0.0004764155804242165
    },
-   "wallSec": 179.41
+   "wallSec": 159.424
   },
   "emfit": {
    "id": "earthMoonRealKF1",
@@ -922,7 +922,7 @@
      "apsPeriodYr": 8.850019234257942,
      "steps": 13278333,
      "nan": false,
-     "wallSec": 40.667,
+     "wallSec": 31.868,
      "rel": [
       -0.000002560014517039022,
       0.0000021733624793185413
@@ -936,7 +936,7 @@
      "apsPeriodYr": 8.850019234257942,
      "steps": 13278333,
      "nan": false,
-     "wallSec": 39.733,
+     "wallSec": 29.574,
      "rel": [
       -0.000002560014517039022,
       0.0000021733624793185413
@@ -950,7 +950,7 @@
      "apsPeriodYr": 8.849542818677518,
      "steps": 26556662,
      "nan": false,
-     "wallSec": 71.928,
+     "wallSec": 58.747,
      "rel": [
       -0.0000027146213332773783,
       -0.00005165890649505567
@@ -1054,7 +1054,7 @@
    },
    "fitRecordAccepted": false,
    "fitRecordErr": "fitRecord.targets: 単一残差の版(w296b-1)は標的 1 件だけ —— 複数の標的は \"w298b-1\"(標的ごとの残差)",
-   "wallSec": 152.331
+   "wallSec": 120.192
   },
   "qlock": {
    "procedure": "離心ベクトルの角度の累積(地球 pinned)・窓 T=24000(参照プローブの約 1 公転)・Δϖ_drag = kFrame=1 − kFrame=0",
@@ -1115,7 +1115,7 @@
         794.604502767208
        ],
        "nan": false,
-       "wallSec": 37.662
+       "wallSec": 29.751
       },
       {
        "lambdaPN": 0,
@@ -1171,7 +1171,7 @@
         794.6045028390672
        ],
        "nan": false,
-       "wallSec": 32.204
+       "wallSec": 25.619
       },
       {
        "lambdaPN": 0,
@@ -1227,7 +1227,7 @@
         794.6047138290672
        ],
        "nan": false,
-       "wallSec": 59.575
+       "wallSec": 51.823
       }
      ],
      "lambdaEffectRel": [
@@ -1311,7 +1311,7 @@
         794.6167416149328
        ],
        "nan": false,
-       "wallSec": 33.875
+       "wallSec": 29.983
       },
       {
        "lambdaPN": 0,
@@ -1367,7 +1367,7 @@
         794.6167412807823
        ],
        "nan": false,
-       "wallSec": 34.282
+       "wallSec": 28.786
       },
       {
        "lambdaPN": 0,
@@ -1423,7 +1423,7 @@
         794.6169536170271
        ],
        "nan": false,
-       "wallSec": 69.969
+       "wallSec": 58.266
       }
      ],
      "lambdaEffectRel": [
@@ -1452,7 +1452,7 @@
      ]
     }
    },
-   "wallSec": 267.571
+   "wallSec": 224.231
   },
   "galaxy": {
    "id": "galaxyGeo2",
@@ -1491,7 +1491,7 @@
      "lamA": 1,
      "lamB": 1,
      "kFrameB": 0,
-     "wallSec": 186.281
+     "wallSec": 198.538
     },
     {
      "lambdaPN": 0,
@@ -1514,7 +1514,7 @@
      "lamA": 0,
      "lamB": 0,
      "kFrameB": 0,
-     "wallSec": 129.211
+     "wallSec": 138.538
     },
     {
      "lambdaPN": 0,
@@ -1537,12 +1537,12 @@
      "lamA": 0,
      "lamB": 0,
      "kFrameB": 0,
-     "wallSec": 244.979
+     "wallSec": 246.336
     }
    ],
    "lambdaEffect": -0.01842714019167646,
    "h2": 0.0005903245038159088,
-   "wallSec": 560.474
+   "wallSec": 583.414
   },
   "geotoy": {
    "mercuryGeoToy3": {
@@ -1555,7 +1555,7 @@
       "nPeri": 59,
       "steps": 2850201,
       "nan": false,
-      "wallSec": 9.832
+      "wallSec": 12.94
      },
      {
       "tag": "A",
@@ -1564,7 +1564,7 @@
       "nPeri": 59,
       "steps": 5700401,
       "nan": false,
-      "wallSec": 21.87
+      "wallSec": 27.502
      },
      {
       "tag": "B",
@@ -1573,7 +1573,7 @@
       "nPeri": 59,
       "steps": 2850201,
       "nan": false,
-      "wallSec": 4.817
+      "wallSec": 5.421
      },
      {
       "tag": "B",
@@ -1582,7 +1582,7 @@
       "nPeri": 59,
       "steps": 5700401,
       "nan": false,
-      "wallSec": 10.508
+      "wallSec": 11.846
      },
      {
       "tag": "A_before",
@@ -1591,7 +1591,7 @@
       "nPeri": 59,
       "steps": 2850202,
       "nan": false,
-      "wallSec": 10.414
+      "wallSec": 13.804
      },
      {
       "tag": "A_before",
@@ -1600,7 +1600,7 @@
       "nPeri": 59,
       "steps": 5700403,
       "nan": false,
-      "wallSec": 22.473
+      "wallSec": 26.101
      },
      {
       "tag": "B_before",
@@ -1609,7 +1609,7 @@
       "nPeri": 59,
       "steps": 2850202,
       "nan": false,
-      "wallSec": 4.905
+      "wallSec": 5.901
      },
      {
       "tag": "B_before",
@@ -1618,7 +1618,7 @@
       "nPeri": 59,
       "steps": 5700403,
       "nan": false,
-      "wallSec": 11.072
+      "wallSec": 12.361
      }
     ],
     "nullDiff": {
@@ -1643,7 +1643,7 @@
       "hasGeo3": true,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 2.866
+      "wallSec": 3.126
      },
      {
       "tag": "A",
@@ -1652,7 +1652,7 @@
       "hasGeo3": true,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 5.398
+      "wallSec": 7.379
      },
      {
       "tag": "B",
@@ -1661,7 +1661,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 1.121
+      "wallSec": 1.406
      },
      {
       "tag": "B",
@@ -1670,7 +1670,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 2.334
+      "wallSec": 2.624
      },
      {
       "tag": "A_before",
@@ -1679,7 +1679,7 @@
       "hasGeo3": true,
       "hasGeo3PN": true,
       "nan": false,
-      "wallSec": 2.998
+      "wallSec": 3.746
      },
      {
       "tag": "A_before",
@@ -1688,7 +1688,7 @@
       "hasGeo3": true,
       "hasGeo3PN": true,
       "nan": false,
-      "wallSec": 6.3
+      "wallSec": 7.828
      },
      {
       "tag": "B_before",
@@ -1697,7 +1697,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 1.701
+      "wallSec": 1.485
      },
      {
       "tag": "B_before",
@@ -1706,7 +1706,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 3.134
+      "wallSec": 2.724
      }
     ],
     "nullDiff": {
@@ -1721,7 +1721,7 @@
      "dt": 0.00046394055243581533
     }
    },
-   "wallSec": 121.747
+   "wallSec": 146.198
   },
   "retired": {
    "emAuditDFM": {
@@ -1737,7 +1737,7 @@
       "nPeri": 3,
       "periodS": 2361399.750583582,
       "nan": false,
-      "wallSec": 14.865
+      "wallSec": 13.804
      },
      {
       "lambdaPN": 0,
@@ -1748,7 +1748,7 @@
       "nPeri": 3,
       "periodS": 2361400.640108667,
       "nan": false,
-      "wallSec": 12.198
+      "wallSec": 16.851
      }
     ],
     "advanceRatioAfterOverBefore": 1.0000200756275421,
@@ -1767,7 +1767,7 @@
       "nPeri": 20,
       "periodS": 7600536.776914166,
       "nan": false,
-      "wallSec": 2.338
+      "wallSec": 3.702
      },
      {
       "lambdaPN": 0,
@@ -1778,7 +1778,7 @@
       "nPeri": 20,
       "periodS": 7600534.1614259295,
       "nan": false,
-      "wallSec": 2.593
+      "wallSec": 3.291
      }
     ],
     "advanceRatioAfterOverBefore": -0.27652491560681003,
@@ -1797,7 +1797,7 @@
       "nPeri": 19,
       "periodS": 2502580268.9363136,
       "nan": false,
-      "wallSec": 9.264
+      "wallSec": 14.63
      },
      {
       "lambdaPN": 0,
@@ -1808,7 +1808,7 @@
       "nPeri": 19,
       "periodS": 2502580371.099477,
       "nan": false,
-      "wallSec": 7.907
+      "wallSec": 12.259
      }
     ],
     "advanceRatioAfterOverBefore": 0.999999667723914,
@@ -1827,7 +1827,7 @@
       "nPeri": 20,
       "periodS": 1560378130.6264346,
       "nan": false,
-      "wallSec": 5.52
+      "wallSec": 6.293
      },
      {
       "lambdaPN": 0,
@@ -1838,7 +1838,7 @@
       "nPeri": 20,
       "periodS": 1560378095.27041,
       "nan": false,
-      "wallSec": 5.265
+      "wallSec": 6.81
      }
     ],
     "advanceRatioAfterOverBefore": 0.9999992129364782,
@@ -1857,7 +1857,7 @@
       "nPeri": 2,
       "periodS": 189608.1602929036,
       "nan": false,
-      "wallSec": 14.274
+      "wallSec": 15.476
      },
      {
       "lambdaPN": 0,
@@ -1868,7 +1868,7 @@
       "nPeri": 2,
       "periodS": 189551.04094729264,
       "nan": false,
-      "wallSec": 12.148
+      "wallSec": 13.598
      }
     ],
     "advanceRatioAfterOverBefore": null,
@@ -1887,7 +1887,7 @@
       "nPeri": 20,
       "periodS": 8727.856599277397,
       "nan": false,
-      "wallSec": 4.036
+      "wallSec": 4.365
      },
      {
       "lambdaPN": 0,
@@ -1898,7 +1898,7 @@
       "nPeri": 20,
       "periodS": 8727.557650120116,
       "nan": false,
-      "wallSec": 3.981
+      "wallSec": 3.835
      }
     ],
     "advanceRatioAfterOverBefore": -0.9172328493150497,
@@ -1917,7 +1917,7 @@
       "nPeri": 20,
       "periodS": 8727.25939814897,
       "nan": false,
-      "wallSec": 5.513
+      "wallSec": 4.196
      },
      {
       "lambdaPN": 0,
@@ -1928,7 +1928,7 @@
       "nPeri": 20,
       "periodS": 8727.109950135782,
       "nan": false,
-      "wallSec": 3.812
+      "wallSec": 3.81
      }
     ],
     "advanceRatioAfterOverBefore": 0.034457465105001216,
@@ -1947,7 +1947,7 @@
       "nPeri": 20,
       "periodS": 15472.802416423692,
       "nan": false,
-      "wallSec": 7.428
+      "wallSec": 6.739
      },
      {
       "lambdaPN": 0,
@@ -1958,7 +1958,7 @@
       "nPeri": 20,
       "periodS": 15473.343358552429,
       "nan": false,
-      "wallSec": 7.011
+      "wallSec": 8.51
      }
     ],
     "advanceRatioAfterOverBefore": 0.005748434716877486,
@@ -1977,7 +1977,7 @@
       "nPeri": 20,
       "periodS": 6675.647899209394,
       "nan": false,
-      "wallSec": 4.109
+      "wallSec": 3.313
      },
      {
       "lambdaPN": 0,
@@ -1988,7 +1988,7 @@
       "nPeri": 20,
       "periodS": 6675.49296964219,
       "nan": false,
-      "wallSec": 3.714
+      "wallSec": 3.797
      }
     ],
     "advanceRatioAfterOverBefore": 0.08922483692327496,
@@ -2007,7 +2007,7 @@
       "nPeri": 20,
       "periodS": 8727.635378942832,
       "nan": false,
-      "wallSec": 5.452
+      "wallSec": 4.802
      },
      {
       "lambdaPN": 0,
@@ -2018,7 +2018,7 @@
       "nPeri": 20,
       "periodS": 8727.336454354734,
       "nan": false,
-      "wallSec": 4.317
+      "wallSec": 5.665
      }
     ],
     "advanceRatioAfterOverBefore": -0.9272213742375769,
@@ -2037,7 +2037,7 @@
       "nPeri": 20,
       "periodS": 15473.017519914018,
       "nan": false,
-      "wallSec": 8.526
+      "wallSec": 8.956
      },
      {
       "lambdaPN": 0,
@@ -2048,7 +2048,7 @@
       "nPeri": 20,
       "periodS": 15474.09927845309,
       "nan": false,
-      "wallSec": 8.405
+      "wallSec": 11.527
      }
     ],
     "advanceRatioAfterOverBefore": -0.9903079002349601,
@@ -2067,7 +2067,7 @@
       "nPeri": 20,
       "periodS": 6676.006775419222,
       "nan": false,
-      "wallSec": 3.569
+      "wallSec": 5.183
      },
      {
       "lambdaPN": 0,
@@ -2078,7 +2078,7 @@
       "nPeri": 20,
       "periodS": 6675.696879273691,
       "nan": false,
-      "wallSec": 3.777
+      "wallSec": 3.937
      }
     ],
     "advanceRatioAfterOverBefore": -0.8365120659591337,
@@ -2097,7 +2097,7 @@
       "nPeri": 3,
       "periodS": 180280.19105765971,
       "nan": false,
-      "wallSec": 11.685
+      "wallSec": 16.611
      },
      {
       "lambdaPN": 0,
@@ -2108,7 +2108,7 @@
       "nPeri": 3,
       "periodS": 180275.52564843482,
       "nan": false,
-      "wallSec": 11.31
+      "wallSec": 14.116
      }
     ],
     "advanceRatioAfterOverBefore": 0.8346511925011977,
@@ -2127,7 +2127,7 @@
       "nPeri": 13,
       "periodS": 36246.08507937736,
       "nan": false,
-      "wallSec": 12.688
+      "wallSec": 13.937
      },
      {
       "lambdaPN": 0,
@@ -2138,7 +2138,7 @@
       "nPeri": 13,
       "periodS": 36246.11811360562,
       "nan": false,
-      "wallSec": 12.132
+      "wallSec": 13.238
      }
     ],
     "advanceRatioAfterOverBefore": -0.9455758792056274,
@@ -2147,24 +2147,24 @@
    "saturnRingRealKF1": {
     "skipped": "二体でない(器が無い —— 次の見直しで器を作る)"
    },
-   "wallSec": 234.266
+   "wallSec": 271.88
   }
  },
  "timing": {
-  "wallSec": 1517.545
+  "wallSec": 1507.337
  },
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第297便a",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T13:55:34.371Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T10:39:19.241Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    }
   ],
   "code": [
@@ -2172,31 +2172,31 @@
     "file": "tests/exp-w297a-refit.mjs",
     "bytes": 34140,
     "sha256": "71e65b4af7ef696ea05231ed5487e16e398a66f5bf9c2bab9ce14633ac376b66",
-    "mtime": "2026-12-06T17:18:23.610Z"
+    "mtime": "2026-12-20T05:12:54.531Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-06T17:18:23.662Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    }
   ],
   "codeSha256": "b8440399dc47a7dfe26a3c53da71c0b54d929ad9d0d3063c03ceb9c7cb314176",
@@ -2267,8 +2267,8 @@
     ],
     "harnessExpr": "BUILTIN.filter((p) => ((p.physics || {}).geoPN || 0) >= 2)"
    },
-   "names": 1335,
-   "segments": 1166,
+   "names": 1336,
+   "segments": 1167,
    "closureShare": 0.2793,
    "presetSelect": {
     "selector": "w329c-presetselect-1",
@@ -2431,10 +2431,10 @@
     ]
    }
   },
-  "scopeSha256": "ec469b6a13bb0719d86d2aa4e0298b605afa5c03e47df109135a0de6c666b576",
+  "scopeSha256": "92c3a98b50d02e532bf03a455eb30a01b8b9b39274257002ed2daed9e6edbfe9",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
  },
- "elapsedS": 1517.545
+ "elapsedS": 1507.337
 }
