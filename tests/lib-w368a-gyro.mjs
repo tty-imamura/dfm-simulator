@@ -7,7 +7,7 @@
 //   「歳差の経路で、歳差運動に繋がらなかったエネルギーが、パワーボール効果で回転エネルギーになる」。式は Q = (1 − g) I|ω_T||Ω⊥|² dt・Q_A = ρQ(熱)・Q_B = (1 − ρ)Q(自転へ)・
 //   s′ = sgn(s)√(s² + 2Q_B/I)・s = 0 の間は Q_B も熱の列へ(向きの決め方は原仮定者の文に無い —— 開いている問い)。門の幅は走らせる前に置いた(DECL の spin・main の欄)。
 // ■ 門の幅は、走らせる前に置いた(結果を見て変えない)。
-export const LIB_VERSION = 'w368a-gyro-lib-2';
+export const LIB_VERSION = 'w368a-gyro-lib-3';
 export const BOOK_ID = 'twoBodyGyro3d';
 const D2R = Math.PI / 180;
 
@@ -45,7 +45,7 @@ export const DECL = Object.freeze({
   rejectCases: Object.freeze(['oldRule', 'withAxisHold', 'gOut', 'rhoOut', 'onlyG', 'onlyRho', 'unknownKey', 'noBookKey', 'bookKeyBad']),
   /** 第371便ab: 動かなかった分を自転へ(本 🔄 の写し・8 公転・360 步/公転)。Z5 = g × ρ の 6 例・閉じ 2 つ(帳簿 = (熱 + Σ Q_B − Σ Q) ÷ Σ Q・
    *  エネルギー = (状態の s から数えた ½I(s_end² − s_0²) − Σ Q_B) ÷ Σ Q_B)の幅。Z9 = s 0・g 0.3・ρ 0 の 1 体(本の動きは〈熱の列へ〉だけ —— 宣言した軸の + へ・受理で拒否は写しの欄) */
-  spinG: Object.freeze([0.3, 0.7]), spinRho: Object.freeze([0, 0.5, 1]), spinOrbits: 8, closeTol: 1e-12, z9: Object.freeze({ g: 0.3, rho: 0, spin: 0 }),
+  spinG: Object.freeze([0.3, 0.7]), spinRho: Object.freeze([0, 0.5, 1]), spinOrbits: 8, closeTol: 1e-12, z9: Object.freeze({ g: 0.3, rho: 0, spin: 0 }), z3Spin: Math.fround(0.05),
   /** 本 🔄 の主(g 1・ρ 0)の門: 1 公転の歳差の角 50.62° ± 1%(rho0Deg・rho0Tol と同じ幅)・8 公転の終わりの傾き 30° ± 1e-6° */
   mainDeg: 50.62, mainDegTol: 0.01, mainTiltDeg: 30, mainTiltTolDeg: 1e-6,
   /** 比べる列 ρ 0.5(本の前の主の宣言 —— 器の中の例だけ) */

@@ -37,7 +37,7 @@ import { settleRun } from './lib-w338c-recheck.mjs';
 const REGEN_SCOPE = {"presets":["alphaCenABInertial3d","binaryCheckEqualInertial3d","binaryCheckRatio3Inertial3d","chainDiskToy3dTilt","coord3dSpinPrecess","earthMoon","earthMoonOnly3d","earthMoonSunInertial3d","galaxy","gas","jupiterGalilean","jupiterSunInertial3d","marsMoonsReal","marsSunInertial3d","mercury","mercuryReal","mercurySunInertial3d","neptuneReal","neptuneSunInertial3d","plutoCharonDiagInput","plutoCharonInertialFit","psrB1534","psrDoubleABInertial3d","psrJ1757DFM","psrJ1946DFM","saturn","saturnRingReal","saturnRotVertExplore3d","saturnSunInertial3d","siriusABInertial3d","solarSystem16Inertial3d","twoBodyGyro3d","twoBodyOnly3d","uranusReal","uranusSunInertial3d","venusReal","venusSunInertial3d"],"roots":["DT","HP.allPresets","HP.coord3d","HP.validatePreset","T","TL","ab","ch","ctx","cv","cw","pnSource"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w368a-gyro-3';
+export const HARNESS_VERSION = 'w368a-gyro-4';
 export const OUT_MAIN = 'tests/out/gyro-w368a.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -254,9 +254,16 @@ function partSpin(HP, html, baseHtml) {
   const N = 360 * DECL.spinOrbits, out = {};
   const run = (HPx, o, n = N, dtF = 1, spo = 360) => { const d = bookDecl(HPx, o); return runAxis(HPx, d.decl, n, d.decl.physics.stepDt * dtF, spo); };
   const z2 = run(HP, { gyro: { g: 1, rho: 0 } }); out.z2 = { spinSame: Object.is(z2.spin0, z2.spinEnd), q: z2.gyro.q, spinE: z2.gyro.spinE };
-  const z3 = run(HP, { gyro: { g: 0.3, rho: 1 } }); let baseHeatSame = null;
-  if (baseHtml && fs.existsSync(baseHtml)) { const HB = loadHtmlHeadless(baseHtml), rb = run(HB.HP, { gyro: { g: 0.3, rho: 1 } }); baseHeatSame = Object.is(rb.S.inertialDrag3GyroHeat, z3.gyro.heat) && Object.is(rb.spinEnd, z3.spinEnd); }
-  out.z3 = { heatIsQ: Object.is(z3.gyro.heat, z3.gyro.q), spinSame: Object.is(z3.spin0, z3.spinEnd), heat: z3.gyro.heat, baseHeatSame };
+  // Z3 の例の初めの自転は、基点(単精度の自転の列)が実際に持つ値 Math.fround(0.05) に置く —— 精度を変えた本と基点とを、同じ初めの状態で比べる為(ほかの例は 0.05 のまま)
+  const z3o = { gyro: { g: 0.3, rho: 1 }, spin: DECL.z3Spin }, z3p = { gyro: { g: 0.3, rho: 1 } };
+  const z3 = run(HP, z3o); let baseHeatSame = null, prec = null;
+  if (baseHtml && fs.existsSync(baseHtml)) {
+    const HB = loadHtmlHeadless(baseHtml), rb = run(HB.HP, z3o); baseHeatSame = Object.is(rb.S.inertialDrag3GyroHeat, z3.gyro.heat) && Object.is(rb.spinEnd, z3.spinEnd);
+    // 記録だけ(門にしない): 初めの自転 0.05 ちょうどでの ρ 1 の熱 —— 今の木(倍精度の列)と基点(単精度の列)。精度を変えた事そのものの差
+    const tp = run(HP, z3p), bp = run(HB.HP, z3p);
+    prec = { spin: 0.05, heat: tp.gyro.heat, s0: tp.spin0, baseHeat: bp.S.inertialDrag3GyroHeat, baseS0: bp.spin0, rel: bp.S.inertialDrag3GyroHeat !== 0 ? tp.gyro.heat / bp.S.inertialDrag3GyroHeat - 1 : null, note: '記録 —— 門にしない' };
+  }
+  out.z3 = { s0: z3.spin0, heatIsQ: Object.is(z3.gyro.heat, z3.gyro.q), spinSame: Object.is(z3.spin0, z3.spinEnd), heat: z3.gyro.heat, baseHeatSame, precRecord: prec };
   out.cases = [];
   for (const g of DECL.spinG) for (const rho of DECL.spinRho) out.cases.push(spinRow(run(HP, { gyro: { g, rho } }), { g, rho }));
   const c4 = out.cases.find((r) => r.g === 0.3 && r.rho === 0); out.z4 = { heat: c4.heat, eClose: c4.eClose, sRel: c4.sRel };
