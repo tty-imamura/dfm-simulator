@@ -36,20 +36,20 @@
   "X_k を維持して c_0 を合わせる"
  ],
  "tally": {
-  "builtin": 191,
+  "builtin": 192,
   "retired": 61,
-  "live": 130,
+  "live": 131,
   "bySat": {
    "live:ng:gZeroXNonZero": 31,
    "live:ng:mismatch": 38,
-   "live:ok:within": 59,
+   "live:ok:within": 60,
    "retired:ng:mismatch": 25,
    "retired:ok:within": 36,
    "live:ok:zeroExact": 2
   },
   "byClass": {
    "X_k を維持して G_0 を合わせる": 8,
-   "X_k = G_0/c_0²": 121,
+   "X_k = G_0/c_0²": 122,
    "X_k を維持して c_0 を合わせる": 1
   },
   "undecided": [
@@ -19909,6 +19909,49 @@
    "class": "X_k = G_0/c_0²",
    "basis": "satisfied",
    "reason": "画面のアナログの宣言が X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)。第368便a で足した本(測りは無い —— 満たす本)",
+   "undecided": false
+  },
+  {
+   "id": "ringFogToy",
+   "emoji": "➿",
+   "group": "光の伝播",
+   "retired": false,
+   "sampleClass": "principle",
+   "scaleTier": "planetary",
+   "realUnits": false,
+   "G": 18,
+   "c": 30,
+   "X": 0.02,
+   "declared": {
+    "G": true,
+    "c": true,
+    "X": true
+   },
+   "lock": {
+    "ok": true,
+    "reason": "within",
+    "tgt": 0.02,
+    "rel": 0,
+    "bitSame": true
+   },
+   "builtSame": true,
+   "lockAfterLoad": true,
+   "uses": {
+    "activeParams": [],
+    "rays": false,
+    "photonEmit": false,
+    "qLock": false,
+    "geoPN": 0,
+    "claims": 0,
+    "obsCard": 8,
+    "observedGc": false
+   },
+   "objective": null,
+   "calibration": null,
+   "calibrationPopulation": false,
+   "class": "X_k = G_0/c_0²",
+   "basis": "satisfied",
+   "reason": "画面のアナログの宣言が X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)",
    "undecided": false
   }
  ]
