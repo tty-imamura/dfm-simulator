@@ -3,7 +3,7 @@
  "libVersion": "w372b-ring-lib-2",
  "generator": "tests/exp-w372b-ring.mjs",
  "target": "beta/index.html",
- "targetSha256": "c3c5e62d30f6dbf99a6d4aa81e7d452f1c1da63e0afcfa24cbb247a49e0fff4a",
+ "targetSha256": "e7b5d683ad0f0c24beb5c66d4bd33f8560bb996e65612f1b8f3fa20660363cef",
  "decl": {
   "declaredAt": "2026-12-21T14:36Z",
   "declaredAt2": "2026-12-21T19:27Z",
@@ -165,7 +165,7 @@
   }
  },
  "notClaim": [
-  "割る波長は発光体の c/f₁(2026-12-21 の答え —— 光が保持する波長 λ₀ で割る数は、記録の列)",
+  "割る波長は、発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列の 2 つを並べる(2026-12-21 —— どちらが観測に近いかは、分からない。読み口の初めの列は c/f₁)",
   "コリオリの項は入れていない(主の置き方 —— 場は回転と一緒に回らない —— では経路として要らない。式は作っていない)",
   "観測を説明した・導いた、とは言わない —— 地表に固定した環状の干渉計の観測の値とは照らしていない",
   "内蔵の本・エンジン・受理器は変えない(写しは器の中だけ)"
@@ -747,33 +747,33 @@
   ]
  },
  "pageErrors": [],
- "elapsedS": 23.566,
+ "elapsedS": 22.183,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第372便b",
   "target": "beta/index.html",
-  "targetSha256": "c3c5e62d30f6dbf99a6d4aa81e7d452f1c1da63e0afcfa24cbb247a49e0fff4a",
-  "generatedAt": "2026-12-21T19:34:46.143Z",
+  "targetSha256": "e7b5d683ad0f0c24beb5c66d4bd33f8560bb996e65612f1b8f3fa20660363cef",
+  "generatedAt": "2026-12-21T21:49:45.095Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7890599,
-    "sha256": "c3c5e62d30f6dbf99a6d4aa81e7d452f1c1da63e0afcfa24cbb247a49e0fff4a",
-    "mtime": "2026-12-21T19:34:13.868Z"
+    "bytes": 7893435,
+    "sha256": "e7b5d683ad0f0c24beb5c66d4bd33f8560bb996e65612f1b8f3fa20660363cef",
+    "mtime": "2026-12-21T21:48:49.796Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w372b-ring.mjs",
-    "bytes": 8967,
-    "sha256": "c700ec1e6920bc5a9026f7657104cd9f311a6f265f97c5ae99da4cf5c584e7b2",
-    "mtime": "2026-12-21T19:27:31.226Z"
+    "bytes": 9332,
+    "sha256": "8654ab762a313d3c031e40c8c59ddf97eaf8327f2f5c33d18f803b9735804b2b",
+    "mtime": "2026-12-21T21:49:14.465Z"
    },
    {
     "file": "tests/lib-w372b-ring.mjs",
-    "bytes": 8900,
-    "sha256": "f667a146c906822d361c8a8511e60d5c4110b5049d74c453167f0cb960830f20",
-    "mtime": "2026-12-21T19:27:31.225Z"
+    "bytes": 8968,
+    "sha256": "68503cc202785de6218aa062302650531051f704c54e0f09418eb2ed74b2f51f",
+    "mtime": "2026-12-21T21:49:14.464Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
@@ -800,7 +800,7 @@
     "mtime": "2026-12-21T19:24:40.116Z"
    }
   ],
-  "codeSha256": "32c2dcb5837408e7de41b281f861422841d9a8ec48525041db135486441b086b",
+  "codeSha256": "f58d38124c2c0308d0e738436c035f33730a668c8e9eabb9375b8607930ca092",
   "harnessVersion": "w372b-ring-2",
   "stage": "ring-372b",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build と読み口をそのまま実行)・1 プロセス",
@@ -861,12 +861,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "abBody": false,
    "names": 1343,
    "segments": 1174,
-   "closureShare": 0.2798
+   "closureShare": 0.2797
   },
-  "scopeSha256": "1f68ab31e57c24515589772f791a58838e2a4468987b3163d35288fe55dba31a",
+  "scopeSha256": "841c2561fc8d789a3b1a3513fa42cb2a9fcbab84e5a34f4c016a93aaa4c7649c",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
