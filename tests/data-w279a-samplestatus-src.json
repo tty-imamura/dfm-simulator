@@ -1177,15 +1177,27 @@
    }
   },
   "mmPhaseToy": {
-   "purpose": "2 本の水平の腕の位相を、腕に並ぶ波長の数で数える",
+   "purpose": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
    "objective": "met",
-   "state": "正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)",
+   "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・2026-12-11 の定義の文と並べる",
    "evidence": [
     "tests/out/mmphasedef-w369m.json"
    ],
    "en": {
-    "purpose": "Count two horizontal arms' phase as the wavelengths along each arm",
-    "state": "the positive-control phases follow the analytic formula; equal arms: 0 at 12 azimuths"
+    "purpose": "Count two horizontal arms' phase as field distance ÷ c/f₁",
+    "state": "with the field: difference 0; against the field: 16 vs 13.856406; beside the 2026-12-11 definition"
+   }
+  },
+  "ringFogToy": {
+   "purpose": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
+   "objective": "met",
+   "state": "静止 0・円周を台に対して回すと差 25.386607(単位 1 の例)・台に固定は 0・コリオリの項は開いている問い",
+   "evidence": [
+    "tests/out/ring-w372b.json"
+   ],
+   "en": {
+    "purpose": "Count phase both ways round a ring as field distance ÷ c/f₁",
+    "state": "rest 0; ring turned on its platform 25.386607 (unit example); fixed to the platform 0; Coriolis term open"
    }
   },
   "gas": {
@@ -1358,16 +1370,16 @@
    }
   },
   "boxrot": {
-   "purpose": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる",
+   "purpose": "箱だけを回し、粒が自分の重みの分だけ遅れる事を、宣言の遅れ 1−χ と比べる",
    "objective": "met",
-   "state": "1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60",
+   "state": "遅れは宣言と相対 1e-3 の内(質量 6 つ)・空の箱の光は箱と回る(Ω·Δt と相対 3.6e-4)・kF0 1.86",
    "evidence": [
     "box.rot-support",
-    "tests/out/boxrot-w369q.json"
+    "tests/out/boxcarry-w372c.json"
    ],
    "en": {
-    "purpose": "Compare a rotating box with an unrotated copy",
-    "state": "after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60"
+    "purpose": "Rotate only the box; compare each lag with the declared 1−χ",
+    "state": "lags within 1e-3 of declared (6 masses); empty-box light turns with the box (3.6e-4 of Ω·Δt); kF0 1.86"
    }
   },
   "boxexpand": {
@@ -2075,13 +2087,13 @@
   "twoBodyGyro3d": {
    "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
    "objective": "met",
-   "state": "歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合",
+   "state": "歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)・自転 0 は熱 0 —— 惑星は観測未照合",
    "evidence": [
     "tests/out/gyro-w368a.json"
    ],
    "en": {
     "purpose": "Two bodies: both gyro-torque routes in the motion",
-    "state": "precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested"
+    "state": "precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); spin 0: no heat; planets untested"
    }
   },
   "twoBodyOnly3d": {
@@ -3551,6 +3563,12 @@
    ],
    "docs.heatBudget368b": [
     "internalHeatBudget3d"
+   ],
+   "behavior.ring372b": [
+    "ringFogToy"
+   ],
+   "docs.ring372b": [
+    "ringFogToy"
    ]
   },
   "w311c": "第311便c(統括の検証項目 R228): 帰属なしだった 18 本(三次元の慣性決定力の本・三次元の玩具ほか)に、その本を実際に読み込み・受理・步で試験している QA の id を足した(tests/qa.mjs の本文で、その本を loadPreset・allPresets().find・代表の本の並び・本の id の定数で引く行を含む試験 —— 文書の語の照合・世代切替の門・存在だけの言及は根拠にしない。世代で本を切り替える試験は今の世代で読む本に帰属)",

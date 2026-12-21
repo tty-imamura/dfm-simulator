@@ -2,7 +2,7 @@
  "meta": {
   "wave": "第279便a",
   "statusVersion": "w279a-1",
-  "betaBuild": "v1.50-b371",
+  "betaBuild": "v1.50-b372",
   "rule": "較正の語・合わない量・見込みは正本(calaudit verdictLedger / charonwin grid)から機械で作る。状況の語は根拠 ID(保存 QA で PASS・正本の存在)で裏づくものだけ。",
   "doNotWrite": [
    "較正した",
@@ -13,62 +13,62 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-  "generatedAt": "2026-12-21T05:41:54.350Z",
+  "targetSha256": "9477ac8871d11abd72b7d0132b6230b5f6a34f9fdd4f68d26fcfd0604c120cab",
+  "generatedAt": "2026-12-21T18:41:51.095Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
-    "bytes": 131894,
-    "sha256": "b9fec8d4253271533c2b520827a1baea82de9af8b7e5e3b7e3eb60f3cc8b04d3",
-    "mtime": "2026-12-20T12:55:31.229Z"
+    "bytes": 132705,
+    "sha256": "5193cff9f279a71370b67fa5f16dfbc53c38db2e722f33d957095fd57e6b4974",
+    "mtime": "2026-12-21T18:41:47.185Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
     "bytes": 1734300,
     "sha256": "d2a812e2742d597c59c2b0b3a12660c860a5e7d2d1b17164a5975154965944dc",
-    "mtime": "2026-12-20T23:54:28.000Z"
+    "mtime": "2026-12-21T14:19:39.919Z"
    },
    {
     "file": "tests/out/charonwin-w278b.json",
     "bytes": 90759,
     "sha256": "320842d49e86e07d1860436df565ce3861dcf61f272bddd8f9f18dbb47d192d6",
-    "mtime": "2026-12-20T06:21:14.998Z"
+    "mtime": "2026-12-21T14:19:39.935Z"
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 125036,
-    "sha256": "a978e8d637c3b334629e365092aabcfca011115a7c4a7cc8f87d7583acb32245",
-    "mtime": "2026-12-21T05:41:54.329Z"
+    "bytes": 125852,
+    "sha256": "c91ac36dbc12be854af591627e9ad29bf9c7d7cc00eb02036abc6e930bcb1d0a",
+    "mtime": "2026-12-21T18:41:51.072Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
     "bytes": 140346,
     "sha256": "fb3f123dd3f5e3587976f83bfc14892b1119f29cc20494f063ecfccd52ae8712",
-    "mtime": "2026-12-20T05:12:54.571Z"
+    "mtime": "2026-12-21T14:19:39.817Z"
    },
    {
     "file": "tests/fixtures/retired-w284b.json",
     "bytes": 244564,
     "sha256": "1fffd3f45fe2e8625b16e6243f9888ad74a32637a8f40bc43564c452ff92fb29",
-    "mtime": "2026-12-20T05:12:54.571Z"
+    "mtime": "2026-12-21T14:19:39.817Z"
    },
    {
     "file": "tests/fixtures/retired-w285f.json",
     "bytes": 64583,
     "sha256": "a23e52fca2c5b01b9f311c695f7c4982ff0d76518585c3f50c04da4495d197bc",
-    "mtime": "2026-12-20T05:12:54.571Z"
+    "mtime": "2026-12-21T14:19:39.817Z"
    },
    {
     "file": "tests/fixtures/retired-w286f.json",
     "bytes": 71553,
     "sha256": "a6f60d47cbbcb3b7c7c6d2d1d4243df40128d0504daba449e6a3c23381c738e2",
-    "mtime": "2026-12-20T05:12:54.571Z"
+    "mtime": "2026-12-21T14:19:39.817Z"
    },
    {
     "file": "tests/fixtures/retired-w287b.json",
     "bytes": 56177,
     "sha256": "ae12f0fdfa73e2d98ec7293e46113325c8de8fd2218bb03c2d91330c4b0c33f0",
-    "mtime": "2026-12-20T05:12:54.571Z"
+    "mtime": "2026-12-21T14:19:39.817Z"
    }
   ],
   "code": [
@@ -76,37 +76,37 @@
     "file": "tests/exp-w279a-samplestatus.mjs",
     "bytes": 43934,
     "sha256": "48997d8eb54cabb6fdfb008f0aaba1418ea4aaedfd8d6a7025bb2e6393d80d20",
-    "mtime": "2026-12-20T05:12:54.523Z"
+    "mtime": "2026-12-21T14:19:39.771Z"
    },
    {
     "file": "tests/lib-w279a-samplestatus.mjs",
     "bytes": 31458,
     "sha256": "16a147e300ca0dfcf28c055b791689f434a1e2fdf9a86d8dadef8eaf8c89891b",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w283c-calstages.mjs",
     "bytes": 39201,
     "sha256": "c6e9b7ef66592b357bc0931831642147d75072bbc73ef16e99cb8ef0b4376c79",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w288f-htmlstage.mjs",
     "bytes": 10343,
     "sha256": "c6425fa01e5360716b3e98872f9d0ac3c56cc75f79875bb4abb12d74e16160e1",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w323d-recheck.mjs",
     "bytes": 15693,
     "sha256": "1e1564a63f02875f307f20e6a061413665af7af53381ecbe52a11316b740cd46",
-    "mtime": "2026-12-20T05:12:54.595Z"
+    "mtime": "2026-12-21T14:19:39.839Z"
    }
   ],
   "codeSha256": "fd485c9c33b0ac9b2ddd4e326949679abf7a9deb8bbdbff4c0f2fb296b0b8946",
@@ -119,7 +119,7 @@
  },
  "tally": {
   "objective": {
-   "met": 88,
+   "met": 89,
    "partial": 36,
    "unmet": 2,
    "n/a": 0
@@ -130,7 +130,7 @@
    "fail": 1,
    "hold": 16,
    "hold-definition": 0,
-   "out-of-scope": 107
+   "out-of-scope": 108
   },
   "four": {
    "合": 0,
@@ -162,7 +162,7 @@
    {
     "group": "光の伝播",
     "icon": "💡",
-    "n": 5
+    "n": 6
    },
    {
     "group": "箱宇宙の実験",
@@ -210,13 +210,13 @@
     "n": 0
    }
   ],
-  "n": 126,
+  "n": 127,
   "scope": "listed",
   "predictionEligible": 0,
   "builtin": {
-   "n": 191,
+   "n": 192,
    "objective": {
-    "met": 122,
+    "met": 123,
     "partial": 61,
     "unmet": 8,
     "n/a": 0
@@ -227,7 +227,7 @@
     "fail": 1,
     "hold": 16,
     "hold-definition": 2,
-    "out-of-scope": 170
+    "out-of-scope": 171
    },
    "four": {
     "合": 0,
@@ -3394,28 +3394,28 @@
   {
    "id": "boxrot",
    "emoji": "🌀",
-   "name": "箱宇宙 — 回る背景の箱(座標変換)",
+   "name": "箱宇宙 — 箱だけが回る(自分の重みで遅れる)",
    "group": "箱宇宙の実験",
    "sampleClass": "principle",
    "status": {
-    "purpose": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる",
+    "purpose": "箱だけを回し、粒が自分の重みの分だけ遅れる事を、宣言の遅れ 1−χ と比べる",
     "objective": "met",
-    "state": "1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60",
+    "state": "遅れは宣言と相対 1e-3 の内(質量 6 つ)・空の箱の光は箱と回る(Ω·Δt と相対 3.6e-4)・kF0 1.86",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
     "evidence": [
      "box.rot-support",
-     "tests/out/boxrot-w369q.json"
+     "tests/out/boxcarry-w372c.json"
     ],
     "en": {
-     "purpose": "Compare a rotating box with an unrotated copy",
-     "state": "after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60",
+     "purpose": "Rotate only the box; compare each lag with the declared 1−χ",
+     "state": "lags within 1e-3 of declared (6 masses); empty-box light turns with the box (3.6e-4 of Ω·Δt); kF0 1.86",
      "mismatch": null,
      "outlook": null,
-     "brief": "Compare a rotating box with an unrotated copy. Met: after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60. Out of calibration scope."
+     "brief": "Rotate only the box; compare each lag with the declared 1−χ. Met: lags within 1e-3 of declared (6 masses); empty-box light turns with the box (3.6e-4 of Ω·Δt); kF0 1.86. Out of calibration scope."
     },
-    "brief": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる。達・1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60。較正対象外。"
+    "brief": "箱だけを回し、粒が自分の重みの分だけ遅れる事を、宣言の遅れ 1−χ と比べる。達・遅れは宣言と相対 1e-3 の内(質量 6 つ)・空の箱の光は箱と回る(Ω·Δt と相対 3.6e-4)・kF0 1.86。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -3700,6 +3700,12 @@
      {
       "key": "boxrot-369q",
       "sec": 158,
+      "share": 1,
+      "always": false
+     },
+     {
+      "key": "boxcarry-372c",
+      "sec": 5,
       "share": 1,
       "always": false
      },
@@ -55037,11 +55043,11 @@
   {
    "id": "inertialDragPair",
    "emoji": "🐌",
-   "name": "慣性引きずりの 2 体 — 座標の差分で動かす並進引きずり",
+   "name": "慣性引きずりの 2 体 — 座標の差分で動かす運動引きずり",
    "group": "運動と時空",
    "sampleClass": "principle",
    "status": {
-    "purpose": "法則版 inertial の並進引きずりを宣言した本だけで走らせ近点移動と上界を測る",
+    "purpose": "法則版 inertial の運動引きずりを宣言した本だけで走らせ近点移動と上界を測る",
     "objective": "met",
     "state": "合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装",
     "calibration": "out-of-scope",
@@ -55057,7 +55063,7 @@
      "outlook": null,
      "brief": "Run inertial-law dragging only where declared; measure apsidal advance. Met: solve default; drag off bit-identical; limited model to 1.1e-5; bound 0.0021; no rotation/chain. Out of calibration scope."
     },
-    "brief": "法則版 inertial の並進引きずりを宣言した本だけで走らせ近点移動と上界を測る。達・合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装。較正対象外。"
+    "brief": "法則版 inertial の運動引きずりを宣言した本だけで走らせ近点移動と上界を測る。達・合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -58056,7 +58062,7 @@
    "status": {
     "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
     "objective": "met",
-    "state": "歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合",
+    "state": "歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)・自転 0 は熱 0 —— 惑星は観測未照合",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -58065,12 +58071,12 @@
     ],
     "en": {
      "purpose": "Two bodies: both gyro-torque routes in the motion",
-     "state": "precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested",
+     "state": "precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); spin 0: no heat; planets untested",
      "mismatch": null,
      "outlook": null,
-     "brief": "Two bodies: both gyro-torque routes in the motion. Met: precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested. Out of calibration scope."
+     "brief": "Two bodies: both gyro-torque routes in the motion. Met: precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); spin 0: no heat; planets untested. Out of calibration scope."
     },
-    "brief": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。達・歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合。較正対象外。"
+    "brief": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。達・歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)・自転 0 は熱 0 —— 惑星は観測未照合。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -71336,9 +71342,9 @@
    "group": "光の伝播",
    "sampleClass": "principle",
    "status": {
-    "purpose": "2 本の水平の腕の位相を、腕に並ぶ波長の数で数える",
+    "purpose": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
     "objective": "met",
-    "state": "正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)",
+    "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・2026-12-11 の定義の文と並べる",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -71346,13 +71352,13 @@
      "tests/out/mmphasedef-w369m.json"
     ],
     "en": {
-     "purpose": "Count two horizontal arms' phase as the wavelengths along each arm",
-     "state": "the positive-control phases follow the analytic formula; equal arms: 0 at 12 azimuths",
+     "purpose": "Count two horizontal arms' phase as field distance ÷ c/f₁",
+     "state": "with the field: difference 0; against the field: 16 vs 13.856406; beside the 2026-12-11 definition",
      "mismatch": null,
      "outlook": null,
-     "brief": "Count two horizontal arms' phase as the wavelengths along each arm. Met: the positive-control phases follow the analytic formula; equal arms: 0 at 12 azimuths. Out of calibration scope."
+     "brief": "Count two horizontal arms' phase as field distance ÷ c/f₁. Met: with the field: difference 0; against the field: 16 vs 13.856406; beside the 2026-12-11 definition. Out of calibration scope."
     },
-    "brief": "2 本の水平の腕の位相を、腕に並ぶ波長の数で数える。達・正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)。較正対象外。"
+    "brief": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。達・場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・2026-12-11 の定義の文と並べる。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -71663,9 +71669,335 @@
    }
   },
   {
+   "id": "ringFogToy",
+   "emoji": "➿",
+   "name": "光ファイバージャイロ — 円周の 2 方向の位相",
+   "group": "光の伝播",
+   "sampleClass": "principle",
+   "status": {
+    "purpose": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
+    "objective": "met",
+    "state": "静止 0・円周を台に対して回すと差 25.386607(単位 1 の例)・台に固定は 0・コリオリの項は開いている問い",
+    "calibration": "out-of-scope",
+    "mismatch": null,
+    "outlook": null,
+    "evidence": [
+     "tests/out/ring-w372b.json"
+    ],
+    "en": {
+     "purpose": "Count phase both ways round a ring as field distance ÷ c/f₁",
+     "state": "rest 0; ring turned on its platform 25.386607 (unit example); fixed to the platform 0; Coriolis term open",
+     "mismatch": null,
+     "outlook": null,
+     "brief": "Count phase both ways round a ring as field distance ÷ c/f₁. Met: rest 0; ring turned on its platform 25.386607 (unit example); fixed to the platform 0; Coriolis term open. Out of calibration scope."
+    },
+    "brief": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。達・静止 0・円周を台に対して回すと差 25.386607(単位 1 の例)・台に固定は 0・コリオリの項は開いている問い。較正対象外。"
+   },
+   "ledgerSource": null,
+   "timing": {
+    "calaudit": {
+     "wallSec": 0,
+     "stages": [],
+     "reusedSec": 0,
+     "reusedH2Sec": 0,
+     "reusedH4Sec": 0
+    },
+    "regenSteps": [
+     {
+      "key": "d0audit",
+      "sec": 28,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "qsplit",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "nslockledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "shapecrit",
+      "sec": 85,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "presetaxes",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgpredict",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "d68",
+      "sec": 152,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rotorledger",
+      "sec": 2,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "calcontract",
+      "sec": 4,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "clusterAnalogy",
+      "sec": 159,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1",
+      "sec": 560,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsource286",
+      "sec": 612,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "eihdiag287",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "families",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "tpsign",
+      "sec": 153,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgfield284",
+      "sec": 16,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contact285",
+      "sec": 365,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgdiff286",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgtime287",
+      "sec": 53,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "bgrange288",
+      "sec": 20,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pnsources291",
+      "sec": 240,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "weakfield289",
+      "sec": 3,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "contractrange289",
+      "sec": 10,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "corecensus293",
+      "sec": 7,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "compose293",
+      "sec": 492,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo4-295b",
+      "sec": 165,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "fit-297b",
+      "sec": 534,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "chain-296c",
+      "sec": 17,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-297a",
+      "sec": 1926,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "timestd-297c",
+      "sec": 430,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "dragnorm-301a",
+      "sec": 129,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "approxmany-301b",
+      "sec": 6,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "clone-301f",
+      "sec": 258,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "statecontract-302e",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbglaw-301g",
+      "sec": 264,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "semic-302d",
+      "sec": 741,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "wbgest-302c",
+      "sec": 470,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "refit-303a",
+      "sec": 423,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-309a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "invsq-310a",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "pn1x3d-314d",
+      "sec": 8,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "symbols-315a",
+      "sec": 5,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rsexcess-315b",
+      "sec": 14,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "geo3bin-321b",
+      "sec": 40,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "rotvert-339a",
+      "sec": 15,
+      "share": "all",
+      "always": false
+     },
+     {
+      "key": "ring-372b",
+      "sec": 22,
+      "share": 1,
+      "always": false
+     },
+     {
+      "key": "timing294",
+      "sec": 231,
+      "share": "all",
+      "always": false
+     }
+    ],
+    "qa": {
+     "attributed": true,
+     "n": 0,
+     "ms": 0,
+     "tests": []
+    }
+   }
+  },
+  {
    "id": "starSeed",
    "emoji": "🌱",
-   "name": "星の種ローター — 圧縮とパワーボール",
+   "name": "星の種ローター — 圧縮とジャイロボール",
    "group": "自転と減光",
    "sampleClass": "principle",
    "status": {
@@ -72338,8 +72670,8 @@
  "timingNote": {
   "since": "第282便(原仮定者の指示 2026-09-26)",
   "what": "各本の較正走行の壁時計(calaudit の段別)・関与する再生成の段(実測秒/宣言本数・共有)・保存 QA の所要(claims の testId+原稿の qaTargets —— 第283便e・重なりあり)。判定ではない",
-  "regenSteps": 405,
-  "regenSecSum": 86336,
+  "regenSteps": 407,
+  "regenSecSum": 86363,
   "alwaysSec": 1035,
   "undeclaredSteps": 186,
   "undeclaredSec": 10058,
@@ -72352,8 +72684,8 @@
    "date": "2026-12-21T04:25:59.535Z",
    "betaBuild": "v1.50-b371",
    "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-   "sameBuild": true,
-   "sameHtml": true,
+   "sameBuild": false,
+   "sameHtml": false,
    "rule": "鎖の常時群の段 samplestatus はゲートの QA の前に走る —— 保存 QA の時間は前の便のゲートの保存物(1 便遅れる)。版名が同じでも html の sha が違えば同じ便の中の前の html の QA"
   },
   "noHtmlSteps": {
@@ -74765,6 +75097,14 @@
      ]
     },
     {
+     "key": "ring-372b",
+     "sec": 22,
+     "kind": "領域の宣言",
+     "presets": [
+      "ringFogToy"
+     ]
+    },
+    {
      "key": "bh90",
      "sec": 21,
      "kind": "物理の部分(htmlPhys)",
@@ -75496,6 +75836,14 @@
      "sec": 5,
      "kind": "html を読まない",
      "presets": null
+    },
+    {
+     "key": "boxcarry-372c",
+     "sec": 5,
+     "kind": "領域の宣言",
+     "presets": [
+      "boxrot"
+     ]
     },
     {
      "key": "slipaudit",
