@@ -1,9 +1,9 @@
 {
- "version": "w369m-mmphasedef-1",
- "libVersion": "w369m-mmphasedef-lib-1",
+ "version": "w369m-mmphasedef-2",
+ "libVersion": "w369m-mmphasedef-lib-2",
  "generator": "tests/exp-w369m-mmphasedef.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "dc0c6fa7b3dad762086746c7c7c09759f24b1b4129f2fb8b3586572f154215c1",
  "decl": {
   "declaredAt": "2026-12-11T23:17Z",
   "si": {
@@ -33,7 +33,31 @@
   "cmDN": 4.0957290262993205,
   "cmTol": 1e-12,
   "dtWant": 3.669205093044737e-16,
-  "dtRelTol": 0.000001
+  "dtRelTol": 0.000001,
+  "declaredAt372b": "2026-12-21T14:37Z",
+  "field": {
+   "L": 6,
+   "lambda0": 1,
+   "c": 6,
+   "beta": 0.5
+  },
+  "fieldMainN": 12,
+  "fieldCmpN": 16,
+  "fieldCmpNp": 13.856406,
+  "fieldCmpDN": 2.143594,
+  "sixTol": 5e-7,
+  "withdrawnN1219": 12,
+  "withdrawnNp1219": 10.392305,
+  "recordHeld": [
+   23.094011,
+   17.888544,
+   5.205467
+  ],
+  "recordProper": [
+   13.856406,
+   12,
+   1.856406
+  ]
  },
  "notClaim": [
   "観測を説明した・導いた、とは書かない —— 等しい腕の 0 は、2026-12-11 の定義の帰結",
@@ -73,6 +97,35 @@
   "dt": {
    "dtExact": 3.669205093044737e-16,
    "dt": 3.669204981835862e-16
+  },
+  "field": {
+   "defaultRule": "fieldDistance",
+   "divisor": "emitter",
+   "main": {
+    "N": 12,
+    "Np": 12,
+    "dN": 0
+   },
+   "cmp": {
+    "N": 16,
+    "Np": 13.85640646055102,
+    "dN": 2.1435935394489807,
+    "NEmitter": 16,
+    "N1219": 12,
+    "Np1219": 10.392304845413266,
+    "NHeld": 23.094010767585026,
+    "NpHeld": 17.88854381999832,
+    "dNHeld": 5.205466947586707,
+    "NProper": 13.856406460551018,
+    "NpProper": 12,
+    "dNProper": 1.8564064605510175
+   },
+   "st6": {
+    "N": 12,
+    "Np": 12,
+    "dN": 0,
+    "match": true
+   }
   },
   "warn": 0,
   "n": 3,
@@ -214,6 +267,10 @@
   "g3_stretch": true,
   "g3p_classicalMedium": true,
   "g4_arrival": true,
+  "g5a_fieldMain": true,
+  "g5b_fieldCompare": true,
+  "g5c_withdrawn": true,
+  "g5d_main": true,
   "settle": true
  },
  "ok": true,
@@ -235,64 +292,88 @@
    4.0957290262993205
   ],
   "dtExact": 3.669205093044737e-16,
-  "N": 44000000
+  "N": 44000000,
+  "fieldMain": [
+   12,
+   12,
+   0
+  ],
+  "fieldCmp": [
+   16,
+   13.85640646055102,
+   2.1435935394489807
+  ],
+  "withdrawn1219": [
+   12,
+   10.392304845413266
+  ],
+  "held": [
+   23.094010767585026,
+   17.88854381999832,
+   5.205466947586707
+  ],
+  "proper": [
+   13.856406460551018,
+   12,
+   1.8564064605510175
+  ]
  },
  "pageErrors": [],
- "elapsedS": 1.592,
+ "elapsedS": 1.555,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第369便m",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:45:27.565Z",
+  "targetSha256": "dc0c6fa7b3dad762086746c7c7c09759f24b1b4129f2fb8b3586572f154215c1",
+  "generatedAt": "2026-12-21T14:42:10.940Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7873798,
+    "sha256": "dc0c6fa7b3dad762086746c7c7c09759f24b1b4129f2fb8b3586572f154215c1",
+    "mtime": "2026-12-21T14:41:39.100Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w369m-mmphasedef.mjs",
-    "bytes": 9253,
-    "sha256": "26a1ade8f7eeb8cbac3e70540d68214c7a75ca942af30bb80f18b944d4449987",
-    "mtime": "2026-12-20T05:12:54.567Z"
+    "bytes": 10298,
+    "sha256": "cd770dfae10dbff5edf0d2ad6f03a78b7b87a1567267cd2b05a8282c47b28d14",
+    "mtime": "2026-12-21T14:37:22.803Z"
    },
    {
     "file": "tests/lib-w369m-mmphasedef.mjs",
-    "bytes": 3820,
-    "sha256": "3a657c65a2a6565fbe698e4a41dee633dc56f7962fbf97ebaac42c6470af6b32",
-    "mtime": "2026-12-20T05:12:54.651Z"
+    "bytes": 6474,
+    "sha256": "68afde42b1d4f657bfb5651f90f7a6566dc416811eb2b5ed640fd3335c726353",
+    "mtime": "2026-12-21T14:37:26.602Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:38.299Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:38.299Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:38.303Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-20T05:12:54.607Z"
+    "mtime": "2026-12-21T14:19:38.327Z"
    }
   ],
-  "codeSha256": "e78863eb74db01d266bbff3b3ae3dcf82e317039285b5397e8dd92cb4d7524c6",
-  "harnessVersion": "w369m-mmphasedef-1",
+  "codeSha256": "a1b2922e4116bcc2a0fef6bcb873909c15f828764dc811f4a0bdc8a7cd34e144",
+  "harnessVersion": "w369m-mmphasedef-2",
   "stage": "mmphasedef-369m",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・1 プロセス",
   "recheck": {
@@ -331,7 +412,7 @@
     "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
    },
    "zeroed": 0,
-   "kept": 87,
+   "kept": 103,
    "zeroPathsHead": [],
    "unstable": 0,
    "unstableHead": []
@@ -355,11 +436,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1338,
-   "segments": 1169,
-   "closureShare": 0.2812
+   "names": 1340,
+   "segments": 1171,
+   "closureShare": 0.2805
   },
-  "scopeSha256": "ad6d140e8ec51e57db576638096abe61ff05abf6cdd79a8cf0d20ab75dffea53",
+  "scopeSha256": "c7203bc18072228899a2ce6481ad8106506eadee581f1af11caf7c5169942ea8",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

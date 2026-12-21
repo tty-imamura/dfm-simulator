@@ -3920,6 +3920,16 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
     note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
+  // ==== 第372便b の塊(ここから)====
+  // ---- 第372便b(統括の検証項目 R589): **光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy の器**(段 ring-372b —— 正本 tests/out/ring-w372b.json・
+  //   lib tests/lib-w372b-ring.mjs)。静止・台と場ごとの移動・台に固定で差 0/回転だけの差の宣言の値と、積分と閉じた式の一致(相対 1e-12)/符号/巻き数/正対照/決定性/本の形。
+  //   記録だけの比べる行(場が台と一緒に回らない置き方・円周を場に対して移動させる置き方・λ₀ で割る数ほか)。html だけを読む・1 プロセス。ほかの段の正本も lib も読まない。所要は第372便b の枝の実測 22 s
+  S('ring-372b', 'node tests/exp-w372b-ring.mjs', ['tests/out/ring-w372b.json'], 22, { secSource: 'w372b-branch', node: true,
+    after: [],
+    quickVerify: false, quickVerifyWhy: '純関数の 2 方向の積分(1 周 40000 歩)を 20 行ほど数えて 20 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/ring-w372b.json': META_RUN.concat(['/elapsedS']) },
+    note: '第372便b: 門 14(受けない入力・主の割る波長と kR・静止 0・移動 0・台に固定 0・回転だけ 1.269330/25.386607・積分と閉じた式 1e-12・符号・巻き数・正対照 0.2・決定性・本の形・走り直し)' }),
+  // ==== 第372便b の塊(ここまで)====
   // ==== 第370便a の塊(ここから)====
   // ---- 第370便a: **論文 2 の 2 つの検査の器**(段 carryforms-370a —— 正本 tests/out/carryforms-w370a.json)。自己を運ぶ式の 2 つの書き方(分子に自分を入れた平均と v を分けた形)の差 6 群 × 2000 組/
   //   否定の対照/玩具/天体が 2 つ(回る枠 4 配置と足した場合 36・並進の枠)/公開の lib carriedVelocity の列。html を読まない純関数・入力のファイルは無い・1 プロセス。
