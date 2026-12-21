@@ -5075,6 +5075,7 @@ const ACCEPT_REASONS = {
   "validatePreset/universeBox.inertia#2": "universeBox.inertia と physics.spaceMesh は同時に宣言できません(座標変換慣性の入口は universeBox.inertia の 1 つ)",   // 第369便q
   "validatePreset/universeBox.carry": "universeBox.carry は \"self\"(自分の重みを分母に入れて箱が運ぶ)だけ —— 外しました",   // 第372便c
   "validatePreset/universeBox.carry#2": "universeBox.carry は universeBox.inertia・physics.spaceMesh と同時に宣言できません(運び方の入口は 1 つ)",   // 第372便c
+  "validatePreset/universeBox.carry#3": "universeBox.carry:\"self\" と rays の組: 描画の光線は箱と一緒に回らず、光子の計算と食い違います / With universeBox.carry:\"self\", drawn rays do not rotate with the box and differ from the computed photons",   // 第372便c
   "validatePreset/photonEmit": "photonEmit は配列が必要です",
   "validatePreset/photonEmit#2": "photonEmit を32件に切り詰め",
   "validatePreset/photonEmit#3": "photonEmit の要素はオブジェクトが必要です",
@@ -5272,7 +5273,7 @@ ja: {
   T11:"散逸チャネルを全て切り、可逆積分器(leapfrog)で解いた宇宙だけが、速度・スピンの反転で過去へ巻き戻る — 時間の矢は法則ではなく散逸から生まれる。ただしカオスが数値誤差を指数増幅するため、巻き戻りには有限の地平がある",
   // 第35便(台帳4-61): 自由な箱 — 膨張の動力学化(BOX_UNIVERSE §4.2/§10.1 の裁定)
   T12:"壁を固定も規定もしない自由な箱では、膨張則は「与えるもの」ではなく「解かれるもの」になる — 自己重力(E4)だけなら減速して収縮に転じ、壁が熱ければスピン斥力=圧力(E5′)が押し広げる。膨張の原因が系の外(レール)から内(慣性と圧力)へ移る。フリードマン方程式のDFM類似の機構デモであり、FLRW宇宙論の再現主張ではない",
-  T10:"箱宇宙(一定範囲の外を単純化する近似)の並進・回転は内部から検知できないとみなす — 検知できるなら、より大きな箱宇宙が要る。拡大縮小だけは検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁が内部へ運ぶ一次変形は約半分(利得g(r)・中心1/2 —— 質点の壁の性質)。回転は、慣性を箱(連続背景UniverseBox)に対する相対的な移動として計算すると(座標変換慣性)、箱の座標で見る限り、内部の相対の位置・相対の速さ・時計の比に出ない(🌀)",
+  T10:"箱宇宙(一定範囲の外を単純化する近似)。原仮定者の文(2026-10-01):「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。相対距離が変わる拡縮以外は検知出来ない」。原仮定者の文(2026-12-20):「宇宙全体を移動回転させる事は、アプリの画面で視点を動かしたり回転させるのと同じ」「箱宇宙の検証において、箱宇宙だけを移動回転させる場合、箱の中が空であれば、光が一緒に移動回転する。箱の中の物質は引きずられるが、物質自身の質量があるので、完全な座標変換にはならない。慣性移動は自分自身の引きずりであるが、アプリでは計算上分けている。箱宇宙を移動させる際に、自分自身が止まり続けようとする慣性を無視すると、結果がずれる。つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」「箱宇宙だけが移動回転しても、引きずられる。これは、太陽系に対する、銀河の引きずりが対応している。移動する引きずりは、引きずられる対象の慣性系を座標の基準にすると見えなくなるが、軸引きずりは背景軸引きずりとして見える」 —— 2 つの日付の文は、どちらにも寄せずに並べて置く。拡大縮小は検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁が内部へ運ぶ一次変形は約半分(利得g(r)・中心1/2 —— 質点の壁の性質)。🌀 は箱だけを回す: 空の箱の光は箱と一緒に回り、質量の在る粒は自分の重みの分だけ遅れる(遅れ 1−χ・χ = W_box/(W_self+W_box))。背景軸引きずりは、まだ式に無い",
 },
 en: {
   A1:"Space has no substance; it is defined only by the relative configuration of masses (no absolute space)",
@@ -5314,7 +5315,7 @@ en: {
   T11:"Only a universe with every dissipative channel switched off and solved with a reversible integrator (leapfrog) rewinds into its past when velocity and spin are reversed — the arrow of time comes from dissipation, not from the laws. Chaos amplifies round-off exponentially, so the rewind has a finite horizon",
   // 35th delivery (ledger 4-61): the free box — dynamics of expansion
   T12:"When the wall is neither pinned nor prescribed, the expansion law stops being something you give and becomes something you solve for — self-gravity alone (E4) decelerates the expansion and turns it into collapse, while hot walls push it open through spin repulsion = pressure (E5′). The cause of expansion moves from outside the system (a rail) to inside it (inertia and pressure). A mechanism demo of the DFM analogue of the Friedmann equation, not a reproduction of FLRW cosmology",
-  T10:"The box universe (an approximation lumping everything beyond a chosen scale) is deemed internally undetectable in translation and rotation — detecting them would require a larger box. Only expansion/contraction is detectable, stretching light wavelengths (redshift). A point-mass ring wall carries only about half of a first-order deformation inward (gain g(r), 1/2 at the center — a property of the point-mass wall). With inertia computed as motion relative to the box (the continuous UniverseBox) — coordinate inertia — rotation does not appear, in box coordinates, in the interior relative positions, relative speeds or clock ratios (🌀)",
+  T10:"The box universe (an approximation lumping everything beyond a chosen scale). The originator's statement (2026-10-01, quoted in the original Japanese): 「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。相対距離が変わる拡縮以外は検知出来ない」 — gist: the box stands for the background universe; its translation, rotation and scaling are coordinate transformations, and only scaling, which changes relative distances, is detectable. The originator's statements (2026-12-20, quoted in the original Japanese): 「宇宙全体を移動回転させる事は、アプリの画面で視点を動かしたり回転させるのと同じ」「箱宇宙の検証において、箱宇宙だけを移動回転させる場合、箱の中が空であれば、光が一緒に移動回転する。箱の中の物質は引きずられるが、物質自身の質量があるので、完全な座標変換にはならない。慣性移動は自分自身の引きずりであるが、アプリでは計算上分けている。箱宇宙を移動させる際に、自分自身が止まり続けようとする慣性を無視すると、結果がずれる。つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」「箱宇宙だけが移動回転しても、引きずられる。これは、太陽系に対する、銀河の引きずりが対応している。移動する引きずりは、引きずられる対象の慣性系を座標の基準にすると見えなくなるが、軸引きずりは背景軸引きずりとして見える」 — gist: moving or rotating the whole universe is the same as moving or rotating the viewpoint on the app screen; moving or rotating only the box universe drags its contents — light in an empty box moves and rotates with it, but matter has its own mass, so the drag is not complete and not a full coordinate transformation; the axial part shows as background axial drag. The two dated statements are placed side by side, leaning to neither. Expansion/contraction is detectable and stretches light wavelengths (redshift). A point-mass ring wall carries only about half of a first-order deformation inward (gain g(r), 1/2 at the center — a property of the point-mass wall). 🌀 rotates only the box: light in the empty box rotates with it, and a particle with mass lags by its own weight (lag 1−χ, χ = W_box/(W_self+W_box)). Background axial drag is not yet in the equations",
 },
 };
 function lawText(key){ return (LANG==="en" && LAWS.en[key]) || LAWS.ja[key]; }
@@ -30059,6 +30060,9 @@ function validatePreset(obj, opts){
       if(!numBad) p.universeBox=o;
     }
   }
+  // 箱の運び(carry:"self")の本が描画の光線(rays)を宣言した組は、受けるが警告する: 光子の歩み(photonStep)は空の箱で光の向きを箱と回すが、
+  //   描画の光線(traceRay)は場の核だけを共有し、向きの回しを持たない(絵と計算が食い違う事を黙って残さない)。rays が 0 本なら警告しない
+  if(p.universeBox && p.universeBox.carry===UB_CARRY_SELF && p.rays && p.rays.n>0) warnings.push(reasonText("validatePreset/universeBox.carry#3"));
   // 第33便(台帳4-63): photonEmit — 光子の放出スケジュール。光の状態は「放出波長 λ と
   // 放出時尺度 a_emit」の2値で保持する(観測波長 λ_obs=λ·a_obs/a_emit)。
   // body/aim は構築後の粒子インデックスで、ここでは粒子数と照合できないため範囲検査は
