@@ -234,7 +234,7 @@
 > **測った値の転記であって判定ではない**(第282便・原仮定者の指示 2026-09-26)。時間は html の生成領域に入れない(時間で html を変えない)。数は `tests/lib-w281a-regentable.mjs`(段の実測秒)・`tests/out/calaudit-w249.json`(各本の壁時計)・`tests/out/qa-results-full-beta.json`(試験ごとの所要 ms)の転記で、走行のたびに変わる。
 
 - **較正走行(calaudit)**: 較正母集団の各本を calaudit が走らせた壁時計(段 dt / dt/2 / dt/4 の和・`presets[].run.timeBudget[].wallSec`。第283便c: dt/8 は常時の鎖から外した —— 旧形式の記録だけ dt/8 を 1 回数える・転記した段〔再利用〕は和に入れず「元 N s」を添える)。母集団の外の本は「—」。
-- **再利用 h2/h4 の内訳**(第284便c): 転記した段は **h2**(dt/2 の同一便の再走の転記 —— h の生の走行がビット一致・`skippedBy:"reuse-dt2"`)3 段(元の走行 32.2 s)・**h4**(同一契約の dt/4 の転記 —— `skippedBy:"reuse"`)3 段(元の走行 69.8 s)。第284便c から dt/4 は常時の鎖では例外の登録簿の本だけ(登録の外の本は dt/4 の段が無い)。**転記は収束の証明ではない**。
+- **再利用 h2/h4 の内訳**(第284便c): 転記した段は **h2**(dt/2 の同一便の再走の転記 —— h の生の走行がビット一致・`skippedBy:"reuse-dt2"`)3 段(元の走行 29.8 s)・**h4**(同一契約の dt/4 の転記 —— `skippedBy:"reuse"`)0 段(元の走行 0.00 s)。第284便c から dt/4 は常時の鎖では例外の登録簿の本だけ(登録の外の本は dt/4 の段が無い)。**転記は収束の証明ではない**。
 - **再生成の段**: 下の「再生成の段の表」に段ごとの実測秒と対象の本を置いた(第318便 —— 本の表の段の列は外した)。段の所要は対象の本で共有する(本ごとに足し上げない)。
 - **宣言の無い段**(どの本に関与するかを宣言していない 186 段・実測 10058 s —— うち **html を読まない段** 178 段・実測 9850 s〔対象が lib・CSV・正本 —— html の変更では作り直さない〕・**物理の部分(htmlPhys)の段** 7 段・実測 208 s〔第325便a —— 段が読むと宣言した html の部分だけで比べる。版名・説明だけの差では作り直さない〕・**html の全文を文字列で読むと宣言した段** 1 段・実測 0.00 s〔第327便c —— 物理は読まず全文の語を数える(理由を宣言)〕・**対象 html の全体に縛られる段** 0 段・実測 0.00 s)と**常時群**(14 段・実測 1035 s・毎回走る)は下の「再生成の段の表」で区分「html を読まない」「物理の部分(htmlPhys)」「html の全文(宣言)」「宣言なし(html 全体)」「常時群」として載せる。現行の段 407 段の実測秒の和 86363 s(23.99 h・逐次の上限。履歴の段は除く)。
 - **保存 QA の来歴**(第320便d): 保存物は版名 `v1.50-b371`・commit 55fa4c8・2026-12-21T04:25:59.535Z・対象 html の sha 772e3ef5383e —— 今の html(版名 `v1.50-b372`)に対して **前の便のゲートの保存物**(1 便遅れる —— 鎖の常時群の段 samplestatus はゲートの QA の前に走る)。
@@ -323,13 +323,13 @@
 | 📀 `shapeToyDiskCore` | — | — | 0.30・1 | `preset.shapeToyDiskCore` 0.30 |
 | 🧹 `shapeToyArmCore` | — | — | 0.13・1 | `preset.shapeToyArmCore` 0.13 |
 | 🎢 `shapeToySpiralCore` | — | — | 3.66・4 | `behavior.spiralGeometry` 2.99・`preset.shapeToySpiral` 0.60・`preset.shapeToySpiral` 0.06 |
-| 🌙 `earthMoonReal` | 89.2 | dt 28.0・dt/2 61.2 | 0.01・1 | `preset.earthMoonReal` 0.01 |
-| 🔆 `emAuditSolar` | 2.52 | dt 0.91・dt/2 1.61 | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
+| 🌙 `earthMoonReal` | 79.3 | dt 26.5・dt/2 52.8 | 0.01・1 | `preset.earthMoonReal` 0.01 |
+| 🔆 `emAuditSolar` | 2.44 | dt 0.83・dt/2 1.60 | 0.01・2 | `preset.emAuditSolar` 0.01・`behavior.emAudit` 0.00 |
 | 🌦️ `earthMoonSunInertial3d` | — | — | 25.2・10 | `behavior.gLocNull307` 19.1・`behavior.wbgDirect302` 1.40・`behavior.shell304` 1.22 |
 | 🌔 `earthMoonOnly3d` | — | — | 1.82・3 | `behavior.wbgEstimate302` 1.11・`preset.earthReorg300` 0.66・`behavior.dragNorm301` 0.04 |
 | 📶 `qLockRadialAudit` | — | — | 1.10・2 | `behavior.qlockRadial` 1.08・`preset.qLockRadialAudit` 0.02 |
 | 📐 `qLockRadialAuditQ3` | — | — | 1.10・2 | `behavior.qlockRadial` 1.08・`preset.qLockRadialAuditQ3` 0.02 |
-| ☄️ `mercuryReal` | 6.12 | dt 1.90・dt/2 4.21 | 0.01・1 | `preset.mercuryReal` 0.01 |
+| ☄️ `mercuryReal` | 5.31 | dt 1.77・dt/2 3.54 | 0.01・1 | `preset.mercuryReal` 0.01 |
 | 🟫 `mercurySunInertialFit` | — | — | 75.3・8 | `ui.liveMeasure297` 68.6・`behavior.gLoc302` 4.07・`ui.wbgSlider302` 1.23 |
 | 🌡️ `mercurySunInertial3d` | — | — | 9.74・11 | `behavior.gLoc302` 4.07・`behavior.shell304` 1.22・`behavior.wbgEstimate302` 1.11 |
 | 🌋 `venusSunInertial3d` | — | — | 0.04・1 | `preset.planets306` 0.04 |
@@ -341,30 +341,30 @@
 | 💙 `neptuneSunInertial3d` | — | — | 0.04・1 | `preset.planets306` 0.04 |
 | 🗺️ `solarSystem16Inertial3d` | — | — | 4.95・3 | `behavior.solar16Builtin318c` 3.42・`preset.solarSystem16Inertial3d` 1.50・`docs.solar16Builtin318c` 0.04 |
 | 📒 `internalHeatBudget3d` | — | — | 0.17・2 | `behavior.heatBudget368b` 0.15・`docs.heatBudget368b` 0.02 |
-| 🟠 `jupiterGalilean` | 30.2 | dt 9.90・dt/2 20.3 | 0.68・2 | `behavior.jupiter` 0.67・`preset.jupiterGalilean` 0.01 |
-| 🌇 `venusReal` | 17.4 | dt 6.28・dt/2 11.1 | 7.94・2 | `behavior.venusReal` 7.93・`preset.venusReal` 0.01 |
-| 🥔 `marsMoonsReal` | 14.1 | dt 5.03・dt/2 9.06 | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
-| 🥶 `plutoCharonDiagInput` | 160 | dt 53.6・dt/2 106 | 0.01・1 | `preset.plutoCharonDiagInput` 0.01 |
+| 🟠 `jupiterGalilean` | 31.9 | dt 10.8・dt/2 21.1 | 0.68・2 | `behavior.jupiter` 0.67・`preset.jupiterGalilean` 0.01 |
+| 🌇 `venusReal` | 15.0 | dt 5.05・dt/2 9.96 | 7.94・2 | `behavior.venusReal` 7.93・`preset.venusReal` 0.01 |
+| 🥔 `marsMoonsReal` | 11.0 | dt 3.80・dt/2 7.18 | 0.01・2 | `preset.marsMoonsReal` 0.01・`behavior.marsMoonsReal` 0.00 |
+| 🥶 `plutoCharonDiagInput` | 142 | dt 46.7・dt/2 95.7 | 0.01・1 | `preset.plutoCharonDiagInput` 0.01 |
 | 🟪 `plutoCharonInertialFit` | — | — | 5.39・8 | `behavior.wbgDirect302` 1.40・`behavior.shell304` 1.22・`behavior.wbgEstimate302` 1.11 |
-| 💠 `uranusReal` | 38.5 | dt 38.5 | 0.09・2 | `preset.uranusReal` 0.09・`behavior.uranusReal` 0.00 |
-| 🌊 `neptuneReal` | 3.94 | dt 1.38・dt/2 2.57 | 0.01・2 | `preset.neptuneReal` 0.01・`behavior.neptuneReal` 0.00 |
-| ✨ `alphaCenAB` | 8.07 | dt 8.07・dt/2 再利用〔h2〕(元 14.8)・dt/4 再利用〔h4〕(元 31.8) | 4.52・2 | `behavior.alphaCenAB` 4.50・`preset.alphaCenAB` 0.02 |
-| 🌟 `siriusAB` | 6.18 | dt 6.18・dt/2 再利用〔h2〕(元 8.69)・dt/4 再利用〔h4〕(元 17.4) | 3.76・2 | `behavior.siriusAB` 3.75・`preset.siriusAB` 0.01 |
+| 💠 `uranusReal` | 45.6 | dt 45.6 | 0.09・2 | `preset.uranusReal` 0.09・`behavior.uranusReal` 0.00 |
+| 🌊 `neptuneReal` | 3.83 | dt 1.29・dt/2 2.54 | 0.01・2 | `preset.neptuneReal` 0.01・`behavior.neptuneReal` 0.00 |
+| ✨ `alphaCenAB` | 37.9 | dt 7.11・dt/2 再利用〔h2〕(元 13.6)・dt/4 30.8 | 4.52・2 | `behavior.alphaCenAB` 4.50・`preset.alphaCenAB` 0.02 |
+| 🌟 `siriusAB` | 23.1 | dt 4.61・dt/2 再利用〔h2〕(元 8.07)・dt/4 18.5 | 3.76・2 | `behavior.siriusAB` 3.75・`preset.siriusAB` 0.01 |
 | 🌠 `siriusABInertial3d` | — | — | 0.20・2 | `behavior.binBooks322b` 0.17・`docs.binBooks322b` 0.03 |
 | 🔶 `alphaCenABInertial3d` | — | — | 0.20・2 | `behavior.binBooks322b` 0.17・`docs.binBooks322b` 0.03 |
 | 🔸 `alphaCenABInertial3dJ` | — | — | 0.47・2 | `behavior.obsSpin324b` 0.43・`docs.obsSpin324b` 0.04 |
 | 📟 `psrDoubleABInertial3d` | — | — | 0.47・2 | `behavior.obsSpin324b` 0.43・`docs.obsSpin324b` 0.04 |
-| 📻 `psrDoubleAB` | 7.75 | dt 2.56・dt/2 5.19 | 0.01・2 | `preset.psrDoubleAB` 0.01・`behavior.psrDoubleAB` 0.00 |
-| 🧮 `psrJ1757DFM` | 6.68 | dt 1.81・dt/2 4.87 | 0.02・1 | `preset.psrJ1757DFM` 0.02 |
-| 🩺 `psrJ1946DFM` | 2.63 | dt 0.98・dt/2 1.65 | 0.03・1 | `preset.psrJ1946DFM` 0.03 |
-| 📿 `psrB1534` | 37.3 | dt 13.1・dt/2 24.2 | 0.01・1 | `preset.psrB1534` 0.01 |
-| 🎐 `gw150914` | 1.25 | dt 0.43・dt/2 0.82 | 6.42・2 | `behavior.gw150914` 6.41・`preset.gw150914` 0.02 |
-| ⏰ `gw150914Merge4s` | 0.19 | dt 0.12・dt/2 0.07 | 0.01・1 | `preset.gw150914Merge4s` 0.01 |
+| 📻 `psrDoubleAB` | 7.34 | dt 2.51・dt/2 4.83 | 0.01・2 | `preset.psrDoubleAB` 0.01・`behavior.psrDoubleAB` 0.00 |
+| 🧮 `psrJ1757DFM` | 4.70 | dt 1.61・dt/2 3.09 | 0.02・1 | `preset.psrJ1757DFM` 0.02 |
+| 🩺 `psrJ1946DFM` | 2.14 | dt 0.72・dt/2 1.42 | 0.03・1 | `preset.psrJ1946DFM` 0.03 |
+| 📿 `psrB1534` | 32.4 | dt 10.9・dt/2 21.4 | 0.01・1 | `preset.psrB1534` 0.01 |
+| 🎐 `gw150914` | 1.22 | dt 0.40・dt/2 0.81 | 6.42・2 | `behavior.gw150914` 6.41・`preset.gw150914` 0.02 |
+| ⏰ `gw150914Merge4s` | 0.17 | dt 0.10・dt/2 0.07 | 0.01・1 | `preset.gw150914Merge4s` 0.01 |
 | ⚛️ `gw150914SpinDipole` | — | — | 0.01・1 | `preset.gw150914SpinDipole` 0.01 |
-| 📡 `saturnZonalD68` | 4.81 | dt 4.81・dt/2 再利用〔h2〕(元 8.63)・dt/4 再利用〔h4〕(元 20.6) | 11.9・4 | `zonal.d68-realunit` 11.8・`preset.saturnZonalD68` 0.03・`zonal.analytic-d68` 0.02 |
+| 📡 `saturnZonalD68` | 20.0 | dt 4.36・dt/2 再利用〔h2〕(元 8.16)・dt/4 15.7 | 11.9・4 | `zonal.d68-realunit` 11.8・`preset.saturnZonalD68` 0.03・`zonal.analytic-d68` 0.02 |
 | 🧷 `saturnD68Consistent` | — | — | 0.01・1 | `preset.saturnD68Consistent` 0.01 |
 | 📎 `saturnD68ObsOrbit` | — | — | 0.01・1 | `preset.saturnD68ObsOrbit` 0.01 |
-| 💍 `saturnRingReal` | 95.5 | dt 95.5 | 0.14・2 | `preset.saturnRingReal` 0.12・`wave121.ui` 0.02 |
+| 💍 `saturnRingReal` | 85.1 | dt 85.1 | 0.14・2 | `preset.saturnRingReal` 0.12・`wave121.ui` 0.02 |
 | 🍇 `tuc47` | — | — | 0.76・2 | `preset.tuc47` 0.76・`behavior.tuc47` 0.00 |
 | 🌃 `ngc3198` | — | — | 1.28・2 | `preset.ngc3198` 1.28・`behavior.ngc3198` 0.00 |
 | 🥀 `supernovaProg` | — | — | 0.01・1 | `preset.supernovaProg` 0.01 |

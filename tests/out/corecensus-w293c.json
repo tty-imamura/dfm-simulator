@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第293便c",
   "target": "beta/index.html",
-  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-  "generatedAt": "2026-12-20T23:54:20.459Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T23:16:07.671Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831291,
-    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-    "mtime": "2026-12-20T23:40:19.820Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -18,37 +18,37 @@
     "file": "tests/exp-w293c-corecensus.mjs",
     "bytes": 15417,
     "sha256": "08bbebbd92baec3d4e0d8ef032833af98a796a88394311624e84ed2e7c8649be",
-    "mtime": "2026-12-20T05:12:54.531Z"
+    "mtime": "2026-12-21T14:19:39.779Z"
    },
    {
     "file": "tests/lib-w293c-corecensus.mjs",
     "bytes": 15598,
     "sha256": "dbe1e7d4013919926a574a3b46105cb6bade14042d8311805b3b432e7957afdf",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "4c8bc1830498c30c4b49184a425426dc2a12c60e9d7175076d5f7b55c61ebfb2",
@@ -85,11 +85,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1340,
-   "segments": 1171,
-   "closureShare": 0.2818
+   "names": 1343,
+   "segments": 1174,
+   "closureShare": 0.2811
   },
-  "scopeSha256": "5744a703a234b4e7c533f0aaac07a298d4cb49a09df4c1d445188f1ea64921f3",
+  "scopeSha256": "2ff2dede6c8feb27244281c1963d065b36fb09ac0b1c955760fdf6d047213331",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -145,7 +145,7 @@
   "notSame": "「変換可能」(coreV2MigrateReport)・「置換可」(coreV2ReplaceReport の 6 項)・「同等性確認済み」は別の判定。本器のコアなし対照は 2000 步の短期一致であって、光線・描画・帳簿・長期イベントまで不変とは判定しない"
  },
  "census": {
-  "nPresets": 191,
+  "nPresets": 192,
   "nRetired": 65,
   "rows": [
    {
@@ -586,7 +586,7 @@
     "retired": false,
     "group": "箱宇宙の実験",
     "sampleClass": "principle",
-    "nBodies": 6,
+    "nBodies": 10,
     "v2": {
      "n": 0,
      "convertible": 0,
@@ -9534,6 +9534,54 @@
     "textHits": 0
    },
    {
+    "id": "ringFogToy",
+    "emoji": "➿",
+    "retired": false,
+    "group": "光の伝播",
+    "sampleClass": "principle",
+    "nBodies": 9,
+    "v2": {
+     "n": 0,
+     "convertible": 0,
+     "naked": 0,
+     "cavity": 0,
+     "needsResolve": 0,
+     "rejected": 0,
+     "canReplace": 0,
+     "cannot": 0
+    },
+    "coreModes": [],
+    "coreActive": [],
+    "layers": {
+     "n": 0,
+     "nLayers": 0,
+     "axisDecl": 0
+    },
+    "dragCore": 0,
+    "coreField": false,
+    "relDragLaw": null,
+    "spinAxis": 0,
+    "spinAxisKind": {
+     "display2d": 0,
+     "enable3d": 0,
+     "precess3d": 0
+    },
+    "coreAxis": {
+     "tilt": 0,
+     "axisMode": 0,
+     "azimuthDeg": 0,
+     "precessionRate": 0,
+     "Kalign": 0
+    },
+    "tide": {
+     "book": false,
+     "bodies": 0
+    },
+    "coupleSinkCore": false,
+    "strayCore": [],
+    "textHits": 0
+   },
+   {
     "id": "starSeed",
     "emoji": "🌱",
     "retired": true,
@@ -9819,7 +9867,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.10999999999999999,
+    "wallSec": 0.086,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -9889,7 +9937,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.049,
+    "wallSec": 0.04,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -9959,7 +10007,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.628,
+    "wallSec": 0.516,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -10031,7 +10079,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.062,
+    "wallSec": 0.051000000000000004,
     "cls": "C",
     "why": "差 0・軸の鍵(tilt)",
     "removable": false,
@@ -10105,7 +10153,7 @@
      "desc": 90,
      "physics": []
     },
-    "wallSec": 1.066,
+    "wallSec": 0.776,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10177,7 +10225,7 @@
      "desc": 80,
      "physics": []
     },
-    "wallSec": 0.091,
+    "wallSec": 0.13,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10251,7 +10299,7 @@
      "desc": 89,
      "physics": []
     },
-    "wallSec": 0.094,
+    "wallSec": 0.10300000000000001,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10323,7 +10371,7 @@
      "desc": 38,
      "physics": []
     },
-    "wallSec": 0.068,
+    "wallSec": 0.07100000000000001,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10397,7 +10445,7 @@
      "desc": 29,
      "physics": []
     },
-    "wallSec": 0.489,
+    "wallSec": 0.58,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数・8 量が動いた",
     "removable": false,
@@ -10463,7 +10511,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.07100000000000001
+    "wallSec": 0.083
    }
   ]
  },
@@ -10504,7 +10552,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.088
+    "wallSec": 0.092
    },
    {
     "id": "earthMoonOnly3d",
@@ -10541,7 +10589,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.04
+    "wallSec": 0.053
    },
    {
     "id": "plutoCharonInertialFit",
@@ -10578,7 +10626,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.093
+    "wallSec": 0.098
    }
   ]
  },
@@ -10710,5 +10758,5 @@
   "rule": "A ∧ 在位 ∧ 較正の在位でない ∧ 主張・説明・本の宣言がコアを読まない ∧ 観測層(T_obs・Q・lSw)の差 0(QA・samplestatus の参照は器の外で文書に書く)"
  },
  "ok": true,
- "elapsedS": 3.473
+ "elapsedS": 3.179
 }
