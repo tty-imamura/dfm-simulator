@@ -13,14 +13,14 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "9477ac8871d11abd72b7d0132b6230b5f6a34f9fdd4f68d26fcfd0604c120cab",
-  "generatedAt": "2026-12-21T18:41:51.095Z",
+  "targetSha256": "a0a2e48f5c07075854e16862eebe4c87bfb617525afc3ff7f4fd36613c0b6e40",
+  "generatedAt": "2026-12-21T19:19:04.539Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
-    "bytes": 132705,
-    "sha256": "5193cff9f279a71370b67fa5f16dfbc53c38db2e722f33d957095fd57e6b4974",
-    "mtime": "2026-12-21T18:41:47.185Z"
+    "bytes": 132717,
+    "sha256": "8de562271070e772cfe4dece6f0641921aed19ef99a5fcb0a3012f24c713ec08",
+    "mtime": "2026-12-21T19:19:02.717Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
@@ -36,9 +36,9 @@
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 125852,
-    "sha256": "c91ac36dbc12be854af591627e9ad29bf9c7d7cc00eb02036abc6e930bcb1d0a",
-    "mtime": "2026-12-21T18:41:51.072Z"
+    "bytes": 125856,
+    "sha256": "2eb0212825d4c2b51cc0fc6aed0ebaa95cd459a955624ec04115dbfba866c298",
+    "mtime": "2026-12-21T19:19:04.516Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -71344,7 +71344,7 @@
    "status": {
     "purpose": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
     "objective": "met",
-    "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・2026-12-11 の定義の文と並べる",
+    "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -71353,12 +71353,12 @@
     ],
     "en": {
      "purpose": "Count two horizontal arms' phase as field distance ÷ c/f₁",
-     "state": "with the field: difference 0; against the field: 16 vs 13.856406; beside the 2026-12-11 definition",
+     "state": "with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula",
      "mismatch": null,
      "outlook": null,
-     "brief": "Count two horizontal arms' phase as field distance ÷ c/f₁. Met: with the field: difference 0; against the field: 16 vs 13.856406; beside the 2026-12-11 definition. Out of calibration scope."
+     "brief": "Count two horizontal arms' phase as field distance ÷ c/f₁. Met: with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula. Out of calibration scope."
     },
-    "brief": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。達・場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・2026-12-11 の定義の文と並べる。較正対象外。"
+    "brief": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。達・場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {

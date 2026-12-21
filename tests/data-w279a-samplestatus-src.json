@@ -1179,13 +1179,13 @@
   "mmPhaseToy": {
    "purpose": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
    "objective": "met",
-   "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・2026-12-11 の定義の文と並べる",
+   "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり",
    "evidence": [
     "tests/out/mmphasedef-w369m.json"
    ],
    "en": {
     "purpose": "Count two horizontal arms' phase as field distance ÷ c/f₁",
-    "state": "with the field: difference 0; against the field: 16 vs 13.856406; beside the 2026-12-11 definition"
+    "state": "with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula"
    }
   },
   "ringFogToy": {
