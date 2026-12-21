@@ -13,14 +13,14 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "a0a2e48f5c07075854e16862eebe4c87bfb617525afc3ff7f4fd36613c0b6e40",
-  "generatedAt": "2026-12-21T19:19:04.539Z",
+  "targetSha256": "30691687c35f97575386784b0941e1c5642978a94ac829cd857801e3047ab572",
+  "generatedAt": "2026-12-21T19:47:32.288Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
-    "bytes": 132717,
-    "sha256": "8de562271070e772cfe4dece6f0641921aed19ef99a5fcb0a3012f24c713ec08",
-    "mtime": "2026-12-21T19:19:02.717Z"
+    "bytes": 132731,
+    "sha256": "54cf6f69e2ad9fb483be86b16eb53fa24bb0c2fba4a4e3aa0bc82acf6b872857",
+    "mtime": "2026-12-21T19:47:30.884Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
@@ -36,9 +36,9 @@
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 125856,
-    "sha256": "2eb0212825d4c2b51cc0fc6aed0ebaa95cd459a955624ec04115dbfba866c298",
-    "mtime": "2026-12-21T19:19:04.516Z"
+    "bytes": 125871,
+    "sha256": "845ceb3fec98dcfebb3f82a47b83daa612e959a9af17f307ae48357e79b2b90b",
+    "mtime": "2026-12-21T19:47:32.272Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -119,8 +119,8 @@
  },
  "tally": {
   "objective": {
-   "met": 89,
-   "partial": 36,
+   "met": 88,
+   "partial": 37,
    "unmet": 2,
    "n/a": 0
   },
@@ -216,8 +216,8 @@
   "builtin": {
    "n": 192,
    "objective": {
-    "met": 123,
-    "partial": 61,
+    "met": 122,
+    "partial": 62,
     "unmet": 8,
     "n/a": 0
    },
@@ -71676,8 +71676,8 @@
    "sampleClass": "principle",
    "status": {
     "purpose": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
-    "objective": "met",
-    "state": "静止 0・円周を台に対して回すと差 25.386607(単位 1 の例)・台に固定は 0・コリオリの項は開いている問い",
+    "objective": "partial",
+    "state": "台に固定した円周が台の回転 0.1 で差 25.386607(単位 1 の例)・静止と移動 0・比べる列(場も回る)0・観測とは未照合",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -71686,12 +71686,12 @@
     ],
     "en": {
      "purpose": "Count phase both ways round a ring as field distance ÷ c/f₁",
-     "state": "rest 0; ring turned on its platform 25.386607 (unit example); fixed to the platform 0; Coriolis term open",
+     "state": "fixed to a platform turning at 0.1: 25.386607 (unit example); rest, translation 0; no observation check",
      "mismatch": null,
      "outlook": null,
-     "brief": "Count phase both ways round a ring as field distance ÷ c/f₁. Met: rest 0; ring turned on its platform 25.386607 (unit example); fixed to the platform 0; Coriolis term open. Out of calibration scope."
+     "brief": "Count phase both ways round a ring as field distance ÷ c/f₁. Partial: fixed to a platform turning at 0.1: 25.386607 (unit example); rest, translation 0; no observation check. Out of calibration scope."
     },
-    "brief": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。達・静止 0・円周を台に対して回すと差 25.386607(単位 1 の例)・台に固定は 0・コリオリの項は開いている問い。較正対象外。"
+    "brief": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。部分・台に固定した円周が台の回転 0.1 で差 25.386607(単位 1 の例)・静止と移動 0・比べる列(場も回る)0・観測とは未照合。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {

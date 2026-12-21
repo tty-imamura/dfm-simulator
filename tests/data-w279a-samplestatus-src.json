@@ -1190,14 +1190,14 @@
   },
   "ringFogToy": {
    "purpose": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
-   "objective": "met",
-   "state": "静止 0・円周を台に対して回すと差 25.386607(単位 1 の例)・台に固定は 0・コリオリの項は開いている問い",
+   "objective": "partial",
+   "state": "台に固定した円周が台の回転 0.1 で差 25.386607(単位 1 の例)・静止と移動 0・比べる列(場も回る)0・観測とは未照合",
    "evidence": [
     "tests/out/ring-w372b.json"
    ],
    "en": {
     "purpose": "Count phase both ways round a ring as field distance ÷ c/f₁",
-    "state": "rest 0; ring turned on its platform 25.386607 (unit example); fixed to the platform 0; Coriolis term open"
+    "state": "fixed to a platform turning at 0.1: 25.386607 (unit example); rest, translation 0; no observation check"
    }
   },
   "gas": {
