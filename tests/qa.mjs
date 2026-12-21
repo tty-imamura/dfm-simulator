@@ -144085,6 +144085,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     正本の列とビットで同じ(同じ字の式 —— 器は html を読まない)③ 零試験(場が同じ・止まる / 同じ速度)で比が 1(丁度)④ 拒否(ベクトル・横切る成分の名・配列・
 // ----     局所光速以上の速さ・有限でない入力)の文 ⑤ 計算の物理に繋がない(関数の本文に sim・step・photon の字が無い・2 回呼んで同じ)
 // ----     ⑥ 器の版 -2・門 gates1219 の 3 つが真・記録の動く例と式の差は門にしない(正本の記録 record.d1219 の札)
+// ----   第372便e(R588 —— 版上げ。原仮定者の文(2026-12-21)「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」):
+// ----     読み口を 2026-12-14 の並びの式と 2026-12-16 の手順(f₁ → λ₀ → f₂)へ戻した。① 注の原文の字を 2026-12-21・2026-12-14・2026-12-16 へ(2026-12-19 の字は〈取り下げた定義〉の注)
+// ----     ② 比べる相手を器の正本の 2026-12-14 の列・2026-12-16 の手順の列へ(ビットで同じ)・読み口は取り下げた因子と f₀ を返さない ③ c₀ を介した鎖の零試験を λ₀ で
+// ----     ⑥ 器の版 -3 以上・門 gates1214 の 4 つと、取り下げた定義の門 gates1219 の 3 つが真(合わせた判定 ok に入れ続ける)・記録 record.d1219 の札〈取り下げた定義〉
 {
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
@@ -144108,31 +144112,34 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         // ① 読み口と原文の字
         const i0 = htmlTx371e.indexOf('\nfunction dfmDoppler1d('), i1 = htmlTx371e.indexOf('\n}\n', i0), body = htmlTx371e.slice(i0, i1 + 2);
         const head = htmlTx371e.slice(Math.max(0, i0 - 4000), i0);
-        const WANT = ['f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)',
-          'f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)', 'f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))',
-          '「λ_0 = c_0 / f_0」', '原仮定者の文(2026-12-19 —— 原文のまま)', '視線に沿った 1 次元', '開いている問い'];
+        //   第372便e: 注の原文の字は 2026-12-21 の文・2026-12-14 の並びの式・2026-12-16 の手順(2026-12-19 の移動速度による変換は〈取り下げた定義(2026-12-21)〉の注)
+        const WANT = ['原仮定者の文(2026-12-21 —— 原文のまま)', '「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」', '「移動速度は、光が進む方向の成分」',
+          '「f_2 = f_1 * ((c_2-v_2)/c_2)/((c_1-v_1)/c_1) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」', '「DFMでは、f_1から、λ_0を介して、f_2を求める計算手順を推奨する」',
+          '「c_0 / λ_0 = f_1 * 1/((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2)」', '「λ_0 = (c_0 / f_1) * ((c_1-v_1)/c_1)) / ((1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2))」',
+          '「f_2 = ((c_0/λ_0) * ((c_2-v_2)/c_2)) / ((1-(v_2/c_2)^2)^(1/2) * (c_2 / c_0)^(1/2))」', '取り下げた定義(2026-12-21)', '視線に沿った 1 次元'];
         const miss = WANT.filter((w) => head.indexOf(w) < 0);
         if (typeof D !== 'function') bad.push('① HP.dfmDoppler1d が無い');
         if (miss.length) bad.push('① 読み口の注に原文の字が無い: ' + miss.join(' / '));
         cases.push(`① 読み口 HP.dfmDoppler1d・注に原文の字 ${WANT.length - miss.length}/${WANT.length}`);
         // ② 器の正本の 6 例とビットで同じ
-        const KEYS = [['motion', 'd1219Motion'], ['lorentz', 'd1219Lorentz'], ['gravity', 'd1219Gravity'], ['ratio', 'd1219'], ['f0', 'd1219F0'], ['lambda0', 'd1219Lambda0'], ['f2FromF0', 'd1219F2FromF0']];
+        //   第372便e: 比べる相手は 2026-12-14 の並びの式の列と 2026-12-16 の手順の列(返す鍵 lambda0 は同じ名で中身が 2026-12-16 の λ₀)
+        const KEYS = [['motion', 'd1214Motion'], ['lorentz', 'd1214Lorentz'], ['gravity', 'd1214Gravity'], ['ratio', 'd1214'], ['c0OverLambda0', 'd1216C0OverLambda0'], ['lambda0', 'd1216Lambda0'], ['f2FromLambda0', 'd1216F2']];
         let nSame = 0;
         for (const n of Object.keys(X.DECL.carryRef)) {
           const C = J.cases[n], I = C && C.in1219;
           if (!I) { bad.push('② 正本の例 ' + n + ' に入力 in1219 が無い'); continue; }
           const r = D({ c1: I.c1, v1: I.v1, c2: I.c2, v2: I.v2, c0: I.c0 });
-          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a) : ['ok'];
+          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a).concat(['f0', 'f2FromF0'].filter((k) => k in r)).concat(r.definition === '2026-12-14' && r.procedure === '2026-12-16' && r.version === 2 ? [] : ['definition/procedure/version']) : ['ok'];
           if (off.length) bad.push('② 例 ' + n + ' で読み口と正本の列が違う: ' + off.join(','));
           else nSame++;
         }
-        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 因子・合わせた比・f₀・λ₀・f₀ からの f₂ が正本の列とビットで同じ`);
+        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 つの要素・並びの比・c₀/λ₀・λ₀・λ₀ からの f₂ が正本の 2026-12-14・2026-12-16 の列とビットで同じ(取り下げた因子と f₀ は返さない・札 2026-12-14/2026-12-16・版 2)`);
         // ③ 零試験
         const z1 = D({ c1: 0.8, v1: 0, c2: 0.8, v2: 0 }), z2 = D({ c1: 1, v1: 0.3, c2: 1, v2: 0.3 }), z3 = D({ c1: 1, v1: 0, c2: 1, v2: 0, c0: 1, f1: 7 });
         if (!(z1.ok && z1.motion === 1 && z1.lorentz === 1 && z1.gravity === 1 && z1.ratio === 1)) bad.push('③ 場が同じ・止まる で比が 1 でない');
         if (!(z2.ok && z2.ratio === 1)) bad.push('③ 場が同じ・同じ速度 で比が 1 でない');
-        if (!(z3.ok && z3.f0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromF0 === 7 && z3.f2 === 7)) bad.push('③ c₀ を介した鎖(止まる・c₁ = c₂ = c₀)で f₀ = f₂ = f₁ でない');
-        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・c₀ を介した鎖で f₀ = f₂ = f₁(丁度)');
+        if (!(z3.ok && z3.c0OverLambda0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromLambda0 === 7 && z3.f2 === 7)) bad.push('③ λ₀ を介した手順(止まる・c₁ = c₂ = c₀)で c₀/λ₀ = f₂ = f₁ でない');
+        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・λ₀ を介した手順で c₀/λ₀ = f₂ = f₁(丁度)');
         // ④ 拒否
         const rj = [[D({ c1: 1, v1: [0.5, 0.1], c2: 1, v2: 0 }), 'vector'], [D({ c1: 1, v1: { x: 0.5 }, c2: 1, v2: 0 }), 'vector'], [D([1, 0.5, 1, 0]), 'vector'],
           [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, vPerp: 0.1 }), 'key'], [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, n: [0, 1] }), 'key'],
@@ -144147,16 +144154,17 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (JSON.stringify(k1) !== JSON.stringify(k2)) bad.push('⑤ 2 回呼んで違う');
         cases.push('⑤ 関数の本文に sim・step・photon の字が無い・2 回呼んで同じ');
         // ⑥ 器の版・門
-        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 2)) bad.push('⑥ 器の版が -2 より前');
-        const G9 = X.gates1219Of(J);
-        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 門 gates1219 を正本の値で作り直して違うか、門が偽');
-        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札か、干渉計の段の数');
-        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1219.toPrecision(7) + ' 対 ' + J.cases[n].carried.toPrecision(7)).join('・');
-        cases.push(`⑥ 器 ${J.version}・門 gates1219 ${Object.values(G9).filter(Boolean).length}/3・記録(門ではない —— 2026-12-19 の式 対 運んだ比)${mv}`);
+        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 3)) bad.push('⑥ 器の版が -3 より前');
+        const G9 = X.gates1219Of(J), G4 = X.gates1214Of(J);
+        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 取り下げた定義の門 gates1219 を正本の値で作り直して違うか、門が偽');
+        if (!(JSON.stringify(G4) === JSON.stringify(J.gates1214) && Object.keys(G4).length === 4 && Object.values(G4).every((v) => v === true) && J.ok === true)) bad.push('⑥ 門 gates1214 を正本の値で作り直して違うか、門が偽か、ok が偽');
+        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && /取り下げた定義\(2026-12-21\)/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札〈取り下げた定義〉か、干渉計の段の数');
+        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1214.toPrecision(8) + ' 対 ' + J.cases[n].carried.toPrecision(8)).join('・');
+        cases.push(`⑥ 器 ${J.version}・門 gates1214 ${Object.values(G4).filter(Boolean).length}/4(2026-12-14 の式 対 運んだ比 ${mv})・取り下げた定義の門 gates1219 ${Object.values(G9).filter(Boolean).length}/3`);
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.doppler1d371e', bad.length === 0,
-      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-19 の列の照らし**(第371便e・R585 —— 入力は視線に沿った 1 次元だけ・**記録の動く例が式と合わない事は、門にしない**): ${cases.join(' / ')}`
+      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-14 の式・2026-12-16 の手順の列の照らし**(第371便e・R585/第372便e・R588 —— 入力は視線に沿った 1 次元だけ・2026-12-19 の式は取り下げた定義の記録): ${cases.join(' / ')}`
       + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
   }
   })();   // 第310便c(heap)
