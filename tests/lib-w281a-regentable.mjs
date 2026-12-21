@@ -3928,7 +3928,7 @@ export const REGEN_STEPS = [
     after: [],
     quickVerify: false, quickVerifyWhy: '本 1 本の 12 の方位と純関数の数を全部数えても 2 s の桁で、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
-    note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
+    note: '第369便m: 門 18(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
   // ==== 第372便b の塊(ここから)====
   // ---- 第372便b(統括の検証項目 R589): **光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy の器**(段 ring-372b —— 正本 tests/out/ring-w372b.json・

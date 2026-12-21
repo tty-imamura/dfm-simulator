@@ -42680,6 +42680,7 @@ await w5bRun('framePull', true); async function W5B_framePull(page, add, fpRun, 
       MIG.push('twoBodyOnly3d');   // 第357便e(R526): 👥 は ⚖️ の pull 世代の宣言の写し(引きずりの宣言が同じ JSON —— frameWeight "pull"・kFrame 0 で走行に効かない)
       MIG.push('twoBodyGyro3d');   // 第368便a(R566): 🔄 は 👥 の pull 世代の宣言の写し(frameWeight "pull"・kFrame 0 で走行に効かない —— 第357便e と同じ作法)
       if ((((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate') || (((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).carry === 'self')) MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示 —— 前の作りの頁(root)では、移行前の本として数える
+      MIG.push('ringFogToy');   // 第372便b(R589 —— 統合): ➿ は frameWeight "pull" を宣言する本(🪞 と同じ扱い)
       // ==== 第357便e の塊(ここまで)====
       const all = HP.allPresets(); let nShare = 0, nOther = 0; const wrong = [];
       for (const q of all) { const fw = q.physics && q.physics.frameWeight; if (MIG.indexOf(q.id) >= 0) { if (fw !== undefined && fw !== 'pull') wrong.push(q.id); } else if (fw === 'share') nShare++; else { nOther++; wrong.push(q.id); } }
@@ -89337,6 +89338,9 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ==== 第368便a の塊(ここから)====
       NEW322B.push('twoBodyGyro3d');   // 第368便a(R566): 後半(👥 の直前)に足した本 🔄 も並びの照合の外(表示の欄の検査は同じ規則で見る —— 第357便e と同じ作法)
       // ==== 第368便a の塊(ここまで)====
+      // ==== 第372便b の塊(ここから)====
+      NEW322B.push('ringFogToy');   // 第372便b(R589 —— 統合): 後半(🪞 の後)に足した本 ➿ も並びの照合の外(表示の欄の検査は同じ規則で見る —— 第368便a と同じ作法)
+      // ==== 第372便b の塊(ここまで)====
       const all = HP.allPresets(), ids = all.map((p) => p.id).filter((id) => !NEW322B.includes(id));
       const i0 = ids.indexOf('plutoCharonKF0Control');
       if (i0 < 0 || ids.slice(i0).join(',') !== C_IDS.join(',')) bad.push('後半の本の並びが固定の一覧と違う(' + (i0 < 0 ? '先頭が無い' : ids.length - i0 + ' 本') + ')');
