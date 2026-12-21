@@ -143924,6 +143924,45 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第370便d の塊(ここまで)====
+// ==== 第372便e の塊(ここから —— docs.doppler372e の 1 ブロック。root は SKIP)====
+// ---- 第372便e(原仮定者の文(2026-12-21)「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」・統括の検証項目 R588):
+// ----   **光のドップラー効果の読み口 HP.dfmDoppler1d と器 tests/exp-w370d-dopplershift.mjs を、2026-12-14 の並びの式と 2026-12-16 の手順へ戻した**(読み口と器の照らしは
+// ----   behavior.doppler1d371e〔版上げ〕・器の作り直しは behavior.dopplershift370d)。世代切替 = beta 対象 ∧ 対象の html の読み口の札が 2026-12-14 ∧ 器が在る。
+// ----   docs.doppler372e: ① PHYSICS〔第372便e〕(〔第371便 — 統括〕の後・§7 の前)の位置と必須の語(原仮定者の文 3 つ —— 2026-12-21・2026-12-14・2026-12-16 —— を字のまま・
+// ----     取り下げた定義の札・鍵の名・記録の例の数〈正本の字〉)② 来歴の番号の語なし・post-merge の塊
+{
+  const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
+  const htmlTx372e = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && htmlTx372e.indexOf('\nfunction dfmDoppler1d(') >= 0 && htmlTx372e.indexOf('definition:"2026-12-14"') >= 0)) {
+    console.log('SKIP docs.doppler372e(第372便e の光のドップラーの戻しの前の世代か beta 対象でない — ' + TARGET + ')');
+  } else {
+    const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+    const bad = [], cases = [];
+    try {
+      const J = JSON.parse(rd('tests/out/dopplershift-w370d.json') || 'null');
+      const ph = rd('docs/PHYSICS.md'), i0 = ph.indexOf('\n〔第372便e — '), iF = ph.indexOf('\n〔第371便 — 統括'), iN = ph.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表');
+      const sec = i0 >= 0 ? ph.slice(i0, Math.min(...[ph.indexOf('\n〔', i0 + 2), iN].filter((x) => x > i0))) : '';
+      if (!(i0 > iF && iF >= 0 && iN > i0)) bad.push('① PHYSICS〔第372便e〕の位置(〔第371便 — 統括〕の後・§7 の前)');
+      const need = ['〔第372便e — 光のドップラー効果を、通常の式に戻した',
+        '「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」(2026-12-21)', '「移動速度は、光が進む方向の成分」(2026-12-21)',
+        '「f_2 = f_1 * ((c_2-v_2)/c_2)/((c_1-v_1)/c_1) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」(2026-12-14)',
+        '「DFMでは、f_1から、λ_0を介して、f_2を求める計算手順を推奨する」', '取り下げた定義', '`HP.dfmDoppler1d`', '`lambda0`', '`gates1214`', '`behavior.doppler1d371e`', '`docs.doppler372e`', '統括の検証項目 R588']
+        .concat(J && J.cases && J.cases.e ? [String(J.cases.e.d1214)] : ['(正本が読めない)']);
+      const miss = need.filter((w) => sec.indexOf(w) < 0);
+      if (miss.length) bad.push('① PHYSICS〔第372便e〕の必須の語: ' + miss.join('・').slice(0, 200));
+      cases.push(`① PHYSICS〔第372便e〕(位置・必須の語 ${need.length - miss.length}/${need.length})`);
+      const priv = /第\d+報|AN\d{2,}|回答 \d+|BL-\d+|「1561: |「1560: /;
+      if (priv.test(sec)) bad.push('② 足した節に来歴の番号の語(原仮定者の文の頭の番号を含む)');
+      const pm = rd('tools/post-merge-qa.sh');
+      if (!(pm.indexOf('# ==== 第372便e の塊(ここから') >= 0 && pm.indexOf('docs.doppler372e') >= 0)) bad.push('② post-merge の塊');
+      cases.push('② 来歴の番号の語なし・post-merge の塊');
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.doppler372e', bad.length === 0,
+      `**光のドップラー効果を、通常の式に戻した文書**(第372便e・R588 —— PHYSICS〔第372便e〕・post-merge): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+}
+// ==== 第372便e の塊(ここまで)====
 // ==== 第370便f の塊(ここから —— behavior.keplerdesk370f・docs.keplerdesk370f の 2 ブロック。root は SKIP)====
 // ---- 第370便f(統括の検証項目 R580): **周期と長半径の関係の机の器**(tests と文書だけ —— アプリ・エンジン・内蔵の本・状態の札〈立っていない〉は変えない)
 // ----   (新設 —— 器 tests/exp-w370f-keplerdesk.mjs〔html を読まない・ファイルを読まない純関数〕・正本 tests/out/keplerdesk-w370f.json・段 keplerdesk-370f)。世代切替 = beta 対象 ∧ 器が在る。
