@@ -2279,6 +2279,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.keplerdesk370f docs.keplerdesk370f"
 #   (behavior.doppler1d371e —— 読み口 HP.dfmDoppler1d と器の正本の列がビットで同じ・零試験・拒否の文・計算の物理に繋がない / behavior.boxrotlong371e —— 記録の欄 long の形・門は今のまま)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.doppler1d371e behavior.boxrotlong371e"
 # ==== 第371便e の塊(ここまで)====
+# ==== 第372便c の塊(ここから)====
+# 第372便c(回る箱の本 🌀 の作り直し —— 箱の運び universeBox.carry:"self"): 枝 c の新設 3 本(behavior.boxcarry372c —— 器を走らせ直して正本と同じ・受理と拒否・
+#   鍵の無い本は新しい道を通らない・状態の契約・変異 / behavior.boxlight372c —— 空の箱の光・箱だけでない場の光は回さない・描画の光線の警告 /
+#   docs.boxcarry372c —— 本の文・理論の文 T10・段の行・.gitignore・この塊・PHYSICS〔第372便c〕)と、凍結の写しを読む世代へ切り替えた behavior.boxrot369q・docs.boxrot369q・behavior.boxrotlong371e
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxcarry372c behavior.boxlight372c docs.boxcarry372c behavior.boxrot369q docs.boxrot369q behavior.boxrotlong371e"
+# ==== 第372便c の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

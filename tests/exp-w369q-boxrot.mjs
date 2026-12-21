@@ -39,7 +39,15 @@ import * as L from './lib-w369q-boxrot.mjs';
 const REGEN_SCOPE = {"presets":["boxrot"],"roots":["HP.allPresets","HP.validatePreset","T","appStepDt","ctx","makeSim","xkLockPhysicsCopy"],"core":true,"consts":[],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w369q-boxrot-3';
+export const HARNESS_VERSION = 'w369q-boxrot-4';
+// 第372便c(世代の切替): 🌀 は箱の運び(universeBox.carry:"self")の本へ作り直した。この器が測る前の本(座標変換慣性 universeBox.inertia:"coordinate")は、
+// 凍結の写し tests/data-w372c-boxrot-old.json の宣言を読む(内蔵の 🌀 が前の世代〔inertia:"coordinate"〕なら内蔵を読む —— 数は同じ)
+export const OLD_BOOK = 'tests/data-w372c-boxrot-old.json';
+function bookOf(HP) {
+  const cur = HP.allPresets().find((q) => q.id === BOOK_ID);
+  if (cur && cur.universeBox && cur.universeBox.inertia === 'coordinate') return clone(cur);
+  return clone(JSON.parse(fs.readFileSync(path.join(ROOT, OLD_BOOK), 'utf8')).preset);
+}
 export const OUT_MAIN = 'tests/out/boxrot-w369q.json';
 export const BOOK_ID = 'boxrot';
 const SELF = fileURLToPath(import.meta.url);
@@ -92,7 +100,7 @@ const snap = (S) => ({ t: S.t, n: S.n, x: arr(S, 'x'), y: arr(S, 'y'), vx: arr(S
 
 /** html の步(1 回だけ —— Math をずらさない)。生の値を返す */
 export function runAll(H) {
-  const HP = H.HP, book = clone(HP.allPresets().find((q) => q.id === BOOK_ID));
+  const HP = H.HP, book = bookOf(HP);
   const t0 = Date.now();
   const B0 = buildBook(H, book), S0 = B0.S, parts = [];
   for (let i = 0; i < S0.n; i++) parts.push({ test: S0.tpFlag[i] === 1, m: S0.m[i] });
@@ -148,7 +156,7 @@ const q3 = (c) => ({ dPos: c.dPos, dVel: c.dVel, dTau: c.dTau });
 
 /** 記録の欄 long の重い走り(html の步 —— 1 回だけ)。生の値を返す(閾は置かない) */
 export function runLong(H) {
-  const book = clone(H.HP.allPresets().find((q) => q.id === BOOK_ID)), om = book.universeBox.omega;
+  const book = bookOf(H.HP), om = book.universeBox.omega;
   const appDt = H.evalExpr('appStepDt')(buildBook(H, book).S), tol = L.DECL.rotTol, LD = LONG_DECL;
   const t0 = Date.now(), runs = [];
   for (const f of LD.dtFactors) {
@@ -244,7 +252,7 @@ export async function main() {
     ruling: '原仮定者の 2026-12-06 のお答え(🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す —— 選び直さない)',
     decl: L.DECL, notClaim: NOT_CLAIM, ...St.value, pageErrors: H.errors.slice(0, 5), timing };
   out.elapsedS = (Date.now() - t0) / 1000;
-  out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第369便q', target: TARGET, code: CODE.filter((f) => fs.existsSync(path.join(ROOT, f))), inputs: [TARGET] }), {
+  out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第369便q', target: TARGET, code: CODE.filter((f) => fs.existsSync(path.join(ROOT, f))), inputs: [TARGET, OLD_BOOK] }), {
     harnessVersion: HARNESS_VERSION, stage: 'boxrot-369q', engine: 'Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・🌀 の宣言と回転を 0 にした写しと kFrame 0 の写しと光子の写しを走らせる', notClaim: NOT_CLAIM,
     recheck: St.meta, settleScope: '3 量の比べ・輪の比・読み・門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll —— 本と写し 6 本)は 1 回だけ(Math をずらさない)' });
   Object.assign(out.meta, W281A_SCOPE, w281aStableInputs(ROOT, out.meta.inputs));

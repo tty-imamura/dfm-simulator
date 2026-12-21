@@ -28,6 +28,7 @@ export const LIST = Object.freeze({
   'exp-w368a-gyro.mjs': 'one', 'exp-w368b-heatbudget.mjs': 'one', 'exp-w368b-solar16table.mjs': 'one',   // 統合で足した(第368便の器 —— 一行の型)
   'exp-w369p-paper1decl.mjs': 'pass',   // 第369便p の器(渡す型)
   'exp-w369q-boxrot.mjs': 'pass',   // 第369便q の器(渡す型)
+  'exp-w372c-boxcarry.mjs': 'pass',   // 第372便c の器(渡す型)
   'exp-w369m-mmphasedef.mjs': 'pass',   // 第369便m の器(渡す型)
   'exp-w370a-carryforms.mjs': 'two',   // 第370便a の器(二行の型)
   'exp-w370b-twistdesk.mjs': 'one',   // 第370便b の器(一行の型)

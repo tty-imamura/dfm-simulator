@@ -3910,6 +3910,16 @@ export const REGEN_STEPS = [
     note: '第369便q: 回る背景の箱(箱の Ω)と回転を 0 にした写しの 1/4 回転の相対の量(位置・速さ・時計の比)/kFrame 0 の写しの輪の飛び/共動の輪の保ち/走り直しの指紋/'
       + '読み(箱の座標での光子のずれ・運動量とエネルギーの変化・座標変換慣性の追従比)' }),
   // ==== 第369便q の塊(ここまで)====
+  // ==== 第372便c の塊(ここから)====
+  // ---- 第372便c(原仮定者の文(2026-12-20)「…つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」):
+  //   **箱の運び(universeBox.carry:"self")の本 🌀 boxrot の器**(段 boxcarry-372c —— 正本 tests/out/boxcarry-w372c.json・lib tests/lib-w372c-boxcarry.mjs)。
+  //   html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・引く本は 🌀 の 1 本(presets ["boxrot"])。他の正本は読まない。1 プロセス。所要は第372便c の枝の実測 4 s
+  S('boxcarry-372c', 'node tests/exp-w372c-boxcarry.mjs', ['tests/out/boxcarry-w372c.json'], 5, { secSource: 'w372c-branch', node: true, after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '本と写しの 1/4 回転・粒 1 つの写し(質量 6 × 置き方 3 × 精度 2)の 1 回転・空の箱の光を全部走らせて門にする(短い窓を持たない —— 全部で 4 s の桁)',
+    volatilePaths: { 'tests/out/boxcarry-w372c.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第372便c: 箱だけを回す・並進する時の運び(U = v + χ(u_B − v))/質量 0 の粒の位置の差と 1 次の刻みの誤差の式/遅れ = 1 − χ(質量 6 つ・丸めの幅)/'
+      + '空の箱の光(1 次の項 Ω·Δt と相対 1e-2 —— 2026-12-21 に言い直した宣言)/kFrame 0 の写しの飛び/本の粒の保ち/走り直しの指紋' }),
+  // ==== 第372便c の塊(ここまで)====
   // ==== 第369便m の塊(ここから)====
   // ---- 第369便m(統括の検証項目 R572): **🪞 mmPhaseToy(水平の面の回転台)と定義の器 HP.dfmMMPhaseDef の器**(段 mmphasedef-369m —— 正本 tests/out/mmphasedef-w369m.json・
   //   lib tests/lib-w369m-mmphasedef.mjs)。12 の方位の腕の長さ・直交・器の位相の差/殺しの試験/stretch との一致/比べる列の名/到着の時刻の差。html だけを読む・1 プロセス。
