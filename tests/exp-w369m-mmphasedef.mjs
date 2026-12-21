@@ -24,7 +24,7 @@ import * as L from './lib-w369m-mmphasedef.mjs';
 const REGEN_SCOPE = {"presets":["mmPhaseToy"],"roots":["HP.allPresets","HP.dfmMMPhase","HP.dfmMMPhaseCount","HP.dfmMMPhaseDef","HP.sim","HP.validatePreset","ctx"],"core":true,"consts":[],"complete":true,"abBody":false};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w369m-mmphasedef-1';
+export const HARNESS_VERSION = 'w369m-mmphasedef-2';   // 第372便b: 版 2 —— 主の規約 fieldDistance の測り(field の欄)を足した(前の測りは変えていない)
 export const OUT_MAIN = 'tests/out/mmphasedef-w369m.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 export const NOT_CLAIM = Object.freeze([
@@ -50,6 +50,14 @@ export function measure(HP) {
   out.cm = { same: strip(g) === strip(cm), name: cm.ruleName, nameOld: g.ruleName, N: cm.N, Np: cm.Nperp, dN: cm.dN };
   const a4 = HP.dfmMMPhase({ c: S0.c, lambda: S0.lambda0, L1: S0.L, L2: S0.L, vx: S0.beta * S0.c });
   out.dt = { dtExact: a4.dtExact, dt: a4.dt };
+  // 第372便b: 主の規約 fieldDistance(決定力場に対して光が進んだ距離 ÷ 割る波長)—— 装置が場に対して止まる主の置き方と、動くと置いた比べる列
+  const F = L.DECL.field, fz = HP.dfmMMPhaseCount(Object.assign({}, F, { beta: 0 })), fc = HP.dfmMMPhaseCount(Object.assign({}, F));
+  const s6 = HP.dfmMMPhaseCount(Object.assign({}, F, { rule: 'stretch' })), fdef = HP.dfmMMPhaseCount({ L: F.L, lambda0: F.lambda0, c: F.c, beta: F.beta });
+  out.field = { defaultRule: fdef.ruleName, divisor: fc.divisor,
+    main: { N: fz.N, Np: fz.Nperp, dN: fz.dN },
+    cmp: { N: fc.N, Np: fc.Nperp, dN: fc.dN, NEmitter: fc.NEmitter, N1219: fc.N1219, Np1219: fc.Nperp1219,
+      NHeld: fc.NHeld, NpHeld: fc.NperpHeld, dNHeld: fc.dNHeld, NProper: fc.NProper, NpProper: fc.NperpProper, dNProper: fc.dNProper },
+    st6: { N: s6.N, Np: s6.Nperp, dN: s6.dN, match: s6.perpMatchesN } };
   const pd = JSON.parse(JSON.stringify(HP.allPresets().find((q) => q.id === 'mmPhaseToy')));
   const v = HP.validatePreset(JSON.parse(JSON.stringify(pd))); const S = HP.sim; S.build(v.preset);
   out.warn = (v.warnings || []).length; out.n = S.n;

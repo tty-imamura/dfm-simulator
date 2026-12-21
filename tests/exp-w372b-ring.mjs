@@ -1,0 +1,90 @@
+// 第372便b(統括の検証項目 R589): 光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ringFogToy の器(段 ring-372b —— 正本 tests/out/ring-w372b.json・
+//   lib tests/lib-w372b-ring.mjs)。**診断だけ** —— html・内蔵の本・エンジン・受理器は変えない。
+// Node だけ(対象 html の inline script を tests/lib-w279b-headless.mjs の loadHtmlHeadless で vm に読み、受理器・build をそのまま実行)。1 プロセス。
+// ■ 何をするか(宣言の値と幅は lib の DECL —— 走らせる前に置いた)
+//   門 ① 静止で差 0 ② 台と場ごとの移動(場が移動を引きずる)で差 0 ③ 台に固定(場が台と一緒に回る)で差 0
+//      ④ 回転だけと、移動を引きずる + 回転で、宣言の値(Δt 1.269330・差 25.386607)と、積分と閉じた式の一致(相対 1e-12)
+//      ⑤ 回転の符号で差が反転 ⑥ 巻き数に比例 ⑦ 正対照(反時計回りの道に ΔL —— 差 ΔL·f₁/c)を先に ⑨ 決定性・門(受けない入力は null)
+//   本の形(回転台・重い源 0・警告 0)
+//   記録だけ(門にしない): 場が台と一緒に回らない置き方(kR 0・0.5)・円周を場に対して移動させる置き方(移動だけ・移動 + 回転 —— 干渉計の角 2 つ)・
+//     光が保持する波長 λ₀ で割る数・λ₀ を通る所ごとに引き直す数・発光体の時計で数えた列・取り下げた定義(2026-12-21)の 2026-12-19 の列・
+//     共に動く受け手が読む振動数
+// ■ 言わないこと: 割る波長は文に無い(主は発光体の c/f₁ と置いた)。コリオリの項は入れていない(背景側の支配天体を置かない —— 規約)。
+//   地表に固定した輪が 0 を読む、とは言わない(場が台と一緒に回る置き方での、距離の数え方の分が 0、とだけ)。
+// 標準の形(渡す型 —— tests/lib-w361f-unstablefix.mjs の LIST): 測りの本体を settleRun で包む(包む関数の中で html を毎回 新しく読む)。
+//   正本に書く値は St.value・門は lib の finish が置く。門が落ちたら終了コード 1。
+// 使い方: node tests/exp-w372b-ring.mjs   W372B_OUT=<json>(試走)・W372B_TARGET=<html>(既定 beta/index.html)
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { loadHtmlHeadless } from './lib-w279b-headless.mjs';
+import { settleRun } from './lib-w338c-recheck.mjs';
+import { provenanceMeta } from './lib-w272e-provenance.mjs';
+import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
+import * as L from './lib-w372b-ring.mjs';
+// 領域 hash の宣言(器と lib から deriveScope で引いた下限 —— 本は ringFogToy だけ〔宣言と bodies を読む〕・受理器と build を走らせる〔core:true〕・
+//   純関数 HP.dfmRingPhase を読む・本の abBody と説明の字は読まない)
+const REGEN_SCOPE = {"presets":["ringFogToy"],"roots":["HP.allPresets","HP.dfmRingPhase","HP.sim","HP.validatePreset","ctx"],"core":true,"consts":[],"complete":true,"abBody":false};
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const HARNESS_VERSION = 'w372b-ring-1';
+export const OUT_MAIN = 'tests/out/ring-w372b.json';
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+export const NOT_CLAIM = Object.freeze([
+  '割る波長は文に無い —— 主は発光体の c/f₁ と置いた(光が保持する波長 λ₀ で割る数は、記録の列)',
+  'コリオリの項は入れていない(本は背景側の支配天体を置かない —— 規約。光にどの式で掛かるかは文に無い)',
+  '地表に固定した輪が 0 を読む、とは言わない —— 場が台と一緒に回る置き方での、距離の数え方の分が 0、とだけ',
+  '内蔵の本・エンジン・受理器は変えない(写しは器の中だけ)']);
+
+const pick = (r) => ({ dN: r.dN, dt: r.dt, Nccw: r.Nccw, Ncw: r.Ncw, source: r.source, dNEmitter: r.dNEmitter, dNHeld: r.dNHeld,
+  integDt: r.integ.dt, integDN: r.integ.dN, dNHeldLocal: r.integ.dNHeldLocal, dN1219: (r.closed ? r.closed.dN1219 : r.integ.dN1219),
+  dNProper: (r.closed ? r.closed.dNProper : null), f2: [r.integ.ccw.f2, r.integ.cw.f2], f2T: [r.integ.ccw.f2T, r.integ.cw.f2T],
+  NEmitterEach: [r.integ.ccw.NEmitter, r.integ.cw.NEmitter] });
+export function measure(HP) {
+  const RP = HP.dfmRingPhase, D = L.DECL, B = D.base, out = {};
+  const run = (o) => RP(Object.assign({}, B, JSON.parse(JSON.stringify(o))));
+  out.gate = RP({ R: 0 }) === null && RP({ c: -1 }) === null && RP({ f1: NaN }) === null && RP({ turns: 1.5 }) === null
+    && RP({ dL: -0.1 }) === null && RP({ kR: 2 }) === null && RP({ omega: 1.2 }) === null && RP({ V: { x: Infinity, y: 0 } }) === null;
+  const r0 = run(D.rot);
+  out.divisor = r0.divisor; out.kRDefault = r0.kR; out.kTDefault = r0.kT;
+  out.stat = pick(run({})); out.trans = pick(run(D.trans)); out.plat = pick(run(D.plat));
+  out.rot = pick(r0); out.transRot = pick(run(D.transRot)); out.neg = pick(run(D.neg)); out.turns3 = pick(run(D.turns3)); out.ctrl = pick(run(D.ctrl));
+  out.libDt = L.dtClosed(B.R, B.c, D.rot.omega * B.R);
+  const a = JSON.stringify(run(D.detIn)), b = JSON.stringify(run(D.detIn));
+  out.det = a === b;
+  out.records = D.records.map((z) => Object.assign({ name: z.name }, pick(run(z.cfg))));
+  const pd = JSON.parse(JSON.stringify(HP.allPresets().find((q) => q.id === L.BOOK_ID) || null));
+  if (pd) {
+    const v = HP.validatePreset(JSON.parse(JSON.stringify(pd))); const S = HP.sim; S.build(v.preset);
+    out.book = { found: true, warn: (v.warnings || []).length, n: S.n, heavy: pd.bodies.filter((q) => !(q.m <= 1e-6)).length,
+      rail: Array.from({ length: S.n }, (_, i) => [S.railCx[i], S.railCy[i], S.railOmega[i], S.railR[i]]), cls: pd.sampleClass, ab: !!pd.abBody };
+  } else out.book = { found: false };
+  return out;
+}
+export function codeClosure() {
+  return ['tests/exp-w372b-ring.mjs', 'tests/lib-w372b-ring.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w338c-recheck.mjs'];
+}
+export async function main() {
+  const TARGET = process.env.W372B_TARGET || 'beta/index.html';
+  const html = path.isAbsolute(TARGET) ? TARGET : path.join(ROOT, TARGET);
+  const OUT = process.env.W372B_OUT ? (path.isAbsolute(process.env.W372B_OUT) ? process.env.W372B_OUT : path.join(ROOT, process.env.W372B_OUT)) : path.join(ROOT, OUT_MAIN);
+  const t0 = Date.now(), targetSha256 = crypto.createHash('sha256').update(fs.readFileSync(html)).digest('hex');
+  const W281A_SCOPE = REGEN_SCOPE ? w281aScopeStamp(html, REGEN_SCOPE) : {};
+  console.log('第372便b ring(版 ' + HARNESS_VERSION + ')・1 プロセス');
+  let pageErrors = null;
+  const St = settleRun(() => { const H = loadHtmlHeadless(html); if (pageErrors === null) pageErrors = H.errors.slice(0, 5); return { m: measure(H.HP) }; });
+  const R = L.finish(St.value, St.meta.unstable);
+  const out = { version: HARNESS_VERSION, libVersion: L.LIB_VERSION, generator: 'tests/exp-w372b-ring.mjs', target: TARGET, targetSha256,
+    decl: L.DECL, notClaim: NOT_CLAIM, ...R, table: L.tableOf(R), pageErrors };
+  out.elapsedS = (Date.now() - t0) / 1000;
+  out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第372便b', target: TARGET, code: codeClosure(), inputs: [TARGET] }), {
+    harnessVersion: HARNESS_VERSION, stage: 'ring-372b', engine: 'Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build と読み口をそのまま実行)・1 プロセス',
+    recheck: St.meta, settleScope: '走り直しで Math をずらすのは器と lib の側の式だけ(html の読み口は vm の中の Math で走る —— 走り直しでは同じ値)' });
+  Object.assign(out.meta, W281A_SCOPE, w281aStableInputs(ROOT, out.meta.inputs));
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
+  console.log('→', path.relative(ROOT, OUT), 'ok=' + out.ok, JSON.stringify(out.gates), '0 と書いた葉 ' + St.meta.zeroed + '・不安定 ' + St.meta.unstable, out.elapsedS + ' s');
+  if (!out.ok) process.exitCode = 1;
+}
+if (IS_MAIN) { try { await main(); } catch (e) { console.error(e); process.exitCode = 2; } }

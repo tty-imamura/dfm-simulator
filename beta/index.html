@@ -53182,7 +53182,8 @@ function dfmMMWavelength(cfg){
 // **距離は 3 規約で共通**(装置が β=|v|/c で動き、鏡までの静止長が L のとき、往路は追いかける分だけ
 // 伸びて d₊=L/(1−β)・復路は迎えに行く分だけ縮んで d₋=L/(1+β) — 反射イベントを時刻で追った
 // t±=L/(c∓v) と同じ値)。**違うのは「その距離を割る波長」だけ**で、ここが規約である:
-//   rule="stretch"  … **原仮定者の修正版**。空間波長が光路と**同じ比で**伸縮する
+//   rule="stretch"  … 〔第372便b: **取り下げた定義(2026-12-21)の列** —— 数は 1 ビットも変えずに残す〕
+//                     **原仮定者の修正版**。空間波長が光路と**同じ比で**伸縮する
 //                     (λ₊=λ₀/(1−β)・λ₋=λ₀/(1+β))。→ N₊=N₋=L/λ₀ で **N=2L/λ₀ は β に依らない**。
 //                     第369便m: 原仮定者の 2026-12-11 の定義「発光した瞬間の光の波長は、発光体の移動に
 //                     対して相対で決まる」の数え方である(定義 —— 導いた物ではない)。定義そのものの器は
@@ -53210,13 +53211,32 @@ function dfmMMWavelength(cfg){
 // 返値: {dOut,lambdaOut,NOut, dBack,lambdaBack,NBack, N, T, Trest, Tperp, Nperp,
 //        dN:N−N⊥, dT:T−T⊥, dPhiFixedLambda:2πc·dT/λ₀, …(内訳: dPerpLeg・lambdaPerp・
 //        NperpOut/NperpBack・perpMatchesN・NClosed(規約の閉形式)・rule・beta・gamma…)}
+// ===== 第372便b — 主の規約 rule="fieldDistance"(既定)=====================================================
+// 原仮定者の文(2026-12-21 —— 原文のまま): 「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」
+//   「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。…」
+// 数え方: 位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長。距離は上の共通の距離(往路 L/(1−β)・復路 L/(1+β)・
+//   直交する腕は前方へ向けて通す光の片道 L/√(1−β²))。反射は「進行している光の波長は変わらないが、反射すると光の進行方向を
+//   正として再計算となる」(2026-12-16)—— 鏡は装置と共に動く。β は、装置の、決定力場に対する速さ(〈ほぼ完全に引きずられている〉
+//   置き方では 0 —— 腕がどの向きでも 2 本の差は 0。β ≠ 0 は、装置が場に対して動く、と置いた比べる列)。
+// **割る波長は、文に無い** —— 発光体の波長 c/f₁(= 入力 lambda0)と置いた。光が保持する波長 λ₀(2026-12-16 の手順の式 ——
+//   λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v₁/c)²)・v₁ = 発光体の、決定力場に対する速度の、光が進む方向の成分)で割る数も、同じ返値に
+//   記録の列として在る。どちらを主にするかは、下の名の付いた定数 1 つ(DFM_PHASE_DIVISOR)で選ぶ —— 主と記録の列の入れ替えは
+//   この 1 行で済む(光ファイバージャイロの読み口 dfmRingPhase も、同じ定数を読む)。
+// 記録の列(返値に在る —— 本の画面には出さない): NEmitter(÷ c/f₁)・NHeld(÷ λ₀)・NProper(c/f₁ の数 × √(1−β²) ——
+//   発光体の時計〈当事者時間〉で数えた列)・N1219(取り下げた定義(2026-12-21)—— 2026-12-19 の〈移動速度による変換〉を
+//   脚ごとに当てた列 f₁·((c−v₁)/c)·t)。直交する腕の光の、決定力場の中の向きは n̂ = (β, √(1−β²))(v₁/c = β²)。
+const DFM_PHASE_DIVISOR="emitter";   // 割る波長: "emitter" = 発光体の c/f₁(主)| "held" = 光が保持する波長 λ₀(記録の列)
+function dfmPhaseDivisorOf(c, lamEmit, v1){   // 割る波長の 2 つ(c/f₁ と λ₀)を返す —— 主は DFM_PHASE_DIVISOR が選ぶ
+  const held=lamEmit*((c-v1)/c)/Math.sqrt(1-(v1/c)*(v1/c));
+  return { emitter:lamEmit, held, main:(DFM_PHASE_DIVISOR==="held")? held : lamEmit };
+}
 function dfmMMPhaseCount(cfg){
   const o=cfg||{};
   const c=(o.c!==undefined)? Number(o.c) : 1;
   const lam0=(o.lambda0!==undefined)? Number(o.lambda0) : 1;
   const L=(o.L!==undefined)? Number(o.L) : 1;
   const b=(o.beta!==undefined)? Number(o.beta) : 0;
-  const rule=(o.rule===undefined || o.rule===null)? "stretch" : String(o.rule);
+  const rule=(o.rule===undefined || o.rule===null)? "fieldDistance" : String(o.rule);   // 第372便b: 既定を主の規約 fieldDistance へ(前の既定 stretch は、名で呼べば同じ数)
   const wantPerp=(o.perp===undefined)? true : !!o.perp;
   // 第369便m: 比べる列の名を classicalMedium へ替えた。旧名 galilean は、同じ計算の道へ写す(数は不変)
   const ruleC=(rule==="classicalMedium")? "galilean" : rule;
@@ -53225,7 +53245,34 @@ function dfmMMPhaseCount(cfg){
   if(![c,lam0,L,b].every(Number.isFinite)) return null;
   if(!(c>0) || !(lam0>0) || !(L>=0)) return null;
   if(!(Math.abs(b)<1)) return null;                       // β≥1 は適用域外(装置が光速以上)
-  if(ruleC!=="stretch" && ruleC!=="galilean" && ruleC!=="comoving") return null;
+  if(ruleC!=="stretch" && ruleC!=="galilean" && ruleC!=="comoving" && ruleC!=="fieldDistance") return null;
+  if(ruleC==="fieldDistance"){   // 第372便b: 決定力場に対して光が進んだ距離 ÷ 割る波長(上の注)
+    const v=b*c, gF=Math.sqrt(1-b*b);
+    const legOf=(d, v1)=>{ const w=dfmPhaseDivisorOf(c, lam0, v1);
+      return { d, v1, lambdaEmitter:w.emitter, lambdaHeld:w.held, lambdaMain:w.main,
+        NEmitter:d/w.emitter, NHeld:d/w.held, N:d/w.main, N1219:(c/lam0)*((c-v1)/c)*(d/c) }; };
+    const out=legOf(L/(1-b), v), back=legOf(L/(1+b), -v);
+    const sum=(k)=>out[k]+back[k];
+    const N=sum("N"), NE=sum("NEmitter"), NH=sum("NHeld"), N19=sum("N1219");
+    const T=(out.d+back.d)/c;
+    let perp=null;
+    if(wantPerp){ const dp=L/gF, pl=legOf(dp, v*b);   // 直交する腕: 光の向き n̂=(β, √(1−β²)) —— v₁ = v·n̂ = β·v(往路・復路とも)
+      perp={ dLeg:dp, v1:pl.v1, lambdaEmitter:pl.lambdaEmitter, lambdaHeld:pl.lambdaHeld, lambdaMain:pl.lambdaMain,
+        N:2*pl.N, NEmitter:2*pl.NEmitter, NHeld:2*pl.NHeld, N1219:2*pl.N1219, T:2*dp/c }; }
+    const NP=NE*gF, NPp=perp? perp.NEmitter*gF : null;
+    return { rule, ruleName:"fieldDistance", divisor:DFM_PHASE_DIVISOR, c, lambda0:lam0, L, beta:b, gamma:(gF>0)? 1/gF : Infinity, perp:wantPerp,
+      dOut:out.d, lambdaOut:out.lambdaMain, NOut:out.N, dBack:back.d, lambdaBack:back.lambdaMain, NBack:back.N,
+      N, NEmitter:NE, NHeld:NH, NProper:NP, N1219:N19, legs:{ out, back },
+      T, Trest:2*L/c, Tperp:perp? perp.T : null, Nperp:perp? perp.N : null, perpDetail:perp,
+      NperpEmitter:perp? perp.NEmitter : null, NperpHeld:perp? perp.NHeld : null, NperpProper:NPp, Nperp1219:perp? perp.N1219 : null,
+      dPerpLeg:perp? perp.dLeg : null, lambdaPerp:perp? perp.lambdaMain : null,
+      dN:perp? (N-perp.N) : null, dNEmitter:perp? (NE-perp.NEmitter) : null, dNHeld:perp? (NH-perp.NHeld) : null,
+      dNProper:perp? (NP-NPp) : null, dN1219:perp? (N19-perp.N1219) : null,
+      dT:perp? (T-perp.T) : null, perpMatchesN:perp? (perp.N===N) : null,
+      perpNote:(!wantPerp)? "直交腕は計算していない(perp:false)"
+        : "fieldDistance: 決定力場に対して光が進んだ距離 ÷ 割る波長(主は発光体の c/f₁ —— 割る波長は文に無い)。装置が場に対して止まっていれば、腕の向きに依らず 2 本は同じ",
+      note:"位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。β は装置の、決定力場に対する速さ" };
+  }
   const co=(ruleC==="comoving");
   // ---- 距離(comoving 以外は共通 — 反射イベントの時刻 t±=L/(c∓v) と同じ)
   const dOut=co? L : L/(1-b), dBack=co? L : L/(1+b);
@@ -53509,6 +53556,113 @@ function dfmMMLambdaSweep(cfg){
     stretchSweepNonNull:S? (S.dNsweep!==0) : null,
     stretchBoundaryConsistent:S? S.boundary.rhoConsistent : null,
     note:"光路の波数計数差 ΔN_path・掃引寄与 ΔN_sweep=−Δν·ΔT・検出器の縞移動 δN_detector=−ν₀·δ(Δτ) は別の 3 量。ΔN_path=0(stretch)は検出器の null ではない(detectorNull:null)" };
+}
+// ===== 第372便b — 光ファイバージャイロ(円周)の**読み口**: 円周の 2 方向の位相の数 ===============================
+// 原仮定者の文(字のまま): 「装置の名は「光ファイバージャイロ」を使用する」「円周上を光が局所光速で移動するサンプルを用意する。
+//   円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」(2026-12-20)/「位相は決定力場に対して光が進んだ距離で
+//   数える」「移動速度は、光が進む方向の成分」(2026-12-21)/「「地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に
+//   引きずられている」とするので、地表付近の決定力場は、地球の自転とほぼ一致する」(2026-12-21)
+// 置き方: 光は円周(光ファイバー)に沿って進み、その所の決定力場に対する速さは c(局所光速 —— 場の中で一定)。干渉計(発光と受け取り)
+//   は円周の上の 1 点(角 theta0)で、円周と共に動く。円周の中心は、台の回転の軸の上。
+//   台は omegaPlat で回り、移動 V で動く。決定力場は、台と一緒に回る割合 kR・台の移動を引きずる割合 kT で動く
+//   (場の速度 = kT·V + kR·omegaPlat ẑ×r)。円周(コイル)は、台に対して omega で回る。
+//   → 円周の素材の、決定力場に対する回転 = omega + (1−kR)·omegaPlat・並進 = (1−kT)·V。
+// **主の置き方**: kR = 1(場は台と一緒に回る —— 2026-12-21 の文「地表付近の決定力場は、地球の自転とほぼ一致する」)・kT = 1(場は台の
+//   移動を引きずる)。kR は名の付いた内の定数 DFM_RING_KR_MAIN 1 つ(入力 kR で比べる行を作れる —— 本の画面のつまみにはしない)。
+// 位相の数 = 決定力場に対して光が進んだ距離 D ÷ 割る波長。**割る波長は、文に無い** —— 主は発光体の c/f₁(DFM_PHASE_DIVISOR ——
+//   干渉計の読み口 dfmMMPhaseCount と同じ定数)。光が保持する波長 λ₀ で割る数(NHeld)は記録の列。
+// 円周の素材が場に対して並進しない時(主の置き方は、いつもこれ): 閉じた式 —— u = (円周の素材の、場に対する回転) × R・
+//   t± = (2πR·turns (+ dL))/(c ∓ u)・Δt = (2·2πR·turns·u + dL·(c+u))/(c² − u²)(引き算の桁落ちの無い形)。差は閉じた式で返す
+//   (2 方向を別々に積んで引くと、小さい回転では丸めに埋もれる)。1 方向ごとの数は、別に 1 本の積分(RK4)でも数え、
+//   積分の欄(integ)に返す —— 閉じた式との一致を、検査が見る。
+// 円周の素材が場に対して並進する時(kT < 1 と V ≠ 0 —— 比べる行・記録だけ): 閉じた式は無い —— 1 方向ごとに 1 本の積分で数え、
+//   差はその引き算(closed は null)。
+// 記録の列(返値に在る —— 本の画面には出さない): NHeld(÷ λ₀ —— 発光の時の発光体の速度の、光が進む方向の成分で 1 回だけ決める ——
+//   「進行している光の波長は変わらない」2026-12-16)・NHeldLocal(λ₀ を、光の通る所ごとに、その所の円周の素材の速度で引き直す ——
+//   文に無い、比べの列)・N1219(取り下げた定義(2026-12-21)—— 2026-12-19 の〈移動速度による変換〉を通る所ごとに当てた列)・
+//   NProper(c/f₁ の数 × √(1−(u/c)²) —— 発光体の時計で数えた列。並進の無い時だけ)・f2(共に動く受け手が、戻した手順で読む振動数)。
+// コリオリの項(一様に回る引きずりに要る項 —— 2026-10-22 の文)は、この読み口に入れていない(本は背景側の支配天体を置かない ——
+//   規約。光にどの式で掛かるかは、文に無い)。エンジン(歩み・光子)には繋がない。読み取り専用の純関数。
+// cfg: {R(半径 —— 既定 1)・c(局所光速 —— 既定 1)・f1(発光体の振動数 —— 既定 20)・omega(円周の、台に対する回転 —— 符号つき)・
+//       omegaPlat(台の回転)・V:{x,y}|Vx,Vy(台と場ごとの移動)・turns(巻き数 —— 正の整数)・theta0(干渉計の角)・
+//       dL(正対照: 反時計回りの道だけに足す長さ —— 0 以上)・kR・kT(0〜1 —— 既定は主の置き方)・n(積分の 1 周あたりの歩 —— 既定 40000)}
+// 非有限・範囲の外(R≤0・c≤0・f1≤0・turns が正の整数でない・dL<0・kR/kT が 0〜1 の外・素材の場に対する速さが c 以上)は null。
+const DFM_RING_KR_MAIN=1;   // 場が台と一緒に回る割合(主は 1 —— 2026-12-21 の文)。比べる行(0 ほか)は入力 kR で
+const DFM_RING_KT_MAIN=1;   // 場が台の移動を引きずる割合(主は 1)
+function dfmRingPhase(cfg){
+  const o=cfg||{};
+  if(typeof o!=="object") return null;
+  const num=(k,d)=>(o[k]===undefined || o[k]===null)? d : Number(o[k]);
+  const R=num("R",1), c=num("c",1), f1=num("f1",20), Om=num("omega",0), OmP=num("omegaPlat",0);
+  const turns=num("turns",1), th0=num("theta0",0), dL=num("dL",0);
+  const kR=num("kR",DFM_RING_KR_MAIN), kT=num("kT",DFM_RING_KT_MAIN);
+  const Vx=Number((o.V && o.V.x!==undefined)? o.V.x : (o.Vx||0)), Vy=Number((o.V && o.V.y!==undefined)? o.V.y : (o.Vy||0));
+  const nStep=(o.n===undefined)? 40000 : Math.round(Number(o.n));
+  if(![R,c,f1,Om,OmP,turns,th0,dL,kR,kT,Vx,Vy,nStep].every(Number.isFinite)) return null;
+  if(!(R>0) || !(c>0) || !(f1>0) || !(dL>=0)) return null;
+  if(!(turns>=1 && turns<=10000 && Math.round(turns)===turns)) return null;
+  if(!(kR>=0 && kR<=1 && kT>=0 && kT<=1)) return null;
+  if(!(nStep>=100 && nStep<=400000)) return null;
+  const wRel=Om+(1-kR)*OmP;            // 円周の素材の、決定力場に対する回転(kR = 1 なら omega そのもの —— 引き算をしない形)
+  const wF=kR*OmP, wR=wF+wRel;         // 場の回転・円周の回転(積分の角の為)
+  const Wx=(1-kT)*Vx, Wy=(1-kT)*Vy;    // 円周の、決定力場に対する並進
+  const u=wRel*R, Wm=Math.sqrt(Wx*Wx+Wy*Wy);
+  if(!(Math.abs(u)+Wm<c)) return null; // 素材の、場に対する速さが c 以上の入力は受けない
+  const TAU=2*Math.PI, Lrel=TAU*R*turns, lamE=c/f1;
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const f2Of=(lam,v2)=>(c/lam)*((c-v2)/c)/Math.sqrt(1-(v2/c)*(v2/c));   // 戻した手順(2026-12-16)の受け手の振動数(同じ場 —— c₁ = c₂ = c₀)
+  // ---- 1 方向の 1 本の積分(RK4・状態 [角 θ, 距離 D, Niil, N1219])—— dir = +1 反時計回り・−1 時計回り
+  const integ=(dir, extra)=>{
+    const W=[Wx,Wy];
+    const tang=(th)=>[-Math.sin(th), Math.cos(th)];
+    const sOf=(th)=>{ const t=tang(th), wt=dot(W,t); return -wt+dir*Math.sqrt(c*c-dot(W,W)+wt*wt); };   // |W + s·t̂| = c
+    const nAt=(th)=>{ const t=tang(th), s=sOf(th); return [(W[0]+s*t[0])/c, (W[1]+s*t[1])/c]; };      // 光の、場の中の向き
+    const wAt=(th)=>{ const t=tang(th); return [W[0]+wRel*R*t[0], W[1]+wRel*R*t[1]]; };                 // 素材の、場に対する速度
+    const ne=nAt(th0), v1=dot(wAt(th0),ne), lamH=dfmPhaseDivisorOf(c, lamE, v1).held;
+    const der=(y)=>{ const th=y[0], s=sOf(th), nn=nAt(th), vl=dot(wAt(th),nn);
+      return [(s+wF*R)/R, c, c/dfmPhaseDivisorOf(c, lamE, vl).held, f1*(c-vl)/c]; };
+    const T0=Lrel/c, h=T0/nStep, goal=TAU*turns+extra/R;
+    let t=0, y=[th0,0,0,0], rel=0;
+    for(let k=0;k<200*nStep;k++){
+      const k1=der(y), y2=y.map((v,i)=>v+h/2*k1[i]), k2=der(y2), y3=y.map((v,i)=>v+h/2*k2[i]), k3=der(y3),
+        y4=y.map((v,i)=>v+h*k3[i]), k4=der(y4);
+      const yN=y.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i])), tN=t+h;
+      const relN=(yN[0]-th0)-wR*tN;
+      if(Math.abs(relN)>=goal){
+        const sfr=(goal-Math.abs(rel))/(Math.abs(relN)-Math.abs(rel));
+        const yy=y.map((v,i)=>v+sfr*(yN[i]-v)), tA=t+sfr*h;
+        const v2=dot(wAt(yy[0]),nAt(yy[0])), f2=f2Of(lamH,v2);
+        return { t:tA, D:yy[1], v1, v2, lambdaHeld:lamH, f2, NEmitter:yy[1]/lamE, NHeld:yy[1]/lamH, NHeldLocal:yy[2], N1219:yy[3], f2T:f2*tA };
+      }
+      t=tN; y=yN; rel=relN;
+    }
+    return null;
+  };
+  const iP=integ(+1, dL), iM=integ(-1, 0);
+  if(!iP || !iM) return null;
+  const mainOf=(r)=>(DFM_PHASE_DIVISOR==="held")? r.NHeld : r.NEmitter;
+  const integOut={ ccw:iP, cw:iM, dt:iP.t-iM.t, dNEmitter:iP.NEmitter-iM.NEmitter, dNHeld:iP.NHeld-iM.NHeld,
+    dNHeldLocal:iP.NHeldLocal-iM.NHeldLocal, dN1219:iP.N1219-iM.N1219, dN:mainOf(iP)-mainOf(iM) };
+  // ---- 閉じた式(円周の素材が場に対して並進しない時)
+  let closed=null;
+  if(Wx===0 && Wy===0){
+    const den=c*c-u*u, tP=(Lrel+dL)/(c-u), tM=Lrel/(c+u), dt=(2*Lrel*u+dL*(c+u))/den;
+    const wP=dfmPhaseDivisorOf(c, lamE, u), wM=dfmPhaseDivisorOf(c, lamE, -u), gU=Math.sqrt(1-(u/c)*(u/c));
+    const one=(t, w, v)=>({ t, D:c*t, v1:v, v2:v, lambdaHeld:w.held, f2:f2Of(w.held, v), NEmitter:c*t/lamE, NHeld:c*t/w.held,
+      NHeldLocal:c*t/w.held, N1219:f1*((c-v)/c)*t, NProper:(c*t/lamE)*gU });
+    const P=one(tP, wP, u), M=one(tM, wM, -u);
+    const dNE=f1*dt;   // = (D₊ − D₋) ÷ (c/f₁)
+    const dNH=(dL===0)? Lrel*f1*c*gU*4*u*c/(den*den) : (P.NHeld-M.NHeld);   // ÷ λ₀ の差(dL = 0 は桁落ちの無い形)
+    closed={ ccw:P, cw:M, dt, dNEmitter:dNE, dNHeld:dNH, dNHeldLocal:dNH, dN1219:f1*dL/c, dNProper:dNE*gU,
+      dN:(DFM_PHASE_DIVISOR==="held")? dNH : dNE };
+  }
+  const main=closed||integOut;
+  return { R, c, f1, omega:Om, omegaPlat:OmP, V:{x:Vx,y:Vy}, turns, theta0:th0, dL, kR, kT, n:nStep,
+    divisor:DFM_PHASE_DIVISOR, lambdaEmitter:lamE, rimSpeedRelField:u, transRelField:{x:Wx,y:Wy}, relLength:Lrel,
+    Nccw:mainOf(main.ccw), Ncw:mainOf(main.cw), dN:main.dN, dt:main.dt, dNEmitter:main.dNEmitter, dNHeld:main.dNHeld,
+    source:closed? "closed" : "integral", closed, integ:integOut,
+    coriolis:"入れていない(本は背景側の支配天体を置かない —— 規約。光にどの式で掛かるかは文に無い)",
+    note:"位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。割る波長は文に無い —— 主は発光体の c/f₁" };
 }
 // ===== 第253便c(第45報)— **メッシュ上の波動法則候補**の右辺(3 審査 v11 §6.1)===============
 // 動くメッシュ(決定空間)の上を光線がどう進むかについての **1 つの候補**である。分散関係を
@@ -67199,6 +67353,9 @@ window.HP = { sim, loadPreset, allPresets, validatePreset, SYSTEM_PROMPT, extrac
   // 掃引の ΔN_sweep・受動鏡境界 ρ=(ω−V·k)/2πν₀ の検算)。どちらも読み取り専用で力学へは接続しない。
   // QA behavior.mmCoherent が階段(i)〜(iv)を・behavior.mmLambdaSweep が 3 規約と境界検算を機械固定する
   dfmMMCoherent, dfmMMLambdaSweep,
+  // 第372便b: 光ファイバージャイロ(円周)の読み口 —— 円周の 2 方向の位相の数(決定力場に対して光が進んだ距離 ÷ 割る波長)。
+  // 主の置き方は、場が台と一緒に回る(kR = 1)。回転だけの差は閉じた式・1 方向ごとの数は 1 本の積分。計算の物理には繋がない純関数
+  dfmRingPhase,
   // 第253便c(第45報・3 審査 v11 §6.1): **メッシュ上の波動法則候補**の右辺(純関数)。
   // ω=u_mesh·k+c|k| の Hamilton 方程式 ẋ=u_mesh+c·k̂ / k̇=−(∇u_mesh)ᵀk−|k|∇c を 1 点で返すだけで、
   // **エンジン・photon/traceRay へは接続しない**。幾何から一意には出ない候補の 1 本である。
