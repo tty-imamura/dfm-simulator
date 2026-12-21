@@ -96341,6 +96341,10 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // 第368便a・b(世代の注記 —— R566・R567): 第325便f の棚卸しのデータに 🔄 twoBodyGyro3d(👥 の写し —— G_0 = 1・c_0 = 30)と 📒 internalHeatBudget3d(🗺️ の写し)の 2 行(はじめから X_k = G_0/c_0² を満たす本)が足された —— 満たす本の数から外す(☝️・👥 と同じ扱い。2 本の値が動かない事は、上の b56 の照合が外す前に見ている)
       for (const id368 of ['twoBodyGyro3d', 'internalHeatBudget3d']) { const k368 = c56.indexOf(id368); if (k368 >= 0) c56.splice(k368, 1); }
       // ==== 第368便(統合の後の直し 2)の塊(ここまで)====
+      // ==== 第372便b の塊(ここから)====
+      // 第372便b(世代の注記 —— R589): 第325便f の棚卸しのデータに ➿ ringFogToy の 1 行(はじめから X_k = G_0/c_0² を満たす本 —— G_0 = 18・c_0 = 30)が足された —— 満たす本の数から外す(第368便と同じ作法)
+      { const k372b = c56.indexOf('ringFogToy'); if (k372b >= 0) c56.splice(k372b, 1); }
+      // ==== 第372便b の塊(ここまで)====
       const added339 = c56.filter((id) => id === 'saturnRotVertExplore3d').length;
       if (!(c56.length - added339 === 56 && added339 <= 1 && c1.length === 59 && c2.length === 7 && cR.length === 3)) bad.push(`③ 数(満たす ${c56.length}・分類 1 ${c1.length}・分類 2 ${c2.length}・退役 ${cR.length})`);
       const RP = (() => { try { return H.evalExpr('RETIRED_PRESETS'); } catch (e) { return null; } })();
