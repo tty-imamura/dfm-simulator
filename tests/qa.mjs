@@ -142318,8 +142318,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const D = L.DECL;
         if (!(js(J.decl) === js(D) && D.angTol === 1e-10 && D.closedTol === 1e-10 && D.workTol === 1e-12 && D.heatRatio === 0.7 && D.heatTol === 1e-6 && D.tiltTol === 1e-10 && D.destTol === 1e-6
           && D.mainRateTol === 1e-6 && D.mainTiltTol === 1e-9 && D.zeroBooks.length === 5 && D.rejectCases.length === 9 && js(D.stepList) === js([360, 720, 1440, 2880]))) bad.push('① 門の宣言(角 1e-10・閉じた形 1e-10・仕事 1e-12・熱の比 0.7 ± 1e-6・刻み 1e-10・行き先 1e-6 rad・本 5 本・受けない 9 例)');
-        const G = L.gatesFrom(J);
-        if (!(js(G) === js(J.gates) && Object.keys(G).length === 36 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
+        const G = L.gatesFrom(J);   // 第372便a(lib-4): 門 36 → 37(Z9 の軸の欄 s_z9_axis を足した —— s_z9 の期待は〈自転 0 の受け手は gyro の入口を通らない〉へ)
+        if (!(js(G) === js(J.gates) && Object.keys(G).length === 37 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
         cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・門 ${Object.values(G).filter(Boolean).length}/${Object.keys(G).length}(歳差の率 ÷ |Ω| ${J.uniform.rho0.rateOverOm}・閉じた形との差 ${J.uniform.closed.maxDev}・熱の比 ${J.ledger.heatRatio}・本の主 ${J.book.main.azPerOrbitDeg}°/公転)`);
         // ② 軽い部分の測り直し
         const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
@@ -142503,6 +142503,99 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第368便a の塊(ここまで)====
+// ==== 第372便a の塊(ここから —— behavior.gyrozero372a・docs.gyrozero372a の 2 ブロック。root は SKIP)====
+// ---- 第372便a(原仮定者の文「自転軸を軸引きずりの軸に向ける力が歳差の経路。自転ゼロの場合は、軸引きずりの回転が自転をそのまま引きずる」(2026-12-20)・統括の検証項目 R587):
+// ----   **自転 0 の受け手は、ジャイロトルク効果の入口を通らず、軸引きずりの回しでそのまま運ばれる**(軸の運びのループの gyro の入口に〈自転が 0 でない〉を足した 1 行)。
+// ----   自転が 0 でない受け手は今のまま —— 帳簿のトルクの自転速度 ω_T = s + Ω∥ は原仮定者の文(2026-11-23)から(変えない)。世代切替 = beta 対象 ∧ 器・lib がある ∧ 本 🔄 がある。
+// ----   behavior.gyrozero372a: ① html の字(入口の条件が 1 回・帳簿の ω_T の字が 1 回)② 正本 tests/out/gyro-w368a.json の Z9 の欄(版 5 以上 —— 熱 0・Q 0・SpinE 0・自転 0 のまま・
+// ----     帳簿の差 0・軸が gyro の宣言だけを外した写しとビットで同じで動いた・前の期待は記録で偽)③ 対象の html で軽く測り直す(🔄 の写し・受け手 g 0.3・ρ 0・360 步):
+// ----     自転 0 の受け手は、gyro の宣言だけを外した写しと軸・位置がビットで同じで Q 0/否定の対照 —— 自転 1e-6 の受け手は gyro の経路を通り Q > 0(自転 0 で跳ぶ)
+// ----   docs.gyrozero372a: PHYSICS〔第372便a〕(〔第371便 — 統括〕の後・§7 の前)の位置・必須の語(原仮定者の文 2 つ・本の id・鍵)・来歴の番号の語なし・post-merge の塊
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w368a-gyro.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w368a-gyro.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'gyro-w368a.json');
+  const htmlTx372a = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx372a.indexOf('{ id:"twoBodyGyro3d",') >= 0)) {
+    console.log('SKIP behavior.gyrozero372a(第372便a の自転 0 の受け手の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [];
+  try {
+    const js = (x) => JSON.stringify(x), cnt = (t, w) => t.split(w).length - 1;
+    // ① html の字
+    const wGate = 'gy=(gyG===gyG) && S.spin[i]!==0;', wBook = 'wT=S.spin[i]+wp,';
+    if (!(cnt(htmlTx372a, wGate) === 1)) bad.push('① gyro の入口の条件〈自転が 0 でない〉の字が 1 回でない: ' + cnt(htmlTx372a, wGate));
+    if (!(cnt(htmlTx372a, wBook) === 1)) bad.push('① 帳簿の ω_T = s + Ω∥ の字が 1 回でない(変えない): ' + cnt(htmlTx372a, wBook));
+    cases.push(`① 入口の条件 ${cnt(htmlTx372a, wGate)} 回・帳簿の ω_T の字 ${cnt(htmlTx372a, wBook)} 回`);
+    // ② 正本の Z9 の欄
+    const L = await import('file://' + wLib), J = JSON.parse(fs.readFileSync(wOut, 'utf8'));
+    const vH = Number((/^w368a-gyro-(\d+)$/.exec(J.version) || [])[1]), vL = Number((/^w368a-gyro-lib-(\d+)$/.exec(J.libVersion) || [])[1]);
+    const z = (J.spin && J.spin.z9) || {}, zi = z.i || {}, za = z.axis || {};
+    if (!(vH >= 5 && vL >= 4 && J.libVersion === L.LIB_VERSION)) bad.push('② 正本の版(器 5 以上・lib 4 以上・lib と同じ): ' + J.version + ' / ' + J.libVersion);
+    if (!(zi.heat === 0 && zi.q === 0 && zi.spinE === 0 && zi.spinZero === true && zi.ledgerDiff === 0)) bad.push('② Z9 の本の動き(熱・Q・SpinE・自転・帳簿の差がちょうど 0): ' + js([zi.heat, zi.q, zi.spinE, zi.sEnd, zi.ledgerDiff]));
+    if (!(za.sameAsNoGyro === true && za.movedRad > 0)) bad.push('② Z9 の軸(写しとビットで同じ・動いた): ' + js([za.sameAsNoGyro, za.movedRad]));
+    if (!(z.prev && z.prev.holds === false && L.z9Prev371(zi) === false)) bad.push('② 前の期待(Q > 0 で熱に数える)が記録で偽でない');
+    if (!(Array.isArray(z.near) && z.near.length === L.DECL.z9NearSpins.length && z.near.every((r) => r.q > 0))) bad.push('② 自転を 0 に近づけた記録(Q > 0)');
+    if (!(J.gates && J.gates.s_z9 === true && J.gates.s_z9_axis === true && J.ok === true)) bad.push('② 正本の門 s_z9・s_z9_axis・ok');
+    cases.push(`② 正本 ${J.version}/${J.libVersion}: Z9 の熱 ${zi.heat}・Q ${zi.q}・自転の終わり ${zi.sEnd}・軸が写しとビットで同じ ${za.sameAsNoGyro}(動いた角 ${za.movedDeg}°)・前の期待 ${z.prev && z.prev.holds}・自転 → 0 の Q ${(z.near || []).map((r) => r.spin + ':' + r.q).join('・')}`);
+    // ③ 対象の html で軽く測り直す
+    const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+    if (H.errors.length) bad.push('③ html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+    const bk = H.HP.allPresets().find((q) => q.id === 'twoBodyGyro3d'), cl = (x) => JSON.parse(js(x));
+    const run3 = (spin, gyro) => { const q = cl(bk); q.bodies[0].spin = spin; if (gyro) q.bodies[0].gyro = gyro; else delete q.bodies[0].gyro;
+      const v = H.HP.validatePreset(q); if (!v.ok) return { err: (v.errors || []).join('/') };
+      const S = H.HP.coord3d.makeSim(); S.build(v.preset); const s0 = [S.sax[0], S.say[0], S.saz[0]]; for (let k = 0; k < 360; k++) S.step(q.physics.stepDt);
+      return { s0, ax: [S.sax[0], S.say[0], S.saz[0]], pos: [S.x[0], S.y[0], S.z[0], S.x[1], S.y[1], S.z[1]], spin: S.spin[0], st: S._rdGyroOn ? H.evalExpr('inertialDrag3GyroStateOf')(S) : null }; };
+    const g3 = { g: 0.3, rho: 0 }, a3 = run3(0, g3), n3 = run3(0, null), e3 = run3(1e-6, g3);
+    if (a3.err || n3.err || e3.err) bad.push('③ 写しを受理しない: ' + [a3.err, n3.err, e3.err].filter(Boolean).join(' ; '));
+    else {
+      const sameB = (x, y) => x.length === y.length && x.every((v, i) => Object.is(v, y[i]));
+      const mv = Math.acos(Math.max(-1, Math.min(1, a3.s0[0] * a3.ax[0] + a3.s0[1] * a3.ax[1] + a3.s0[2] * a3.ax[2])));
+      if (!(sameB(a3.ax, n3.ax) && sameB(a3.pos, n3.pos) && Object.is(a3.spin, 0) && mv > 0)) bad.push('③ 自転 0: 軸・位置が写しとビットで同じでない/自転が動いた/軸が動かない');
+      if (!(a3.st && a3.st.q === 0 && a3.st.heat === 0 && a3.st.spinE === 0)) bad.push('③ 自転 0: Q・熱・SpinE が 0 でない: ' + js(a3.st && [a3.st.q, a3.st.heat, a3.st.spinE]));
+      if (!(e3.st && e3.st.q > 0)) bad.push('③ 否定の対照: 自転 1e-6 の受け手の Q が 0(gyro の経路を通っていない)');
+      cases.push(`③ 🔄 の写し 360 步: 自転 0 は写しと軸・位置がビットで同じ(動いた角 ${mv} rad)・Q ${a3.st && a3.st.q}/否定の対照 自転 1e-6 の Q ${e3.st && e3.st.q}`);
+    }
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.gyrozero372a', bad.length === 0,
+    `**自転 0 の受け手は、軸引きずりの回しでそのまま運ばれる**(第372便a・原仮定者の文(2026-12-20)・R587 —— 本 🔄 twoBodyGyro3d・器 tests/exp-w368a-gyro.mjs の Z9): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+
+// ---- 第372便a: docs.gyrozero372a は別の最上位のブロック。世代切替は上と同じ
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w368a-gyro.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w368a-gyro.mjs');
+  const htmlTx372a = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx372a.indexOf('{ id:"twoBodyGyro3d",') >= 0)) {
+    console.log('SKIP docs.gyrozero372a(第372便a の自転 0 の受け手の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  const bad = [], cases = [];
+  try {
+    const q1 = '「自転軸を軸引きずりの軸に向ける力が歳差の経路。自転ゼロの場合は、軸引きずりの回転が自転をそのまま引きずる」(2026-12-20)';
+    const q2 = '「トルクの式の自転速度は、前回ステップの慣性回転と引きずり回転の合成。ただし、引きずり回転は、毎回リセットする。';
+    const ph = rd('docs/PHYSICS.md'), i0 = ph.indexOf('\n〔第372便a — '), iF = ph.indexOf('\n〔第371便 — 統括'), iN = ph.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表');
+    const sec = i0 >= 0 ? ph.slice(i0, Math.min(...[ph.indexOf('\n〔', i0 + 2), iN].filter((x) => x > i0))) : '';
+    if (!(i0 > iF && iF >= 0 && iN > i0)) bad.push('① PHYSICS〔第372便a〕の位置(〔第371便 — 統括〕の後・§7 の前)');
+    const need = ['〔第372便a — 自転 0 の受け手は、軸引きずりの回しでそのまま運ばれる', q1, q2, '(2026-11-23)', 'twoBodyGyro3d', 'behavior.gyrozero372a', '統括の検証項目 R587'];
+    const miss = need.filter((w) => sec.indexOf(w) < 0);
+    if (miss.length) bad.push('① PHYSICS〔第372便a〕の必須の語: ' + miss.join('・').slice(0, 200));
+    cases.push(`① PHYSICS〔第372便a〕(位置・必須の語 ${need.length - miss.length}/${need.length})`);
+    const priv = /第\d+報|AN\d{2,}|回答 \d+|BL-\d+/;
+    if (priv.test(sec)) bad.push('② 足した節に来歴の番号の語');
+    const pm = rd('tools/post-merge-qa.sh');
+    if (!(pm.indexOf('# ==== 第372便a の塊(ここから') >= 0 && pm.indexOf('behavior.gyrozero372a') >= 0 && pm.indexOf('docs.gyrozero372a') >= 0)) bad.push('② post-merge の塊');
+    cases.push('② 来歴の番号の語なし・post-merge の塊');
+  } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.gyrozero372a', bad.length === 0,
+    `**自転 0 の受け手の文書**(第372便a・R587 —— PHYSICS〔第372便a〕・post-merge): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第372便a の塊(ここまで)====
 // ==== 第369便p の塊(ここから —— behavior.paper1decl369p・docs.paper1decl369p の 2 ブロック。root は SKIP)====
 // ---- 第369便p: **論文1 の主役の本 6 本(⏱️ gclock・🛰️ grcal・🕰️ grcalGps・🌟 grcalLight・⏲️ grcalShapiro・🔭 blens)の宣言 geoPN=1(1PN 準拠)と照合の表**
 // ----   (新設 —— 器 tests/exp-w369p-paper1decl.mjs〔html を読む —— loadHtmlHeadless〕・lib tests/lib-w369p-paper1decl.mjs・正本 tests/out/paper1decl-369p.json)。
@@ -143831,6 +143924,45 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第370便d の塊(ここまで)====
+// ==== 第372便e の塊(ここから —— docs.doppler372e の 1 ブロック。root は SKIP)====
+// ---- 第372便e(原仮定者の文(2026-12-21)「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」・統括の検証項目 R588):
+// ----   **光のドップラー効果の読み口 HP.dfmDoppler1d と器 tests/exp-w370d-dopplershift.mjs を、2026-12-14 の並びの式と 2026-12-16 の手順へ戻した**(読み口と器の照らしは
+// ----   behavior.doppler1d371e〔版上げ〕・器の作り直しは behavior.dopplershift370d)。世代切替 = beta 対象 ∧ 対象の html の読み口の札が 2026-12-14 ∧ 器が在る。
+// ----   docs.doppler372e: ① PHYSICS〔第372便e〕(〔第371便 — 統括〕の後・§7 の前)の位置と必須の語(原仮定者の文 3 つ —— 2026-12-21・2026-12-14・2026-12-16 —— を字のまま・
+// ----     取り下げた定義の札・鍵の名・記録の例の数〈正本の字〉)② 来歴の番号の語なし・post-merge の塊
+{
+  const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
+  const htmlTx372e = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && htmlTx372e.indexOf('\nfunction dfmDoppler1d(') >= 0 && htmlTx372e.indexOf('definition:"2026-12-14"') >= 0)) {
+    console.log('SKIP docs.doppler372e(第372便e の光のドップラーの戻しの前の世代か beta 対象でない — ' + TARGET + ')');
+  } else {
+    const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+    const bad = [], cases = [];
+    try {
+      const J = JSON.parse(rd('tests/out/dopplershift-w370d.json') || 'null');
+      const ph = rd('docs/PHYSICS.md'), i0 = ph.indexOf('\n〔第372便e — '), iF = ph.indexOf('\n〔第371便 — 統括'), iN = ph.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表');
+      const sec = i0 >= 0 ? ph.slice(i0, Math.min(...[ph.indexOf('\n〔', i0 + 2), iN].filter((x) => x > i0))) : '';
+      if (!(i0 > iF && iF >= 0 && iN > i0)) bad.push('① PHYSICS〔第372便e〕の位置(〔第371便 — 統括〕の後・§7 の前)');
+      const need = ['〔第372便e — 光のドップラー効果を、通常の式に戻した',
+        '「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」(2026-12-21)', '「移動速度は、光が進む方向の成分」(2026-12-21)',
+        '「f_2 = f_1 * ((c_2-v_2)/c_2)/((c_1-v_1)/c_1) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」(2026-12-14)',
+        '「DFMでは、f_1から、λ_0を介して、f_2を求める計算手順を推奨する」', '取り下げた定義', '`HP.dfmDoppler1d`', '`lambda0`', '`gates1214`', '`behavior.doppler1d371e`', '`docs.doppler372e`', '統括の検証項目 R588']
+        .concat(J && J.cases && J.cases.e ? [String(J.cases.e.d1214)] : ['(正本が読めない)']);
+      const miss = need.filter((w) => sec.indexOf(w) < 0);
+      if (miss.length) bad.push('① PHYSICS〔第372便e〕の必須の語: ' + miss.join('・').slice(0, 200));
+      cases.push(`① PHYSICS〔第372便e〕(位置・必須の語 ${need.length - miss.length}/${need.length})`);
+      const priv = /第\d+報|AN\d{2,}|回答 \d+|BL-\d+|「\d{3,4}: /;
+      if (priv.test(sec)) bad.push('② 足した節に来歴の番号の語(原仮定者の文の頭の番号を含む)');
+      const pm = rd('tools/post-merge-qa.sh');
+      if (!(pm.indexOf('# ==== 第372便e の塊(ここから') >= 0 && pm.indexOf('docs.doppler372e') >= 0)) bad.push('② post-merge の塊');
+      cases.push('② 来歴の番号の語なし・post-merge の塊');
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.doppler372e', bad.length === 0,
+      `**光のドップラー効果を、通常の式に戻した文書**(第372便e・R588 —— PHYSICS〔第372便e〕・post-merge): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+}
+// ==== 第372便e の塊(ここまで)====
 // ==== 第370便f の塊(ここから —— behavior.keplerdesk370f・docs.keplerdesk370f の 2 ブロック。root は SKIP)====
 // ---- 第370便f(統括の検証項目 R580): **周期と長半径の関係の机の器**(tests と文書だけ —— アプリ・エンジン・内蔵の本・状態の札〈立っていない〉は変えない)
 // ----   (新設 —— 器 tests/exp-w370f-keplerdesk.mjs〔html を読まない・ファイルを読まない純関数〕・正本 tests/out/keplerdesk-w370f.json・段 keplerdesk-370f)。世代切替 = beta 対象 ∧ 器が在る。
@@ -143992,6 +144124,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     正本の列とビットで同じ(同じ字の式 —— 器は html を読まない)③ 零試験(場が同じ・止まる / 同じ速度)で比が 1(丁度)④ 拒否(ベクトル・横切る成分の名・配列・
 // ----     局所光速以上の速さ・有限でない入力)の文 ⑤ 計算の物理に繋がない(関数の本文に sim・step・photon の字が無い・2 回呼んで同じ)
 // ----     ⑥ 器の版 -2・門 gates1219 の 3 つが真・記録の動く例と式の差は門にしない(正本の記録 record.d1219 の札)
+// ----   第372便e(R588 —— 版上げ。原仮定者の文(2026-12-21)「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」):
+// ----     読み口を 2026-12-14 の並びの式と 2026-12-16 の手順(f₁ → λ₀ → f₂)へ戻した。① 注の原文の字を 2026-12-21・2026-12-14・2026-12-16 へ(2026-12-19 の字は〈取り下げた定義〉の注)
+// ----     ② 比べる相手を器の正本の 2026-12-14 の列・2026-12-16 の手順の列へ(ビットで同じ)・読み口は取り下げた因子と f₀ を返さない ③ c₀ を介した鎖の零試験を λ₀ で
+// ----     ⑥ 器の版 -3 以上・門 gates1214 の 4 つと、取り下げた定義の門 gates1219 の 3 つが真(合わせた判定 ok に入れ続ける)・記録 record.d1219 の札〈取り下げた定義〉
 {
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
@@ -144015,31 +144151,34 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         // ① 読み口と原文の字
         const i0 = htmlTx371e.indexOf('\nfunction dfmDoppler1d('), i1 = htmlTx371e.indexOf('\n}\n', i0), body = htmlTx371e.slice(i0, i1 + 2);
         const head = htmlTx371e.slice(Math.max(0, i0 - 4000), i0);
-        const WANT = ['f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)',
-          'f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)', 'f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))',
-          '「λ_0 = c_0 / f_0」', '原仮定者の文(2026-12-19 —— 原文のまま)', '視線に沿った 1 次元', '開いている問い'];
+        //   第372便e: 注の原文の字は 2026-12-21 の文・2026-12-14 の並びの式・2026-12-16 の手順(2026-12-19 の移動速度による変換は〈取り下げた定義(2026-12-21)〉の注)
+        const WANT = ['原仮定者の文(2026-12-21 —— 原文のまま)', '「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」', '「移動速度は、光が進む方向の成分」',
+          '「f_2 = f_1 * ((c_2-v_2)/c_2)/((c_1-v_1)/c_1) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」', '「DFMでは、f_1から、λ_0を介して、f_2を求める計算手順を推奨する」',
+          '「c_0 / λ_0 = f_1 * 1/((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2)」', '「λ_0 = (c_0 / f_1) * ((c_1-v_1)/c_1)) / ((1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2))」',
+          '「f_2 = ((c_0/λ_0) * ((c_2-v_2)/c_2)) / ((1-(v_2/c_2)^2)^(1/2) * (c_2 / c_0)^(1/2))」', '取り下げた定義(2026-12-21)', '視線に沿った 1 次元'];
         const miss = WANT.filter((w) => head.indexOf(w) < 0);
         if (typeof D !== 'function') bad.push('① HP.dfmDoppler1d が無い');
         if (miss.length) bad.push('① 読み口の注に原文の字が無い: ' + miss.join(' / '));
         cases.push(`① 読み口 HP.dfmDoppler1d・注に原文の字 ${WANT.length - miss.length}/${WANT.length}`);
         // ② 器の正本の 6 例とビットで同じ
-        const KEYS = [['motion', 'd1219Motion'], ['lorentz', 'd1219Lorentz'], ['gravity', 'd1219Gravity'], ['ratio', 'd1219'], ['f0', 'd1219F0'], ['lambda0', 'd1219Lambda0'], ['f2FromF0', 'd1219F2FromF0']];
+        //   第372便e: 比べる相手は 2026-12-14 の並びの式の列と 2026-12-16 の手順の列(返す鍵 lambda0 は同じ名で中身が 2026-12-16 の λ₀)
+        const KEYS = [['motion', 'd1214Motion'], ['lorentz', 'd1214Lorentz'], ['gravity', 'd1214Gravity'], ['ratio', 'd1214'], ['c0OverLambda0', 'd1216C0OverLambda0'], ['lambda0', 'd1216Lambda0'], ['f2FromLambda0', 'd1216F2']];
         let nSame = 0;
         for (const n of Object.keys(X.DECL.carryRef)) {
           const C = J.cases[n], I = C && C.in1219;
           if (!I) { bad.push('② 正本の例 ' + n + ' に入力 in1219 が無い'); continue; }
           const r = D({ c1: I.c1, v1: I.v1, c2: I.c2, v2: I.v2, c0: I.c0 });
-          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a) : ['ok'];
+          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a).concat(['f0', 'f2FromF0'].filter((k) => k in r)).concat(r.definition === '2026-12-14' && r.procedure === '2026-12-16' && r.version === 2 ? [] : ['definition/procedure/version']) : ['ok'];
           if (off.length) bad.push('② 例 ' + n + ' で読み口と正本の列が違う: ' + off.join(','));
           else nSame++;
         }
-        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 因子・合わせた比・f₀・λ₀・f₀ からの f₂ が正本の列とビットで同じ`);
+        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 つの要素・並びの比・c₀/λ₀・λ₀・λ₀ からの f₂ が正本の 2026-12-14・2026-12-16 の列とビットで同じ(取り下げた因子と f₀ は返さない・札 2026-12-14/2026-12-16・版 2)`);
         // ③ 零試験
         const z1 = D({ c1: 0.8, v1: 0, c2: 0.8, v2: 0 }), z2 = D({ c1: 1, v1: 0.3, c2: 1, v2: 0.3 }), z3 = D({ c1: 1, v1: 0, c2: 1, v2: 0, c0: 1, f1: 7 });
         if (!(z1.ok && z1.motion === 1 && z1.lorentz === 1 && z1.gravity === 1 && z1.ratio === 1)) bad.push('③ 場が同じ・止まる で比が 1 でない');
         if (!(z2.ok && z2.ratio === 1)) bad.push('③ 場が同じ・同じ速度 で比が 1 でない');
-        if (!(z3.ok && z3.f0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromF0 === 7 && z3.f2 === 7)) bad.push('③ c₀ を介した鎖(止まる・c₁ = c₂ = c₀)で f₀ = f₂ = f₁ でない');
-        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・c₀ を介した鎖で f₀ = f₂ = f₁(丁度)');
+        if (!(z3.ok && z3.c0OverLambda0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromLambda0 === 7 && z3.f2 === 7)) bad.push('③ λ₀ を介した手順(止まる・c₁ = c₂ = c₀)で c₀/λ₀ = f₂ = f₁ でない');
+        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・λ₀ を介した手順で c₀/λ₀ = f₂ = f₁(丁度)');
         // ④ 拒否
         const rj = [[D({ c1: 1, v1: [0.5, 0.1], c2: 1, v2: 0 }), 'vector'], [D({ c1: 1, v1: { x: 0.5 }, c2: 1, v2: 0 }), 'vector'], [D([1, 0.5, 1, 0]), 'vector'],
           [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, vPerp: 0.1 }), 'key'], [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, n: [0, 1] }), 'key'],
@@ -144054,16 +144193,17 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (JSON.stringify(k1) !== JSON.stringify(k2)) bad.push('⑤ 2 回呼んで違う');
         cases.push('⑤ 関数の本文に sim・step・photon の字が無い・2 回呼んで同じ');
         // ⑥ 器の版・門
-        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 2)) bad.push('⑥ 器の版が -2 より前');
-        const G9 = X.gates1219Of(J);
-        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 門 gates1219 を正本の値で作り直して違うか、門が偽');
-        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札か、干渉計の段の数');
-        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1219.toPrecision(7) + ' 対 ' + J.cases[n].carried.toPrecision(7)).join('・');
-        cases.push(`⑥ 器 ${J.version}・門 gates1219 ${Object.values(G9).filter(Boolean).length}/3・記録(門ではない —— 2026-12-19 の式 対 運んだ比)${mv}`);
+        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 3)) bad.push('⑥ 器の版が -3 より前');
+        const G9 = X.gates1219Of(J), G4 = X.gates1214Of(J);
+        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 取り下げた定義の門 gates1219 を正本の値で作り直して違うか、門が偽');
+        if (!(JSON.stringify(G4) === JSON.stringify(J.gates1214) && Object.keys(G4).length === 4 && Object.values(G4).every((v) => v === true) && J.ok === true)) bad.push('⑥ 門 gates1214 を正本の値で作り直して違うか、門が偽か、ok が偽');
+        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && /取り下げた定義\(2026-12-21\)/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札〈取り下げた定義〉か、干渉計の段の数');
+        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1214.toPrecision(8) + ' 対 ' + J.cases[n].carried.toPrecision(8)).join('・');
+        cases.push(`⑥ 器 ${J.version}・門 gates1214 ${Object.values(G4).filter(Boolean).length}/4(2026-12-14 の式 対 運んだ比 ${mv})・取り下げた定義の門 gates1219 ${Object.values(G9).filter(Boolean).length}/3`);
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.doppler1d371e', bad.length === 0,
-      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-19 の列の照らし**(第371便e・R585 —— 入力は視線に沿った 1 次元だけ・**記録の動く例が式と合わない事は、門にしない**): ${cases.join(' / ')}`
+      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-14 の式・2026-12-16 の手順の列の照らし**(第371便e・R585/第372便e・R588 —— 入力は視線に沿った 1 次元だけ・2026-12-19 の式は取り下げた定義の記録): ${cases.join(' / ')}`
       + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
   }
   })();   // 第310便c(heap)

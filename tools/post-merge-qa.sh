@@ -2279,6 +2279,16 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.keplerdesk370f docs.keplerdesk370f"
 #   (behavior.doppler1d371e —— 読み口 HP.dfmDoppler1d と器の正本の列がビットで同じ・零試験・拒否の文・計算の物理に繋がない / behavior.boxrotlong371e —— 記録の欄 long の形・門は今のまま)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.doppler1d371e behavior.boxrotlong371e"
 # ==== 第371便e の塊(ここまで)====
+# ==== 第372便a の塊(ここから)====
+# 第372便a(統括の検証項目 R587 —— 自転 0 の受け手は gyro の入口を通らず、軸引きずりの回しでそのまま運ばれる): 枝 a の新設 2 本
+#   (behavior.gyrozero372a —— html の入口の字・正本の Z9 の欄・軽い測り直しと否定の対照 / docs.gyrozero372a —— PHYSICS〔第372便a〕・この塊)と、器 gyro-368a の版上げ(Z9 の期待と軸の欄)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyrozero372a docs.gyrozero372a behavior.gyro368a"
+# ==== 第372便a の塊(ここまで)====
+# ==== 第372便e の塊(ここから)====
+# 第372便e(統括の検証項目 R588 —— 光のドップラー効果の読み口と器を 2026-12-14 の並びの式と 2026-12-16 の手順へ戻した): 枝 e の新設 1 本
+#   (docs.doppler372e —— PHYSICS〔第372便e〕・この塊)と、版上げ(behavior.doppler1d371e —— 比べる相手を新しい列へ)・器 dopplershift-370d の版 -3
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.doppler372e behavior.doppler1d371e behavior.dopplershift370d"
+# ==== 第372便e の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
