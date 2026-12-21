@@ -142512,7 +142512,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     自転 0 の受け手は、gyro の宣言だけを外した写しと軸・位置がビットで同じで Q 0/否定の対照 —— 自転 1e-6 の受け手は gyro の経路を通り Q > 0(自転 0 で跳ぶ)
 // ----   docs.gyrozero372a: PHYSICS〔第372便a〕(〔第371便 — 統括〕の後・§7 の前)の位置・必須の語(原仮定者の文 2 つ・本の id・鍵)・来歴の番号の語なし・post-merge の塊
 {
-  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w368a-gyro.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w368a-gyro.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'gyro-w368a.json');
   const htmlTx372a = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx372a.indexOf('{ id:"twoBodyGyro3d",') >= 0)) {
