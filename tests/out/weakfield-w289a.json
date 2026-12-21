@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第289便a",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:45:06.866Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-20T23:53:43.679Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    }
   ],
   "code": [
@@ -100,7 +100,7 @@
    "segments": 1169,
    "closureShare": 0.2798
   },
-  "scopeSha256": "85f2ae4b5877f7c759cd28ad3acfa47bd9fd30afd761730ed6ebe2e41bf99c44",
+  "scopeSha256": "466f860d25a6202d590c3434e203cd43a08680b1456901b55f43d0ba1f83fd3a",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -423,7 +423,7 @@
     "end": "maxSteps",
     "steps": 200000,
     "secondOrderRef": 0.00002945243112740431,
-    "wallSec": 0.037
+    "wallSec": 0.045
    },
    {
     "b": 20000,
@@ -435,7 +435,7 @@
     "end": "maxSteps",
     "steps": 200000,
     "secondOrderRef": 0.000014726215563702155,
-    "wallSec": 0.028
+    "wallSec": 0.034
    }
   ],
   "clocksOk": true,
@@ -595,5 +595,5 @@
   "shapiroMicros": 281.01037643046584
  },
  "recordNote": "HP.grSI() の式レベル出力の引用(🛰 grcal —— 再測ではない)",
- "elapsedS": 1.14
+ "elapsedS": 1.048
 }

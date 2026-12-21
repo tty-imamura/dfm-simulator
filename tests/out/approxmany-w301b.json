@@ -396,7 +396,7 @@
     ],
     "resMax": 6.07834e-16,
     "fail": 0,
-    "wallSec": 0.98
+    "wallSec": 0.576
    },
    "B": {
     "bands": [
@@ -1214,13 +1214,13 @@
  "ok": true,
  "timing": {
   "accept": {
-   "wallSec": 0.024
+   "wallSec": 0.021
   },
   "zero": {
-   "wallSec": 1.871
+   "wallSec": 1.539
   },
   "effect": {
-   "wallSec": 2.314
+   "wallSec": 1.593
   },
   "remeasure": {
    "wallSec": 0.001
@@ -1229,19 +1229,19 @@
    "wallSec": 0.001
   }
  },
- "elapsedS": 4.211,
+ "elapsedS": 3.155,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第301便b",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:44:53.797Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-20T23:54:27.139Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    },
    {
     "file": "tests/out/geo4stable-w299d.json",
@@ -1354,7 +1354,7 @@
    "segments": 1236,
    "closureShare": 0.2934
   },
-  "scopeSha256": "7e46476bbe1cb677c594473a1607f97ee2adcb04730b8710bae6c6d8085adcd5",
+  "scopeSha256": "9fa51ebe94abd741c335b3c0880db8efb3836278dee236209d1e733d5c69e536",
   "scopeComplete": true,
   "inputsStable": [
    {

@@ -3,7 +3,7 @@
  "libVersion": "w310a-shell-lib-1",
  "generator": "tests/exp-w310a-invsq.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
  "ruling": "原仮定者の裁定(第107報)分母に背景宇宙を入れると二重計上 —— 自分が分母に入れば良い・(第109報)AN380 太陽の R_d は cap6500km で固定し m_d の適正値を探索・dragCore(R_d, m_d)と外殻(観測半径, 観測質量 − m_d)の引きずりをそれぞれ計算・決断事項 AN378・AN384・AN385・AN386・AN382・DECISIONS v69 §0b ②・§2・統括の検証項目 R222",
  "invSqVersion": "w310a-invsq-wbg0-1",
  "invSqLaw": "invsq-ball-total-ratio",
@@ -1887,30 +1887,30 @@
     "order": 4,
     "nodes": 384,
     "table": {
-     "wallSec": 0.0003650059
+     "wallSec": 0.0003484575667
     },
     "direct": {
-     "wallSec": 0.0004510227333
+     "wallSec": 0.00051568485
     }
    },
    {
     "order": 8,
     "nodes": 3072,
     "table": {
-     "wallSec": 0.0027156852
+     "wallSec": 0.00338033605
     },
     "direct": {
-     "wallSec": 0.00356473515
+     "wallSec": 0.00391848085
     }
    },
    {
     "order": 16,
     "nodes": 24576,
     "table": {
-     "wallSec": 0.0221399315
+     "wallSec": 0.0218686795
     },
     "direct": {
-     "wallSec": 0.03051669883
+     "wallSec": 0.02874249117
     }
    }
   ]
@@ -2092,43 +2092,43 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.067
+   "wallSec": 0.068
   },
   "C": {
-   "wallSec": 0.002
+   "wallSec": 0.005
   },
   "N": {
-   "wallSec": 0.194
+   "wallSec": 0.159
   },
   "S": {
-   "wallSec": 0.233
+   "wallSec": 0.165
   },
   "E": {
-   "wallSec": 0.479
+   "wallSec": 0.377
   },
   "M": {
    "wallSec": 0.021
   },
   "P": {
-   "wallSec": 2.33
+   "wallSec": 2.347
   },
   "Z": {
-   "wallSec": 0.061
+   "wallSec": 0.066
   }
  },
- "elapsedS": 5.083,
+ "elapsedS": 4.81,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第310便a",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T08:58:00.744Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:11:45.051Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -2253,7 +2253,7 @@
    "segments": 1195,
    "closureShare": 0.2866
   },
-  "scopeSha256": "f034ca03db93ffcc5845453c9d0afe50e00c3145fc4e63304c507c2e0e1aee85",
+  "scopeSha256": "17f1a324028fd88334b3ab20a29073c139a3351dc495ec27a49af0f3cef7dbb5",
   "scopeComplete": true,
   "inputsStable": [
    {

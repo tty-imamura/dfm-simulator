@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第285便a",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T07:04:21.110Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-20T23:59:35.106Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732226,
-    "sha256": "c9bc01890378b4dfa8f04c16812291d7af276a19ea7a2d2c94f21b7c1c890a4b",
-    "mtime": "2026-12-20T06:46:46.294Z"
+    "bytes": 1734300,
+    "sha256": "d2a812e2742d597c59c2b0b3a12660c860a5e7d2d1b17164a5975154965944dc",
+    "mtime": "2026-12-20T23:54:28.000Z"
    }
   ],
   "code": [
@@ -131,7 +131,7 @@
    "segments": 1168,
    "closureShare": 0.2796
   },
-  "scopeSha256": "b3d3f3740bd86488910f8d42eb26d279fe76f33fcdecd2ba4722c6987e411300",
+  "scopeSha256": "fd08282f49ae0d32875231094aa446c59c1f4a03de7cf211d5dc196418638b3c",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -1793,7 +1793,7 @@
   "after": {
    "source": "canon",
    "file": "tests/out/calaudit-w249.json",
-   "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
+   "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6"
   },
   "table": [
    {
@@ -1995,7 +1995,7 @@
       "needPeriastra": 20,
       "periastraOk": false,
       "stoppedBy": "declared-max-steps",
-      "wallSec": 93.3,
+      "wallSec": 95.513,
       "tags": [
        "dt"
       ],
@@ -2010,5 +2010,5 @@
   ],
   "note": null
  },
- "elapsedS": 167.073
+ "elapsedS": 143.217
 }

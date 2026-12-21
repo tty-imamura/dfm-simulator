@@ -3,7 +3,7 @@
  "libVersion": "w309a-invsq-lib-1",
  "generator": "tests/exp-w309a-invsq.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
  "ruling": "原仮定者の裁定(第103報)正確な引きずり(修正版)①球体による引きずり ②各引きずりは慣性決定力(質量に比例・距離の二乗に反比例)に比例しトータルの慣性決定力(背景・自分自身の体積平均を含む)で割る ③球の半径は dragCore の半径 ⑤回転は引きずる側の球の近い側と遠い側の移動の差分 ⑥軸は引きずられる側の球の近い側と遠い側の回転引きずりの差分 ⑦鏡映の向き ⑧軸方向で弱い・第104報 AN363(dragCore の既定)・決断事項 AN359・AN363・統括の検証項目 R218",
  "invSqVersion": "w310a-invsq-wbg0-1",
  "invSqLaw": "invsq-ball-total-ratio",
@@ -2406,43 +2406,43 @@
  "ok": true,
  "timing": {
   "Q": {
-   "wallSec": 1.75
+   "wallSec": 1.061
   },
   "P": {
-   "wallSec": 0.01
+   "wallSec": 0.007
   },
   "A": {
-   "wallSec": 0.261
+   "wallSec": 0.262
   },
   "E": {
    "wallSec": 0.303
   },
   "T": {
-   "wallSec": 0.025
+   "wallSec": 0.029
   },
   "B": {
-   "wallSec": 0.13
+   "wallSec": 0.119
   },
   "D": {
-   "wallSec": 0.182
+   "wallSec": 0.169
   },
   "G": {
-   "wallSec": 0.05
+   "wallSec": 0.041
   }
  },
- "elapsedS": 4.443,
+ "elapsedS": 3.643,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第309便a",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:45:00.181Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:11:57.828Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -2571,7 +2571,7 @@
    "segments": 1196,
    "closureShare": 0.2864
   },
-  "scopeSha256": "1f27d1ec3b9d6866ca88e69e57378dec3614f13375750467732d2b3d9979a9bf",
+  "scopeSha256": "11118b00822900cb1a4d81dcd7e39b5a1850291af9d9f5221d1bd7887bd6ac90",
   "scopeComplete": true,
   "inputsStable": [
    {

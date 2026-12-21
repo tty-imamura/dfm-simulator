@@ -2,7 +2,7 @@
  "version": "w315b-rsexcess-1",
  "generator": "tests/exp-w315b-rsexcess.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
  "ruling": "決断事項 AN415 観測半径を超えた R_d の表示を、観測半径を超えたシュヴァルツシルト半径 r_s の表示に変更(r_s は全質量と本の G_0・c_0 から・DFM による地平面の判定ではない・R_d の受理と警告と読み口は残す)・原仮定者の裁定(第117報)AN414 の記号・K1 の境界の 1 点・統括の検証項目 R243",
  "units": {
   "book": {
@@ -1378,40 +1378,40 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0.021
+   "wallSec": 0.026
   },
   "E": {
    "wallSec": 0.004
   },
   "F": {
-   "wallSec": 0.016
+   "wallSec": 0.007
   },
   "V": {
-   "wallSec": 0.02
+   "wallSec": 0.016
   },
   "Z": {
-   "wallSec": 0.114
+   "wallSec": 0.073
   },
   "B": {
-   "wallSec": 11.14
+   "wallSec": 5.876
   },
   "K": {
-   "wallSec": 0.091
+   "wallSec": 0.089
   }
  },
- "elapsedS": 14.56,
+ "elapsedS": 7.751,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第315便b",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:39:55.599Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:11:34.086Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    }
   ],
   "code": [
@@ -1484,7 +1484,7 @@
    "segments": 1193,
    "closureShare": 0.2852
   },
-  "scopeSha256": "52f6249ce4a87dba70357ab45e395a762eb1e2d92e0df88c5a33060c5c3cd2bb",
+  "scopeSha256": "d7ac4396cce9601817709718da87293825601e7dcb6c39b90d98096d1589322e",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

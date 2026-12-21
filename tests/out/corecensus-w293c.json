@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第293便c",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:44:40.391Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-20T23:54:20.459Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    }
   ],
   "code": [
@@ -89,7 +89,7 @@
    "segments": 1171,
    "closureShare": 0.2818
   },
-  "scopeSha256": "ea52088a2ab422317334fd428a704160286e5dddb8ec560542297c52dc5de809",
+  "scopeSha256": "5744a703a234b4e7c533f0aaac07a298d4cb49a09df4c1d445188f1ea64921f3",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -9819,7 +9819,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.131,
+    "wallSec": 0.10999999999999999,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -9889,7 +9889,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.057999999999999996,
+    "wallSec": 0.049,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -9959,7 +9959,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.5569999999999999,
+    "wallSec": 0.628,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -10031,7 +10031,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.047,
+    "wallSec": 0.062,
     "cls": "C",
     "why": "差 0・軸の鍵(tilt)",
     "removable": false,
@@ -10105,7 +10105,7 @@
      "desc": 90,
      "physics": []
     },
-    "wallSec": 1.061,
+    "wallSec": 1.066,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10177,7 +10177,7 @@
      "desc": 80,
      "physics": []
     },
-    "wallSec": 0.168,
+    "wallSec": 0.091,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10251,7 +10251,7 @@
      "desc": 89,
      "physics": []
     },
-    "wallSec": 0.2,
+    "wallSec": 0.094,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10323,7 +10323,7 @@
      "desc": 38,
      "physics": []
     },
-    "wallSec": 0.10999999999999999,
+    "wallSec": 0.068,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10397,7 +10397,7 @@
      "desc": 29,
      "physics": []
     },
-    "wallSec": 0.844,
+    "wallSec": 0.489,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数・8 量が動いた",
     "removable": false,
@@ -10463,7 +10463,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.10200000000000001
+    "wallSec": 0.07100000000000001
    }
   ]
  },
@@ -10504,7 +10504,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.10300000000000001
+    "wallSec": 0.088
    },
    {
     "id": "earthMoonOnly3d",
@@ -10541,7 +10541,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.067
+    "wallSec": 0.04
    },
    {
     "id": "plutoCharonInertialFit",
@@ -10578,7 +10578,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.107
+    "wallSec": 0.093
    }
   ]
  },
@@ -10710,5 +10710,5 @@
   "rule": "A ∧ 在位 ∧ 較正の在位でない ∧ 主張・説明・本の宣言がコアを読まない ∧ 観測層(T_obs・Q・lSw)の差 0(QA・samplestatus の参照は器の外で文書に書く)"
  },
  "ok": true,
- "elapsedS": 4.278
+ "elapsedS": 3.473
 }

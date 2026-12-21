@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第294便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:38:22.436Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:16:46.744Z",
   "inputs": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732226,
-    "sha256": "c9bc01890378b4dfa8f04c16812291d7af276a19ea7a2d2c94f21b7c1c890a4b",
-    "mtime": "2026-12-20T06:46:46.294Z"
+    "bytes": 1734300,
+    "sha256": "d2a812e2742d597c59c2b0b3a12660c860a5e7d2d1b17164a5975154965944dc",
+    "mtime": "2026-12-20T23:54:28.000Z"
    },
    {
     "file": "tests/data-w311c-regensec.json",
@@ -73,7 +73,7 @@
    "segments": 1167,
    "closureShare": 0.2839
   },
-  "scopeSha256": "86d76657a580da39684f71221871db0ae7d382610540430a403bc08223fefcf2",
+  "scopeSha256": "a7cca8aed30db7e0101ae96102c911a16f219a4226b93728db0474a2bef1c93d",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -179,7 +179,7 @@
  "sources": {
   "calaudit": {
    "file": "tests/out/calaudit-w249.json",
-   "generatedAt": "2026-12-20T06:46:46.086Z"
+   "generatedAt": "2026-12-20T23:54:27.820Z"
   },
   "qa": {
    "file": "tests/out/qa-results-full-beta.json",
@@ -201,8 +201,8 @@
      "n": 127,
      "dt": 0.016,
      "steps": 2042988,
-     "wallSec": 93.3,
-     "rateStepsPerSec": 23337,
+     "wallSec": 95.513,
+     "rateStepsPerSec": 17841,
      "targets": [
       "C環内縁",
       "ミマス",
@@ -217,8 +217,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 40000000,
-     "wallSec": 52.05,
-     "rateStepsPerSec": 227273,
+     "wallSec": 53.611,
+     "rateStepsPerSec": 204082,
      "targets": [
       "カロン"
      ],
@@ -236,8 +236,8 @@
      "n": 94,
      "dt": 0.016,
      "steps": 1075028,
-     "wallSec": 38.519,
-     "rateStepsPerSec": 24450,
+     "wallSec": 38.537,
+     "rateStepsPerSec": 27778,
      "targets": [
       "ミランダ",
       "アリエル",
@@ -254,8 +254,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 40000000,
-     "wallSec": 33.691,
-     "rateStepsPerSec": 476190,
+     "wallSec": 27.969,
+     "rateStepsPerSec": 434783,
      "targets": [
       "月"
      ],
@@ -268,13 +268,32 @@
      "dtQuarter": null
     },
     {
+     "id": "psrB1534",
+     "emoji": "📿",
+     "n": 2,
+     "dt": 0.016,
+     "steps": 13631880,
+     "wallSec": 13.098,
+     "rateStepsPerSec": 476190,
+     "targets": [
+      "B"
+     ],
+     "dtHalf": {
+      "steps": 27263758,
+      "wallSec": null,
+      "skippedBy": null,
+      "reusedFromWallSec": null
+     },
+     "dtQuarter": null
+    },
+    {
      "id": "jupiterGalilean",
      "emoji": "🟠",
      "n": 5,
      "dt": 0.016,
      "steps": 5405815,
-     "wallSec": 11.675,
-     "rateStepsPerSec": 606061,
+     "wallSec": 9.9,
+     "rateStepsPerSec": 645161,
      "targets": [
       "イオ",
       "エウロパ",
@@ -290,32 +309,13 @@
      "dtQuarter": null
     },
     {
-     "id": "psrB1534",
-     "emoji": "📿",
-     "n": 2,
-     "dt": 0.016,
-     "steps": 13631880,
-     "wallSec": 11.333,
-     "rateStepsPerSec": 512821,
-     "targets": [
-      "B"
-     ],
-     "dtHalf": {
-      "steps": 27263758,
-      "wallSec": null,
-      "skippedBy": null,
-      "reusedFromWallSec": null
-     },
-     "dtQuarter": null
-    },
-    {
      "id": "alphaCenAB",
      "emoji": "✨",
      "n": 2,
      "dt": 0.016,
      "steps": 9439328,
-     "wallSec": 8.749,
-     "rateStepsPerSec": 344828,
+     "wallSec": 8.066,
+     "rateStepsPerSec": 338983,
      "targets": [
       "B"
      ],
@@ -323,12 +323,12 @@
       "steps": 18878657,
       "wallSec": null,
       "skippedBy": "reuse-dt2",
-      "reusedFromWallSec": 15.623
+      "reusedFromWallSec": 14.842
      },
      "dtQuarter": {
       "steps": 37757313,
       "wallSec": null,
-      "skippedBy": null,
+      "skippedBy": "reuse",
       "reusedFromWallSec": 31.763
      }
     },
@@ -338,8 +338,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 7280208,
-     "wallSec": 6.48,
-     "rateStepsPerSec": 408163,
+     "wallSec": 6.275,
+     "rateStepsPerSec": 454545,
      "targets": [
       "金星"
      ],
@@ -357,8 +357,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 5932383,
-     "wallSec": 5.586,
-     "rateStepsPerSec": 363636,
+     "wallSec": 6.185,
+     "rateStepsPerSec": 285714,
      "targets": [
       "B"
      ],
@@ -366,12 +366,12 @@
       "steps": 11864765,
       "wallSec": null,
       "skippedBy": "reuse-dt2",
-      "reusedFromWallSec": 8.334
+      "reusedFromWallSec": 8.689
      },
      "dtQuarter": {
       "steps": 23729530,
       "wallSec": null,
-      "skippedBy": null,
+      "skippedBy": "reuse",
       "reusedFromWallSec": 17.401
      }
     },
@@ -381,8 +381,8 @@
      "n": 3,
      "dt": 0.016,
      "steps": 4091814,
-     "wallSec": 5.578,
-     "rateStepsPerSec": 526316,
+     "wallSec": 5.026,
+     "rateStepsPerSec": 833333,
      "targets": [
       "フォボス",
       "ダイモス"
@@ -401,8 +401,8 @@
      "n": 11,
      "dt": 0.016,
      "steps": 668676,
-     "wallSec": 4.467,
-     "rateStepsPerSec": 79681,
+     "wallSec": 4.808,
+     "rateStepsPerSec": 54795,
      "targets": [
       "D68"
      ],
@@ -410,12 +410,12 @@
       "steps": 1337353,
       "wallSec": null,
       "skippedBy": "reuse-dt2",
-      "reusedFromWallSec": 8.742
+      "reusedFromWallSec": 8.631
      },
      "dtQuarter": {
       "steps": 2674708,
       "wallSec": null,
-      "skippedBy": null,
+      "skippedBy": "reuse",
       "reusedFromWallSec": 20.603
      }
     },
@@ -425,8 +425,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 3312950,
-     "wallSec": 2.438,
-     "rateStepsPerSec": 769231,
+     "wallSec": 2.56,
+     "rateStepsPerSec": 555556,
      "targets": [
       "B"
      ],
@@ -444,8 +444,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 2850199,
-     "wallSec": 1.94,
-     "rateStepsPerSec": 1818182,
+     "wallSec": 1.903,
+     "rateStepsPerSec": 740741,
      "targets": [
       "水星"
      ],
@@ -463,8 +463,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 2180354,
-     "wallSec": 1.618,
-     "rateStepsPerSec": 526316,
+     "wallSec": 1.811,
+     "rateStepsPerSec": 833333,
      "targets": [
       "B"
      ],
@@ -482,8 +482,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 1904169,
-     "wallSec": 1.496,
-     "rateStepsPerSec": 869565,
+     "wallSec": 1.375,
+     "rateStepsPerSec": 1538462,
      "targets": [
       "トリトン"
      ],
@@ -496,32 +496,13 @@
      "dtQuarter": null
     },
     {
-     "id": "emAuditSolar",
-     "emoji": "🔆",
-     "n": 3,
-     "dt": 0.016,
-     "steps": 885179,
-     "wallSec": 1.261,
-     "rateStepsPerSec": 350877,
-     "targets": [
-      "月"
-     ],
-     "dtHalf": {
-      "steps": 1770360,
-      "wallSec": null,
-      "skippedBy": null,
-      "reusedFromWallSec": null
-     },
-     "dtQuarter": null
-    },
-    {
      "id": "psrJ1946DFM",
      "emoji": "🩺",
      "n": 2,
      "dt": 0.016,
      "steps": 932492,
-     "wallSec": 0.681,
-     "rateStepsPerSec": 1538462,
+     "wallSec": 0.978,
+     "rateStepsPerSec": 1428571,
      "targets": [
       "B"
      ],
@@ -534,13 +515,32 @@
      "dtQuarter": null
     },
     {
+     "id": "emAuditSolar",
+     "emoji": "🔆",
+     "n": 3,
+     "dt": 0.016,
+     "steps": 885179,
+     "wallSec": 0.912,
+     "rateStepsPerSec": 392157,
+     "targets": [
+      "月"
+     ],
+     "dtHalf": {
+      "steps": 1770360,
+      "wallSec": null,
+      "skippedBy": null,
+      "reusedFromWallSec": null
+     },
+     "dtQuarter": null
+    },
+    {
      "id": "gw150914",
      "emoji": "🎐",
      "n": 2,
      "dt": 0.016,
      "steps": 681306,
-     "wallSec": 0.428,
-     "rateStepsPerSec": 1176471,
+     "wallSec": 0.434,
+     "rateStepsPerSec": 606061,
      "targets": [
       "B"
      ],
@@ -558,8 +558,8 @@
      "n": 2,
      "dt": 0.016,
      "steps": 34013,
-     "wallSec": 0.109,
-     "rateStepsPerSec": 327869,
+     "wallSec": 0.118,
+     "rateStepsPerSec": 281690,
      "targets": [
       "B"
      ],
@@ -577,13 +577,13 @@
     "plutoCharonDiagInput",
     "uranusReal",
     "earthMoonReal",
-    "jupiterGalilean"
+    "psrB1534"
    ],
-   "wallSecDt": 281.399,
-   "wallSecRun": 281.399,
+   "wallSecDt": 279.079,
+   "wallSecRun": 279.079,
    "transcribedSec": {
-    "dtHalf": 32.699,
-    "dtQuarter": 0
+    "dtHalf": 32.162,
+    "dtQuarter": 69.767
    }
   },
   "top5": [
@@ -592,15 +592,15 @@
     "emoji": "💍",
     "n": 127,
     "steps": 2042988,
-    "wallSec": 93.3,
-    "rateStepsPerSec": 23337,
-    "usPerStepLive": 41.633,
-    "stepSecRecord": 87.543,
-    "extractShareLive": 0.315,
-    "splitFrom": "record-rate",
-    "stepSec": 87.543,
-    "extractSec": 5.757,
-    "rateProbeSec": 1.071,
+    "wallSec": 95.513,
+    "rateStepsPerSec": 17841,
+    "usPerStepLive": 42.305,
+    "stepSecRecord": 114.511,
+    "extractShareLive": 0,
+    "splitFrom": "live-ratio",
+    "stepSec": 95.513,
+    "extractSec": 0,
+    "rateProbeSec": 1.401,
     "dtHalf": null,
     "dtQuarter": null
    },
@@ -609,15 +609,15 @@
     "emoji": "🥶",
     "n": 2,
     "steps": 40000000,
-    "wallSec": 52.05,
-    "rateStepsPerSec": 227273,
-    "usPerStepLive": 1.618,
-    "stepSecRecord": 176,
-    "extractShareLive": 0.151,
+    "wallSec": 53.611,
+    "rateStepsPerSec": 204082,
+    "usPerStepLive": 1.174,
+    "stepSecRecord": 196,
+    "extractShareLive": 0.011,
     "splitFrom": "live-ratio",
-    "stepSec": 44.19,
-    "extractSec": 7.86,
-    "rateProbeSec": 0.11,
+    "stepSec": 53.021,
+    "extractSec": 0.59,
+    "rateProbeSec": 0.122,
     "dtHalf": {
      "steps": 80000000,
      "wallSec": null,
@@ -631,15 +631,15 @@
     "emoji": "💠",
     "n": 94,
     "steps": 1075028,
-    "wallSec": 38.519,
-    "rateStepsPerSec": 24450,
-    "usPerStepLive": 35.022,
-    "stepSecRecord": 43.968,
-    "extractShareLive": 0.078,
+    "wallSec": 38.537,
+    "rateStepsPerSec": 27778,
+    "usPerStepLive": 36.385,
+    "stepSecRecord": 38.701,
+    "extractShareLive": 0,
     "splitFrom": "live-ratio",
-    "stepSec": 35.515,
-    "extractSec": 3.004,
-    "rateProbeSec": 1.022,
+    "stepSec": 38.537,
+    "extractSec": 0,
+    "rateProbeSec": 0.9,
     "dtHalf": null,
     "dtQuarter": null
    },
@@ -648,15 +648,15 @@
     "emoji": "🌙",
     "n": 2,
     "steps": 40000000,
-    "wallSec": 33.691,
-    "rateStepsPerSec": 476190,
-    "usPerStepLive": 0.967,
-    "stepSecRecord": 84,
-    "extractShareLive": 0.098,
+    "wallSec": 27.969,
+    "rateStepsPerSec": 434783,
+    "usPerStepLive": 0.583,
+    "stepSecRecord": 92,
+    "extractShareLive": 0.114,
     "splitFrom": "live-ratio",
-    "stepSec": 30.389,
-    "extractSec": 3.302,
-    "rateProbeSec": 0.053,
+    "stepSec": 24.781,
+    "extractSec": 3.188,
+    "rateProbeSec": 0.057,
     "dtHalf": {
      "steps": 80000000,
      "wallSec": null,
@@ -666,21 +666,21 @@
     "dtQuarter": null
    },
    {
-    "id": "jupiterGalilean",
-    "emoji": "🟠",
-    "n": 5,
-    "steps": 5405815,
-    "wallSec": 11.675,
-    "rateStepsPerSec": 606061,
-    "usPerStepLive": 1.803,
-    "stepSecRecord": 8.92,
-    "extractShareLive": 0.156,
-    "splitFrom": "record-rate",
-    "stepSec": 8.92,
-    "extractSec": 2.755,
-    "rateProbeSec": 0.041,
+    "id": "psrB1534",
+    "emoji": "📿",
+    "n": 2,
+    "steps": 13631880,
+    "wallSec": 13.098,
+    "rateStepsPerSec": 476190,
+    "usPerStepLive": 0.716,
+    "stepSecRecord": 28.627,
+    "extractShareLive": 0.173,
+    "splitFrom": "live-ratio",
+    "stepSec": 10.832,
+    "extractSec": 2.266,
+    "rateProbeSec": 0.053,
     "dtHalf": {
-     "steps": 10811628,
+     "steps": 27263758,
      "wallSec": null,
      "skippedBy": null,
      "reusedFromWallSec": null
@@ -1523,7 +1523,7 @@
     "loops": [
      "全本(または部分集合)を loadPreset して数步 —— 基点 html と今の html の 2 回"
     ],
-    "retiredSecUpperPerHtml": 10.27
+    "retiredSecUpperPerHtml": 6.064
    },
    {
     "key": "pn1",
@@ -1531,7 +1531,7 @@
     "loops": [
      "全本(または部分集合)を loadPreset して数步 —— 基点 html と今の html の 2 回"
     ],
-    "retiredSecUpperPerHtml": 10.27
+    "retiredSecUpperPerHtml": 6.064
    },
    {
     "key": "contact285",
@@ -1539,7 +1539,7 @@
     "loops": [
      "全本を validatePreset → build して数步の状態 hash(子プロセス —— 基点と今の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 10.27
+    "retiredSecUpperPerHtml": 6.064
    },
    {
     "key": "pnsources291",
@@ -1547,7 +1547,7 @@
     "loops": [
      "全本を loadPreset して数步の状態指紋(基点 html と今の html の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 10.27
+    "retiredSecUpperPerHtml": 6.064
    },
    {
     "key": "timing294",
@@ -1555,7 +1555,7 @@
     "loops": [
      "全本を validatePreset → build して数步の状態 hash(子プロセス —— 基点と今の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 10.27
+    "retiredSecUpperPerHtml": 6.064
    },
    {
     "key": "clusterAnalogy",
@@ -1563,7 +1563,7 @@
     "loops": [
      "全本を validatePreset → build して重い天体と光線の扇(基点と今の 2 回)"
     ],
-    "retiredSecUpperPerHtml": 10.27
+    "retiredSecUpperPerHtml": 6.064
    }
   ],
   "retiredNote": "全本段のうち本ごとの走行の印がある段だけ、退役 33 本の build と loadPreset+32 步の和(1 html あたり)を上限の目安として添える。印の無い全本段(clusterStable・compose293・clusterAnalogy の門の走行等)は、領域の宣言が全本なだけで走るのは決まった本 —— 退役を外しても時間は減らない"
@@ -1573,97 +1573,97 @@
    {
     "id": "saturnRingReal",
     "n": 127,
-    "K": 23337,
+    "K": 20000,
     "nTargets": 3,
     "usPerStep": [
-     41.633,
-     67.699,
-     40.404
+     42.87,
+     40.465,
+     42.305
     ],
-    "usMedian": 41.633,
+    "usMedian": 42.305,
     "usProxy": [
-     75.785,
-     60.792,
-     45.606
+     42.475,
+     40.72,
+     41.385
     ],
-    "usProxyMedian": 60.792,
-    "extractShare": 0.315
+    "usProxyMedian": 41.385,
+    "extractShare": 0
    },
    {
     "id": "plutoCharonDiagInput",
     "n": 2,
-    "K": 227273,
+    "K": 204082,
     "nTargets": 1,
     "usPerStep": [
-     1.618,
-     1.442,
-     1.812
+     1.214,
+     1.174,
+     1.137
     ],
-    "usMedian": 1.618,
+    "usMedian": 1.174,
     "usProxy": [
-     1.653,
-     1.96,
-     1.905
+     1.189,
+     1.155,
+     1.187
     ],
-    "usProxyMedian": 1.905,
-    "extractShare": 0.151
+    "usProxyMedian": 1.187,
+    "extractShare": 0.011
    },
    {
     "id": "uranusReal",
     "n": 94,
-    "K": 24450,
+    "K": 27778,
     "nTargets": 5,
     "usPerStep": [
-     57.489,
-     35.022,
-     33.665
+     36.968,
+     36.385,
+     34.121
     ],
-    "usMedian": 35.022,
+    "usMedian": 36.385,
     "usProxy": [
-     37.996,
-     33.636,
-     48.213
+     34.387,
+     35.827,
+     36.579
     ],
-    "usProxyMedian": 37.996,
-    "extractShare": 0.078
+    "usProxyMedian": 35.827,
+    "extractShare": 0
    },
    {
     "id": "earthMoonReal",
     "n": 2,
+    "K": 434783,
+    "nTargets": 1,
+    "usPerStep": [
+     0.583,
+     0.599,
+     0.578
+    ],
+    "usMedian": 0.583,
+    "usProxy": [
+     0.634,
+     0.658,
+     0.667
+    ],
+    "usProxyMedian": 0.658,
+    "extractShare": 0.114
+   },
+   {
+    "id": "psrB1534",
+    "n": 2,
     "K": 476190,
     "nTargets": 1,
     "usPerStep": [
-     0.967,
-     0.992,
-     0.655
-    ],
-    "usMedian": 0.967,
-    "usProxy": [
-     1.129,
-     1.072,
+     0.864,
+     0.716,
      0.714
     ],
-    "usProxyMedian": 1.072,
-    "extractShare": 0.098
-   },
-   {
-    "id": "jupiterGalilean",
-    "n": 5,
-    "K": 606061,
-    "nTargets": 4,
-    "usPerStep": [
-     2.128,
-     1.803,
-     1.632
-    ],
-    "usMedian": 1.803,
+    "usMedian": 0.716,
     "usProxy": [
-     2.135,
-     2.045,
-     2.468
+     0.785,
+     0.865,
+     0.877
     ],
-    "usProxyMedian": 2.135,
-    "extractShare": 0.156
+    "usProxyMedian": 0.865,
+    "extractShare": 0.173
    }
   ],
   "subset": [
@@ -1671,9 +1671,9 @@
     "id": "saturnRingReal",
     "nFull": 127,
     "nStrip": 7,
-    "usFullMedian": 60.475,
-    "usStripMedian": 3.266,
-    "speedup": 18.517,
+    "usFullMedian": 41.635,
+    "usStripMedian": 2.394,
+    "speedup": 17.391,
     "singlesAfter": {
      "nSingle": 7,
      "steps": 2000,
@@ -1686,9 +1686,9 @@
     "id": "uranusReal",
     "nFull": 94,
     "nStrip": 6,
-    "usFullMedian": 35.955,
-    "usStripMedian": 2.976,
-    "speedup": 12.082,
+    "usFullMedian": 34.875,
+    "usStripMedian": 2.213,
+    "speedup": 15.763,
     "singlesAfter": {
      "nSingle": 6,
      "steps": 2000,
@@ -1703,31 +1703,31 @@
     "id": "earthMoonInertial",
     "K": 400000,
     "usPerStep": [
-     2.974,
-     2.172,
-     2.028
+     1.243,
+     1.144,
+     1.089
     ],
-    "usMedian": 2.172
+    "usMedian": 1.144
    },
    {
     "id": "inertialDragPair",
     "K": 400000,
     "usPerStep": [
-     1.867,
-     1.538,
-     1.965
+     1.099,
+     1.008,
+     0.99
     ],
-    "usMedian": 1.867
+    "usMedian": 1.008
    }
   ],
   "cost": {
    "build": {
-    "live": 763.3,
-    "retired": 827
+    "live": 427.6,
+    "retired": 469.4
    },
    "load32": {
-    "live": 18966.6,
-    "retired": 9443.2
+    "live": 11483.8,
+    "retired": 5594.4
    },
    "nRetired": 65,
    "nLive": 126
@@ -1744,14 +1744,14 @@
    "diffs": [],
    "digest": "4d5a7b615f343f22b71df730bed67a013b102f88c9a8563c0cb5e36bd4fda70c",
    "msRef": [
-    86270
+    40980
    ],
    "msNew": [
-    33881
+    38739
    ],
-   "msRefMedian": 86270,
-   "msNewMedian": 33881
+   "msRefMedian": 40980,
+   "msNewMedian": 38739
   }
  },
- "elapsedS": 201.908
+ "elapsedS": 131.255
 }

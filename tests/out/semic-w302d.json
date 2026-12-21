@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第302便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T10:14:09.106Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:22:57.286Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
@@ -215,7 +215,7 @@
    "segments": 1247,
    "closureShare": 0.2937
   },
-  "scopeSha256": "1f773d3d789368c4de41a21efd645c57c526ea2b7fc823cfb7072856b1492f56",
+  "scopeSha256": "a68d8ad36c68db4dca1557290ac13383a61e9d647fa9406086b027732df264ca",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -382,7 +382,7 @@
   "split": {
    "steps": 600,
    "dt": 0.016,
-   "baseFrom": "carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(beta/_w302_base.html))))))))))))))))))))))))))",
+   "baseFrom": "carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(carried(beta/_w302_base.html)))))))))))))))))))))))))))",
    "fpSplit": {
     "earthMoonInertial": "232cfc51",
     "earthMoonSunInertial": "bf61fc85",
@@ -520,7 +520,7 @@
    "gain0Same": true,
    "ledger": true
   },
-  "wallSec": 35.496
+  "wallSec": 37.177
  },
  "fit": {
   "rows": [
@@ -670,7 +670,7 @@
     "boundMaxSemic": 0.002065939296275486
    }
   ],
-  "wallSec": 63.995
+  "wallSec": 60.755
  },
  "chain": {
   "w296c": {
@@ -682,7 +682,7 @@
    "split": {
     "code": 0,
     "ok": true,
-    "wallSec": 9.832,
+    "wallSec": 9.542,
     "bools": {
      "part5.accept.ok": true,
      "part5.gates.noNaN": true,
@@ -709,7 +709,7 @@
    "semic": {
     "code": 0,
     "ok": true,
-    "wallSec": 9.816,
+    "wallSec": 9.342,
     "bools": {
      "part5.accept.ok": true,
      "part5.gates.noNaN": true,
@@ -2610,7 +2610,7 @@
    "split": {
     "code": 0,
     "ok": true,
-    "wallSec": 15.397,
+    "wallSec": 18.504,
     "bools": {
      "part5.spinSource3d.ok": true,
      "part5.dragCore3d.ok": true,
@@ -2643,7 +2643,7 @@
    "semic": {
     "code": 0,
     "ok": true,
-    "wallSec": 19.038,
+    "wallSec": 15.014,
     "bools": {
      "part5.spinSource3d.ok": true,
      "part5.dragCore3d.ok": true,
@@ -4561,7 +4561,7 @@
    "split": {
     "code": 0,
     "ok": true,
-    "wallSec": 4.033,
+    "wallSec": 3.777,
     "bools": {
      "selfTest.ok": true,
      "gateB.rows.0.allSame": true,
@@ -4610,7 +4610,7 @@
    "semic": {
     "code": 0,
     "ok": true,
-    "wallSec": 3.735,
+    "wallSec": 3.999,
     "bools": {
      "selfTest.ok": true,
      "gateB.rows.0.allSame": true,
@@ -6007,7 +6007,7 @@
    "env": null,
    "split": {
     "code": 0,
-    "wallSec": 289.085,
+    "wallSec": 267.272,
     "bools": {
      "gate.stableAll": true,
      "gate.migrateAll": true,
@@ -6018,7 +6018,7 @@
    },
    "semic": {
     "code": 0,
-    "wallSec": 294.389,
+    "wallSec": 267.786,
     "bools": {
      "gate.stableAll": true,
      "gate.migrateAll": true,
@@ -9181,7 +9181,7 @@
    },
    "split": {
     "code": 0,
-    "wallSec": 48.154,
+    "wallSec": 34.934,
     "bools": {},
     "numbers": {
      "A.base": {
@@ -9208,7 +9208,7 @@
    },
    "semic": {
     "code": 0,
-    "wallSec": 45.491,
+    "wallSec": 33.566,
     "bools": {},
     "numbers": {
      "A.base": {
@@ -9238,8 +9238,8 @@
    "rawSplit": null,
    "rawSemic": null
   },
-  "wallSec": 738.983
+  "wallSec": 663.754
  },
  "ok": true,
- "elapsedS": 840.282
+ "elapsedS": 763.388
 }
