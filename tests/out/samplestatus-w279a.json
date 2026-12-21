@@ -13,14 +13,14 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "30691687c35f97575386784b0941e1c5642978a94ac829cd857801e3047ab572",
-  "generatedAt": "2026-12-21T19:47:32.288Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T21:57:49.513Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
-    "bytes": 132731,
-    "sha256": "54cf6f69e2ad9fb483be86b16eb53fa24bb0c2fba4a4e3aa0bc82acf6b872857",
-    "mtime": "2026-12-21T19:47:30.884Z"
+    "bytes": 132724,
+    "sha256": "42fda9f8455d4ff287808cb7672eaa7f77c18cecc830cdcc86fdc31ecbcad814",
+    "mtime": "2026-12-21T21:57:48.184Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
@@ -32,13 +32,13 @@
     "file": "tests/out/charonwin-w278b.json",
     "bytes": 90759,
     "sha256": "320842d49e86e07d1860436df565ce3861dcf61f272bddd8f9f18dbb47d192d6",
-    "mtime": "2026-12-21T14:19:39.935Z"
+    "mtime": "2026-12-21T21:31:56.928Z"
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 125871,
-    "sha256": "845ceb3fec98dcfebb3f82a47b83daa612e959a9af17f307ae48357e79b2b90b",
-    "mtime": "2026-12-21T19:47:32.272Z"
+    "bytes": 125865,
+    "sha256": "7d0f805073e92917e867f18a52928af2af74228da668585ab5f1f1a12da084a5",
+    "mtime": "2026-12-21T21:57:49.492Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -71342,7 +71342,7 @@
    "group": "光の伝播",
    "sampleClass": "principle",
    "status": {
-    "purpose": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
+    "purpose": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える",
     "objective": "met",
     "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり",
     "calibration": "out-of-scope",
@@ -71352,13 +71352,13 @@
      "tests/out/mmphasedef-w369m.json"
     ],
     "en": {
-     "purpose": "Count two horizontal arms' phase as field distance ÷ c/f₁",
+     "purpose": "Two arms' phase: field distance ÷ wavelength (2 columns)",
      "state": "with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula",
      "mismatch": null,
      "outlook": null,
-     "brief": "Count two horizontal arms' phase as field distance ÷ c/f₁. Met: with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula. Out of calibration scope."
+     "brief": "Two arms' phase: field distance ÷ wavelength (2 columns). Met: with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula. Out of calibration scope."
     },
-    "brief": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。達・場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり。較正対象外。"
+    "brief": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える。達・場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
@@ -71675,9 +71675,9 @@
    "group": "光の伝播",
    "sampleClass": "principle",
    "status": {
-    "purpose": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える",
+    "purpose": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える",
     "objective": "partial",
-    "state": "台に固定した円周が台の回転 0.1 で差 25.386607(単位 1 の例)・静止と移動 0・比べる列(場も回る)0・観測とは未照合",
+    "state": "台の回転 0.1 で差 25.386607(c/f₁)・51.029001(λ₀)・静止と移動 0・場も回る列 0・観測は未照合",
     "calibration": "out-of-scope",
     "mismatch": null,
     "outlook": null,
@@ -71685,13 +71685,13 @@
      "tests/out/ring-w372b.json"
     ],
     "en": {
-     "purpose": "Count phase both ways round a ring as field distance ÷ c/f₁",
-     "state": "fixed to a platform turning at 0.1: 25.386607 (unit example); rest, translation 0; no observation check",
+     "purpose": "Ring phase both ways: field distance ÷ wavelength (2 columns)",
+     "state": "platform turning at 0.1: 25.386607 (c/f₁), 51.029001 (λ₀); rest, translation 0; no observation check",
      "mismatch": null,
      "outlook": null,
-     "brief": "Count phase both ways round a ring as field distance ÷ c/f₁. Partial: fixed to a platform turning at 0.1: 25.386607 (unit example); rest, translation 0; no observation check. Out of calibration scope."
+     "brief": "Ring phase both ways: field distance ÷ wavelength (2 columns). Partial: platform turning at 0.1: 25.386607 (c/f₁), 51.029001 (λ₀); rest, translation 0; no observation check. Out of calibration scope."
     },
-    "brief": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ c/f₁ で数える。部分・台に固定した円周が台の回転 0.1 で差 25.386607(単位 1 の例)・静止と移動 0・比べる列(場も回る)0・観測とは未照合。較正対象外。"
+    "brief": "円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える。部分・台の回転 0.1 で差 25.386607(c/f₁)・51.029001(λ₀)・静止と移動 0・場も回る列 0・観測は未照合。較正対象外。"
    },
    "ledgerSource": null,
    "timing": {
