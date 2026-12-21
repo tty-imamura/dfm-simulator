@@ -16,6 +16,8 @@
 //   spin     第371便ab(版 3): 歳差の経路の動かなかった分を自転のエネルギーへ —— Z2(g 1)・Z3(ρ 1)・Z4(ρ 0)・Z5(g 0.3・0.7 × ρ 0・0.5・1 の 6 例 —— 帳簿とエネルギーの閉じ・
 //            対照の欄 I(s + Ω∥)²/2 の増え〔並べるだけ〕)・Z6(g 0.3 の 1 公転の角の比 —— 刻み半分は記録だけ)・Z9(s = 0 の 1 体 —— 本の動き〈熱の列へ〉と、写しの欄
 //            〈宣言した軸の + へ〉〈受理で拒否〉)。本 🔄 の主は g 1・ρ 0 —— ρ 0.5 は比べる列(器の中の例だけ)
+//   spin.z9  第372便a(版 5): 自転 0 の受け手は gyro の入口を通らない(2026-12-20 の文)—— 本の動き〈i〉は熱 0・Q 0・自転 0 のまま。軸の欄〈axis〉は gyro の宣言だけを
+//            外した写しと 8 公転の後の軸の向きがビットで同じか。前の期待〈prev〉と、自転を 0 に近づけた時の熱と Q〈near〉は記録だけ
 // 標準の形(一行の型 —— tests/lib-w361f-unstablefix.mjs の LIST): 測りの本体を第338便c の settleRun で包む(包む関数の中で html を毎回 新しく loadHtmlHeadless で読む —— 前の走りの状態を持ち越さない)。
 //   正本に書く値は St.value・門はその値から作る。門が落ちたら、または尺度の走り直しで構造が変わる葉が在れば、終了コード 1。
 //   走り直しで Math をずらすのは、器と lib の側の式だけ(html の步は vm の中の Math で走る —— 走り直しでは同じ値)。
@@ -37,7 +39,7 @@ import { settleRun } from './lib-w338c-recheck.mjs';
 const REGEN_SCOPE = {"presets":["alphaCenABInertial3d","binaryCheckEqualInertial3d","binaryCheckRatio3Inertial3d","chainDiskToy3dTilt","coord3dSpinPrecess","earthMoon","earthMoonOnly3d","earthMoonSunInertial3d","galaxy","gas","jupiterGalilean","jupiterSunInertial3d","marsMoonsReal","marsSunInertial3d","mercury","mercuryReal","mercurySunInertial3d","neptuneReal","neptuneSunInertial3d","plutoCharonDiagInput","plutoCharonInertialFit","psrB1534","psrDoubleABInertial3d","psrJ1757DFM","psrJ1946DFM","saturn","saturnRingReal","saturnRotVertExplore3d","saturnSunInertial3d","siriusABInertial3d","solarSystem16Inertial3d","twoBodyGyro3d","twoBodyOnly3d","uranusReal","uranusSunInertial3d","venusReal","venusSunInertial3d"],"roots":["DT","HP.allPresets","HP.coord3d","HP.validatePreset","T","TL","ab","ch","ctx","cv","cw","pnSource"],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w368a-gyro-4';
+export const HARNESS_VERSION = 'w368a-gyro-5';
 export const OUT_MAIN = 'tests/out/gyro-w368a.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -272,7 +274,14 @@ function partSpin(HP, html, baseHtml) {
   out.z6 = { ratio: f(0.3, 1, 360) / f(1, 1, 360), ratioHalfStep: f(0.3, 0.5, 720) / f(1, 0.5, 720), g03Deg: f(0.3, 1, 360), g03DegHalfStep: f(0.3, 0.5, 720) };
   // Z9: s = 0 —— (イ) 本の動き(熱の列へ)/(ア) 宣言した軸の + へ(写しの html —— 錨 2 つを置き換える)/(ウ) 受理で拒否(受理器は変えない —— 条件を数えるだけ)
   const zo = { gyro: { g: DECL.z9.g, rho: DECL.z9.rho }, spin: DECL.z9.spin };
-  const ri = spinRow(run(HP, zo)); out.z9 = { i: Object.assign(ri, { spinZero: Object.is(ri.sEnd, 0) }) };
+  const rz = run(HP, zo), ri = spinRow(rz); out.z9 = { i: Object.assign(ri, { spinZero: Object.is(ri.sEnd, 0), ledgerDiff: ri.heat + ri.spinE - ri.q }) };
+  // 第372便a(版 5): 自転 0 の受け手は gyro の入口を通らない(2026-12-20 の文)—— 前の期待(Q > 0 で熱に数える)は記録だけ・軸の欄(gyro の宣言だけを外した写しとビットで同じ)・
+  //   自転を 0 に近づけた時の熱と Q(記録だけ —— 自転 0 で跳ぶ)
+  out.z9.prev = { gate: '第371便ab の期待: 自転 0 の 1 体の Q > 0 で熱に数える', holds: L.z9Prev371(ri), note: '記録 —— 門にしない' };
+  const rn = run(HP, { gyro: null, spin: DECL.z9.spin }), axD = (v) => v.map((x) => x / D2R);
+  out.z9.axis = { s0: rz.s0, sEnd: rz.sEnd, noGyroSEnd: rn.sEnd, sameAsNoGyro: sameBits(rz.sEnd, rn.sEnd) && Object.is(rz.spinEnd, rn.spinEnd), movedRad: L.angRad(rz.s0, rz.sEnd), movedDeg: L.angRad(rz.s0, rz.sEnd) / D2R,
+    tiltStartDeg: rz.tiltStartDeg, tiltEndDeg: rz.tiltEndDeg, azTurnDeg: axD([rz.turns])[0], noGyroMovedRad: L.angRad(rn.s0, rn.sEnd), note: '写し = 同じ受け手から gyro の宣言だけを外した物(本の鍵 gyro:"on" は残す —— 鍵なしの運び)' };
+  out.z9.near = DECL.z9NearSpins.map((sp) => { const r = spinRow(run(HP, { gyro: { g: DECL.z9.g, rho: DECL.z9.rho }, spin: sp })); return { spin: sp, heat: r.heat, q: r.q, spinE: r.spinE, sEnd: r.sEnd, note: '記録 —— 門にしない' }; });
   const text = fs.readFileSync(html, 'utf8'), a1 = 'qB=(s!==0)? (1-rho)*Q : 0', a2 = 's2=Math.sign(s)*Math.sqrt(';
   if (text.split(a1).length === 2 && text.split(a2).length === 2) {
     const tmp = path.join(os.tmpdir(), 'w371ab-z9a-' + process.pid + '.html');
