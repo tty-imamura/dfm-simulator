@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第298便c",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T06:24:41.736Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T22:54:00.388Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -18,43 +18,43 @@
     "file": "tests/exp-w298c-moon3d.mjs",
     "bytes": 38466,
     "sha256": "7daf50572cc9680c191d44d0edef8565e1a31e3bb8fbf9a254525ba42c6f9d75",
-    "mtime": "2026-12-20T05:12:54.535Z"
+    "mtime": "2026-12-21T14:19:39.779Z"
    },
    {
     "file": "tests/lib-w297b-fit.mjs",
     "bytes": 10451,
     "sha256": "bdb1a2d808d1fe0d9782e8ad28f5c1bca87732265de755e8778995e52bd9f66c",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w296b-fit.mjs",
     "bytes": 10522,
     "sha256": "fee34451c30b386826577ad8ebc0a3a71607e6aba14449cd9762096a0ff860de",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w302h-splitrec.mjs",
     "bytes": 2409,
     "sha256": "b07ea5da5a2e4ac7bbe026388aac612d79ac571da2803c2be313fea7f19c20ea",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "6e111669118fe307e9ddee156a841da01d082c5566db3c3453f145102b4d8a40",
@@ -102,11 +102,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1389,
-   "segments": 1220,
-   "closureShare": 0.2902
+   "names": 1392,
+   "segments": 1223,
+   "closureShare": 0.2894
   },
-  "scopeSha256": "b61baf87f570d8a6e4cca33c295a3980e2150a75390457c4131777be1c80043c",
+  "scopeSha256": "d5b13e16a61490fb83da56f3fe564d932ac6ff12a0452412e5726fd56e6e9f64",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -128,7 +128,7 @@
    "eMean": 0.05494176955119052,
    "revN": 354,
    "kind": "ref3d",
-   "wallSec": 3.043
+   "wallSec": 1.799
   },
   "incl": {
    "key": "ref3d-inc",
@@ -139,7 +139,7 @@
    "eMean": 0.05518676069409869,
    "revN": 354,
    "kind": "ref3d",
-   "wallSec": 2.507
+   "wallSec": 2.271
   },
   "rp": 3.5704925,
   "e0": 0.0755658
@@ -922,242 +922,242 @@
  },
  "ok": true,
  "timing": {
-  "ref3d-inc": {
-   "wallSec": 2.507
-  },
   "ref3d-0": {
-   "wallSec": 3.043
+   "wallSec": 1.799
+  },
+  "ref3d-inc": {
+   "wallSec": 2.271
   },
   "flat-2d": {
-   "wallSec": 14.554
+   "wallSec": 14.296
   },
   "flat-3d": {
-   "wallSec": 14.634
-  },
-  "ic-g0-it0": {
-   "wallSec": 7.467
+   "wallSec": 15.188
   },
   "ic-g0-it0-de": {
-   "wallSec": 7.993
+   "wallSec": 7.659
+  },
+  "ic-g0-it0": {
+   "wallSec": 8.681
   },
   "ic-g0-it0-dr": {
-   "wallSec": 8.75
+   "wallSec": 8.782
   },
   "ic-g0-it0-di": {
-   "wallSec": 4.956
+   "wallSec": 4.573
   },
   "ic-g0-it1-de": {
-   "wallSec": 8.805
-  },
-  "ic-g0-it1": {
-   "wallSec": 8.713
+   "wallSec": 7.597
   },
   "ic-g0-it1-dr": {
-   "wallSec": 9.047
+   "wallSec": 7.604
+  },
+  "ic-g0-it1": {
+   "wallSec": 7.787
   },
   "ic-g0-it1-di": {
-   "wallSec": 4.58
+   "wallSec": 4.231
   },
   "ic-g0-it2-dr": {
-   "wallSec": 7.666
+   "wallSec": 7.081
   },
   "ic-g0-it2": {
-   "wallSec": 7.764
+   "wallSec": 7.854
   },
   "ic-g0-it2-de": {
-   "wallSec": 8.481
+   "wallSec": 7.882
   },
   "ic-g0-it2-di": {
-   "wallSec": 4.486
+   "wallSec": 5.897
   },
   "fix-h": {
-   "wallSec": 7.393
+   "wallSec": 7.252
   },
   "fix-h2": {
-   "wallSec": 14.879
+   "wallSec": 14.005
   },
   "fix-h4": {
-   "wallSec": 26.317
+   "wallSec": 25.906
   },
   "fix-long": {
-   "wallSec": 20.373
+   "wallSec": 19.115
   },
   "fix-inc0": {
-   "wallSec": 16.61
+   "wallSec": 16.644
   },
   "grid0-h": {
-   "wallSec": 5.214
+   "wallSec": 6.615
   },
   "grid1-h": {
-   "wallSec": 7.031
+   "wallSec": 8.113
   },
   "grid0-h2": {
-   "wallSec": 12.321
+   "wallSec": 12.753
   },
   "grid2-h": {
-   "wallSec": 8.92
+   "wallSec": 7.946
   },
   "grid1-h2": {
-   "wallSec": 17.418
+   "wallSec": 17.344
   },
   "grid3-h": {
-   "wallSec": 9.913
+   "wallSec": 9.921
   },
   "grid2-h2": {
-   "wallSec": 16.638
+   "wallSec": 16.228
   },
   "grid4-h": {
-   "wallSec": 6.466
+   "wallSec": 6.965
   },
   "grid3-h2": {
-   "wallSec": 13.717
+   "wallSec": 12.831
   },
   "grid5-h": {
-   "wallSec": 7.533
+   "wallSec": 7.325
   },
   "grid4-h2": {
-   "wallSec": 12.838
-  },
-  "grid6-h": {
-   "wallSec": 5.84
+   "wallSec": 13.374
   },
   "grid5-h2": {
-   "wallSec": 12.063
+   "wallSec": 10.722
+  },
+  "grid6-h": {
+   "wallSec": 6.487
   },
   "grid6-h2": {
-   "wallSec": 11.457
+   "wallSec": 11.368
   },
   "grid7-h": {
-   "wallSec": 6.759
+   "wallSec": 6.995
   },
   "grid8-h": {
-   "wallSec": 7.723
+   "wallSec": 6.154
   },
   "grid7-h2": {
-   "wallSec": 13.288
+   "wallSec": 12.79
   },
   "grid8-h2": {
-   "wallSec": 13.132
+   "wallSec": 11.93
   },
   "grid9-h": {
-   "wallSec": 7.181
-  },
-  "grid10-h": {
-   "wallSec": 7.23
+   "wallSec": 7.16
   },
   "grid9-h2": {
-   "wallSec": 13.502
+   "wallSec": 12.461
   },
-  "grid10-h2": {
-   "wallSec": 12.588
+  "grid10-h": {
+   "wallSec": 6.189
   },
   "grid11-h": {
-   "wallSec": 6.637
+   "wallSec": 6.072
+  },
+  "grid10-h2": {
+   "wallSec": 12.174
   },
   "grid11-h2": {
-   "wallSec": 12.278
+   "wallSec": 11.996
   },
   "grid12-h": {
-   "wallSec": 6.773
+   "wallSec": 6.774
   },
   "grid12-h2": {
-   "wallSec": 10.531
+   "wallSec": 11.035
   },
   "grid13-h": {
-   "wallSec": 5.764
+   "wallSec": 5.465
   },
   "grid13-h2": {
-   "wallSec": 8.728
+   "wallSec": 8.332
   },
   "o0-it0": {
-   "wallSec": 3.69
-  },
-  "ic-o0-it0-dr": {
-   "wallSec": 5.132
+   "wallSec": 3.114
   },
   "ic-o0-it0": {
-   "wallSec": 5.892
+   "wallSec": 5.521
+  },
+  "ic-o0-it0-dr": {
+   "wallSec": 5.558
   },
   "ic-o0-it0-de": {
-   "wallSec": 6.46
+   "wallSec": 5.57
   },
   "ic-o0-it0-di": {
-   "wallSec": 3.758
+   "wallSec": 3.333
   },
   "ic-o0-it1-dr": {
-   "wallSec": 5.171
+   "wallSec": 5.383
   },
   "ic-o0-it1-de": {
-   "wallSec": 5.695
+   "wallSec": 5.9
   },
   "ic-o0-it1": {
-   "wallSec": 6.315
+   "wallSec": 6.631
   },
   "ic-o0-it1-di": {
-   "wallSec": 3.986
+   "wallSec": 3.967
   },
   "ic-o0-it2": {
-   "wallSec": 5.858
+   "wallSec": 5.529
   },
   "ic-o0-it2-dr": {
-   "wallSec": 5.931
+   "wallSec": 5.59
   },
   "ic-o0-it2-de": {
-   "wallSec": 6.655
+   "wallSec": 6.05
   },
   "ic-o0-it2-di": {
-   "wallSec": 3.499
+   "wallSec": 3.481
   },
   "o0-br-0.2353464": {
-   "wallSec": 3.428
+   "wallSec": 3.212
   },
   "o0-br-0.28764560000000006": {
-   "wallSec": 3.935
+   "wallSec": 3.352
   },
   "o1-it0": {
-   "wallSec": 4.262
-  },
-  "ic-o1-it0": {
-   "wallSec": 5.633
-  },
-  "ic-o1-it0-de": {
-   "wallSec": 6.155
+   "wallSec": 3.265
   },
   "ic-o1-it0-dr": {
-   "wallSec": 6.654
+   "wallSec": 5.321
+  },
+  "ic-o1-it0": {
+   "wallSec": 5.407
+  },
+  "ic-o1-it0-de": {
+   "wallSec": 5.503
   },
   "ic-o1-it0-di": {
-   "wallSec": 3.61
-  },
-  "ic-o1-it1-de": {
-   "wallSec": 4.247
+   "wallSec": 3.169
   },
   "ic-o1-it1": {
-   "wallSec": 4.774
+   "wallSec": 4.97
+  },
+  "ic-o1-it1-de": {
+   "wallSec": 5.106
   },
   "ic-o1-it1-dr": {
-   "wallSec": 4.902
+   "wallSec": 5.598
   },
   "ic-o1-it1-di": {
-   "wallSec": 3.509
+   "wallSec": 3.461
   },
   "o1-br-0.23340149999999998": {
-   "wallSec": 3.226
+   "wallSec": 3.424
   },
   "o1-br-0.2852685": {
-   "wallSec": 3.42
+   "wallSec": 3.081
   },
   "final-h": {
-   "wallSec": 5.716
+   "wallSec": 4.969
   },
   "final-h2": {
-   "wallSec": 11.374
+   "wallSec": 10.374
   },
   "final-h4": {
-   "wallSec": 18.806
+   "wallSec": 17.782
   },
   "final-long": {
-   "wallSec": 14.326
+   "wallSec": 13.294
   }
  },
  "notClaim": [
@@ -1167,5 +1167,5 @@
   "「gain は普遍定数」",
   "「参照積分で fitted」"
  ],
- "elapsedS": 285.668
+ "elapsedS": 275.229
 }
