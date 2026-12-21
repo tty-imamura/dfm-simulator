@@ -26948,36 +26948,40 @@ const BUILTIN_PRESETS = [
 // 到着の時刻の差は HP.dfmMMPhase の dt(位相に換算しない)。その dphi(2πcΔt/λ)は〈古典の換算〉で、比べる列。
 // 前の置き方(中心天体の上の半径の腕と接線の腕)の宣言は tests/data-w369m-mmphase-old.json に凍結(古い検査はそれを読む)。
 // 「DFM は MM null を予測する」とは書かない —— 定義から、等しい腕の位相の差は 0、とだけ書く(観測を説明した、とは書かない)
+// 第372便b: 2026-12-21 の文(位相は決定力場に対して光が進んだ距離で数える・地表の物質はほぼ完全に引きずられている)で説明と観測カードを書き直した。
+//   主の置き方 = 装置は決定力場と一緒に運ばれる(差 0)。比べる列 = 装置が場に対して動く、と置いた数(HP.dfmMMPhaseCount の主の規約 fieldDistance)。
+//   2026-12-11 の定義の文は、取り下げたと読まない —— 並べて置く。前の stretch の規約と 2026-12-19 の列は、取り下げた定義(2026-12-21)の列として器に残る
 { id:"mmPhaseToy", name:"2腕の往復位相 — 水平の面・回転台", emoji:"🪞", group:"光の伝播",
   scaleTier:"planetary", sampleClass:"principle", notClaim:["cal","solar_cal"],
   obsCard:[
-    {q:"(1) 定義(2026-12-11)", model:"位相 = 腕の往復に並ぶ波長の数 2L/λ₀。波長は発光の瞬間に、発光体の移動に対して相対で決まる(定義 —— 導いた物ではない)", obs:"—(原理サンプル — 観測転写はしない)"},
-    {q:"(2) 等しい腕・水平同士(L=11 m・λ₀=500 nm)", model:"波長の数 N₁=N₂=4.4×10⁷ → 位相の差 = **0**(ビット)", obs:"—"},
+    {q:"(1) 数え方(2026-12-21)", model:"位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長。割る波長は文に無い —— 発光体の c/f₁ と置いた", obs:"—(原理サンプル — 観測転写はしない)"},
+    {q:"(2) 装置が場と共に運ばれる(主の置き方)", model:"腕がどの向きでも、場に対して光が進む距離は往復 2L → 4.4×10⁷ と 4.4×10⁷(L=11 m・λ=500 nm)・差 = **0**(ビット)", obs:"—"},
     {q:"(3) 正対照: 片方の腕を ΔL 長く(先に通す)", model:"位相の差 = **4πΔL/λ₀**(ΔL=1 mm で **25132.741 rad**)", obs:"—"},
     {q:"(4) 装置を回す(回転台・12 の方位)", model:"腕は等しい長さ・直交のまま → 位相の差 = **0**(どの方位でも)", obs:"—"},
-    {q:"(5) 装置が動く(光速の 50% でも)", model:"波長の数は動きに依らない(定義)→ 位相の差 = 0。距離 3・波長 1 の往復の数え方でも 6 と 6", obs:"—"},
-    {q:"(6) 到着の時刻の差(位相とは別の量)", model:"光は空間に対して進むので残る(1887 年の装置・残風 10⁻⁴c で Δt=3.669×10⁻¹⁶ s)。位相には換算しない", obs:"—"},
-    {q:"(7) 比べる列: 波長を空間に固定する古典", model:"到着の時刻から換算すると 0.22 縞(1.3823 rad)—— **DFM の位相ではない**", obs:"—"},
-    {q:"言わないこと", model:"観測を説明した・導いた、とは言わない。等しい腕の 0 は、2026-12-11 の定義の帰結", obs:"—"}],
+    {q:"(5) 比べる列: 装置が場に対して動く、と置く", model:"腕 6・c/f₁ 1・光速 6・速さ 3: 沿った腕 16・直交する腕 13.856406・差 2.143594 —— 地表の装置は、この置き方に当たらない", obs:"—"},
+    {q:"(6) 到着の時刻の差", model:"場に対する装置の速さ(残風)が在る時だけ残る。位相の数の差は f₁ × 到着の時刻の差(残風 10⁻⁴c・1887 年の装置で Δt=3.669×10⁻¹⁶ s)", obs:"—"},
+    {q:"(7) 比べる列: 残風 10⁻⁴c と置く", model:"位相の数の差 0.22 縞(1.3823 rad)—— 地表の装置は、この置き方に当たらない(場に対する移動は検出限界以下 —— 2026-12-21)", obs:"—"},
+    {q:"言わないこと", model:"観測を説明した・導いた、とは言わない。2026-12-11 の定義の文は、2026-12-21 の数え方と並べて置く(取り下げた、とは書かない)", obs:"—"}],
   descStruct:{
-    summary:"**2 本の水平の腕を往復した光の位相を、腕に並ぶ波長の数で数える玩具**。DFM の定義(2026-12-11):「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」—— これは**定義**であって、模型のほかの法則から導いた物ではない。画面は**実験室の水平の面を上から見た図**(重力は面に垂直 —— 地面は描かない・面の内に重い源を置かない)。**重力による時間の進みの差が入らない様、腕は 2 本とも水平**。装置は B(光源・分岐器・検出器 —— 止める)と鏡 M1(腕 1)・鏡 M2(腕 2)で、腕は等しい長さ・直交。M1 と M2 は **B を中心にした回転台**(`pinned`+`railOmega`=0.2・`railCx`/`railCy`=B)で回り、装置の向きが画面で変わる。位相は純関数 `HP.dfmMMPhaseDef` が出す: 波長の数 N₁=2L₁/λ₀・N₂=2L₂/λ₀・位相の差 2π(N₁−N₂)。**入力に、装置の速さ・向き・場は無い**。到着の時刻の差は、位相とは別の欄(`HP.dfmMMPhase` の Δt —— 位相に換算しない)。",
-    observe:"**(1) 定義**: 位相 = 腕の往復に並ぶ波長の数。**(2) 等しい腕(水平同士)**: 1887 年の装置の数(L=11 m・λ₀=500 nm)で N₁=N₂=4.4×10⁷・位相の差は**ビットで 0**。**(3) 正対照(先に通す)**: 片方の腕を ΔL 長くすると、位相の差は **4πΔL/λ₀**(ΔL=1 mm で 25132.741 rad)。**(4) 装置を回す**: 回転台で装置の向きを 12 の方位(30° 刻み)へ回しても、腕は等しい長さ・直交のままで、位相の差は 0。**(5) 装置が動く**: 波長の数は動きに依らない(定義)。往復の数え方(2026-09-09 の解説 —— 距離 3・波長 1・光速の 50% で動く装置)でも、平行の腕 6・直交の腕 6・差 0 で、定義の器の数と同じ。**(6) 到着の時刻の差**: 光は空間に対して進む(法則 A11 —— 到着の時刻の欄だけが使う。2026-10-02「DFMでは、「光は空間を、その地点で決まる速度で、進む」」)ので、到着の時刻の差は位相とは別の量として残る(2026-09-09「光が戻ってくるまでの時間は、この実験では光の移動距離で決まるので、6対8で長くなる」)。1887 年の装置・残風 10⁻⁴c で Δt=3.669×10⁻¹⁶ s —— **位相には換算しない**。**(7) 比べる列**: 波長を空間に固定して到着の時刻から換算する古典の数え方なら 0.22 縞(1.3823008 rad)—— **DFM の位相ではない**。同じ到着の時刻の器のサニャック対照(閉路 A=1 m²・Ω=1000 rad/s で 167.668 rad=8πAΩ/(λc)・回転の量)も、比べる列の側の数である。往復の数え方の器 `HP.dfmMMPhaseCount` の比べる列は、規約の名を **classicalMedium**(媒質の枠の、古典のドップラー —— 等しい腕で数がズレる)とした。QA `behavior.mmPhaseDef369m` が、走っている本の 12 の方位・正対照・往復の数え方との一致・観測カードの字を見る。",
+    summary:"**2 本の水平の腕を往復した光の位相を数える玩具**。位相の数え方(2026-12-21):「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」。装置の置き方(2026-12-21):「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。つまり、引きずり版の「球殻定理」。根拠は、腕がどの方向でも光が往復できる為。地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」—— この本の主の置き方は、**装置が決定力場と一緒に運ばれている**(場に対する装置の速さ 0)で、腕がどの向きでも、場に対して光が進む距離は往復 2L —— 2 本の差は 0。**割る波長は、文に無い** —— 発光体の波長 c/f₁ と置いた(光が保持する波長 λ₀ で割る数は、検査の記録の列に在る)。並べて置く定義の文(2026-12-11):「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」—— 主の置き方の数(等しい腕で 0)は、どちらの文でも同じ。速く動く装置についての言い方は、2 つの文で違う所が在り、開いている問いとして並べる。画面は**実験室の水平の面を上から見た図**(重力は面に垂直 —— 地面は描かない・面の内に重い源を置かない)。**重力による時間の進みの差が入らない様、腕は 2 本とも水平**。装置は B(光源・分岐器・検出器 —— 止める)と鏡 M1(腕 1)・鏡 M2(腕 2)で、腕は等しい長さ・直交。M1 と M2 は **B を中心にした回転台**(`pinned`+`railOmega`=0.2・`railCx`/`railCy`=B)で回り、装置の向きが画面で変わる。位相は純関数 `HP.dfmMMPhaseDef`(主の置き方の数 —— 波長の数 N₁=2L₁/λ・N₂=2L₂/λ・位相の差 2π(N₁−N₂)。場に対して光が進んだ距離 2L を c/f₁ で割った数と同じ)と、`HP.dfmMMPhaseCount` の主の規約 `fieldDistance`(装置の、決定力場に対する速さを入れられる)が出す。到着の時刻の差は、別の欄(`HP.dfmMMPhase` の Δt)。",
+    observe:"**(1) 数え方**: 位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(主は発光体の c/f₁)。反射は「進行している光の波長は変わらないが、反射すると光の進行方向を正として再計算となる」(2026-12-16)—— 鏡は装置と共に動く。**(2) 装置が場と共に運ばれる(主)**: 1887 年の装置の数(L=11 m・λ=500 nm)で、沿った腕も直交する腕も 4.4×10⁷・位相の差は**ビットで 0**(腕がどの向きでも)。**(3) 正対照(先に通す)**: 片方の腕を ΔL 長くすると、位相の差は **4πΔL/λ₀**(ΔL=1 mm で 25132.741 rad)。**(4) 装置を回す**: 回転台で装置の向きを 12 の方位(30° 刻み)へ回しても、腕は等しい長さ・直交のままで、位相の差は 0。**(5) 比べる列 —— 装置が場に対して動く、と置く**: 腕 6・c/f₁ 1・光速 6・場に対して 3 で動く装置では、沿った腕は往路 12・復路 4 で 16、直交する腕(前方 30° へ向けて通して戻す光 —— 片道 6.928203)は 13.856406、差 2.143594。地表の装置は、この置き方に当たらない(「地表付近の決定力場に対する地表自体の移動は検出限界以下」2026-12-21)。**(6) 到着の時刻の差**: 場に対する装置の速さ(残風)が在る時だけ残る。この数え方では、位相の数の差は f₁ × 到着の時刻の差に成る(1887 年の装置・残風 10⁻⁴c の比べる列で Δt=3.669×10⁻¹⁶ s)。**(7) 比べる列**: 同じ残風 10⁻⁴c と置くと、位相の数の差は 0.22 縞(1.3823008 rad)—— 地表の装置は、この置き方に当たらない。同じ到着の時刻の器のサニャック対照(閉路 A=1 m²・Ω=1000 rad/s で 167.668 rad=8πAΩ/(λc)・回転の量)も、比べる列の側の数である。**(8) 前の数え方(取り下げた定義(2026-12-21)の列 —— 数は残す)**: 往復の数え方の規約 stretch(波長を経路と同じ比で伸ばす —— どの速さでも 6 と 6)と、2026-12-19 の〈移動速度による変換〉を脚ごとに当てた列(沿った 12・直交 10.392305)は、`HP.dfmMMPhaseCount` の規約と検査の記録に、前の数のまま在る。比べる列 classicalMedium(媒質の枠の、古典のドップラー)も、そのまま。QA `behavior.mmPhaseDef369m`・`behavior.mmDrag372b` が、走っている本の 12 の方位・正対照・主の規約・比べる列・前の数え方の列・観測カードの字を見る。",
     control:"**正対照を先に**: 片方の腕を ΔL 長くした写し(鏡 M1 の x を ΔL だけ外へ)で、位相の差が 4πΔL/λ₀ に成る事を、検査が先に見る(定義の数が出る事の確かめ —— 0 だけを見る検査にしない)。おすすめの手動対照: `railOmega` を 0 にすると装置の向きが止まる/鏡 M1 を少し動かすと腕の長さに差が付き、位相の差が 4πΔL/λ₀ で現れる。古い置き方(中心天体の上の半径の腕と接線の腕)の数 —— 引きずり無しの 0.22 縞・随伴の中の 6.9646×10⁻⁴ rad・高度と素材の列 —— は、DFM の位相としては出さない(公開の検証の経過の、前の節に残る)。**較正系(🌘 など)は触っていない**。"},
   en:{name:"Two-Arm Round-Trip Phase — Horizontal Plane, Turntable", descStruct:{
-    summary:"A TOY THAT COUNTS THE PHASE OF LIGHT ROUND-TRIPPING TWO HORIZONTAL ARMS AS THE NUMBER OF WAVELENGTHS LAID ALONG EACH ARM. The DFM definition (2026-12-11, quoted in the original Japanese): 「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」 — gist: in DFM the wavelength of light at the instant of emission is fixed relative to the motion of the emitter; with emitter and reflectors equidistant, turning the apparatus does not change the wavelength, hence not the detected phase; a phase shift would be an implementation error. This is a DEFINITION, not something derived from the model's other laws. The screen is the LABORATORY'S HORIZONTAL PLANE SEEN FROM ABOVE (gravity is perpendicular to the plane; no heavy source lies in the plane). BOTH ARMS ARE HORIZONTAL so that no difference in the rate of time due to gravity enters. The apparatus is B (source, splitter and detector — held fixed) and mirrors M1 (arm 1) and M2 (arm 2), equal and perpendicular arms; M1 and M2 ride a TURNTABLE CENTRED ON B (pinned + railOmega=0.2, railCx/railCy = B), so the apparatus orientation turns on screen. The pure function HP.dfmMMPhaseDef gives the phase: N₁=2L₁/λ₀, N₂=2L₂/λ₀, phase difference 2π(N₁−N₂). ITS INPUTS CONTAIN NO APPARATUS SPEED, ORIENTATION OR FIELD. The arrival-time difference is a separate column (Δt of HP.dfmMMPhase — not converted to a phase).",
-    observe:"(1) DEFINITION: phase = number of wavelengths along the round trip. (2) EQUAL HORIZONTAL ARMS: with the 1887 apparatus numbers (L=11 m, λ₀=500 nm), N₁=N₂=4.4e7 and the phase difference is BIT-EXACTLY ZERO. (3) POSITIVE CONTROL, PASSED FIRST: lengthen one arm by ΔL and the phase difference is 4πΔL/λ₀ (25132.741 rad at ΔL=1 mm). (4) TURNING THE APPARATUS: at 12 azimuths (30° steps) the arms stay equal and perpendicular, and the phase difference stays 0. (5) MOVING APPARATUS: the wavelength count does not depend on motion (definition); the round-trip count of the 2026-09-09 account (distance 3, wavelength 1, apparatus at half the speed of light) gives 6 on the parallel arm and 6 on the perpendicular arm, the same as the definition. (6) ARRIVAL-TIME DIFFERENCE: light advances relative to space (law A11 — used only by the arrival-time column), so the arrival-time difference remains as a quantity separate from the phase (Δt = 3.669e-16 s for the 1887 apparatus with a residual wind of 1e-4 c) — NOT CONVERTED TO A PHASE. (7) COMPARISON COLUMN: a classical count that fixes the wavelength in space and converts the arrival time gives 0.22 fringe (1.3823008 rad) — NOT A DFM PHASE; the Sagnac control of the same arrival-time analyser (167.668 rad for A=1 m², Ω=1000 rad/s, a rotation quantity) also belongs to that comparison side. In the round-trip count HP.dfmMMPhaseCount the comparison convention is now named classicalMedium (classical Doppler in the medium frame — the count shifts even with equal arms). QA behavior.mmPhaseDef369m checks the 12 azimuths of the running sample, the positive control, the agreement with the round-trip count and the card text.",
+    summary:"A TOY THAT COUNTS THE PHASE OF LIGHT ROUND-TRIPPING TWO HORIZONTAL ARMS. Phase counting (2026-12-21, quoted in the original Japanese): 「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」 — gist: the phase is counted by the distance the light travels relative to the determinacy field, and the speed that enters is the component along the direction the light travels. Placement of the apparatus (2026-12-21): 「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。つまり、引きずり版の「球殻定理」。根拠は、腕がどの方向でも光が往復できる為。地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」 — gist: the matter of the Earth's surface and interior is almost completely dragged along with the Earth's inertial motion; the motion of the surface itself relative to the near-surface determinacy field is below the detection limit, while motion or rotation relative to the surface is detectable as the Sagnac effect. The main placement of this sample: THE APPARATUS IS CARRIED WITH THE DETERMINACY FIELD (its speed relative to the field is 0), so whichever way the arms point, the light travels 2L relative to the field per round trip and the difference between the two arms is 0. THE WAVELENGTH THAT DIVIDES THE DISTANCE IS NOT IN THE TEXT: it is set to the emitter's wavelength c/f₁ (the count divided by the wavelength the light holds, λ₀, is kept as a record column of the checks). The definition placed alongside (2026-12-11): 「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」 — gist: the wavelength at emission is fixed relative to the motion of the emitter; with emitter and reflectors equidistant, turning the apparatus does not change the detected phase. In the main placement both texts give the same number (0 for equal arms); for a fast-moving apparatus the two texts are worded differently, and this is listed as an open question. The screen is the LABORATORY'S HORIZONTAL PLANE SEEN FROM ABOVE (gravity is perpendicular to the plane; no heavy source lies in the plane). BOTH ARMS ARE HORIZONTAL so that no difference in the rate of time due to gravity enters. The apparatus is B (source, splitter and detector, held fixed) and mirrors M1 (arm 1) and M2 (arm 2), equal and perpendicular arms; M1 and M2 ride a TURNTABLE CENTRED ON B (pinned + railOmega=0.2, railCx/railCy = B). The pure function HP.dfmMMPhaseDef gives the main-placement count (N₁=2L₁/λ, N₂=2L₂/λ, phase difference 2π(N₁−N₂), the same number as the field distance 2L divided by c/f₁), and the main rule fieldDistance of HP.dfmMMPhaseCount takes the speed of the apparatus relative to the field. The arrival-time difference is a separate column (Δt of HP.dfmMMPhase).",
+    observe:"(1) COUNTING: phase count = distance travelled by the light relative to the determinacy field ÷ the dividing wavelength (main: the emitter's c/f₁). Reflection follows 「進行している光の波長は変わらないが、反射すると光の進行方向を正として再計算となる」 (2026-12-16) — the mirrors move with the apparatus. (2) APPARATUS CARRIED WITH THE FIELD (main): with the 1887 apparatus numbers (L=11 m, λ=500 nm) both the arm along the motion and the perpendicular arm give 4.4e7, and the phase difference is BIT-EXACTLY ZERO whichever way the arms point. (3) POSITIVE CONTROL, PASSED FIRST: lengthen one arm by ΔL and the phase difference is 4πΔL/λ₀ (25132.741 rad at ΔL=1 mm). (4) TURNING THE APPARATUS: at 12 azimuths (30° steps) the arms stay equal and perpendicular, and the phase difference stays 0. (5) COMPARISON COLUMN, a comparison placement where the apparatus moves relative to the field: with arm 6, c/f₁ 1, light speed 6 and the apparatus moving at 3, the arm along the motion gives 12 out and 4 back, 16 in total; the perpendicular arm (light sent 30° forward so that it runs along the arm and back, 6.928203 each way) gives 13.856406; difference 2.143594. The apparatus on the surface does not fit this placement (the motion of the surface itself relative to the near-surface field is below the detection limit, 2026-12-21). (6) ARRIVAL-TIME DIFFERENCE: it remains only when the apparatus has a speed relative to the field (a residual wind); in this counting the phase-count difference is f₁ times the arrival-time difference (Δt = 3.669e-16 s for the 1887 apparatus with a residual wind of 1e-4 c, a comparison placement). (7) Comparison column: with the same residual wind of 1e-4 c the phase-count difference is 0.22 fringe (1.3823008 rad), a comparison placement that the apparatus on the surface does not fit; the Sagnac control of the same arrival-time analyser (167.668 rad for A=1 m², Ω=1000 rad/s, a rotation quantity) also belongs to the comparison side. (8) EARLIER COUNTS (columns of the definition withdrawn on 2026-12-21, numbers kept): the round-trip rule stretch (the wavelength stretched in the same ratio as the path, 6 and 6 at any speed) and the column that applies the 2026-12-19 conversion by motion leg by leg (12 along, 10.392305 perpendicular) remain in the rules of HP.dfmMMPhaseCount and in the check records with their earlier numbers; the comparison rule classicalMedium (classical Doppler in the medium frame) is unchanged. QA behavior.mmPhaseDef369m and behavior.mmDrag372b check the 12 azimuths of the running sample, the positive control, the main rule, the comparison column, the earlier-count columns and the card text.",
     control:"POSITIVE CONTROL FIRST: a copy with one arm longer by ΔL (mirror M1 moved outward by ΔL) must give 4πΔL/λ₀ before any zero is trusted. Suggested manual controls: set railOmega to 0 to stop the turntable; nudge mirror M1 to make the arms unequal and the phase difference appears as 4πΔL/λ₀. The numbers of the earlier layout (a radial and a tangential arm on a central body — 0.22 fringe without dragging, 6.9646e-4 rad inside the entrainment, the altitude and material columns) are not shown as DFM phases (they stay in the earlier section of the public verification record). THE CALIBRATION SAMPLES (🌘 and others) WERE NOT TOUCHED."}},
   parameterAudit:{
     observedInputs:["SI 装置の 2 値のみ(L=11 m・λ₀=500 nm —— 1887 年の装置の桁を借りた**表示の単位**であって、観測の転写ではない)"],
-    fixedConventions:["位相 = 腕の往復に並ぶ波長の数 2L/λ₀(DFM の定義 2026-12-11 —— 定義であって導出ではない)。器の入力に装置の速さ・向き・場は無い",
+    fixedConventions:["位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。割る波長は文に無い —— 発光体の c/f₁ と置いた。主の置き方は、装置が決定力場と一緒に運ばれる(場に対する速さ 0)—— 本の器の数 2L/λ は、この置き方の数",
       "画面 = 実験室の水平の面を上から見た図(重力は面に垂直 —— 面の内に重い源を置かない・地面は描かない)",
       "B は止める(pinned)。鏡 M1・M2 は B を中心にした回転台(pinned+railOmega=0.2・railCx/railCy=B)—— 等しい腕・直交",
-      "到着の時刻の差は位相とは別の欄(HP.dfmMMPhase の Δt —— 位相に換算しない)。その 2πcΔt/λ は古典の換算(比べる列)で、DFM の位相ではない",
+      "到着の時刻の差は位相とは別の欄(HP.dfmMMPhase の Δt)。場に対する装置の速さ(残風)が在る比べる列では、位相の数の差 = f₁Δt(2πcΔt/λ と同じ形)—— 地表の装置は、この置き方に当たらない",
       "装置は frameSource:false かつ m=10⁻⁶(装置どうしは引きずり合わない)・geoPN=0・境界なし"],
     fitted:["なし(railOmega=0.2 は装置の向きを見せるための用量であってフィットではない)"],
     derived:["等しい腕: N₁=N₂=4.4×10⁷(L=11 m・λ₀=500 nm)・位相の差 0(ビット)",
       "正対照: ΔL=1 mm で 4πΔL/λ₀=25132.741 rad",
-      "到着の時刻の差(比べる列の器・残風 10⁻⁴c): Δt=3.669×10⁻¹⁶ s/古典の換算 1.3823008 rad(DFM の位相ではない)"],
+      "比べる列(装置が場に対して残風 10⁻⁴c で動くと置く): Δt=3.669×10⁻¹⁶ s・位相の数の差 1.3823008 rad —— 地表の装置は、この置き方に当たらない",
+      "比べる列(腕 6・c/f₁ 1・光速 6・場に対して 3): 沿った腕 16・直交する腕 13.856406・差 2.143594(HP.dfmMMPhaseCount の主の規約 fieldDistance)"],
     numerical:["定義の器は閉じた式(倍精度)。回転台はエンジンのレールの再構成(位置は中心 + 半径 × 方位の余弦・正弦)。エンジンの状態は器が 1 バイトも書き換えない"]},
   activeParams:["softening"],
   validT:32,   // 回転台 1 周 = 2π/0.2 ≈ 31.4
@@ -26995,6 +26999,63 @@ const BUILTIN_PRESETS = [
     {type:"single", m:0.000001, x:10,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false, railOmega:0.2, railCx:0, railCy:0},
     // 鏡 M2(腕 2 —— 水平・長さ 10・腕 1 と直交)—— 同じ回転台(同じ railOmega)
     {type:"single", m:0.000001, x:0,y:10, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false, railOmega:0.2, railCx:0, railCy:0}],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,trailTargets:"all",monitor:true} },
+
+// 第372便b: ➿ringFogToy — 光ファイバージャイロ(円周の 2 方向の位相)。2026-12-20 の文(装置の名・円周のサンプル)と 2026-12-21 の文(位相は決定力場に
+//   対して光が進んだ距離で数える・地表付近の決定力場は地球の自転とほぼ一致する)で作った。画面 = 円周の上の印 8 と中心の印の回転台(pinned + railOmega ——
+//   本 🪞 と同じ作り)。位相の数は純関数 HP.dfmRingPhase が出す(エンジン・歩み・光子には繋がない)。主の置き方は、場が台と一緒に回る(kR = 1)。
+//   割る波長は文に無い —— 発光体の c/f₁ と置いた(DFM_PHASE_DIVISOR)。コリオリの項は入れていない(背景側の支配天体を置かない —— 規約)。
+{ id:"ringFogToy", name:"光ファイバージャイロ — 円周の 2 方向の位相", emoji:"➿", group:"光の伝播",
+  scaleTier:"planetary", sampleClass:"principle", notClaim:["cal","solar_cal"],
+  obsCard:[
+    {q:"(1) 数え方(2026-12-21)", model:"位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長。割る波長は文に無い —— 発光体の c/f₁ と置いた", obs:"—(原理サンプル — 観測転写はしない)"},
+    {q:"(2) 静止(Ω 0)", model:"2 方向とも 125.663706(= 2π × 20 —— 半径 1・光速 1・f₁ 20)・差 = **0**", obs:"—"},
+    {q:"(3) 円周を台に対して回す(主 —— 場は台と一緒に回る)", model:"Ω 0.1: 到着の時刻の差 1.269330・位相の数の差 **25.386607**(閉じた式と積分が相対 1e-12 の内)", obs:"—"},
+    {q:"(4) 台と場ごとの移動・台に固定", model:"移動 0.5c(場が移動を引きずる)で差 0。台が回り円周が台に固定(Ω 0)で差 0(距離の数え方の分)", obs:"—"},
+    {q:"(5) 符号・巻き数・正対照", model:"Ω −0.1 で −25.386607・3 巻きで 76.159822(3 倍)・反時計回りの道に ΔL 0.01 で 0.2(= ΔL·f₁/c)", obs:"—"},
+    {q:"(6) 地表に固定した環状の干渉計", model:"距離の数え方の分は 0(場が台と一緒に回る)。コリオリの項の経路は開いている問い —— 本は背景側の支配天体を置かない(規約)", obs:"—"},
+    {q:"(7) 円周を場に対して移動させる置き方", model:"画面に出さない —— 検査の記録の比べる行だけ(移動だけなら差 0・移動 + 回転は開いている問い)", obs:"—"},
+    {q:"言わないこと", model:"地表に固定した輪が 0 を読む、とは言わない。観測を説明した・導いた、とは言わない。観測の値とは照らしていない", obs:"—"}],
+  descStruct:{
+    summary:"**円周に沿って 2 方向へ進む光の位相の数を比べる玩具**。「装置の名は「光ファイバージャイロ」を使用する」「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」(2026-12-20)。位相の数え方(2026-12-21):「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」。装置の置き方(2026-12-21):「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。つまり、引きずり版の「球殻定理」。根拠は、腕がどの方向でも光が往復できる為。地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」・「「地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている」とするので、地表付近の決定力場は、地球の自転とほぼ一致する」。置き方: 光は円周(光ファイバー)に沿って進み、その所の決定力場に対する速さは局所光速 c。干渉計(発光と受け取り)は円周の上の 1 点で、円周と共に動く。台は回り、移動する。**主の置き方は、決定力場が台と一緒に回り(場が台と一緒に回る割合 1)、台の移動を引きずる**。円周(コイル)を、台に対して回すと、2 方向の、場に対して光が進む距離が違い、位相の数に差が出る。**割る波長は、文に無い** —— 発光体の波長 c/f₁ と置いた。光が保持する波長 λ₀ で割る数は、検査の記録の列に在る。画面は円周の上の印 8(干渉計を含む)と中心の印で、円周は回転台(`pinned`+`railOmega`=0.1・`railCx`/`railCy`=中心)で回る。位相の数は純関数 `HP.dfmRingPhase` が出す(回転だけの差は閉じた式・1 方向ごとの数は 1 本の積分 —— 画面の歩みとは繋がない)。",
+    observe:"**(1) 数え方**: 位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(主は発光体の c/f₁)。単位 1 の例(半径 1・光速 1・f₁ 20・1 巻き)で、止まった時の 1 方向の数は 2π × 20 = 125.663706。**(2) 静止**: 2 方向とも 125.663706・差は**ビットで 0**。**(3) 円周を台に対して回す(主)**: 回転 Ω 0.1 で、円周の素材は場に対して縁の速さ 0.1 で動き、到着の時刻の差は 1.269330(Δt = 4πR·n·u/(c² − u²))・位相の数の差は **25.386607**(2 方向 139.626340 と 114.239733)。閉じた式と、1 方向ごとの 1 本の積分が、相対 1e-12 の内で同じ。Ω −0.1 で差は反転(−25.386607)・3 巻きで 76.159822(3 倍)。**(4) 台と場ごとの移動**: 移動 0.5c は、場が移動を引きずる置き方なので、差は 0(回転と合わせても、回転だけと同じ 25.386607)。**(5) 台に固定(地表に固定した環状の干渉計)**: 台が回り、円周が台に固定(Ω 0)だと、場が台と一緒に回るので、距離の数え方の分は 0。2026-12-21 の補足:「「地表に固定した環状の干渉計が、地球の自転を読むとされる観測」について、コリオリの力としての観測データが有るなら採用し、無ければ検出限界以下と仮定する。北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」。コリオリの項の文(2026-10-22):「「一様回転引きずり」は、慣性系であってもコリオリの項が必要である。ただし、シミュレーションで背景側の支配天体を明示していない場合は、規約として無視をする」 —— この本は、背景側の支配天体を置かないので、コリオリの項は規約で入れていない。コリオリの項が光にどの式で掛かるかは、文に無い(開いている問い —— 数・式・つまみを置いていない)。**(6) 正対照(先に通す)**: 静止の円周の反時計回りの道に ΔL 0.01 を足すと、差は 0.2(= ΔL·f₁/c)。**(7) 開いている問い**: 割る波長(発光体の c/f₁ と置いた —— 文に無い)・コリオリの項が光に掛かる式・地表に固定した環状の干渉計の観測データの有無(文献を照らしていない)・円周を台(場)に対して移動させる置き方(2026-12-21 の〈地表に対する移動〉—— 検査の記録の比べる行だけ: 移動だけなら差 0・移動 + 回転では、共に動く受け手が読む振動数 × 時間が、どの列とも合わない)。QA `behavior.ring372b` が、門 ①〜⑦・⑨ と本の形を見る。",
+    control:"**正対照を先に**: 静止の円周の片方の道に ΔL を足すと、差が ΔL·f₁/c に成る事を、検査が先に見る(0 だけを見る検査にしない)。**対照**: 静止で差 0・台と場ごとの移動で差 0・台に固定で差 0・回転の符号で反転・巻き数に比例。おすすめの手動対照: `railOmega` を 0 にすると円周が止まる(画面の回転は見せる為の用量で、読みの数は純関数の入力で決まる)。場が台と一緒に回らない置き方(割合 0)の数は、検査の記録の比べる行に在る(地表に固定した円周で、回転だけと同じ 25.386607)—— 画面のつまみにしない。"},
+  en:{name:"Fiber-Optic Gyroscope — Two-Way Phase on a Ring", descStruct:{
+    summary:"A TOY THAT COMPARES THE PHASE COUNTS OF LIGHT GOING BOTH WAYS ROUND A RING. Quoted in the original Japanese: 「装置の名は「光ファイバージャイロ」を使用する」「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」 (2026-12-20) — gist: the device is named a fiber-optic gyroscope; a ring on which light moves at the local speed of light, with an interferometer on the ring, is moved and rotated, and the phase difference of the two directions is examined. Phase counting (2026-12-21): 「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」 — gist: the phase is counted by the distance the light travels relative to the determinacy field, and the speed that enters is the component along the light. Placement (2026-12-21): 「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。つまり、引きずり版の「球殻定理」。根拠は、腕がどの方向でも光が往復できる為。地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」 「「地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている」とするので、地表付近の決定力場は、地球の自転とほぼ一致する」 — gist: the Earth's surface matter is almost completely dragged, so the near-surface determinacy field almost matches the Earth's rotation; motion or rotation relative to the surface is detectable as the Sagnac effect. Set-up: the light runs along the ring (the fibre) at the local speed of light c relative to the field at each point; the interferometer (emitter and receiver) is one point on the ring and moves with it; the platform rotates and moves. THE MAIN PLACEMENT: THE DETERMINACY FIELD ROTATES WITH THE PLATFORM (co-rotation fraction 1) AND DRAGS ITS MOTION. Turning the ring (the coil) relative to the platform makes the field distances of the two directions differ, so the phase counts differ. THE WAVELENGTH THAT DIVIDES THE DISTANCE IS NOT IN THE TEXT: it is set to the emitter's c/f₁; the count divided by the wavelength the light holds, λ₀, is a record column of the checks. The screen shows 8 marks on the ring (one is the interferometer) and a centre mark; the ring turns on a turntable (pinned + railOmega=0.1). The pure function HP.dfmRingPhase gives the counts (closed form for the rotation-only difference, one integral per direction; not tied to the screen steps).",
+    observe:"(1) COUNTING: phase count = field distance ÷ dividing wavelength (main: c/f₁). Unit example (radius 1, light speed 1, f₁ 20, one turn): 2π × 20 = 125.663706 each way at rest. (2) AT REST: both directions 125.663706, difference BIT-EXACTLY ZERO. (3) TURNING THE RING RELATIVE TO THE PLATFORM (main): at Ω 0.1 the ring material moves at rim speed 0.1 relative to the field; the arrival-time difference is 1.269330 (Δt = 4πR·n·u/(c² − u²)) and the phase-count difference is 25.386607 (139.626340 and 114.239733); the closed form and one integral per direction agree within 1e-12 relative. Ω −0.1 reverses the sign (−25.386607); three turns give 76.159822 (three times). (4) MOVING THE PLATFORM WITH ITS FIELD: a motion of 0.5c dragged by the field gives difference 0 (with rotation, the same 25.386607 as rotation alone). (5) FIXED TO THE PLATFORM (a ring interferometer fixed to the surface): with the platform rotating and the ring fixed to it (Ω 0), the field rotates with the platform, so the part from the distance counting is 0. The supplement of 2026-12-21: 「「地表に固定した環状の干渉計が、地球の自転を読むとされる観測」について、コリオリの力としての観測データが有るなら採用し、無ければ検出限界以下と仮定する。北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」 — gist: if observational data exist as a Coriolis force they are adopted, otherwise the effect is assumed below the detection limit. The Coriolis term (2026-10-22): 「「一様回転引きずり」は、慣性系であってもコリオリの項が必要である。ただし、シミュレーションで背景側の支配天体を明示していない場合は、規約として無視をする」 — gist: uniform rotational dragging needs a Coriolis term even in an inertial frame, but it is ignored by convention when the dominant background body is not made explicit. This sample places no dominant background body, so the Coriolis term is left out by convention; by what formula it would act on light is not in the text (an open question; no number, formula or knob is placed). (6) POSITIVE CONTROL, PASSED FIRST: adding ΔL 0.01 to the counter-clockwise path of the ring at rest gives a difference of 0.2 (= ΔL·f₁/c). (7) OPEN QUESTIONS: the dividing wavelength (set to c/f₁, not in the text); the formula by which the Coriolis term would act on light; whether observational data exist for a ring interferometer fixed to the surface (the literature has not been checked); moving the ring relative to the platform and its field (the motion relative to the surface of 2026-12-21; only in the comparison rows of the check record: motion alone gives 0, motion plus rotation matches none of the columns for the frequency read by a co-moving receiver times the time). QA behavior.ring372b checks gates 1 to 7 and 9 and the shape of the sample.",
+    control:"POSITIVE CONTROL FIRST: adding ΔL to one path of the ring at rest must give ΔL·f₁/c before any zero is trusted. CONTROLS: rest gives 0; moving the platform with its field gives 0; fixed to the platform gives 0; the sign of the rotation reverses the difference; the difference scales with the number of turns. Suggested manual control: set railOmega to 0 to stop the ring (the on-screen rotation is only for display; the reading is fixed by the inputs of the pure function). The numbers for a field that does not rotate with the platform (fraction 0) are in the comparison rows of the check record (25.386607 for a ring fixed to the platform, the same as rotation alone) and are not a knob on screen."}},
+  parameterAudit:{
+    observedInputs:["なし(単位 1 の例 —— 半径 1・光速 1・f₁ 20。観測の転写ではない)"],
+    fixedConventions:["位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。割る波長は文に無い —— 発光体の c/f₁ と置いた(光が保持する波長 λ₀ で割る数は記録の列)",
+      "主の置き方: 場が台と一緒に回る割合 1・台の移動を引きずる割合 1(読み口の名の付いた内の定数)。円周の中心は台の回転の軸の上",
+      "光は円周に沿って、その所の決定力場に対して局所光速 c で進む。干渉計は円周の上の 1 点で円周と共に動く",
+      "コリオリの項は入れていない —— 本は背景側の支配天体を置かない(2026-10-22 の文の規約)。光にどの式で掛かるかは文に無い",
+      "画面 = 円周の上の印 8 と中心の印の回転台(pinned+railOmega=0.1)。読みは純関数 HP.dfmRingPhase(エンジン・歩み・光子には繋がない)"],
+    fitted:["なし(railOmega=0.1 は円周の回転を見せるための用量であってフィットではない)"],
+    derived:["静止: 2 方向とも 125.663706・差 0(ビット)",
+      "回転 Ω 0.1: Δt=1.269330・位相の数の差 25.386607(閉じた式と積分が相対 1e-12 の内)・Ω −0.1 で −25.386607・3 巻きで 76.159822",
+      "台と場ごとの移動 0.5c・台に固定(場が台と一緒に回る): 差 0・正対照 ΔL 0.01 で 0.2"],
+    numerical:["回転だけの差は閉じた式(倍精度 —— 桁落ちの無い形)。1 方向ごとの数は 1 本の積分(RK4・1 周 40000 歩)。エンジンの状態は読み口が 1 バイトも書き換えない"]},
+  activeParams:["softening"],
+  validT:63,   // 回転台 1 周 = 2π/0.1 ≈ 62.8
+  camera:{scale:30}, world:{boundary:"none",size:0}, seed:20261221,
+  timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 公転の対を代表にしない構成"},
+  physics:{G:18, D0:2, D0pull:0.00275, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.02,
+    cLight:30, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1,
+    pnAlpha:1.5, radiusScale:1, softening:0.05, timeScale:1, dragRef:"interior",
+    frameWeight:"pull"},
+  bodies:[
+    // 中心の印(台の回転の軸 —— 止める)。面の内に重い源を置かない
+    {type:"single", m:0.000001, x:0,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false},
+    // 円周の上の印 8(1 つめが干渉計 —— 発光と受け取り)—— 中心の印を軸にした回転台(同じ railOmega)
+    {type:"single", m:0.000001, x:10,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:6,y:8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:0,y:10, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:-6,y:8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:-10,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:-6,y:-8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:0,y:-10, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:6,y:-8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0}],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,trailTargets:"all",monitor:true} },
 
 // 第77便: 🌱starSeed — 星の種ローター(コアv2 の実演)。裁定(2026-08-05): コアのスピン加速の
@@ -52997,6 +53058,11 @@ function dfmCompactForce(o){
 //   として残す。dt は到着の時刻の差(光は空間に対して進む —— 位相とは別の量)。dphi・dphiExact(=2πc·Δt/λ)は
 //   **古典の換算**(波長を空間に固定した数え方 —— 比べる列)であって、**DFM の位相ではない**。DFM の位相は
 //   定義の器 dfmMMPhaseDef(腕に並ぶ波長の数 2L/λ₀)が出す。鍵の名 dphi は、前の検査が読むので残す。
+// 第372便b(2026-12-21 の文「位相は決定力場に対して光が進んだ距離で数える」): この器の脚は、光が局所の場 u に対して速さ c で
+//   進む解なので、決定力場に対して光が進んだ距離は c·t。その距離を発光体の c/f₁(= λ)で割ると、2 本の位相の数の差は c·Δt/λ ——
+//   dphi(=2πc·Δt/λ)は、2026-12-21 の数え方の位相の数の差 × 2π と同じ形に成る(割る波長は文に無い —— c/f₁ と置いた時)。
+//   上の〈DFM の位相ではない〉は、2026-12-11 の定義の下の注(取り下げた、とは読まない —— 並べて残す)。
+//   主の置き方(装置が決定力場と一緒に運ばれる —— 残風 w = v − u = 0)では、dt も dphi も 0。残風を置いた数は比べる列。
 function dfmMMPhase(cfg){
   const o=cfg||{};
   const c=(o.c>0)? Number(o.c) : 299792458, lam=(o.lambda>0)? Number(o.lambda) : 5e-7;
@@ -53182,7 +53248,8 @@ function dfmMMWavelength(cfg){
 // **距離は 3 規約で共通**(装置が β=|v|/c で動き、鏡までの静止長が L のとき、往路は追いかける分だけ
 // 伸びて d₊=L/(1−β)・復路は迎えに行く分だけ縮んで d₋=L/(1+β) — 反射イベントを時刻で追った
 // t±=L/(c∓v) と同じ値)。**違うのは「その距離を割る波長」だけ**で、ここが規約である:
-//   rule="stretch"  … **原仮定者の修正版**。空間波長が光路と**同じ比で**伸縮する
+//   rule="stretch"  … 〔第372便b: **取り下げた定義(2026-12-21)の列** —— 数は 1 ビットも変えずに残す〕
+//                     **原仮定者の修正版**。空間波長が光路と**同じ比で**伸縮する
 //                     (λ₊=λ₀/(1−β)・λ₋=λ₀/(1+β))。→ N₊=N₋=L/λ₀ で **N=2L/λ₀ は β に依らない**。
 //                     第369便m: 原仮定者の 2026-12-11 の定義「発光した瞬間の光の波長は、発光体の移動に
 //                     対して相対で決まる」の数え方である(定義 —— 導いた物ではない)。定義そのものの器は
@@ -53210,13 +53277,32 @@ function dfmMMWavelength(cfg){
 // 返値: {dOut,lambdaOut,NOut, dBack,lambdaBack,NBack, N, T, Trest, Tperp, Nperp,
 //        dN:N−N⊥, dT:T−T⊥, dPhiFixedLambda:2πc·dT/λ₀, …(内訳: dPerpLeg・lambdaPerp・
 //        NperpOut/NperpBack・perpMatchesN・NClosed(規約の閉形式)・rule・beta・gamma…)}
+// ===== 第372便b — 主の規約 rule="fieldDistance"(既定)=====================================================
+// 原仮定者の文(2026-12-21 —— 原文のまま): 「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」
+//   「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。…」
+// 数え方: 位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長。距離は上の共通の距離(往路 L/(1−β)・復路 L/(1+β)・
+//   直交する腕は前方へ向けて通す光の片道 L/√(1−β²))。反射は「進行している光の波長は変わらないが、反射すると光の進行方向を
+//   正として再計算となる」(2026-12-16)—— 鏡は装置と共に動く。β は、装置の、決定力場に対する速さ(〈ほぼ完全に引きずられている〉
+//   置き方では 0 —— 腕がどの向きでも 2 本の差は 0。β ≠ 0 は、装置が場に対して動く、と置いた比べる列)。
+// **割る波長は、文に無い** —— 発光体の波長 c/f₁(= 入力 lambda0)と置いた。光が保持する波長 λ₀(2026-12-16 の手順の式 ——
+//   λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v₁/c)²)・v₁ = 発光体の、決定力場に対する速度の、光が進む方向の成分)で割る数も、同じ返値に
+//   記録の列として在る。どちらを主にするかは、下の名の付いた定数 1 つ(DFM_PHASE_DIVISOR)で選ぶ —— 主と記録の列の入れ替えは
+//   この 1 行で済む(光ファイバージャイロの読み口 dfmRingPhase も、同じ定数を読む)。
+// 記録の列(返値に在る —— 本の画面には出さない): NEmitter(÷ c/f₁)・NHeld(÷ λ₀)・NProper(c/f₁ の数 × √(1−β²) ——
+//   発光体の時計〈当事者時間〉で数えた列)・N1219(取り下げた定義(2026-12-21)—— 2026-12-19 の〈移動速度による変換〉を
+//   脚ごとに当てた列 f₁·((c−v₁)/c)·t)。直交する腕の光の、決定力場の中の向きは n̂ = (β, √(1−β²))(v₁/c = β²)。
+const DFM_PHASE_DIVISOR="emitter";   // 割る波長: "emitter" = 発光体の c/f₁(主)| "held" = 光が保持する波長 λ₀(記録の列)
+function dfmPhaseDivisorOf(c, lamEmit, v1){   // 割る波長の 2 つ(c/f₁ と λ₀)を返す —— 主は DFM_PHASE_DIVISOR が選ぶ
+  const held=lamEmit*((c-v1)/c)/Math.sqrt(1-(v1/c)*(v1/c));
+  return { emitter:lamEmit, held, main:(DFM_PHASE_DIVISOR==="held")? held : lamEmit };
+}
 function dfmMMPhaseCount(cfg){
   const o=cfg||{};
   const c=(o.c!==undefined)? Number(o.c) : 1;
   const lam0=(o.lambda0!==undefined)? Number(o.lambda0) : 1;
   const L=(o.L!==undefined)? Number(o.L) : 1;
   const b=(o.beta!==undefined)? Number(o.beta) : 0;
-  const rule=(o.rule===undefined || o.rule===null)? "stretch" : String(o.rule);
+  const rule=(o.rule===undefined || o.rule===null)? "fieldDistance" : String(o.rule);   // 第372便b: 既定を主の規約 fieldDistance へ(前の既定 stretch は、名で呼べば同じ数)
   const wantPerp=(o.perp===undefined)? true : !!o.perp;
   // 第369便m: 比べる列の名を classicalMedium へ替えた。旧名 galilean は、同じ計算の道へ写す(数は不変)
   const ruleC=(rule==="classicalMedium")? "galilean" : rule;
@@ -53225,7 +53311,34 @@ function dfmMMPhaseCount(cfg){
   if(![c,lam0,L,b].every(Number.isFinite)) return null;
   if(!(c>0) || !(lam0>0) || !(L>=0)) return null;
   if(!(Math.abs(b)<1)) return null;                       // β≥1 は適用域外(装置が光速以上)
-  if(ruleC!=="stretch" && ruleC!=="galilean" && ruleC!=="comoving") return null;
+  if(ruleC!=="stretch" && ruleC!=="galilean" && ruleC!=="comoving" && ruleC!=="fieldDistance") return null;
+  if(ruleC==="fieldDistance"){   // 第372便b: 決定力場に対して光が進んだ距離 ÷ 割る波長(上の注)
+    const v=b*c, gF=Math.sqrt(1-b*b);
+    const legOf=(d, v1)=>{ const w=dfmPhaseDivisorOf(c, lam0, v1);
+      return { d, v1, lambdaEmitter:w.emitter, lambdaHeld:w.held, lambdaMain:w.main,
+        NEmitter:d/w.emitter, NHeld:d/w.held, N:d/w.main, N1219:(c/lam0)*((c-v1)/c)*(d/c) }; };
+    const out=legOf(L/(1-b), v), back=legOf(L/(1+b), -v);
+    const sum=(k)=>out[k]+back[k];
+    const N=sum("N"), NE=sum("NEmitter"), NH=sum("NHeld"), N19=sum("N1219");
+    const T=(out.d+back.d)/c;
+    let perp=null;
+    if(wantPerp){ const dp=L/gF, pl=legOf(dp, v*b);   // 直交する腕: 光の向き n̂=(β, √(1−β²)) —— v₁ = v·n̂ = β·v(往路・復路とも)
+      perp={ dLeg:dp, v1:pl.v1, lambdaEmitter:pl.lambdaEmitter, lambdaHeld:pl.lambdaHeld, lambdaMain:pl.lambdaMain,
+        N:2*pl.N, NEmitter:2*pl.NEmitter, NHeld:2*pl.NHeld, N1219:2*pl.N1219, T:2*dp/c }; }
+    const NP=NE*gF, NPp=perp? perp.NEmitter*gF : null;
+    return { rule, ruleName:"fieldDistance", divisor:DFM_PHASE_DIVISOR, c, lambda0:lam0, L, beta:b, gamma:(gF>0)? 1/gF : Infinity, perp:wantPerp,
+      dOut:out.d, lambdaOut:out.lambdaMain, NOut:out.N, dBack:back.d, lambdaBack:back.lambdaMain, NBack:back.N,
+      N, NEmitter:NE, NHeld:NH, NProper:NP, N1219:N19, legs:{ out, back },
+      T, Trest:2*L/c, Tperp:perp? perp.T : null, Nperp:perp? perp.N : null, perpDetail:perp,
+      NperpEmitter:perp? perp.NEmitter : null, NperpHeld:perp? perp.NHeld : null, NperpProper:NPp, Nperp1219:perp? perp.N1219 : null,
+      dPerpLeg:perp? perp.dLeg : null, lambdaPerp:perp? perp.lambdaMain : null,
+      dN:perp? (N-perp.N) : null, dNEmitter:perp? (NE-perp.NEmitter) : null, dNHeld:perp? (NH-perp.NHeld) : null,
+      dNProper:perp? (NP-NPp) : null, dN1219:perp? (N19-perp.N1219) : null,
+      dT:perp? (T-perp.T) : null, perpMatchesN:perp? (perp.N===N) : null,
+      perpNote:(!wantPerp)? "直交腕は計算していない(perp:false)"
+        : "fieldDistance: 決定力場に対して光が進んだ距離 ÷ 割る波長(主は発光体の c/f₁ —— 割る波長は文に無い)。装置が場に対して止まっていれば、腕の向きに依らず 2 本は同じ",
+      note:"位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。β は装置の、決定力場に対する速さ" };
+  }
   const co=(ruleC==="comoving");
   // ---- 距離(comoving 以外は共通 — 反射イベントの時刻 t±=L/(c∓v) と同じ)
   const dOut=co? L : L/(1-b), dBack=co? L : L/(1+b);
@@ -53275,6 +53388,10 @@ function dfmMMPhaseCount(cfg){
 // **入力に、装置の速さ・向き・場は無い**(定義の下で、位相の数はそれらに依らない —— 等しい腕の 0 は定義の帰結)。
 // 到着の時刻の差は、位相とは別の量(光は空間に対して進む)—— dfmMMPhase の dt の欄に在り、この器は出さない。
 // dfmMMPhase の dphi(=2πcΔt/λ)は〈古典の換算〉で、DFM の位相ではない。
+// 第372便b(2026-12-21 の文「位相は決定力場に対して光が進んだ距離で数える」): この器の数は、2026-12-21 の数え方の**主の置き方**
+//   (装置が決定力場と一緒に運ばれる —— 場に対して光が進む距離は往復 2L・割る波長を発光体の c/f₁ と置く)の数と同じ。
+//   装置が場に対して動く、と置いた比べる列は dfmMMPhaseCount の主の規約 fieldDistance(β を入れられる)が出す ——
+//   その置き方では、上の〈入力に装置の速さは無い〉〈dphi は DFM の位相ではない〉の注は当たらない(2026-12-11 の定義の文と並べて残す)。
 // cfg: {L1・L2(腕の長さ —— 発光体から反射板まで)・lambda0(発光の瞬間の波長 —— 正)}。非有限・負の長さ・λ₀≤0 は null。
 // 返値: {N1, N2, dN:N1−N2, dphi:2π(N1−N2), L1, L2, lambda0, definition:"2026-12-11"}。読み取り専用の純関数。
 function dfmMMPhaseDef(cfg){
@@ -53517,6 +53634,113 @@ function dfmMMLambdaSweep(cfg){
     stretchSweepNonNull:S? (S.dNsweep!==0) : null,
     stretchBoundaryConsistent:S? S.boundary.rhoConsistent : null,
     note:"光路の波数計数差 ΔN_path・掃引寄与 ΔN_sweep=−Δν·ΔT・検出器の縞移動 δN_detector=−ν₀·δ(Δτ) は別の 3 量。ΔN_path=0(stretch)は検出器の null ではない(detectorNull:null)" };
+}
+// ===== 第372便b — 光ファイバージャイロ(円周)の**読み口**: 円周の 2 方向の位相の数 ===============================
+// 原仮定者の文(字のまま): 「装置の名は「光ファイバージャイロ」を使用する」「円周上を光が局所光速で移動するサンプルを用意する。
+//   円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」(2026-12-20)/「位相は決定力場に対して光が進んだ距離で
+//   数える」「移動速度は、光が進む方向の成分」(2026-12-21)/「「地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に
+//   引きずられている」とするので、地表付近の決定力場は、地球の自転とほぼ一致する」(2026-12-21)
+// 置き方: 光は円周(光ファイバー)に沿って進み、その所の決定力場に対する速さは c(局所光速 —— 場の中で一定)。干渉計(発光と受け取り)
+//   は円周の上の 1 点(角 theta0)で、円周と共に動く。円周の中心は、台の回転の軸の上。
+//   台は omegaPlat で回り、移動 V で動く。決定力場は、台と一緒に回る割合 kR・台の移動を引きずる割合 kT で動く
+//   (場の速度 = kT·V + kR·omegaPlat ẑ×r)。円周(コイル)は、台に対して omega で回る。
+//   → 円周の素材の、決定力場に対する回転 = omega + (1−kR)·omegaPlat・並進 = (1−kT)·V。
+// **主の置き方**: kR = 1(場は台と一緒に回る —— 2026-12-21 の文「地表付近の決定力場は、地球の自転とほぼ一致する」)・kT = 1(場は台の
+//   移動を引きずる)。kR は名の付いた内の定数 DFM_RING_KR_MAIN 1 つ(入力 kR で比べる行を作れる —— 本の画面のつまみにはしない)。
+// 位相の数 = 決定力場に対して光が進んだ距離 D ÷ 割る波長。**割る波長は、文に無い** —— 主は発光体の c/f₁(DFM_PHASE_DIVISOR ——
+//   干渉計の読み口 dfmMMPhaseCount と同じ定数)。光が保持する波長 λ₀ で割る数(NHeld)は記録の列。
+// 円周の素材が場に対して並進しない時(主の置き方は、いつもこれ): 閉じた式 —— u = (円周の素材の、場に対する回転) × R・
+//   t± = (2πR·turns (+ dL))/(c ∓ u)・Δt = (2·2πR·turns·u + dL·(c+u))/(c² − u²)(引き算の桁落ちの無い形)。差は閉じた式で返す
+//   (2 方向を別々に積んで引くと、小さい回転では丸めに埋もれる)。1 方向ごとの数は、別に 1 本の積分(RK4)でも数え、
+//   積分の欄(integ)に返す —— 閉じた式との一致を、検査が見る。
+// 円周の素材が場に対して並進する時(kT < 1 と V ≠ 0 —— 比べる行・記録だけ): 閉じた式は無い —— 1 方向ごとに 1 本の積分で数え、
+//   差はその引き算(closed は null)。
+// 記録の列(返値に在る —— 本の画面には出さない): NHeld(÷ λ₀ —— 発光の時の発光体の速度の、光が進む方向の成分で 1 回だけ決める ——
+//   「進行している光の波長は変わらない」2026-12-16)・NHeldLocal(λ₀ を、光の通る所ごとに、その所の円周の素材の速度で引き直す ——
+//   文に無い、比べの列)・N1219(取り下げた定義(2026-12-21)—— 2026-12-19 の〈移動速度による変換〉を通る所ごとに当てた列)・
+//   NProper(c/f₁ の数 × √(1−(u/c)²) —— 発光体の時計で数えた列。並進の無い時だけ)・f2(共に動く受け手が、戻した手順で読む振動数)。
+// コリオリの項(一様に回る引きずりに要る項 —— 2026-10-22 の文)は、この読み口に入れていない(本は背景側の支配天体を置かない ——
+//   規約。光にどの式で掛かるかは、文に無い)。エンジン(歩み・光子)には繋がない。読み取り専用の純関数。
+// cfg: {R(半径 —— 既定 1)・c(局所光速 —— 既定 1)・f1(発光体の振動数 —— 既定 20)・omega(円周の、台に対する回転 —— 符号つき)・
+//       omegaPlat(台の回転)・V:{x,y}|Vx,Vy(台と場ごとの移動)・turns(巻き数 —— 正の整数)・theta0(干渉計の角)・
+//       dL(正対照: 反時計回りの道だけに足す長さ —— 0 以上)・kR・kT(0〜1 —— 既定は主の置き方)・n(積分の 1 周あたりの歩 —— 既定 40000)}
+// 非有限・範囲の外(R≤0・c≤0・f1≤0・turns が正の整数でない・dL<0・kR/kT が 0〜1 の外・素材の場に対する速さが c 以上)は null。
+const DFM_RING_KR_MAIN=1;   // 場が台と一緒に回る割合(主は 1 —— 2026-12-21 の文)。比べる行(0 ほか)は入力 kR で
+const DFM_RING_KT_MAIN=1;   // 場が台の移動を引きずる割合(主は 1)
+function dfmRingPhase(cfg){
+  const o=cfg||{};
+  if(typeof o!=="object") return null;
+  const num=(k,d)=>(o[k]===undefined || o[k]===null)? d : Number(o[k]);
+  const R=num("R",1), c=num("c",1), f1=num("f1",20), Om=num("omega",0), OmP=num("omegaPlat",0);
+  const turns=num("turns",1), th0=num("theta0",0), dL=num("dL",0);
+  const kR=num("kR",DFM_RING_KR_MAIN), kT=num("kT",DFM_RING_KT_MAIN);
+  const Vx=Number((o.V && o.V.x!==undefined)? o.V.x : (o.Vx||0)), Vy=Number((o.V && o.V.y!==undefined)? o.V.y : (o.Vy||0));
+  const nStep=(o.n===undefined)? 40000 : Math.round(Number(o.n));
+  if(![R,c,f1,Om,OmP,turns,th0,dL,kR,kT,Vx,Vy,nStep].every(Number.isFinite)) return null;
+  if(!(R>0) || !(c>0) || !(f1>0) || !(dL>=0)) return null;
+  if(!(turns>=1 && turns<=10000 && Math.round(turns)===turns)) return null;
+  if(!(kR>=0 && kR<=1 && kT>=0 && kT<=1)) return null;
+  if(!(nStep>=100 && nStep<=400000)) return null;
+  const wRel=Om+(1-kR)*OmP;            // 円周の素材の、決定力場に対する回転(kR = 1 なら omega そのもの —— 引き算をしない形)
+  const wF=kR*OmP, wR=wF+wRel;         // 場の回転・円周の回転(積分の角の為)
+  const Wx=(1-kT)*Vx, Wy=(1-kT)*Vy;    // 円周の、決定力場に対する並進
+  const u=wRel*R, Wm=Math.sqrt(Wx*Wx+Wy*Wy);
+  if(!(Math.abs(u)+Wm<c)) return null; // 素材の、場に対する速さが c 以上の入力は受けない
+  const TAU=2*Math.PI, Lrel=TAU*R*turns, lamE=c/f1;
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const f2Of=(lam,v2)=>(c/lam)*((c-v2)/c)/Math.sqrt(1-(v2/c)*(v2/c));   // 戻した手順(2026-12-16)の受け手の振動数(同じ場 —— c₁ = c₂ = c₀)
+  // ---- 1 方向の 1 本の積分(RK4・状態 [角 θ, 距離 D, Niil, N1219])—— dir = +1 反時計回り・−1 時計回り
+  const integ=(dir, extra)=>{
+    const W=[Wx,Wy];
+    const tang=(th)=>[-Math.sin(th), Math.cos(th)];
+    const sOf=(th)=>{ const t=tang(th), wt=dot(W,t); return -wt+dir*Math.sqrt(c*c-dot(W,W)+wt*wt); };   // |W + s·t̂| = c
+    const nAt=(th)=>{ const t=tang(th), s=sOf(th); return [(W[0]+s*t[0])/c, (W[1]+s*t[1])/c]; };      // 光の、場の中の向き
+    const wAt=(th)=>{ const t=tang(th); return [W[0]+wRel*R*t[0], W[1]+wRel*R*t[1]]; };                 // 素材の、場に対する速度
+    const ne=nAt(th0), v1=dot(wAt(th0),ne), lamH=dfmPhaseDivisorOf(c, lamE, v1).held;
+    const der=(y)=>{ const th=y[0], s=sOf(th), nn=nAt(th), vl=dot(wAt(th),nn);
+      return [(s+wF*R)/R, c, c/dfmPhaseDivisorOf(c, lamE, vl).held, f1*(c-vl)/c]; };
+    const T0=Lrel/c, h=T0/nStep, goal=TAU*turns+extra/R;
+    let t=0, y=[th0,0,0,0], rel=0;
+    for(let k=0;k<200*nStep;k++){
+      const k1=der(y), y2=y.map((v,i)=>v+h/2*k1[i]), k2=der(y2), y3=y.map((v,i)=>v+h/2*k2[i]), k3=der(y3),
+        y4=y.map((v,i)=>v+h*k3[i]), k4=der(y4);
+      const yN=y.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i])), tN=t+h;
+      const relN=(yN[0]-th0)-wR*tN;
+      if(Math.abs(relN)>=goal){
+        const sfr=(goal-Math.abs(rel))/(Math.abs(relN)-Math.abs(rel));
+        const yy=y.map((v,i)=>v+sfr*(yN[i]-v)), tA=t+sfr*h;
+        const v2=dot(wAt(yy[0]),nAt(yy[0])), f2=f2Of(lamH,v2);
+        return { t:tA, D:yy[1], v1, v2, lambdaHeld:lamH, f2, NEmitter:yy[1]/lamE, NHeld:yy[1]/lamH, NHeldLocal:yy[2], N1219:yy[3], f2T:f2*tA };
+      }
+      t=tN; y=yN; rel=relN;
+    }
+    return null;
+  };
+  const iP=integ(+1, dL), iM=integ(-1, 0);
+  if(!iP || !iM) return null;
+  const mainOf=(r)=>(DFM_PHASE_DIVISOR==="held")? r.NHeld : r.NEmitter;
+  const integOut={ ccw:iP, cw:iM, dt:iP.t-iM.t, dNEmitter:iP.NEmitter-iM.NEmitter, dNHeld:iP.NHeld-iM.NHeld,
+    dNHeldLocal:iP.NHeldLocal-iM.NHeldLocal, dN1219:iP.N1219-iM.N1219, dN:mainOf(iP)-mainOf(iM) };
+  // ---- 閉じた式(円周の素材が場に対して並進しない時)
+  let closed=null;
+  if(Wx===0 && Wy===0){
+    const den=c*c-u*u, tP=(Lrel+dL)/(c-u), tM=Lrel/(c+u), dt=(2*Lrel*u+dL*(c+u))/den;
+    const wP=dfmPhaseDivisorOf(c, lamE, u), wM=dfmPhaseDivisorOf(c, lamE, -u), gU=Math.sqrt(1-(u/c)*(u/c));
+    const one=(t, w, v)=>({ t, D:c*t, v1:v, v2:v, lambdaHeld:w.held, f2:f2Of(w.held, v), NEmitter:c*t/lamE, NHeld:c*t/w.held,
+      NHeldLocal:c*t/w.held, N1219:f1*((c-v)/c)*t, NProper:(c*t/lamE)*gU });
+    const P=one(tP, wP, u), M=one(tM, wM, -u);
+    const dNE=f1*dt;   // = (D₊ − D₋) ÷ (c/f₁)
+    const dNH=(dL===0)? Lrel*f1*c*gU*4*u*c/(den*den) : (P.NHeld-M.NHeld);   // ÷ λ₀ の差(dL = 0 は桁落ちの無い形)
+    closed={ ccw:P, cw:M, dt, dNEmitter:dNE, dNHeld:dNH, dNHeldLocal:dNH, dN1219:f1*dL/c, dNProper:dNE*gU,
+      dN:(DFM_PHASE_DIVISOR==="held")? dNH : dNE };
+  }
+  const main=closed||integOut;
+  return { R, c, f1, omega:Om, omegaPlat:OmP, V:{x:Vx,y:Vy}, turns, theta0:th0, dL, kR, kT, n:nStep,
+    divisor:DFM_PHASE_DIVISOR, lambdaEmitter:lamE, rimSpeedRelField:u, transRelField:{x:Wx,y:Wy}, relLength:Lrel,
+    Nccw:mainOf(main.ccw), Ncw:mainOf(main.cw), dN:main.dN, dt:main.dt, dNEmitter:main.dNEmitter, dNHeld:main.dNHeld,
+    source:closed? "closed" : "integral", closed, integ:integOut,
+    coriolis:"入れていない(本は背景側の支配天体を置かない —— 規約。光にどの式で掛かるかは文に無い)",
+    note:"位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。割る波長は文に無い —— 主は発光体の c/f₁" };
 }
 // ===== 第253便c(第45報)— **メッシュ上の波動法則候補**の右辺(3 審査 v11 §6.1)===============
 // 動くメッシュ(決定空間)の上を光線がどう進むかについての **1 つの候補**である。分散関係を
@@ -67209,6 +67433,9 @@ window.HP = { sim, loadPreset, allPresets, validatePreset, SYSTEM_PROMPT, extrac
   // 掃引の ΔN_sweep・受動鏡境界 ρ=(ω−V·k)/2πν₀ の検算)。どちらも読み取り専用で力学へは接続しない。
   // QA behavior.mmCoherent が階段(i)〜(iv)を・behavior.mmLambdaSweep が 3 規約と境界検算を機械固定する
   dfmMMCoherent, dfmMMLambdaSweep,
+  // 第372便b: 光ファイバージャイロ(円周)の読み口 —— 円周の 2 方向の位相の数(決定力場に対して光が進んだ距離 ÷ 割る波長)。
+  // 主の置き方は、場が台と一緒に回る(kR = 1)。回転だけの差は閉じた式・1 方向ごとの数は 1 本の積分。計算の物理には繋がない純関数
+  dfmRingPhase,
   // 第253便c(第45報・3 審査 v11 §6.1): **メッシュ上の波動法則候補**の右辺(純関数)。
   // ω=u_mesh·k+c|k| の Hamilton 方程式 ẋ=u_mesh+c·k̂ / k̇=−(∇u_mesh)ᵀk−|k|∇c を 1 点で返すだけで、
   // **エンジン・photon/traceRay へは接続しない**。幾何から一意には出ない候補の 1 本である。
