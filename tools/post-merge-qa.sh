@@ -2279,6 +2279,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.keplerdesk370f docs.keplerdesk370f"
 #   (behavior.doppler1d371e —— 読み口 HP.dfmDoppler1d と器の正本の列がビットで同じ・零試験・拒否の文・計算の物理に繋がない / behavior.boxrotlong371e —— 記録の欄 long の形・門は今のまま)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.doppler1d371e behavior.boxrotlong371e"
 # ==== 第371便e の塊(ここまで)====
+# ==== 第372便b の塊(ここから)====
+# 第372便b(統括の検証項目 R589 —— 本 🪞 の作り直しと、光ファイバージャイロ〈円周〉の本 ➿ ringFogToy・読み口 HP.dfmRingPhase): 枝 b の新設 3 本
+#   (behavior.ring372b —— 器を作り直して正本と同じ・門・別に書いた閉じた式・本の形・段と例外と終了コードの一覧 / docs.ring372b —— PHYSICS〔第372便b〕・AI_SPEC・この塊・書かない語 /
+#   behavior.mmDrag372b —— 干渉計の主の規約 fieldDistance・比べる列・取り下げた定義の列・割る波長の定数)と、期待を版上げした behavior.mmPhaseCount・behavior.mmPhaseDef369m・docs.mmPhaseDef369m
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.ring372b docs.ring372b behavior.mmDrag372b behavior.mmPhaseCount behavior.mmPhaseDef369m docs.mmPhaseDef369m"
+# ==== 第372便b の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

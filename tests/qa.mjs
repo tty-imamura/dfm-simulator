@@ -32858,7 +32858,13 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
         && P({ L: NaN }) === null && P({ L: 3, rule: 'ether' }) === null
         && P({ L: 3, c: 0 }) === null && P({ L: -1 }) === null;
       const noPerp = P(Object.assign({}, B3, { rule: 'stretch', perp: false }));
-      return { s3: K(s3), g3: K(g3), c3: K(c3), z: z.map(K), s10: K(s10), g10: K(g10),
+      // 第372便b(C8): 主の規約 fieldDistance(2026-12-21 —— 決定力場に対して光が進んだ距離 ÷ 割る波長)が既定。l = c = f₁ = 6(c/f₁ = 1)
+      const F6 = { L: 6, lambda0: 1, c: 6 };
+      const fd0 = P(Object.assign({}, F6, { beta: 0 })), fd5 = P(Object.assign({}, F6, { beta: 0.5 })), fdDef = P({ L: 6, lambda0: 1, c: 6, beta: 0.5 });
+      const fd = { def: fdDef ? fdDef.ruleName : null, divisor: fd5 ? fd5.divisor : null,
+        z: fd0 ? [fd0.N, fd0.Nperp, fd0.dN] : null, m: fd5 ? [fd5.N, fd5.Nperp, fd5.dN, fd5.NEmitter, fd5.N1219, fd5.Nperp1219] : null,
+        st6: (() => { const r = P(Object.assign({}, F6, { beta: 0.5, rule: 'stretch' })); return [r.N, r.Nperp, r.dN, r.perpMatchesN]; })() };
+      return { fd, s3: K(s3), g3: K(g3), c3: K(c3), z: z.map(K), s10: K(s10), g10: K(g10),
         s3m: s3.perpMatchesN, g3m: g3.perpMatchesN, c3m: c3.perpMatchesN,
         s3rel: s3.NClosedRel, g3rel: g3.NClosedRel, c3rel: c3.NClosedRel,
         g3lamPerp: g3.lambdaPerp, s3lamPerp: s3.lambdaPerp, s3leg: s3.dPerpLeg,
@@ -32897,9 +32903,19 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
       && E(pc.g10[2], 40) && Math.abs(pc.g10[5] - 40 / 9) < 1e-14
       && Math.abs(pc.g10[6] - 400 / 9) < 1e-13
       && Math.abs(pc.g10[10] / (20 / Math.pow(0.75, 1.5)) - 1) < 1e-13;
+    // 第372便b(C8): 主の規約 fieldDistance が既定・割る波長は emitter(c/f₁)・場と共に運ばれる装置は 12・12・0(ビット)・比べる列 16・13.856406・2.143594・
+    //   取り下げた定義(2026-12-21)の列 stretch は L=6 でも 12・12・0・perpMatchesN true(前の数のまま)・2026-12-19 の列 12・10.392305
+    const f8 = pc.fd;
+    const c8 = f8.def === 'fieldDistance' && f8.divisor === 'emitter' && f8.z && E(f8.z[0], 12) && E(f8.z[1], 12) && E(f8.z[2], 0)
+      && f8.m && E(f8.m[0], 16) && Math.abs(f8.m[1] - 13.856406) <= 5e-7 && Math.abs(f8.m[2] - 2.143594) <= 5e-7 && E(f8.m[3], f8.m[0])
+      && Math.abs(f8.m[4] - 12) <= 5e-7 && Math.abs(f8.m[5] - 10.392305) <= 5e-7
+      && E(f8.st6[0], 12) && E(f8.st6[1], 12) && E(f8.st6[2], 0) && f8.st6[3] === true;
     add('behavior.mmPhaseCount',
-      c1 && c2 && c3 && c4 && c5 && c6 && pc.det && pc.gate,
-      `(C1) **原仮定者の修正版**(L=3・λ₀=1・β=0.5・c=1・stretch): 往路 d=${dO}・λ=${lO}・N₊=${nO} / ` +
+      c1 && c2 && c3 && c4 && c5 && c6 && c8 && pc.det && pc.gate,
+      `(C8) **主の規約 fieldDistance**(2026-12-21 —— 決定力場に対して光が進んだ距離 ÷ 割る波長 ${f8.divisor}・既定 ${f8.def}): 場と共に運ばれる装置 ${f8.z ? f8.z.join('・') : '—'} / ` +
+      `比べる列(l=c=f₁=6・v=3)沿った ${f8.m ? f8.m[0] : '—'}・直交 ${f8.m ? f8.m[1].toFixed(6) : '—'}・差 ${f8.m ? f8.m[2].toFixed(6) : '—'} / ` +
+      `取り下げた定義(2026-12-21)の列: stretch(L=6)${f8.st6.join('・')}・2026-12-19 の列 ${f8.m ? f8.m[4].toFixed(6) + '・' + f8.m[5].toFixed(6) : '—'} = ${c8} / ` +
+      `(C1) **原仮定者の修正版 —— 取り下げた定義(2026-12-21)の列・数は前のまま**(L=3・λ₀=1・β=0.5・c=1・stretch): 往路 d=${dO}・λ=${lO}・N₊=${nO} / ` +
       `復路 d=${dB}・λ=${lB.toFixed(6)}(=2/3)・N₋=${nB} / **N=${N}(静止でも 6)**・` +
       `T=${T} 対 Trest=${Tr}(**6 対 8**)— すべてビット厳密=${c1} / ` +
       `(C2) galilean(第250便b の ω−V·k 保存): λ₊=${pc.g3[1]}(圧縮)・λ₋=${pc.g3[4]} → ` +
@@ -142988,7 +143004,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const g2 = Lm.gatesOf(Object.assign({}, J, { m: m2 }));
       if (!(J.version === X.HARNESS_VERSION && J.libVersion === Lm.LIB_VERSION && /^w369m-mmphasedef-\d+$/.test(J.version))) bad.push('⑧ 正本の版');
       if (js(m2) !== js(J.m)) bad.push('⑧ 器を作り直した測りが正本と違う');
-      if (!(js(g2) === js(J.gates) && js(Lm.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 14 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('⑧ 門(14 全部真・作り直しと同じ)');
+      if (!(js(g2) === js(J.gates) && js(Lm.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 18 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('⑧ 門(18 全部真・作り直しと同じ —— 第372便b の版 2 で 14 → 18)');
       if (js(J.decl) !== js(Lm.DECL)) bad.push('⑧ 正本の床・幅の宣言が lib と違う');
       reb369m = `正本 ${J.version}・門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・作り直しと同じ=${js(m2) === js(J.m)}`;
     } catch (e) { bad.push('⑧ 器・正本が読めない: ' + String(e && e.message || e).slice(0, 120)); }
@@ -143037,7 +143053,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const RT = (await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-regentable.mjs')));
       const row = RT.REGEN_STEPS.find((r) => r && r.key === 'mmphasedef-369m');
       const rtx = rd('tests/lib-w281a-regentable.mjs'), gi = rd('.gitignore'), lst = rd('tests/lib-w361f-unstablefix.mjs');
-      if (!(J.ok === true && Object.keys(J.gates || {}).length === 14 && Object.values(J.gates).every((v) => v === true))) bad.push('④ 正本の門');
+      if (!(J.ok === true && Object.keys(J.gates || {}).length === 18 && Object.values(J.gates).every((v) => v === true))) bad.push('④ 正本の門(18 —— 第372便b の版 2 で 14 → 18)');
       if (!(J.meta && J.meta.stage === 'mmphasedef-369m' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('④ 正本の来歴(段の名・刻印の html の sha・版)');
       if (!(rtx.indexOf("S('mmphasedef-369m', 'node tests/exp-w369m-mmphasedef.mjs', ['tests/out/mmphasedef-w369m.json']") >= 0 && rtx.indexOf('// ==== 第369便m の塊(ここから)====') >= 0 && row && row.cmd === 'node tests/exp-w369m-mmphasedef.mjs' && row.role !== 'history')) bad.push('④ 段の表の行');
       if (gi.indexOf('!tests/out/mmphasedef-w369m.json') < 0) bad.push('④ .gitignore の例外');
@@ -143059,6 +143075,186 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   }
 }
 // ==== 第369便m の塊(ここまで)====
+// ==== 第372便b の塊(ここから —— behavior.ring372b・behavior.mmDrag372b・docs.ring372b の 3 ブロック。root は SKIP)====
+// ---- 第372便b(原仮定者の文(2026-12-21)「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」・(2026-12-20)「装置の名は「光ファイバージャイロ」を使用する」
+// ----   「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」・統括の検証項目 R589):
+// ----   **光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy・干渉計の主の規約 fieldDistance**
+// ----   世代切替 = beta 対象 ∧ 対象の html に function dfmRingPhase が在る ∧ 器 tests/exp-w372b-ring.mjs が在る。
+// ----   behavior.ring372b: ① 器を対象の html で作り直して正本と同じ(測りの全部 m・門 14 全部真・版・宣言)② QA の中で別に書いた閉じた式(Δt = 4πR·u/(c² − u²)・差 = f₁Δt)
+// ----     ③ 名の付いた定数 2 つ(割る波長 DFM_PHASE_DIVISOR = "emitter"・場が台と一緒に回る割合 DFM_RING_KR_MAIN = 1)が html に 1 つずつ・読み口は計算の物理に繋がない
+// ----     ④ 本の形と字(観測カード ≤ 8 行・各欄 ≤ 120 字・原文の字・書かない語)⑤ 段の行・.gitignore の例外・終了コードの一覧・post-merge の塊
+// ----   behavior.mmDrag372b: 干渉計の主の規約 fieldDistance(既定・割る波長 c/f₁)—— 場と共に運ばれる装置は 12・12・0(ビット)・比べる列 16・13.856406・2.143594・
+// ----     取り下げた定義(2026-12-21)の列(stretch 12・12・0・2026-12-19 の列 12・10.392305)・記録の列(λ₀ で割る数・当事者時間の列)を QA の中で別に書いた式と照らす・
+// ----     正本 mmphasedef-w369m の field の欄と同じ・🪞 の観測カードと説明の字(2026-12-21 の文・2026-12-11 の定義の文を並べる・比べる列の印)
+// ----   docs.ring372b: PHYSICS〔第372便b〕(「## 7.」の前 —— 見出しの字・原文の字・正本の数・開いている問い・書かない語)・AI_SPEC の項に器と鍵の名・post-merge の塊
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w372b-ring.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372b-ring.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'ring-w372b.json');
+  const htmlTx372b = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx372b.indexOf('\nfunction dfmRingPhase(') >= 0)) {
+    console.log('SKIP behavior.ring372b / behavior.mmDrag372b(第372便b の円周の読み口の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  let X = null, Lr = null, J = null, err0 = null, H = null;
+  try { X = await import('file://' + wHarn); Lr = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  try { H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)); } catch (e) { err0 = err0 || ('html が読めない: ' + String(e && e.message || e).slice(0, 120)); }
+  const rd372b = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } };
+  // ---- behavior.ring372b
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器・lib・html が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/ring-w372b.json が読めない');
+    else {
+      if (H.errors.length) bad.push('html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+      // ① 器を作り直して正本と同じ
+      const m2 = X.measure(H.HP), js = (x) => JSON.stringify(x);
+      const g2 = Lr.gatesOf(Object.assign({}, J, { m: m2 }));
+      if (!(J.version === X.HARNESS_VERSION && /^w372b-ring-\d+$/.test(J.version) && J.libVersion === Lr.LIB_VERSION && /^w372b-ring-lib-\d+$/.test(J.libVersion))) bad.push('① 正本の版');
+      if (js(m2) !== js(J.m)) bad.push('① 器を作り直した測りが正本と違う');
+      if (!(js(g2) === js(J.gates) && js(Lr.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 14 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 門(14 全部真・作り直しと同じ)');
+      if (js(J.decl) !== js(Lr.DECL)) bad.push('① 正本の宣言が lib と違う');
+      cases.push(`① 正本 ${J.version}・門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・作り直しと同じ=${js(m2) === js(J.m)}`);
+      // ② QA の中で別に書いた閉じた式(R 1・c 1・f₁ 20・Ω 0.1 —— u = 0.1)
+      const u = 0.1, dtW = 4 * Math.PI * 1 * u / (1 - u * u), rel = (a, b) => Math.abs(a / b - 1);
+      if (!(rel(J.m.rot.dt, dtW) <= 1e-12 && rel(J.m.rot.dN, 20 * dtW) <= 1e-12 && rel(J.m.turns3.dt, 3 * dtW) <= 1e-12)) bad.push('② 閉じた式(QA の中で別に書いた形)と違う: ' + J.m.rot.dt);
+      if (!(Object.is(J.m.stat.dN, 0) && Object.is(J.m.trans.dN, 0) && Object.is(J.m.plat.dN, 0) && Math.abs(J.m.ctrl.dN - 0.2) <= 2e-13)) bad.push('② 静止・移動・台に固定の 0 と正対照 0.2');
+      cases.push(`② Δt=${J.m.rot.dt.toFixed(6)}(4πRu/(c²−u²) と相対 ${rel(J.m.rot.dt, dtW).toExponential(1)})・差 ${J.m.rot.dN.toFixed(6)}・積分との差 ${J.table.rotIntegRel.toExponential(1)}・3 巻き ${J.m.turns3.dN.toFixed(6)}・正対照 ${J.m.ctrl.dN}`);
+      // ③ 名の付いた定数と、計算の物理に繋がない事
+      const nDiv = htmlTx372b.split('\nconst DFM_PHASE_DIVISOR="emitter";').length - 1, nKR = htmlTx372b.split('\nconst DFM_RING_KR_MAIN=1;').length - 1;
+      const i0 = htmlTx372b.indexOf('\nfunction dfmRingPhase('), i1 = htmlTx372b.indexOf('\n}\n', i0), body = htmlTx372b.slice(i0, i1 + 2);
+      if (!(nDiv === 1 && nKR === 1)) bad.push(`③ 名の付いた定数(割る波長 ${nDiv}・kR ${nKR} —— 1 つずつ)`);
+      if (/\bsim\.|\bS\.step|photon|\bstep\(/.test(body)) bad.push('③ 読み口の本文に計算の物理の字');
+      if (!(J.m.divisor === 'emitter' && J.m.kRDefault === 1 && J.m.kTDefault === 1)) bad.push('③ 主の割る波長と kR・kT');
+      cases.push(`③ 定数 DFM_PHASE_DIVISOR="emitter"・DFM_RING_KR_MAIN=1(各 1 つ)・読み口は計算の物理に繋がない`);
+      // ④ 本の形と字
+      const pd = H.HP.allPresets().find((q) => q.id === 'ringFogToy');
+      if (!pd) bad.push('④ 本 ringFogToy が無い');
+      else {
+        const oc = pd.obsCard || [];
+        const mx = Math.max(...oc.map((r) => Math.max(r.q.length, r.model.length, r.obs.length)));
+        if (!(oc.length <= 8 && mx <= 120)) bad.push(`④ 観測カード ${oc.length} 行・最大 ${mx} 字`);
+        const ds = pd.descStruct || {}, en = (pd.en && pd.en.descStruct) || {};
+        const all = [].concat(oc.map((r) => r.q + ' ' + r.model), ['summary', 'observe', 'control'].map((k) => (ds[k] || '') + '\n' + (en[k] || '')),
+          Object.values(pd.parameterAudit || {}).map((v) => [].concat(v).join('\n')), [String(pd.name), String((pd.en && pd.en.name) || '')]).join('\n');
+        const NEED = ['「装置の名は「光ファイバージャイロ」を使用する」', '「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」',
+          '「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」',
+          '「「地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている」とするので、地表付近の決定力場は、地球の自転とほぼ一致する」',
+          '北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」', 'ただし、シミュレーションで背景側の支配天体を明示していない場合は、規約として無視をする」',
+          '割る波長は、文に無い', '開いている問い', 'Fiber-Optic Gyroscope'];
+        const miss = NEED.filter((w) => all.indexOf(w) < 0);
+        if (miss.length) bad.push('④ 本の字に無い: ' + miss.map((w) => w.slice(0, 24)).join(' / '));
+        const FORBID = ['DFM は、地表に固定した輪が 0 を読む', '回転が箱の内部から検知できる', 'null を予測', '1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '伺っている'];
+        const hit = FORBID.filter((w) => all.indexOf(w) >= 0);
+        if (hit.length) bad.push('④ 書かない語: ' + hit.join(','));
+        if (!(pd.sampleClass === 'principle' && !pd.abBody && [].concat(pd.notClaim || []).indexOf('cal') >= 0)) bad.push('④ principle・A/B なし・notClaim cal');
+        cases.push(`④ 本 ➿ ringFogToy: カード ${oc.length} 行(最大 ${mx} 字)・原文の字 ${NEED.length - miss.length}/${NEED.length}・書かない語 ${hit.length}`);
+      }
+      // ⑤ 段の行・.gitignore・終了コードの一覧・post-merge
+      try {
+        const RT = await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-regentable.mjs'));
+        const row = RT.REGEN_STEPS.find((r) => r && r.key === 'ring-372b');
+        if (!(row && row.cmd === 'node tests/exp-w372b-ring.mjs' && row.role !== 'history' && rd372b('tests/lib-w281a-regentable.mjs').indexOf('// ==== 第372便b の塊(ここから)====') >= 0)) bad.push('⑤ 段の表の行');
+      } catch (e) { bad.push('⑤ 段の表が読めない: ' + String(e && e.message || e).slice(0, 100)); }
+      if (rd372b('.gitignore').indexOf('!tests/out/ring-w372b.json') < 0) bad.push('⑤ .gitignore の例外');
+      if (rd372b('tests/lib-w361f-unstablefix.mjs').indexOf("'exp-w372b-ring.mjs': 'pass'") < 0) bad.push('⑤ lib-w361f の LIST');
+      const pm = rd372b('tools/post-merge-qa.sh');
+      if (!(pm.indexOf('# ==== 第372便b の塊(ここから)====') >= 0 && ['behavior.ring372b', 'docs.ring372b', 'behavior.mmDrag372b'].every((k) => pm.indexOf(k) >= 0))) bad.push('⑤ post-merge の塊');
+      if (!(J.meta && J.meta.stage === 'ring-372b' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('⑤ 正本の来歴');
+    }
+    add('behavior.ring372b', bad.length === 0,
+      `**光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy**(2026-12-20・2026-12-21 の文 —— 位相は決定力場に対して光が進んだ距離で数える・割る波長は文に無い —— 主は発光体の c/f₁・場が台と一緒に回る割合 1): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+  // ---- behavior.mmDrag372b
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('html が読めない: ' + err0);
+    else {
+      const P = H.HP.dfmMMPhaseCount, E = Object.is;
+      const F6 = { L: 6, lambda0: 1, c: 6 };
+      const z = P(Object.assign({}, F6, { beta: 0 })), m = P(Object.assign({}, F6, { beta: 0.5 })), st = P(Object.assign({}, F6, { beta: 0.5, rule: 'stretch' })), df = P({ L: 6, lambda0: 1, c: 6, beta: 0.5 });
+      if (!(df && df.ruleName === 'fieldDistance' && m.divisor === 'emitter')) bad.push('① 既定の規約 fieldDistance・割る波長 emitter');
+      if (!(E(z.N, 12) && E(z.Nperp, 12) && E(z.dN, 0))) bad.push('② 場と共に運ばれる装置が 12・12・0(ビット)でない');
+      if (!(E(m.N, 16) && Math.abs(m.Nperp - 13.856406) <= 5e-7 && Math.abs(m.dN - 2.143594) <= 5e-7)) bad.push('③ 比べる列 16・13.856406・2.143594');
+      if (!(E(st.N, 12) && E(st.Nperp, 12) && E(st.dN, 0) && st.perpMatchesN === true && Math.abs(m.N1219 - 12) <= 5e-7 && Math.abs(m.Nperp1219 - 10.392305) <= 5e-7)) bad.push('④ 取り下げた定義(2026-12-21)の列');
+      // ⑤ 記録の列を QA の中で別に書いた式と照らす(λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v₁/c)²)・v₁ は光の向きの成分 —— 沿った腕 ±3・直交する腕 β·v = 1.5)
+      const lamH = (v1) => 1 * ((6 - v1) / 6) / Math.sqrt(1 - (v1 / 6) * (v1 / 6));
+      const nH = 12 / lamH(3) + 4 / lamH(-3), nHp = 2 * (6 / Math.sqrt(0.75)) / lamH(1.5);
+      const rel = (a, b) => Math.abs(a / b - 1);
+      if (!(rel(m.NHeld, nH) <= 1e-12 && rel(m.NperpHeld, nHp) <= 1e-12 && rel(m.NProper, 16 * Math.sqrt(0.75)) <= 1e-12 && rel(m.NperpProper, 12) <= 1e-12)) bad.push('⑤ 記録の列(λ₀ で割る数・当事者時間の列)が別に書いた式と違う');
+      cases.push(`主 fieldDistance(割る波長 ${m.divisor})/場と共に運ばれる ${z.N}・${z.Nperp}・${z.dN}/比べる列 ${m.N}・${m.Nperp.toFixed(6)}・${m.dN.toFixed(6)}/取り下げた列 stretch ${st.N}・${st.Nperp}・${st.dN}・2026-12-19 ${m.N1219.toFixed(6)}・${m.Nperp1219.toFixed(6)}/記録 λ₀ ${m.NHeld.toFixed(6)}・${m.NperpHeld.toFixed(6)}・当事者時間 ${m.NProper.toFixed(6)}・${m.NperpProper.toFixed(6)}`);
+      // ⑥ 正本 mmphasedef-w369m の field の欄と同じ
+      try {
+        const K = JSON.parse(rd372b('tests/out/mmphasedef-w369m.json'));
+        if (!(K.table && JSON.stringify(K.table.fieldMain) === JSON.stringify([z.N, z.Nperp, z.dN]) && JSON.stringify(K.table.fieldCmp) === JSON.stringify([m.N, m.Nperp, m.dN])
+          && JSON.stringify(K.table.held) === JSON.stringify([m.NHeld, m.NperpHeld, m.dNHeld]) && K.gates && K.gates.g5a_fieldMain === true && K.gates.g5d_main === true)) bad.push('⑥ 正本 mmphasedef-w369m の field の欄と違う');
+      } catch (e) { bad.push('⑥ 正本 mmphasedef-w369m が読めない'); }
+      // ⑦ 🪞 の字
+      const pd = H.HP.allPresets().find((q) => q.id === 'mmPhaseToy');
+      const oc = (pd && pd.obsCard) || [];
+      const ds = (pd && pd.descStruct) || {}, en = (pd && pd.en && pd.en.descStruct) || {};
+      const all = [].concat(oc.map((r) => r.q + ' ' + r.model), [ds.summary, ds.observe, en.summary, en.observe].map(String)).join('\n');
+      const NEED = ['「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」', '地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」',
+        '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。', '割る波長は文に無い', '地表の装置は、この置き方に当たらない', '13.856406', '2.143594', '10.392305', '取り下げた定義(2026-12-21)'];
+      const miss = NEED.filter((w) => all.indexOf(w) < 0);
+      if (miss.length) bad.push('⑦ 🪞 の字に無い: ' + miss.map((w) => w.slice(0, 24)).join(' / '));
+      const FORBID = ['1560:', '1561:', '伺っている', '取り下げた定義(2026-12-11)', '2026-12-11 の定義を取り下げ'];
+      const hit = FORBID.filter((w) => all.indexOf(w) >= 0);
+      if (hit.length) bad.push('⑦ 🪞 の書かない語: ' + hit.join(','));
+      cases.push(`🪞 の字: 2026-12-21 の文と 2026-12-11 の定義の文を並べる・比べる列の数 ${NEED.length - miss.length}/${NEED.length}・書かない語 ${hit.length}`);
+    }
+    add('behavior.mmDrag372b', bad.length === 0,
+      `**干渉計の主の規約 fieldDistance —— 決定力場に対して光が進んだ距離 ÷ 割る波長**(2026-12-21 の文・割る波長は文に無い —— 主は発光体の c/f₁・名の付いた定数 1 つ): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- docs.ring372b: 公開の文書の〔第372便b〕の節(見出しの字・原文の字・正本の数・開いている問い・書かない語)と AI_SPEC の項と post-merge の塊
+{
+  const htmlR372b = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && htmlR372b.indexOf('\nfunction dfmRingPhase(') >= 0)) {
+    console.log('SKIP docs.ring372b(第372便b の円周の読み口の前の世代か beta 対象でない —— ' + TARGET + ')');
+  } else {
+    const bad = [];
+    const rd = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } };
+    const ph = rd('docs/PHYSICS.md'), ai = rd('docs/AI_SPEC.md'), pm = rd('tools/post-merge-qa.sh');
+    const i0 = ph.indexOf('〔第372便b'), i7 = ph.indexOf('## 7. 論文 ↔ シミュレータ 対応表');
+    const iN = i0 >= 0 ? ph.indexOf('\n〔第', i0 + 5) : -1;
+    const sec = (i0 >= 0 && i7 > i0) ? ph.slice(i0, (iN > i0 && iN < i7) ? iN : i7) : '';
+    if (!sec) bad.push('① PHYSICS〔第372便b〕の節が「## 7.」の前に無い');
+    if (sec && !(sec.indexOf('干渉計と光ファイバージャイロ') >= 0 && sec.indexOf('位相は決定力場に対して光が進んだ距離で数える') >= 0)) bad.push('① 見出しの字');
+    const QUOTES = ['「位相は決定力場に対して光が進んだ距離で数える」', '「移動速度は、光が進む方向の成分」', '「装置の名は「光ファイバージャイロ」を使用する」',
+      '「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」',
+      '地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」',
+      '北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」', '地表付近の決定力場は、地球の自転とほぼ一致する」',
+      'ただし、シミュレーションで背景側の支配天体を明示していない場合は、規約として無視をする」',
+      '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。'];
+    const WORDS = ['dfmRingPhase', 'ringFogToy', 'fieldDistance', 'DFM_PHASE_DIVISOR', 'behavior.ring372b', 'behavior.mmDrag372b', 'ring-372b', 'tests/out/ring-w372b.json', '開いている問い', '割る波長は、文に無い'];
+    if (sec) {
+      const miss = QUOTES.concat(WORDS).filter((w) => sec.indexOf(w) < 0);
+      if (miss.length) bad.push('② 節に無い字: ' + miss.map((w) => w.slice(0, 28)).join(' / '));
+      const fb = ['1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '伺っている', 'DFM は、地表に固定した輪が 0 を読む', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '机の一致']
+        .filter((w) => sec.indexOf(w) >= 0).concat([/\bAN\d/, /裁定\s*\d/, /第\d{2,3}報/, /\bBL-\d/, /\bKC?-\d/].filter((r) => r.test(sec)).map((r) => String(r)));
+      if (fb.length) bad.push('③ 書かない語・private の名: ' + fb.join(','));
+    }
+    // ④ 正本の数(節の数の出どころは正本)
+    try {
+      const J = JSON.parse(rd('tests/out/ring-w372b.json')), T = J.table;
+      const want = [T.rotDt.toFixed(6), T.rotDN.toFixed(6), T.turns3DN.toFixed(6), T.restN.toFixed(6), String(T.ctrlDN)];
+      const missN = want.filter((w) => sec.indexOf(w) < 0);
+      if (sec && missN.length) bad.push('④ 節の数が正本と違う(無い字): ' + missN.join(' , '));
+      const K = JSON.parse(rd('tests/out/mmphasedef-w369m.json')), TK = K.table;
+      const wantK = [TK.fieldCmp[1].toFixed(6), TK.fieldCmp[2].toFixed(6)];
+      const missK = wantK.filter((w) => sec.indexOf(w) < 0);
+      if (sec && missK.length) bad.push('④ 節の 🪞 の数が正本と違う(無い字): ' + missK.join(' , '));
+    } catch (e) { bad.push('④ 正本が読めない: ' + String(e && e.message || e).slice(0, 100)); }
+    const a0 = ai.lastIndexOf('\n## 470.'), aTail = a0 >= 0 ? ai.slice(a0 + 8) : '';
+    if (!(aTail.indexOf('dfmRingPhase') >= 0 && aTail.indexOf('behavior.ring372b') >= 0 && aTail.indexOf('tests/out/ring-w372b.json') >= 0)) bad.push('⑤ AI_SPEC の項(§470 の後)に器と鍵の名が無い');
+    if (!(pm.indexOf('# ==== 第372便b の塊(ここから)====') >= 0 && pm.indexOf('docs.ring372b') >= 0)) bad.push('⑥ post-merge の塊');
+    add('docs.ring372b', bad.length === 0,
+      `PHYSICS〔第372便b〕(${sec.length} 字 —— 原文の字・正本の数・開いている問い・書かない語)・AI_SPEC(§470 の後)・post-merge の塊` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+}
+// ==== 第372便b の塊(ここまで)====
 // ==== 第369便r の塊(ここから —— docs.equations369r・docs.text369r の 2 ブロック。root は SKIP)====
 // ---- 第369便r(字と UI —— 鍵の名・計算・受理の判定・既定の値は変えない。器と段と正本は足さない):
 // ----   docs.equations369r: 計算式の一覧の EQ-195(ジャイロトルク効果の軸の応答と、動かなかった分の熱 —— 実装〔opt-in〕)・EQ-196(EQ-39 の回転の分 —— 宣言〔未接続〕)と、EQ-39 の 2 行の分け。
