@@ -12902,7 +12902,7 @@ const W319D_D3 = await (async () => { try { return await page.evaluate(() => { c
 // 第357便d(R525): 本の数を旗の和で照合する鍵(behavior.coreV2Migrate・behavior.coreV2ReplaceReport・behavior.shellSpinMassLaw)のために、
 //   後から足した**二次元・コア宣言なし**の内蔵の本の id をここに並べ、対象の html の宣言に在る本の数を数える(三次元の新本は W319D_D3.fresh で数える)。
 //   次に二次元の本を足す枝は、この配列に id を足す(行を足すだけ)
-const W357D_ADD2D_IDS = ['boxone'];
+const W357D_ADD2D_IDS = ['boxone', 'ringFogToy'];   // 第372便b(R589 —— 統合): ➿ ringFogToy(二次元・コア宣言なし)の id を足した(上の決まりの通り、id を足すだけ)
 const W357D_ADD2D = (() => { try { const h = fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); return W357D_ADD2D_IDS.filter((id) => h.indexOf('{ id:"' + id + '", ') >= 0).length; } catch (e) { return 0; } })();
 // ==== 第357便d の塊(ここまで)====
 // 第296便b(原仮定者の裁定(第86報)・R158): geoPN=3 のフィットの派生本(🟫 mercurySunInertialFit・🟪 plutoCharonInertialFit —— **core・layers・spaceMesh の宣言なし**・
