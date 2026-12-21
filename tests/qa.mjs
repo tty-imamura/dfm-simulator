@@ -14853,7 +14853,10 @@ await w5bRun('gclock', true); async function W5B_gclock(page, add, fpRun, consol
     HP.loadPreset('boxrot', false);
     const rotN = 3000;
     const rotGen369 = ((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate';
-    const rotA = rotGen369 ? 1 : 96, rotB = rotGen369 ? 25 : 104;
+    //   第372便c: 🌀 は箱の運び(universeBox.carry:"self")の本に作り直した —— 共に回して置いた列は添字 6〜9(質量 20・2・0.05・1e-6)。窓は変えない。
+    //   前の作り(座標変換慣性)の言明は、凍結の写し tests/data-w372c-boxrot-old.json の上で behavior.boxrot369q が測り続ける
+    const rotGen372 = ((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).carry === 'self';
+    const rotA = rotGen372 ? 6 : rotGen369 ? 1 : 96, rotB = rotGen372 ? 10 : rotGen369 ? 25 : 104;
     const rot0 = meanR(rotA, rotB);
     for (let k = 0; k < rotN; k++) s.step(0.016);
     res.rotKeep = meanR(rotA, rotB) / rot0;
@@ -42660,7 +42663,7 @@ await w5bRun('framePull', true); async function W5B_framePull(page, add, fpRun, 
       // ==== 第357便e の塊(統括の統合 —— ここから)====
       MIG.push('twoBodyOnly3d');   // 第357便e(R526): 👥 は ⚖️ の pull 世代の宣言の写し(引きずりの宣言が同じ JSON —— frameWeight "pull"・kFrame 0 で走行に効かない)
       MIG.push('twoBodyGyro3d');   // 第368便a(R566): 🔄 は 👥 の pull 世代の宣言の写し(frameWeight "pull"・kFrame 0 で走行に効かない —— 第357便e と同じ作法)
-      if (((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate') MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示 —— 前の作りの頁(root)では、移行前の本として数える
+      if ((((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate') || (((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).carry === 'self')) MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示 —— 前の作りの頁(root)では、移行前の本として数える
       // ==== 第357便e の塊(ここまで)====
       const all = HP.allPresets(); let nShare = 0, nOther = 0; const wrong = [];
       for (const q of all) { const fw = q.physics && q.physics.frameWeight; if (MIG.indexOf(q.id) >= 0) { if (fw !== undefined && fw !== 'pull') wrong.push(q.id); } else if (fw === 'share') nShare++; else { nOther++; wrong.push(q.id); } }
@@ -73166,14 +73169,14 @@ await w5bRun('shapeToys', true); async function W5B_shapeToys(page, add, fpRun, 
       const b369 = [...new Set((JP.B.changedByBodyCount369 || []).concat(JP.B.sigChangedByBodyCount369 || []))];
       if (b369.length) {
         const old369 = new Map();
-        for (const f of ['data-w369m-mmphase-old.json', 'data-w369q-boxrot-old.json']) {
+        for (const f of ['data-w369m-mmphase-old.json', 'data-w369q-boxrot-old.json', 'data-w372c-boxrot-old.json']) {   // 第372便c: 🌀 の 2 つめの作り直しの前の写しを足した(同じ id —— 後の写しが勝つ)
           try { const o = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', f), 'utf8')).preset; if (o && o.id) old369.set(o.id, o); } catch { /* 読めない写しの本は、写しの外として落ちる */ }
         }
         let decl369 = {};
         try { decl369 = await page.evaluate((ids) => { const o = {}; for (const p of HP.allPresets()) if (ids.includes(p.id)) o[p.id] = Array.isArray(p.bodies) ? p.bodies.length : null; return o; }, b369); } catch (e) { decl369 = {}; }
         for (const id of b369) {
           const o369 = old369.get(id);
-          if (!o369) bad.push('② 天体の数の宣言の記録に凍結の写し(data-w369m-mmphase-old.json・data-w369q-boxrot-old.json)の外の本 ' + id);
+          if (!o369) bad.push('② 天体の数の宣言の記録に凍結の写し(data-w369m-mmphase-old.json・data-w369q-boxrot-old.json・data-w372c-boxrot-old.json)の外の本 ' + id);
           const rB = (JP.rows || []).find((z) => z.id === id);
           if (!rB || rB.inBase !== true || rB.bodyCount369 !== true)
             bad.push('② 天体の数の宣言の記録の本 ' + id + ' の行が「基点にある・走りの天体の数が基点と違う」でない');
