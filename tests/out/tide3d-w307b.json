@@ -3,7 +3,7 @@
  "libVersion": "w307b-tide3d-lib-1",
  "generator": "tests/exp-w307b-tide3d.mjs",
  "target": "beta/index.html",
- "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+ "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
  "ruling": "原仮定者の裁定(第100報)「潮汐のブレーキが効く相手は慣性軸回転そのもの・失われる回転のエネルギーは内部熱・増え続けるので放射も」・決断事項 AN345 ③⑤・統括の検証項目 R210",
  "tide3Version": "w307b-tide3-1",
  "heatVersion": "w307b-tideheat-1",
@@ -1589,55 +1589,55 @@
  "ok": true,
  "timing": {
   "P": {
-   "wallSec": 0.002
+   "wallSec": 0.001
   },
   "E": {
-   "wallSec": 0.006
+   "wallSec": 0.004
   },
   "Z": {
-   "wallSec": 0.426
+   "wallSec": 0.471
   },
   "L": {
-   "wallSec": 0.07
+   "wallSec": 0.109
   },
   "C": {
-   "wallSec": 0.02
+   "wallSec": 0.046
   },
   "K": {
-   "wallSec": 0.033
+   "wallSec": 0.037
   },
   "H": {
-   "wallSec": 0.06
+   "wallSec": 0.082
   },
   "S": {
-   "wallSec": 0.292
+   "wallSec": 0.356
   },
   "R": {
-   "wallSec": 0.06
+   "wallSec": 0.094
   },
   "X": {
-   "wallSec": 0.065
+   "wallSec": 0.11
   }
  },
- "elapsedS": 2.655,
+ "elapsedS": 2.934,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第307便b",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T13:57:38.055Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T12:45:04.353Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
     "bytes": 194518,
     "sha256": "e724f91935066ce8205f01ad755e0e9c8eef957202c25ffbe72bdf82d19f060a",
-    "mtime": "2026-12-06T17:18:23.555Z"
+    "mtime": "2026-12-20T05:12:54.487Z"
    }
   ],
   "code": [
@@ -1645,43 +1645,43 @@
     "file": "tests/exp-w307b-tide3d.mjs",
     "bytes": 42571,
     "sha256": "8480723451896ac89e345dc03d4adaf4cd49a652807c62d2560c6a45bebe44a2",
-    "mtime": "2026-12-06T17:18:23.618Z"
+    "mtime": "2026-12-20T05:12:54.539Z"
    },
    {
     "file": "tests/lib-w315c-legacy7.mjs",
     "bytes": 6556,
     "sha256": "a375d959d4f13ff833938bb0b3c63b1c059428f616b69d95bfb1a6f0140072fe",
-    "mtime": "2026-12-06T17:18:23.670Z"
+    "mtime": "2026-12-20T05:12:54.591Z"
    },
    {
     "file": "tests/lib-w307b-tide3d.mjs",
     "bytes": 12240,
     "sha256": "021621e8fb17ba191a96fbfc7457d7b22cef9cd19a64526bfb7d515fc72ff5de",
-    "mtime": "2026-12-06T17:18:23.670Z"
+    "mtime": "2026-12-20T05:12:54.591Z"
    },
    {
     "file": "tests/lib-w292d-tide.mjs",
     "bytes": 11080,
     "sha256": "1b51896cc55bd56d3b948e846ec64463668dc1bae77654df39a0ea561969bf9d",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-06T17:18:23.662Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    }
   ],
   "codeSha256": "6141888e2f2e1c02d22503b1843d66fa442a2fbbdd8e3ae6d18067a3a0683a01",
@@ -1722,11 +1722,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1356,
-   "segments": 1187,
-   "closureShare": 0.2836
+   "names": 1357,
+   "segments": 1188,
+   "closureShare": 0.2835
   },
-  "scopeSha256": "cf06e82b6c905c8686b5acde30b92ea16904216cf2ac62b81e243880d3ee78b8",
+  "scopeSha256": "b0a568d76bf816e0bb6b5c3faf917ed01de9d558ca77845f3bf4ea09ac69a0e7",
   "scopeComplete": true,
   "inputsStable": [
    {

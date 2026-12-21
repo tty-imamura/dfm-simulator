@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第295便c",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T10:19:10.980Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T06:55:50.338Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    },
    {
     "file": "tests/out/swing-w293d.json",
-    "bytes": 538383,
-    "sha256": "caf5052a587c0fcd4efaf2fcaa010a8a5e0a61cea86fd217688da23a248cbd84",
-    "mtime": "2026-12-12T10:18:10.147Z"
+    "bytes": 538345,
+    "sha256": "ca8ef0ab31db549682843cbb715c298f0912cccb3f3bd9abd351f06cb79f2696",
+    "mtime": "2026-12-20T06:54:56.406Z"
    }
   ],
   "code": [
@@ -24,43 +24,43 @@
     "file": "tests/exp-w295c-inertial3.mjs",
     "bytes": 35937,
     "sha256": "90da3ad0d163574b2ae9de34ea271f158793706dd86d90ea83f6713f0832c4fe",
-    "mtime": "2026-12-06T17:18:23.606Z"
+    "mtime": "2026-12-20T05:12:54.531Z"
    },
    {
     "file": "tests/exp-w293d-swing.mjs",
     "bytes": 50614,
     "sha256": "4ad34f26079166fe66a9b4116ae4925274313fef9e69b98a5f4cae7522ce5f9c",
-    "mtime": "2026-12-06T17:18:23.606Z"
+    "mtime": "2026-12-20T05:12:54.531Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-06T17:18:23.662Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w302h-splitrec.mjs",
     "bytes": 2409,
     "sha256": "b07ea5da5a2e4ac7bbe026388aac612d79ac571da2803c2be313fea7f19c20ea",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.591Z"
    }
   ],
   "codeSha256": "aa8a1c500aa2ed6b197e30e0335f0d0fade70e9279d95c7d6e8593d4e19dd4c5",
@@ -118,16 +118,16 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1373,
-   "segments": 1204,
+   "names": 1374,
+   "segments": 1205,
    "closureShare": 0.2876
   },
-  "scopeSha256": "2bb9b3f03520a08ce1ec48d5f65e7781adc05bf682a64f66ae365c75513fcac0",
+  "scopeSha256": "f5a698774690020fcce810103f7987a672a17b5c1261620f385f6b98863d1f1f",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/swing-w293d.json",
-    "stableSha256": "cbbd380fd676e0f504dc6ab294c250177c572c53b258043efbb5c7f61896a37d",
+    "stableSha256": "546b0da3b8ad1e1f67532c6fea7674e7ca5ae0ec15eb5328adf08e06d347e10b",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -1967,49 +1967,49 @@
  "ok": true,
  "timing": {
   "em-G0-0.008": {
-   "wallSec": 10.076
+   "wallSec": 9.439
   },
   "em-A1-0.008": {
-   "wallSec": 11.692
+   "wallSec": 10.821
   },
   "em-A2-0.008": {
-   "wallSec": 12.236
+   "wallSec": 11.548
   },
   "em-A1-0.016": {
-   "wallSec": 5.713
+   "wallSec": 5.298
   },
   "em-G0-0.016": {
-   "wallSec": 5.038
+   "wallSec": 4.75
   },
   "em-A2-0.016": {
-   "wallSec": 6.008
+   "wallSec": 5.758
   },
   "mer-gain0-h2": {
-   "wallSec": 2.493
+   "wallSec": 1.728
   },
   "mer-gain-h2": {
-   "wallSec": 1.998
+   "wallSec": 1.974
   },
   "mer-gain0-h": {
-   "wallSec": 2.425
+   "wallSec": 1.858
   },
   "mer-gain-h": {
-   "wallSec": 2.75
-  },
-  "plu-gain-h2": {
-   "wallSec": 18.145
+   "wallSec": 1.941
   },
   "plu-gain0-h2": {
-   "wallSec": 19.374
+   "wallSec": 15.62
+  },
+  "plu-gain-h2": {
+   "wallSec": 15.855
   },
   "plu-gain0-h": {
-   "wallSec": 17.549
+   "wallSec": 16.196
   },
   "plu-gain-h": {
-   "wallSec": 18.16
+   "wallSec": 16.026
   }
  },
  "inputMapping": "🟤・🟣 は親の vx/vy を力学速度 v にそのまま与えた(ẋ=v+u)—— 観測の座標速度と同一の比較ではない(🌤️ も 🔆 の状態を v に与えた)。gain 0 の行だけが親と同じ座標速度で始まる",
  "notTarget": "合否・年数の約束は書かない(値の記録)。gain はフィットしない —— 8.85 年・43″/世紀・公転周期のどれにも合わせない",
- "elapsedS": 57.773
+ "elapsedS": 51.166
 }

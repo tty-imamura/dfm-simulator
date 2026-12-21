@@ -393,10 +393,10 @@
        ],
        "timing": {
         "A": {
-         "wallSec": 1.549
+         "wallSec": 4.192
         },
         "B": {
-         "wallSec": 1.65
+         "wallSec": 3.126
         }
        }
       },
@@ -520,10 +520,10 @@
        ],
        "timing": {
         "A": {
-         "wallSec": 5.775
+         "wallSec": 18.79
         },
         "B": {
-         "wallSec": 6.036
+         "wallSec": 26.487
         }
        }
       },
@@ -647,10 +647,10 @@
        ],
        "timing": {
         "A": {
-         "wallSec": 23.74
+         "wallSec": 56.313
         },
         "B": {
-         "wallSec": 23.389
+         "wallSec": 56.458
         }
        }
       }
@@ -1212,7 +1212,7 @@
   },
   "runs": {
    "A": {
-    "wallSec": 5.775,
+    "wallSec": 18.79,
     "bands": [
      {
       "band": [
@@ -1294,7 +1294,7 @@
     ]
    },
    "B": {
-    "wallSec": 6.036,
+    "wallSec": 26.487,
     "bands": [
      {
       "band": [
@@ -1597,20 +1597,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第299便d",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T10:27:34.129Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T12:37:07.926Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    },
    {
     "file": "tests/data-w303a-decl302.json",
     "bytes": 36883,
     "sha256": "4fb1c2d8ef65f910bec604ef0f6b0cafd2849700e8a52312149627f753735e30",
-    "mtime": "2026-12-06T17:18:23.555Z"
+    "mtime": "2026-12-20T05:12:54.487Z"
    }
   ],
   "code": [
@@ -1618,43 +1618,43 @@
     "file": "tests/exp-w299d-geo4stable.mjs",
     "bytes": 43512,
     "sha256": "e32e764b6be9e75e40f0cb0e3ea72be75815795145ae6f4734425c111b3ba136",
-    "mtime": "2026-12-06T17:18:23.610Z"
+    "mtime": "2026-12-20T05:12:54.535Z"
    },
    {
     "file": "tests/lib-w299d-spread.mjs",
     "bytes": 6222,
     "sha256": "0d43db47b972cb19f98afbc826c795dff216d2609ce0934c3afd9bae1ca7d986",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w301b-approxmany.mjs",
     "bytes": 5302,
     "sha256": "98d22edfa3bbdeab91f6b2d61ad1a2c2ff9bfbda45eaf9affe4ebfd2c840c23b",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-06T17:18:23.662Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w303a-pre.mjs",
     "bytes": 6401,
     "sha256": "6270beace409df900d7328c652b9d5cf73c47d75b84fdcc60700dad50e657b7e",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.591Z"
    }
   ],
   "codeSha256": "819506187c98ba9ad687c87303d68ab326c2364623ae6a4d8ec5727715bbf4ab",
@@ -1709,11 +1709,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1403,
-   "segments": 1232,
-   "closureShare": 0.293
+   "names": 1404,
+   "segments": 1233,
+   "closureShare": 0.2929
   },
-  "scopeSha256": "7621f00f3418418e52d471ddfdcd361f8db78144563ddc87dc45e9c1594ec2f7",
+  "scopeSha256": "5439a3c9cd7f9ee82fb44df55eedcc803f1006b5f58d4f8aa3dff7b4d16fee86",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -1725,5 +1725,5 @@
   ],
   "stableHashVersion": "w282e-stable-1"
  },
- "elapsedS": 244.53
+ "elapsedS": 690.509
 }

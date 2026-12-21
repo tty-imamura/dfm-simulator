@@ -424,13 +424,13 @@
   "internalHeatBudget3d": {
    "purpose": "太陽系 16 体の入力の 5 体で、内部熱の収支の帳簿(背景からの駆動・潮汐・放射)が合うかを見る",
    "objective": "partial",
-   "state": "帳簿の閉じ 2.3e-13(門 1e-12)・門 13 が全部 真・内部熱は未解決 —— 観測の値とは合わせない",
+   "state": "帳簿の閉じ 1.2e-13(門 1e-12)・門 14 が全部 真・内部熱は未解決 —— 観測の値とは合わせない",
    "evidence": [
     "tests/out/heatbudget-w368b.json"
    ],
    "en": {
     "purpose": "Five solar bodies: does the internal-heat ledger close",
-    "state": "closure 2.3e-13 (gate 1e-12); 13 gates true; internal heat unresolved, only the budget closing is checked"
+    "state": "closure 1.2e-13 (gate 1e-12); 14 gates true; internal heat unresolved, only the budget closing is checked"
    }
   },
   "plutoCharonInertial": {
@@ -2075,13 +2075,13 @@
   "twoBodyGyro3d": {
    "purpose": "天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る",
    "objective": "met",
-   "state": "歳差 +25.31°/周・8 周の後の傾き 167.56°・順方向の受け手が倒れる —— 惑星の歳差の向きは観測未照合",
+   "state": "歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合",
    "evidence": [
     "tests/out/gyro-w368a.json"
    ],
    "en": {
     "purpose": "Two bodies: both gyro-torque routes in the motion",
-    "state": "precession +25.31 deg/orbit; tilt 167.56 deg at 8 orbits; prograde receiver tilts over; planets' precession untested"
+    "state": "precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested"
    }
   },
   "twoBodyOnly3d": {

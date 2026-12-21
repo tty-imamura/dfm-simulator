@@ -4,9 +4,9 @@
   "section": "2 天体思考実験(メッシュ応答)",
   "harness": "w272c-twobody-1",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
   "libSha256": "edfac767155a1c2b2810ef2d860e350d44c9f0a0465436c4c8ac788429030d59",
-  "at": "2026-12-12T12:13:50.161Z",
+  "at": "2026-12-20T10:58:10.313Z",
   "steps": 200000,
   "hypothesis": "**原仮定者の仮説(第62報)**を測れる形にしただけである(正しさの主張ではない)。",
   "decomposition": "∇u = H·I + Ω·ε + 伸縮(対称トレースレス)。H=½(∂ₓu_x+∂_yu_y) が拡縮・Ω=½(∂ₓu_y−∂_yu_x) が回転。",
@@ -17,19 +17,19 @@
     "file": "tests/exp-w272c-twobody.mjs",
     "bytes": 18891,
     "sha256": "de583a26f6523bc2fc6b9d3b9f4ce0603a870931b712611caf35b90a9f777dbf",
-    "mtime": "2026-12-06T17:18:23.590Z"
+    "mtime": "2026-12-20T05:12:54.515Z"
    },
    {
     "file": "tests/lib-w272c-binlock.mjs",
     "bytes": 23335,
     "sha256": "edfac767155a1c2b2810ef2d860e350d44c9f0a0465436c4c8ac788429030d59",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    }
   ],
   "codeSha256": "96bafc6bfc5029f434093d2394088b53322c982e806004c140b7a519633b011d",
@@ -50,11 +50,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1334,
-   "segments": 1165,
+   "names": 1335,
+   "segments": 1166,
    "closureShare": 0.2793
   },
-  "scopeSha256": "fe16d3d2b00606f7f7924635310f9694ee23e9d90255dfc558bb9920c6612af6",
+  "scopeSha256": "02262b88c75a77132bbdcce768f26f699f0b29e793f6d0cf9ea1a7daf8bac6c8",
   "scopeComplete": true
  },
  "fieldResponse": {

@@ -282,7 +282,7 @@
      "max": 0
     }
    },
-   "wallSec": 78.72
+   "wallSec": 89.799
   },
   "m5h2": {
    "key": "m5h2",
@@ -508,7 +508,7 @@
      "max": 0
     }
    },
-   "wallSec": 77.074
+   "wallSec": 90.356
   },
   "h": {
    "key": "h",
@@ -734,7 +734,7 @@
      "max": 0
     }
    },
-   "wallSec": 36.429
+   "wallSec": 46.9
   },
   "m5": {
    "key": "m5",
@@ -960,7 +960,7 @@
      "max": 0
     }
    },
-   "wallSec": 36.144
+   "wallSec": 48.147
   },
   "transfer": {
    "key": "transfer",
@@ -1186,7 +1186,7 @@
      "max": 0.006420567838183037
     }
    },
-   "wallSec": 47.69
+   "wallSec": 56.595
   },
   "flat2d": {
    "key": "flat2d",
@@ -1399,7 +1399,7 @@
    },
    "conserved": null,
    "drag": null,
-   "wallSec": 3.935
+   "wallSec": 4.775
   },
   "flat2dh2": {
    "key": "flat2dh2",
@@ -1612,7 +1612,7 @@
    },
    "conserved": null,
    "drag": null,
-   "wallSec": 6.81
+   "wallSec": 9.498
   },
   "probe": {
    "key": "probe",
@@ -1678,7 +1678,7 @@
      ]
     }
    },
-   "wallSec": 1.322
+   "wallSec": 1.988
   }
  },
  "stepDependence": {
@@ -1924,28 +1924,28 @@
  "ok": true,
  "timing": {
   "h2": {
-   "wallSec": 78.72
+   "wallSec": 89.799
   },
   "m5h2": {
-   "wallSec": 77.074
+   "wallSec": 90.356
   },
   "h": {
-   "wallSec": 36.429
+   "wallSec": 46.9
   },
   "m5": {
-   "wallSec": 36.144
+   "wallSec": 48.147
   },
   "transfer": {
-   "wallSec": 47.69
+   "wallSec": 56.595
   },
   "flat2d": {
-   "wallSec": 3.935
+   "wallSec": 4.775
   },
   "flat2dh2": {
-   "wallSec": 6.81
+   "wallSec": 9.498
   },
   "probe": {
-   "wallSec": 1.322
+   "wallSec": 1.988
   }
  },
  "notClaim": [
@@ -1957,20 +1957,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第300便c",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T10:14:07.870Z",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+  "generatedAt": "2026-12-20T06:50:37.786Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831417,
+    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "mtime": "2026-12-20T05:18:17.199Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
     "bytes": 194518,
     "sha256": "e724f91935066ce8205f01ad755e0e9c8eef957202c25ffbe72bdf82d19f060a",
-    "mtime": "2026-12-06T17:18:23.555Z"
+    "mtime": "2026-12-20T05:12:54.487Z"
    }
   ],
   "code": [
@@ -1978,43 +1978,43 @@
     "file": "tests/exp-w300c-saturnring3d.mjs",
     "bytes": 44332,
     "sha256": "5bdfed11e51620bf303a42294daa2f69200d5eb3b55e698c528533ed7ce01b52",
-    "mtime": "2026-12-06T17:18:23.610Z"
+    "mtime": "2026-12-20T05:12:54.535Z"
    },
    {
     "file": "tests/lib-w315c-legacy7.mjs",
     "bytes": 6556,
     "sha256": "a375d959d4f13ff833938bb0b3c63b1c059428f616b69d95bfb1a6f0140072fe",
-    "mtime": "2026-12-06T17:18:23.670Z"
+    "mtime": "2026-12-20T05:12:54.591Z"
    },
    {
     "file": "tests/lib-w300c-saturnring3d.mjs",
     "bytes": 10279,
     "sha256": "d419274a1aead8fb2c960395013905049b3e103d947d0cfbdcaa7252179862ba",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w301b-approxmany.mjs",
     "bytes": 5302,
     "sha256": "98d22edfa3bbdeab91f6b2d61ad1a2c2ff9bfbda45eaf9affe4ebfd2c840c23b",
-    "mtime": "2026-12-06T17:18:23.666Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-06T17:18:23.662Z"
+    "mtime": "2026-12-20T05:12:54.587Z"
    }
   ],
   "codeSha256": "747f8d63a9c0c37cc74c5564cd43792f946cbe30b3ace0f007737ebc11fb81c6",
@@ -2053,11 +2053,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1390,
-   "segments": 1221,
-   "closureShare": 0.2912
+   "names": 1391,
+   "segments": 1222,
+   "closureShare": 0.2911
   },
-  "scopeSha256": "27e6647ad21f889af748f8ba2abcc28652422698dda44d859fe80e28947f3c4b",
+  "scopeSha256": "ed54daeb9b91693fde95019081736759025544389673ed8b1f784d669fb2b660",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -2069,5 +2069,5 @@
   ],
   "stableHashVersion": "w282e-stable-1"
  },
- "elapsedS": 162.52
+ "elapsedS": 194.797
 }

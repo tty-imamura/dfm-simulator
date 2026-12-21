@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第278便d",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T12:03:32.797Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:11:05.220Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7821012,
-    "sha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-    "mtime": "2026-12-12T09:43:12.323Z"
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-20T23:40:19.820Z"
    },
    {
     "file": "tests/out/bgpredict-w276a.json",
     "bytes": 96545,
-    "sha256": "b376c883550873c2ccd704e4b723194816b7f6baf8a4c3f467d2a74484733ac4",
-    "mtime": "2026-12-12T12:02:25.311Z"
+    "sha256": "8e30c88fb3289740f065cad0b1bb3ed5412cff0abf1894fccd4c230b116b3224",
+    "mtime": "2026-12-21T00:10:17.540Z"
    }
   ],
   "code": [
@@ -24,25 +24,25 @@
     "file": "tests/exp-w278d-bgequiv.mjs",
     "bytes": 27859,
     "sha256": "95304769659543b3fb88e512b99fa639a365edb762d222d7eb4ccf7f406550d2",
-    "mtime": "2026-12-06T17:18:23.598Z"
+    "mtime": "2026-12-20T05:12:54.523Z"
    },
    {
     "file": "tests/lib-w278d-bgequiv.mjs",
     "bytes": 34150,
     "sha256": "99005d9c84a9d978cea6af75866e2226c359282f5caca10ef2b97c1c4fbb7a71",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w275b-meshfield.mjs",
     "bytes": 22488,
     "sha256": "1fc47d3dfd8ed8eaac7656a8c95a7ecd48486a8e1ac9ef8466cc9fd3bb9e6534",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    }
   ],
   "codeSha256": "d06440f26e042022b6633c7e07efe28216bbfd91018be7950c1297d978aa8a64",
@@ -100,16 +100,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1334,
-   "segments": 1165,
+   "names": 1335,
+   "segments": 1166,
    "closureShare": 0.2793
   },
-  "scopeSha256": "ca94255bc355e372d2857311cf5964a7c66f9e0515ae129c502d8a0b7131cdfb",
+  "scopeSha256": "bd2c65c8425da142ddafc877c6e930913040471bc556c7768031206a14e42ece",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/bgpredict-w276a.json",
-    "stableSha256": "0b9626c148b0d3b7c6eb7878071ab1c4c627d1e5ab420432c4cec4d944d27699",
+    "stableSha256": "43e237a6fa29d5752d7e78350462f83833d6e60b6f66652e06f9f185ad5061c9",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/meta/code/*/mtime",
@@ -3706,5 +3706,5 @@
   }
  },
  "pageErrors": [],
- "elapsedS": 63.101
+ "elapsedS": 41.746
 }

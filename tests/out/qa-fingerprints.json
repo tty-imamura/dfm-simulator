@@ -2,18 +2,18 @@
  "schema": 1,
  "targets": {
   "beta/index.html": {
-   "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-   "date": "2026-12-13",
-   "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
+   "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+   "date": "2026-12-21",
+   "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
    "target": "beta/index.html",
    "env": {
-    "engine": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-    "qa": "2f3e9abf2875e32ef6e97c767bbc1337184bca7a262a06dc874c7c27ace6381c",
+    "engine": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "qa": "78bbc2a34a69746109e78c8f87c40ebf47882af6ef87226db07f2efdf07d2c61",
     "lock": "298749020e006ebf2e99e606e365b5cb6750916c103e2c7bf3de5cfa6df8934b",
     "node": "v22.23.5",
     "chromium": "158.0.8127.88"
    },
-   "envSha256": "b4a56a8c0fb343122485bc9726164326f1b25f53e0f8348ccb8c075c740ba03e",
+   "envSha256": "be6229a22fc11668487cdeb0993fe707cbab569f97fd65e1aa69d6718a9c8b85",
    "runs": {
     "emergent@3000": "6cf7ffafa57ac33e77bb56c79e1e69ab7744c37a59736e0e3b5ba0bf8d710e64",
     "emergent2@3000": "b88e43b47ad71e2f16f3879048d4b54a38e32041895a0214724c78db3ace94c6",
@@ -36,11 +36,11 @@
    },
    "tests": {
     "behavior.selfrotor": {
-     "key": "8f1691cebef71927169d9ef7c1283bf8053ab0dfcce8b107cbf3ba91859923dc",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 18903,
+     "key": "29618230a2914ce25d69ec09b45ff6dd44197f9d9bda9afc0a1d32d8f510424e",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 17900,
      "results": [
       {
        "id": "behavior.selfrotor",
@@ -50,11 +50,11 @@
      ]
     },
     "behavior.selfrotor-multiseed": {
-     "key": "0d757c7f0e6edc166130c362afcfef77e8d362129e2e21ed596fef476d577af9",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 61095,
+     "key": "40b3d16eaf0e20907c7e31f5c6bf8c1b6067c29506f8b283ca42eb3a1efa045c",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 71362,
      "results": [
       {
        "id": "behavior.selfrotor-multiseed",
@@ -64,11 +64,11 @@
      ]
     },
     "phasechange.emergent": {
-     "key": "df7e9e07ced7ebaea4890a716615c5c7ce0589b9e8c01038c1627efeaad4ecd3",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 37853,
+     "key": "65c560b016b145b617a519cd4df8deafc6b38ee9d11dcfe35f82087b5e501961",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 171178,
      "results": [
       {
        "id": "phasechange.emergent",
@@ -77,54 +77,12 @@
       }
      ]
     },
-    "phasechange.emergent2": {
-     "key": "dbb62981b97d38ab9c87d95b0a38ab327b371668d655476cf962b7240ece3a42",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 50368,
-     "results": [
-      {
-       "id": "phasechange.emergent2",
-       "pass": true,
-       "detail": "🧊emergent2: 60000步冷却 T̄=0.15(<0.25 凝固)・幾何配位c̄=3.04(2.7〜3.4=開いた網)・3配位率=0.38(>0.3) 角偏差=17.5°(<25° — angK=0 対照の実測79.2°から1/4=リンク台帳なしの蜂の巣格子) 連結=3成分(≤6・最大44≥35) 帳簿残差=2.78e-2(<0.1 — bondN=3域のshare交差項・angK=0対照でも同階級) クランプ=0回・近傍あふれ=0回"
-      }
-     ]
-    },
-    "phasechange.chain2": {
-     "key": "92d75836a87e1aa48124ed375cf973892f71e8eaa308a923c778cb4e0c581fca",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 41614,
-     "results": [
-      {
-       "id": "phasechange.chain2",
-       "pass": true,
-       "detail": "⛓️chain2: 45000步 2配位率=0.80(>0.6 鎖)・c̄=1.89(1.6〜2.2)・180°偏差=13.0°(<25° — angK=0 対照の実測94.5°=まっすぐな鎖) 連結=8成分(≤15・最大37≥25 — 長い鎖) T̄=0.62 帳簿残差=2.27e-2(<0.1) クランプ=0回・あふれ=0回"
-      }
-     ]
-    },
-    "phasechange.multiseed": {
-     "key": "4419e0e85b2998bbc0b22f3c95eeba8ecb9dd906b0c75971eb0b030ae9d8a84f",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 26290,
-     "results": [
-      {
-       "id": "phasechange.multiseed",
-       "pass": true,
-       "detail": "⛓️chain2 15000步 × seed3種: seed7: 2配位率=0.70(>0.5) 180°偏差=16.1°(<30°) / seed8: 2配位率=0.77(>0.5) 180°偏差=11.8°(<30°) / seed9: 2配位率=0.75(>0.5) 180°偏差=12.3°(<30°) — 鎖の創発は seed 非依存(欠陥数のみ変動)"
-      }
-     ]
-    },
     "behavior.phase-multiseed": {
-     "key": "da09b41912abbb8c13ac152cad9c19dd1d67df5073425781ef8f905daf29f7fb",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 226301,
+     "key": "2096bbf98d84711c340c5e574a15b331acd95b8931d80c72adb6793fb820c0bb",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 222453,
      "results": [
       {
        "id": "behavior.phase-multiseed",
@@ -133,26 +91,12 @@
       }
      ]
     },
-    "claim.chaincycle": {
-     "key": "00a598fb71550892db164e891f1c2f2714e5573154254bb6cf854c4dc269ffbd",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 27316,
-     "results": [
-      {
-       "id": "claim.chaincycle",
-       "pass": true,
-       "detail": "♻️凍結末(t=288): 最大連結=36(窓25〜50・実測36) 組替=0.010(<0.05) T̄=1.24 / 解離末(t=528): 65成分(窓50〜95・実測71) 最大=6(≤12) 組替=0.328(>0.15) T̄=12.20(凍結末の3倍超) — 相・融点・潜熱の入力なしで凍結⇄解離が壁温だけで往復"
-      }
-     ]
-    },
     "behavior.uranusReal": {
-     "key": "50f3ba6852c1412b98cb7491d9822a5d3e1aff615542949d8a3b1d23bd241aa2",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 17435,
+     "key": "0342889a5520bea94c19266df74202a6e687f823b12411d908682b896b27bf56",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 17223,
      "results": [
       {
        "id": "behavior.uranusReal",
@@ -167,11 +111,11 @@
      ]
     },
     "claim.bhcore-free": {
-     "key": "e9ac671e3201f2c0ceea2bd12a6e2b207683b6389057e6cbcce5b07c185fa7cd",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 44552,
+     "key": "f49cdfe003d2f6863f99041cf64c1ebb69395bf6c38da253ec21e1b3b4bc717b",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 36801,
      "results": [
       {
        "id": "claim.bhcore-free",
@@ -181,11 +125,11 @@
      ]
     },
     "claim.galaxydb-contrast": {
-     "key": "23ff99d0232b2ba3c8e246a0463d902480ba25cac17cbac21b3a7cba479382c2",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 46260,
+     "key": "cc47afb7aef362e9878afa2f6e32744f3a30b3ce8864f026f68901e10c91ef79",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 39383,
      "results": [
       {
        "id": "claim.galaxydb-contrast",
@@ -195,11 +139,11 @@
      ]
     },
     "claim.bhcore-selfdrive": {
-     "key": "a24f35cc5a8aa8220a8daf0a83c9dd40cf401e1af0fedd22cb8ed60223490ab4",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 78504,
+     "key": "829864d01cb150f78650d95a4651f19707a9b72484387fd7289859a7465c2b6b",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 79476,
      "results": [
       {
        "id": "claim.bhcore-selfdrive",
@@ -209,11 +153,11 @@
      ]
     },
     "claim.galaxygeo2-outerboost": {
-     "key": "7160c4b3b8202684b7645d7d8dab1f790ec39c507d913086252894f6017c29b8",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 144066,
+     "key": "1d17bb31dfc00ba8b174a3ea51ed43263a316ff2921136154aa4842797305cdc",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 145206,
      "results": [
       {
        "id": "claim.galaxygeo2-outerboost",
@@ -222,12 +166,68 @@
       }
      ]
     },
+    "phasechange.emergent2": {
+     "key": "cddcd77c8d02b332ff5bfb09b862aa1af41d102355ee427389be6b9109e24164",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 408909,
+     "results": [
+      {
+       "id": "phasechange.emergent2",
+       "pass": true,
+       "detail": "🧊emergent2: 60000步冷却 T̄=0.15(<0.25 凝固)・幾何配位c̄=3.04(2.7〜3.4=開いた網)・3配位率=0.38(>0.3) 角偏差=17.5°(<25° — angK=0 対照の実測79.2°から1/4=リンク台帳なしの蜂の巣格子) 連結=3成分(≤6・最大44≥35) 帳簿残差=2.78e-2(<0.1 — bondN=3域のshare交差項・angK=0対照でも同階級) クランプ=0回・近傍あふれ=0回"
+      }
+     ]
+    },
+    "claim.galaxystd-outerboost": {
+     "key": "9df3d7de6afc7201d8db391021b33a6db0f3a6b38a6cde44e09fc558a21b3a41",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 352432,
+     "results": [
+      {
+       "id": "claim.galaxystd-outerboost",
+       "pass": true,
+       "detail": "vφ外縁 kF1=3.982 kF0=3.145 比=1.2659(窓1.15〜1.4・較正実測1.2646) / 純度Π: 測地線=0 熱斥力=0 結合=0(厳密0)・引きずり=37.9%(>15% — 実測24.5%)"
+      }
+     ]
+    },
+    "phasechange.chain2": {
+     "key": "561a0b7ef36493c8959b19971c4b98dfa8f72efd800a24398a9b80331e2d4c7f",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 224726,
+     "results": [
+      {
+       "id": "phasechange.chain2",
+       "pass": true,
+       "detail": "⛓️chain2: 45000步 2配位率=0.80(>0.6 鎖)・c̄=1.89(1.6〜2.2)・180°偏差=13.0°(<25° — angK=0 対照の実測94.5°=まっすぐな鎖) 連結=8成分(≤15・最大37≥25 — 長い鎖) T̄=0.62 帳簿残差=2.27e-2(<0.1) クランプ=0回・あふれ=0回"
+      }
+     ]
+    },
+    "phasechange.multiseed": {
+     "key": "07b01a729ffa20546759970ab6d0cd28b5204f7c6ec6d20b1a66074a507fa45a",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 149680,
+     "results": [
+      {
+       "id": "phasechange.multiseed",
+       "pass": true,
+       "detail": "⛓️chain2 15000步 × seed3種: seed7: 2配位率=0.70(>0.5) 180°偏差=16.1°(<30°) / seed8: 2配位率=0.77(>0.5) 180°偏差=11.8°(<30°) / seed9: 2配位率=0.75(>0.5) 180°偏差=12.3°(<30°) — 鎖の創発は seed 非依存(欠陥数のみ変動)"
+      }
+     ]
+    },
     "preset.roundtrip-builtins": {
-     "key": "651b9a5adfb72a64afe77adb6c9722d604b2679d8ecc48d26edbac309b0201b7",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 167596,
+     "key": "a3e1d4f3f48d593273f92aed351d0eabcfc2a6a5a9ed87bc0b3bdf56abdfd6da",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 692758,
      "results": [
       {
        "id": "preset.roundtrip-builtins",
@@ -236,17 +236,17 @@
       }
      ]
     },
-    "claim.galaxystd-outerboost": {
-     "key": "e40433571227a9a8c57eed8aebabb5dcb3e4009d42c1aba6cea375b14eb9fd87",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-13",
-     "htmlSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-     "ms": 362443,
+    "claim.chaincycle": {
+     "key": "0b2a4dcb3e9082289ed331ae8252edf92fe920d9c7793761198937368a59abd0",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+     "ms": 196420,
      "results": [
       {
-       "id": "claim.galaxystd-outerboost",
+       "id": "claim.chaincycle",
        "pass": true,
-       "detail": "vφ外縁 kF1=3.982 kF0=3.145 比=1.2659(窓1.15〜1.4・較正実測1.2646) / 純度Π: 測地線=0 熱斥力=0 結合=0(厳密0)・引きずり=37.9%(>15% — 実測24.5%)"
+       "detail": "♻️凍結末(t=288): 最大連結=36(窓25〜50・実測36) 組替=0.010(<0.05) T̄=1.24 / 解離末(t=528): 65成分(窓50〜95・実測71) 最大=6(≤12) 組替=0.328(>0.15) T̄=12.20(凍結末の3倍超) — 相・融点・潜熱の入力なしで凍結⇄解離が壁温だけで往復"
       }
      ]
     }
@@ -271,24 +271,24 @@
     "validatePreset": "9a5a6ef5d69cbd13ec517413bc13d1d77812673c87c0fb59d62424e80d10b0c0",
     "abStart": "92b560b625a7807a29f0dd8ccb7f67c0b11146911063a05c6012f0e9b8c6e6b9",
     "ab": "7744381d856c88afda35fbce7558d5b39938a9dc07abe198ed519e3bb21c6ca3",
-    "sim.build": "da2e5a442ca73e8e0200fb15e28697ebc5c6665d7481d060a12ee0c23a96e0a3",
+    "sim.build": "2eb7ee6926991ced5270e792b9b3c6a8c857405720dc38f33c53cba88d6b48fe",
     "APP_VERSION": "4fc31a85ae03af9bddd2c908c4d9bdd4571270c4511599f539ed738c31c9318c"
    },
-   "allDecls": "1531257a7cd8c296746ea99e3e8f5bb65d95dfa528fb2d885736f0aa61519072"
+   "allDecls": "f01c295f489d7ab3a433bd00acb06ac86e68abb7ca6448b9da1f93b70f287a39"
   },
   "index.html": {
-   "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-   "date": "2026-12-14",
+   "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+   "date": "2026-12-21",
    "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
    "target": "index.html",
    "env": {
     "engine": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-    "qa": "2f3e9abf2875e32ef6e97c767bbc1337184bca7a262a06dc874c7c27ace6381c",
+    "qa": "78bbc2a34a69746109e78c8f87c40ebf47882af6ef87226db07f2efdf07d2c61",
     "lock": "298749020e006ebf2e99e606e365b5cb6750916c103e2c7bf3de5cfa6df8934b",
     "node": "v22.23.5",
     "chromium": "158.0.8127.88"
    },
-   "envSha256": "f9b23f55e8ff0026793842248607b4f442c0c2f113d72e43a472c25f753a39d5",
+   "envSha256": "161673895d991d6ce9cc4127693270c4eea5816466719f4e70edde4e33f7163c",
    "runs": {
     "emergent@3000": "6cf7ffafa57ac33e77bb56c79e1e69ab7744c37a59736e0e3b5ba0bf8d710e64",
     "emergent2@3000": "b88e43b47ad71e2f16f3879048d4b54a38e32041895a0214724c78db3ace94c6",
@@ -311,11 +311,11 @@
    },
    "tests": {
     "behavior.selfrotor": {
-     "key": "97a961d1a83ce37ed63167effd92601d29658f61e4744a71d004f484693d547f",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+     "key": "1f36830e63f11faaa04ec47be358e302390ca280052fbf410a7e15ac767013f9",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 22098,
+     "ms": 16341,
      "results": [
       {
        "id": "behavior.selfrotor",
@@ -324,26 +324,12 @@
       }
      ]
     },
-    "behavior.selfrotor-multiseed": {
-     "key": "0cff94eb2c158db1c0d167c02c98fbe573882392b715e95f4bed003999557763",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
-     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 51379,
-     "results": [
-      {
-       "id": "behavior.selfrotor-multiseed",
-       "pass": true,
-       "detail": "4seed(20260806/20260807/20260808/20260809・9000步=validT) 最大天体の質量比 26.7%/18.3%/30.0%/35.0% → **最小=18.3%**(claim 窓 10〜60%) / 対照(融合オフ)は全seed 0.5556%(=1/180 厳密 — 融合が無ければ質量は動かない) → 比=33.0倍(>10) / 秩序変数: 最大塊 0.994/1.000/0.989/0.994(≥0.9) 整列度 1.000/1.000/1.000/1.000(≥0.9) V/σ 10.9/12.7/7.2/12.3 / 減光コントラスト(中心/周囲) 本則 3.16/2.89/2.28/2.29 vs 対照 1.03/1.04/1.02/1.02(重なりなし) / E水準=E3 / 16seed の正本は tests/exp-4-85.mjs(質量比 18.3〜53.3%・中央34.7%)"
-      }
-     ]
-    },
     "phasechange.emergent": {
-     "key": "87b02ce2a700665169e2afee48771af283d3de9f317db2d6bb9b675a585ac17b",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+     "key": "19fb97761791bf2c93df0afee2c8cf1ab79295109756389d9e4ac5da127123f8",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 41761,
+     "ms": 30242,
      "results": [
       {
        "id": "phasechange.emergent",
@@ -353,11 +339,11 @@
      ]
     },
     "phasechange.emergent2": {
-     "key": "a0a0fb09ac07e9cd43110146f4a43345abca462c979de18ad349f775affb09cb",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+     "key": "662244eb5422e1acef477f7c01ba3328afdef12cf26eaacc14d5e12aa28e406b",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 45192,
+     "ms": 48535,
      "results": [
       {
        "id": "phasechange.emergent2",
@@ -366,12 +352,26 @@
       }
      ]
     },
-    "phasechange.chain2": {
-     "key": "74f9b5d855765e0c0af7580e20ef51e5d208b84a324f137fbbb0b88120c19b61",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+    "behavior.selfrotor-multiseed": {
+     "key": "fd43b067a95f23179d2f919b8082d9c59e00fc8a3f166d74607b6a87639e7f86",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 39374,
+     "ms": 118288,
+     "results": [
+      {
+       "id": "behavior.selfrotor-multiseed",
+       "pass": true,
+       "detail": "4seed(20260806/20260807/20260808/20260809・9000步=validT) 最大天体の質量比 26.7%/18.3%/30.0%/35.0% → **最小=18.3%**(claim 窓 10〜60%) / 対照(融合オフ)は全seed 0.5556%(=1/180 厳密 — 融合が無ければ質量は動かない) → 比=33.0倍(>10) / 秩序変数: 最大塊 0.994/1.000/0.989/0.994(≥0.9) 整列度 1.000/1.000/1.000/1.000(≥0.9) V/σ 10.9/12.7/7.2/12.3 / 減光コントラスト(中心/周囲) 本則 3.16/2.89/2.28/2.29 vs 対照 1.03/1.04/1.02/1.02(重なりなし) / E水準=E3 / 16seed の正本は tests/exp-4-85.mjs(質量比 18.3〜53.3%・中央34.7%)"
+      }
+     ]
+    },
+    "phasechange.chain2": {
+     "key": "5c3a65cf2a1c07edc6c8a5eaf36893e7728690382dca1f6324d585d5fd12a3cc",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
+     "ms": 39464,
      "results": [
       {
        "id": "phasechange.chain2",
@@ -381,11 +381,11 @@
      ]
     },
     "phasechange.multiseed": {
-     "key": "0c1322dcf4d66d999c570b9cec0178ce2a766ee6fb64d8a2b3d5a793c3d173d6",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+     "key": "afa294a37322ab59544c559c202b3e492cd20c196c93ae2bda1660780eb5144c",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 27965,
+     "ms": 25161,
      "results": [
       {
        "id": "phasechange.multiseed",
@@ -394,26 +394,12 @@
       }
      ]
     },
-    "behavior.phase-multiseed": {
-     "key": "ad560a5aca86ea0111078a609ea829bf787135a7ff932c05efa045e28cc2da17",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
-     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 208930,
-     "results": [
-      {
-       "id": "behavior.phase-multiseed",
-       "pass": true,
-       "detail": "3seed(7/8/9) / 🧬 初期条件ノイズ版の配位数 c̄ 2.232/2.107/2.107 → **最小=2.107**(claim 窓 1.6〜3) vs 対照 bondK=0 の 0.125(=結合が消える・同じ初期条件ノイズを入れた対照でも 0.089) 比 16.9倍(>10) / 🧊 120°角偏差 19.6°/18.1°/29.2° → **最大=29.2°**(窓 5〜55) vs 対照 angK=0 の 78.8°(密集塊)— 分離 / ⛓️ 2配位率 0.714/0.768/0.750 → **最小=0.714**(窓 0.6〜0.9) vs 対照 angK=0 の 0.268(等方の液滴)— 分離 / ♻️ 解離末(t=528)の成分数 65/69/65 → **最小=65**(窓 30〜95) / ⛓️≡♻️(t≤288)の全秩序変数一致=true(③④の run 共有の根拠) / E水準=🧬E1・🧊E1・⛓️E1・♻️E1(第84便A: ⑤摂動回復が4件とも通らないため E3 昇格なし) / 16seed(7〜22)の分布は tests/exp-4-87.mjs が正本: 🧬c̄1.98〜2.75・🧊角偏差12.3〜44.1°・⛓️2配位率0.696〜0.804・♻️成分48〜84"
-      }
-     ]
-    },
     "claim.chaincycle": {
-     "key": "14b88fa2421e895de599d2a2afeb327d2af2fe7155a920210d1346e67a18bf1e",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+     "key": "9a89ad1b7aaf08befaaed3add17495050559ca489ee63ee1b65230854826f79e",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 28399,
+     "ms": 28899,
      "results": [
       {
        "id": "claim.chaincycle",
@@ -422,12 +408,26 @@
       }
      ]
     },
-    "behavior.uranusReal": {
-     "key": "507bfc96ba0e3e7c34e990f6bb2d5d3918f0f28bfca25d5f605bb6f958f494cb",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+    "behavior.phase-multiseed": {
+     "key": "84b42463f781aab5753f96c82fe187ad191d0d83e5dda93165899d282271ba43",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 14821,
+     "ms": 222655,
+     "results": [
+      {
+       "id": "behavior.phase-multiseed",
+       "pass": true,
+       "detail": "3seed(7/8/9) / 🧬 初期条件ノイズ版の配位数 c̄ 2.232/2.107/2.107 → **最小=2.107**(claim 窓 1.6〜3) vs 対照 bondK=0 の 0.125(=結合が消える・同じ初期条件ノイズを入れた対照でも 0.089) 比 16.9倍(>10) / 🧊 120°角偏差 19.6°/18.1°/29.2° → **最大=29.2°**(窓 5〜55) vs 対照 angK=0 の 78.8°(密集塊)— 分離 / ⛓️ 2配位率 0.714/0.768/0.750 → **最小=0.714**(窓 0.6〜0.9) vs 対照 angK=0 の 0.268(等方の液滴)— 分離 / ♻️ 解離末(t=528)の成分数 65/69/65 → **最小=65**(窓 30〜95) / ⛓️≡♻️(t≤288)の全秩序変数一致=true(③④の run 共有の根拠) / E水準=🧬E1・🧊E1・⛓️E1・♻️E1(第84便A: ⑤摂動回復が4件とも通らないため E3 昇格なし) / 16seed(7〜22)の分布は tests/exp-4-87.mjs が正本: 🧬c̄1.98〜2.75・🧊角偏差12.3〜44.1°・⛓️2配位率0.696〜0.804・♻️成分48〜84"
+      }
+     ]
+    },
+    "behavior.uranusReal": {
+     "key": "9dba435b86b6cb5d0db7af7c98c00e59a7a0f88fec7d404d0990cd88bdda6af3",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
+     "ms": 19730,
      "results": [
       {
        "id": "behavior.uranusReal",
@@ -441,12 +441,26 @@
       }
      ]
     },
-    "claim.galaxydb-contrast": {
-     "key": "06f47a7607bc124a7034d8f4baa13917866ee44a0b23c6312aa88665cf68f356",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+    "claim.bhcore-free": {
+     "key": "79c80bb913fe0453dae9419dc1a6156d0711d6ae2751d0ab6e8f48c5fe42b2dc",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 34204,
+     "ms": 41486,
+     "results": [
+      {
+       "id": "claim.bhcore-free",
+       "pass": true,
+       "detail": "外縁増強=1.5060(窓1.37〜1.68・実測1.5236。同構成 pinned 対照 1.5215)/ 上限発動 R/V/S=0/0/0(すべて0)/ 自走: 殻 0.15→1.332 コアΩ 20.0→4.24(窓は世代係数つき)/ 中心lSw=1.000(≥0.99) 保持率=1.000(≥0.95)/ BH重心相対 最大変位=0.286(0.2〜8 — 固定ではない有限反跳) 最大速度=0.0084(<0.2)/ 重心系初期化=barycentric 帳簿込み|ΔL|=6.1e-7(<1e-5)"
+      }
+     ]
+    },
+    "claim.galaxydb-contrast": {
+     "key": "ae3022cc25401474255175852f5f1c743fc776d8c88f1f679027cdd87b3c3784",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
+     "ms": 54368,
      "results": [
       {
        "id": "claim.galaxydb-contrast",
@@ -456,11 +470,11 @@
      ]
     },
     "claim.bhcore-selfdrive": {
-     "key": "7d8aacdaee7e0bc113a4e83a78f9be565e98a2fcb71f615a6378975298f6217b",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+     "key": "b61d0bcd187e229ae9ad0fd8cc95ad69fbd03ac856aef549aca82f698c82da11",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 76287,
+     "ms": 88485,
      "results": [
       {
        "id": "claim.bhcore-selfdrive",
@@ -469,40 +483,12 @@
       }
      ]
     },
-    "claim.galaxygeo2-outerboost": {
-     "key": "86af19d0dacd1ddae6c5842cad4f644a68b26f29fb9043b1df617118197d14c3",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
-     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 126465,
-     "results": [
-      {
-       "id": "claim.galaxygeo2-outerboost",
-       "pass": true,
-       "detail": "vφ外縁 kF1=3.538 kF0=2.998 比=1.1801(窓1.14〜1.23・較正実測1.1868(第108便A))/ 純度Π: 熱斥力=0 結合=0(厳密0)・測地線=0.0%(>2% — 1PN)・引きずり=32.9%(>10% — 輸送+渦度)/ クランプ=0(第297便a: λ_PN=0 —— 測地線の内訳は 0)"
-      }
-     ]
-    },
-    "claim.bhcore-free": {
-     "key": "abcd15fd415446ce33eed3d3ad9102b0cdd1506709cac714166f5ca25f79aa72",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
-     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 341175,
-     "results": [
-      {
-       "id": "claim.bhcore-free",
-       "pass": true,
-       "detail": "外縁増強=1.5060(窓1.37〜1.68・実測1.5236。同構成 pinned 対照 1.5215)/ 上限発動 R/V/S=0/0/0(すべて0)/ 自走: 殻 0.15→1.332 コアΩ 20.0→4.24(窓は世代係数つき)/ 中心lSw=1.000(≥0.99) 保持率=1.000(≥0.95)/ BH重心相対 最大変位=0.286(0.2〜8 — 固定ではない有限反跳) 最大速度=0.0084(<0.2)/ 重心系初期化=barycentric 帳簿込み|ΔL|=6.1e-7(<1e-5)"
-      }
-     ]
-    },
     "claim.galaxystd-outerboost": {
-     "key": "50ea7b707ace6a9f1d9767a5d737c0a857c56eab3d4d9fcd83f2d3083d2d03c2",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+     "key": "20780e6fa8713919a5c740a46054e1aa40cd65efac112c992c9b2c2541809500",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 317736,
+     "ms": 66308,
      "results": [
       {
        "id": "claim.galaxystd-outerboost",
@@ -511,12 +497,26 @@
       }
      ]
     },
-    "preset.roundtrip-builtins": {
-     "key": "c475063349cfe9d6c240beca22a678937ae8696bcdaee43ab5c81fe2aaabdc94",
-     "commit": "18f0aabebcb2f3da4b42547a01ba3b08e4c9b563",
-     "date": "2026-12-14",
+    "claim.galaxygeo2-outerboost": {
+     "key": "3cd85e8d6317fa755b97540d1d63af7de69f08e2e5431fcf986129b1f81d642e",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
      "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
-     "ms": 662861,
+     "ms": 144906,
+     "results": [
+      {
+       "id": "claim.galaxygeo2-outerboost",
+       "pass": true,
+       "detail": "vφ外縁 kF1=3.538 kF0=2.998 比=1.1801(窓1.14〜1.23・較正実測1.1868(第108便A))/ 純度Π: 熱斥力=0 結合=0(厳密0)・測地線=0.0%(>2% — 1PN)・引きずり=32.9%(>10% — 輸送+渦度)/ クランプ=0(第297便a: λ_PN=0 —— 測地線の内訳は 0)"
+      }
+     ]
+    },
+    "preset.roundtrip-builtins": {
+     "key": "e9b9ffe84bf7f7653ae353e51dfc21975210fe42a3b2cc51972db105642f1418",
+     "commit": "55fa4c8800b8588f14652ee20f832c6a7cf043bb",
+     "date": "2026-12-21",
+     "htmlSha256": "422e6fd6ef1f5aa8d9de0bfcdf279e169a850c049a23de3e539284a749e62b58",
+     "ms": 154792,
      "results": [
       {
        "id": "preset.roundtrip-builtins",

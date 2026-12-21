@@ -1,11 +1,11 @@
 {
  "meta": {
   "wave": "第249便b",
-  "when": "2026-12-13T18:43:27.795Z",
+  "when": "2026-12-20T23:54:27.820Z",
   "target": "beta/index.html",
   "dtBase": 0.016,
   "populationRule": "sampleClass:\"calibration\" ∧ familyRole≠\"retired\"",
-  "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
   "measurementCodeSha256": "80843ae7fcdf4906609e4aefc18697cef081bc7d333c840246ee23beb238d35c",
   "measurementCodeFiles": [
    "tests/exp-w249b-calaudit.mjs",
@@ -315,7 +315,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 40000000,
-    "wallSec": 37.126,
+    "wallSec": 27.969,
     "orbits": [
      {
       "label": "月",
@@ -338,12 +338,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 37.126,
+      "wallSec": 27.969,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 40000000,
       "stepsRun": 40000000,
-      "rateStepsPerSec": 645161,
+      "rateStepsPerSec": 434783,
       "dt": 0.016,
       "periFoundA": [
        27
@@ -358,7 +358,7 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 65.597,
+      "wallSec": 61.198,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 80000000,
@@ -407,7 +407,7 @@
      "stepsHit": true,
      "minPeriastra": 27,
      "periastraOk": true,
-     "wallSec": 37.126,
+     "wallSec": 27.969,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": true,
@@ -427,7 +427,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 645161,
+     "rateStepsPerSec": 434783,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -466,7 +466,7 @@
       "stepsHit": true,
       "minPeriastra": 27,
       "periastraOk": true,
-      "wallSec": 37.126,
+      "wallSec": 27.969,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": true,
@@ -486,7 +486,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 645161,
+      "rateStepsPerSec": 434783,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -524,7 +524,7 @@
       "stepsHit": true,
       "minPeriastra": 27,
       "periastraOk": true,
-      "wallSec": 65.597,
+      "wallSec": 61.198,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": true,
@@ -560,17 +560,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "b77e63067db5a7d3937ff5767dbbfa41b652338e54871c9a8638d0434b93f336",
+     "contractSha": "d3706b9a04beec3c644492fd2db9c2bd1678626abaccaa3f78745782c8320b8a",
      "hSig": "5b7d3d82cb2b8bd9fb69c2334e240c83c8eac1148699f99038b3cf4d83b0f920",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "d1158f98a15fa2310c3c4ddad3fd95566889b3d4eac690c1feb9fe9d11e30bb7",
+      "sha": "85a4b30f62abc11a46dfcf3fd028297f17207dddef0e4ecc0318f850001cb5fd",
       "parts": {
        "physicsDecl": "4f8f4488ba82dc91665d5ae2de8e5b6a6416270ff882c4b2355504232f38cbd4",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "70c525d4537b03be25cf6a5f2cd0a91572dc6fc770b31e6e7143ea6e26664ea8",
        "stopRule": "a3c6eb4ddeb0dc29859d34ef28cf8c449510eb22226812790f9461dc1a311ed6",
-       "numerics": "ea838f91d3edb94d5e39a9468d279c653d0a40648f9add64788d3b9f9ee92147",
+       "numerics": "09b1ebd5d05432eb27a1346d676fa51c47a48148a99b1ebcd1864732e43bc217",
        "precision": "c34a4143e9449b05d24a617969f9a0e7d93835d85d51c7556c7bd2cd3bb20c63",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -1615,7 +1615,7 @@
     "n": 3,
     "dt": 0.016,
     "steps": 885179,
-    "wallSec": 1.352,
+    "wallSec": 0.912,
     "orbits": [
      {
       "label": "月",
@@ -1638,12 +1638,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 1.352,
+      "wallSec": 0.912,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 890906,
       "stepsRun": 885179,
-      "rateStepsPerSec": 625000,
+      "rateStepsPerSec": 392157,
       "dt": 0.016,
       "periFoundA": [
        59
@@ -1658,12 +1658,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 2.321,
+      "wallSec": 1.612,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 1781813,
       "stepsRun": 1770360,
-      "rateStepsPerSec": 1176471,
+      "rateStepsPerSec": 1250000,
       "dt": 0.008,
       "periFoundA": [
        59
@@ -1707,7 +1707,7 @@
      "stepsHit": false,
      "minPeriastra": 59,
      "periastraOk": true,
-     "wallSec": 1.352,
+     "wallSec": 0.912,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -1727,7 +1727,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 625000,
+     "rateStepsPerSec": 392157,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -1766,7 +1766,7 @@
       "stepsHit": false,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 1.352,
+      "wallSec": 0.912,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -1786,7 +1786,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 625000,
+      "rateStepsPerSec": 392157,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -1824,7 +1824,7 @@
       "stepsHit": false,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 2.321,
+      "wallSec": 1.612,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -1844,7 +1844,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1176471,
+      "rateStepsPerSec": 1250000,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -1860,17 +1860,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "b6473e74db92999b3a99ec1f1858c4a8fa7508820bdc52dd10d4b07bf4e7313d",
+     "contractSha": "bdbdcd534170a3ff1082ac262bb819e711a2740921a8515d45b16314afd58889",
      "hSig": "b191437e7aaaa0493e659b9e8991b157d6505d68b31ca743a500547542056b90",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "6e9dba8a1860696a28a4ad3e350b4f35c08fa99acdf64e51daafc543a9936a1d",
+      "sha": "cdf3a63a810d5c79a6e81f009951d675165fb9901000ed34059ac35c78f3f251",
       "parts": {
        "physicsDecl": "d471cff85f7e9fd321fc57a1efb3237a18905b48bbc9972b83e979df3c2a03ca",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "144a4e989627d407dbe339fa946c38408a4e597e5fb1c240fea3c654b86c0389",
        "stopRule": "4e831a5acf401f78ad72ee114f7d400ae9305678e9e2a27cdabf99ed30867e42",
-       "numerics": "2ac063b589622ad973373c3c39efca82c6ed6596e9fc33650d480df579d95cbe",
+       "numerics": "0ca2fed921f4fe6f85f1efbaec037914ba8b68f11ed26979dea6b483c5573f4d",
        "precision": "9b36bfd3eb64769dd76d3d21cf8436644c6e233ae83f827a9f3627cf92503094",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -2879,7 +2879,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 2850199,
-    "wallSec": 2.473,
+    "wallSec": 1.903,
     "orbits": [
      {
       "label": "水星",
@@ -2902,12 +2902,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 2.473,
+      "wallSec": 1.903,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 2850199,
       "stepsRun": 2850199,
-      "rateStepsPerSec": 952381,
+      "rateStepsPerSec": 740741,
       "dt": 0.016,
       "periFoundA": [
        59
@@ -2922,12 +2922,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 4.129,
+      "wallSec": 4.215,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 5700398,
       "stepsRun": 5700398,
-      "rateStepsPerSec": 1176471,
+      "rateStepsPerSec": 1428571,
       "dt": 0.008,
       "periFoundA": [
        59
@@ -2971,7 +2971,7 @@
      "stepsHit": true,
      "minPeriastra": 59,
      "periastraOk": true,
-     "wallSec": 2.473,
+     "wallSec": 1.903,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -2991,7 +2991,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 952381,
+     "rateStepsPerSec": 740741,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -3030,7 +3030,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 2.473,
+      "wallSec": 1.903,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -3050,7 +3050,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 952381,
+      "rateStepsPerSec": 740741,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -3088,7 +3088,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 4.129,
+      "wallSec": 4.215,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -3108,7 +3108,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1176471,
+      "rateStepsPerSec": 1428571,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -3124,17 +3124,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "788150b67170806c7fecdd7b14767ad80627976c975d34c95e71e68114dcddf5",
+     "contractSha": "99d85acff4a0857f0a0853f0f1a8ba417a4b130f8d2c514c0e4cb521d5622494",
      "hSig": "8fc868cbd84e006528e510a2f9b8aac0e04ad2caee72236795a1e77c81f76f2f",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "75fe1fa63ae1275da12119047f9da265abebcf9509bda5b3645c19320c3f5ef3",
+      "sha": "c55678ba25e9f89653ef166aef12c31fc4153996083e6521058ad18d782078f4",
       "parts": {
        "physicsDecl": "1c0a616abb9c51ed1534627146a02108ceeef0530d4e515b3ab2a945cae860ca",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "3e82be94afafedba2bc2694b385ca30b38ef13cfdb33ef7def9288280e341c70",
        "stopRule": "433fa3b8dbb8b471a03e78b68de577745a53adbe160b5bfbac53077533fb74e9",
-       "numerics": "26f325bb9b69334b306119e7a1f460ca963849240390749fd34b078cde77e467",
+       "numerics": "62d15cb04cc011620e6fa0baf1a370eb469a1eca73473124e5e995fac25863ae",
        "precision": "9b36bfd3eb64769dd76d3d21cf8436644c6e233ae83f827a9f3627cf92503094",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -4104,7 +4104,7 @@
     "n": 5,
     "dt": 0.016,
     "steps": 5405815,
-    "wallSec": 16.135,
+    "wallSec": 9.9,
     "orbits": [
      {
       "label": "イオ",
@@ -4145,12 +4145,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 16.135,
+      "wallSec": 9.9,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 5407442,
       "stepsRun": 5405815,
-      "rateStepsPerSec": 625000,
+      "rateStepsPerSec": 645161,
       "dt": 0.016,
       "periFoundA": [
        63,
@@ -4171,12 +4171,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 25.593,
+      "wallSec": 20.313,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 10814883,
       "stepsRun": 10811628,
-      "rateStepsPerSec": 512821,
+      "rateStepsPerSec": 666667,
       "dt": 0.008,
       "periFoundA": [
        63,
@@ -4226,7 +4226,7 @@
      "stepsHit": false,
      "minPeriastra": 59,
      "periastraOk": true,
-     "wallSec": 16.135,
+     "wallSec": 9.9,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -4258,7 +4258,7 @@
       true,
       true
      ],
-     "rateStepsPerSec": 625000,
+     "rateStepsPerSec": 645161,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -4297,7 +4297,7 @@
       "stepsHit": false,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 16.135,
+      "wallSec": 9.9,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -4329,7 +4329,7 @@
        true,
        true
       ],
-      "rateStepsPerSec": 625000,
+      "rateStepsPerSec": 645161,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -4367,7 +4367,7 @@
       "stepsHit": false,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 25.593,
+      "wallSec": 20.313,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -4399,7 +4399,7 @@
        true,
        true
       ],
-      "rateStepsPerSec": 512821,
+      "rateStepsPerSec": 666667,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -4418,17 +4418,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "e51aa42f34e720bf5de5fd52240f98bc364f2307e05ee41d7fd89d120ba52aeb",
+     "contractSha": "46778ebb5828b1df9a29b7a998016e954f03a0121e61d07319a23dd402ddf17e",
      "hSig": "ac3f62b856e4176033c364c582c47f03c03e8bcf54fcbdaf6832e647e3b12747",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "de6b854799d972b97f1a660e949add91d991b7f8e60940105d0e6ce3a88fb5ff",
+      "sha": "9f328c082d6a0b478f8d25adadaf7a72cc1518672fd577a17227c04b141b1680",
       "parts": {
        "physicsDecl": "335112afdc84bac63ff3883f2fa6e54b50275181abd37c02c4aad03ae995604a",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "34ddbc03c458622026b13faeee85b7ab9a8f718fac92dc7ff3f522263d30f9fc",
        "stopRule": "0e8ec6468d0535de1538c90772e3f07ddb83686ac5ce4004990df39500a87c35",
-       "numerics": "d34930cc2f9750191bb63439c38b271cc7ddb9efd06f0ab10a516480fecb15f3",
+       "numerics": "55b197d970f2d9a5b6e63c90a25d85abd332dfd061b77d66779990977a3392b9",
        "precision": "3bdeee7274e395d009fb16274aefa91d8ea3d40b2144e46b1bccd55d83cb0122",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -9107,7 +9107,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 7280208,
-    "wallSec": 8.456,
+    "wallSec": 6.275,
     "orbits": [
      {
       "label": "金星",
@@ -9130,12 +9130,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 8.456,
+      "wallSec": 6.275,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 7280208,
       "stepsRun": 7280208,
-      "rateStepsPerSec": 350877,
+      "rateStepsPerSec": 454545,
       "dt": 0.016,
       "periFoundA": [
        59
@@ -9150,12 +9150,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 14.787,
+      "wallSec": 11.097,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 14560415,
       "stepsRun": 14560415,
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 1818182,
       "dt": 0.008,
       "periFoundA": [
        59
@@ -9199,7 +9199,7 @@
      "stepsHit": true,
      "minPeriastra": 59,
      "periastraOk": true,
-     "wallSec": 8.456,
+     "wallSec": 6.275,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -9219,7 +9219,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 350877,
+     "rateStepsPerSec": 454545,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -9258,7 +9258,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 8.456,
+      "wallSec": 6.275,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -9278,7 +9278,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 350877,
+      "rateStepsPerSec": 454545,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -9316,7 +9316,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 14.787,
+      "wallSec": 11.097,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -9336,7 +9336,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 1818182,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -9352,17 +9352,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "6bdaab966e943e7c2d2825b7ee5ac63bc4bca842be6bc05229958e649913b290",
+     "contractSha": "48973e3c455c45c25214f92ec82160ea4f2fe9e2f1553f9308b5f3854742b047",
      "hSig": "9524d933ca33189087aa4132f439d85763a13f68fb9252fb00b46175e30ddae3",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "afa2db69a7b8f5a6fdbfbea94ebcfb7699d2865026605261bc6dc02457f63a95",
+      "sha": "61713858b20ecdefcea693ce5d3cd55f3aa52e6f91288033deb0a5bbe784bc99",
       "parts": {
        "physicsDecl": "de0f586213046d616033708941f207e08dac222d67195c9834cb29ef8e970ec4",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "f25b6fece4477d3b31b4912390653a06cf9dd2bba71bf5a3f2a24408fab941d1",
        "stopRule": "438e49f263d1075f1b684f990349ca5374669f40de3e1c1101d86f50be56c79f",
-       "numerics": "4c74199ae7ac8729b8abf87ddcbb93b25f36f7f7cdcda3ff3fdadb702b935b32",
+       "numerics": "7f60a572c4351cfdb09a251b30d0f9aa2a8e2873a0e55bde6026b81f5dd200db",
        "precision": "9b36bfd3eb64769dd76d3d21cf8436644c6e233ae83f827a9f3627cf92503094",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -10829,7 +10829,7 @@
     "n": 3,
     "dt": 0.016,
     "steps": 4091814,
-    "wallSec": 6.505,
+    "wallSec": 5.026,
     "orbits": [
      {
       "label": "フォボス",
@@ -10858,12 +10858,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 6.505,
+      "wallSec": 5.026,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 4091814,
       "stepsRun": 4091814,
-      "rateStepsPerSec": 800000,
+      "rateStepsPerSec": 833333,
       "dt": 0.016,
       "periFoundA": [
        63,
@@ -10880,12 +10880,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 9.844,
+      "wallSec": 9.061,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 8183629,
       "stepsRun": 8183629,
-      "rateStepsPerSec": 800000,
+      "rateStepsPerSec": 1333333,
       "dt": 0.008,
       "periFoundA": [
        63,
@@ -10931,7 +10931,7 @@
      "stepsHit": true,
      "minPeriastra": 59,
      "periastraOk": true,
-     "wallSec": 6.505,
+     "wallSec": 5.026,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -10955,7 +10955,7 @@
       true,
       true
      ],
-     "rateStepsPerSec": 800000,
+     "rateStepsPerSec": 833333,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -10994,7 +10994,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 6.505,
+      "wallSec": 5.026,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -11018,7 +11018,7 @@
        true,
        true
       ],
-      "rateStepsPerSec": 800000,
+      "rateStepsPerSec": 833333,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -11056,7 +11056,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 9.844,
+      "wallSec": 9.061,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -11080,7 +11080,7 @@
        true,
        true
       ],
-      "rateStepsPerSec": 800000,
+      "rateStepsPerSec": 1333333,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -11097,17 +11097,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "0659935942b952b3f8547741da91316e029f70bc09fa9669b3a4690cf6db7b60",
+     "contractSha": "1fcc170658a7bb355f234c5093e7ad4389fa6d33e945c68a386081e5790474e3",
      "hSig": "7d27e3e179ab678d6f86cf79dcb94968733aeda186ee8da2dac5d1e955ace589",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "1fda0dac4446954a2b52830ae3f005f24eff2a42deae56372c5973ad4d989912",
+      "sha": "7ca84f94192f6171fb83c2a3b89e0832518562c88d63aa3ba123370bf11e9c51",
       "parts": {
        "physicsDecl": "2aa4d3e8c6177fadb8e4d67fc04c447fa2d369ac4039c0a4e4b47d84fd0da744",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "896db98b39bcac1d4cd683f80e3b44c026720f3993b802c5ea437fe1eba046b6",
        "stopRule": "9ce6a37d0769165dc644af5567b545831e4c6701c36768a8a7925a544133756d",
-       "numerics": "28dad205fbef7ed825136cf83710eb79e3413c1ce3c723397d381f98ae5ba492",
+       "numerics": "4fc08bb361cc26041b3c64dc881ba0e0b584ee3c108d741ca4e0deca36298b9d",
        "precision": "c34a4143e9449b05d24a617969f9a0e7d93835d85d51c7556c7bd2cd3bb20c63",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -13440,7 +13440,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 40000000,
-    "wallSec": 60.901,
+    "wallSec": 53.611,
     "orbits": [
      {
       "label": "カロン",
@@ -13463,12 +13463,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 60.901,
+      "wallSec": 53.611,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 40000000,
       "stepsRun": 40000000,
-      "rateStepsPerSec": 298507,
+      "rateStepsPerSec": 204082,
       "dt": 0.016,
       "periFoundA": [
        11
@@ -13483,12 +13483,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 132.02,
+      "wallSec": 106.247,
       "wallNearBudget": true,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 80000000,
       "stepsRun": 80000000,
-      "rateStepsPerSec": 588235,
+      "rateStepsPerSec": 952381,
       "dt": 0.008,
       "periFoundA": [
        11
@@ -13532,7 +13532,7 @@
      "stepsHit": true,
      "minPeriastra": 11,
      "periastraOk": false,
-     "wallSec": 60.901,
+     "wallSec": 53.611,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": true,
@@ -13551,7 +13551,7 @@
      "windowFilledA": [
       false
      ],
-     "rateStepsPerSec": 298507,
+     "rateStepsPerSec": 204082,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99",
@@ -13591,7 +13591,7 @@
       "stepsHit": true,
       "minPeriastra": 11,
       "periastraOk": false,
-      "wallSec": 60.901,
+      "wallSec": 53.611,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": true,
@@ -13610,7 +13610,7 @@
       "windowFilledA": [
        false
       ],
-      "rateStepsPerSec": 298507,
+      "rateStepsPerSec": 204082,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99",
@@ -13649,7 +13649,7 @@
       "stepsHit": true,
       "minPeriastra": 11,
       "periastraOk": false,
-      "wallSec": 132.02,
+      "wallSec": 106.247,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": true,
@@ -13668,7 +13668,7 @@
       "windowFilledA": [
        false
       ],
-      "rateStepsPerSec": 588235,
+      "rateStepsPerSec": 952381,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99",
@@ -13685,17 +13685,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "3b085bfb660281db11c7890146b9ee50614820fbb1cb2327d58e0c2f70cfb585",
+     "contractSha": "d42bab0daf2b168f1980e914cd2fa2028643178c12e8815e8ffdd14061190eac",
      "hSig": "ae2aa522b60c9f292c6ef61b92c1dcc289dea8eab98fa6226eec8aaa70497258",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "5821dc19b034aae21a453e0dbdbe334ce6a6bac63d45f923249a66f0cc1909fd",
+      "sha": "3948dff441f040a879816ec11456918e1fa6f40b1f6c9272ae4746ae64bb6c1d",
       "parts": {
        "physicsDecl": "c3679ed1c2f941444abaf9bb9eb7e90f706eab2d7f745e1234017a4bce22548a",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "c3983937d5b92eebdbe45d6e89ea5a27b7a5f1954bff544996278b8dde9536f0",
        "stopRule": "d708f1f277b9374997c67fddca01e9c8a6da7fc614ca9419a2088f888530275c",
-       "numerics": "78851f700eaae0dbeba069bd3d18a0af902b78f3cde8c024e59b47841ef0ad4c",
+       "numerics": "49b1d895cb9cc659cd7095a095a0c52fff8acb0a6ad83991d5ff7c4efd6fd650",
        "precision": "1ca0f8e7af9d3ebd425d6b9c99a72a08d913d245d0c41cfbc4b747d0043a4411",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -15593,7 +15593,7 @@
     "n": 94,
     "dt": 0.016,
     "steps": 1075028,
-    "wallSec": 48.896,
+    "wallSec": 38.537,
     "orbits": [
      {
       "label": "ミランダ",
@@ -15637,12 +15637,12 @@
       "tag": "dt",
       "budgetSec": 240,
       "heavy": true,
-      "wallSec": 48.896,
+      "wallSec": 38.537,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 1075028,
       "stepsRun": 1075028,
-      "rateStepsPerSec": 21834,
+      "rateStepsPerSec": 27778,
       "dt": 0.016,
       "periFoundA": [
        14,
@@ -15694,7 +15694,7 @@
      "stepsHit": true,
      "minPeriastra": 1,
      "periastraOk": false,
-     "wallSec": 48.896,
+     "wallSec": 38.537,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": true,
@@ -15729,7 +15729,7 @@
       false,
       false
      ],
-     "rateStepsPerSec": 21834,
+     "rateStepsPerSec": 27778,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99",
@@ -15769,7 +15769,7 @@
       "stepsHit": true,
       "minPeriastra": 1,
       "periastraOk": false,
-      "wallSec": 48.896,
+      "wallSec": 38.537,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": true,
@@ -15804,7 +15804,7 @@
        false,
        false
       ],
-      "rateStepsPerSec": 21834,
+      "rateStepsPerSec": 27778,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99",
@@ -19643,7 +19643,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 1904169,
-    "wallSec": 1.875,
+    "wallSec": 1.375,
     "orbits": [
      {
       "label": "トリトン",
@@ -19666,12 +19666,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 1.875,
+      "wallSec": 1.375,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 1904169,
       "stepsRun": 1904169,
-      "rateStepsPerSec": 1428571,
+      "rateStepsPerSec": 1538462,
       "dt": 0.016,
       "periFoundA": [
        59
@@ -19686,7 +19686,7 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 3.976,
+      "wallSec": 2.568,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 3808338,
@@ -19735,7 +19735,7 @@
      "stepsHit": true,
      "minPeriastra": 59,
      "periastraOk": true,
-     "wallSec": 1.875,
+     "wallSec": 1.375,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -19755,7 +19755,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 1428571,
+     "rateStepsPerSec": 1538462,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -19794,7 +19794,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 1.875,
+      "wallSec": 1.375,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -19814,7 +19814,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1428571,
+      "rateStepsPerSec": 1538462,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -19852,7 +19852,7 @@
       "stepsHit": true,
       "minPeriastra": 59,
       "periastraOk": true,
-      "wallSec": 3.976,
+      "wallSec": 2.568,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -19888,17 +19888,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "ad724413c44e4b29cb46f0f05540138ff5926760b7599dd16a576824425de0a1",
+     "contractSha": "08bd644488195ef90f29137b885b45d11198c1a601e25b7fcbb69716919e50ab",
      "hSig": "38efe0babe4558ae94b81bc14f0af791b1805e237d90b4b2a4fedb3aed161ca0",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "6a4c03ac349bc23200c6b7ad737916c61926c447058bb302ccd2ab9af0dec550",
+      "sha": "f1186e9265197f4ba71867446d006040f80c2de330a1a3c739274b6c3f79fcc2",
       "parts": {
        "physicsDecl": "1ce583b337f409dea8d777db3e6b1ff2c23b0de67f06f65f8737db25788edd91",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "a33c4b5ee0f57c46f0df2655b431ad95af554f6e3933c9a8e534849898a1a076",
        "stopRule": "c35865024c108b1daddefa934efd14a980acf0f9252a197a0438591a808ab5b8",
-       "numerics": "e4f1572d90dba83af19fb7bb22a5473e7b6dd5aa03e51b5dc001660b8a68e30b",
+       "numerics": "e0d19c51f18dc841200b2f094629007b304c5af36f1d00c55c73112a6c1b69f9",
        "precision": "3bdeee7274e395d009fb16274aefa91d8ea3d40b2144e46b1bccd55d83cb0122",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -21466,7 +21466,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 9439328,
-    "wallSec": 10.674,
+    "wallSec": 8.066,
     "orbits": [
      {
       "label": "B",
@@ -21483,10 +21483,10 @@
      "steps": 18878657,
      "skippedBy": "reuse-dt2",
      "reusedFrom": {
-      "generatedAt": "2026-12-13T18:42:12.514Z",
-      "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-      "contractSha": "75be0e6c02628594d5a9455647f952ed3c6976b9d2e484240b0cda69945ecc9a",
-      "wallSec": 18.127
+      "generatedAt": "2026-12-20T23:53:22.700Z",
+      "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+      "contractSha": "da0529ccfe7416e66d10e3a36064caa1f37772a1b219a9c6f76b23b325908819",
+      "wallSec": 14.842
      }
     },
     "dtQuarter": {
@@ -21494,8 +21494,8 @@
      "steps": 37757313,
      "skippedBy": "reuse",
      "reusedFrom": {
-      "generatedAt": "2026-12-12T10:10:01.505Z",
-      "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+      "generatedAt": "2026-12-20T06:46:00.459Z",
+      "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
      }
     },
     "dtEighth": null,
@@ -21504,12 +21504,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 10.674,
+      "wallSec": 8.066,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 9439328,
       "stepsRun": 9439328,
-      "rateStepsPerSec": 540541,
+      "rateStepsPerSec": 338983,
       "dt": 0.016,
       "periFoundA": [
        60
@@ -21524,7 +21524,7 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 18.127,
+      "wallSec": 14.842,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 18878657,
@@ -21541,10 +21541,10 @@
       "reused": true,
       "skippedBy": "reuse-dt2",
       "reusedFrom": {
-       "generatedAt": "2026-12-13T18:42:12.514Z",
-       "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-       "contractSha": "75be0e6c02628594d5a9455647f952ed3c6976b9d2e484240b0cda69945ecc9a",
-       "wallSec": 18.127
+       "generatedAt": "2026-12-20T23:53:22.700Z",
+       "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+       "contractSha": "da0529ccfe7416e66d10e3a36064caa1f37772a1b219a9c6f76b23b325908819",
+       "wallSec": 14.842
       },
       "noteRef": "timeBudget.note#bb6955d8"
      },
@@ -21552,12 +21552,12 @@
       "tag": "dt/4",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 32.926,
+      "wallSec": 31.763,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 37757313,
       "stepsRun": 37757313,
-      "rateStepsPerSec": 952381,
+      "rateStepsPerSec": 1538462,
       "dt": 0.004,
       "periFoundA": [
        60
@@ -21569,8 +21569,8 @@
       "reused": true,
       "skippedBy": "reuse",
       "reusedFrom": {
-       "generatedAt": "2026-12-12T10:10:01.505Z",
-       "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+       "generatedAt": "2026-12-20T06:46:00.459Z",
+       "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
       },
       "noteRef": "timeBudget.note#bb6955d8"
      }
@@ -21607,7 +21607,7 @@
      "stepsHit": true,
      "minPeriastra": 60,
      "periastraOk": true,
-     "wallSec": 10.674,
+     "wallSec": 8.066,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -21627,7 +21627,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 540541,
+     "rateStepsPerSec": 338983,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -21666,7 +21666,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 10.674,
+      "wallSec": 8.066,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -21686,7 +21686,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 540541,
+      "rateStepsPerSec": 338983,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -21724,7 +21724,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 18.127,
+      "wallSec": 14.842,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -21748,10 +21748,10 @@
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "skippedBy": "reuse-dt2",
       "reusedFrom": {
-       "generatedAt": "2026-12-13T18:42:12.514Z",
-       "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-       "contractSha": "75be0e6c02628594d5a9455647f952ed3c6976b9d2e484240b0cda69945ecc9a",
-       "wallSec": 18.127
+       "generatedAt": "2026-12-20T23:53:22.700Z",
+       "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+       "contractSha": "da0529ccfe7416e66d10e3a36064caa1f37772a1b219a9c6f76b23b325908819",
+       "wallSec": 14.842
       },
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -21789,7 +21789,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 32.926,
+      "wallSec": 31.763,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -21809,12 +21809,12 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 952381,
+      "rateStepsPerSec": 1538462,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "skippedBy": "reuse",
       "reusedFrom": {
-       "generatedAt": "2026-12-12T10:10:01.505Z",
-       "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+       "generatedAt": "2026-12-20T06:46:00.459Z",
+       "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
       },
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -21829,8 +21829,8 @@
      "reason": null,
      "diff": [],
      "reusedFrom": {
-      "generatedAt": "2026-12-12T10:10:01.505Z",
-      "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+      "generatedAt": "2026-12-20T06:46:00.459Z",
+      "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
      }
     },
     "h2Reuse": {
@@ -21838,27 +21838,27 @@
      "reused": true,
      "reason": null,
      "diff": [],
-     "contractSha": "75be0e6c02628594d5a9455647f952ed3c6976b9d2e484240b0cda69945ecc9a",
+     "contractSha": "da0529ccfe7416e66d10e3a36064caa1f37772a1b219a9c6f76b23b325908819",
      "hSig": "9d119aba78d693a6a30f58c988417f3782a7677b63cb192fb9c0aaaa60a0255d",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "b1be730ef82d4dfef9b2ed2fb79f33fc8f0488e4b4ebb3bf3b55a2cf451b72db",
+      "sha": "af8c85dd58b013452268e2e8c4aa6735b96bce616bff3c6fd20489e8711e98c2",
       "parts": {
        "physicsDecl": "ddaf19806e775e7a745e314b88e95aba3601285c489951b9d114c8c3a55ce42a",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "8bbbd1e72b7dae9d0263a59507379d07aea4fb0c380759c65328155fa8425107",
        "stopRule": "a0dcd5eed4cf275de57af34ee3623c7a5086d3423cc66510f234f2dedcd51532",
-       "numerics": "74a1941933f03373ba2e8a5bf50aae493f8275298b45a06d0e0c56ef672370df",
+       "numerics": "7a75c381c37de98278c3bc922058feacae4b9b39dbb7ed75f86683db23c68fe0",
        "precision": "3e5d19da87c4aa31b527da8391ac9655fd6a84953ef53116fb8741aec75e16b2",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
       "missing": []
      },
      "reusedFrom": {
-      "generatedAt": "2026-12-13T18:42:12.514Z",
-      "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-      "contractSha": "75be0e6c02628594d5a9455647f952ed3c6976b9d2e484240b0cda69945ecc9a",
-      "wallSec": 18.127
+      "generatedAt": "2026-12-20T23:53:22.700Z",
+      "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+      "contractSha": "da0529ccfe7416e66d10e3a36064caa1f37772a1b219a9c6f76b23b325908819",
+      "wallSec": 14.842
      }
     }
    },
@@ -23350,7 +23350,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 5932383,
-    "wallSec": 6.919,
+    "wallSec": 6.185,
     "orbits": [
      {
       "label": "B",
@@ -23367,10 +23367,10 @@
      "steps": 11864765,
      "skippedBy": "reuse-dt2",
      "reusedFrom": {
-      "generatedAt": "2026-12-13T18:42:12.514Z",
-      "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-      "contractSha": "4d75567c44e1df8a12b55b631c9ba2507bf597e352a33aa470f4c341ddcb50bf",
-      "wallSec": 13.074
+      "generatedAt": "2026-12-20T23:53:22.700Z",
+      "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+      "contractSha": "3a26b75c34ae59120b2d46e7544d6d1ca3299e2545216b0c1b206fecd8e79088",
+      "wallSec": 8.689
      }
     },
     "dtQuarter": {
@@ -23378,8 +23378,8 @@
      "steps": 23729530,
      "skippedBy": "reuse",
      "reusedFrom": {
-      "generatedAt": "2026-12-12T10:10:01.505Z",
-      "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+      "generatedAt": "2026-12-20T06:46:00.459Z",
+      "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
      }
     },
     "dtEighth": null,
@@ -23388,12 +23388,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 6.919,
+      "wallSec": 6.185,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 5932383,
       "stepsRun": 5932383,
-      "rateStepsPerSec": 444444,
+      "rateStepsPerSec": 285714,
       "dt": 0.016,
       "periFoundA": [
        60
@@ -23408,12 +23408,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 13.074,
+      "wallSec": 8.689,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 11864765,
       "stepsRun": 11864765,
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 1666667,
       "dt": 0.008,
       "periFoundA": [
        60
@@ -23425,10 +23425,10 @@
       "reused": true,
       "skippedBy": "reuse-dt2",
       "reusedFrom": {
-       "generatedAt": "2026-12-13T18:42:12.514Z",
-       "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-       "contractSha": "4d75567c44e1df8a12b55b631c9ba2507bf597e352a33aa470f4c341ddcb50bf",
-       "wallSec": 13.074
+       "generatedAt": "2026-12-20T23:53:22.700Z",
+       "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+       "contractSha": "3a26b75c34ae59120b2d46e7544d6d1ca3299e2545216b0c1b206fecd8e79088",
+       "wallSec": 8.689
       },
       "noteRef": "timeBudget.note#bb6955d8"
      },
@@ -23436,12 +23436,12 @@
       "tag": "dt/4",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 19.334,
+      "wallSec": 17.401,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 23729530,
       "stepsRun": 23729530,
-      "rateStepsPerSec": 1666667,
+      "rateStepsPerSec": 1538462,
       "dt": 0.004,
       "periFoundA": [
        60
@@ -23453,8 +23453,8 @@
       "reused": true,
       "skippedBy": "reuse",
       "reusedFrom": {
-       "generatedAt": "2026-12-12T10:10:01.505Z",
-       "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+       "generatedAt": "2026-12-20T06:46:00.459Z",
+       "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
       },
       "noteRef": "timeBudget.note#bb6955d8"
      }
@@ -23491,7 +23491,7 @@
      "stepsHit": true,
      "minPeriastra": 60,
      "periastraOk": true,
-     "wallSec": 6.919,
+     "wallSec": 6.185,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -23511,7 +23511,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 444444,
+     "rateStepsPerSec": 285714,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -23550,7 +23550,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 6.919,
+      "wallSec": 6.185,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -23570,7 +23570,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 444444,
+      "rateStepsPerSec": 285714,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -23608,7 +23608,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 13.074,
+      "wallSec": 8.689,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -23628,14 +23628,14 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 1666667,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "skippedBy": "reuse-dt2",
       "reusedFrom": {
-       "generatedAt": "2026-12-13T18:42:12.514Z",
-       "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-       "contractSha": "4d75567c44e1df8a12b55b631c9ba2507bf597e352a33aa470f4c341ddcb50bf",
-       "wallSec": 13.074
+       "generatedAt": "2026-12-20T23:53:22.700Z",
+       "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+       "contractSha": "3a26b75c34ae59120b2d46e7544d6d1ca3299e2545216b0c1b206fecd8e79088",
+       "wallSec": 8.689
       },
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -23673,7 +23673,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 19.334,
+      "wallSec": 17.401,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -23693,12 +23693,12 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1666667,
+      "rateStepsPerSec": 1538462,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "skippedBy": "reuse",
       "reusedFrom": {
-       "generatedAt": "2026-12-12T10:10:01.505Z",
-       "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+       "generatedAt": "2026-12-20T06:46:00.459Z",
+       "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
       },
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -23713,8 +23713,8 @@
      "reason": null,
      "diff": [],
      "reusedFrom": {
-      "generatedAt": "2026-12-12T10:10:01.505Z",
-      "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+      "generatedAt": "2026-12-20T06:46:00.459Z",
+      "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
      }
     },
     "h2Reuse": {
@@ -23722,27 +23722,27 @@
      "reused": true,
      "reason": null,
      "diff": [],
-     "contractSha": "4d75567c44e1df8a12b55b631c9ba2507bf597e352a33aa470f4c341ddcb50bf",
+     "contractSha": "3a26b75c34ae59120b2d46e7544d6d1ca3299e2545216b0c1b206fecd8e79088",
      "hSig": "c70e35a7e7c3dad38be625155ae0098fad592c5fb8f190522a6a402da8803ab6",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "53a0a54837aa059f327ee8f5d26c273e15973b0c99fa88566918aa5ad5c9e5b3",
+      "sha": "c1db4848579a6d0e77bc505751a8ff5d8d0776aa17faa420c84d36d50afb6292",
       "parts": {
        "physicsDecl": "3b634831e405a407a485cdddaa8f5c4f68785f97f882771cb379a9db4eba8510",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "8bbbd1e72b7dae9d0263a59507379d07aea4fb0c380759c65328155fa8425107",
        "stopRule": "4487c2034c644664b4ad6eb65d1bf58e207f6f04c75236118acbd5a54d638086",
-       "numerics": "76ad4b0587c2cb21c60f1925e38a078dd57e9d771e8ea6e6b964f82f05f73968",
+       "numerics": "0eeb815ce8e98458133738cc592240a52ab9dcea3f482d0cdaf8d40000c501aa",
        "precision": "3e5d19da87c4aa31b527da8391ac9655fd6a84953ef53116fb8741aec75e16b2",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
       "missing": []
      },
      "reusedFrom": {
-      "generatedAt": "2026-12-13T18:42:12.514Z",
-      "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-      "contractSha": "4d75567c44e1df8a12b55b631c9ba2507bf597e352a33aa470f4c341ddcb50bf",
-      "wallSec": 13.074
+      "generatedAt": "2026-12-20T23:53:22.700Z",
+      "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+      "contractSha": "3a26b75c34ae59120b2d46e7544d6d1ca3299e2545216b0c1b206fecd8e79088",
+      "wallSec": 8.689
      }
     }
    },
@@ -25490,7 +25490,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 3312950,
-    "wallSec": 2.737,
+    "wallSec": 2.56,
     "orbits": [
      {
       "label": "B",
@@ -25513,12 +25513,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 2.737,
+      "wallSec": 2.56,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 3312950,
       "stepsRun": 3312950,
-      "rateStepsPerSec": 1111111,
+      "rateStepsPerSec": 555556,
       "dt": 0.016,
       "periFoundA": [
        60
@@ -25533,12 +25533,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 5.424,
+      "wallSec": 5.189,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 6625899,
       "stepsRun": 6625899,
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 1666667,
       "dt": 0.008,
       "periFoundA": [
        60
@@ -25582,7 +25582,7 @@
      "stepsHit": true,
      "minPeriastra": 60,
      "periastraOk": true,
-     "wallSec": 2.737,
+     "wallSec": 2.56,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -25602,7 +25602,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 1111111,
+     "rateStepsPerSec": 555556,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -25641,7 +25641,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 2.737,
+      "wallSec": 2.56,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -25661,7 +25661,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1111111,
+      "rateStepsPerSec": 555556,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -25699,7 +25699,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 5.424,
+      "wallSec": 5.189,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -25719,7 +25719,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 1666667,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -25735,17 +25735,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "7aba48d50d2f04e3f129057eb6596b398202f0727174e7fa8ad78b9dfcc6789d",
+     "contractSha": "803040a78311bbd194ca7faef0938d097c86e8ca3c3fc5a81d9d4be7a3ad9f80",
      "hSig": "6c445ca605c32ce2ebee43af7a19d384c7eefc5bd817b5f956aac867b600a4da",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "04b14b6e2c36257f264732961bcd4d28fbaff5b7dff88d128e14eaa0b55043d7",
+      "sha": "d91743ba64d3d98c8b6920718028594d7cbf9091d954c7d00bb49b109de42ff8",
       "parts": {
        "physicsDecl": "17f1bca15dee8f91ddca87232520a2815c367bd7fd0cabbfddd354bf3bfb77ff",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "8bbbd1e72b7dae9d0263a59507379d07aea4fb0c380759c65328155fa8425107",
        "stopRule": "545f43d66cea463e503a87b39a8d4f32fd71fa8ea584688c60eda39ef8dcd041",
-       "numerics": "62269aac77a0e2cdf38a16cf69691fc97738af979070eb61c5eb21fec2c1fb79",
+       "numerics": "c249cd394313044622ab2b656e7946af47e643034cad0ca0f34c242952e361a5",
        "precision": "4f37251fa2861f5b98acf46ef0c02e7de18dd7ce51b511b07bd2c114c8395849",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -27371,7 +27371,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 2180354,
-    "wallSec": 1.642,
+    "wallSec": 1.811,
     "orbits": [
      {
       "label": "B",
@@ -27394,12 +27394,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 1.642,
+      "wallSec": 1.811,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 2180354,
       "stepsRun": 2180354,
-      "rateStepsPerSec": 1052632,
+      "rateStepsPerSec": 833333,
       "dt": 0.016,
       "periFoundA": [
        22
@@ -27414,12 +27414,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 4.053,
+      "wallSec": 4.868,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 4360708,
       "stepsRun": 4360708,
-      "rateStepsPerSec": 1538462,
+      "rateStepsPerSec": 952381,
       "dt": 0.008,
       "periFoundA": [
        22
@@ -27466,7 +27466,7 @@
      "stepsHit": true,
      "minPeriastra": 22,
      "periastraOk": true,
-     "wallSec": 1.642,
+     "wallSec": 1.811,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -27486,7 +27486,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 1052632,
+     "rateStepsPerSec": 833333,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99",
@@ -27529,7 +27529,7 @@
       "stepsHit": true,
       "minPeriastra": 22,
       "periastraOk": true,
-      "wallSec": 1.642,
+      "wallSec": 1.811,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -27549,7 +27549,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1052632,
+      "rateStepsPerSec": 833333,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99",
@@ -27591,7 +27591,7 @@
       "stepsHit": true,
       "minPeriastra": 22,
       "periastraOk": true,
-      "wallSec": 4.053,
+      "wallSec": 4.868,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -27611,7 +27611,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1538462,
+      "rateStepsPerSec": 952381,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99",
@@ -27628,17 +27628,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "429fc0683aede888898af5b82359800915fc1b80a641c3cb4034186cdbbc22c8",
+     "contractSha": "9985eacff445f071e184e3b706a494702ce17f095222c7ec20206017c74e6ffd",
      "hSig": "ec89f37f71ec07945252b335865c6205f27ec9d1b7cd420ad047a1cc0eb89fa6",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "2cab6c6b1dd34acbb1e8e1fcb19824c51a6fea77470368bef9f29af35ea5ff92",
+      "sha": "522d0d71bfeddacca51ad7fc2c04bc26de56bee76d048a525616afca36e1da4b",
       "parts": {
        "physicsDecl": "f378ca5c06c09d8890a1e925ab62f9f6c44c163ba552bcd288f4e486c129489f",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "8bbbd1e72b7dae9d0263a59507379d07aea4fb0c380759c65328155fa8425107",
        "stopRule": "c73be2cc4d7ad728dc9bb83dd09d2dfe30c9111d8a5928296e53e4de7dbca7eb",
-       "numerics": "33b9c131b976bbdbdc10a7e6d82652a4b3357c12e7a584fead52f78359b2d2d0",
+       "numerics": "a1a81ab12f9d48c5429513478d2d1d0f894a071295b813116813bfc8f145fa40",
        "precision": "5cf70a888dc740224b387ca4c87caf484bbfdd5037303c5420e22081b35d6991",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -29283,7 +29283,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 932492,
-    "wallSec": 0.755,
+    "wallSec": 0.978,
     "orbits": [
      {
       "label": "B",
@@ -29306,12 +29306,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 0.755,
+      "wallSec": 0.978,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 932492,
       "stepsRun": 932492,
-      "rateStepsPerSec": 1538462,
+      "rateStepsPerSec": 1428571,
       "dt": 0.016,
       "periFoundA": [
        22
@@ -29326,7 +29326,7 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 1.411,
+      "wallSec": 1.653,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 1864984,
@@ -29378,7 +29378,7 @@
      "stepsHit": true,
      "minPeriastra": 22,
      "periastraOk": true,
-     "wallSec": 0.755,
+     "wallSec": 0.978,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -29398,7 +29398,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 1538462,
+     "rateStepsPerSec": 1428571,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99",
@@ -29441,7 +29441,7 @@
       "stepsHit": true,
       "minPeriastra": 22,
       "periastraOk": true,
-      "wallSec": 0.755,
+      "wallSec": 0.978,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -29461,7 +29461,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1538462,
+      "rateStepsPerSec": 1428571,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99",
@@ -29503,7 +29503,7 @@
       "stepsHit": true,
       "minPeriastra": 22,
       "periastraOk": true,
-      "wallSec": 1.411,
+      "wallSec": 1.653,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -29540,17 +29540,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "913dc3dd38678e0bcb4f4b90b3892fca6124c21490da2584f75dcd5547c72d12",
+     "contractSha": "bab788d5770d0c131942042a45cc0771b73ae06f652e102d0ecfcc9cbe081983",
      "hSig": "f99f85b83c33da6c717cbc1c843fce982f3b59264441433c3bb08ea815cda013",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "9fa9cae8c9f12fd44d09195158ecf355a8efe965db941e65462cecab7d71f209",
+      "sha": "30b9ab8ac34d58d2296a3db06516426ed06e5d4b8c738c7f426357ce9159e0d7",
       "parts": {
        "physicsDecl": "abe91b1e26cbf5baac63b9f42843f4986e56fac3e5a7e64effc615ab85d9677e",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "8bbbd1e72b7dae9d0263a59507379d07aea4fb0c380759c65328155fa8425107",
        "stopRule": "93474b571e475ce34a7293907673459f4088edea28a37880bea738d1099a087a",
-       "numerics": "c04b9ce53c21fbe4f150a78c7d56599ee62b498c31d09959ce74c94c58203e16",
+       "numerics": "80aaf0b0a661f899fc2cbe709b0558d8802a75c7ecb4819ee98f66f60f485131",
        "precision": "5cf70a888dc740224b387ca4c87caf484bbfdd5037303c5420e22081b35d6991",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -31418,7 +31418,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 13631880,
-    "wallSec": 15.137,
+    "wallSec": 13.098,
     "orbits": [
      {
       "label": "B",
@@ -31441,12 +31441,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 15.137,
+      "wallSec": 13.098,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 13631888,
       "stepsRun": 13631880,
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 476190,
       "dt": 0.016,
       "periFoundA": [
        60
@@ -31461,7 +31461,7 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 28.88,
+      "wallSec": 24.185,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 27263777,
@@ -31510,7 +31510,7 @@
      "stepsHit": false,
      "minPeriastra": 60,
      "periastraOk": true,
-     "wallSec": 15.137,
+     "wallSec": 13.098,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -31530,7 +31530,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 1000000,
+     "rateStepsPerSec": 476190,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -31569,7 +31569,7 @@
       "stepsHit": false,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 15.137,
+      "wallSec": 13.098,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -31589,7 +31589,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1000000,
+      "rateStepsPerSec": 476190,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -31627,7 +31627,7 @@
       "stepsHit": false,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 28.88,
+      "wallSec": 24.185,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -31663,17 +31663,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "83f1975ddd7b1017b4b3e2df790a5ac31e4ae1503708e02614818e18e1b2ca4c",
+     "contractSha": "ab493794586244ffd2b2ec666036f3a6fd2ffdf390b626c34bec54e413bd3284",
      "hSig": "27518e043abbcafb3bb6fa88d2acd1a0a5de79d596fd323dded6e9aed89a70bc",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "66f9cc3ac3155321d8847713a5e54961da621a411a09c5a70f5c59a97e94452e",
+      "sha": "ae9839ca44648e2e212658a34c1577fbee1713462e5137bc9f51d30a0e95c435",
       "parts": {
        "physicsDecl": "a592d55b7b3aa94576e3e69f8c9565e18d1b43e5c39cdfd45d9ed5e3a5fa085e",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "8bbbd1e72b7dae9d0263a59507379d07aea4fb0c380759c65328155fa8425107",
        "stopRule": "ccfd4c4abb5c40668960fc082c0fe8fa037c6f42c52acfeb94c72674ea3fbb84",
-       "numerics": "78cbd11ad3a9fe9454bee29632b828d824b3a9d27180244c499b1a5524519d4a",
+       "numerics": "db2cb4c38ec0d4c655eaa1e86ba087da419a667a00e786237618540bae4e9efe",
        "precision": "5cf70a888dc740224b387ca4c87caf484bbfdd5037303c5420e22081b35d6991",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -33297,7 +33297,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 681306,
-    "wallSec": 0.634,
+    "wallSec": 0.434,
     "orbits": [
      {
       "label": "B",
@@ -33320,12 +33320,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 0.634,
+      "wallSec": 0.434,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 681306,
       "stepsRun": 681306,
-      "rateStepsPerSec": 800000,
+      "rateStepsPerSec": 606061,
       "dt": 0.016,
       "periFoundA": [
        60
@@ -33340,12 +33340,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 1.328,
+      "wallSec": 0.821,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 1362611,
       "stepsRun": 1362611,
-      "rateStepsPerSec": 1333333,
+      "rateStepsPerSec": 2000000,
       "dt": 0.008,
       "periFoundA": [
        60
@@ -33389,7 +33389,7 @@
      "stepsHit": true,
      "minPeriastra": 60,
      "periastraOk": true,
-     "wallSec": 0.634,
+     "wallSec": 0.434,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -33409,7 +33409,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 800000,
+     "rateStepsPerSec": 606061,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99"
@@ -33448,7 +33448,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 0.634,
+      "wallSec": 0.434,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -33468,7 +33468,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 800000,
+      "rateStepsPerSec": 606061,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -33506,7 +33506,7 @@
       "stepsHit": true,
       "minPeriastra": 60,
       "periastraOk": true,
-      "wallSec": 1.328,
+      "wallSec": 0.821,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -33526,7 +33526,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 1333333,
+      "rateStepsPerSec": 2000000,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99"
@@ -33542,17 +33542,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "8e7fb773914a2986d4ed8678cb9307f6bd7c00619ad46373874a2808b7216f85",
+     "contractSha": "a4fad9791b773c2c0433b2d55ec5b1ccd3f1e47314b6f0a31e36f274707924fc",
      "hSig": "d0d16b085e742b38000415b0ad850a85fa3a8eb872b67c590fe29172edf6a9d5",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "da9fb24bf36575b65c17481c5f9d1fbfbabac0672ce733cccc453b824b8a80dc",
+      "sha": "79e079e51a214bcbbdb860f703e7760612eb380d39549a456f407669492be786",
       "parts": {
        "physicsDecl": "76f6304b7cce77a079af725d684c20c4b96866af9b88ecc4134318194bcb193f",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "8bbbd1e72b7dae9d0263a59507379d07aea4fb0c380759c65328155fa8425107",
        "stopRule": "14e497d82d13e95a644b624b60cf58adcf84139dbea41cb08cbb9dd30441f929",
-       "numerics": "8a5fa297d5409137ca3e7b7c4028d646c4fc678f26b4947f3985930d4bf649b3",
+       "numerics": "e5f6da9e9231975394fdd71d7e9901c5b7d1cd1536a8126170d2a270323cff55",
        "precision": "e921b6087d66a7e429ec1c462d2222f1ffe2b3d40aa60d2e9da85a9f11e121f5",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -35081,7 +35081,7 @@
     "n": 2,
     "dt": 0.016,
     "steps": 34013,
-    "wallSec": 0.086,
+    "wallSec": 0.118,
     "orbits": [
      {
       "label": "B",
@@ -35104,12 +35104,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 0.086,
+      "wallSec": 0.118,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 34065,
       "stepsRun": 34013,
-      "rateStepsPerSec": 571429,
+      "rateStepsPerSec": 281690,
       "dt": 0.016,
       "periFoundA": [
        3
@@ -35124,12 +35124,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 0.098,
+      "wallSec": 0.072,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 68131,
       "stepsRun": 68025,
-      "rateStepsPerSec": 833333,
+      "rateStepsPerSec": 1333333,
       "dt": 0.008,
       "periFoundA": [
        3
@@ -35173,7 +35173,7 @@
      "stepsHit": false,
      "minPeriastra": 3,
      "periastraOk": false,
-     "wallSec": 0.086,
+     "wallSec": 0.118,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -35192,7 +35192,7 @@
      "windowFilledA": [
       false
      ],
-     "rateStepsPerSec": 571429,
+     "rateStepsPerSec": 281690,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#7310cc43",
@@ -35232,7 +35232,7 @@
       "stepsHit": false,
       "minPeriastra": 3,
       "periastraOk": false,
-      "wallSec": 0.086,
+      "wallSec": 0.118,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -35251,7 +35251,7 @@
       "windowFilledA": [
        false
       ],
-      "rateStepsPerSec": 571429,
+      "rateStepsPerSec": 281690,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#7310cc43",
@@ -35290,7 +35290,7 @@
       "stepsHit": false,
       "minPeriastra": 3,
       "periastraOk": false,
-      "wallSec": 0.098,
+      "wallSec": 0.072,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -35309,7 +35309,7 @@
       "windowFilledA": [
        false
       ],
-      "rateStepsPerSec": 833333,
+      "rateStepsPerSec": 1333333,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#7310cc43",
@@ -35326,17 +35326,17 @@
      "diff": [
       "targetSha256"
      ],
-     "contractSha": "82d625400ae62d271c5fe4a97426b85b05c8506da835768a9800d386c999b418",
+     "contractSha": "40d951970e16a7fbcb7432a2aedf29abb8d0d00db749ea4b6f377d90061c41f9",
      "hSig": "3fa9dcd923d6dd3269c29564c1a191a05b6d641dfac036d6b601e7bd5810abb0",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "c0c5c116a176e4153aaa008190812ea410bb54a78ea3b3d815476dbae4624af1",
+      "sha": "76d06e322190b2cefdf546cd14b4413a5a67703d7b1477824dc159f657efdb15",
       "parts": {
        "physicsDecl": "08fb24ba020840df31669f773a5290807ef05476b30cd6780894736b3d67fc88",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "05e128cd72758728e28e0ec1ab555acb3b037a759d9dc1c7a9b0ccf6621098ec",
        "stopRule": "3e5e766d4f9dd28003bbb5b748e200bb783e47346d986e0b94268a2e2f2cde78",
-       "numerics": "8a5fa297d5409137ca3e7b7c4028d646c4fc678f26b4947f3985930d4bf649b3",
+       "numerics": "e5f6da9e9231975394fdd71d7e9901c5b7d1cd1536a8126170d2a270323cff55",
        "precision": "e921b6087d66a7e429ec1c462d2222f1ffe2b3d40aa60d2e9da85a9f11e121f5",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
@@ -37115,7 +37115,7 @@
     "n": 11,
     "dt": 0.016,
     "steps": 668676,
-    "wallSec": 6.242,
+    "wallSec": 4.808,
     "orbits": [
      {
       "label": "D68",
@@ -37132,10 +37132,10 @@
      "steps": 1337353,
      "skippedBy": "reuse-dt2",
      "reusedFrom": {
-      "generatedAt": "2026-12-13T18:42:12.514Z",
-      "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-      "contractSha": "1076933d0cedaa1b4966ac87c4a56055238bd0edad5a10a2217d09a8d4a8443e",
-      "wallSec": 10.416
+      "generatedAt": "2026-12-20T23:53:22.700Z",
+      "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+      "contractSha": "18d85fee662db646ad0ddfd2ed4881217f38b68f09111b99c92303f3e8b35336",
+      "wallSec": 8.631
      }
     },
     "dtQuarter": {
@@ -37143,8 +37143,8 @@
      "steps": 2674708,
      "skippedBy": "reuse",
      "reusedFrom": {
-      "generatedAt": "2026-12-12T10:10:01.505Z",
-      "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+      "generatedAt": "2026-12-20T06:46:00.459Z",
+      "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
      }
     },
     "dtEighth": null,
@@ -37153,12 +37153,12 @@
       "tag": "dt",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 6.242,
+      "wallSec": 4.808,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 699401,
       "stepsRun": 668676,
-      "rateStepsPerSec": 112360,
+      "rateStepsPerSec": 54795,
       "dt": 0.016,
       "periFoundA": [
        58
@@ -37173,12 +37173,12 @@
       "tag": "dt/2",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 10.416,
+      "wallSec": 8.631,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 1398802,
       "stepsRun": 1337353,
-      "rateStepsPerSec": 163934,
+      "rateStepsPerSec": 169492,
       "dt": 0.008,
       "periFoundA": [
        58
@@ -37190,10 +37190,10 @@
       "reused": true,
       "skippedBy": "reuse-dt2",
       "reusedFrom": {
-       "generatedAt": "2026-12-13T18:42:12.514Z",
-       "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-       "contractSha": "1076933d0cedaa1b4966ac87c4a56055238bd0edad5a10a2217d09a8d4a8443e",
-       "wallSec": 10.416
+       "generatedAt": "2026-12-20T23:53:22.700Z",
+       "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+       "contractSha": "18d85fee662db646ad0ddfd2ed4881217f38b68f09111b99c92303f3e8b35336",
+       "wallSec": 8.631
       },
       "noteRef": "timeBudget.note#bb6955d8"
      },
@@ -37201,12 +37201,12 @@
       "tag": "dt/4",
       "budgetSec": 80,
       "heavy": false,
-      "wallSec": 19.651,
+      "wallSec": 20.603,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 2797603,
       "stepsRun": 2674708,
-      "rateStepsPerSec": 104167,
+      "rateStepsPerSec": 168067,
       "dt": 0.004,
       "periFoundA": [
        58
@@ -37218,8 +37218,8 @@
       "reused": true,
       "skippedBy": "reuse",
       "reusedFrom": {
-       "generatedAt": "2026-12-12T10:10:01.505Z",
-       "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+       "generatedAt": "2026-12-20T06:46:00.459Z",
+       "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
       },
       "noteRef": "timeBudget.note#bb6955d8"
      }
@@ -37256,7 +37256,7 @@
      "stepsHit": false,
      "minPeriastra": 58,
      "periastraOk": true,
-     "wallSec": 6.242,
+     "wallSec": 4.808,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": false,
@@ -37276,7 +37276,7 @@
      "windowFilledA": [
       true
      ],
-     "rateStepsPerSec": 112360,
+     "rateStepsPerSec": 54795,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#7e5a4a34"
@@ -37315,7 +37315,7 @@
       "stepsHit": false,
       "minPeriastra": 58,
       "periastraOk": true,
-      "wallSec": 6.242,
+      "wallSec": 4.808,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -37335,7 +37335,7 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 112360,
+      "rateStepsPerSec": 54795,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#7e5a4a34"
@@ -37373,7 +37373,7 @@
       "stepsHit": false,
       "minPeriastra": 58,
       "periastraOk": true,
-      "wallSec": 10.416,
+      "wallSec": 8.631,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -37393,14 +37393,14 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 163934,
+      "rateStepsPerSec": 169492,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "skippedBy": "reuse-dt2",
       "reusedFrom": {
-       "generatedAt": "2026-12-13T18:42:12.514Z",
-       "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-       "contractSha": "1076933d0cedaa1b4966ac87c4a56055238bd0edad5a10a2217d09a8d4a8443e",
-       "wallSec": 10.416
+       "generatedAt": "2026-12-20T23:53:22.700Z",
+       "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+       "contractSha": "18d85fee662db646ad0ddfd2ed4881217f38b68f09111b99c92303f3e8b35336",
+       "wallSec": 8.631
       },
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#7e5a4a34"
@@ -37438,7 +37438,7 @@
       "stepsHit": false,
       "minPeriastra": 58,
       "periastraOk": true,
-      "wallSec": 19.651,
+      "wallSec": 20.603,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": false,
@@ -37458,12 +37458,12 @@
       "windowFilledA": [
        true
       ],
-      "rateStepsPerSec": 104167,
+      "rateStepsPerSec": 168067,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "skippedBy": "reuse",
       "reusedFrom": {
-       "generatedAt": "2026-12-12T10:10:01.505Z",
-       "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+       "generatedAt": "2026-12-20T06:46:00.459Z",
+       "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
       },
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#7e5a4a34"
@@ -37478,8 +37478,8 @@
      "reason": null,
      "diff": [],
      "reusedFrom": {
-      "generatedAt": "2026-12-12T10:10:01.505Z",
-      "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe"
+      "generatedAt": "2026-12-20T06:46:00.459Z",
+      "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7"
      }
     },
     "h2Reuse": {
@@ -37487,27 +37487,27 @@
      "reused": true,
      "reason": null,
      "diff": [],
-     "contractSha": "1076933d0cedaa1b4966ac87c4a56055238bd0edad5a10a2217d09a8d4a8443e",
+     "contractSha": "18d85fee662db646ad0ddfd2ed4881217f38b68f09111b99c92303f3e8b35336",
      "hSig": "0d45a69bf08a4516412889bf1875bb62b57c6b3fbd7f192358f958ee7985c394",
      "stable": {
       "version": "w287b-h2cross-1",
-      "sha": "090357117dadf034a29214f576913b7912e81d3e58401697f141049eaa2343d8",
+      "sha": "08cbb1c422fe0c8b487eb8aab47e49a573f47bc1326ce7c77235cd5c64e9874e",
       "parts": {
        "physicsDecl": "863cc7efe5b76728647928d0182862b3daf0059095ac385f7b06396a2914be11",
        "obsRef": "835e13dc75d901fd87ca0b230f28ab0310e9a83db03f9523644b21fe8525ca47",
        "instrument": "19b988a41917810a6c9c294fc764b6d30cf0a1708ee283f58cb85ef432878579",
        "stopRule": "9df37234a88b4569ce74ba45181f99ae46c895f821625254c647485b75d27cf9",
-       "numerics": "ab8e5ca3a9adb571a9f6e5a85b3b8ab99ed0a091cc01cf5900cf765fb8b58eb9",
+       "numerics": "4d7d5789113bfee041edf17ee71e5cabac34c54f36806042f6157e17a6eff29d",
        "precision": "c34a4143e9449b05d24a617969f9a0e7d93835d85d51c7556c7bd2cd3bb20c63",
        "engine": "cac75dc7814e44d96c20c86f117d99a325f9185158db3652c188b534dc294bb2"
       },
       "missing": []
      },
      "reusedFrom": {
-      "generatedAt": "2026-12-13T18:42:12.514Z",
-      "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-      "contractSha": "1076933d0cedaa1b4966ac87c4a56055238bd0edad5a10a2217d09a8d4a8443e",
-      "wallSec": 10.416
+      "generatedAt": "2026-12-20T23:53:22.700Z",
+      "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+      "contractSha": "18d85fee662db646ad0ddfd2ed4881217f38b68f09111b99c92303f3e8b35336",
+      "wallSec": 8.631
      }
     }
    },
@@ -39003,7 +39003,7 @@
     "n": 127,
     "dt": 0.016,
     "steps": 2042988,
-    "wallSec": 115.632,
+    "wallSec": 95.513,
     "orbits": [
      {
       "label": "C環内縁",
@@ -39035,12 +39035,12 @@
       "tag": "dt",
       "budgetSec": 240,
       "heavy": true,
-      "wallSec": 115.632,
+      "wallSec": 95.513,
       "wallNearBudget": false,
       "wallNearBudgetNote": "壁時計近接の診断(wallSec ≥ 0.9×budgetSec)—— 停止状態ではない(停止は stopRule.stoppedBy・complete)",
       "maxSteps": 2042988,
       "stepsRun": 2042988,
-      "rateStepsPerSec": 17699,
+      "rateStepsPerSec": 17841,
       "dt": 0.016,
       "periFoundA": [
        63,
@@ -39088,7 +39088,7 @@
      "stepsHit": true,
      "minPeriastra": 3,
      "periastraOk": false,
-     "wallSec": 115.632,
+     "wallSec": 95.513,
      "wallCeilingSec": 900,
      "resourceExceeded": false,
      "cappedByDeclaration": true,
@@ -39115,7 +39115,7 @@
       true,
       false
      ],
-     "rateStepsPerSec": 17699,
+     "rateStepsPerSec": 17841,
      "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
      "machineIndependenceMoved": "calaudit-w249-diag.json",
      "ruleRef": "stopRule.rule#33ef3b99",
@@ -39155,7 +39155,7 @@
       "stepsHit": true,
       "minPeriastra": 3,
       "periastraOk": false,
-      "wallSec": 115.632,
+      "wallSec": 95.513,
       "wallCeilingSec": 900,
       "resourceExceeded": false,
       "cappedByDeclaration": true,
@@ -39182,7 +39182,7 @@
        true,
        false
       ],
-      "rateStepsPerSec": 17699,
+      "rateStepsPerSec": 17841,
       "rateNote": "**步/秒は記録であって停止条件ではない**(第270便a・AE9)",
       "machineIndependenceMoved": "calaudit-w249-diag.json",
       "ruleRef": "stopRule.rule#33ef3b99",
@@ -42430,7 +42430,7 @@
    "stage": "h",
    "field": "rev2Sec",
    "why": "第272便b の列 C1 は同じ html・同じ「同方向1周(2周目)」の定義で kFrame=0 を 3 段測っている。**別の器の別の走行**なので、本便の kF0 走行と一致するかは独立の確認になる。",
-   "fileSha256": "8749750b698db1f5a403014f09de4b5e2af25987362e0b438794d3b431c9f879",
+   "fileSha256": "8401daeffba33951abe5654070422b635b82d9ee55cd3ee158cd1538584f943b",
    "citedValue": 551864.0613634596,
    "citedCfg": {
     "kFrame": 0,
@@ -42438,7 +42438,7 @@
     "geoPN": 2,
     "softening": 0.05
    },
-   "citedTargetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+   "citedTargetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
    "thisRunValue": null,
    "relDiff": null,
    "identical": null,
@@ -44425,7 +44425,7 @@
   "csvSha": "56e194b1d39a0512ec18c77b8248bf894ce5454a2dfebaeb6305e94cfba89ff2",
   "judgementSourcesSha": "4e792ca7636a46f7b049e9807f0a105a717fd5bac333aa97123c23765615eb68",
   "target": "beta/index.html",
-  "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
   "measurementCodeSha256": "80843ae7fcdf4906609e4aefc18697cef081bc7d333c840246ee23beb238d35c",
   "measurementCodeFiles": [
    "tests/exp-w249b-calaudit.mjs",
@@ -44676,15 +44676,15 @@
     ]
    }
   ],
-  "reusedSec": 41.617000000000004,
+  "reusedSec": 32.162,
   "storeFrom": "tests/out/calaudit-w249-diag.json#h2Store",
   "engineFingerprint": {
-   "sha256": "b6a05825fb9e68579d89da00111fc12db641dabec343abc75dd68210a30fe3d7",
+   "sha256": "3e4b6cc3b07d1296ab36f960829a558dbbd09f60f58bec4dd72ee94dce9b7e40",
    "closure": {
     "complete": true,
-    "sha256": "b6a05825fb9e68579d89da00111fc12db641dabec343abc75dd68210a30fe3d7",
+    "sha256": "3e4b6cc3b07d1296ab36f960829a558dbbd09f60f58bec4dd72ee94dce9b7e40",
     "version": "w327c-scope-8",
-    "names": 1334,
+    "names": 1335,
     "closureShare": 0.2793,
     "why": []
    },
@@ -46219,7 +46219,7 @@
    "commit": "第274便a(署名便)",
    "csvSha": "56e194b1d39a0512ec18c77b8248bf894ce5454a2dfebaeb6305e94cfba89ff2",
    "judgementSourcesSha": "4e792ca7636a46f7b049e9807f0a105a717fd5bac333aa97123c23765615eb68",
-   "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
+   "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
    "measurementCodeSha256": "80843ae7fcdf4906609e4aefc18697cef081bc7d333c840246ee23beb238d35c",
    "kf0Runs": {
     "on": true,
@@ -46229,7 +46229,7 @@
      "h/2"
     ]
    },
-   "when": "2026-12-13T18:43:27.795Z"
+   "when": "2026-12-20T23:54:27.820Z"
   },
   "history": [
    {
@@ -47521,8 +47521,8 @@
   "since": "第271便a(第61報・AF16)",
   "file": "tests/out/calaudit-w249-diag.json",
   "relPath": "./calaudit-w249-diag.json",
-  "sha256": "70e92104794bec5208a8bf2eab8e0198ee02c51523bb0245cb97e44396ce6660",
-  "bytes": 571595,
+  "sha256": "699d1a26fd649b236606d6d8fab8af54128c15cf5b491e46ef402fb4211fc6ab",
+  "bytes": 571598,
   "movedFields": 340,
   "fields": [
    {
@@ -47552,14 +47552,14 @@
   ],
   "presets": 19,
   "missingReferences": [],
-  "carriedOverFrom": "2026-12-13T18:42:34.667Z",
-  "bytesBeforeSplit": 2079798,
+  "carriedOverFrom": "2026-12-20T23:53:42.435Z",
+  "bytesBeforeSplit": 2079746,
   "contractsHoisted": 981,
   "contractsTexts": 349,
   "contractsDangling": 0,
   "rule": "**削っていない** —— 上の欄は別ファイルへ移しただけである。正本を単独で配るとこれらの欄の参照先が欠ける(`…Moved` の印が残るので、欠けていることが分かる)。",
   "says": "**分離はサイズの都合であって、診断を捨てたという意味ではない**。",
-  "bytesAfterSplit": 1734352
+  "bytesAfterSplit": 1734300
  },
  "budgetTable": {
   "since": "第286便f(原仮定者の裁定(第76報)AN44)",

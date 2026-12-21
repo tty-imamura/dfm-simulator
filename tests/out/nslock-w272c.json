@@ -4,11 +4,11 @@
   "section": "潮汐ロック枝(kFrame=0・f=1・λPN=1)",
   "harness": "w272c-nslock-1",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
   "csvSha256": "56e194b1d39a0512ec18c77b8248bf894ce5454a2dfebaeb6305e94cfba89ff2",
   "libSha256": "edfac767155a1c2b2810ef2d860e350d44c9f0a0465436c4c8ac788429030d59",
   "src265Sha256": "e39a0bd29a955736c0f3718fad2361efcad83bfc6ec598e8b6642bd0156dc0f1",
-  "at": "2026-12-12T10:19:15.727Z",
+  "at": "2026-12-20T11:54:23.365Z",
   "dt0": 0.016,
   "divs": [
    1,
@@ -33,7 +33,7 @@
    "platform": "linux",
    "arch": "x64"
   },
-  "coreSha256": "30a995fb5be965f47adaa25945729aa1961970f89c1593fd239cd82e1fb2e6a7",
+  "coreSha256": "dd7e3daae23a2f66881912558c72f501d2706e461fbc8e169a6a80a3c8fd04ee",
   "books": {
    "alphaCenAB": {
     "raw": "4ecc48b3bfe5e9e8e56db87f38c9f17604df37438659384b0e391e4747e6c8c1",
@@ -129,11 +129,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1334,
-   "segments": 1165,
+   "names": 1335,
+   "segments": 1166,
    "closureShare": 0.2793
   },
-  "scopeSha256": "97284396d252a1c601febf0f20bac93c08742abf38f52ec52b9217ec45c54161",
+  "scopeSha256": "eb4a51f6c26f4fbf808e06056d75586dfda04e1a783455aee690c324fd08d299",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -151,29 +151,29 @@
     "file": "tests/exp-w272c-nslock.mjs",
     "bytes": 36577,
     "sha256": "32bc1b8c0c096d2fef993e6f32709bf3720dd753e7b91c77a65bd251a36503f6",
-    "mtime": "2026-12-06T17:18:23.590Z"
+    "mtime": "2026-12-20T05:12:54.515Z"
    },
    {
     "file": "tests/lib-w265a-analogy.mjs",
     "bytes": 21069,
     "sha256": "7a01c2081dd68c90139820c7aeefaf452b35a770e944c6e8c6e5ea1443c4a384",
-    "mtime": "2026-12-06T17:18:23.654Z"
+    "mtime": "2026-12-20T05:12:54.575Z"
    },
    {
     "file": "tests/lib-w272c-binlock.mjs",
     "bytes": 23335,
     "sha256": "edfac767155a1c2b2810ef2d860e350d44c9f0a0465436c4c8ac788429030d59",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    },
    {
     "file": "tests/lib-w322d-nslockmerge.mjs",
     "bytes": 18389,
     "sha256": "a58fdc98a842715231048382b91cfb0646f918ee554b3cbfb9f0a76f8bed9712",
-    "mtime": "2026-12-06T17:18:23.674Z"
+    "mtime": "2026-12-20T05:12:54.595Z"
    }
   ],
   "codeSha256": "b804d1befea734d488b9cf1081722b8c9f00326b2b30f602e9150c5ea0ed8bd8",
-  "spentSec": 612.3,
+  "spentSec": 625.7,
   "stages": 102
  },
  "builtinDeclared": [

@@ -3,44 +3,44 @@
   "provenanceVersion": "w272e-1",
   "wave": "第274便a(第64報・kF0 棚卸し便)",
   "target": "beta/index.html",
-  "targetSha256": "1d2ad67f02355265b55e8472c4879c13f180a160951adeec8f2b86c7ffdbb46c",
-  "generatedAt": "2026-12-13T18:49:23.576Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:18:08.501Z",
   "inputs": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734352,
-    "sha256": "8f5ebb0ad0787c94fe718fd6aca399b1a3d15d6c57ac4937543bc930384fb3eb",
-    "mtime": "2026-12-13T18:43:27.966Z"
+    "bytes": 1734300,
+    "sha256": "d2a812e2742d597c59c2b0b3a12660c860a5e7d2d1b17164a5975154965944dc",
+    "mtime": "2026-12-20T23:54:28.000Z"
    },
    {
     "file": "tests/out/charon-w272b.json",
-    "bytes": 178913,
-    "sha256": "8749750b698db1f5a403014f09de4b5e2af25987362e0b438794d3b431c9f879",
-    "mtime": "2026-12-12T15:26:58.744Z"
+    "bytes": 178912,
+    "sha256": "8401daeffba33951abe5654070422b635b82d9ee55cd3ee158cd1538584f943b",
+    "mtime": "2026-12-20T12:11:55.826Z"
    },
    {
     "file": "tests/out/nslockledger-w273c.json",
     "bytes": 13312,
-    "sha256": "4cabb9ea7bb3ee8ffd59af5ff79f0c0258d64f15c2f9e9ce338410ec6523ca59",
-    "mtime": "2026-12-12T16:03:19.468Z"
+    "sha256": "04fae9af70a15283b15932790307f47c83efd45995ace01ce092990c2108ddf2",
+    "mtime": "2026-12-21T00:12:07.940Z"
    },
    {
     "file": "tests/out/galaxydiag-w271d.json",
-    "bytes": 224027,
-    "sha256": "a849bb2d7cbb671077df761edb73f6cdf343e5bfb4e7d4ce20ae82ec7cd8c6f1",
-    "mtime": "2026-12-12T15:52:32.136Z"
+    "bytes": 224029,
+    "sha256": "5be2dbd401d89b2a0f44cec1d87bf3d6bdc52d68c0b4bc23d0cce405b08486fa",
+    "mtime": "2026-12-20T12:30:13.106Z"
    },
    {
     "file": "tests/out/kf0-w259d.json",
     "bytes": 9323,
     "sha256": "ae207310de5a2ed3d39d2a20de8fdc2eb7be4323dfba70bcf3997384a0cec694",
-    "mtime": "2026-12-06T17:18:23.926Z"
+    "mtime": "2026-12-20T05:12:54.799Z"
    },
    {
     "file": "tests/out/calcontract-w282a.json",
     "bytes": 147958,
-    "sha256": "40cacc0dae971373b2d7416d937fac6a7329981c39514178cae0a28dd966d01b",
-    "mtime": "2026-12-12T10:15:26.307Z"
+    "sha256": "3c03e3bcfbdced8be6b36731c8b074021d944ce40f704c5194d13a914beeb28a",
+    "mtime": "2026-12-20T23:55:00.416Z"
    }
   ],
   "code": [
@@ -48,13 +48,13 @@
     "file": "tests/exp-w274a-kf0ledger.mjs",
     "bytes": 34118,
     "sha256": "9f0225ae9fcae06281d76a2ed361756196076f416f28b9bac955a4d43d35f1d6",
-    "mtime": "2026-12-06T17:18:23.590Z"
+    "mtime": "2026-12-20T05:12:54.519Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    }
   ],
   "codeSha256": "9f261d17368e1dd6811f0d7676a23e27b96757bb6024ab863f310caa9c16a3be",
@@ -2281,7 +2281,7 @@
    "stage": "h",
    "field": "rev2Sec",
    "why": "第272便b の列 C1 は同じ html・同じ「同方向1周(2周目)」の定義で kFrame=0 を 3 段測っている。**別の器の別の走行**なので、本便の kF0 走行と一致するかは独立の確認になる。",
-   "fileSha256": "8749750b698db1f5a403014f09de4b5e2af25987362e0b438794d3b431c9f879",
+   "fileSha256": "8401daeffba33951abe5654070422b635b82d9ee55cd3ee158cd1538584f943b",
    "citedValue": 551864.0613634596,
    "citedCfg": {
     "kFrame": 0,
@@ -2289,7 +2289,7 @@
     "geoPN": 2,
     "softening": 0.05
    },
-   "citedTargetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
+   "citedTargetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
    "thisRunValue": null,
    "relDiff": null,
    "identical": null,

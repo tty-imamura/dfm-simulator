@@ -141937,7 +141937,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [];
     const near = (a, b, t) => (a === b) || Math.abs(a - b) <= t * Math.max(Math.abs(a), Math.abs(b));
     if (!(J.version === X.HARNESS_VERSION && /^w368b-heatbudget-\d+$/.test(X.HARNESS_VERSION) && J.libVersion === L.LIB_VERSION && /^w368b-heatbudget-lib-\d+$/.test(L.LIB_VERSION))) bad.push('① 版(器・lib)');
-    const G = J.gates || {}, GK = ['g01_close', 'g02_bitSame', 'g03_zero', 'g04_tau', 'g05_flip', 'g06_finite', 'g07_accept', 'g08_venusRatio', 'g09_oneBody', 'g10_axisCost', 'g11_bgLabel', 'g12_status', 'builtin'];
+    const G = J.gates || {}, GK = ['g01_close', 'g02_bitSame', 'g03_zero', 'g04_tau', 'g05_flip', 'g06_finite', 'g07_accept', 'g08_venusRatio', 'g09_oneBody', 'g10_axisCost', 'g11_bgLabel', 'g12_status', 'g13_dirSame', 'builtin'];   // 第371便c: g13_dirSame(〈向き〉の列が主と同じ)
     for (const k of GK) if (G[k] !== true) bad.push('② 正本の門 ' + k + ' が真でない');
     if (J.ok !== true) bad.push('② 正本の ok が真でない');
     for (const k of ['main', 'ext', 'dir']) {
@@ -141962,7 +141962,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     else {
       try {
         bad.push(...check(J, H));
-        cases.push(`① 器 ${X.HARNESS_VERSION}・lib ${L.LIB_VERSION} / ② 門 13(${Object.entries(J.gates).filter(([, v]) => v !== true).map(([k]) => k).join('・') || '全部 真'}) / ③ 表の比 3 列・閉じ ${J.nums.closeMax.toExponential(2)}・金星 ${J.nums.venusRatio} / ④ html の本の字`);
+        cases.push(`① 器 ${X.HARNESS_VERSION}・lib ${L.LIB_VERSION} / ② 門 14(${Object.entries(J.gates).filter(([, v]) => v !== true).map(([k]) => k).join('・') || '全部 真'}) / ③ 表の比 3 列・閉じ ${J.nums.closeMax.toExponential(2)}・金星 ${J.nums.venusRatio} / ④ html の本の字`);
         const cl = (x) => JSON.parse(JSON.stringify(x));
         const MUT = [
           ['門の偽', (j) => { j.gates.g08_venusRatio = false; }, /^② 正本の門 g08/],
@@ -141990,7 +141990,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             const v = HH.HP.validatePreset(cl6(q)); if (!v.ok) throw new Error('⑥ galaxyAxial の素の写しが受理されない');
             const Sq = HH.HP.coord3d.makeSim(); Sq.build(cl6(v.preset));
             const isq = HH.HP.inertialDragIsqState(Sq), gA = galaxyAxis(), U = unitsOf(v.preset.scaleExp);
-            return L.galaxyDeclOf({ g0: gA.g, OmRefTime: gA.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: Sq.m[0] }, { lambda: L.LAMBDA_BAL, sign: -1 });
+            return L.galaxyDeclOf({ g0: gA.g, OmRefTime: gA.OmRefSI * U.time, Rref: isq.rdRule.bodies.find((z) => z.i === 0).Rd, mRef: Sq.m[0] }, { lambda: L.LAMBDA_BAL, dirVec: L.refAxisOf(src6) });   // 第371便c: 向き = 太陽系の公転の極 +L̂(器の版 3 と同じ作り方)
           })();
           const wantHold = wantPh.relativeDrag.spinDrag.axisHold, wantTide = wantPh.tide;
           const wantBodyTide = wantBk.bodies.map((b, i) => [i, b && b.tide]).filter(([, t]) => t);
@@ -142319,7 +142319,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (!(js(J.decl) === js(D) && D.angTol === 1e-10 && D.closedTol === 1e-10 && D.workTol === 1e-12 && D.heatRatio === 0.7 && D.heatTol === 1e-6 && D.tiltTol === 1e-10 && D.destTol === 1e-6
           && D.mainRateTol === 1e-6 && D.mainTiltTol === 1e-9 && D.zeroBooks.length === 5 && D.rejectCases.length === 9 && js(D.stepList) === js([360, 720, 1440, 2880]))) bad.push('① 門の宣言(角 1e-10・閉じた形 1e-10・仕事 1e-12・熱の比 0.7 ± 1e-6・刻み 1e-10・行き先 1e-6 rad・本 5 本・受けない 9 例)');
         const G = L.gatesFrom(J);
-        if (!(js(G) === js(J.gates) && Object.keys(G).length === 28 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
+        if (!(js(G) === js(J.gates) && Object.keys(G).length === 36 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
         cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・門 ${Object.values(G).filter(Boolean).length}/${Object.keys(G).length}(歳差の率 ÷ |Ω| ${J.uniform.rho0.rateOverOm}・閉じた形との差 ${J.uniform.closed.maxDev}・熱の比 ${J.ledger.heatRatio}・本の主 ${J.book.main.azPerOrbitDeg}°/公転)`);
         // ② 軽い部分の測り直し
         const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
@@ -142333,8 +142333,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const P = H.HP.allPresets(), bk = P.find((q) => q.id === 'twoBodyGyro3d');
         const sd = bk && bk.physics && bk.physics.relativeDrag && bk.physics.relativeDrag.spinDrag;
         const okDecl = !!bk && bk.emoji === '🔄' && sd && sd.gyro === 'on' && sd.axial === 'on' && !sd.axisHold && bk.bodies.length === 2
-          && js(bk.bodies[0].gyro) === js({ g: 1, rho: 0.5 }) && !bk.bodies[1].gyro && !bk.claims && !bk.fitRecord;
-        if (!okDecl) bad.push('③ 本の宣言(🔄・本の鍵 gyro:"on" と axial:"on"・axisHold なし・2 体・受け手の gyro {g 1, rho 0.5}・源に gyro なし・claims と fitRecord なし)');
+          && js(bk.bodies[0].gyro) === js({ g: 1, rho: 0 }) && !bk.bodies[1].gyro && !bk.claims && !bk.fitRecord;   // 第371便ab: 受け手の主は ρ 0(前は ρ 0.5 —— 今は器の比べる列)
+        if (!okDecl) bad.push('③ 本の宣言(🔄・本の鍵 gyro:"on" と axial:"on"・axisHold なし・2 体・受け手の gyro {g 1, rho 0}・源に gyro なし・claims と fitRecord なし)');
         // ③′ 源のモーメントの宣言(名指しで外した本の照合 —— 第324便b の作法): (ア) 🔄 の sourceMoment は字のとおり {kind:"obs"}(鍵は kind だけ)
         //   (イ) 内蔵の本で sourceMoment を宣言する本の id の集合は字のとおり 3 本 —— 変異の写し(宣言を外す・kind を変える・別の本に足す)で落ちる
         const SM_IDS368 = ['alphaCenABInertial3dJ', 'psrDoubleABInertial3d', 'twoBodyGyro3d'];
@@ -142398,6 +142398,52 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           cases.push(`④ 名指しで外した守りの照合: (ア) 🔄 の spinDrag ${js(sd4(bk))}・invSq・理論の参照 ${H.HP.extractLawRefs(bk.description || '').join(',')} / (イ) bevel ${sets4(P).bevel.join('・')}・新しい鍵 ${sets4(P).newKeys.join('・')}・在位の axial:"on" ${sets4(P).axialOn.join('・')} / (ウ) 変異 ${res4.filter((x) => /落ちる$/.test(x)).length}/${res4.length} で落ちる`);
         }
         // ==== 第368便(統合の後の直し 2)の塊(ここまで)====
+        // ==== 第371便ab の塊(ここから —— 動かなかった分を自転のエネルギーへ: 帳簿の列・零試験・自転の列の型と往復)====
+        // ⑤ (ア) 帳簿の列 6 つが状態の契約の一覧 INERTIAL_DRAG3_GYRO_SC に在る・読み口の版 w371a-1 と列(q・spinE・spinK・spinL)
+        //   (イ) 対象の html で軽く測り直す(🔄 の写し・受け手 g 0.3・ρ 0 / g 1・ρ 0 / g 0.3・ρ 1 × 360 步): 帳簿の閉じ |熱 + Σ Q_B − Σ Q| ÷ Σ Q ≤ 1e-12・
+        //       g 1 は s が 1 bit 同じで Σ Q = 0・ρ 1 は熱 = Σ Q(1 bit)で s が 1 bit 同じ・ρ 0 は熱 0 で s が増える
+        //   (ウ) 正本の spin の欄(Z2〜Z5・Z9)が門 s_* の元(門は ① で作り直し済み)・Z9 の写しの欄 2 つ(宣言した軸の + へ・受理で拒否)が在る
+        {
+          const SC5 = H.evalExpr('INERTIAL_DRAG3_GYRO_SC'), need5 = ['inertialDrag3GyroQ', 'inertialDrag3GyroSpinE', 'inertialDrag3GyroSpinK', 'inertialDrag3GyroSpinLx', 'inertialDrag3GyroSpinLy', 'inertialDrag3GyroSpinLz'];
+          const miss5 = need5.filter((k) => SC5.indexOf(k) < 0);
+          if (miss5.length) bad.push('⑤(ア) 状態の契約の一覧に帳簿の列が無い: ' + miss5.join(','));
+          const run5 = (g, rho) => { const q = cl368(bk); q.bodies[0].gyro = { g, rho }; const v = H.HP.validatePreset(q); if (!v.ok) return { err: (v.errors || []).join('/') };
+            const S = H.HP.coord3d.makeSim(); S.build(v.preset); const s0 = S.spin[0]; for (let k = 0; k < 360; k++) S.step(q.physics.stepDt);
+            return { s0, s1: S.spin[0], st: H.evalExpr('inertialDrag3GyroStateOf')(S) }; };
+          const a5 = run5(0.3, 0), b5 = run5(1, 0), c5 = run5(0.3, 1);
+          if (a5.err || b5.err || c5.err) bad.push('⑤(イ) 写しを受理しない: ' + [a5.err, b5.err, c5.err].filter(Boolean).join(' ; '));
+          else {
+            const st = a5.st, okV = st && st.version === 'w371a-1' && ['q', 'spinE', 'spinK'].every((k) => typeof st[k] === 'number') && Array.isArray(st.spinL) && st.spinL.length === 3;
+            if (!okV) bad.push('⑤(ア) 読み口の版と列: ' + (st ? st.version : 'null'));
+            const cl5 = st.q > 0 ? Math.abs(st.heat + st.spinE - st.q) / st.q : NaN;
+            if (!(cl5 <= 1e-12 && st.heat === 0 && a5.s1 > a5.s0)) bad.push('⑤(イ) g 0.3・ρ 0: 閉じ ' + cl5 + '・熱 ' + st.heat + '・s ' + a5.s0 + ' → ' + a5.s1);
+            if (!(Object.is(b5.s0, b5.s1) && b5.st.q === 0 && b5.st.spinE === 0)) bad.push('⑤(イ) g 1: s が動いた/Σ Q が 0 でない');
+            if (!(Object.is(c5.s0, c5.s1) && Object.is(c5.st.heat, c5.st.q) && c5.st.spinE === 0)) bad.push('⑤(イ) ρ 1: 熱 ≠ Σ Q か s が動いた');
+            cases.push(`⑤ 帳簿の列 ${need5.length - miss5.length}/${need5.length}・読み口 ${st.version}・g 0.3 ρ 0 の 360 步: 閉じ ${cl5}・s ${a5.s0} → ${a5.s1}・g 1 と ρ 1 は s が 1 bit 同じ`);
+          }
+          const Z5 = J.spin || {};
+          if (!(Z5.z9 && Z5.z9.a && !Z5.z9.a.err && Z5.z9.u && Z5.z9.u.acceptedNow === true && Array.isArray(Z5.cases) && Z5.cases.length === 6)) bad.push('⑤(ウ) 正本の spin の欄(6 例・Z9 の写しの欄 2 つ)');
+        }
+        // ⑥ 受け手の自転の列の型(gyro を宣言した本だけ Float64 —— 本の鍵だけの写しは Float32 のまま)と、チェックポイント(ckSnapOne → ckRestoreOne)・
+        //   複製(simStateCopyInto + inertialDragCkSnap/Restore)・宣言の保存と読み込み(validatePreset → build)の往復: 型と値が 1 bit 同じ(g 0.3・ρ 0 —— 120 步 + 120 步)
+        {
+          const mk6 = (noBody) => { const q = cl368(bk); if (noBody) delete q.bodies[0].gyro; else q.bodies[0].gyro = { g: 0.3, rho: 0 }; const v = H.HP.validatePreset(q); const S = H.HP.coord3d.makeSim(); S.build(v.preset); return { S, dt: q.physics.stepDt, pre: v.preset }; };
+          const st6 = (S) => [S.spin.constructor.name, ...Array.from(S.spin), S.sax[0], S.say[0], S.saz[0], S.x[0], S.inertialDrag3GyroSpinE, S.inertialDrag3GyroQ, S.inertialDrag3GyroHeat];
+          const A6 = mk6(false); for (let k = 0; k < 120; k++) A6.S.step(A6.dt);
+          const ck6 = H.evalExpr('ckSnapOne')(A6.S), C6 = mk6(false);
+          H.evalExpr('simStateCopyInto')(C6.S, A6.S); H.evalExpr('inertialDragCkRestore')(C6.S, H.evalExpr('inertialDragCkSnap')(A6.S));
+          for (let k = 0; k < 120; k++) A6.S.step(A6.dt);
+          const B6 = mk6(false); H.evalExpr('ckRestoreOne')(B6.S, ck6); for (let k = 0; k < 120; k++) B6.S.step(B6.dt);
+          for (let k = 0; k < 120; k++) C6.S.step(C6.dt);
+          const re6 = H.HP.validatePreset(cl368(A6.pre)), R6 = H.HP.coord3d.makeSim(); R6.build(re6.preset);
+          const a6 = st6(A6.S), same6 = (x) => a6.length === x.length && a6.every((v, i) => Object.is(v, x[i]));
+          const typ6 = [A6.S.spin.constructor.name, ck6.arrs.spin.constructor.name, R6.spin.constructor.name, mk6(true).S.spin.constructor.name];
+          if (!(typ6.join(',') === 'Float64Array,Float64Array,Float64Array,Float32Array')) bad.push('⑥ 自転の列の型(本・チェックポイント・読み込み・本の鍵だけ): ' + typ6.join(','));
+          if (!same6(st6(B6.S))) bad.push('⑥ チェックポイントの往復が 1 bit 同じでない');
+          if (!same6(st6(C6.S))) bad.push('⑥ 複製の往復が 1 bit 同じでない');
+          cases.push(`⑥ 自転の列の型 ${typ6.join('・')}・チェックポイントと複製の往復 ${same6(st6(B6.S)) && same6(st6(C6.S)) ? '1 bit 同じ' : '違う'}(s ${a6[1]})`);
+        }
+        // ==== 第371便ab の塊(ここまで)====
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.gyro368a', bad.length === 0,
@@ -143438,11 +143484,14 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           && J.meta && J.meta.recheck && J.meta.recheck.version === R338.LIB_VERSION && Array.isArray(J.meta.inputs) && js(J.meta.inputs.map((q) => q.file)) === js(INS)
           && X.DECL.tolPath === 1e-14 && X.DECL.tolTop === 1e-15 && X.DECL.tolZero === 1e-15 && X.DECL.tolNeg === 1e-14 && js(X.DECL.topTilts) === js([10, 30, 60])
           && X.DECL.angOmL === '61.69' && X.DECL.dotOmL === '+0.4742' && Object.keys(X.DECL.ang9).length === 9 && js(X.NINE) === js(Object.keys(X.DECL.ang9)) && X.ORDER.length === 16)) bad.push('① 版・宣言・入力の道');
+        // 第371便c(版 2 の塊 book —— 本の向き +L̂): 宣言の幅と印字
+        if (!(X.DECL_BOOK && js(X.DECL_BOOK) === js(J.declBook) && X.DECL_BOOK.tolDir === 1e-15 && X.DECL_BOOK.tolPath === 1e-14 && X.DECL_BOOK.tolNeg === 1e-14 && X.DECL_BOOK.angOmL === '0.00' && X.DECL_BOOK.dotOmL === '+1.0000'
+          && js(X.NINE) === js(Object.keys(X.DECL_BOOK.ang9)) && js(X.DECL_BOOK.count9.lowerNames) === js(['金星', '天王星']) && js(X.DECL_BOOK.count9.differ16) === js(['トリトン']))) bad.push('① 版 2 の塊 book の宣言');
         cases.push(`① 器 ${X.HARNESS_VERSION}・宣言(幅 1e-14・1e-15・1e-15・1e-14・こま 10°・30°・60°・9 行の角の印字)・入力 2 本`);
         // ② 作り直して正本と同じ
         const Bj = JSON.parse(rd(INS[0])), Hj = JSON.parse(rd(INS[1]));
         const I = X.inputsOf(Bj, Hj);
-        const KEYS = ['Om', 'Lh', 'omL', 'rows', 'count9', 'top', 'zero', 'negWorst', 'nameHit'];
+        const KEYS = ['Om', 'Lh', 'omL', 'rows', 'count9', 'top', 'zero', 'negWorst', 'nameHit', 'book'];   // 第371便c: book(版 2)
         const RC = R338.recheckRun(() => X.runAll(I), J, KEYS);
         const nDiff = KEYS.reduce((a, k) => a + RC.diffs[k].n, 0);
         if (nDiff > 0) bad.push('② 作り直しが正本と違う(' + nDiff + ' 葉 —— ' + KEYS.filter((k) => RC.diffs[k].n).join(',') + ')—— 器を走らせ直して正本を書き直す');
@@ -143471,11 +143520,29 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (!(aOL.toFixed(2) === J.omL.angDeg.toFixed(2) && cnt.raise === J.count9.raise && cnt.lower === J.count9.lower && cnt.spinRev === J.count9.spinRev && cnt.orbRev === J.count9.orbRev && J.count9.spinSame === 9 - cnt.spinRev))
           bad.push('③ Ω̂ と L̂ の角か 9 行の数えが QA の式と違う');
         cases.push(`③ QA の式で 16 行(差の最大 ${worst.toExponential(1)}・角の 0.01° の印字・力と回り)・9 行の数え 起こす ${cnt.raise}・倒す ${cnt.lower}・自転に対して逆回り ${cnt.spinRev}・公転に対して逆回り ${cnt.orbRev}・Ω̂∠L̂ ${aOL.toFixed(2)}°(数えの記録 —— 門にしない)`);
+        // 第371便c: 版 2 の塊 book —— Ω̂ = 本の宣言の向き(入力の正本の /nums/galMain)を QA の中で単位にし、16 行と 9 行の数えを別に書いた式で
+        {
+          const gm = Hj.nums.galMain, Ob = un([gm.wx, gm.wy, gm.wz]); let wb = 0; const cb = { raise: 0, lower: 0, spinRev: 0, orbRev: 0 };
+          Bj.bodies.forEach((b, i) => {
+            const t = b.spinAxis.tiltDeg * Math.PI / 180, a = b.spinAxis.azimuthDeg * Math.PI / 180, sg = b.spin < 0 ? -1 : 1;
+            const s = [sg * Math.sin(t) * Math.cos(a), sg * Math.sin(t) * Math.sin(a), sg * Math.cos(t)], c = dt(s, Ob);
+            const d = [Ob[0] - c * s[0], Ob[1] - c * s[1], Ob[2] - c * s[2]], F = cr(s, d), B = cr(s, Ob);
+            wb = Math.max(wb, nm([F[0] - B[0], F[1] - B[1], F[2] - B[2]]));
+            const aO = Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI, r = J.book.rows[i], force = aO < 90 ? '起こす' : '倒す', sense = c > 0 ? '逆回り' : '同じ回り';
+            if (!(r && r.name === ORD[i] && aO.toFixed(2) === r.angO.toFixed(2) && r.force === force && r.senseSpin === sense && r.senseOrb === (dt(Ob, Lh) > 0 ? '逆回り' : '同じ回り'))) bad.push('③ book の ' + ORD[i] + ' の行が QA の式と違う');
+            if (NINE.includes(ORD[i])) { if (force === '起こす') cb.raise++; else cb.lower++; if (sense === '逆回り') cb.spinRev++; if (dt(Ob, Lh) > 0) cb.orbRev++; }
+          });
+          const aBL = Math.acos(Math.min(1, dt(Ob, Lh))) * 180 / Math.PI;
+          if (!(wb <= 1e-14 && aBL.toFixed(2) === '0.00' && cb.raise === J.book.count9.raise && cb.lower === J.book.count9.lower && cb.spinRev === J.book.count9.spinRev && cb.orbRev === J.book.count9.orbRev))
+            bad.push('③ book の Ω̂∠L̂ か 9 行の数えが QA の式と違う');
+          cases.push(`③ 版 2 の塊 book(Ω̂ = 本の宣言の向き): 16 行(差の最大 ${wb.toExponential(1)})・9 行の数え 起こす ${cb.raise}・倒す ${cb.lower}・自転に対して逆回り ${cb.spinRev}・公転に対して逆回り ${cb.orbRev}・Ω̂∠L̂ ${aBL.toFixed(2)}°(数えの記録 —— 門にしない)`);
+        }
         // ④ 門の作り直しと変異
         const G = X.gatesOf(J);
-        if (!(js(G) === js(J.gates) && Object.keys(G).length === 7 && Object.values(G).every(Boolean) && J.ok === true)) bad.push('④ 門が正本と違うか、偽の門が在る');
+        if (!(js(G) === js(J.gates) && Object.keys(G).length === 10 && Object.values(G).every(Boolean) && J.ok === true)) bad.push('④ 門が正本と違うか、偽の門が在る');   // 第371便c: 7 → 10(book の ⑦⑧⑨)
         const MUT = [['差', (Jm) => { Jm.rows[3].diff = 1e-13; }, 'g1_path'], ['角', (Jm) => { Jm.rows[2].angO += 0.01; }, 'g3_ang9'], ['こまの回り', (Jm) => { Jm.top[1].sense = '自転と逆回り'; }, 'g5_top'],
-          ['零試験', (Jm) => { Jm.zero[0].dMag = 1e-14; }, 'g6_zero'], ['否定の対照', (Jm) => { Jm.negWorst = 1e-13; }, 'g6_neg']];
+          ['零試験', (Jm) => { Jm.zero[0].dMag = 1e-14; }, 'g6_zero'], ['否定の対照', (Jm) => { Jm.negWorst = 1e-13; }, 'g6_neg'],
+          ['book の向き', (Jm) => { Jm.book.dirDiff = 1e-14; }, 'g7_bookDir'], ['book の角', (Jm) => { Jm.book.rows[2].angO -= 0.01; }, 'g8_bookAng9'], ['book の否定の対照', (Jm) => { Jm.book.negWorst = 1e-13; }, 'g9_bookPathNeg']];
         const sc = [];
         for (const [nmM, f, g] of MUT) { const Jm = JSON.parse(js(J)); f(Jm); const Gm = X.gatesOf(Jm); if (Gm[g] !== false) bad.push('④ 変異「' + nmM + '」で門 ' + g + ' が落ちない'); else sc.push(nmM + ' → ' + g); }
         const H = rd('tests/exp-w370c-gyrodir.mjs');
@@ -143917,6 +143984,138 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第370便f の塊(ここまで)====
+// ==== 第371便e の塊(ここから —— behavior.doppler1d371e・behavior.boxrotlong371e の 2 ブロック。root は SKIP)====
+// ---- 第371便e(原仮定者の文(2026-12-19)「決定力場を局所光速で進む光の方向を正とした場合の、「移動速度による変換」は「f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2)」と定義する。…」・
+// ----   統括の検証項目 R585): **光のドップラー効果の読み口 HP.dfmDoppler1d(視線に沿った 1 次元の入力だけ —— 3 つの因子と合わせた比)と、器の 2026-12-19 の列の照らし**
+// ----   世代切替 = beta 対象 ∧ 対象の html に function dfmDoppler1d が在る ∧ 器 tests/exp-w370d-dopplershift.mjs が在る。
+// ----   behavior.doppler1d371e: ① 読み口が在り、原文の字(合わせた式・f₀・f₂・λ₀)を注に持つ ② 器の正本の 6 例の入力で、読み口の 3 つの因子・合わせた比・f₀・λ₀・f₀ からの f₂ が
+// ----     正本の列とビットで同じ(同じ字の式 —— 器は html を読まない)③ 零試験(場が同じ・止まる / 同じ速度)で比が 1(丁度)④ 拒否(ベクトル・横切る成分の名・配列・
+// ----     局所光速以上の速さ・有限でない入力)の文 ⑤ 計算の物理に繋がない(関数の本文に sim・step・photon の字が無い・2 回呼んで同じ)
+// ----     ⑥ 器の版 -2・門 gates1219 の 3 つが真・記録の動く例と式の差は門にしない(正本の記録 record.d1219 の札)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
+  const htmlTx371e = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && htmlTx371e.indexOf('\nfunction dfmDoppler1d(') >= 0)) {
+    console.log('SKIP behavior.doppler1d371e(第371便e の光のドップラーの読み口の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  let X = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/dopplershift-w370d.json が読めない');
+    else {
+      try {
+        const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+        if (H.errors.length) bad.push('html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+        const D = H.HP.dfmDoppler1d;
+        // ① 読み口と原文の字
+        const i0 = htmlTx371e.indexOf('\nfunction dfmDoppler1d('), i1 = htmlTx371e.indexOf('\n}\n', i0), body = htmlTx371e.slice(i0, i1 + 2);
+        const head = htmlTx371e.slice(Math.max(0, i0 - 4000), i0);
+        const WANT = ['f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)',
+          'f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)', 'f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))',
+          '「λ_0 = c_0 / f_0」', '原仮定者の文(2026-12-19 —— 原文のまま)', '視線に沿った 1 次元', '開いている問い'];
+        const miss = WANT.filter((w) => head.indexOf(w) < 0);
+        if (typeof D !== 'function') bad.push('① HP.dfmDoppler1d が無い');
+        if (miss.length) bad.push('① 読み口の注に原文の字が無い: ' + miss.join(' / '));
+        cases.push(`① 読み口 HP.dfmDoppler1d・注に原文の字 ${WANT.length - miss.length}/${WANT.length}`);
+        // ② 器の正本の 6 例とビットで同じ
+        const KEYS = [['motion', 'd1219Motion'], ['lorentz', 'd1219Lorentz'], ['gravity', 'd1219Gravity'], ['ratio', 'd1219'], ['f0', 'd1219F0'], ['lambda0', 'd1219Lambda0'], ['f2FromF0', 'd1219F2FromF0']];
+        let nSame = 0;
+        for (const n of Object.keys(X.DECL.carryRef)) {
+          const C = J.cases[n], I = C && C.in1219;
+          if (!I) { bad.push('② 正本の例 ' + n + ' に入力 in1219 が無い'); continue; }
+          const r = D({ c1: I.c1, v1: I.v1, c2: I.c2, v2: I.v2, c0: I.c0 });
+          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a) : ['ok'];
+          if (off.length) bad.push('② 例 ' + n + ' で読み口と正本の列が違う: ' + off.join(','));
+          else nSame++;
+        }
+        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 因子・合わせた比・f₀・λ₀・f₀ からの f₂ が正本の列とビットで同じ`);
+        // ③ 零試験
+        const z1 = D({ c1: 0.8, v1: 0, c2: 0.8, v2: 0 }), z2 = D({ c1: 1, v1: 0.3, c2: 1, v2: 0.3 }), z3 = D({ c1: 1, v1: 0, c2: 1, v2: 0, c0: 1, f1: 7 });
+        if (!(z1.ok && z1.motion === 1 && z1.lorentz === 1 && z1.gravity === 1 && z1.ratio === 1)) bad.push('③ 場が同じ・止まる で比が 1 でない');
+        if (!(z2.ok && z2.ratio === 1)) bad.push('③ 場が同じ・同じ速度 で比が 1 でない');
+        if (!(z3.ok && z3.f0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromF0 === 7 && z3.f2 === 7)) bad.push('③ c₀ を介した鎖(止まる・c₁ = c₂ = c₀)で f₀ = f₂ = f₁ でない');
+        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・c₀ を介した鎖で f₀ = f₂ = f₁(丁度)');
+        // ④ 拒否
+        const rj = [[D({ c1: 1, v1: [0.5, 0.1], c2: 1, v2: 0 }), 'vector'], [D({ c1: 1, v1: { x: 0.5 }, c2: 1, v2: 0 }), 'vector'], [D([1, 0.5, 1, 0]), 'vector'],
+          [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, vPerp: 0.1 }), 'key'], [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, n: [0, 1] }), 'key'],
+          [D({ c1: 1, v1: 1, c2: 1, v2: 0 }), 'domain'], [D({ c1: 1, v1: NaN, c2: 1, v2: 0 }), 'domain'], [D({ c1: 0, v1: 0, c2: 1, v2: 0 }), 'domain']];
+        const rjBad = rj.map(([r, k], i) => (r && r.ok === false && r.reject === k && typeof r.reason === 'string' && r.reason.length > 0 ? null : i)).filter((x) => x !== null);
+        if (rjBad.length) bad.push('④ 拒否が型どおりでない(' + rjBad.join(',') + ')');
+        if (!(rj[0][0].reason.indexOf('1 次元') >= 0 && rj[3][0].reason.indexOf('横切る成分は受けない') >= 0)) bad.push('④ 拒否の文(1 次元・横切る成分は受けない)');
+        cases.push(`④ 拒否 ${rj.length - rjBad.length}/${rj.length}(ベクトル 3・横切る成分の名 2・範囲の外 3)—— 文に〈1 次元〉〈横切る成分は受けない〉`);
+        // ⑤ 計算の物理に繋がない
+        const cfg = { c1: 0.9, v1: 0.2, c2: 0.95, v2: -0.1, c0: 1, f1: 3 }, k1 = D(cfg), k2 = D(cfg);
+        if (/\bsim\b|\.step\(|photon|\bS\./.test(body)) bad.push('⑤ 関数の本文に sim・step・photon の字が在る');
+        if (JSON.stringify(k1) !== JSON.stringify(k2)) bad.push('⑤ 2 回呼んで違う');
+        cases.push('⑤ 関数の本文に sim・step・photon の字が無い・2 回呼んで同じ');
+        // ⑥ 器の版・門
+        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 2)) bad.push('⑥ 器の版が -2 より前');
+        const G9 = X.gates1219Of(J);
+        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 門 gates1219 を正本の値で作り直して違うか、門が偽');
+        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札か、干渉計の段の数');
+        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1219.toPrecision(7) + ' 対 ' + J.cases[n].carried.toPrecision(7)).join('・');
+        cases.push(`⑥ 器 ${J.version}・門 gates1219 ${Object.values(G9).filter(Boolean).length}/3・記録(門ではない —— 2026-12-19 の式 対 運んだ比)${mv}`);
+      } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.doppler1d371e', bad.length === 0,
+      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-19 の列の照らし**(第371便e・R585 —— 入力は視線に沿った 1 次元だけ・**記録の動く例が式と合わない事は、門にしない**): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+
+// ---- 第371便e: behavior.boxrotlong371e は別の最上位のブロック(html を読まない —— 正本と器だけ)
+// ----   behavior.boxrotlong371e: 回る箱の器の記録の欄 long(**門ではない・閾を置かない**)の形 —— ① 器の版 -3・宣言 LONG_DECL が正本と同じ ② 刻み 4 つ(2・1・1/2・1/4)の
+// ----     歩の数が門と同じ式 ③ 本の刻みの走りの 1/4 回転の終わりの 3 量が、門の走り(rot)とビットで同じ ④ 本の刻みの走りの印 8 つ(1/8 回転ごと)
+// ----     ⑤ 座標変換慣性の鍵を外した写し —— 印が偽・鍵ありは真・輪と固有運動に分けた 3 量 ⑥ 門は今のまま(lib の gatesOf の 7 つ —— long を読まない)
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w369q-boxrot.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w369q-boxrot.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxrot-w369q.json');
+  let X = null, L = null, J = null, err0 = null;
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib))) { console.log('SKIP behavior.boxrotlong371e(beta 対象でないか器が無い — ' + TARGET + ')'); return; }
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  if (!err0 && !X.LONG_DECL) { console.log('SKIP behavior.boxrotlong371e(回る箱の器の記録の欄 long の前の世代)'); return; }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/boxrot-w369q.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x), G = J.long;
+        if (!(X.HARNESS_VERSION === J.version && Number(J.version.split('-').pop()) >= 3 && G && js(G.decl) === js(X.LONG_DECL) && /門ではない/.test(G.label))) bad.push('① 版 -3・宣言 LONG_DECL・札(門ではない)');
+        const om = L.DECL.omega, dt0 = J.dt, runs = (G && G.runs) || [];
+        if (!(G && G.appDt === dt0 && js(runs.map((r) => r.dtFactor)) === js(X.LONG_DECL.dtFactors))) bad.push('② 刻みの並び');
+        for (const r of runs) {
+          const Nq = Math.round((2 * Math.PI * L.DECL.turn) / om / r.dt), N1 = Math.round((2 * Math.PI * X.LONG_DECL.turns) / om / r.dt);
+          if (!(r.dt === dt0 * r.dtFactor && r.stepsQuarter === Nq && r.stepsOneTurn === N1 && r.quarter && r.quarter.step === Nq && r.nanAt === null
+            && (r.droppedOneTurn ? r.oneTurn === null : (r.oneTurn && r.oneTurn.step === N1 && r.fourQuarters && r.fourQuarters.step === 4 * Nq)))) bad.push('② 刻み ×' + r.dtFactor + ' の歩の数か印');
+        }
+        const r1 = runs.find((r) => r.dtFactor === 1);
+        if (!(r1 && r1.quarter.step === J.rot.steps && r1.quarter.dPos === J.rot.dPos && r1.quarter.dVel === J.rot.dVel && r1.quarter.dTau === J.rot.dTau)) bad.push('③ 本の刻みの 1/4 回転の終わりが、門の走り(rot)とビットで同じでない');
+        if (!(r1 && r1.marks.length === X.LONG_DECL.marksPerTurn && r1.marks[r1.marks.length - 1].step === r1.stepsOneTurn)) bad.push('④ 本の刻みの印(1/8 回転ごと)');
+        const NI = G && G.noInertia;
+        if (!(NI && NI.coordInertia.withKey === true && NI.coordInertia.withoutKey === false && NI.steps === J.rot.steps && NI.withKey.all.dPos === J.rot.dPos && NI.withKey.all.dVel === J.rot.dVel
+          && ['ring', 'proper'].every((g) => ['dPos', 'dVel', 'dTau'].every((q) => typeof NI.withoutKey[g][q] === 'number')))) bad.push('⑤ 座標変換慣性の鍵を外した写し(印・歩・分けた 3 量・鍵ありが門の走りと同じ)');
+        const G2 = L.gatesOf(J);
+        if (!(js(G2) === js(J.gates) && Object.values(G2).every((v) => v === true) && J.ok === true)) bad.push('⑥ 門(今のまま)が偽');
+        if (r1) cases.push(`本の刻み ${dt0}: 1/4 回転 ${r1.quarter.step} 歩 位置 ${r1.quarter.dPos}・速さ ${r1.quarter.dVel}(門の走りと同じ)/1 回転 ${r1.stepsOneTurn} 歩 位置 ${r1.oneTurn && r1.oneTurn.dPos}・速さ ${r1.oneTurn && r1.oneTurn.dVel}・位置が幅を初めて越えた歩 ${r1.firstOverTol.dPos ? r1.firstOverTol.dPos.step : 'なし'}(記録 —— 閾ではない)`);
+        cases.push(`刻み ${runs.map((r) => '×' + r.dtFactor).join('・')}・鍵を外した写し 輪 ${NI && NI.withoutKey.ring.dPos}・${NI && NI.withoutKey.ring.dVel}/固有運動 ${NI && NI.withoutKey.proper.dPos}・${NI && NI.withoutKey.proper.dVel}・門 ${Object.values(G2).filter(Boolean).length}/${Object.keys(G2).length}(今のまま)`);
+      } catch (e) { bad.push('読めない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.boxrotlong371e', bad.length === 0,
+      `**回る箱の器の記録の欄 long の形**(第371便e・R585 —— **門ではない・閾を置かない**・背景の回転の検知の可否は言わない): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第371便e の塊(ここまで)====
+
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):

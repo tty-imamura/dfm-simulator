@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第273便c(第63報・AH24)",
   "target": "beta/index.html",
-  "targetSha256": "542f76a1fc6c2d3a53c4b90de5792a7794c100b14920415e44c20552e81fa8fe",
-  "generatedAt": "2026-12-12T16:03:17.338Z",
+  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+  "generatedAt": "2026-12-21T00:12:06.421Z",
   "inputs": [
    {
     "file": "tests/out/nslock-w272c.json",
     "bytes": 232656,
-    "sha256": "d77eccbf01c017ddccdfd5018043aa004da62e260162b4130bea3c58d018447d",
-    "mtime": "2026-12-12T10:29:28.051Z"
+    "sha256": "b4d8f4d6226efcedb931fe99fe023edd19e9c11821a5c4477232010d3617472f",
+    "mtime": "2026-12-20T12:04:49.194Z"
    }
   ],
   "code": [
@@ -18,13 +18,13 @@
     "file": "tests/exp-w273c-nslockledger.mjs",
     "bytes": 9389,
     "sha256": "5ae717ff8606dba7b6550debfb4a53e9a718ff0b69db6bb009d0d324a93308bd",
-    "mtime": "2026-12-06T17:18:23.590Z"
+    "mtime": "2026-12-20T05:12:54.519Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-06T17:18:23.658Z"
+    "mtime": "2026-12-20T05:12:54.579Z"
    }
   ],
   "codeSha256": "c48beb829c3b4a99373284d5bcc0512f97fbc83275a7e1b06587af61dafe3bef",
@@ -40,16 +40,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1334,
-   "segments": 1165,
+   "names": 1335,
+   "segments": 1166,
    "closureShare": 0.2793
   },
-  "scopeSha256": "135fb6db50c71bc2e30ba743e78fa02089ab2d1f6ba726402a4ef91ba610f5e2",
+  "scopeSha256": "4ddfc72728bca90a69b3166451d94616418391e1d31c630e54f0d81d0a758fc4",
   "scopeComplete": true
  },
  "section": "NS 連星 4 系の lock 枝(kFrame=0・f=1・λ_PN=1)の記録",
  "sourceHarness": "w272c-nslock-1",
- "sourceAt": "2026-12-12T10:19:15.727Z",
+ "sourceAt": "2026-12-20T11:54:23.365Z",
  "metric": "近点間 P = 位相制限(1.5π)の最初の 20 近点(19 区間)の平均間隔。ω̇ = 採用近点の方位を実時刻に回帰した傾き(°/年)。e = 窓内の (r_max−r_min)/(r_max+r_min)(eProxy)。",
  "assessedStageRule": "**ω̇ は 3 段(h, h/2, h/4)の Richardson 外挿**(`omegaDotExt`)と**h/4 段の値**(`omegaDotH4`)を両方置く。外挿は観測次数 p が正で単調な列だけに作る(第273便c・AH30 —— 非正の次数から外挿は作らない)。",
  "declarationNote": "`pnAlpha`・`lambdaPN`・`geoPN`・`frameWeight` は**内蔵プリセットの宣言**であって実測ではない。**速度は E12 の主張域どおり u=0 の絶対値(座標速度)**で、正本は docs/PHYSICS.md の E12 節である(この器は宣言を読んだだけで、規約を作っていない)。",
