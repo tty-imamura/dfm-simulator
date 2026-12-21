@@ -2302,6 +2302,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxcarry372c behavior.boxlight372c 
 #   (docs.doppler372e —— PHYSICS〔第372便e〕・この塊)と、版上げ(behavior.doppler1d371e —— 比べる相手を新しい列へ)・器 dopplershift-370d の版 -3
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.doppler372e behavior.doppler1d371e behavior.dopplershift370d"
 # ==== 第372便e の塊(ここまで)====
+# ==== 第372便h の塊(ここから)====
+# 第372便h(統括の検証項目 R592 —— 名の改名〈並進引きずり → 運動引きずり 2026-12-14・パワーボール → ジャイロボール 2026-12-19〉): 新設 1 本
+#   (lint.renameResidue372 —— 宣言 tests/data-w372h-rename.json の名指しの範囲に前の名が 0・除く物は原仮定者の文の行と字だけ・変異)。
+#   照らす名を替えた在位の鍵(lint.terms334f・lint.terms335g・docs.report142_342f・lint.diskDragName346b・docs.report145ans10_348a・behavior.keplerdesk370f)は、各便の塊が既に足している
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.renameResidue372"
+# ==== 第372便h の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

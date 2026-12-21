@@ -54,7 +54,8 @@ export const DECL = Object.freeze({
 /** 公開の文書の在位の字(〔第368便c〕の〈周期と長半径の関係〉の段)—— 字と、印字の桁(小数の桁) */
 export const PRINTED = Object.freeze([
   ['円軌道の式の k(今の計算)', '−14', 0], ['円軌道の k(1PN)', '−3', 0], ['水星の k(1PN)', '−2.74', 2], ['係数の差', '−11', 0],
-  ['局所重力の分', '−4.18', 2], ['並進引きずりの分', '−9.56', 2], ['円の極限の並進引きずり', '−10', 0], ['円の極限の 1PN の速さの項', '+1', 0],
+  // 第372便H: 前の名 並進引きずり —— 2026-12-14 の改名(在位の字の表の名と、記録の名 2 つ —— 数と桁は変えない)
+  ['局所重力の分', '−4.18', 2], ['運動引きずりの分', '−9.56', 2], ['円の極限の運動引きずり', '−10', 0], ['円の極限の 1PN の速さの項', '+1', 0],
   ['長半径の差(km)', '5.4', 1], ['外合の片道の差(km)', '10.8', 1], ['往復の時間(マイクロ秒)', '72', 0], ['二乗平均の根の下の端(km)', '0.8', 1], ['二乗平均の根の上の端(km)', '2.0', 1],
 ]);
 /** この器の式からは出ない在位の字(記録だけ —— 門にしない) */
@@ -134,8 +135,8 @@ export function runAll() {
   const negGrid = dkGrid(INPUT.NEG, PN), neg = { notMinus11: negGrid.filter((r) => !r.isMinus11).length, dkAt0: negGrid[0].dk, dkAt098: negGrid[negGrid.length - 1].dk };
   // t7
   const ours = {
-    '円軌道の式の k(今の計算)': kOf(NOW, 0), '円軌道の k(1PN)': kOf(PN, 0), '水星の k(1PN)': mercury.kPN, '係数の差': mercury.dk, '局所重力の分': mercury.local, '並進引きずりの分': mercury.transl,
-    '円の極限の並進引きずり': limit[0].transl, '円の極限の 1PN の速さの項': limit[0].pnSpeed, '長半径の差(km)': Math.abs(length.daKm), '外合の片道の差(km)': length.conjKm, '往復の時間(マイクロ秒)': length.rtUs,
+    '円軌道の式の k(今の計算)': kOf(NOW, 0), '円軌道の k(1PN)': kOf(PN, 0), '水星の k(1PN)': mercury.kPN, '係数の差': mercury.dk, '局所重力の分': mercury.local, '運動引きずりの分': mercury.transl,
+    '円の極限の運動引きずり': limit[0].transl, '円の極限の 1PN の速さの項': limit[0].pnSpeed, '長半径の差(km)': Math.abs(length.daKm), '外合の片道の差(km)': length.conjKm, '往復の時間(マイクロ秒)': length.rtUs,
     '二乗平均の根の下の端(km)': Math.min(...rangingRows.map((r) => r.rmsKm)), '二乗平均の根の上の端(km)': Math.max(...rangingRows.map((r) => r.rmsKm)),
   };
   const printed = PRINTED.map(([nm, s, d]) => { const v = ours[nm], r = roundTo(v, d); return { name: nm, printed: s, digits: d, value: v, rounded: r, sameAtPrinted: Math.abs(r - numOf(s)) < 1e-9 }; });

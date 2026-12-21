@@ -103523,7 +103523,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
   {
     const bad = [], cases = [];
     try {
-      if (TM334f.TERMS_VERSION_334F !== 'w334f-terms-1' || TM334f.TERM_KINDS_334F.join('|') !== '並進引きずり|軸引きずり|円盤引きずり' || TM334f.TERM_COLS_334F.length !== 5
+      if (TM334f.TERMS_VERSION_334F !== 'w334f-terms-1' || TM334f.TERM_KINDS_334F.join('|') !== '運動引きずり|軸引きずり|円盤引きずり' || TM334f.TERM_COLS_334F.length !== 5
         || TM334f.NEW_EQ_IDS_334F.join('|') !== 'EQ-29|EQ-30|EQ-31|EQ-32|EQ-33' || TM334f.NEW_LABELS_334F.join('|') !== '診断|宣言〔未接続〕'
         || TM334f.PHENO_ROWS_334F.join('|') !== 'P01|P05|P10|P12|P23|P24|P33') bad.push('① 版と宣言');
       const T = TM334f.TRANSCRIPTS_334F;
@@ -111556,14 +111556,14 @@ function view341aOf342f(eq) {
   // 用語 4 つ(原文の字)
   const Q_SUPP4 = 'gclockなどの時間のサンプルで、粒子の時間の進みの表示の計算に自分自身が含まれていない為、質量の大きな粒子の時間の進みが速く見えている。粒子自身を含んだ、粒子の表面の時間を表示する';
   const Q_AN803 = '軸引きずりも含めてゼロ。ただし、軸引きずりの回転軸に自転軸を向ける力により、ジャイロトルクが発生して継続的な歳差運動に繋がる。ジャイロトルクで動かなかった分のエネルギーは消えない。熱になるか、自転速度を増す。自転速度を増す経路が「パワーボール効果」';
-  const TERMS142 = [['**点の時計**', Q_SUPP4, '原仮定者の補足(2026-11-18 —— 第141報)'], ['**パワーボール効果**', Q_AN803, '原仮定者の回答(2026-11-18 —— 第141報の回答 AN803)'],
+  const TERMS142 = [['**点の時計**', Q_SUPP4, '原仮定者の補足(2026-11-18 —— 第141報)'], ['**ジャイロボール効果**', Q_AN803, '原仮定者の回答(2026-11-18 —— 第141報の回答 AN803)'],
     ['**時計が止まる速さの 2 つの場合**', A142[1][1], '原仮定者の回答(2026-11-18 —— 第142報 AN806)'], ['**一番近い表面の接線**', A142[2][1], '原仮定者の回答(2026-11-18 —— 第142報 AN800)']];
   const IDS = ['EQ-78', 'EQ-79', 'EQ-80', 'EQ-81', 'EQ-82', 'EQ-83'];
   const SECOF = { 'EQ-78': '〔第342便a〕', 'EQ-79': '〔第341便b〕', 'EQ-80': '〔第341便d〕', 'EQ-81': '〔第341便e〕', 'EQ-82': '〔第341便f〕', 'EQ-83': '〔第341便g〕' };
   const SEC_MUST = ['原仮定者の回答(2026-11-18 —— 第142報)', 'R377', '**表 1 回答(原仮定者の回答(2026-11-18 —— 第142報))**', '**表 2 AN800 の訂正の鎖', '**表 3 第142報の文と過去の指示を並べて読む所(統括の読み —— 寄せない)**',
     '**表 4 計算式の一覧に足した項(EQ-78〜EQ-83)**', '61440 点', '点はこれ以上増やさない', 'どちらも廃止と書かない', '本便の枝 b〜e の結果はまだ出ていない', 'view341aOf342f', 'docs.report142_342f', 'lint.equations342f',
     'ψ_s = ψ + X_k × mEff_i/√(R_i² + ε²)', '正確には、周囲の決定力場により、表面の位置で変わる', '**④ 決断事項の候補。**', '**⑤ 次の便へ。**', '**⑥ 書かないこと。**'];
-  const NOT342 = [/時間が止まる速さが決まった/, /光速を超えられ(る|ない)と分かった/, /接線で求まると分かった/, /扁平の効きが導けた/, /パワーボール効果で自転が説明できた/, /内部熱が解決した/, /表面の時計が正しくなった/,
+  const NOT342 = [/時間が止まる速さが決まった/, /光速を超えられ(る|ない)と分かった/, /接線で求まると分かった/, /扁平の効きが導けた/, /(パワー|ジャイロ)ボール効果で自転が説明できた/, /内部熱が解決した/, /表面の時計が正しくなった/,
     /定義が確定した/, /式が正しいと分かった/, /時計が正しくなった/, /時計の表示が直った/];
   const s2aNewOf = (eq) => { const s2a = T34.termSection334f(eq), i = s2a.indexOf('- **表面の時計と第341便の式**(第342便f'); return i >= 0 ? s2a.slice(i) : ''; };
   const check = (eq, ph, as, cl, pm) => {
@@ -112080,7 +112080,7 @@ function view342fOf343a(eq) {
   const SEC_MUST = [SRC2, SRCS, SRC143, 'R378', '**表 1 回答と補足(', '**表 2 訂正の鎖 2 本(どの文も消さない', '**表 3 用語(当事者時間と速さの 2 つの測り方', '**表 4 原文どうしを並べて読む所(統括の読み —— 寄せない)**',
     '**表 5 出どころの書き方の訂正(既存の文は書き換えない', '**表 6 計算式の一覧に足した項と行(EQ-84〜EQ-86・訂正の参照・時計の行の参照)**', 'アプリの時計・重力・光学は本便で変えていない', 'どちらも廃止と書かない',
     '本便の枝 b〜g の結果はまだ出ていない', 'view342fOf343a', 'docs.report143_343a', 'lint.equations343a', '**表 7 第143報の回答(原仮定者の回答(2026-11-19 —— 第143報の回答)', '**アプリの点の時計は今のまま**(AN867', '**速いミューオンの寿命は時計の型を比べる列**(AN868 —— 文献の値・未照合', '**③ 決断事項の候補。**', '**④ 次の便へ。**', '**⑤ 書かないこと。**'];
-  const NOT343 = [/時計の型が決まった/, /ミューオンで型が(棄却された|合った)/, /光の経路が(導けた|決まった)/, /当事者時間で重力が導けた/, /水星が合った/, /120° が導けた/, /パワーボール効果で自転/, /弦の積分が正しいと分かった/,
+  const NOT343 = [/時計の型が決まった/, /ミューオンで型が(棄却された|合った)/, /光の経路が(導けた|決まった)/, /当事者時間で重力が導けた/, /水星が合った/, /120° が導けた/, /(パワー|ジャイロ)ボール効果で自転/, /弦の積分が正しいと分かった/,
     /定義が確定した/, /比較が要らなくなった/, /式が正しいと分かった/];
   const s2aNewOf = (eq) => { const s2a = T34.termSection334f(eq), i = s2a.indexOf('- **第342便の式**(第343便a'); return i >= 0 ? s2a.slice(i) : ''; };
   const check = (eq, ph, as, cl, pm) => {
@@ -115468,15 +115468,15 @@ function view343aOf344a(eq) {
       // 第369便r: 鍵 spinDrag.rot の表示の名を〈並進引きずりの回転の分〉(英 rotational part of translational drag)へ移した(🛟 の円盤引きずりの鉛直の型は、名を替えない)。
       //   分かれ目は html の中身(HUD の新しい名の字)—— 新しい世代は、② の html と計算式の一覧の数を〈円盤引きずり〉+〈並進引きずりの回転の分〉で数え、下限 60・30 は同じ。
       //   旧称〈回転引きずり〉が範囲の中に 0 件(①)・SYSTEM_PROMPT に旧称が無い事・変異(③)は、両方の世代で同じ強さ。前の世代の数え方は、下の G369N でない枝に写しのまま
-      const G369N = H.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0;
+      const G369N = H.indexOf('"・運動引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0;
       if (!G369N) {
         if (!(nH >= 60 && nE >= 30 && nA >= 1 && sp.indexOf('円盤引きずり') >= 0 && sp.indexOf('回転引きずり') < 0 && /disk drag/.test(H))) bad.push(`② 新しい呼び名の数(html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
         cases.push(`② 新しい呼び名: html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に在り(旧称なし)・英語 disk drag`);
       } else {
-        const D369 = Object.assign({}, D, { newJa: '並進引きずりの回転の分' });
+        const D369 = Object.assign({}, D, { newJa: '運動引きずりの回転の分' });
         const mH = DN.countNew346b(H, spec('beta/index.html'), D369), mE = DN.countNew346b(E, spec('docs/EQUATIONS.md'), D369);
-        const spOk = (sp.indexOf('円盤引きずり') >= 0 || sp.indexOf('並進引きずりの回転の分') >= 0) && sp.indexOf('回転引きずり') < 0;
-        if (!(nH + mH >= 60 && nE + mE >= 30 && nA >= 1 && mH >= 1 && spOk && /disk drag/.test(H) && /rotational part of translational drag/.test(H))) bad.push(`② 呼び名の数(html ${nH}+${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
+        const spOk = (sp.indexOf('円盤引きずり') >= 0 || sp.indexOf('運動引きずりの回転の分') >= 0) && sp.indexOf('回転引きずり') < 0;
+        if (!(nH + mH >= 60 && nE + mE >= 30 && nA >= 1 && mH >= 1 && spOk && /disk drag/.test(H) && /rotational part of motion dragging/.test(H))) bad.push(`② 呼び名の数(html ${nH}+${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
         cases.push(`② 呼び名(鍵 rot の名を並進引きずりの回転の分へ移した世代): html 円盤引きずり ${nH}+並進引きずりの回転の分 ${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に旧称なし・英語 disk drag(🛟)と rotational part of translational drag`);
       }
       const p = DN.probe346b(ROOT);
@@ -117502,10 +117502,10 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
     const bad = [], cases = [];
     const jq = descOf348a(H, 0, 'q'), eq = descOf348a(H, 1, 'q'), jk = descOf348a(H, 0, 'kFrame'), ek = descOf348a(H, 1, 'kFrame');
     if (!(jq && eq && jk && ek)) { bad.push('① 説明の行(paramDescs の q・kFrame の日本語と英語)が見つからない'); return { bad, cases }; }
-    if (!(jq.line.indexOf('引きずり近似(kFrame と q)の、源の自転による回転の分') >= 0 && jq.line.indexOf('並進引きずりだけでなく、近距離での効きの違いも含む近似') >= 0 && jq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の日本語の説明に「引きずり近似」の文が無い');
-    if (!(eq.line.indexOf('drag approximation (kFrame and q)') >= 0 && eq.line.indexOf('not only the translational drag but also the difference in effect at short range') >= 0 && eq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の英語の説明に drag approximation の文が無い');
+    if (!(jq.line.indexOf('引きずり近似(kFrame と q)の、源の自転による回転の分') >= 0 && jq.line.indexOf('運動引きずりだけでなく、近距離での効きの違いも含む近似') >= 0 && jq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の日本語の説明に「引きずり近似」の文が無い');
+    if (!(eq.line.indexOf('drag approximation (kFrame and q)') >= 0 && eq.line.indexOf('not only the motion dragging but also the difference in effect at short range') >= 0 && eq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の英語の説明に drag approximation の文が無い');
     cases.push('① q の説明(日本語・英語)に「引きずり近似」・E3 の式');
-    if (jk.line.indexOf('kFrame と q の引きずりは「引きずり近似」(並進引きずりだけでなく、近距離での効きの違いも含む近似)') < 0) bad.push('② kFrame の日本語の説明に「引きずり近似」の 1 句が無い');
+    if (jk.line.indexOf('kFrame と q の引きずりは「引きずり近似」(運動引きずりだけでなく、近距離での効きの違いも含む近似)') < 0) bad.push('② kFrame の日本語の説明に「引きずり近似」の 1 句が無い');
     if (ek.line.indexOf("The drag of kFrame and q is the 'drag approximation'") < 0) bad.push('② kFrame の英語の説明に drag approximation の 1 句が無い');
     cases.push('② kFrame の説明(日本語・英語)に「引きずり近似」の 1 句');
     const L = H.split('\n');
@@ -117532,7 +117532,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
       const H0 = rd348a(TARGET) || '';
       const R = lintCheck348a(H0); bad = bad.concat(R.bad); cases = cases.concat(R.cases);
       const NQJ = '引きずり近似(kFrame と q)の、源の自転による回転の分が距離とともに', NQE = "of the drag approximation (kFrame and q) (E3";
-      const NKJ = 'kFrame と q の引きずりは「引きずり近似」(並進引きずりだけでなく、近距離での効きの違いも含む近似)。';
+      const NKJ = 'kFrame と q の引きずりは「引きずり近似」(運動引きずりだけでなく、近距離での効きの違いも含む近似)。';
       const G2 = 'ppGeo2:"2: 引きずり近似"', LQ = 'q:"引きずり減衰 q"', SPH = 'const SYSTEM_PROMPT = `';
       const one = (t, a) => t.split(a).length === 2;
       for (const sd of [NQJ, NQE, NKJ, G2, LQ, SPH]) if (!one(H0, sd)) bad.push('⑦ 変異の種「' + sd.slice(0, 20) + '」が html で 1 回でない');
@@ -117585,7 +117585,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
     const rv = (x) => x.split('').reverse().join('');
     const NG = ['付添', '信私', '査審', 'TPGtahC', 'korG', 'inimeG', 'edualC', 'NEPO_SNOISICED', 'scisyhPlacitehtopyH', 'ffodnah_pamdaor', 'etavirp-rotalumis-mfd', 'stnemhcatta', 'lanigiro_541TROPER'].map(rv);
     const PAST = ['確認した', '確かめた', '示した', '説明した', '解決した', '同定した', '再現した', '収束した', 'フィットした', '較正した', '完全に一致', '普遍定数'];
-    const NOT10 = [/引きずり近似の中身が変わった/, /中身が変わった/, /並進引きずりの定義が変わった/, /q の物理が決まった/, /q の物理を決めた/];
+    const NOT10 = [/引きずり近似の中身が変わった/, /中身が変わった/, /(並進|運動)引きずりの定義が変わった/, /q の物理が決まった/, /q の物理を決めた/];
     const strip = (t) => String(t || '').replace(/「[^」]*」/g, '').replace(/[^。\n]*とは書かない[^。\n]*。/g, '');
     const H = rd348a(TARGET) || '';
     const HL = H.split('\n'), nLc = HL.filter((l) => l.indexOf('引きずり近似') >= 0).length, nOc = H.split('引きずり近似').length - 1;
@@ -117618,7 +117618,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
         }
         const s346 = physSecOf(ph, '〔第346便b — ');
         if (!(s346.indexOf(OLDQ) >= 0 && s346.indexOf(Q4) >= 0 && s346.indexOf('引きずり近似') < 0)) bad.push('③ 〔第346便b〕の当時の文が残っていないか書き換わった');
-        if (H.indexOf(NEWQ) < 0) bad.push('③ 表 2 の今の文が html の q の説明と同じでない'); }
+        if (H.indexOf(NEWQ.split('並進引きずり').join('運動引きずり')) < 0) bad.push('③ 表 2 の今の文が html の q の説明と同じでない'); }
       cases.push('③ 表 2 の訂正の鎖(回答 4 → 回答 10)・〔第346便b〕に当時の文・今の文は html と同じ');
       // ④ 用語と決まったこと
       { const p = para(sec, '**② 用語「引きずり近似」');
@@ -143709,10 +143709,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [], cases = [];
     try {
       const H = H369r, line = (re) => (H.split('\n').find((l) => re.test(l)) || '');
-      const NEW = '並進引きずりの回転の分';
+      const NEW = '運動引きずりの回転の分';
       const hj = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"三次元/), he = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"3D/), kt = line(/^  \{key:"spinDrag", ja:/);
-      if (!(hj.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0 && hj.indexOf('円盤引きずり') < 0)) bad.push('① HUD(日)の名');
-      if (!(he.indexOf('rotational part of translational drag (the previous-definition computation') >= 0 && he.indexOf('disk drag') < 0)) bad.push('① HUD(英)の名');
+      if (!(hj.indexOf('"・運動引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0 && hj.indexOf('円盤引きずり') < 0)) bad.push('① HUD(日)の名');
+      if (!(he.indexOf('rotational part of motion dragging (the previous-definition computation') >= 0 && he.indexOf('disk drag') < 0)) bad.push('① HUD(英)の名');
       // 鍵の表(COORD3D_SUPPORTED)と approxManyCrossCheck の中の字は、この便では替えない(多くの段の領域に入る —— 再生成の段が大きく増える。字の替えは統括の決め)
       if (!(kt.indexOf('慣性決定力の円盤引きずり・軸引きずり') >= 0)) bad.push('① 鍵の表の行が読めない');
       const VKEYS = ['validateRelativeDragInvSq/physics.relativeDrag.invSq.sourceMoment', 'validateRelativeDragInvSq/rot', 'validateDragCoreBody/dragCore#11', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rot', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep#2'];
@@ -143725,7 +143725,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const sp0 = H.indexOf('const SYSTEM_PROMPT = `'), sp = sp0 >= 0 ? H.slice(sp0, H.indexOf('`;', sp0)) : '';
       const r12 = (sp.split('\n').find((l) => l.startsWith('12. 三次元の慣性決定力: ')) || '');
       const as = rd369r('docs/AI_SPEC.md');
-      if (!(r12.indexOf('宣言の説明: 回転の分は並進引きずりに含まれるので、二重に数えないと、軸の方向では軸引きずりは 0・赤道面では逆回り。今の既定の計算 mu2 の形は、軸の上で最大・赤道で 0') >= 0 && r12.indexOf(NEW + '(鍵 rot —— 前の名は円盤引きずり。') >= 0)) bad.push('② SYSTEM_PROMPT の規則 12 の分布の字');
+      if (!(r12.indexOf('宣言の説明: 回転の分は運動引きずりに含まれるので、二重に数えないと、軸の方向では軸引きずりは 0・赤道面では逆回り。今の既定の計算 mu2 の形は、軸の上で最大・赤道で 0') >= 0 && r12.indexOf(NEW + '(鍵 rot —— 前の名は円盤引きずり。') >= 0)) bad.push('② SYSTEM_PROMPT の規則 12 の分布の字');
       if (!(r12 && as.indexOf('\n' + r12 + '\n') >= 0)) bad.push('② AI_SPEC が規則 12 を逐語で持たない');
       if (!(as.indexOf('\n(注 —— この規則の字は、後の便で改めた: 鍵 `rot` の表示の名は〈並進引きずりの回転の分〉〔第369便r〕') >= 0)) bad.push('② AI_SPEC §70 の注 1 行');
       cases.push('② 規則 12 の分布の字(宣言の説明と既定の計算 mu2 の形)・AI_SPEC の逐語・§70 の注');
@@ -144729,6 +144729,131 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第371便e の塊(ここまで)====
+// ==== 第372便h の塊(ここから —— lint.renameResidue372 の 1 ブロック。root は SKIP)====
+// ---- 第372便h(原仮定者の文(2026-12-14)「「並進引きずり」を「運動引きずり」に改名する。理由は、「並進」が「回転」を含まない単語の為」・
+// ----   原仮定者の文(2026-12-19)「「パワーボール効果」を「ジャイロボール効果」に改名する。理由は、パワーボールが商品名である事と、ジャイロで由来が分かる為」—— 名だけの改め):
+// ----   lint.renameResidue372(Node だけ —— 文書の字を読む・純関数は塊の中): 宣言 tests/data-w372h-rename.json(語の対・名指しのファイルと範囲・除く物)を、改名の当てと同じ所から読む。
+// ----     ① 宣言が読める・版・語の対 11・名指し 9・除く物の字(qTexts)が DFM まとめの〈> - 〉の行(原仮定者の文)に字のまま在る
+// ----     ② 名指しのファイルの範囲の中(鉤括弧の外・原仮定者の文の行の外・除く物の字の外・html は注釈の外)に、前の名(式 oldRe —— 並進引きずり|パワーボール|[Tt]ranslational drag|TRANSLATIONAL DRAG|Powerball|power-ball|the powerball)が 0 件
+// ----     ③ 新しい名が在る(html・計算式の一覧・DFM まとめ —— 各 1 件以上)
+// ----     ④ 変異の自己試験(範囲の中に前の名を足した写し → 落ちる/鉤括弧の中・原仮定者の文の行・注釈の行・範囲の外の節に足した写し → 落ちない)。
+// ----   除く物は原仮定者の文の行と字だけ —— 検査は弱めない(照らす名が替わるだけ)。日付の付いた節・記録の葉・論文の原稿・root の index.html は名指しの外。
+{
+  const bad = [], cases = [];
+  if (!TARGET.startsWith('beta/')) console.log('SKIP lint.renameResidue372(root 対象 —— 名の改名の残りの字は beta 対象の走行で 1 回見る)');
+  else {
+    try {
+      const rd372h = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return null; } };
+      const D = JSON.parse(rd372h('tests/data-w372h-rename.json') || 'null');
+      const OLD_RE_372H = new RegExp(D.oldRe, 'g');   // 前の名の式(字でも: 並進引きずり|パワーボール|[Tt]ranslational drag|TRANSLATIONAL DRAG|Powerball|power-ball|the powerball)
+      const NEW_RE_372H = new RegExp(D.newRe, 'g');
+      if (!(D && D.version === 'w372h-rename-1' && D.pairs.length === 11 && D.files.length === 9 && D.qTexts.length >= 1)) bad.push('① 宣言の版・語の対・名指しの数');
+      const mdQuoteLines = (md) => md.split('\n').filter((l) => l.startsWith('> - ')).map((l) => l.slice(4).split('**').join('').replace(/\s+/g, ''));
+      // 除く印(鉤括弧の中・qTexts の字)
+      const maskOf = (line) => {
+        const m = new Array(line.length).fill(false); let d = 0;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '「') { d++; m[i] = true; continue; }
+          if (ch === '」' && d) { m[i] = true; d--; continue; }
+          m[i] = d > 0;
+        }
+        for (const q of D.qTexts) { let k = line.indexOf(q); while (k >= 0) { for (let t = k; t < k + q.length; t++) m[t] = true; k = line.indexOf(q, k + 1); } }
+        return m;
+      };
+      // 行の後ろの // 注釈の始まり(文字列の中は数えない —— 台本と同じ読み)
+      const codeEnd = (line) => {
+        if (line.trimStart().startsWith('//')) return 0;
+        let q = null;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (q) { if (ch === '\\') { i++; continue; } if (ch === q) q = null; }
+          else if (ch === "'" || ch === '"' || ch === '`') q = ch;
+          else if (ch === '/' && line[i + 1] === '/' && (i === 0 || ' \t;,){}'.includes(line[i - 1]))) return i;
+        }
+        return line.length;
+      };
+      const eligible = (scope, lines, mdQ) => {
+        const ok = new Array(lines.length).fill(true);
+        if (scope === 'aispec5') {
+          const a = lines.findIndex((l) => l.startsWith('## 5. The preset specification'));
+          const b = lines.findIndex((l, i) => i > a && /^## 6/.test(l));
+          for (let i = 0; i < lines.length; i++) ok[i] = a >= 0 && i >= a && (b < 0 || i < b);
+        } else if (scope === 'phenomena') {
+          lines.forEach((l, i) => { ok[i] = !/^\s*(-|>)\s*\*\*第[0-9〜]+便.*の(調べ|更新)\*\*/.test(l); });
+        } else if (scope === 'head20') {
+          lines.forEach((l, i) => { ok[i] = i < 20; });
+        } else if (scope === 'summaryMd') {
+          lines.forEach((l, i) => { ok[i] = !l.startsWith('> - '); });
+        } else if (scope === 'summaryHtml') {
+          const strip = (l) => l.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, '');
+          lines.forEach((l, i) => { ok[i] = !(l.startsWith('<li>') && mdQ.has(strip(l))); });
+        }
+        return ok;
+      };
+      // 名指しのファイルの、範囲の中の前の名を数える(texts: ファイル → 字。差し替えた写しを渡せる)
+      const scan = (texts) => {
+        const hits = [];
+        const mdQ = new Set(mdQuoteLines(texts['docs/DFM_SUMMARY.md'] || ''));
+        for (const f of D.files) {
+          const t = texts[f.file];
+          if (t === null || t === undefined) { hits.push({ file: f.file, line: 0, w: '(読めない)' }); continue; }
+          const lines = t.split('\n'), ok = eligible(f.scope, lines, mdQ);
+          lines.forEach((line, i) => {
+            if (!ok[i]) return;
+            const end = f.code === 'js' ? codeEnd(line) : line.length, m = maskOf(line);
+            OLD_RE_372H.lastIndex = 0; let r;
+            while ((r = OLD_RE_372H.exec(line))) if (r.index < end && !m[r.index]) hits.push({ file: f.file, line: i + 1, w: r[0] });
+          });
+        }
+        return hits;
+      };
+      const T0 = Object.fromEntries(D.files.map((f) => [f.file, rd372h(f.file)]));
+      // ① 除く物の字は、原仮定者の文の行に字のまま在る
+      const mdQ0 = mdQuoteLines(T0['docs/DFM_SUMMARY.md'] || '').join('\n');
+      const qMiss = D.qTexts.filter((q) => mdQ0.indexOf(q.replace(/\s+/g, '')) < 0);
+      if (qMiss.length) bad.push('① 除く物の字が原仮定者の文の行に無い: ' + qMiss.map((q) => q.slice(0, 20)).join(' / '));
+      cases.push(`① 宣言 ${D.version}・語の対 ${D.pairs.length}・名指し ${D.files.length}・除く物の字 ${D.qTexts.length}(原仮定者の文の行に在る ${D.qTexts.length - qMiss.length})`);
+      // ② 残りの字
+      const h0 = scan(T0);
+      for (const h of h0.slice(0, 6)) bad.push(`② ${h.file}:${h.line} に前の名「${h.w}」`);
+      cases.push(`② 名指しの範囲の中の前の名 ${h0.length} 件`);
+      // ③ 新しい名が在る
+      const nNew = (f) => ((T0[f] || '').match(NEW_RE_372H) || []).length;
+      const nH = nNew('beta/index.html'), nE = nNew('docs/EQUATIONS.md'), nS = nNew('docs/DFM_SUMMARY.md');
+      if (!(nH >= 1 && nE >= 1 && nS >= 1)) bad.push(`③ 新しい名の数(html ${nH}・計算式の一覧 ${nE}・DFM まとめ ${nS})`);
+      cases.push(`③ 新しい名: html ${nH}・計算式の一覧 ${nE}・DFM まとめ ${nS}`);
+      // ④ 変異
+      const withF = (f, fn) => Object.assign({}, T0, { [f]: fn(T0[f]) });
+      const addLine = (t, at, s) => { const L = t.split('\n'); L.splice(at, 0, s); return L.join('\n'); };
+      const aiFrom = (t) => t.split('\n').findIndex((l) => l.startsWith('## 5. The preset specification')) + 1;
+      const aiAfter = (t) => { const L = t.split('\n'); const a = L.findIndex((l) => l.startsWith('## 5. The preset specification')); return L.findIndex((l, i) => i > a && /^## 6/.test(l)) + 1; };
+      const MUT = [
+        ['計算式の一覧の地の文に前の名を足す', withF('docs/EQUATIONS.md', (t) => addLine(t, 3, '並進引きずりの式')), true],
+        ['html のコードの字に前の名を足す', withF('beta/index.html', (t) => addLine(t, 3, 'const x372h = "Powerball";')), true],
+        ['README の頭に前の名を足す', withF('README.md', (t) => addLine(t, 2, 'translational dragging')), true],
+        ['AI_SPEC §5 に前の名を足す', withF('docs/AI_SPEC.md', (t) => addLine(t, aiFrom(t), 'パワーボール効果')), true],
+        ['DFM まとめの地の文に前の名を足す', withF('docs/DFM_SUMMARY.md', (t) => addLine(t, 3, 'the powerball')), true],
+        ['鉤括弧の中に前の名を足す', withF('docs/EQUATIONS.md', (t) => addLine(t, 3, '「並進引きずり」')), false],
+        ['原仮定者の文の行(> - )に前の名を足す', withF('docs/DFM_SUMMARY.md', (t) => addLine(t, 3, '> - 並進引きずり')), false],
+        ['html の注釈の行に前の名を足す', withF('beta/index.html', (t) => addLine(t, 3, '// 並進引きずり')), false],
+        ['AI_SPEC の §6 以降に前の名を足す', withF('docs/AI_SPEC.md', (t) => addLine(t, aiAfter(t), 'パワーボール効果')), false],
+        ['README の 21 行め以降に前の名を足す', withF('README.md', (t) => addLine(t, 30, 'Powerball')), false],
+      ];
+      const sc = [];
+      for (const [nm, Tm, shouldFail] of MUT) {
+        const n = scan(Tm).length - h0.length, failed = n > 0;
+        if (failed !== shouldFail) bad.push(`④ 変異「${nm}」が${shouldFail ? '落ちない' : '落ちた'}`);
+        sc.push(nm + ' → ' + (failed ? '落ちる' : '落ちない'));
+      }
+      cases.push(`④ 変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.renameResidue372', bad.length === 0,
+      `**名の改名の残りの字**(第372便h —— 名指しの範囲に前の名が 0・除く物は原仮定者の文の行と字だけ・変異): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+}
+// ==== 第372便h の塊(ここまで)====
 
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
