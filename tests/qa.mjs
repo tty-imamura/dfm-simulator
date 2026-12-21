@@ -142989,7 +142989,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     ④ 鍵の無い本は新しい道を通らない(凍結の写しの前の本・📦 boxtrans・📈 boxexpand の印が偽)・鍵を外した写しは印が偽で指紋が違う
 // ----     ⑤ 状態の契約(チェックポイントと複製が箱の運びの帳簿 _bcV・_bcU を運ぶ・変異 —— CK_ARRS から _bcV を外した写しは偽)⑥ 門が全部真・正本の数を壊すと偽
 {
-  await (async () => {   // 第310便c(heap)
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w372c-boxcarry.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372c-boxcarry.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxcarry-w372c.json');
   const htmlTx372c = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*carry:"self"/.test(htmlTx372c))) {
@@ -143095,7 +143095,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     ② 光の規則は空の箱の所だけ: 空の箱の光子は回り(開いた所の数 0)、光の源になる重い粒の在る箱(写しは G 1)では、箱だけでない場の所の光子を回さずに数える(開いた所の数 > 0)
 // ----     ③ 描画の光線: 鍵の本が rays(n>0)を宣言すると受けて警告・n 0 と鍵の無い本は警告しない ④ lib の光の判定の変異(小さ過ぎ・大き過ぎ・比・否定)
 {
-  await (async () => {   // 第310便c(heap)
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w372c-boxcarry.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372c-boxcarry.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxcarry-w372c.json');
   const htmlTx372c = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*carry:"self"/.test(htmlTx372c))) {
@@ -143159,7 +143159,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     ② 本の文(ja/en の名・自分の重み・1 − χ・空の箱の光・画面の視点)・来歴の語と旧い記号なし ③ 理論の文 T10(ja/en)に 2026-10-01 と 2026-12-20 の原仮定者の文を日付で並べる・便の名なし
 // ----     ④ 段の行・.gitignore・post-merge ⑤ PHYSICS〔第372便c〕(言い直しの事実の数を含む)⑥ 書かない語・禁句(器・lib・本の文)
 {
-  await (async () => {   // 第310便c(heap)
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w372c-boxcarry.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372c-boxcarry.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxcarry-w372c.json');
   const htmlTx372c = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
   if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*carry:"self"/.test(htmlTx372c))) {
