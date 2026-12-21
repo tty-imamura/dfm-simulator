@@ -143951,7 +143951,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const miss = need.filter((w) => sec.indexOf(w) < 0);
       if (miss.length) bad.push('① PHYSICS〔第372便e〕の必須の語: ' + miss.join('・').slice(0, 200));
       cases.push(`① PHYSICS〔第372便e〕(位置・必須の語 ${need.length - miss.length}/${need.length})`);
-      const priv = /第\d+報|AN\d{2,}|回答 \d+|BL-\d+|「1561: |「1560: /;
+      const priv = /第\d+報|AN\d{2,}|回答 \d+|BL-\d+|「\d{3,4}: /;
       if (priv.test(sec)) bad.push('② 足した節に来歴の番号の語(原仮定者の文の頭の番号を含む)');
       const pm = rd('tools/post-merge-qa.sh');
       if (!(pm.indexOf('# ==== 第372便e の塊(ここから') >= 0 && pm.indexOf('docs.doppler372e') >= 0)) bad.push('② post-merge の塊');
