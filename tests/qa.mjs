@@ -143086,7 +143086,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----   behavior.mmDrag372b: 干渉計の主の規約 fieldDistance(既定・割る波長 c/f₁)—— 場と共に運ばれる装置は 12・12・0(ビット)・比べる列 16・13.856406・2.143594・
 // ----     取り下げた定義(2026-12-21)の列(stretch 12・12・0・2026-12-19 の列 12・10.392305)・記録の列(λ₀ で割る数・当事者時間の列)を QA の中で別に書いた式と照らす・
 // ----     正本 mmphasedef-w369m の field の欄と同じ・🪞 の観測カードと説明の字(2026-12-21 の文・2026-12-11 の定義の文を並べる・比べる列の印)
-// ----   docs.ring372b: PHYSICS〔第372便b〕(「## 7.」の前 —— 見出しの字・原文の字・正本の数・開いている問い・書かない語)・AI_SPEC の項に器と鍵の名・post-merge の塊
+// ----   docs.ring372b: PHYSICS〔第372便b — 〕の見出しの型の節(「## 7.」の前 —— 見出しの字・原文の字・正本の数・開いている問い・書かない語)・AI_SPEC の項に器と鍵の名・post-merge の塊
 {
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w372b-ring.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372b-ring.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'ring-w372b.json');
@@ -143217,7 +143217,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [];
     const rd = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } };
     const ph = rd('docs/PHYSICS.md'), ai = rd('docs/AI_SPEC.md'), pm = rd('tools/post-merge-qa.sh');
-    const i0 = ph.indexOf('〔第372便b'), i7 = ph.indexOf('## 7. 論文 ↔ シミュレータ 対応表');
+    const i0 = ph.indexOf('〔第372便b — '), i7 = ph.indexOf('## 7. 論文 ↔ シミュレータ 対応表');
     const iN = i0 >= 0 ? ph.indexOf('\n〔第', i0 + 5) : -1;
     const sec = (i0 >= 0 && i7 > i0) ? ph.slice(i0, (iN > i0 && iN < i7) ? iN : i7) : '';
     if (!sec) bad.push('① PHYSICS〔第372便b〕の節が「## 7.」の前に無い');
