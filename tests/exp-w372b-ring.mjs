@@ -2,15 +2,16 @@
 //   lib tests/lib-w372b-ring.mjs)。**診断だけ** —— html・内蔵の本・エンジン・受理器は変えない。
 // Node だけ(対象 html の inline script を tests/lib-w279b-headless.mjs の loadHtmlHeadless で vm に読み、受理器・build をそのまま実行)。1 プロセス。
 // ■ 何をするか(宣言の値と幅は lib の DECL —— 走らせる前に置いた)
-//   門 ① 静止で差 0 ② 台と場ごとの移動(場が移動を引きずる)で差 0 ③ 台に固定(場が台と一緒に回る)で差 0
+//   門 ① 静止で差 0 ② 台と場ごとの移動(場が移動を引きずる)で差 0 ③ 台に固定・台の回転 Ω 0.1(版 2 の主 —— 場は回転と一緒に回らない)で差 25.386607・逆回り・3 巻き
 //      ④ 回転だけと、移動を引きずる + 回転で、宣言の値(Δt 1.269330・差 25.386607)と、積分と閉じた式の一致(相対 1e-12)
 //      ⑤ 回転の符号で差が反転 ⑥ 巻き数に比例 ⑦ 正対照(反時計回りの道に ΔL —— 差 ΔL·f₁/c)を先に ⑨ 決定性・門(受けない入力は null)
-//   本の形(回転台・重い源 0・警告 0)
-//   記録だけ(門にしない): 場が台と一緒に回らない置き方(kR 0・0.5)・円周を場に対して移動させる置き方(移動だけ・移動 + 回転 —— 干渉計の角 2 つ)・
+//   ⑧ 名の付いた比べる列: 場が台と一緒に回る割合 1(差 0)・0.5。本の形(回転台・重い源 0・警告 0)
+//   記録だけ(門にしない): 円周を場に対して移動させる置き方(移動だけ・移動 + 回転 —— 干渉計の角 2 つ)・
 //     光が保持する波長 λ₀ で割る数・λ₀ を通る所ごとに引き直す数・発光体の時計で数えた列・取り下げた定義(2026-12-21)の 2026-12-19 の列・
 //     共に動く受け手が読む振動数
-// ■ 言わないこと: 割る波長は文に無い(主は発光体の c/f₁ と置いた)。コリオリの項は入れていない(背景側の支配天体を置かない —— 規約)。
-//   地表に固定した輪が 0 を読む、とは言わない(場が台と一緒に回る置き方での、距離の数え方の分が 0、とだけ)。
+// ■ 言わないこと: 割る波長は発光体の c/f₁(2026-12-21 の答え)。コリオリの項は入れていない(主の置き方では経路として要らない)。
+//   観測を説明した・導いた、とは言わない(地表に固定した環状の干渉計の観測の値とは照らしていない)。
+// 版 2(第372便b の続き): 主の置き方を、2026-12-21 の後の文「…つまり、並進は引きずるが、回転は引きずらない。」で、場が台と一緒に回る割合 1 → 0 へ。
 // 標準の形(渡す型 —— tests/lib-w361f-unstablefix.mjs の LIST): 測りの本体を settleRun で包む(包む関数の中で html を毎回 新しく読む)。
 //   正本に書く値は St.value・門は lib の finish が置く。門が落ちたら終了コード 1。
 // 使い方: node tests/exp-w372b-ring.mjs   W372B_OUT=<json>(試走)・W372B_TARGET=<html>(既定 beta/index.html)
@@ -28,13 +29,13 @@ import * as L from './lib-w372b-ring.mjs';
 const REGEN_SCOPE = {"presets":["ringFogToy"],"roots":["HP.allPresets","HP.dfmRingPhase","HP.sim","HP.validatePreset","ctx"],"core":true,"consts":[],"complete":true,"abBody":false};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w372b-ring-1';
+export const HARNESS_VERSION = 'w372b-ring-2';
 export const OUT_MAIN = 'tests/out/ring-w372b.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 export const NOT_CLAIM = Object.freeze([
-  '割る波長は文に無い —— 主は発光体の c/f₁ と置いた(光が保持する波長 λ₀ で割る数は、記録の列)',
-  'コリオリの項は入れていない(本は背景側の支配天体を置かない —— 規約。光にどの式で掛かるかは文に無い)',
-  '地表に固定した輪が 0 を読む、とは言わない —— 場が台と一緒に回る置き方での、距離の数え方の分が 0、とだけ',
+  '割る波長は発光体の c/f₁(2026-12-21 の答え —— 光が保持する波長 λ₀ で割る数は、記録の列)',
+  'コリオリの項は入れていない(主の置き方 —— 場は回転と一緒に回らない —— では経路として要らない。式は作っていない)',
+  '観測を説明した・導いた、とは言わない —— 地表に固定した環状の干渉計の観測の値とは照らしていない',
   '内蔵の本・エンジン・受理器は変えない(写しは器の中だけ)']);
 
 const pick = (r) => ({ dN: r.dN, dt: r.dt, Nccw: r.Nccw, Ncw: r.Ncw, source: r.source, dNEmitter: r.dNEmitter, dNHeld: r.dNHeld,
@@ -49,6 +50,7 @@ export function measure(HP) {
   const r0 = run(D.rot);
   out.divisor = r0.divisor; out.kRDefault = r0.kR; out.kTDefault = r0.kT;
   out.stat = pick(run({})); out.trans = pick(run(D.trans)); out.plat = pick(run(D.plat));
+  out.platNeg = pick(run(D.platNeg)); out.platTurns3 = pick(run(D.platTurns3)); out.cmpKR1 = pick(run(D.cmpKR1)); out.cmpKR05 = pick(run(D.cmpKR05));
   out.rot = pick(r0); out.transRot = pick(run(D.transRot)); out.neg = pick(run(D.neg)); out.turns3 = pick(run(D.turns3)); out.ctrl = pick(run(D.ctrl));
   out.libDt = L.dtClosed(B.R, B.c, D.rot.omega * B.R);
   const a = JSON.stringify(run(D.detIn)), b = JSON.stringify(run(D.detIn));
