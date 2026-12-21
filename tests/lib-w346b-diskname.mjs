@@ -55,8 +55,6 @@ export const DECL_346B = Object.freeze({
         '「三次元の慣性決定力: 『回転引きずり』は赤道面で最大・自転軸方向でゼロ。『並進引きずり』『回転引きずり』と別に『軸引きずり』',
         // 原仮定者の裁定(第88報)の英訳(🪛 の説明 —— 日本語の側は「…」で守られる)
         'in 3D the rotational drag is largest on the equator and zero along the spin axis; besides the translational and rotational drag there is an axial drag',
-        // 第372便: 原仮定者の文(2026-10-22 —— コリオリの項)の引用(➿ の説明の日本語と英語の欄 —— 本の説明は出どころの語を書かず日付で指すので、名指しで守る。文は当時の語のまま)
-        '「一様回転引きずり」は、慣性系であってもコリオリの項が必要である。',
       ],
     },
     {

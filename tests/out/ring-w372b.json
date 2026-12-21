@@ -1,11 +1,12 @@
 {
- "version": "w372b-ring-1",
- "libVersion": "w372b-ring-lib-1",
+ "version": "w372b-ring-2",
+ "libVersion": "w372b-ring-lib-2",
  "generator": "tests/exp-w372b-ring.mjs",
  "target": "beta/index.html",
- "targetSha256": "dc0c6fa7b3dad762086746c7c7c09759f24b1b4129f2fb8b3586572f154215c1",
+ "targetSha256": "c3c5e62d30f6dbf99a6d4aa81e7d452f1c1da63e0afcfa24cbb247a49e0fff4a",
  "decl": {
   "declaredAt": "2026-12-21T14:36Z",
+  "declaredAt2": "2026-12-21T19:27Z",
   "base": {
    "R": 1,
    "c": 1,
@@ -29,6 +30,23 @@
   "plat": {
    "omegaPlat": 0.1
   },
+  "platNeg": {
+   "omegaPlat": -0.1
+  },
+  "platTurns3": {
+   "omegaPlat": 0.1,
+   "turns": 3
+  },
+  "cmpKR1": {
+   "omegaPlat": 0.1,
+   "kR": 1
+  },
+  "cmpKR1Want": 0,
+  "cmpKR05": {
+   "omegaPlat": 0.1,
+   "kR": 0.5
+  },
+  "cmpKR05Want": 12.597865,
   "transRot": {
    "omega": 0.1,
    "V": {
@@ -61,35 +79,13 @@
    "theta0": 1
   },
   "divisorMain": "emitter",
-  "kRMain": 1,
+  "kRMain": 0,
   "kTMain": 1,
   "book": {
    "n": 9,
    "radius": 10
   },
   "records": [
-   {
-    "name": "kR0-fixedToPlatform",
-    "cfg": {
-     "omegaPlat": 0.1,
-     "kR": 0
-    },
-    "desk": {
-     "dNEmitter": 25.386607,
-     "dNHeld": 51.029001
-    }
-   },
-   {
-    "name": "kR0.5-fixedToPlatform",
-    "cfg": {
-     "omegaPlat": 0.1,
-     "kR": 0.5
-    },
-    "desk": {
-     "dNEmitter": 12.597865,
-     "dNHeld": 25.227284
-    }
-   },
    {
     "name": "transRel-theta0",
     "cfg": {
@@ -169,15 +165,15 @@
   }
  },
  "notClaim": [
-  "割る波長は文に無い —— 主は発光体の c/f₁ と置いた(光が保持する波長 λ₀ で割る数は、記録の列)",
-  "コリオリの項は入れていない(本は背景側の支配天体を置かない —— 規約。光にどの式で掛かるかは文に無い)",
-  "地表に固定した輪が 0 を読む、とは言わない —— 場が台と一緒に回る置き方での、距離の数え方の分が 0、とだけ",
+  "割る波長は発光体の c/f₁(2026-12-21 の答え —— 光が保持する波長 λ₀ で割る数は、記録の列)",
+  "コリオリの項は入れていない(主の置き方 —— 場は回転と一緒に回らない —— では経路として要らない。式は作っていない)",
+  "観測を説明した・導いた、とは言わない —— 地表に固定した環状の干渉計の観測の値とは照らしていない",
   "内蔵の本・エンジン・受理器は変えない(写しは器の中だけ)"
  ],
  "m": {
   "gate": true,
   "divisor": "emitter",
-  "kRDefault": 1,
+  "kRDefault": 0,
   "kTDefault": 1,
   "stat": {
    "dN": 0,
@@ -232,6 +228,84 @@
    ]
   },
   "plat": {
+   "dN": 25.3866073017357,
+   "dt": 1.269330365086785,
+   "Nccw": 139.62634015954634,
+   "Ncw": 114.23973285781064,
+   "source": "closed",
+   "dNEmitter": 25.3866073017357,
+   "dNHeld": 51.02900067876003,
+   "integDt": 1.269330365086784,
+   "integDN": 25.38660730173568,
+   "dNHeldLocal": 51.029000678697145,
+   "dN1219": 0,
+   "dNProper": 25.25935533598621,
+   "f2": [
+    20,
+    20
+   ],
+   "f2T": [
+    139.62634015954634,
+    114.23973285781067
+   ],
+   "NEmitterEach": [
+    139.62634015954634,
+    114.23973285781067
+   ]
+  },
+  "platNeg": {
+   "dN": -25.3866073017357,
+   "dt": -1.269330365086785,
+   "Nccw": 114.23973285781064,
+   "Ncw": 139.62634015954634,
+   "source": "closed",
+   "dNEmitter": -25.3866073017357,
+   "dNHeld": -51.02900067876003,
+   "integDt": -1.269330365086784,
+   "integDN": -25.38660730173568,
+   "dNHeldLocal": -51.029000678697145,
+   "dN1219": 0,
+   "dNProper": -25.25935533598621,
+   "f2": [
+    20,
+    20
+   ],
+   "f2T": [
+    114.23973285781067,
+    139.62634015954634
+   ],
+   "NEmitterEach": [
+    114.23973285781067,
+    139.62634015954634
+   ]
+  },
+  "platTurns3": {
+   "dN": 76.15982190520711,
+   "dt": 3.8079910952603555,
+   "Nccw": 418.87902047863906,
+   "Ncw": 342.7191985734319,
+   "source": "closed",
+   "dNEmitter": 76.15982190520711,
+   "dNHeld": 153.08700203628007,
+   "integDt": 3.807991095260359,
+   "integDN": 76.15982190520714,
+   "dNHeldLocal": 153.08700203552047,
+   "dN1219": 0,
+   "dNProper": 75.77806600795864,
+   "f2": [
+    20,
+    20
+   ],
+   "f2T": [
+    418.8790204786391,
+    342.7191985734319
+   ],
+   "NEmitterEach": [
+    418.87902047863906,
+    342.7191985734319
+   ]
+  },
+  "cmpKR1": {
    "dN": 0,
    "dt": 0,
    "Nccw": 125.66370614359172,
@@ -255,6 +329,32 @@
    "NEmitterEach": [
     125.66370614352219,
     125.6637061435695
+   ]
+  },
+  "cmpKR05": {
+   "dN": 12.597865277553055,
+   "dt": 0.6298932638776528,
+   "Nccw": 132.27758541430708,
+   "Ncw": 119.67972013675401,
+   "source": "closed",
+   "dNEmitter": 12.597865277553055,
+   "dNHeld": 25.227284394089235,
+   "integDt": 0.6298932638789623,
+   "integDN": 12.597865277579245,
+   "dNHeldLocal": 25.227284393913322,
+   "dN1219": 0,
+   "dNProper": 12.582108091552007,
+   "f2": [
+    20.000000000000004,
+    20
+   ],
+   "f2T": [
+    132.27758541432604,
+    119.67972013674677
+   ],
+   "NEmitterEach": [
+    132.277585414326,
+    119.67972013674677
    ]
   },
   "rot": {
@@ -390,60 +490,6 @@
   "libDt": 1.269330365086785,
   "det": true,
   "records": [
-   {
-    "name": "kR0-fixedToPlatform",
-    "dN": 25.3866073017357,
-    "dt": 1.269330365086785,
-    "Nccw": 139.62634015954634,
-    "Ncw": 114.23973285781064,
-    "source": "closed",
-    "dNEmitter": 25.3866073017357,
-    "dNHeld": 51.02900067876003,
-    "integDt": 1.269330365086784,
-    "integDN": 25.38660730173568,
-    "dNHeldLocal": 51.029000678697145,
-    "dN1219": 0,
-    "dNProper": 25.25935533598621,
-    "f2": [
-     20,
-     20
-    ],
-    "f2T": [
-     139.62634015954634,
-     114.23973285781067
-    ],
-    "NEmitterEach": [
-     139.62634015954634,
-     114.23973285781067
-    ]
-   },
-   {
-    "name": "kR0.5-fixedToPlatform",
-    "dN": 12.597865277553055,
-    "dt": 0.6298932638776528,
-    "Nccw": 132.27758541430708,
-    "Ncw": 119.67972013675401,
-    "source": "closed",
-    "dNEmitter": 12.597865277553055,
-    "dNHeld": 25.227284394089235,
-    "integDt": 0.6298932638789623,
-    "integDN": 12.597865277579245,
-    "dNHeldLocal": 25.227284393913322,
-    "dN1219": 0,
-    "dNProper": 12.582108091552007,
-    "f2": [
-     20.000000000000004,
-     20
-    ],
-    "f2T": [
-     132.27758541432604,
-     119.67972013674677
-    ],
-    "NEmitterEach": [
-     132.277585414326,
-     119.67972013674677
-    ]
-   },
    {
     "name": "transRel-theta0",
     "dN": 0,
@@ -624,13 +670,14 @@
   "g0_main": true,
   "g1_static": true,
   "g2_transOnly": true,
-  "g3_platFixed": true,
+  "g3_platMain": true,
   "g4a_rotDecl": true,
   "g4b_rotClosed": true,
   "g4c_transRotClosed": true,
   "g5_sign": true,
   "g6_turns": true,
   "g7_ctrl": true,
+  "g8_cmp": true,
   "g9_det": true,
   "g10_book": true,
   "settle": true
@@ -646,32 +693,17 @@
   "turns3Dt": 3.8079910952603555,
   "turns3DN": 76.15982190520711,
   "ctrlDN": 0.2,
-  "platDN": 0,
+  "platDN": 25.3866073017357,
   "transDN": 0,
+  "platNegDN": -25.3866073017357,
+  "platTurns3DN": 76.15982190520711,
+  "cmpKR1DN": 0,
+  "cmpKR05DN": 12.597865277553055,
+  "cmpKR05Held": 25.227284394089235,
   "rotHeld": 51.02900067876003,
   "rotProper": 25.25935533598621,
   "rot1219": 0,
   "records": [
-   {
-    "name": "kR0-fixedToPlatform",
-    "dNEmitter": 25.3866073017357,
-    "dNHeld": 51.02900067876003,
-    "dNHeldLocal": 51.029000678697145,
-    "f2": [
-     20,
-     20
-    ]
-   },
-   {
-    "name": "kR0.5-fixedToPlatform",
-    "dNEmitter": 12.597865277553055,
-    "dNHeld": 25.227284394089235,
-    "dNHeldLocal": 25.227284393913322,
-    "f2": [
-     20.000000000000004,
-     20
-    ]
-   },
    {
     "name": "transRel-theta0",
     "dNEmitter": 0,
@@ -715,61 +747,61 @@
   ]
  },
  "pageErrors": [],
- "elapsedS": 22.171,
+ "elapsedS": 23.566,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第372便b",
   "target": "beta/index.html",
-  "targetSha256": "dc0c6fa7b3dad762086746c7c7c09759f24b1b4129f2fb8b3586572f154215c1",
-  "generatedAt": "2026-12-21T14:42:06.108Z",
+  "targetSha256": "c3c5e62d30f6dbf99a6d4aa81e7d452f1c1da63e0afcfa24cbb247a49e0fff4a",
+  "generatedAt": "2026-12-21T19:34:46.143Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7873798,
-    "sha256": "dc0c6fa7b3dad762086746c7c7c09759f24b1b4129f2fb8b3586572f154215c1",
-    "mtime": "2026-12-21T14:41:39.100Z"
+    "bytes": 7890599,
+    "sha256": "c3c5e62d30f6dbf99a6d4aa81e7d452f1c1da63e0afcfa24cbb247a49e0fff4a",
+    "mtime": "2026-12-21T19:34:13.868Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w372b-ring.mjs",
-    "bytes": 8528,
-    "sha256": "81e460d6236ca2a5480aba0562a808f29211935194bd1c28c70dbc8c9964f1ad",
-    "mtime": "2026-12-21T14:36:50.768Z"
+    "bytes": 8967,
+    "sha256": "c700ec1e6920bc5a9026f7657104cd9f311a6f265f97c5ae99da4cf5c584e7b2",
+    "mtime": "2026-12-21T19:27:31.226Z"
    },
    {
     "file": "tests/lib-w372b-ring.mjs",
-    "bytes": 7411,
-    "sha256": "d4bc1e773f545879a5e58aec85eb29360185005da430f7bbd7dec48031ee9da2",
-    "mtime": "2026-12-21T14:36:55.879Z"
+    "bytes": 8900,
+    "sha256": "f667a146c906822d361c8a8511e60d5c4110b5049d74c453167f0cb960830f20",
+    "mtime": "2026-12-21T19:27:31.225Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-21T14:19:38.299Z"
+    "mtime": "2026-12-21T19:24:40.084Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:38.299Z"
+    "mtime": "2026-12-21T19:24:40.080Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:38.303Z"
+    "mtime": "2026-12-21T19:24:40.092Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-21T14:19:38.327Z"
+    "mtime": "2026-12-21T19:24:40.116Z"
    }
   ],
-  "codeSha256": "99cd626860ccfeda566e21b68eb451383f73d3be65dcd3580d2555a865f1f9f3",
-  "harnessVersion": "w372b-ring-1",
+  "codeSha256": "32c2dcb5837408e7de41b281f861422841d9a8ec48525041db135486441b086b",
+  "harnessVersion": "w372b-ring-2",
   "stage": "ring-372b",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build と読み口をそのまま実行)・1 プロセス",
   "recheck": {
@@ -808,7 +840,7 @@
     "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
    },
    "zeroed": 0,
-   "kept": 216,
+   "kept": 247,
    "zeroPathsHead": [],
    "unstable": 0,
    "unstableHead": []
@@ -830,11 +862,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1340,
-   "segments": 1171,
-   "closureShare": 0.2792
+   "names": 1343,
+   "segments": 1174,
+   "closureShare": 0.2798
   },
-  "scopeSha256": "5c89babdd666301a84dbe8dd8164280b552037dec19086278937c9df9bd2601f",
+  "scopeSha256": "1f68ab31e57c24515589772f791a58838e2a4468987b3163d35288fe55dba31a",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
