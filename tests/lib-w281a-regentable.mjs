@@ -4671,6 +4671,11 @@ export const EXTERNAL_VOLATILE = {
   //   現行の正本 emonly-300b の入力)
   'tests/data-w336a-sun3d299b.json': [],
   // ==== 第336便a の塊(ここまで)====
+  // ==== 第372便c の塊(ここから)====
+  // 第372便c: 箱の運びで作り直す前の 🌀 boxrot(座標変換慣性)の宣言の凍結の写し(tests/exp-w369q-boxrot.mjs が読む —— 書き換えない・除く欄は無い。
+  //   正本 boxrot-w369q の入力と QA behavior.boxrot369q・docs.boxrot369q・behavior.boxcarry372c の入力)
+  'tests/data-w372c-boxrot-old.json': [],
+  // ==== 第372便c の塊(ここまで)====
 };
 
 /** 第282便e: 正本(相対パス)の除外 Pointer —— 書く段の宣言の和 + 表の外の宣言。**宣言が無ければ []**(除外なし)。 */

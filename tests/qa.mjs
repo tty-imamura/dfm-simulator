@@ -143100,7 +143100,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     if (!(PM.indexOf('# ==== 第372便c の塊(ここから)====') > PM.indexOf('# ==== 第371便e の塊(ここまで)====') && /behavior\.boxcarry372c behavior\.boxlight372c docs\.boxcarry372c/.test(PM))) bad.push('④ post-merge に第372便c の塊(第371便e の塊の後)');
     cases.push('④ 段の行・.gitignore・post-merge');
     {
-      const i0 = PH.indexOf('〔第372便c'), i7 = PH.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表〔第146便〕');
+      const i0 = PH.indexOf('\n〔第372便c — '), i7 = PH.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表〔第146便〕');
       const sec = i0 >= 0 ? secUntilNext329c(PH, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n## /) : '';
       const want = ['箱宇宙だけを移動回転させると、完全な引きずりにならない', '3.20116', '1.000363', '2026-12-21', '`behavior.boxcarry372c`', '`behavior.boxlight372c`', '`docs.boxcarry372c`'];
       if (!(i0 >= 0 && i7 > i0)) bad.push('⑤ PHYSICS〔第372便c〕が無いか「## 7. 論文 ↔」の後ろ');

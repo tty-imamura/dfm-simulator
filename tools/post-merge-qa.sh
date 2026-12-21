@@ -2282,8 +2282,9 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.doppler1d371e behavior.boxrotlong37
 # ==== 第372便c の塊(ここから)====
 # 第372便c(回る箱の本 🌀 の作り直し —— 箱の運び universeBox.carry:"self"): 枝 c の新設 3 本(behavior.boxcarry372c —— 器を走らせ直して正本と同じ・受理と拒否・
 #   鍵の無い本は新しい道を通らない・状態の契約・変異 / behavior.boxlight372c —— 空の箱の光・箱だけでない場の光は回さない・描画の光線の警告 /
-#   docs.boxcarry372c —— 本の文・理論の文 T10・段の行・.gitignore・この塊・PHYSICS〔第372便c〕)と、凍結の写しを読む世代へ切り替えた behavior.boxrot369q・docs.boxrot369q・behavior.boxrotlong371e
-DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxcarry372c behavior.boxlight372c docs.boxcarry372c behavior.boxrot369q docs.boxrot369q behavior.boxrotlong371e"
+#   docs.boxcarry372c —— 本の文・理論の文 T10・段の行・.gitignore・この塊・PHYSICS〔第372便c〕)。凍結の写しを読む世代へ切り替えた behavior.boxrot369q・docs.boxrot369q・
+#   behavior.boxrotlong371e は、第369便q・第371便e の塊が既に足している(二重に足さない)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxcarry372c behavior.boxlight372c docs.boxcarry372c"
 # ==== 第372便c の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
