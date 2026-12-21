@@ -25,8 +25,8 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
 import * as L from './lib-w372b-ring.mjs';
 // 領域 hash の宣言(器と lib から deriveScope で引いた下限 —— 本は ringFogToy だけ〔宣言と bodies を読む〕・受理器と build を走らせる〔core:true〕・
-//   純関数 HP.dfmRingPhase を読む・本の abBody と説明の字は読まない)
-const REGEN_SCOPE = {"presets":["ringFogToy"],"roots":["HP.allPresets","HP.dfmRingPhase","HP.sim","HP.validatePreset","ctx"],"core":true,"consts":[],"complete":true,"abBody":false};
+//   純関数 HP.dfmRingPhase を読む・本の A/B の印の有無を門 g10 で読むので、A/B の欄は領域に入れる・説明の字は読まない)
+const REGEN_SCOPE = {"presets":["ringFogToy"],"roots":["HP.allPresets","HP.dfmRingPhase","HP.sim","HP.validatePreset","ctx"],"core":true,"consts":[],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const HARNESS_VERSION = 'w372b-ring-2';

@@ -143537,7 +143537,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(J.meta && J.meta.stage === 'ring-372b' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('⑤ 正本の来歴');
     }
     add('behavior.ring372b', bad.length === 0,
-      `**光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy**(2026-12-20・2026-12-21 の文 —— 位相は決定力場に対して光が進んだ距離で数える・割る波長は文に無い —— 主は発光体の c/f₁・場が台と一緒に回る割合 1): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+      `**光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy**(2026-12-20・2026-12-21 の文 —— 位相は決定力場に対して光が進んだ距離で数える・割る波長は発光体の c/f₁(同じ日の後の答え)・主は、場が台の回転と一緒に回らない置き方〔割合 0〕): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
   }
   // ---- behavior.mmDrag372b
   {
@@ -143578,7 +143578,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       cases.push(`🪞 の字: 2026-12-21 の文と 2026-12-11 の定義の文を並べる・比べる列の数 ${NEED.length - miss.length}/${NEED.length}・書かない語 ${hit.length}`);
     }
     add('behavior.mmDrag372b', bad.length === 0,
-      `**干渉計の主の規約 fieldDistance —— 決定力場に対して光が進んだ距離 ÷ 割る波長**(2026-12-21 の文・割る波長は文に無い —— 主は発光体の c/f₁・名の付いた定数 1 つ): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+      `**干渉計の主の規約 fieldDistance —— 決定力場に対して光が進んだ距離 ÷ 割る波長**(2026-12-21 の文・割る波長は発光体の c/f₁ —— 同じ日の後の答え・名の付いた定数 1 つ): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
   }
   })();   // 第310便c(heap)
 }
