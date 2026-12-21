@@ -2282,7 +2282,7 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.doppler1d371e behavior.boxrotlong37
 # ==== 第372便a の塊(ここから)====
 # 第372便a(統括の検証項目 R587 —— 自転 0 の受け手は gyro の入口を通らず、軸引きずりの回しでそのまま運ばれる): 枝 a の新設 2 本
 #   (behavior.gyrozero372a —— html の入口の字・正本の Z9 の欄・軽い測り直しと否定の対照 / docs.gyrozero372a —— PHYSICS〔第372便a〕・この塊)と、器 gyro-368a の版上げ(Z9 の期待と軸の欄)
-DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyrozero372a docs.gyrozero372a"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyrozero372a docs.gyrozero372a behavior.gyro368a"
 # ==== 第372便a の塊(ここまで)====
 # ==== 第372便e の塊(ここから)====
 # 第372便e(統括の検証項目 R588 —— 光のドップラー効果の読み口と器を 2026-12-14 の並びの式と 2026-12-16 の手順へ戻した): 枝 e の新設 1 本
