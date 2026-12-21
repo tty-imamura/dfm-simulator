@@ -143514,11 +143514,11 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
           Object.values(pd.parameterAudit || {}).map((v) => [].concat(v).join('\n')), [String(pd.name), String((pd.en && pd.en.name) || '')]).join('\n');
         const NEED = ['「装置の名は「光ファイバージャイロ」を使用する」', '「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」',
           '「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」',
-          '「決定力場は、決定力のスカラーの総和であるが、運動引きずりは、その由来は問わず、時間変化量の向きが影響する。つまり、並進は引きずるが、回転は引きずらない。」', '「観測に合わせる」', '発光体の c/f₁ に決まった',
-          '「北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」', '場が台と一緒に回る割合 0', '開いている問い', 'Fiber-Optic Gyroscope'];
+          '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '「観測に合わせる」', '光が保持する波長 λ₀ で割る列', '51.029001',
+          '「北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」', '場が台の回転と一緒に回る割合 0', '開いている問い', 'Fiber-Optic Gyroscope'];
         const miss = NEED.filter((w) => all.indexOf(w) < 0);
         if (miss.length) bad.push('④ 本の字に無い: ' + miss.map((w) => w.slice(0, 24)).join(' / '));
-        const FORBID = ['DFM は、地表に固定した輪が 0 を読む', '回転が箱の内部から検知できる', 'null を予測', '1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '伺っている', '文に無い', 'NOT IN THE TEXT', '一様回転引きずり', '観測と合った', 'GR と同じ'];
+        const FORBID = ['DFM は、地表に固定した輪が 0 を読む', '回転が箱の内部から検知できる', 'null を予測', '1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '伺っている', '回転は引きずらない', 'スカラーの総和', '決まった', 'originator', '原仮定者', '文に無い', 'NOT IN THE TEXT', '一様回転引きずり', '観測と合った', 'GR と同じ'];
         const hit = FORBID.filter((w) => all.indexOf(w) >= 0);
         if (hit.length) bad.push('④ 書かない語: ' + hit.join(','));
         if (!(pd.sampleClass === 'principle' && !pd.abBody && [].concat(pd.notClaim || []).indexOf('cal') >= 0)) bad.push('④ principle・A/B なし・notClaim cal');
@@ -143537,7 +143537,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(J.meta && J.meta.stage === 'ring-372b' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('⑤ 正本の来歴');
     }
     add('behavior.ring372b', bad.length === 0,
-      `**光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy**(2026-12-20・2026-12-21 の文 —— 位相は決定力場に対して光が進んだ距離で数える・割る波長は発光体の c/f₁(同じ日の後の答え)・主は、場が台の回転と一緒に回らない置き方〔割合 0〕): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+      `**光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy**(2026-12-20・2026-12-21 の文 —— 位相は決定力場に対して光が進んだ距離で数える・割る波長は c/f₁ の列と λ₀ の列を並べる(2026-12-21)・主は、場が台の回転に一致しない置き方〔割合 0 —— 地表付近の決定力場についての 2026-12-21 の答え〕): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
   }
   // ---- behavior.mmDrag372b
   {
@@ -143549,6 +143549,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const z = P(Object.assign({}, F6, { beta: 0 })), m = P(Object.assign({}, F6, { beta: 0.5 })), st = P(Object.assign({}, F6, { beta: 0.5, rule: 'stretch' })), df = P({ L: 6, lambda0: 1, c: 6, beta: 0.5 });
       if (!(df && df.ruleName === 'fieldDistance' && m.divisor === 'emitter')) bad.push('① 既定の規約 fieldDistance・割る波長 emitter');
       if (!(E(z.N, 12) && E(z.Nperp, 12) && E(z.dN, 0))) bad.push('② 場と共に運ばれる装置が 12・12・0(ビット)でない');
+      if (!(E(z.NHeld, z.N) && E(z.NperpHeld, z.Nperp))) bad.push('② 場と共に運ばれる装置で λ₀ の列が c/f₁ の列と同じでない(v₁ 0 で λ₀ = c/f₁)');
       if (!(E(m.N, 16) && Math.abs(m.Nperp - 13.856406) <= 5e-7 && Math.abs(m.dN - 2.143594) <= 5e-7)) bad.push('③ 比べる列 16・13.856406・2.143594');
       if (!(E(st.N, 12) && E(st.Nperp, 12) && E(st.dN, 0) && st.perpMatchesN === true && Math.abs(m.N1219 - 12) <= 5e-7 && Math.abs(m.Nperp1219 - 10.392305) <= 5e-7)) bad.push('④ 取り下げた定義(2026-12-21)の列');
       // ⑤ 記録の列を QA の中で別に書いた式と照らす(λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v₁/c)²)・v₁ は光の向きの成分 —— 沿った腕 ±3・直交する腕 β·v = 1.5)
@@ -143569,16 +143570,16 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const ds = (pd && pd.descStruct) || {}, en = (pd && pd.en && pd.en.descStruct) || {};
       const all = [].concat(oc.map((r) => r.q + ' ' + r.model), [ds.summary, ds.observe, en.summary, en.observe].map(String)).join('\n');
       const NEED = ['「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」', '地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」',
-        '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。', '割る波長は 2026-12-21 の答え', '地表の装置は、この置き方に当たらない', '13.856406', '2.143594', '10.392305', '取り下げた定義(2026-12-21)'];
+        '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。', '光が保持する波長 λ₀ で割る列を並べる', '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '23.094011', '地表の装置は、この置き方に当たらない', '13.856406', '2.143594', '10.392305', '取り下げた定義(2026-12-21)'];
       const miss = NEED.filter((w) => all.indexOf(w) < 0);
       if (miss.length) bad.push('⑦ 🪞 の字に無い: ' + miss.map((w) => w.slice(0, 24)).join(' / '));
-      const FORBID = ['1560:', '1561:', '1562:', '伺っている', '取り下げた定義(2026-12-11)', '2026-12-11 の定義を取り下げ', '割る波長は文に無い', '割る波長は、文に無い', 'NOT IN THE TEXT'];
+      const FORBID = ['1560:', '1561:', '1562:', '伺っている', '取り下げた定義(2026-12-11)', '2026-12-11 の定義を取り下げ', '割る波長は文に無い', '割る波長は、文に無い', 'NOT IN THE TEXT', '決まった', 'originator', '回転は引きずらない'];
       const hit = FORBID.filter((w) => all.indexOf(w) >= 0);
       if (hit.length) bad.push('⑦ 🪞 の書かない語: ' + hit.join(','));
       cases.push(`🪞 の字: 2026-12-21 の文と 2026-12-11 の定義の文を並べる・比べる列の数 ${NEED.length - miss.length}/${NEED.length}・書かない語 ${hit.length}`);
     }
     add('behavior.mmDrag372b', bad.length === 0,
-      `**干渉計の主の規約 fieldDistance —— 決定力場に対して光が進んだ距離 ÷ 割る波長**(2026-12-21 の文・割る波長は発光体の c/f₁ —— 同じ日の後の答え・名の付いた定数 1 つ): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+      `**干渉計の主の規約 fieldDistance —— 決定力場に対して光が進んだ距離 ÷ 割る波長**(2026-12-21 の文・割る波長は c/f₁ の列と λ₀ の列を並べる —— 初めの列は名の付いた定数 1 つ): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
   }
   })();   // 第310便c(heap)
 }
@@ -143601,13 +143602,14 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       '地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」',
       '北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」', '地表付近の決定力場は、地球の自転とほぼ一致する」',
       'ただし、シミュレーションで背景側の支配天体を明示していない場合は、規約として無視をする」',
-      '「決定力場は、決定力のスカラーの総和であるが、運動引きずりは、その由来は問わず、時間変化量の向きが影響する。つまり、並進は引きずるが、回転は引きずらない。」', '「観測に合わせる」',
+      '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '「先程の気付きについて撤回する」', '「新たな気付きが有った。「決定力場による空間の決定」と、「決定力場の時間差分による引きずり」を混ぜていた。光は光学的に進むので、天体の位置関係で決まる空間の影響を受けるが、引きずりの影響を受けない。物質は、自分自身の引きずりで慣性移動し、自分以外の引きずりの重みを重力として加速する。つまり、光と物質は別々の作用を考える必要がある。例を挙げると、「物質は局所光速でも、光の軌道にならない」」', '「観測に合わせる」',
       '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。'];
-    const WORDS = ['dfmRingPhase', 'ringFogToy', 'fieldDistance', 'DFM_PHASE_DIVISOR', 'behavior.ring372b', 'behavior.mmDrag372b', 'ring-372b', 'tests/out/ring-w372b.json', '開いている問い', '発光体の c/f₁ を選んだ', '場が台と一緒に回る割合 0'];
+    const WORDS = ['dfmRingPhase', 'ringFogToy', 'fieldDistance', 'DFM_PHASE_DIVISOR', 'behavior.ring372b', 'behavior.mmDrag372b', 'ring-372b', 'tests/out/ring-w372b.json', '開いている問い', '光が保持する波長 λ₀ で割る列', '場が台の回転と一緒に回る割合 0', '51.029001'];
     if (sec) {
       const miss = QUOTES.concat(WORDS).filter((w) => sec.indexOf(w) < 0);
       if (miss.length) bad.push('② 節に無い字: ' + miss.map((w) => w.slice(0, 28)).join(' / '));
-      const fb = ['1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '伺っている', 'DFM は、地表に固定した輪が 0 を読む', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '机の一致', '観測と合った']
+      if (sec.split('回転は引きずらない').length - 1 > 1) bad.push('③ 撤回された文が経過の 1 句より多い');
+      const fb = ['1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '伺っている', 'DFM は、地表に固定した輪が 0 を読む', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '机の一致', '観測と合った', 'スカラーの総和', 'c/f₁ に決まった', '発光体の c/f₁ を選んだ']
         .filter((w) => sec.indexOf(w) >= 0).concat([/\bAN\d/, /裁定\s*\d/, /第\d{2,3}報/, /\bBL-\d/, /\bKC?-\d/].filter((r) => r.test(sec)).map((r) => String(r)));
       if (fb.length) bad.push('③ 書かない語・private の名: ' + fb.join(','));
     }
