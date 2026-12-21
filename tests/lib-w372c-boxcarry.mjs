@@ -14,8 +14,14 @@
 //         1 次の刻みの誤差の式 E1 = ½ · Ω·Δt · Ω·t と、相対 G1_REL(1e-2)の内(1/4 回転と 1 回転)。刻み ½ の比 dPos(Δt) ÷ dPos(Δt/2) が 2 ± G1_RATIO(0.02)。
 //         箱だけの並進(Ω 0・V 1)の止まって置いた質量 0 の粒は、倍精度で |遅れ − 宣言 1 − χ(7.8e-10)| ≤ 1e-12(一様な運びは前進のオイラーで刻みの誤差 0)。
 //     (b) 本の精度(単精度の状態)では、同じ量が、倍精度の値と、丸めの幅 W_R の内。
-//     (c) 空の箱の光(重い天体の無い箱 —— 光の位置を運ぶ場は箱だけ): 箱の座標での光子のずれ ÷ 飛んだ距離が Ω·Δt 以下・刻み ½ の比が 2 ± 0.2(1 次)。
-//         否定の対照: 箱の運びの鍵を外した写し(光の向きを回さない)は、ずれ ÷ 飛んだ距離が 10 · Ω·Δt を越える。
+//     (c) 空の箱の光(重い天体の無い箱 —— 光の位置を運ぶ場は箱だけ): 箱の座標での光子のずれ ÷ 飛んだ距離 dev が、1 次の項 Ω·Δt と、
+//         相対 LIGHT_REL(1e-2)の内(両側 —— 小さ過ぎても落ちる)。刻み ½ の比 dev(Δt) ÷ dev(Δt/2) が 2 ± LIGHT_RATIO(0.02)。物質の (a) と同じ形・同じ幅。
+//         否定の対照: 箱の運びの鍵を外した写し(光の向きを回さない)は、ずれ ÷ 飛んだ距離が 10 · Ω·Δt を越える(前のまま)。
+//     **言い直しの記録(2026-12-21 —— 隠さない。DECL.LIGHT_RESTATED に同じ字・正本の json にも出る)**:
+//         前の宣言は〈dev ≤ Ω·Δt・比 2 ± 0.2〉。その宣言で走らせた数は dev 3.20116e-4(Ω·Δt 3.2e-4 の 1.000363 倍 —— 落ちた)・比 2.000008・否定の対照 5.34231e-2。
+//         訳: 上限を 1 次の項そのものに置き、高い次の項の分を入れていなかった(宣言の形の誤り)。同じ器の物質の門 (a) が走らせる前から持っていた形
+//         〈1 次の項との差が相対 1e-2 の内・比 2 ± 0.02〉に揃えた。幅の 1e-2 は、測った数に合わせて選んだ物ではない。
+//         前の宣言の lib のコミットは、器の初めの試走の後だった(宣言の字は試走の前に書いてあり、結果を見て変えていない)。この言い直しは、走り直しの前にコミットする。
 //   G2 質量の在る物は宣言した遅れと合う: 止まって置く列(回る箱)と、箱だけの並進の列で、遅れの読み = 遅れ(質量 m) − 遅れ(同じ刻み・同じ置き方の質量 0 の写し)が、
 //     宣言 1 − χ と、幅 tol(m) = max(1e-3 × (1 − χ), 2 · W_R) の内(1/4 回転と 1 回転・本の精度)。
 //   丸めの幅 W_R(走らせる前に式で置いた —— 最悪の向きが揃った場合の上限): W_R = N · √2 · ulp(R_max) ÷ 2 ÷ L
@@ -26,7 +32,7 @@
 //   残す門: count(本の粒の数と印)・kf0(kFrame 0 の写しで、共に回して置いた粒が飛ぶ —— 半径の比の最大 > 1.5)・
 //     keep(本の全部の粒で、半径の比 − 1 の最大 < 0.05 —— 本の共に回して置く列は質量 20 まで。質量 200・2000 の共に回して置く列は記録だけ)・rerun・settle・self。
 //   記録だけ(門にしない): 共に回して置く列の遅れ(1 − χ の形に成らない)・1 回転の時刻・半径の外へのずれ・本の粒と単独の写しの一致。
-export const LIB_VERSION = 'w372c-boxcarry-lib-1';
+export const LIB_VERSION = 'w372c-boxcarry-lib-2';
 
 export const DECL = Object.freeze({
   bookId: 'boxrot',
@@ -41,8 +47,16 @@ export const DECL = Object.freeze({
   G1_REL: 1e-2,
   G1_RATIO: 0.02,
   G1_TRANS: 1e-12,
-  LIGHT_RATIO: 0.2,
+  LIGHT_REL: 1e-2,         // 2026-12-21 言い直し(前は〈dev ≤ Ω·Δt〉—— LIGHT_RESTATED)
+  LIGHT_RATIO: 0.02,       // 2026-12-21 言い直し(前は 0.2)
   LIGHT_NEG: 10,
+  LIGHT_RESTATED: Object.freeze({
+    date: '2026-12-21',
+    before: Object.freeze({ rule: 'dev <= Omega*dt; ratio 2 +- 0.2; neg > 10*Omega*dt', dev: 3.20116e-4, omDt: 3.2e-4, factor: 1.000363, ratio: 2.000008, neg: 5.34231e-2, ok: false }),
+    after: 'abs(dev/(Omega*dt) - 1) <= 1e-2 (both sides); ratio 2 +- 0.02; neg > 10*Omega*dt (unchanged)',
+    why: '前の上限は 1 次の項そのもので、高い次の項の分を入れていなかった(宣言の形の誤り)。同じ器の物質の門が走らせる前から持っていた形と幅(相対 1e-2・比 2 ± 0.02)に揃えた —— 測った数に合わせた幅ではない',
+    order: '前の宣言の lib のコミットは器の初めの試走の後(字は試走の前に書いてあり、変えていない)。言い直しは走り直しの前にコミットした',
+  }),
   G2_REL: 1e-3,
   flyMin: 1.5,             // kf0(前の器の窓を写した)
   keepTol: 0.05,           // keep(前の器の窓を写した)
@@ -76,8 +90,10 @@ export function g1Of(rows, ratio, trans) {
 /** G1(c) 空の箱の光 —— dev: 回る箱の光子のずれ ÷ 飛んだ距離(刻み Δt)・devHalf(刻み Δt/2)・neg(鍵を外した写し)・omDt = Ω·Δt */
 export function lightOf(dev, devHalf, neg, omDt) {
   const ratio = dev / devHalf;
-  const ok = Number.isFinite(dev) && dev <= omDt && Math.abs(ratio - 2) <= DECL.LIGHT_RATIO && neg > DECL.LIGHT_NEG * omDt;
-  return { dev: fx(dev), devHalf: fx(devHalf), ratio: Number(ratio.toFixed(6)), neg: fx(neg), bound: fx(omDt), negMin: fx(DECL.LIGHT_NEG * omDt), ok };
+  const rel = dev / omDt - 1;
+  const ok = Number.isFinite(dev) && Math.abs(rel) <= DECL.LIGHT_REL && Math.abs(ratio - 2) <= DECL.LIGHT_RATIO && neg > DECL.LIGHT_NEG * omDt;
+  return { dev: fx(dev), devHalf: fx(devHalf), ratio: Number(ratio.toFixed(6)), neg: fx(neg), omDt: fx(omDt), rel: fx(rel), relMax: DECL.LIGHT_REL,
+    negMin: fx(DECL.LIGHT_NEG * omDt), restated: DECL.LIGHT_RESTATED, ok };
 }
 
 /** G2・G3・round —— cols: { rotRest: [{ m, turn, lagS, lagD, decl, wr }], transRest: [...] }(質量の順・lag は質量 0 の写しを引く前の値) */
@@ -151,9 +167,12 @@ export function selfTest() {
   chk('変異 G1: 比が 2 次(4)なら偽', g1Of([g1row(2.5e-4, 2.5e-4)], { q: 4.0 }, tr).ok === false);
   chk('変異 G1: 単精度が丸めの幅の外なら偽', g1Of([g1row(2.5e-4, 2.5e-4 + 2e-5)], { q: 2.0 }, tr).ok === false);
   chk('変異 G1: 並進の倍精度に遅れが在れば偽', g1Of([g1row(2.5e-4, 2.5e-4)], { q: 2.0 }, [{ turn: 0.25, lagD: 1e-6, lagS: 1e-6, wr: 1e-5, decl: 7.8e-10 }]).ok === false);
-  chk('光: 回す規則は真', lightOf(1.6e-4, 0.8e-4, 5.8e-2, 3.2e-4).ok === true);
+  chk('光: 1 次の項と合えば真', lightOf(3.2e-4 * 1.003, 1.6e-4 * 1.003, 5.8e-2, 3.2e-4).ok === true);
   chk('変異 光: 回さない(ずれ 5.8e-2)は偽', lightOf(5.8e-2, 5.8e-2, 5.8e-2, 3.2e-4).ok === false);
-  chk('変異 光: 否定の対照が効かなければ偽', lightOf(1.6e-4, 0.8e-4, 1e-3, 3.2e-4).ok === false);
+  chk('変異 光: 否定の対照が効かなければ偽', lightOf(3.2e-4, 1.6e-4, 1e-3, 3.2e-4).ok === false);
+  chk('変異 光: 1 次の項より小さ過ぎれば偽(両側)', lightOf(1.6e-4, 0.8e-4, 5.8e-2, 3.2e-4).ok === false);
+  chk('変異 光: 1 次の項より 2% 大きければ偽', lightOf(3.2e-4 * 1.02, 1.6e-4 * 1.02, 5.8e-2, 3.2e-4).ok === false);
+  chk('変異 光: 刻みの比が 2.1 なら偽', lightOf(3.2e-4, 3.2e-4 / 2.1, 5.8e-2, 3.2e-4).ok === false);
   const col = (f) => DECL.masses.flatMap((m) => DECL.turns.map((turn) => { const d = chiOf(m).oneMinusChi; return { m, turn, lagS: f(m, d), lagD: d, decl: d, wr: 1e-6 }; }));
   const ok23 = g23Of({ rotRest: col((m, d) => d), transRest: col((m, d) => d) });
   chk('G2・G3: 宣言どおりは真', ok23.ok === true);

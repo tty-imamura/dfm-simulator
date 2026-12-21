@@ -8,7 +8,7 @@
 //   本      本を受理して組み、粒を置き方で数える(止まって置く列・共に回して置く列)・箱の運びの印・受理の警告。本と回らない写しと kFrame 0 の写しと走り直しを 1/4 回転
 //   単独    本の箱と物理の宣言のまま、粒を 1 つだけ置いた写し(質量 6 つ × 置き方 3 つ〔止まって置く・共に回して置く・箱だけの並進〕× 精度 2 つ〔本の精度・倍精度〕× 刻み)を 1 回転まで走らせ、
 //           1/4 回転と 1 回転の時刻で、遅れ(回転 = 1 − 回った角 ÷ Ωt・並進 = 1 − 動いた x ÷ Vt)と、回る箱 − 回らない写しの相対の位置の差を読む
-//   光      空の箱(質量 1e-6 の粒 2 つだけ —— 光の位置を運ぶ場は箱だけ)に光子 1 本。回る箱と回らない写しの、箱の座標での光子のずれ ÷ 飛んだ距離(刻み Δt・Δt/2)と、
+//   光      空の箱(質量 1e-6 の粒 2 つだけ —— 光の位置を運ぶ場は箱だけ)に光子 1 本(門の形は lib の G1(c) —— 2026-12-21 に言い直した記録も lib)。回る箱と回らない写しの、箱の座標での光子のずれ ÷ 飛んだ距離(刻み Δt・Δt/2)と、
 //           箱の運びの鍵を外した写し(否定の対照)
 // ■ 標準の形(渡す型 —— tests/lib-w361f-unstablefix.mjs の LIST): 重い測り(html の步 —— runAll)は 1 回だけ。settleRun が包むのは、生の値から門を導く部分(deriveAll)だけ。
 //   不安定の数は lib の finish に渡し、門 settle に入る。門が落ちたら終了コード 1。
@@ -28,7 +28,7 @@ import * as L from './lib-w372c-boxcarry.mjs';
 const REGEN_SCOPE = {"presets":["boxrot"],"roots":["HP.allPresets","HP.validatePreset","T","appStepDt","ctx","makeSim","xkLockPhysicsCopy"],"core":true,"consts":[],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w372c-boxcarry-1';
+export const HARNESS_VERSION = 'w372c-boxcarry-2';
 export const OUT_MAIN = 'tests/out/boxcarry-w372c.json';
 export const BOOK_ID = 'boxrot';
 const SELF = fileURLToPath(import.meta.url);
