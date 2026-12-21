@@ -143490,7 +143490,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const u = 0.1, dtW = 4 * Math.PI * 1 * u / (1 - u * u), rel = (a, b) => Math.abs(a / b - 1);
       if (!(rel(J.m.rot.dt, dtW) <= 1e-12 && rel(J.m.rot.dN, 20 * dtW) <= 1e-12 && rel(J.m.turns3.dt, 3 * dtW) <= 1e-12)) bad.push('② 閉じた式(QA の中で別に書いた形)と違う: ' + J.m.rot.dt);
       if (!(Object.is(J.m.stat.dN, 0) && Object.is(J.m.trans.dN, 0) && Object.is(J.m.cmpKR1.dN, 0) && Math.abs(J.m.ctrl.dN - 0.2) <= 2e-13)) bad.push('② 静止・移動・比べる列(場が台と一緒に回る割合 1)の 0 と正対照 0.2');
-      // 第372便b の続き(2026-12-21 の後の文「…つまり、並進は引きずるが、回転は引きずらない。」): 主 = 台に固定した円周が台の回転を読む(場が台と一緒に回る割合 0)
+      // 第372便b の続き(地表付近の決定力場についての 2026-12-21 の答え〈並進にはほぼ一致するが、自転には一致しない〉): 主 = 台に固定した円周が台の回転を読む(場が台と一緒に回る割合 0)
       if (!(Object.is(J.m.plat.dN, J.m.rot.dN) && rel(J.m.plat.dN, 20 * dtW) <= 1e-12 && Object.is(J.m.platNeg.dN, -J.m.plat.dN) && rel(J.m.platTurns3.dN, 3 * 20 * dtW) <= 1e-12)) bad.push('② 主(台に固定・台の回転)が閉じた式と違う: ' + J.m.plat.dN);
       // 比べる列 割合 0.5: 素材の場に対する回転 0.05 —— 同じ閉じた式(QA の中で別に書いた形)
       { const u5 = 0.05; if (!(rel(J.m.cmpKR05.dN, 20 * 4 * Math.PI * u5 / (1 - u5 * u5)) <= 1e-12)) bad.push('② 比べる列 割合 0.5 が閉じた式と違う: ' + J.m.cmpKR05.dN); }
@@ -143501,7 +143501,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(nDiv === 1 && nKR === 1)) bad.push(`③ 名の付いた定数(割る波長 ${nDiv}・kR ${nKR} —— 1 つずつ)`);
       if (/\bsim\.|\bS\.step|photon|\bstep\(/.test(body)) bad.push('③ 読み口の本文に計算の物理の字');
       if (!(J.m.divisor === 'emitter' && J.m.kRDefault === 0 && J.m.kTDefault === 1)) bad.push('③ 主の割る波長と kR・kT');
-      cases.push(`③ 定数 DFM_PHASE_DIVISOR="emitter"・DFM_RING_KR_MAIN=0(各 1 つ —— 2026-12-21 の後の文で 1 → 0)・読み口は計算の物理に繋がない`);
+      cases.push(`③ 定数 DFM_PHASE_DIVISOR="emitter"・DFM_RING_KR_MAIN=0(各 1 つ —— 地表付近の決定力場についての 2026-12-21 の答えで 1 → 0)・読み口は計算の物理に繋がない`);
       // ④ 本の形と字
       const pd = H.HP.allPresets().find((q) => q.id === 'ringFogToy');
       if (!pd) bad.push('④ 本 ringFogToy が無い');
