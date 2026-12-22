@@ -3,7 +3,7 @@
  "libVersion": "w335b-carryledger-lib-1",
  "generator": "tests/exp-w335b-carryledger.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "reuseFrom": null,
  "ruling": "原仮定者の決断(2026-11-12)「自分自身は分母に入る。分子にも入れた場合と、v として別途加算した場合が、同じになる想定。v を分けた方がシンプル」(AN654)「引きずりの運動は相殺するが、エネルギーは相殺しない」(AN653)「座標変換の基準なので観測値」(AN650)・原仮定者の補足(2026-11-12)「太陽や惑星の自転は、銀河の軸引きずりから供給される。供給が無いと減衰するのは想定内」(作業仮説 —— 診断で検査)・原仮定者の回答(2026-11-12 —— AN646 = A・AN651 = A・AN652)・統括の検証項目 R329",
  "declText": {
@@ -6681,28 +6681,28 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.004
+   "wallSec": 0.005
   },
   "book": {
-   "wallSec": 0.007
+   "wallSec": 0.013
   },
   "carry": {
-   "wallSec": 0.044
+   "wallSec": 0.05
   },
   "heat": {
-   "wallSec": 0.11
+   "wallSec": 0.139
   },
   "gal": {
-   "wallSec": 0.463
+   "wallSec": 0.689
   },
   "supply": {
-   "wallSec": 0.498
+   "wallSec": 0.769
   },
   "t1": {
-   "wallSec": 0.503
+   "wallSec": 0.77
   },
   "sync": {
-   "wallSec": 0.503
+   "wallSec": 0.77
   }
  },
  "gates": {
@@ -6719,37 +6719,37 @@
   "syncRead": true
  },
  "ok": true,
- "elapsedS": 2.037,
+ "elapsedS": 2.761,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第335便b",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T10:49:58.338Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T02:52:01.076Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/out/axialfield-w333b.json",
-    "bytes": 1450945,
-    "sha256": "5f6cabab5e212770ad23ca6079b6ded71dc96c2c0d37240701c183882d8ce051",
-    "mtime": "2026-12-20T08:42:38.014Z"
+    "bytes": 1450946,
+    "sha256": "d0e9eb9d335d134cfdb1fd9e5751b553a8592d1bc9af3ae21ad41db9e1a06234",
+    "mtime": "2026-12-22T00:48:55.321Z"
    },
    {
     "file": "tests/out/ledger-w334b.json",
-    "bytes": 520478,
-    "sha256": "974bb38e8d59a78c4f748e3708387568d2237e5e855673965ed72157a0fdf846",
-    "mtime": "2026-12-20T10:49:54.162Z"
+    "bytes": 520479,
+    "sha256": "5e5ee375ae74ca0c3fcecb3a957bc728a1a2d4519aef8774d7e0a3557835b720",
+    "mtime": "2026-12-22T02:51:56.101Z"
    },
    {
     "file": "tests/out/binarylaw-w334d.json",
-    "bytes": 670415,
-    "sha256": "b74199f84e0005b059a585d8de1734a202c606f9aea4af0f358c8c45aa1cc5f0",
-    "mtime": "2026-12-20T10:49:26.346Z"
+    "bytes": 670417,
+    "sha256": "34ce9d03692cea2aac62e81854a10b97e1e7c76f9501671f1a3e9cdd7d27db04",
+    "mtime": "2026-12-22T02:51:27.661Z"
    }
   ],
   "code": [
@@ -6757,97 +6757,97 @@
     "file": "tests/exp-w335b-carryledger.mjs",
     "bytes": 28974,
     "sha256": "6c57bcb0ffd07340159868dddaffd532aca756810cd5fb82a2189f34b0cd05d8",
-    "mtime": "2026-12-20T05:12:54.555Z"
+    "mtime": "2026-12-21T14:19:39.799Z"
    },
    {
     "file": "tests/lib-w335b-carryledger.mjs",
     "bytes": 32539,
     "sha256": "5c0a2f7263fa6e76f840aed4e3031639b10e40219fb0312773968da22d8ccf53",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.847Z"
    },
    {
     "file": "tests/lib-w334b-ledger.mjs",
     "bytes": 45562,
     "sha256": "48f0a572c969b1b8e9c1ddb5bca469fb1f30f0dd4d5b031c393325439e2abe6e",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.847Z"
    },
    {
     "file": "tests/lib-w334a-heightlaw.mjs",
     "bytes": 40171,
     "sha256": "cbece44a92603dd989b5fef6a0e502123274fa46fe2f876be0af96f907cedcf2",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.847Z"
    },
    {
     "file": "tests/lib-w333a-rotdiff.mjs",
     "bytes": 28077,
     "sha256": "467f2829bf0e9d28d2c988d8b2bfa413ee9420ca9ea10f0c47e03be808ceb5ed",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w333b-axialfield.mjs",
     "bytes": 34735,
     "sha256": "8f82bbc80cd0fa03575f50514aa8c542a2ae88c3fdab44f114e025ed6e9c4321",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w332a-eqband.mjs",
     "bytes": 47971,
     "sha256": "9be3334518065ac9cffba8a37a9034ded7fee5dc0255876b9b3808ec23fc99e2",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w331a-coordtwist.mjs",
     "bytes": 33003,
     "sha256": "8a9efb5c6455427b2e540034f16e6956898193a93b14430922b7e26d30fb7713",
-    "mtime": "2026-12-20T05:12:54.599Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w331b-centrifugal.mjs",
     "bytes": 36773,
     "sha256": "5048ac3dec520de47b7ca0bfc4974f12f6217dbd4ca3ee59c1319ec632a2288e",
-    "mtime": "2026-12-20T05:12:54.599Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w330a-spinclass.mjs",
     "bytes": 34905,
     "sha256": "5d351af12e51232a7562d4e0b395f030fccf3eb8b65a92ccd1cd6534a28eb997",
-    "mtime": "2026-12-20T05:12:54.599Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w330b-dragweight.mjs",
     "bytes": 43091,
     "sha256": "16dc19e6e053fecf8c9dbb0a137009d99ee313575952dee677e5980c062338eb",
-    "mtime": "2026-12-20T05:12:54.599Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w326d-axialheat.mjs",
     "bytes": 32001,
     "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
-    "mtime": "2026-12-20T05:12:54.595Z"
+    "mtime": "2026-12-21T14:19:39.839Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "193d23649aabea5bbd1100c4efb15cfc82f561cec999a46c4c1606918ab7dd1e",
@@ -6885,16 +6885,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1351,
-   "segments": 1182,
-   "closureShare": 0.2822
+   "names": 1354,
+   "segments": 1185,
+   "closureShare": 0.2815
   },
-  "scopeSha256": "6716764a0d34fac09021d303277ccbb0efae38f4c9bb8750d60ba2174b768ade",
+  "scopeSha256": "6d416a9b4436725085eb6bdcb2bef85e295164e7ca2f9718f1648fe6e7ebdab5",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/axialfield-w333b.json",
-    "stableSha256": "f70d857533ab74d4bc5fb9d3257a2b32a94f885eb8cea8dcb061c159002ddd7d",
+    "stableSha256": "9e0f2c60976b1f800434a48410c1493ae987ce8d4528de5c5281cb951a3f877d",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -6906,7 +6906,7 @@
    },
    {
     "file": "tests/out/ledger-w334b.json",
-    "stableSha256": "c239de437ccdc063afc85471bc7d4a7f004b838771796090debb200927072abe",
+    "stableSha256": "ba1c63fbb06cfa3dd1e1fbffa9abb0490bdcdc67aac4f5238b95c3ba018dbefd",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -6918,7 +6918,7 @@
    },
    {
     "file": "tests/out/binarylaw-w334d.json",
-    "stableSha256": "47a0505e2367bf9d3acb8c91964f1140e9c629cfc7b2fb2bee9866958c812a0a",
+    "stableSha256": "73befd33c85bf14c0efe1aa5c57cc0f579049e9c020a9a61586ee938b35d14e9",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
