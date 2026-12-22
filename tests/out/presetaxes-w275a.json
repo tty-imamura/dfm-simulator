@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第275便a(R33 の処置 P1・対照の軸)",
   "target": "beta/index.html",
-  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-  "generatedAt": "2026-12-21T00:17:48.706Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:39:55.962Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831291,
-    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-    "mtime": "2026-12-20T23:40:19.820Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -18,13 +18,13 @@
     "file": "tests/exp-w275a-presetaxes.mjs",
     "bytes": 7009,
     "sha256": "c135e99ed3293098ac52f18d38b8c17eeb9d10f7af00c65a45740896a710994a",
-    "mtime": "2026-12-20T05:12:54.519Z"
+    "mtime": "2026-12-21T14:19:39.767Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    }
   ],
   "codeSha256": "dbd5d6c145e45db1ef862869cdf4c1e7c1661678cf035454d9a67a90214d0c96",
@@ -56,14 +56,14 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1337,
-   "segments": 1168,
-   "closureShare": 0.2797
+   "names": 1340,
+   "segments": 1171,
+   "closureShare": 0.279
   },
-  "scopeSha256": "467705c028e07dccc57a837a8b3b98fc43a5be86d6369316c9ad788bfd816a0f",
+  "scopeSha256": "eb36585c47f9274118600786c533052eaf1fdddbf00d73de2fc5cae88790680f",
   "scopeComplete": true
  },
- "nPresets": 191,
+ "nPresets": 192,
  "kFrameValues": [
   0,
   1
@@ -274,7 +274,7 @@
   {
    "id": "boxrot",
    "emoji": "🌀",
-   "name": "箱宇宙 — 回る背景の箱(座標変換)",
+   "name": "箱宇宙 — 箱だけが回る(自分の重みで遅れる)",
    "sampleClass": "principle",
    "kFrame": 1,
    "kFrameApprox": null,
@@ -288,9 +288,9 @@
    "frameWeightDeclared": true,
    "softening": 4,
    "geoPN": 0,
-   "nBodyDecl": 6,
-   "presetSigHash": "77cfaa36",
-   "bodiesSha256": "32146da0e16ae2de60f4e6f21e8b6be4166b0b53d45bc27c0093f811278299af"
+   "nBodyDecl": 10,
+   "presetSigHash": "ca2408d4",
+   "bodiesSha256": "16a8b1c41affbc9aac12199b50bf2f7d09616053cbe88e539a101c034f9ea1bc"
   },
   {
    "id": "boxexpand",
@@ -3088,7 +3088,7 @@
   {
    "id": "inertialDragPair",
    "emoji": "🐌",
-   "name": "慣性引きずりの 2 体 — 座標の差分で動かす並進引きずり",
+   "name": "慣性引きずりの 2 体 — 座標の差分で動かす運動引きずり",
    "sampleClass": "principle",
    "kFrame": 0,
    "kFrameApprox": null,
@@ -4052,9 +4052,30 @@
    "bodiesSha256": "40e36fa15e036facfece39db0516cceec0c02b717c8d58452f066118d6fbe84f"
   },
   {
+   "id": "ringFogToy",
+   "emoji": "➿",
+   "name": "光ファイバージャイロ — 円周の 2 方向の位相",
+   "sampleClass": "principle",
+   "kFrame": 1,
+   "kFrameApprox": null,
+   "massFactor": 1,
+   "massCalibrationDeclared": false,
+   "D0": 2,
+   "D0pull": 0.00275,
+   "D0eff": 0.00275,
+   "q": 2,
+   "frameWeight": "pull",
+   "frameWeightDeclared": true,
+   "softening": 0.05,
+   "geoPN": 0,
+   "nBodyDecl": 9,
+   "presetSigHash": "502dae3d",
+   "bodiesSha256": "1fe1c21c7721380cef1e56223bda5e7676cac54a6e9c9b25f98fe2b8a76302d7"
+  },
+  {
    "id": "starSeed",
    "emoji": "🌱",
-   "name": "星の種ローター — 圧縮とパワーボール",
+   "name": "星の種ローター — 圧縮とジャイロボール",
    "sampleClass": "principle",
    "kFrame": 1,
    "kFrameApprox": null,

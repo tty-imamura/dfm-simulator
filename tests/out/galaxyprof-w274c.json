@@ -9,14 +9,14 @@
   "doNotWrite": "**「N 倍速い」「モバイルで 60fps」とは書かない。** 本器は ms/步 を測るだけで、合否も速さの主張も出さない。**V8 の最適化状態(JIT)と機械の混みぐあいに依存する**ので、同じ html でも巡ごとに数割動く(spreadRel 欄)。比は**同じ走行の中で交互に測った 2 セル**でだけ読む。",
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:44:14.786Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:35:30.816Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -24,40 +24,40 @@
     "file": "tests/exp-w274c-galaxyprof.mjs",
     "bytes": 14164,
     "sha256": "a340e7a95d5c557031ed4ae1516665cac1dbd6c849d45e86eb2b03f7a0eff181",
-    "mtime": "2026-12-20T05:12:54.519Z"
+    "mtime": "2026-12-21T14:19:39.767Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    }
   ],
   "codeSha256": "e7d3b7b922650759e0ca2581b7701111229b3c064eaf005efd66a77b23747fa4",
   "comparedWith": [
    {
-    "file": "beta/_w371_base.html",
-    "bytes": 7821012,
-    "sha256": "26d3ebb29487635ab303cfd16789af8485cfb50dfae329989f03d0008c86e5ea",
-    "mtime": "2026-12-20T04:53:22.607Z"
+    "file": "beta/_w372_base.html",
+    "bytes": 7831291,
+    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+    "mtime": "2026-12-21T14:17:21.759Z"
    }
   ]
  },
  "ratioLastOverFirst": {
-  "stepTotal": 0.9439613526498062,
-  "stepCoreNoToy": 1.1885830785110387,
-  "bdBuild": 1.2499999930150807,
-  "pass1Gravity": 0.9587301587656375,
-  "onePassAll": 0.9903147699892733,
-  "onePassMesh": 1.0500705218720228,
-  "srcArraysOnly": 1.0884353742048263,
-  "localOnly": 1.0033167495730093,
-  "localPrebuilt": 0.9878618114187965,
-  "renderFrame": 1.4329896905949524
+  "stepTotal": 1.1041405269757305,
+  "stepCoreNoToy": 1.3353765323971214,
+  "bdBuild": 1,
+  "pass1Gravity": 0.888888888893311,
+  "onePassAll": 0.9679456046642523,
+  "onePassMesh": 1.261664564946804,
+  "srcArraysOnly": 1.0687285223365497,
+  "localOnly": 0.8850793650817304,
+  "localPrebuilt": 1.0445372303436673,
+  "renderFrame": 0.6521739130491371
  },
  "targets": [
   {
-   "target": "beta/_w371_base.html",
+   "target": "beta/_w372_base.html",
    "info": {
     "n": 351,
     "geoPN": 4,
@@ -68,190 +68,190 @@
     "nPinned": 1
    },
    "warmMs": {
-    "stepTotal": 310,
-    "stepCoreNoToy": 250.60000000149012,
-    "bdBuild": 4.900000002235174,
-    "pass1Gravity": 86.20000000298023,
-    "onePassAll": 254.5,
-    "onePassMesh": 209.39999999850988,
-    "srcArraysOnly": 35.80000000074506,
-    "localOnly": 167.19999999925494,
-    "localPrebuilt": 167.69999999925494,
-    "renderFrame": 89
+    "stepTotal": 311,
+    "stepCoreNoToy": 219,
+    "bdBuild": 4,
+    "pass1Gravity": 85.3000000002794,
+    "onePassAll": 236.39999999990687,
+    "onePassMesh": 188.8000000002794,
+    "srcArraysOnly": 30.800000000279397,
+    "localOnly": 224.20000000018626,
+    "localPrebuilt": 228.3000000002794,
+    "renderFrame": 77.39999999990687
    },
    "rounds": [
     {
-     "stepTotal": 10.963333333407839,
-     "stepCoreNoToy": 7.803333333383004,
-     "bdBuild": 0.0633333332836628,
-     "pass1Gravity": 2.180000000074506,
-     "onePassAll": 6.346666666741172,
-     "onePassMesh": 5.506666666641832,
-     "srcArraysOnly": 1.3066666666418314,
-     "localOnly": 3.960000000024835,
-     "localPrebuilt": 3.569999999925494,
-     "renderFrame": 1.6699999999254942
+     "stepTotal": 7.970000000003105,
+     "stepCoreNoToy": 8.353333333336439,
+     "bdBuild": 0.08333333333333333,
+     "pass1Gravity": 2.430000000012418,
+     "onePassAll": 6.863333333330229,
+     "onePassMesh": 3.846666666663562,
+     "srcArraysOnly": 0.7733333333395421,
+     "localOnly": 4.329999999996896,
+     "localPrebuilt": 4.789999999990687,
+     "renderFrame": 1.6433333333426465
     },
     {
-     "stepTotal": 6.133333333333334,
-     "stepCoreNoToy": 5.9,
-     "bdBuild": 0.013333333283662796,
-     "pass1Gravity": 2.1,
-     "onePassAll": 8.886666666716337,
-     "onePassMesh": 7.790000000099341,
-     "srcArraysOnly": 0.8066666666418314,
-     "localOnly": 5.160000000024835,
-     "localPrebuilt": 5.610000000024836,
-     "renderFrame": 0.8833333333333333
+     "stepTotal": 7.003333333336438,
+     "stepCoreNoToy": 6.966666666666667,
+     "bdBuild": 0.030000000012417635,
+     "pass1Gravity": 1.6066666666728755,
+     "onePassAll": 5.459999999993792,
+     "onePassMesh": 7.016666666666667,
+     "srcArraysOnly": 0.7400000000062088,
+     "localOnly": 5.6566666666728755,
+     "localPrebuilt": 4.303333333336438,
+     "renderFrame": 0.6599999999937912
     },
     {
-     "stepTotal": 12.02000000004967,
-     "stepCoreNoToy": 6.539999999975165,
-     "bdBuild": 0.013333333407839138,
-     "pass1Gravity": 1.5066666666418314,
-     "onePassAll": 5.210000000024835,
-     "onePassMesh": 5.263333333283663,
-     "srcArraysOnly": 0.9799999999503295,
-     "localOnly": 3.786666666592161,
-     "localPrebuilt": 3.486666666592161,
-     "renderFrame": 0.4766666665673256
+     "stepTotal": 10.733333333333333,
+     "stepCoreNoToy": 8.193333333327125,
+     "bdBuild": 0.013333333330228925,
+     "pass1Gravity": 2.729999999996896,
+     "onePassAll": 6.276666666660458,
+     "onePassMesh": 4.746666666663562,
+     "srcArraysOnly": 0.886666666654249,
+     "localOnly": 3.9299999999968955,
+     "localPrebuilt": 4.086666666669771,
+     "renderFrame": 0.45
     },
     {
-     "stepTotal": 6.9,
-     "stepCoreNoToy": 6.693333333358169,
-     "bdBuild": 0.013333333283662796,
-     "pass1Gravity": 1.726666666691502,
-     "onePassAll": 5.506666666641832,
-     "onePassMesh": 4.716666666666667,
-     "srcArraysOnly": 1.0299999999503295,
-     "localOnly": 4.153333333383004,
-     "localPrebuilt": 4.676666666691502,
-     "renderFrame": 0.9099999999006589
+     "stepTotal": 5.483333333333333,
+     "stepCoreNoToy": 7.4033333333364375,
+     "bdBuild": 0.03333333333333333,
+     "pass1Gravity": 3.3666666666666667,
+     "onePassAll": 7.520000000003105,
+     "onePassMesh": 5.2866666666542494,
+     "srcArraysOnly": 0.9700000000031044,
+     "localOnly": 4.826666666660458,
+     "localPrebuilt": 4.976666666660458,
+     "renderFrame": 1.07333333332402
     },
     {
-     "stepTotal": 7.006666666641832,
-     "stepCoreNoToy": 11.283333333333333,
-     "bdBuild": 0.009999999900658925,
-     "pass1Gravity": 2.1899999999751647,
-     "onePassAll": 7.483333333333333,
-     "onePassMesh": 4.726666666691502,
-     "srcArraysOnly": 0.9666666666666667,
-     "localOnly": 4.020000000049671,
-     "localPrebuilt": 3.389999999975165,
-     "renderFrame": 0.6466666667411725
+     "stepTotal": 6.593333333342646,
+     "stepCoreNoToy": 7.613333333345751,
+     "bdBuild": 0.013333333330228925,
+     "pass1Gravity": 2.613333333330229,
+     "onePassAll": 7.913333333345751,
+     "onePassMesh": 6.1533333333364375,
+     "srcArraysOnly": 1.7700000000031044,
+     "localOnly": 9.556666666672875,
+     "localPrebuilt": 5.233333333333333,
+     "renderFrame": 1.3666666666666667
     },
     {
-     "stepTotal": 5.986666666592161,
-     "stepCoreNoToy": 5.903333333383004,
-     "bdBuild": 0.013333333407839138,
-     "pass1Gravity": 1.9933333333581686,
-     "onePassAll": 5.360000000024836,
-     "onePassMesh": 4.373333333432674,
-     "srcArraysOnly": 1.7699999999254943,
-     "localOnly": 3.7699999999254943,
-     "localPrebuilt": 3.640000000099341,
-     "renderFrame": 0.47999999995032944
+     "stepTotal": 12.770000000003105,
+     "stepCoreNoToy": 8.853333333336439,
+     "bdBuild": 0.010000000009313226,
+     "pass1Gravity": 3.1100000000093133,
+     "onePassAll": 8.483333333333333,
+     "onePassMesh": 7.489999999990687,
+     "srcArraysOnly": 1.4399999999906867,
+     "localOnly": 6.67666666667598,
+     "localPrebuilt": 4.956666666672875,
+     "renderFrame": 1.2333333333333334
     },
     {
-     "stepTotal": 6.743333333358168,
-     "stepCoreNoToy": 5.979999999950329,
-     "bdBuild": 0.013333333407839138,
-     "pass1Gravity": 2.5466666667411726,
-     "onePassAll": 5.363333333283663,
-     "onePassMesh": 4.429999999950329,
-     "srcArraysOnly": 0.8533333333830039,
-     "localOnly": 4.030000000074506,
-     "localPrebuilt": 3.3200000000496703,
-     "renderFrame": 0.42000000004967053
+     "stepTotal": 9.240000000006209,
+     "stepCoreNoToy": 5.839999999990686,
+     "bdBuild": 0.009999999993791182,
+     "pass1Gravity": 2.783333333333333,
+     "onePassAll": 5.6266666666759795,
+     "onePassMesh": 5,
+     "srcArraysOnly": 1.17666666667598,
+     "localOnly": 5.25,
+     "localPrebuilt": 4.563333333330229,
+     "renderFrame": 0.7433333333271245
     }
    ],
    "cell": {
     "stepTotal": {
-     "medianMs": 6.9,
-     "minMs": 5.986666666592161,
-     "maxMs": 12.02000000004967,
-     "spreadRel": 0.874396135283697
+     "medianMs": 7.970000000003105,
+     "minMs": 5.483333333333333,
+     "maxMs": 12.770000000003105,
+     "spreadRel": 0.9142618151401422
     },
     "stepCoreNoToy": {
-     "medianMs": 6.539999999975165,
-     "minMs": 5.9,
-     "maxMs": 11.283333333333333,
-     "spreadRel": 0.8231396534180085
+     "medianMs": 7.613333333345751,
+     "minMs": 5.839999999990686,
+     "maxMs": 8.853333333336439,
+     "spreadRel": 0.3957968476367124
     },
     "bdBuild": {
-     "medianMs": 0.013333333407839138,
-     "minMs": 0.009999999900658925,
-     "maxMs": 0.0633333332836628,
-     "spreadRel": 3.9999999813735485
+     "medianMs": 0.013333333330228925,
+     "minMs": 0.009999999993791182,
+     "maxMs": 0.08333333333333333,
+     "spreadRel": 5.500000001746229
     },
     "pass1Gravity": {
-     "medianMs": 2.1,
-     "minMs": 1.5066666666418314,
-     "maxMs": 2.5466666667411726,
-     "spreadRel": 0.4952380952854006
+     "medianMs": 2.729999999996896,
+     "minMs": 1.6066666666728755,
+     "maxMs": 3.3666666666666667,
+     "spreadRel": 0.6446886446871034
     },
     "onePassAll": {
-     "medianMs": 5.506666666641832,
-     "minMs": 5.210000000024835,
-     "maxMs": 8.886666666716337,
-     "spreadRel": 0.6676755448017101
+     "medianMs": 6.863333333330229,
+     "minMs": 5.459999999993792,
+     "maxMs": 8.483333333333333,
+     "spreadRel": 0.4405050995639983
     },
     "onePassMesh": {
-     "medianMs": 4.726666666691502,
-     "minMs": 4.373333333432674,
-     "maxMs": 7.790000000099341,
-     "spreadRel": 0.7228490832119989
+     "medianMs": 5.2866666666542494,
+     "minMs": 3.846666666663562,
+     "maxMs": 7.489999999990687,
+     "spreadRel": 0.6891551071883384
     },
     "srcArraysOnly": {
-     "medianMs": 0.9799999999503295,
-     "minMs": 0.8066666666418314,
-     "maxMs": 1.7699999999254943,
-     "spreadRel": 0.9829931972780497
+     "medianMs": 0.9700000000031044,
+     "minMs": 0.7400000000062088,
+     "maxMs": 1.7700000000031044,
+     "spreadRel": 1.061855670096494
     },
     "localOnly": {
-     "medianMs": 4.020000000049671,
-     "minMs": 3.7699999999254943,
-     "maxMs": 5.160000000024835,
-     "spreadRel": 0.3457711442990464
+     "medianMs": 5.25,
+     "minMs": 3.9299999999968955,
+     "maxMs": 9.556666666672875,
+     "spreadRel": 1.0717460317478056
     },
     "localPrebuilt": {
-     "medianMs": 3.569999999925494,
-     "minMs": 3.3200000000496703,
-     "maxMs": 5.610000000024836,
-     "spreadRel": 0.6414565826394839
+     "medianMs": 4.789999999990687,
+     "minMs": 4.086666666669771,
+     "maxMs": 5.233333333333333,
+     "spreadRel": 0.23938761308262876
     },
     "renderFrame": {
-     "medianMs": 0.6466666667411725,
-     "minMs": 0.42000000004967053,
-     "maxMs": 1.6699999999254942,
-     "spreadRel": 1.9329896903069148
+     "medianMs": 1.07333333332402,
+     "minMs": 0.45,
+     "maxMs": 1.6433333333426465,
+     "spreadRel": 1.1118012422543488
     }
    },
    "derived": {
-    "toyStep": 0.36000000002483556,
-    "gravityReSumInPass2": 0.7799999999503298,
-    "srcArrayShare": 0.45000000012417685
+    "toyStep": 0.3566666666573539,
+    "gravityReSumInPass2": 1.5766666666759797,
+    "srcArrayShare": 0.4600000000093134
    },
    "shareOfStepTotal": {
     "stepTotal": 1,
-    "stepCoreNoToy": 0.9478260869529224,
-    "bdBuild": 0.0019323671605563967,
-    "pass1Gravity": 0.30434782608695654,
-    "onePassAll": 0.7980676328466422,
-    "onePassMesh": 0.6850241545929713,
-    "srcArraysOnly": 0.14202898550004775,
-    "localOnly": 0.5826086956593726,
-    "localPrebuilt": 0.5173913043370281,
-    "renderFrame": 0.09371980677408295,
-    "toyStep": 0.052173913047077615
+    "stepCoreNoToy": 0.9552488498548036,
+    "bdBuild": 0.0016729401919979587,
+    "pass1Gravity": 0.34253450439094507,
+    "onePassAll": 0.8611459640310609,
+    "onePassMesh": 0.6633207862800741,
+    "srcArraysOnly": 0.12170639899657798,
+    "localOnly": 0.6587202007525664,
+    "localPrebuilt": 0.6010037641140302,
+    "renderFrame": 0.13467168548602282,
+    "toyStep": 0.04475115014519636
    },
    "perFrame": {
     "stepsPerFrame": 6,
     "SUBSTEPS": 2,
     "timeScale": 3,
-    "stepTotalMsPerFrame": 41.400000000000006,
-    "renderMsPerFrame": 0.6466666667411725,
-    "totalMsPerFrame": 42.04666666674118
+    "stepTotalMsPerFrame": 47.82000000001863,
+    "renderMsPerFrame": 1.07333333332402,
+    "totalMsPerFrame": 48.89333333334265
    },
    "pageErrors": []
   },
@@ -267,190 +267,190 @@
     "nPinned": 1
    },
    "warmMs": {
-    "stepTotal": 302.70000000298023,
-    "stepCoreNoToy": 256,
-    "bdBuild": 4.099999997764826,
-    "pass1Gravity": 83.60000000149012,
-    "onePassAll": 240.90000000223517,
-    "onePassMesh": 214.59999999776483,
-    "srcArraysOnly": 41.19999999925494,
-    "localOnly": 187.79999999701977,
-    "localPrebuilt": 132.40000000223517,
-    "renderFrame": 92.60000000149012
+    "stepTotal": 276.29999999981374,
+    "stepCoreNoToy": 248.20000000018626,
+    "bdBuild": 2.900000000372529,
+    "pass1Gravity": 103.10000000009313,
+    "onePassAll": 329.20000000018626,
+    "onePassMesh": 269.1999999997206,
+    "srcArraysOnly": 44.6999999997206,
+    "localOnly": 238.60000000009313,
+    "localPrebuilt": 248.79999999981374,
+    "renderFrame": 87.5
    },
    "rounds": [
     {
-     "stepTotal": 8.933333333333334,
-     "stepCoreNoToy": 7.773333333432674,
-     "bdBuild": 0.1566666666418314,
-     "pass1Gravity": 1.8833333333333333,
-     "onePassAll": 5.1,
-     "onePassMesh": 6.446666666616996,
-     "srcArraysOnly": 1.1,
-     "localOnly": 4.15,
-     "localPrebuilt": 3.526666666691502,
-     "renderFrame": 2.0566666667660076
+     "stepTotal": 8.029999999996896,
+     "stepCoreNoToy": 7.703333333336437,
+     "bdBuild": 0.06000000000931323,
+     "pass1Gravity": 1.763333333330229,
+     "onePassAll": 6.5700000000031045,
+     "onePassMesh": 5.063333333330229,
+     "srcArraysOnly": 0.8033333333364377,
+     "localOnly": 4.25,
+     "localPrebuilt": 5.003333333336438,
+     "renderFrame": 1.4666666666666666
     },
     {
-     "stepTotal": 6.3566666667660074,
-     "stepCoreNoToy": 9.55,
-     "bdBuild": 0.016666666666666666,
-     "pass1Gravity": 2.933333333333333,
-     "onePassAll": 9.040000000099342,
-     "onePassMesh": 4.816666666666666,
-     "srcArraysOnly": 0.8233333333084981,
-     "localOnly": 6.219999999925494,
-     "localPrebuilt": 5.326666666691502,
-     "renderFrame": 2
+     "stepTotal": 6.756666666672875,
+     "stepCoreNoToy": 6.436666666669771,
+     "bdBuild": 0.02999999999689559,
+     "pass1Gravity": 1.55,
+     "onePassAll": 5.833333333333333,
+     "onePassMesh": 6.303333333336438,
+     "srcArraysOnly": 0.8033333333364377,
+     "localOnly": 4,
+     "localPrebuilt": 5.203333333336437,
+     "renderFrame": 0.6166666666666667
     },
     {
-     "stepTotal": 9.996666666741172,
-     "stepCoreNoToy": 8.62999999995033,
-     "bdBuild": 0.016666666666666666,
-     "pass1Gravity": 2.146666666616996,
-     "onePassAll": 5.72000000004967,
-     "onePassMesh": 6.640000000099341,
-     "srcArraysOnly": 1.376666666691502,
-     "localOnly": 4.626666666567326,
-     "localPrebuilt": 3.5299999999503293,
-     "renderFrame": 0.9266666666915019
+     "stepTotal": 10.556666666657353,
+     "stepCoreNoToy": 10.57333333332402,
+     "bdBuild": 0.009999999993791182,
+     "pass1Gravity": 2.0733333333240203,
+     "onePassAll": 5.996666666679085,
+     "onePassMesh": 7.356666666657353,
+     "srcArraysOnly": 1.2066666666728756,
+     "localOnly": 4.159999999993791,
+     "localPrebuilt": 3.823333333339542,
+     "renderFrame": 0.6433333333271245
     },
     {
-     "stepTotal": 6.110000000024836,
-     "stepCoreNoToy": 6.089999999975165,
-     "bdBuild": 0.016666666666666666,
-     "pass1Gravity": 2.013333333407839,
-     "onePassAll": 5.453333333383004,
-     "onePassMesh": 5.143333333358169,
-     "srcArraysOnly": 0.973333333308498,
-     "localOnly": 4.013333333283663,
-     "localPrebuilt": 4.196666666741172,
-     "renderFrame": 0.9066666667660077
+     "stepTotal": 8.866666666666667,
+     "stepCoreNoToy": 10.166666666666666,
+     "bdBuild": 0.010000000009313226,
+     "pass1Gravity": 3.4266666666759797,
+     "onePassAll": 6.896666666663562,
+     "onePassMesh": 6.670000000003104,
+     "srcArraysOnly": 0.7433333333271245,
+     "localOnly": 5.813333333330229,
+     "localPrebuilt": 6.640000000006209,
+     "renderFrame": 0.9299999999968956
     },
     {
-     "stepTotal": 8.813333333283662,
-     "stepCoreNoToy": 9.736666666716337,
-     "bdBuild": 0.01000000002483527,
-     "pass1Gravity": 2.316666666666667,
-     "onePassAll": 6.853333333258828,
-     "onePassMesh": 4.626666666691502,
-     "srcArraysOnly": 1.0666666666666667,
-     "localOnly": 4.033333333333333,
-     "localPrebuilt": 3.316666666666667,
-     "renderFrame": 0.9366666667163372
+     "stepTotal": 8.253333333336437,
+     "stepCoreNoToy": 11.30999999999379,
+     "bdBuild": 0.013333333330228925,
+     "pass1Gravity": 2.8833333333333333,
+     "onePassAll": 11.870000000003104,
+     "onePassMesh": 8.67333333332402,
+     "srcArraysOnly": 1.9966666666635622,
+     "localOnly": 7.033333333333333,
+     "localPrebuilt": 3.839999999990687,
+     "renderFrame": 0.7
     },
     {
-     "stepTotal": 5.839999999975165,
-     "stepCoreNoToy": 5.943333333358169,
-     "bdBuild": 0.009999999900658925,
-     "pass1Gravity": 1.9,
-     "onePassAll": 5.010000000024835,
-     "onePassMesh": 4.9633333334078396,
-     "srcArraysOnly": 1.7066666666418313,
-     "localOnly": 3.6799999999503297,
-     "localPrebuilt": 3.460000000024835,
-     "renderFrame": 0.42666666669150194
+     "stepTotal": 9.356666666672876,
+     "stepCoreNoToy": 10.943333333327125,
+     "bdBuild": 0.013333333330228925,
+     "pass1Gravity": 3.5166666666666666,
+     "onePassAll": 9.806666666672875,
+     "onePassMesh": 6.979999999996895,
+     "srcArraysOnly": 1.2833333333333334,
+     "localOnly": 6.553333333336438,
+     "localPrebuilt": 5.353333333336438,
+     "renderFrame": 0.5166666666666667
     },
     {
-     "stepTotal": 6.513333333283663,
-     "stepCoreNoToy": 6.086666666716337,
-     "bdBuild": 0.01000000002483527,
-     "pass1Gravity": 1.6200000000496706,
-     "onePassAll": 4.793333333358168,
-     "onePassMesh": 4.75,
-     "srcArraysOnly": 0.9266666666915019,
-     "localOnly": 3.8299999999503296,
-     "localPrebuilt": 3.280000000074506,
-     "renderFrame": 0.48333333333333334
+     "stepTotal": 8.8,
+     "stepCoreNoToy": 6.909999999993791,
+     "bdBuild": 0.013333333330228925,
+     "pass1Gravity": 2.4266666666759797,
+     "onePassAll": 6.643333333342647,
+     "onePassMesh": 6.540000000006208,
+     "srcArraysOnly": 1.036666666669771,
+     "localOnly": 4.646666666679084,
+     "localPrebuilt": 3.520000000003104,
+     "renderFrame": 0.7799999999968956
     }
    ],
    "cell": {
     "stepTotal": {
-     "medianMs": 6.513333333283663,
-     "minMs": 5.839999999975165,
-     "maxMs": 9.996666666741172,
-     "spreadRel": 0.6381780962330152
+     "medianMs": 8.8,
+     "minMs": 6.756666666672875,
+     "maxMs": 10.556666666657353,
+     "spreadRel": 0.4318181818164179
     },
     "stepCoreNoToy": {
-     "medianMs": 7.773333333432674,
-     "minMs": 5.943333333358169,
-     "maxMs": 9.736666666716337,
-     "spreadRel": 0.4879931389334936
+     "medianMs": 10.166666666666666,
+     "minMs": 6.436666666669771,
+     "maxMs": 11.30999999999379,
+     "spreadRel": 0.4793442622941659
     },
     "bdBuild": {
-     "medianMs": 0.016666666666666666,
-     "minMs": 0.009999999900658925,
-     "maxMs": 0.1566666666418314,
-     "spreadRel": 8.80000000447035
+     "medianMs": 0.013333333330228925,
+     "minMs": 0.009999999993791182,
+     "maxMs": 0.06000000000931323,
+     "spreadRel": 3.750000002037268
     },
     "pass1Gravity": {
-     "medianMs": 2.013333333407839,
-     "minMs": 1.6200000000496706,
-     "maxMs": 2.933333333333333,
-     "spreadRel": 0.6523178807458914
+     "medianMs": 2.4266666666759797,
+     "minMs": 1.55,
+     "maxMs": 3.5166666666666666,
+     "spreadRel": 0.81043956043645
     },
     "onePassAll": {
-     "medianMs": 5.453333333383004,
-     "minMs": 4.793333333358168,
-     "maxMs": 9.040000000099342,
-     "spreadRel": 0.778728606363538
+     "medianMs": 6.643333333342647,
+     "minMs": 5.833333333333333,
+     "maxMs": 11.870000000003104,
+     "spreadRel": 0.9086803813338648
     },
     "onePassMesh": {
-     "medianMs": 4.9633333334078396,
-     "minMs": 4.626666666691502,
-     "maxMs": 6.640000000099341,
-     "spreadRel": 0.4056413700559333
+     "medianMs": 6.670000000003104,
+     "minMs": 5.063333333330229,
+     "maxMs": 8.67333333332402,
+     "spreadRel": 0.5412293853061636
     },
     "srcArraysOnly": {
-     "medianMs": 1.0666666666666667,
-     "minMs": 0.8233333333084981,
-     "maxMs": 1.7066666666418313,
-     "spreadRel": 0.8281249999999999
+     "medianMs": 1.036666666669771,
+     "minMs": 0.7433333333271245,
+     "maxMs": 1.9966666666635622,
+     "spreadRel": 1.2090032154334576
     },
     "localOnly": {
-     "medianMs": 4.033333333333333,
-     "minMs": 3.6799999999503297,
-     "maxMs": 6.219999999925494,
-     "spreadRel": 0.6297520661095449
+     "medianMs": 4.646666666679084,
+     "minMs": 4,
+     "maxMs": 7.033333333333333,
+     "spreadRel": 0.6527977044458881
     },
     "localPrebuilt": {
-     "medianMs": 3.526666666691502,
-     "minMs": 3.280000000074506,
-     "maxMs": 5.326666666691502,
-     "spreadRel": 0.5803402646321125
+     "medianMs": 5.003333333336438,
+     "minMs": 3.520000000003104,
+     "maxMs": 6.640000000006209,
+     "spreadRel": 0.6235842771488012
     },
     "renderFrame": {
-     "medianMs": 0.9266666666915019,
-     "minMs": 0.42666666669150194,
-     "maxMs": 2.0566666667660076,
-     "spreadRel": 1.7589928057886555
+     "medianMs": 0.7,
+     "minMs": 0.5166666666666667,
+     "maxMs": 1.4666666666666666,
+     "spreadRel": 1.357142857142857
     }
    },
    "derived": {
-    "toyStep": -1.2600000001490113,
-    "gravityReSumInPass2": 0.4899999999751641,
-    "srcArrayShare": 0.5066666666418311
+    "toyStep": -1.3666666666666654,
+    "gravityReSumInPass2": -0.02666666666045714,
+    "srcArrayShare": -0.3566666666573539
    },
    "shareOfStepTotal": {
     "stepTotal": 1,
-    "stepCoreNoToy": 1.1934493347224084,
-    "bdBuild": 0.0025588536335916733,
-    "pass1Gravity": 0.30910951894931304,
-    "onePassAll": 0.8372569089188214,
-    "onePassMesh": 0.7620266120950393,
-    "srcArraysOnly": 0.1637666325498671,
-    "localOnly": 0.6192425793291849,
-    "localPrebuilt": 0.541453428871811,
-    "renderFrame": 0.14227226203151003,
-    "toyStep": -0.19344933472240838
+    "stepCoreNoToy": 1.15530303030303,
+    "bdBuild": 0.0015151515147987414,
+    "pass1Gravity": 0.275757575758634,
+    "onePassAll": 0.7549242424253008,
+    "onePassMesh": 0.7579545454548982,
+    "srcArraysOnly": 0.11780303030338306,
+    "localOnly": 0.528030303031714,
+    "localPrebuilt": 0.5685606060609588,
+    "renderFrame": 0.07954545454545453,
+    "toyStep": -0.15530303030303014
    },
    "perFrame": {
     "stepsPerFrame": 6,
     "SUBSTEPS": 2,
     "timeScale": 3,
-    "stepTotalMsPerFrame": 39.07999999970198,
-    "renderMsPerFrame": 0.9266666666915019,
-    "totalMsPerFrame": 40.006666666393485
+    "stepTotalMsPerFrame": 52.800000000000004,
+    "renderMsPerFrame": 0.7,
+    "totalMsPerFrame": 53.50000000000001
    },
    "pageErrors": []
   }

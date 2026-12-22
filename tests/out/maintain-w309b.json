@@ -3,7 +3,7 @@
  "libVersion": "w309b-maintain-lib-1",
  "generator": "tests/exp-w309b-maintain.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の裁定(第103報)AN356・AN358・(第104報)AN362・統括の検証項目 R219",
  "maintainVersion": "w309b-maintain-1",
  "quick": false,
@@ -1135,49 +1135,49 @@
    "wallSec": 0.001
   },
   "A": {
-   "wallSec": 0.004
+   "wallSec": 0.003
   },
   "E": {
-   "wallSec": 0.016
+   "wallSec": 0.014
   },
   "L": {
-   "wallSec": 0.193
+   "wallSec": 0.192
   },
   "T": {
-   "wallSec": 0.116
+   "wallSec": 0.169
   },
   "K": {
-   "wallSec": 0.06
+   "wallSec": 0.049
   },
   "S": {
-   "wallSec": 0.095
+   "wallSec": 0.1
   },
   "D": {
-   "wallSec": 0.156
+   "wallSec": 0.148
   },
   "V": {
-   "wallSec": 0.678
+   "wallSec": 0.582
   }
  },
- "elapsedS": 3.199,
+ "elapsedS": 2.95,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第309便b",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:45:24.587Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:40:04.576Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
     "bytes": 194518,
     "sha256": "e724f91935066ce8205f01ad755e0e9c8eef957202c25ffbe72bdf82d19f060a",
-    "mtime": "2026-12-20T05:12:54.487Z"
+    "mtime": "2026-12-21T14:19:39.741Z"
    }
   ],
   "code": [
@@ -1185,43 +1185,43 @@
     "file": "tests/exp-w309b-maintain.mjs",
     "bytes": 41116,
     "sha256": "fab8ce876a5279c6d4bc20a05bce637308362fb8ae896bd78fbdc0a8e55e9f2a",
-    "mtime": "2026-12-20T05:12:54.543Z"
+    "mtime": "2026-12-21T14:19:39.787Z"
    },
    {
     "file": "tests/lib-w315c-legacy7.mjs",
     "bytes": 6556,
     "sha256": "a375d959d4f13ff833938bb0b3c63b1c059428f616b69d95bfb1a6f0140072fe",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w309b-maintain.mjs",
     "bytes": 11770,
     "sha256": "d43669ef5d988faff2daf3a2e572bbdd0f20bfe4275952aa77d9d488be4f4223",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w308b-hold.mjs",
     "bytes": 14098,
     "sha256": "93cae1dfcec4f351108e8bfb476f7b207e6855ed3c0165d626564d9a959cfbbf",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "224321a40b986619d619cd06767ac0797f5254c42a27f61e149a671b19201281",
@@ -1271,11 +1271,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1380,
-   "segments": 1211,
-   "closureShare": 0.2879
+   "names": 1383,
+   "segments": 1214,
+   "closureShare": 0.2872
   },
-  "scopeSha256": "79be0321bd8a941be1883953c596f7fe0d86d838755bd3492ec7c87e69a7b8d6",
+  "scopeSha256": "5e7aefaf29d05f3d0d89ee4ac4509267ddab3211e8e93ec1edfeaf9c9d088d8e",
   "scopeComplete": true,
   "inputsStable": [
    {

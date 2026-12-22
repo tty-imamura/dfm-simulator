@@ -3,7 +3,7 @@
  "libVersion": "w372c-boxcarry-lib-2",
  "generator": "tests/exp-w372c-boxcarry.mjs",
  "target": "beta/index.html",
- "targetSha256": "cb64cd2afc6ce8a782a08692e7b793a4047f0c9f679f14b6a0f38869a8472ea1",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の 2026-12-20 の文(箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解・箱の中が空であれば光が一緒に移動回転する)と、2026-12-12 の文(boxrot サンプルを作り直す)",
  "decl": {
   "bookId": "boxrot",
@@ -727,21 +727,21 @@
  "ok": true,
  "pageErrors": [],
  "timing": {
-  "wallSec": 3.176
+  "wallSec": 3.676
  },
- "elapsedS": 4.514,
+ "elapsedS": 5.258,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第372便c",
   "target": "beta/index.html",
-  "targetSha256": "cb64cd2afc6ce8a782a08692e7b793a4047f0c9f679f14b6a0f38869a8472ea1",
-  "generatedAt": "2026-12-21T15:23:18.326Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:39:44.702Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7844943,
-    "sha256": "cb64cd2afc6ce8a782a08692e7b793a4047f0c9f679f14b6a0f38869a8472ea1",
-    "mtime": "2026-12-21T15:22:15.716Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -749,37 +749,37 @@
     "file": "tests/exp-w372c-boxcarry.mjs",
     "bytes": 19089,
     "sha256": "48ba67507aada5f790df198093dc93086e2fd37ce36c25605d0f6b80b818862c",
-    "mtime": "2026-12-21T14:47:45.271Z"
+    "mtime": "2026-12-21T15:25:49.152Z"
    },
    {
     "file": "tests/lib-w372c-boxcarry.mjs",
     "bytes": 17295,
     "sha256": "d58442e48ed2aaf70074fc5efe0c387cda5c28a04177c7a12209e918be69a7c1",
-    "mtime": "2026-12-21T14:47:35.800Z"
+    "mtime": "2026-12-21T15:25:49.156Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-21T14:19:39.059Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.059Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.067Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-21T14:19:39.087Z"
+    "mtime": "2026-12-21T14:19:39.851Z"
    }
   ],
   "codeSha256": "610a42861b82b29c31262174c622e77f7fe22d803e90c0d05001491ff3b30823",
@@ -855,9 +855,9 @@
    "complete": true,
    "names": 1338,
    "segments": 1169,
-   "closureShare": 0.28
+   "closureShare": 0.2786
   },
-  "scopeSha256": "18404e5e481cd91110a774b9306dcfb50bef4f2c95248a1f51c562560b851eed",
+  "scopeSha256": "ad367db4e8fbba435c7ff32bc81e4fcdd4131c18c45b69969d67a3bc5fc0ed9f",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

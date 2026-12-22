@@ -27,7 +27,7 @@
   "thickSeed": 20261101
  },
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の予定(第123報)・原仮定者の回答(2026-11-01 —— AN499・AN500)・AN504・統括の検証項目 R270",
  "parts": {
   "degen": {
@@ -687,7 +687,7 @@
      },
      "spinPolicy": "vector"
     },
-    "wallSec": 155.492
+    "wallSec": 171.822
    },
    "frozen": {
     "ratio": 1.1800727845699235,
@@ -788,7 +788,7 @@
      null
     ],
     "nan": false,
-    "wallSec": 139.923
+    "wallSec": 236.989
    },
    "tilt": {
     "kind": "tilt",
@@ -867,7 +867,7 @@
      null
     ],
     "nan": false,
-    "wallSec": 159.69
+    "wallSec": 169.66
    },
    "thick": {
     "kind": "thick",
@@ -946,7 +946,7 @@
      null
     ],
     "nan": false,
-    "wallSec": 145.457
+    "wallSec": 238.088
    },
    "an510": {
     "rows": [
@@ -1085,34 +1085,34 @@
  ],
  "timing": {
   "degen": {
-   "wallSec": 6.451
+   "wallSec": 6.7
   },
   "pure": {
-   "wallSec": 0.069
+   "wallSec": 0.061
   },
   "hist": {
-   "wallSec": 0.288
+   "wallSec": 0.187
   },
   "ckpt": {
-   "wallSec": 1.25
+   "wallSec": 1.359
   },
   "ledger": {
-   "wallSec": 5.651
+   "wallSec": 5.059
   },
   "table": {
-   "wallSec": 0.051
+   "wallSec": 0.034
   },
   "gate": {
-   "wallSec": 155.492
+   "wallSec": 171.822
   },
   "trial": {
-   "wallSec": 162.139
+   "wallSec": 239.941
   },
   "heavy": {
-   "wallSec": 301.855
+   "wallSec": 409.705
   }
  },
- "elapsedS": 304.304,
+ "elapsedS": 411.558,
  "gates": {
   "gateFrozen": true,
   "gateWindow": true,
@@ -1133,14 +1133,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第322便a",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T10:55:06.983Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:27:30.134Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -1148,37 +1148,37 @@
     "file": "tests/exp-w322a-geo2flat.mjs",
     "bytes": 44485,
     "sha256": "4d40c1146c60ab21f088a3575cdc7dd658466576d86271b658e84ac093ce1a1b",
-    "mtime": "2026-12-20T05:12:54.547Z"
+    "mtime": "2026-12-21T14:19:39.795Z"
    },
    {
     "file": "tests/lib-w321a-geo2v3.mjs",
     "bytes": 31219,
     "sha256": "d30b16a443af44c399b0714ab69eb22ae71ed9ada5c0f9f311c5631989a6617c",
-    "mtime": "2026-12-20T05:12:54.595Z"
+    "mtime": "2026-12-21T14:19:39.839Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "3de31e3bfc14146915890adefa4eef6c90f7a6252f3f2247f3c9753fb0732399",
@@ -1233,11 +1233,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1353,
-   "segments": 1184,
-   "closureShare": 0.2827
+   "names": 1356,
+   "segments": 1187,
+   "closureShare": 0.282
   },
-  "scopeSha256": "aa2f0387dc160a4e9db67eaa9fe5fec1bd752733a82b2a76ddb050bec1575949",
+  "scopeSha256": "c571efd2ae904d485f9a1e377e37533fc3cb8caf214b8ae20febe9995a9a9f4a",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
