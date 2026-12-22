@@ -3,7 +3,7 @@
  "libVersion": "w318d-dragest-lib-1",
  "generator": "tests/exp-w318d-dragest.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "reuseFrom": null,
  "ruling": "原仮定者の指示(第120報)「引きずりについて」(銀河の並進は規約で無視・ハローを銀河の回転引きずりで見積もり M_drag と見える質量を比べる・太陽系の逆向きの自転を銀河の軸引きずりの影響と仮定・太陽の回転引きずりが公転面を安定させ・太陽の軸引きずりが金星の自転を逆転させ木星を加熱すると仮定)・決断事項 AN438・統括の検証項目 R257。見積りの材料(規則・在位の本・エンジンの式は変えない —— 新しい法則は足さない)",
  "invSqVersion": "w310a-invsq-wbg0-1",
@@ -2904,7 +2904,7 @@
      3.5598507439180858,
      0.056213538280470314
     ],
-    "wallSec": 2.463,
+    "wallSec": 1.656,
     "nan": false
    },
    "on|2": {
@@ -2920,7 +2920,7 @@
      3.5656899968253404,
      0.05743818512910459
     ],
-    "wallSec": 3.705,
+    "wallSec": 2.958,
     "nan": false
    },
    "off|1": {
@@ -2936,7 +2936,7 @@
      3.5598507439180858,
      0.056213538280470314
     ],
-    "wallSec": 1.518,
+    "wallSec": 1.273,
     "nan": false
    },
    "off|2": {
@@ -2952,7 +2952,7 @@
      3.5656899968253404,
      0.05743818512910459
     ],
-    "wallSec": 2.893,
+    "wallSec": 2.59,
     "nan": false
    }
   },
@@ -3092,49 +3092,49 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.09
+   "wallSec": 0.047
   },
   "B": {
-   "wallSec": 35.778
+   "wallSec": 22.821
   },
   "C": {
-   "wallSec": 0.292
+   "wallSec": 0.193
   },
   "DE": {
-   "wallSec": 0.144
+   "wallSec": 0.109
   },
   "Drun": {
-   "wallSec": 10.599
+   "wallSec": 8.499
   },
   "F": {
    "wallSec": 0.007
   }
  },
- "elapsedS": 48.953,
+ "elapsedS": 33.15,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第318便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:44:02.712Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:07:30.298Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/data-w318c-solar16-input.json",
     "bytes": 14135,
     "sha256": "9bc96f52ebb2c9824600fcea9b10ce4be22f1627a6dbe362704fcfc28d72484f",
-    "mtime": "2026-12-20T05:12:54.487Z"
+    "mtime": "2026-12-21T14:19:39.741Z"
    },
    {
     "file": "paper/data/cluster-galaxy-observations.csv",
     "bytes": 107709,
     "sha256": "4a8e4805e97f15610bbdb81fd20a2f9ff9afb25d1b2414713ec637d75406417b",
-    "mtime": "2026-12-20T05:12:54.471Z"
+    "mtime": "2026-12-21T14:19:39.728Z"
    }
   ],
   "code": [
@@ -3142,49 +3142,49 @@
     "file": "tests/exp-w318d-dragest.mjs",
     "bytes": 39584,
     "sha256": "d320a2535ff3cc910ec07564d23ed98df4d187223cd83e96c079e48fb892840f",
-    "mtime": "2026-12-20T05:12:54.547Z"
+    "mtime": "2026-12-21T14:19:39.795Z"
    },
    {
     "file": "tests/lib-w318d-dragest.mjs",
     "bytes": 30422,
     "sha256": "5494fcbfc3028f95bce97196106af3ad96491b98164705cf3a2e8990c28ee86c",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w317c-satcut.mjs",
     "bytes": 16461,
     "sha256": "025e4d3d8a7dbe5402e1a0eece2472a67a1e43b09f7be39af9e1dd5aab412376",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w315d-satk1.mjs",
     "bytes": 25049,
     "sha256": "3aebe79ebc1209fa55d66a050b73e0ceb50c0b450810b5173cbbb6b8d1ecfe30",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w311d-planet3.mjs",
     "bytes": 23994,
     "sha256": "46c10ca1b5641f00e3458cb12e427ebf11402b5b1d88ecfd2cf6ab1bde97493c",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "f13af8220d19d66bf4015e75d9b7842d7f0c41a9edc9cc43240af8ff2d7c6b28",
@@ -3244,11 +3244,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1360,
-   "segments": 1191,
-   "closureShare": 0.2853
+   "names": 1363,
+   "segments": 1194,
+   "closureShare": 0.2846
   },
-  "scopeSha256": "fe2dd4de70a8967ef45f6a95bf10b509690f45ed11e47760f66f9d37a53e8bec",
+  "scopeSha256": "b8f85107405ff3b6d082cf6294efadd37e8a55cdfc3c837796c49056c2d600b3",
   "scopeComplete": true,
   "inputsStable": [
    {
