@@ -3,7 +3,7 @@
  "what": "簡易一致確認(AN517/AN518)の影の照合の材料 —— 段ごとに簡易の窓(煙試験の窓の表 SMOKE_KNOBS か段の宣言 quickWindow)の出力の物理の値の指紋・窓の秒・器と lib の sha・html の sha・その時点のフルの正本の物理の値の hash(meta・除外 Pointer・来歴と時刻・実行時刻と壁時計の欄名を除く —— tests/lib-w323b-quick.mjs の physSha)。正本ではない(lint は形だけ)。書くのは node tools/harness-smoke.mjs --fingerprint tests/data-w323b-quickfp.json(鎖の後に 1 回)",
  "tool": "node tools/harness-smoke.mjs --fingerprint tests/data-w323b-quickfp.json",
  "wave": 372,
- "rev": "9d5697cb",
+ "rev": "f8e38345",
  "steps": {
   "an336-306a": {
    "key": "an336-306a",
@@ -17,7 +17,7 @@
     "note": "段 A・M だけ(移送 T・対ごとの行 R・門 G はフル —— エンジンを走らせる段はどれも M の根を読む)"
    },
    "mode": "knob",
-   "sec": 115.3,
+   "sec": 94.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -37,9 +37,9 @@
     "tests/out/an336-w306a.json": "9aef51ad731e035a83a5ff80d150d07254d359c85bce39d45cd2341e9570801e"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:08:30.170Z",
+   "at": "2026-12-22T22:22:55.702Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "axialsign-302e": {
    "key": "axialsign-302e",
@@ -53,7 +53,7 @@
     "note": "步数 200/60(既定 2000/600)"
    },
    "mode": "knob",
-   "sec": 4.4,
+   "sec": 4,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -73,9 +73,9 @@
     "tests/out/axialsign-w302e.json": "8b3ec5aa452e553666348c3ad00e3a8baef88b0be86cf2cf1b0bdadec343e60d"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:49.053Z",
+   "at": "2026-12-22T22:16:33.963Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "baseline-304c": {
    "key": "baseline-304c",
@@ -89,7 +89,7 @@
     "note": "段 emo だけ(solve・measure・record はフル)"
    },
    "mode": "knob",
-   "sec": 25.1,
+   "sec": 21.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -109,9 +109,9 @@
     "tests/out/baseline-w304c.json": "01fe6779b4c36154396079a7b5ca88c8bdd204e86dd95737a51bd7367c7613ab"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:07:10.924Z",
+   "at": "2026-12-22T22:22:04.252Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "bgbudget": {
    "key": "bgbudget",
@@ -144,9 +144,9 @@
     "tests/out/bgbudget-w277d.json": "cc1603bdede2e6fed611c4c307e904c3271064631a328d7e919e4a3770c1e8ec"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:48.518Z",
+   "at": "2026-12-22T22:16:33.976Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "bgbudget2": {
    "key": "bgbudget2",
@@ -159,7 +159,7 @@
     "note": "2000 步"
    },
    "mode": "knob",
-   "sec": 7.7,
+   "sec": 7.4,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -179,9 +179,9 @@
     "tests/out/bgbudget2-w279c.json": "1afbf438d186561825c745d8ca59dcec56ab4b75389a7afaaa28ebb4b83dae2a"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:15.215Z",
+   "at": "2026-12-22T22:17:00.972Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "bgequiv": {
    "key": "bgequiv",
@@ -194,7 +194,7 @@
     "note": "2000 步"
    },
    "mode": "knob",
-   "sec": 7.5,
+   "sec": 8.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -214,9 +214,9 @@
     "tests/out/bgequiv-w278d.json": "43249f92c604de007afbc90903603dbd2ddff386ea6adff3e4485d377306c377"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:08.358Z",
+   "at": "2026-12-22T22:16:54.898Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "binbooks-322b": {
    "key": "binbooks-322b",
@@ -230,7 +230,7 @@
     "note": "試走(窓 3 公転・刻み h・h/2 —— 約 13〜19 s。正本は子プロセス 2 本・8 公転・h・h/2・h/4)"
    },
    "mode": "knob",
-   "sec": 5.6,
+   "sec": 5.4,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -250,9 +250,9 @@
     "tests/out/binbooks-w322b.json": "87215cb2ce8f1dd7914f26c18031ac7763e1fda6c07a343da1ede3abffa0c451"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:44.374Z",
+   "at": "2026-12-22T22:16:29.899Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "chain-296c": {
    "key": "chain-296c",
@@ -265,7 +265,7 @@
     "note": "200 步"
    },
    "mode": "knob",
-   "sec": 4.6,
+   "sec": 4.5,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -285,9 +285,9 @@
     "tests/out/chain-w296c.json": "abc8ec1a4e1b225598b47acd39d53b3787284a4438289bea5a710ffc651d9744"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:38.721Z",
+   "at": "2026-12-22T22:16:24.480Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "chainburst-301d": {
    "key": "chainburst-301d",
@@ -302,7 +302,7 @@
     "note": "仕事 9 本だけ(器の W301D_ONLY —— 門と判断は出さない・h/2 より細かい刻みと長い仕事はフル)"
    },
    "mode": "knob",
-   "sec": 53.7,
+   "sec": 46.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -322,9 +322,9 @@
     "tests/out/chainburst-w301d.json": "b9a05fabd376b45abdf446014fa86cea401c0a03a7d1ee983a21902eb32af239"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:12:20.835Z",
+   "at": "2026-12-22T22:26:21.169Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "clone-301f": {
    "key": "clone-301f",
@@ -338,7 +338,7 @@
     "note": "在位の全本・3 步/3 步"
    },
    "mode": "knob",
-   "sec": 41.7,
+   "sec": 33.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -350,7 +350,7 @@
    ],
    "fingerprint": "6a9efec42a34f8938e61511c84d3f9cbcd7133051d37ab90a4e56e2e3354af15",
    "why": null,
-   "stdoutNormSha": "c641fd67d9118d397934cd518b9c607239c29c83073e3fbe565222d0b1bc87e0",
+   "stdoutNormSha": "d5ccf3070fa885c888251a5497fdb36a25d5e8699fe2de7e89df10b28d02a57e",
    "codeSha": "952e9953d3a79c2d46fe13a0dbf3dc36d69cd732612411519c15013486cc1270",
    "codeFiles": 4,
    "htmlSha": "7f46e1b20e467ab7e177d74a1122a09bf1694a961e014d9e4597f27bf45fd631",
@@ -358,9 +358,9 @@
     "tests/out/clone-w301f.json": "397fa5954dd2f4bc75bad4286804bd7c8b0f8e954bc63a7885e8c976748c3c06"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:03:40.120Z",
+   "at": "2026-12-22T22:19:10.720Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "confirm-312d": {
    "key": "confirm-312d",
@@ -373,7 +373,7 @@
     "note": "段 T・C だけ(約 5 s —— 規則の表・受理の目安・t = 0 の β・標的。段 E のエンジンの走行は鎖 —— 子プロセス 2 本で約 900〜1230 s)"
    },
    "mode": "knob",
-   "sec": 1.9,
+   "sec": 1.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -393,9 +393,9 @@
     "tests/out/confirm-w312d.json": "cc4e6bae8638921e18e4c38633abe5d0e9ade104cc5327a998420260df50345b"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:10:44.407Z",
+   "at": "2026-12-22T22:24:54.072Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "corefield": {
    "key": "corefield",
@@ -408,7 +408,7 @@
     "note": "SMOKE"
    },
    "mode": "knob",
-   "sec": 31.7,
+   "sec": 29.4,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -428,9 +428,9 @@
     "tests/out/corefield-w276d.json": "c3bb9a7246510bcd21f9215bba0197915afb840dca7f5fdaa9711209869347a5"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:02:23.581Z",
+   "at": "2026-12-22T22:18:06.391Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "dragcore292": {
    "key": "dragcore292",
@@ -443,7 +443,7 @@
     "note": "窓の器 tests/exp-w323c-dragcorequick.mjs(器の関数をそのまま —— 27 公転のフィット・118 公転・感度・h/2 はフル)"
    },
    "mode": "knob",
-   "sec": 42.7,
+   "sec": 40.4,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -463,9 +463,9 @@
     "tests/out/dragcore-w292c.json": "b56a7958e83cb41cf3664ce1c310b799510ceb9a74538af58915b17618f43f75"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:11:27.130Z",
+   "at": "2026-12-22T22:25:34.490Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "dragest-318d": {
    "key": "dragest-318d",
@@ -479,7 +479,7 @@
     "note": "試走(B の格子を 16×32 だけ・D の走行を 2 公転 —— 約 15 s。正本は 1 プロセスで約 71 s〔並走の秒〕)"
    },
    "mode": "knob",
-   "sec": 12.3,
+   "sec": 12.2,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -499,9 +499,9 @@
     "tests/out/dragest-w318d.json": "1c0071ce4d968c4b786e26934003cd386c3758bb0d0ddd1064b410c22dc7c39e"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:00.874Z",
+   "at": "2026-12-22T22:16:46.255Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "dyncenter": {
    "key": "dyncenter",
@@ -534,9 +534,9 @@
     "tests/out/dyncenter-w275d.json": "7bbbf55adb7a98a19dd9c9e4cfcb6fcbd0fb59b919713eced611f29193455f68"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:31.762Z",
+   "at": "2026-12-22T22:16:17.205Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "earthmoon-303c": {
    "key": "earthmoon-303c",
@@ -551,7 +551,7 @@
     "note": "長窓 118 公転(既定 1062)・段 audit だけ(radius・sunbg・ident はフル)"
    },
    "mode": "knob",
-   "sec": 78.6,
+   "sec": 64.5,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -571,9 +571,9 @@
     "tests/out/earthmoon-w303c.json": "d94e67db919040d9cb36fcfa2870b4f1fde5759ae4f86f89a4730330edb5ad16"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:09:48.769Z",
+   "at": "2026-12-22T22:24:00.191Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "emresolve-306c": {
    "key": "emresolve-306c",
@@ -588,7 +588,7 @@
     "note": "長窓 118 公転(既定 1062)・段 solve・measure・phase・attrib だけ(ledger・emo・record はフル)"
    },
    "mode": "knob",
-   "sec": 63,
+   "sec": 57.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -608,9 +608,9 @@
     "tests/out/emresolve-w306c.json": "fd1b3b867ea597a1984243f3a1202601371cb7d50730133a9c043f47a3142360"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:10:42.497Z",
+   "at": "2026-12-22T22:24:52.322Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "fieldcontract-322c": {
    "key": "fieldcontract-322c",
@@ -625,7 +625,7 @@
     "note": "試走(走行 1 公転・刻み h と h/2・k_F の列 2 場面・グループの受け手 2 体 × R_cut 2 つ・J だけ —— 1 プロセスで約 20 s〔並走の秒〕。正本は子プロセス 2 本)"
    },
    "mode": "knob",
-   "sec": 11.7,
+   "sec": 11.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -645,9 +645,9 @@
     "tests/out/fieldcontract-w322c.json": "d189a8dff79d7af2798edeb42200c7fbcea1192010325172466c2377b18db7a7"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:26.907Z",
+   "at": "2026-12-22T22:17:12.259Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "fit-297b": {
    "key": "fit-297b",
@@ -660,7 +660,7 @@
     "note": "段 mer だけ(正本を書かない開発用の窓)"
    },
    "mode": "knob",
-   "sec": 48.7,
+   "sec": 42.1,
    "verdict": "ok",
    "killed": false,
    "files": [],
@@ -674,9 +674,9 @@
     "tests/out/fit-w297b.json": "755aa43fd733566f9d88af5645ed975358bb1173694c9aa7025eb0fddcf49a92"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:05:12.758Z",
+   "at": "2026-12-22T22:20:29.735Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "galaxial-311b": {
    "key": "galaxial-311b",
@@ -689,7 +689,7 @@
     "note": "QUICK(水星の 1/4 公転 —— 約 35 s・全段 A・B・D)"
    },
    "mode": "knob",
-   "sec": 21.6,
+   "sec": 17.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -709,9 +709,9 @@
     "tests/out/galaxial-w311b.json": "428c0ed140fe3ab6b25bf5cda4f604000b503f8a5ab099725732aa0e527ebd34"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:02:58.432Z",
+   "at": "2026-12-22T22:18:37.393Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "galaxialrd-312b": {
    "key": "galaxialrd-312b",
@@ -724,7 +724,7 @@
     "note": "QUICK(水星の 1/4 公転 —— 約 60 s・全段 A・B・N・X)"
    },
    "mode": "knob",
-   "sec": 26.6,
+   "sec": 21.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -744,9 +744,9 @@
     "tests/out/galaxialrd-w312b.json": "0efe208683891662f122c6b412fb6b51f2d3856d792e40d494a15a5a1a686883"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:03:12.407Z",
+   "at": "2026-12-22T22:18:49.666Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "galaxialrdm-313b": {
    "key": "galaxialrdm-313b",
@@ -759,7 +759,7 @@
     "note": "QUICK(水星の 1/4 公転 —— 約 25 s・全段 A・B・N・X)"
    },
    "mode": "knob",
-   "sec": 12.8,
+   "sec": 15.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -779,9 +779,9 @@
     "tests/out/galaxialrdm-w313b.json": "d358a89b59738d580313e34802bb12e67de4b4d02a001de132bf7239798f07d9"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:51.840Z",
+   "at": "2026-12-22T22:17:39.057Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "galfield-321c": {
    "key": "galfield-321c",
@@ -796,7 +796,7 @@
     "note": "試走(G0 の窓を 200 步・40 步に・場の表 R 2 × z 3・分割 2 × 2・格子 2 段・復元の点 4 —— 1 プロセスで約 23 s。正本は子プロセス 2 本〔並走の秒〕)"
    },
    "mode": "knob",
-   "sec": 25.5,
+   "sec": 23.9,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -816,9 +816,9 @@
     "tests/out/galfield-w321c.json": "adfdee6380224191b16046d84eed5d9317af4fbdfff28f4088831b6aaeab8851"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:02:36.862Z",
+   "at": "2026-12-22T22:18:19.767Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "geo2flat-322a": {
    "key": "geo2flat-322a",
@@ -833,7 +833,7 @@
     "note": "試走(gate を 600 步・trial を 300 步・退化と照合の步を縮める —— 1 プロセス。正本は gate と trial の 4 行を子プロセス 2 本〔12000 步 × A と B〕)"
    },
    "mode": "knob",
-   "sec": 26.2,
+   "sec": 18.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -853,9 +853,9 @@
     "tests/out/geo2flat-w322a.json": "57af2252abc7d9b9b38d0d2d215d72b3f623dafc6cf12112a40752f370a49790"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:03:38.609Z",
+   "at": "2026-12-22T22:19:07.978Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "geo2thick-324a": {
    "key": "geo2thick-324a",
@@ -870,7 +870,7 @@
     "note": "試走(平面の写しの門 600 步・対の本 300 步・h/2 600 步・AN510 の小さい系 12 体 × 60 步・保存と復帰 6 步 —— 1 プロセスで約 40 s。正本は flat と pair の 7 行を子プロセス 2 本〔12000 步・h/2 は 24000 步〕)"
    },
    "mode": "knob",
-   "sec": 37.2,
+   "sec": 30.1,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -890,9 +890,9 @@
     "tests/out/geo2thick-w324a.json": "bc7d3d8426b32db2f79c2279b4618c7ab4dc094a34a7246f0565629c37f96383"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:06:45.835Z",
+   "at": "2026-12-22T22:21:42.971Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "geo2v3-321a": {
    "key": "geo2v3-321a",
@@ -907,7 +907,7 @@
     "note": "試走(base を 600 步・h/2 なし・退化と共変の步を縮める —— 約 10 s〔並走の秒〕。正本は base の 12000 步と h/2 〔子プロセス 1 本〕)"
    },
    "mode": "knob",
-   "sec": 6.7,
+   "sec": 6.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -927,9 +927,9 @@
     "tests/out/geo2v3-w321a.json": "23f1d32e0d121b2a8bfa88e390893a95db409c83a67bfd8c3367e3524aa6fcf2"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:02:45.751Z",
+   "at": "2026-12-22T22:18:27.970Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "geo3bin-321b": {
    "key": "geo3bin-321b",
@@ -943,7 +943,7 @@
     "note": "試走(窓 3 公転・刻み h・h/2・玩具 2 つ —— 約 13 s。正本は子プロセス 2 本で約 80〜110 s〔並走の秒〕)"
    },
    "mode": "knob",
-   "sec": 8.9,
+   "sec": 8.8,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -963,9 +963,9 @@
     "tests/out/geo3bin-w321b.json": "89f48ed60d61afb4d24a5af7820c7db2683dfe9ded9562919e17311503a1b09c"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:58.010Z",
+   "at": "2026-12-22T22:16:42.824Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "geo4-295b": {
    "key": "geo4-295b",
@@ -978,7 +978,7 @@
     "note": "200 步"
    },
    "mode": "knob",
-   "sec": 17.4,
+   "sec": 16.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -998,9 +998,9 @@
     "tests/out/geo4-w295b.json": "61af270887274d0fad645bdbc7e76a0623d30d162f9e98d38e979af2e064c081"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:02:11.332Z",
+   "at": "2026-12-22T22:17:55.804Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "gfamily-305b": {
    "key": "gfamily-305b",
@@ -1014,7 +1014,7 @@
     "note": "段 Z・D だけ(水星の k の根 M・移送 T・周期 P・太陽 S はフル)"
    },
    "mode": "knob",
-   "sec": 106.7,
+   "sec": 108.1,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1034,9 +1034,9 @@
     "tests/out/gfamily-w305b.json": "7eeab1a0ad427788fcd7eff42dbbba97a4d1b4836c7c901ab04f89641fcc027b"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:12:43.689Z",
+   "at": "2026-12-22T22:26:51.981Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "gloc-302b": {
    "key": "gloc-302b",
@@ -1049,7 +1049,7 @@
     "note": "QUICK"
    },
    "mode": "knob",
-   "sec": 8.7,
+   "sec": 8.2,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1069,9 +1069,9 @@
     "tests/out/gloc-w302b.json": "30651500df05e5fb50e2b7c1a46d6c02b0d7932a42c2bd72cfedf7c3ded80d69"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:44.648Z",
+   "at": "2026-12-22T22:16:29.980Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "inertialr2-303b": {
    "key": "inertialr2-303b",
@@ -1086,7 +1086,7 @@
     "note": "QUICK(h・h/2)・段 Z・M・K だけ(移送 T・G_loc の表 N・地球–月 E はフル)"
    },
    "mode": "knob",
-   "sec": 58.1,
+   "sec": 53.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1106,9 +1106,9 @@
     "tests/out/inertialr2-w303b.json": "44100de4da276e9ba7fb72f6795678e8e32538845e26d3064ff338424c121c8f"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:13:21.636Z",
+   "at": "2026-12-22T22:27:16.852Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "inposk1-315c": {
    "key": "inposk1-315c",
@@ -1121,7 +1121,7 @@
     "note": "段 P・B・T だけ(在位の 7 本の K1 + rdRule の宣言の印字・凍結の写し + 変換と移行した本のビット同一〔20000 步 × 7 本〕・標的の列 —— 段 E の走行は鎖)"
    },
    "mode": "knob",
-   "sec": 67.4,
+   "sec": 49.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1141,9 +1141,9 @@
     "tests/out/inposk1-w315c.json": "98abb204f2e10455d61c24fda7c2ad767ff063469a5929637477bcc075d7012a"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:09:24.581Z",
+   "at": "2026-12-22T22:23:40.526Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "jexplore-320b": {
    "key": "jexplore-320b",
@@ -1157,7 +1157,7 @@
     "note": "試走(求積の格子を 2 段・分割の n を 3 つ —— 約 1.5 s。正本は 1 プロセスで約 2.5 s)"
    },
    "mode": "knob",
-   "sec": 2.5,
+   "sec": 2.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1177,9 +1177,9 @@
     "tests/out/jexplore-w320b.json": "321a49bcb1d3c82f18fda6727f44446d980ae5d868ed91d150981ff8ef5e24d5"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:34.066Z",
+   "at": "2026-12-22T22:16:19.597Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "k1confirm-313d": {
    "key": "k1confirm-313d",
@@ -1192,7 +1192,7 @@
     "note": "段 P・T だけ(約 5 s —— 全天体 κ₀m の写しの宣言と t = 0 の β・標的の列。段 E のエンジンの走行は鎖 —— 子プロセス 2 本)"
    },
    "mode": "knob",
-   "sec": 2.1,
+   "sec": 1.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1212,9 +1212,9 @@
     "tests/out/k1confirm-w313d.json": "383d1b2e2d0953a4f46a912ddb20acd590e3c11afd4d67a953c7fdc296ee0603"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:15:54.420Z",
+   "at": "2026-12-22T22:29:49.502Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "k1em-314c": {
    "key": "k1em-314c",
@@ -1247,9 +1247,9 @@
     "tests/out/k1em-w314c.json": "f9055fea8826bf59fbc73caff80eac912ef0fc05df7be28ea104c0e602eb7d62"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:14:49.494Z",
+   "at": "2026-12-22T22:28:55.112Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "k1outer-314c": {
    "key": "k1outer-314c",
@@ -1262,7 +1262,7 @@
     "note": "段 P・T だけ(約 5 s —— 外惑星 3 本の全天体 κ₀ × エンジンの質量の写しと規則の鍵の写しの照合・t = 0 の β・標的の列。段 E のエンジンの走行は鎖 —— 子プロセス 2 本)"
    },
    "mode": "knob",
-   "sec": 1.7,
+   "sec": 1.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1282,9 +1282,9 @@
     "tests/out/k1outer-w314c.json": "067b8bdaddd357dcd9841acd32acc5cbf628322b3564c3dd3b782b549857d5e4"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:13:23.359Z",
+   "at": "2026-12-22T22:27:18.508Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "mdsweep-310d": {
    "key": "mdsweep-310d",
@@ -1297,7 +1297,7 @@
     "note": "段 K・P・E・S・Z だけ(段 R のエンジンの近点は鎖 —— 約 1200 s)"
    },
    "mode": "knob",
-   "sec": 3,
+   "sec": 2.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1317,9 +1317,9 @@
     "tests/out/mdsweep-w310d.json": "22a103ca4fed848062a83b5d42456660bcb4dc0aa7cd50506a3c66d5e77fc278"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:06:34.885Z",
+   "at": "2026-12-22T22:21:21.095Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "nbcompose-320c": {
    "key": "nbcompose-320c",
@@ -1333,7 +1333,7 @@
     "note": "試走(格子 48 と 96・軟化の幅 2 つ・R_cut 3 つ・λ_c 3 つ —— 約 3 s。正本は 1 プロセスで約 43 s〔並走の秒〕)"
    },
    "mode": "knob",
-   "sec": 4.8,
+   "sec": 4.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1353,9 +1353,9 @@
     "tests/out/nbcompose-w320c.json": "299969d088e9a253306ecd1a4c2b2c278236cde17eff25ad834852a722abc735"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:13.143Z",
+   "at": "2026-12-22T22:16:59.578Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "nslock": {
    "key": "nslock",
@@ -1370,7 +1370,7 @@
     "note": "⚡ の 2 変種だけ(器の --only・--variants・--out —— 器の本文は変えない〔AN516 の影の照合の門 G1〕)"
    },
    "mode": "knob",
-   "sec": 13.7,
+   "sec": 11.1,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1390,9 +1390,9 @@
     "tests/out/nslock-w272c.json": "261d7fc7b661c0829b30cb8f0791aa5e44ebb6ade3dd9c69451be4679f963aa9"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:08:17.207Z",
+   "at": "2026-12-22T22:22:51.240Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "obsspin-324b": {
    "key": "obsspin-324b",
@@ -1407,7 +1407,7 @@
     "note": "試走(窓 3 公転・刻み h・h/2・列を減らす —— 1 プロセス・約 8〜15 s。正本は子プロセス 2 本・8 公転・h・h/2・h/4)"
    },
    "mode": "knob",
-   "sec": 9.5,
+   "sec": 10.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1427,9 +1427,9 @@
     "tests/out/obsspin-w324b.json": "fbf190ef0c7bbd52b0033b8bd22991191fd76819013fdc37b9f9732d87e8069e"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:07.549Z",
+   "at": "2026-12-22T22:16:53.559Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "pairnorm-305a": {
    "key": "pairnorm-305a",
@@ -1442,7 +1442,7 @@
     "note": "段 Z・K だけ(約 5 s —— 三体の長窓 M は鎖)"
    },
    "mode": "knob",
-   "sec": 2.2,
+   "sec": 2.1,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1462,9 +1462,9 @@
     "tests/out/pairnorm-w305a.json": "c8a811a4e954bb1a857373ba85fdf9107711f92a0cec5a147db0aec304fc5fac"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:14:51.688Z",
+   "at": "2026-12-22T22:28:57.242Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "periodn-306b": {
    "key": "periodn-306b",
@@ -1479,7 +1479,7 @@
     "note": "段 Z・P だけ・水星の 1 本(器の W306B_PLANETS —— 6 本の移送・再フィット R・共通の GM G・月 E・時系 T はフル)"
    },
    "mode": "knob",
-   "sec": 68.2,
+   "sec": 63.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1499,9 +1499,9 @@
     "tests/out/periodn-w306b.json": "cacf4c3c3312e73387bf2da3faed8b68709228698adb551d9096c46f0f92f502"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:10:56.942Z",
+   "at": "2026-12-22T22:25:03.851Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "planet3-311d": {
    "key": "planet3-311d",
@@ -1514,7 +1514,7 @@
     "note": "段 S だけ(約 1 s —— 段 T・E のエンジンの走行は鎖 —— 子プロセス 2 本で約 2000 s)"
    },
    "mode": "knob",
-   "sec": 2.7,
+   "sec": 2.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1534,9 +1534,9 @@
     "tests/out/planet3-w311d.json": "a1d427f059d8dcc6800c9e9999511e40ecef598605ac1fa67c873a435321f692"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:12:23.526Z",
+   "at": "2026-12-22T22:26:23.495Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "rdscale-314b": {
    "key": "rdscale-314b",
@@ -1550,7 +1550,7 @@
     "note": "QUICK(段 P は水星の 1 公転 × a = 1・C₁/5 —— 約 30 s・段 K・S・R は全部)"
    },
    "mode": "knob",
-   "sec": 27,
+   "sec": 24.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1570,9 +1570,9 @@
     "tests/out/rdscale-w314b.json": "d416f8abdbcf08bb9feb90f326136a77c376a41227962bdcd0aec5a80c7dcbfd"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:53.909Z",
+   "at": "2026-12-22T22:17:37.000Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "refit-297a": {
    "key": "refit-297a",
@@ -1585,7 +1585,7 @@
     "note": "段 geotoy だけ"
    },
    "mode": "knob",
-   "sec": 124.1,
+   "sec": 121.5,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1597,7 +1597,7 @@
    ],
    "fingerprint": "6d2f4d0c458af97cc86fa7246fbde0517f34b8669037f3e65ff395aa09b7bc74",
    "why": null,
-   "stdoutNormSha": "33744e5e257e64fed9d5ced40c63021c370cba2543bae8019f714c4168b7d7e9",
+   "stdoutNormSha": "9703c1555aa294d8536dd1bad2e19e3563209a92b5c45186faa378d8a55a43c3",
    "codeSha": "aecd2faa271681aedde589a5fa509aa859cc860f12a1dcf8a64a70011b173aa6",
    "codeFiles": 5,
    "htmlSha": "7f46e1b20e467ab7e177d74a1122a09bf1694a961e014d9e4597f27bf45fd631",
@@ -1605,9 +1605,9 @@
     "tests/out/refit-w297a.json": "23db7025573196adad5a30fa4772276335d2b2825a00483c2232c004db56821e"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:14:47.819Z",
+   "at": "2026-12-22T22:28:53.443Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "rotframe-306d": {
    "key": "rotframe-306d",
@@ -1621,7 +1621,7 @@
     "note": "QUICK・步 40(既定 400 —— h/4 と 🍥 を縮める)"
    },
    "mode": "knob",
-   "sec": 55.9,
+   "sec": 48.6,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1641,9 +1641,9 @@
     "tests/out/rotframe-w306d.json": "3adf8ff70332aa6f82d7efc9cef0b4a212924d865b57267f72e25610b3e6dfdb"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:06:08.629Z",
+   "at": "2026-12-22T22:21:18.362Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "satcut-317c": {
    "key": "satcut-317c",
@@ -1659,7 +1659,7 @@
     "note": "試走(8 公転・S 360・h と h/2・イオとトリトンの V0・V2・V6b f=0・V1a —— 約 60 s。正本の 64 公転 × h/4 の走行は鎖 —— 子プロセス 2 本)"
    },
    "mode": "knob",
-   "sec": 60.6,
+   "sec": 50.5,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1679,9 +1679,9 @@
     "tests/out/satcut-w317c.json": "de4a3c6085f54b7b234bf12e462f447090dc404da82907a5c48ce0721e5b25f5"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:15:52.352Z",
+   "at": "2026-12-22T22:29:47.834Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "sath-316d": {
    "key": "sath-316d",
@@ -1697,7 +1697,7 @@
     "note": "試走(8 公転・h と h/2・イオとトリトンの二体と三体 —— 約 20 s。正本の 64 公転 × h/4 の走行は鎖 —— 子プロセス 2 本で約 1210 s)"
    },
    "mode": "knob",
-   "sec": 14.7,
+   "sec": 14.1,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1717,9 +1717,9 @@
     "tests/out/sath-w316d.json": "fc914c1b342a67e549b255590bc4e01caab7d73dc56f67f261750bb311030310"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:09:39.455Z",
+   "at": "2026-12-22T22:23:54.734Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "satk1-315d": {
    "key": "satk1-315d",
@@ -1733,7 +1733,7 @@
     "note": "段 P・T だけ(約 10 s —— 6 衛星の二体と三体の q11 の写しの全天体 r_d = Y_k × エンジンの質量の照合・t = 0 の β・近似要素の種。段 E のエンジンの走行は鎖 —— 子プロセス 2 本で約 830 s)"
    },
    "mode": "knob",
-   "sec": 2,
+   "sec": 1.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1753,9 +1753,9 @@
     "tests/out/satk1-w315d.json": "d69b26935ce8a2ca0f634edc295e10d9e3e8ecd421ce9edb69b90ce26373d918"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:03:42.139Z",
+   "at": "2026-12-22T22:19:12.406Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "satnext-318b": {
    "key": "satnext-318b",
@@ -1770,7 +1770,7 @@
     "note": "試走(S 360・h と h/2・窓は P_母 の 1/32 —— カリストの V1a・V0 とトリトンの V3V1a・V1a・1 ulp の列 —— 約 50 s。正本の 1.5 P_母 × h/4 の走行は鎖 —— 子プロセス 2 本)"
    },
    "mode": "knob",
-   "sec": 32.4,
+   "sec": 24.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1790,9 +1790,9 @@
     "tests/out/satnext-w318b.json": "923ae35e0065189265cee3f6118c866c7641dff87a3b54d6480a6cf10a6ee59a"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:16:36.378Z",
+   "at": "2026-12-22T22:30:20.994Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "semic-302d": {
    "key": "semic-302d",
@@ -1805,7 +1805,7 @@
     "note": "段 gates だけ(約 55 s —— fit・chain は鎖)"
    },
    "mode": "knob",
-   "sec": 52.5,
+   "sec": 35.8,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1817,7 +1817,7 @@
    ],
    "fingerprint": "c9326c11c989fccaaaf86172e62adf19b671d4c86012241d44aa5df0ac3936c8",
    "why": null,
-   "stdoutNormSha": "e3ea89349eeccd169ad45ce7d560bdfb217d0d0a5628049c18850f0ccab71cc3",
+   "stdoutNormSha": "8aa8cb8a1db3878e37fa4cda27a7cbaaa506d9bac246a5f10c887f9e8aaf9178",
    "codeSha": "809b857e77a42f18e034e9eb4023925bca3bd3ede34f4018f2d0f85408ce7ce3",
    "codeFiles": 17,
    "htmlSha": "7f46e1b20e467ab7e177d74a1122a09bf1694a961e014d9e4597f27bf45fd631",
@@ -1825,9 +1825,9 @@
     "tests/out/semic-w302d.json": "f064354dc16b9593a9e3904f23a4340fa0c89320ce976bc1c2e44fb1d491cf43"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:08:03.479Z",
+   "at": "2026-12-22T22:22:40.108Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "shapecrit": {
    "key": "shapecrit",
@@ -1840,7 +1840,7 @@
     "note": "SMOKE"
    },
    "mode": "knob",
-   "sec": 25.8,
+   "sec": 24.2,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1860,9 +1860,9 @@
     "tests/out/shapecrit-w275d.json": "ea9decc3ad687cf12ab44e6716243891a1fc9e81cd79dedd07356e9f01b4cf9c"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:01:38.994Z",
+   "at": "2026-12-22T22:17:23.781Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "shapetoy": {
    "key": "shapetoy",
@@ -1875,7 +1875,7 @@
     "note": "SMOKE"
    },
    "mode": "knob",
-   "sec": 15.5,
+   "sec": 15.3,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1895,9 +1895,9 @@
     "tests/out/shapetoy-w274d.json": "559dec44a4bd098a329ba20455678350962b7047943ea5e5fcbb5871e586bb7d"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:02:39.044Z",
+   "at": "2026-12-22T22:18:21.678Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "shell-304b": {
    "key": "shell-304b",
@@ -1911,7 +1911,7 @@
     "note": "段 Z・A だけ(水星の根 M・移送 T・地球–月 E・多体 K〔M の根を読む —— M なしでは門 manyBodyReadout が偽〕・P はフル)"
    },
    "mode": "knob",
-   "sec": 9.5,
+   "sec": 6.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1931,9 +1931,9 @@
     "tests/out/shell-w304b.json": "b460da67fafcf540538722bfc8c4fd421ef9bb8789ae54747137ce3efc2e99df"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:16:03.969Z",
+   "at": "2026-12-22T22:29:56.241Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "solar16-318c": {
    "key": "solar16-318c",
@@ -1948,7 +1948,7 @@
     "note": "試走(地球 1 年の窓を 1/32 に・イオ 1 公転の刻みの列はそのまま —— 子プロセス 1 本で約 4 分)"
    },
    "mode": "knob",
-   "sec": 199.2,
+   "sec": 165.8,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -1968,9 +1968,9 @@
     "tests/out/solar16-w318c.json": "daef75720a4afcd64dcae54258078250531693545c8eb42849e72474d250f65f"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:16:42.590Z",
+   "at": "2026-12-22T22:30:04.283Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "spinavg-305d": {
    "key": "spinavg-305d",
@@ -1984,7 +1984,7 @@
     "note": "QUICK・步 40(既定 600 —— 走査を縮める)"
    },
    "mode": "knob",
-   "sec": 41.9,
+   "sec": 35.2,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -2004,9 +2004,9 @@
     "tests/out/spinavg-w305d.json": "e78fd9e3ace18b9d0cfe9b6974d1402853420925240b62b14af4afe387182896"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:04:24.091Z",
+   "at": "2026-12-22T22:19:47.661Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "srcheat-320a": {
    "key": "srcheat-320a",
@@ -2020,7 +2020,7 @@
     "note": "試走(步を 2 に・🗺️ と obs/capObs と −ĝ を外す —— 約 2 s。正本は 1 プロセスで約 6 s〔並走の秒〕)"
    },
    "mode": "knob",
-   "sec": 1.8,
+   "sec": 2.2,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -2040,9 +2040,9 @@
     "tests/out/srcheat-w320a.json": "8c2ec89a9b952c2cf10226cf8ab2d025552951acbcb97caf859582d6b106b7a6"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:35.894Z",
+   "at": "2026-12-22T22:16:21.789Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "srcradius-319b": {
    "key": "srcradius-319b",
@@ -2056,7 +2056,7 @@
     "note": "試走(分布した銀河の格子を 1 段・加法性の N を 2 つ —— 約 2 s。正本は 1 プロセスで約 5 s〔並走の秒〕)"
    },
    "mode": "knob",
-   "sec": 2.4,
+   "sec": 2.7,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -2076,9 +2076,9 @@
     "tests/out/srcradius-w319b.json": "7038fe7f15344298f1caf164465740fb408e60d67d7a6c54fdb4413988d955d8"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:00:34.157Z",
+   "at": "2026-12-22T22:16:19.951Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   },
   "timestd-297c": {
    "key": "timestd-297c",
@@ -2092,7 +2092,7 @@
     "note": "在位の全本・2 公転/60 步"
    },
    "mode": "knob",
-   "sec": 173.3,
+   "sec": 124.9,
    "verdict": "ok",
    "killed": false,
    "files": [
@@ -2112,15 +2112,15 @@
     "tests/out/timestd-w297c.json": "3bb2f23e786f0d104fcbe3d06158083a3acbd07b901e68678369e88dfe1ed9e9"
    },
    "node": "v22.23.5",
-   "at": "2026-12-22T13:06:31.905Z",
+   "at": "2026-12-22T22:21:12.915Z",
    "wave": 372,
-   "rev": "9d5697cb"
+   "rev": "f8e38345"
   }
  },
  "html": "beta/index.html",
  "htmlSha": "7f46e1b20e467ab7e177d74a1122a09bf1694a961e014d9e4597f27bf45fd631",
  "node": "v22.23.5",
- "at": "2026-12-22T13:16:42.592Z",
+ "at": "2026-12-22T22:30:20.996Z",
  "env": {
   "node": "v22.23.5",
   "platform": "linux/x64",
@@ -2128,6 +2128,6 @@
   "heapMb": 6192,
   "nodeOptionsHeap": 6144,
   "tool": "tools/regen-chain.mjs --env",
-  "when": "2026-12-22T13:00:31.275Z"
+  "when": "2026-12-22T22:16:16.719Z"
  }
 }
