@@ -4,7 +4,7 @@
   "wave": "第276便a",
   "target": "beta/index.html",
   "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-22T04:39:56.074Z",
+  "generatedAt": "2026-12-22T05:18:11.914Z",
   "inputs": [
    {
     "file": "beta/index.html",
@@ -16,9 +16,9 @@
   "code": [
    {
     "file": "tests/exp-w276a-d0audit2.mjs",
-    "bytes": 32398,
-    "sha256": "84aec1c1fd639a003216ec56ff8f6456dd2615bb94618e4626eb80af93ed9434",
-    "mtime": "2026-12-21T14:19:39.767Z"
+    "bytes": 32888,
+    "sha256": "36d8efe95cf779132279d5632e9cabf30e194569a085ca70badbe9d753360298",
+    "mtime": "2026-12-22T05:01:39.190Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
@@ -27,7 +27,7 @@
     "mtime": "2026-12-21T14:19:39.823Z"
    }
   ],
-  "codeSha256": "a6ead02d93998270b8330f745d5fb2049f79347b4c37dadd91946dc9adb674cc",
+  "codeSha256": "4dada9df8e6273aac07dde09603c052f2fd2db1aabc77d1252dd67f071a96c3b",
   "harness": "tests/exp-w276a-d0audit2.mjs",
   "harnessVersion": "w276a-d0sites-2",
   "tokens": [
@@ -61,14 +61,11 @@
   "total": 639,
   "groups": 79,
   "byReplaceable": {
-   "n/a": 17,
+   "n/a": 18,
    "candidate": 55,
-   "forbidden": 6,
-   "unclassified": 1
+   "forbidden": 6
   },
-  "unclassified": [
-   "boxCarryChi :: boxCarryChi"
-  ],
+  "unclassified": [],
   "forbidden": [
    "traceRay :: traceRay",
    "dfmFrameAt :: dfmFrameAt",
@@ -1987,10 +1984,10 @@
     "hasPullFallback": false,
     "readsD0Member": false,
     "objectKeyOnly": false,
-    "use": null,
-    "replaceable": null,
-    "why": null,
-    "classified": false
+    "use": "箱の運びの分け前 χ(universeBox.carry:\"self\" —— W_self の核の指数 p を frameWeightPow から読むだけ・D₀ は読まない)",
+    "replaceable": "n/a",
+    "why": "分母は W_self + W_B(箱の決定力)だけ —— D₀ を分母に置かない(frameWeightPow は核の指数 p)",
+    "classified": true
    },
    {
     "key": "rayField :: rayField",
