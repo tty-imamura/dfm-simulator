@@ -3,7 +3,7 @@
  "libVersion": "w326d-axialheat-lib-2",
  "generator": "tests/exp-w326d-axialheat.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "reuseFrom": null,
  "ruling": "原仮定者の指示(第128報)「軸引きずりについて」(太陽系の全天体は銀河の回転由来の軸引きずり・惑星と衛星は太陽由来・イオは木星由来 —— 太陽–金星・太陽–木星–イオの自転で銀河の軸引きずりの方程式を解く/観測の自転は軸引きずりと潮汐の合算・自転軸は遠方宇宙に対して固定・由来ごとの差分のトルクを内部熱へ・逆向きは打ち消さない/歳差は無視/エネルギーの出所は銀河の中心〔変化は無視〕・最後は背景宇宙へ放射)・「引きずり計算の補足」(引きずる側と引きずられる側の計算上の半径を別々に設定可能)・統括の検証項目 R293",
  "decl": {
@@ -1683,19 +1683,19 @@
  },
  "timing": {
   "I": {
-   "wallSec": 0.164
+   "wallSec": 0.095
   },
   "K": {
-   "wallSec": 0.437
+   "wallSec": 0.235
   },
   "S": {
-   "wallSec": 0.453
+   "wallSec": 0.245
   },
   "HVCN": {
-   "wallSec": 0.473
+   "wallSec": 0.26
   },
   "R": {
-   "wallSec": 1.152
+   "wallSec": 0.652
   }
  },
  "gates": {
@@ -1713,19 +1713,19 @@
   "radius": true
  },
  "ok": true,
- "elapsedS": 3.214,
+ "elapsedS": 2.184,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第326便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T08:37:42.587Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T00:31:37.014Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -1733,43 +1733,43 @@
     "file": "tests/exp-w326d-axialheat.mjs",
     "bytes": 38720,
     "sha256": "c1dc3ade3425c332b8c5c4a2665b7d81467eeefdda857905de4b4d9f17f564bb",
-    "mtime": "2026-12-20T05:12:54.551Z"
+    "mtime": "2026-12-21T14:19:39.795Z"
    },
    {
     "file": "tests/lib-w326d-axialheat.mjs",
     "bytes": 32001,
     "sha256": "8f97f4bf330d6d96195f67e3d157d8b237d4f5d04354661816e38c931f1ab33f",
-    "mtime": "2026-12-20T05:12:54.595Z"
+    "mtime": "2026-12-21T14:19:39.839Z"
    },
    {
     "file": "tests/lib-w319a-axisheat.mjs",
     "bytes": 14679,
     "sha256": "8e9e99edcfe249d94ff151b0cd8d4cd6d7df50050aaeb618781e33aef5f9f70b",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "ae44a808ae2e0f8226baf9c35cd7eb78b9884313b46de5beb2756b5f1fc642c4",
@@ -1807,11 +1807,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1359,
-   "segments": 1190,
-   "closureShare": 0.2848
+   "names": 1362,
+   "segments": 1193,
+   "closureShare": 0.2841
   },
-  "scopeSha256": "6f46428b4d24c70bd20d641394c2b3fc0f302742ed05adb412865502d37ba337",
+  "scopeSha256": "96e26003a5c3ade15ebabc05bd5c9fe9c3651c437c30336b73fab7577c752940",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
