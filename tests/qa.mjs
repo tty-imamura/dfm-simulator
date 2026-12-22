@@ -21914,6 +21914,8 @@ if (!FAST) {
         const wantNews = (has288cRL ? ['galaxyAnalogyBHCompose'] : []).concat(has288eRL ? ['galaxyAnalogyBHTilt90'] : [], has289eRL ? ['galaxyAnalogyBHTilt90Layers'] : [], ['clusterAnalogyBH'], has287aRL ? ['clusterGrowthCopy'] : [], (has288aRL && canonHas288a) ? ['fixedCaptureCopy'] : [],
           has290eRL ? ['shapeToySpiral'] : [], has290eCRL ? ['shapeToySpiralCore'] : [], has292dRL ? ['earthMoonTide'] : [], has292cRL ? ['earthMoonInertial'] : [], has295cRL.concat(W296B_FITIDS.filter((id) => R.survey.some((z) => z.id === id))).sort((a, b) => R.survey.findIndex((z) => z.id === a) - R.survey.findIndex((z) => z.id === b)), has290cRL ? ['inertialDragPair'] : [], has296cRL ? ['chainDiskToy'] : []);   // 第296便b: 🟫🟪(フィットの派生本)も基点に無い(正本を鎖で刻み直した後に survey に入る —— 親の直後)
         if (has357dRL) wantNews.unshift('boxone');   // 第357便d: 世代の守り —— 正本の survey に ☝️ の行がある世代だけ、期待の並びの頭に足す(下の三次元の本の並べ直しで、survey の順になる)
+        // 第372便: ➿ ringFogToy(二次元の新本)も基点に無い(正本を鎖で刻み直した後に survey に入る)—— 世代の守り: 正本の survey に ➿ の行がある世代だけ、期待の並びに足す(下の三次元の本の並べ直しで、survey の順になる)
+        if (R.survey.some((z) => z.id === 'ringFogToy')) wantNews.push('ringFogToy');
         // 第298便(統括代行 g): 三次元の新本(🌦️🔩🪛🌐🎲 …)も基点に無い(正本を鎖で刻み直した後に survey に入る)。
         //   入る位置は本の並びで決まる(🌦️ は 🌥️ の直後・🔩🪛 は 🔗 の直後・🌐🎲 は末尾)ので、正本に行がある世代だけ、期待の並びに足して survey の順に並べ直す
         //   第299便a(AN282 ①): 正本は第298便の鎖で刻み直した世代(三次元の本が survey に入っている)だけを受ける —— 三次元の本の無い古い世代の分岐を外した
@@ -22069,6 +22071,10 @@ if (!FAST) {
         //   世代の守り: 正本の 1 步の比較(oneStep.differ)に ☝️ の行がある世代だけ本数に足す(行の無い正本は、☝️ の前に刻んだ世代 —— 鎖で作り直すと入る)
         const has357d285 = has292d285 && (O.differ || []).indexOf('boxone') >= 0;
         if (has357d285) { OTHER285.add('boxone'); nBuiltin285.push(nBuiltin285[nBuiltin285.length - 1] + 1); }
+        // 第372便: ➿ ringFogToy(二次元の新本 —— 基点 b92ffa1 には無い本なので、1 步の比較では「違う本」に入る・contactMode の宣言の外)を足した世代は +1。
+        //   世代の守り: 正本の 1 步の比較(oneStep.differ)に ➿ の行がある世代だけ本数に足す(行の無い正本は、➿ の前に刻んだ世代 —— 鎖で作り直すと入る)
+        const has372b285 = has292d285 && (O.differ || []).indexOf('ringFogToy') >= 0;
+        if (has372b285) { OTHER285.add('ringFogToy'); nBuiltin285.push(nBuiltin285[nBuiltin285.length - 1] + 1); }
         // 第298便(統括代行 g): 三次元の新本(三次元の本は別の 1 步 dfmStep3 で走る・基点 b92ffa1 には無い本)を足した世代は
         //   +三次元の新本の数(正本が鎖で刻み直されるまでは前の世代の本数 —— 両方を許す)。🔩🪛 は contactMode none の宣言の側・🌦️🌐🎲 は宣言の外でよい
         //   第299便a(AN282 ①): 正本は第298便の鎖で刻み直した世代(三次元の本を含む本数)だけを受ける —— 前の世代の本数の分岐を外した
@@ -71257,6 +71263,8 @@ await w5bRun('shapeToys', true); async function W5B_shapeToys(page, add, fpRun, 
         // 第357便d(R525): 二次元の本 ☝️ boxone も履歴の正本の後に入った本(三次元の 👥 twoBodyOnly3d は上の三次元の新本の数えで入る)—— 導出は ① の規則で検査し、正本との照合は対象外
         addedAfterCanon.push('boxone');
         // ==== 第357便(統合の後の直し)の塊(ここまで)====
+        // 第372便: 二次元の本 ➿ ringFogToy も履歴の正本の後に入った本 —— 導出は ① の規則で検査し、正本との照合は対象外
+        addedAfterCanon.push('ringFogToy');
         // 第288便b(原仮定者の裁定(第78報)④): 在位移行した 10 本は正本(履歴)の後に宣言が動いた —— 正本の行は移行表の「前」、ページの行は「後」の導出と照合する
         let MIGT = null; try { MIGT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w288b-unify.json'), 'utf8')); } catch (e) { MIGT = null; }
         const migRows = new Map(((MIGT || {}).rows || []).filter((x) => x.action === 'migrate').map((x) => [x.id, x]));
