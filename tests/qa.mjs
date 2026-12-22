@@ -32872,7 +32872,8 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
       const fd0 = P(Object.assign({}, F6, { beta: 0 })), fd5 = P(Object.assign({}, F6, { beta: 0.5 })), fdDef = P({ L: 6, lambda0: 1, c: 6, beta: 0.5 });
       const fd = { def: fdDef ? fdDef.ruleName : null, divisor: fd5 ? fd5.divisor : null,
         z: fd0 ? [fd0.N, fd0.Nperp, fd0.dN] : null, m: fd5 ? [fd5.N, fd5.Nperp, fd5.dN, fd5.NEmitter, fd5.N1219, fd5.Nperp1219] : null,
-        st6: (() => { const r = P(Object.assign({}, F6, { beta: 0.5, rule: 'stretch' })); return [r.N, r.Nperp, r.dN, r.perpMatchesN]; })() };
+        st6: (() => { const r = P(Object.assign({}, F6, { beta: 0.5, rule: 'stretch' })); return [r.N, r.Nperp, r.dN, r.perpMatchesN]; })(),
+        named: P(Object.assign({}, F6, { beta: 0.5, rule: 'fieldDistance' })) !== null };   // 第372便: 世代の守りの問い —— 規約 fieldDistance を名で呼んで null でない世代(既定の名とは別の問い)
       return { fd, s3: K(s3), g3: K(g3), c3: K(c3), z: z.map(K), s10: K(s10), g10: K(g10),
         s3m: s3.perpMatchesN, g3m: g3.perpMatchesN, c3m: c3.perpMatchesN,
         s3rel: s3.NClosedRel, g3rel: g3.NClosedRel, c3rel: c3.NClosedRel,
@@ -32915,15 +32916,18 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
     // 第372便b(C8): 主の規約 fieldDistance が既定・割る波長は emitter(c/f₁)・場と共に運ばれる装置は 12・12・0(ビット)・比べる列 16・13.856406・2.143594・
     //   取り下げた定義(2026-12-21)の列 stretch は L=6 でも 12・12・0・perpMatchesN true(前の数のまま)・2026-12-19 の列 12・10.392305
     const f8 = pc.fd;
-    const c8 = f8.def === 'fieldDistance' && f8.divisor === 'emitter' && f8.z && E(f8.z[0], 12) && E(f8.z[1], 12) && E(f8.z[2], 0)
+    // 第372便: 世代の守り —— 対象の版の HP.dfmMMPhaseCount が規約 fieldDistance を名で受ける世代だけ (C8) を見る(受けない版は、規約の前の世代 —— (C8) を見ずに、詳細の字に書く)。受ける世代の判定は、下の行のまま
+    const has372fd = f8.named === true;
+    const c8 = !has372fd || f8.def === 'fieldDistance' && f8.divisor === 'emitter' && f8.z && E(f8.z[0], 12) && E(f8.z[1], 12) && E(f8.z[2], 0)
       && f8.m && E(f8.m[0], 16) && Math.abs(f8.m[1] - 13.856406) <= 5e-7 && Math.abs(f8.m[2] - 2.143594) <= 5e-7 && E(f8.m[3], f8.m[0])
       && Math.abs(f8.m[4] - 12) <= 5e-7 && Math.abs(f8.m[5] - 10.392305) <= 5e-7
       && E(f8.st6[0], 12) && E(f8.st6[1], 12) && E(f8.st6[2], 0) && f8.st6[3] === true;
     add('behavior.mmPhaseCount',
       c1 && c2 && c3 && c4 && c5 && c6 && c8 && pc.det && pc.gate,
-      `(C8) **主の規約 fieldDistance**(2026-12-21 —— 決定力場に対して光が進んだ距離 ÷ 割る波長 ${f8.divisor}・既定 ${f8.def}): 場と共に運ばれる装置 ${f8.z ? f8.z.join('・') : '—'} / ` +
+      (!has372fd ? `(C8) 対象の版に主の規約 fieldDistance なし —— 見ない / ` : '') +
+      (!has372fd ? '' : `(C8) **主の規約 fieldDistance**(2026-12-21 —— 決定力場に対して光が進んだ距離 ÷ 割る波長 ${f8.divisor}・既定 ${f8.def}): 場と共に運ばれる装置 ${f8.z ? f8.z.join('・') : '—'} / ` +
       `比べる列(l=c=f₁=6・v=3)沿った ${f8.m ? f8.m[0] : '—'}・直交 ${f8.m ? f8.m[1].toFixed(6) : '—'}・差 ${f8.m ? f8.m[2].toFixed(6) : '—'} / ` +
-      `取り下げた定義(2026-12-21)の列: stretch(L=6)${f8.st6.join('・')}・2026-12-19 の列 ${f8.m ? f8.m[4].toFixed(6) + '・' + f8.m[5].toFixed(6) : '—'} = ${c8} / ` +
+      `取り下げた定義(2026-12-21)の列: stretch(L=6)${f8.st6.join('・')}・2026-12-19 の列 ${f8.m ? f8.m[4].toFixed(6) + '・' + f8.m[5].toFixed(6) : '—'} = ${c8} / `) +
       `(C1) **原仮定者の修正版 —— 取り下げた定義(2026-12-21)の列・数は前のまま**(L=3・λ₀=1・β=0.5・c=1・stretch): 往路 d=${dO}・λ=${lO}・N₊=${nO} / ` +
       `復路 d=${dB}・λ=${lB.toFixed(6)}(=2/3)・N₋=${nB} / **N=${N}(静止でも 6)**・` +
       `T=${T} 対 Trest=${Tr}(**6 対 8**)— すべてビット厳密=${c1} / ` +
