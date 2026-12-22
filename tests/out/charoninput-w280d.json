@@ -51,7 +51,7 @@
     "h": 551864.061362921,
     "h2": 551864.0612657347
    },
-   "sha256": "c9bc01890378b4dfa8f04c16812291d7af276a19ea7a2d2c94f21b7c1c890a4b",
+   "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
    "successorRow": {
     "preset": "plutoCharonDiagInput",
     "row": "実測(標準検出器): 公転周期(カロン)",
@@ -72,23 +72,23 @@
    "精度を上げれば成立",
    "引きずり消失を確認した"
   ],
-  "wallSec": 536.671,
+  "wallSec": 536.109,
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T10:56:11.712Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T02:42:41.758Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732226,
-    "sha256": "c9bc01890378b4dfa8f04c16812291d7af276a19ea7a2d2c94f21b7c1c890a4b",
-    "mtime": "2026-12-20T06:46:46.294Z"
+    "bytes": 1732798,
+    "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
+    "mtime": "2026-12-21T23:11:54.313Z"
    }
   ],
   "code": [
@@ -96,55 +96,55 @@
     "file": "tests/exp-w280d-charonInput.mjs",
     "bytes": 43815,
     "sha256": "c42510fe58aac49ceca828291219c9a7b79cdef86de9e5005998ca54c1f1abe5",
-    "mtime": "2026-12-20T05:12:54.523Z"
+    "mtime": "2026-12-21T14:19:39.771Z"
    },
    {
     "file": "tests/lib-w280d-charoninput.mjs",
     "bytes": 22952,
     "sha256": "53d308ce7d3f14067cb8dc8f038d1b5faad5b80dec087c7fe0835de6cad3150d",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.827Z"
    },
    {
     "file": "tests/lib-w277b-charondfm.mjs",
     "bytes": 12728,
     "sha256": "4e9be37415c45969b4a4904fedd5bf791ee37efb82e6a2c80295c57bf95d205b",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w276b-units.mjs",
     "bytes": 6467,
     "sha256": "ada33ba49f7ce73ed6ebff008852f3c11ab334c4a4b5bde9701c8470c7a344e2",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w276b-charonfactors.mjs",
     "bytes": 9240,
     "sha256": "a5475ca680d19603ad04e35dc753d64b74a6ad9887e108c68e6fb920b9aea4d3",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w337f-jsonread.mjs",
     "bytes": 26506,
     "sha256": "2c2cf9533fac811574b301b5a2a8107a3f4de2345a0b7578b168e58f56d882a5",
-    "mtime": "2026-12-20T05:12:54.607Z"
+    "mtime": "2026-12-21T14:19:39.851Z"
    },
    {
     "file": "tests/lib-w345c-crossengine.mjs",
     "bytes": 18052,
     "sha256": "eb67bc1906f5627e691155c954cabbfa82f12ade20aefa5f30ee5edaa8f8ae2e",
-    "mtime": "2026-12-20T05:12:54.615Z"
+    "mtime": "2026-12-21T14:19:39.855Z"
    },
    {
     "file": "tests/lib-w345-engine.mjs",
     "bytes": 22936,
     "sha256": "cd381860dc5ad8556769926dcfdaaba292eaea1df437ac8fc3f3f896fd46be98",
-    "mtime": "2026-12-20T05:12:54.615Z"
+    "mtime": "2026-12-21T14:19:39.855Z"
    }
   ],
   "codeSha256": "0f7407d8688f96f39ed32fc51e0015579ce3d62ab00a4e9455a6c7a2b5429325",
@@ -180,16 +180,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1339,
-   "segments": 1170,
-   "closureShare": 0.2803
+   "names": 1342,
+   "segments": 1173,
+   "closureShare": 0.2797
   },
-  "scopeSha256": "4cf0367d83dafa9255739dfe0cbf3fd99f6fef57805da00dcf24f5a62782541b",
+  "scopeSha256": "241e089e8f394b112298e9037d1c30637fa695c6c1e71c274bb664484c3457a2",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "dda635bf59d6386b72aef11eb95e68966d8d8d27709c38fe1fc399cfc60fbd2f",
+    "stableSha256": "2cd096d92681c3d8351d7bd752a55143388c3b7f6b2f10e707d4f547ea48ac6c",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -253,7 +253,7 @@
    },
    {
     "file": "tests/out/calaudit-w249-diag.json",
-    "stableSha256": "ad9a7901396c33759bb22c221ad43c7a86df84234eefdacc61748a0d47b6efbe",
+    "stableSha256": "3d43e40c902775c006874554f02f203a90bbf028bfe63cec9b713d52d009da40",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/carriedOverFrom",
@@ -5403,7 +5403,7 @@
     551864.0613634858
    ],
    "err": null,
-   "wallMs": 799
+   "wallMs": 993
   },
   "B.base.h2": {
    "dt": 0.008,
@@ -5420,7 +5420,7 @@
     551864.0612660053
    ],
    "err": null,
-   "wallMs": 1619
+   "wallMs": 1815
   },
   "B.base.h4": {
    "dt": 0.004,
@@ -5437,7 +5437,7 @@
     551864.0612418337
    ],
    "err": null,
-   "wallMs": 3085
+   "wallMs": 3921
   },
   "B.baseDiagClass.h": {
    "dt": 0.016,
@@ -5454,7 +5454,7 @@
     551864.0613634858
    ],
    "err": null,
-   "wallMs": 1261
+   "wallMs": 1195
   },
   "B.baseDiagClass.h2": {
    "dt": 0.008,
@@ -5471,7 +5471,7 @@
     551864.0612660053
    ],
    "err": null,
-   "wallMs": 2810
+   "wallMs": 1635
   },
   "B.baseDiagClass.h4": {
    "dt": 0.004,
@@ -5488,7 +5488,7 @@
     551864.0612418337
    ],
    "err": null,
-   "wallMs": 3483
+   "wallMs": 3005
   },
   "B.rebuilt.h": {
    "dt": 0.016,
@@ -5505,7 +5505,7 @@
     551864.0613634835
    ],
    "err": null,
-   "wallMs": 711
+   "wallMs": 732
   },
   "B.rebuilt.h2": {
    "dt": 0.008,
@@ -5522,7 +5522,7 @@
     551864.0612660034
    ],
    "err": null,
-   "wallMs": 1371
+   "wallMs": 1816
   },
   "B.rebuilt.h4": {
    "dt": 0.004,
@@ -5539,7 +5539,7 @@
     551864.0612418337
    ],
    "err": null,
-   "wallMs": 2874
+   "wallMs": 3272
   },
   "B.eps10.h": {
    "dt": 0.016,
@@ -5556,7 +5556,7 @@
     551853.71436715
    ],
    "err": null,
-   "wallMs": 877
+   "wallMs": 1119
   },
   "B.eps10.h2": {
    "dt": 0.008,
@@ -5573,7 +5573,7 @@
     551853.7142698879
    ],
    "err": null,
-   "wallMs": 1565
+   "wallMs": 1529
   },
   "B.eps10.h4": {
    "dt": 0.004,
@@ -5590,7 +5590,7 @@
     551853.7142455193
    ],
    "err": null,
-   "wallMs": 3465
+   "wallMs": 2802
   },
   "B.eps1.h": {
    "dt": 0.016,
@@ -5607,7 +5607,7 @@
     551853.2875470374
    ],
    "err": null,
-   "wallMs": 914
+   "wallMs": 687
   },
   "B.eps1.h2": {
    "dt": 0.008,
@@ -5624,7 +5624,7 @@
     551853.2874494273
    ],
    "err": null,
-   "wallMs": 1587
+   "wallMs": 1368
   },
   "B.eps1.h4": {
    "dt": 0.004,
@@ -5641,7 +5641,7 @@
     551853.2874252492
    ],
    "err": null,
-   "wallMs": 2898
+   "wallMs": 3539
   },
   "B.aPlus.h": {
    "dt": 0.016,
@@ -5658,7 +5658,7 @@
     551885.182505912
    ],
    "err": null,
-   "wallMs": 1151
+   "wallMs": 682
   },
   "B.aPlus.h2": {
    "dt": 0.008,
@@ -5675,7 +5675,7 @@
     551885.182408591
    ],
    "err": null,
-   "wallMs": 1744
+   "wallMs": 2029
   },
   "B.aPlus.h4": {
    "dt": 0.004,
@@ -5692,7 +5692,7 @@
     551885.1823843035
    ],
    "err": null,
-   "wallMs": 3264
+   "wallMs": 3417
   },
   "B.aMinus.h": {
    "dt": 0.016,
@@ -5709,7 +5709,7 @@
     551842.9404905321
    ],
    "err": null,
-   "wallMs": 1018
+   "wallMs": 779
   },
   "B.aMinus.h2": {
    "dt": 0.008,
@@ -5726,7 +5726,7 @@
     551842.9403931578
    ],
    "err": null,
-   "wallMs": 1946
+   "wallMs": 2085
   },
   "B.aMinus.h4": {
    "dt": 0.004,
@@ -5743,7 +5743,7 @@
     551842.9403688535
    ],
    "err": null,
-   "wallMs": 2865
+   "wallMs": 4781
   },
   "B.aPlu060.h": {
    "dt": 0.016,
@@ -5760,7 +5760,7 @@
     551854.0922777741
    ],
    "err": null,
-   "wallMs": 851
+   "wallMs": 1200
   },
   "B.aPlu060.h2": {
    "dt": 0.008,
@@ -5777,7 +5777,7 @@
     551854.0921805149
    ],
    "err": null,
-   "wallMs": 1424
+   "wallMs": 2118
   },
   "B.aPlu060.h4": {
    "dt": 0.004,
@@ -5794,7 +5794,7 @@
     551854.0921562166
    ],
    "err": null,
-   "wallMs": 2702
+   "wallMs": 4209
   },
   "B.gCodata.h": {
    "dt": 0.016,
@@ -5811,7 +5811,7 @@
     551851.6584837529
    ],
    "err": null,
-   "wallMs": 693
+   "wallMs": 1058
   },
   "B.gCodata.h2": {
    "dt": 0.008,
@@ -5828,7 +5828,7 @@
     551851.6583864392
    ],
    "err": null,
-   "wallMs": 2118
+   "wallMs": 1903
   },
   "B.gCodata.h4": {
    "dt": 0.004,
@@ -5845,7 +5845,7 @@
     551851.6583621654
    ],
    "err": null,
-   "wallMs": 4500
+   "wallMs": 4263
   },
   "B.gmDirect.h": {
    "dt": 0.016,
@@ -5862,7 +5862,7 @@
     551884.383074582
    ],
    "err": null,
-   "wallMs": 1116
+   "wallMs": 967
   },
   "B.gmDirect.h2": {
    "dt": 0.008,
@@ -5879,7 +5879,7 @@
     551884.3829774894
    ],
    "err": null,
-   "wallMs": 2041
+   "wallMs": 1422
   },
   "B.gmDirect.h4": {
    "dt": 0.004,
@@ -5896,7 +5896,7 @@
     551884.3829529027
    ],
    "err": null,
-   "wallMs": 4727
+   "wallMs": 3430
   },
   "B.massDouble.h": {
    "dt": 0.016,
@@ -5913,7 +5913,7 @@
     551864.0811722735
    ],
    "err": null,
-   "wallMs": 947
+   "wallMs": 1125
   },
   "B.massDouble.h2": {
    "dt": 0.008,
@@ -5930,7 +5930,7 @@
     551864.0810750212
    ],
    "err": null,
-   "wallMs": 1662
+   "wallMs": 2030
   },
   "B.massDouble.h4": {
    "dt": 0.004,
@@ -5947,7 +5947,7 @@
     551864.0810507168
    ],
    "err": null,
-   "wallMs": 3086
+   "wallMs": 3061
   },
   "B.noPN.h": {
    "dt": 0.016,
@@ -5964,7 +5964,7 @@
     551864.0613615982
    ],
    "err": null,
-   "wallMs": 576
+   "wallMs": 599
   },
   "B.noPN.h2": {
    "dt": 0.008,
@@ -5981,7 +5981,7 @@
     551864.0612643685
    ],
    "err": null,
-   "wallMs": 1201
+   "wallMs": 1180
   },
   "B.noPN.h4": {
    "dt": 0.004,
@@ -5998,7 +5998,7 @@
     551864.0612399166
    ],
    "err": null,
-   "wallMs": 2527
+   "wallMs": 2209
   },
   "B.leapfrog.h": {
    "dt": 0.016,
@@ -6015,7 +6015,7 @@
     551864.0612947502
    ],
    "err": null,
-   "wallMs": 1360
+   "wallMs": 1231
   },
   "B.leapfrog.h2": {
    "dt": 0.008,
@@ -6032,7 +6032,7 @@
     551864.061248948
    ],
    "err": null,
-   "wallMs": 2521
+   "wallMs": 2643
   },
   "B.leapfrog.h4": {
    "dt": 0.004,
@@ -6049,7 +6049,7 @@
     551864.0612375344
    ],
    "err": null,
-   "wallMs": 4979
+   "wallMs": 5082
   },
   "B.satNone.h": {
    "dt": 0.016,
@@ -6066,7 +6066,7 @@
     551864.0607198933
    ],
    "err": null,
-   "wallMs": 777
+   "wallMs": 692
   },
   "B.satNone.h2": {
    "dt": 0.008,
@@ -6083,7 +6083,7 @@
     551864.0606226145
    ],
    "err": null,
-   "wallMs": 1756
+   "wallMs": 1388
   },
   "B.satNone.h4": {
    "dt": 0.004,
@@ -6100,7 +6100,7 @@
     551864.0605983868
    ],
    "err": null,
-   "wallMs": 2781
+   "wallMs": 3893
   },
   "B.satAll.h": {
    "dt": 0.016,
@@ -6117,7 +6117,7 @@
     551864.0600775052
    ],
    "err": null,
-   "wallMs": 2722
+   "wallMs": 3084
   },
   "B.satAll.h2": {
    "dt": 0.008,
@@ -6134,7 +6134,7 @@
     551864.0599849392
    ],
    "err": null,
-   "wallMs": 5556
+   "wallMs": 4558
   },
   "B.satAll.h4": {
    "dt": 0.004,
@@ -6151,7 +6151,7 @@
     551864.0599631679
    ],
    "err": null,
-   "wallMs": 10025
+   "wallMs": 9095
   },
   "B.sunX0.0001.h": {
    "dt": 0.016,
@@ -6168,7 +6168,7 @@
     551805.4158974931
    ],
    "err": null,
-   "wallMs": 1380
+   "wallMs": 1341
   },
   "B.sunX0.0001.h2": {
    "dt": 0.008,
@@ -6185,7 +6185,7 @@
     551805.4148716554
    ],
    "err": null,
-   "wallMs": 2226
+   "wallMs": 2314
   },
   "B.sunX0.0001.h4": {
    "dt": 0.004,
@@ -6202,7 +6202,7 @@
     551805.4143788306
    ],
    "err": null,
-   "wallMs": 4025
+   "wallMs": 3756
   },
   "B.sunX0.00001.h": {
    "dt": 0.016,
@@ -6219,7 +6219,7 @@
     551858.2129725752
    ],
    "err": null,
-   "wallMs": 1580
+   "wallMs": 973
   },
   "B.sunX0.00001.h2": {
    "dt": 0.008,
@@ -6236,7 +6236,7 @@
     551858.2128047994
    ],
    "err": null,
-   "wallMs": 2287
+   "wallMs": 1954
   },
   "B.sunX0.00001.h4": {
    "dt": 0.004,
@@ -6253,7 +6253,7 @@
     551858.2127448411
    ],
    "err": null,
-   "wallMs": 3928
+   "wallMs": 3936
   },
   "B.sunX0.000001.h": {
    "dt": 0.016,
@@ -6270,7 +6270,7 @@
     551863.4760715788
    ],
    "err": null,
-   "wallMs": 981
+   "wallMs": 1329
   },
   "B.sunX0.000001.h2": {
    "dt": 0.008,
@@ -6287,7 +6287,7 @@
     551863.4759676035
    ],
    "err": null,
-   "wallMs": 1977
+   "wallMs": 2307
   },
   "B.sunX0.000001.h4": {
    "dt": 0.004,
@@ -6304,7 +6304,7 @@
     551863.4759398778
    ],
    "err": null,
-   "wallMs": 3867
+   "wallMs": 3858
   },
   "B.chain.c1.h": {
    "dt": 0.016,
@@ -6321,7 +6321,7 @@
     551874.413621825
    ],
    "err": null,
-   "wallMs": 696
+   "wallMs": 873
   },
   "B.chain.c1.h2": {
    "dt": 0.008,
@@ -6338,7 +6338,7 @@
     551874.4135246295
    ],
    "err": null,
-   "wallMs": 1380
+   "wallMs": 1509
   },
   "B.chain.c1.h4": {
    "dt": 0.004,
@@ -6355,7 +6355,7 @@
     551874.4135002275
    ],
    "err": null,
-   "wallMs": 4012
+   "wallMs": 2775
   },
   "B.chain.c2.h": {
    "dt": 0.016,
@@ -6372,7 +6372,7 @@
     551863.6393438181
    ],
    "err": null,
-   "wallMs": 1149
+   "wallMs": 863
   },
   "B.chain.c2.h2": {
    "dt": 0.008,
@@ -6389,7 +6389,7 @@
     551863.6392464667
    ],
    "err": null,
-   "wallMs": 1543
+   "wallMs": 1494
   },
   "B.chain.c2.h4": {
    "dt": 0.004,
@@ -6406,7 +6406,7 @@
     551863.6392219814
    ],
    "err": null,
-   "wallMs": 2809
+   "wallMs": 3857
   },
   "B.chain.c3.h": {
    "dt": 0.016,
@@ -6423,7 +6423,7 @@
     551863.659968016
    ],
    "err": null,
-   "wallMs": 800
+   "wallMs": 783
   },
   "B.chain.c3.h2": {
    "dt": 0.008,
@@ -6440,7 +6440,7 @@
     551863.659870845
    ],
    "err": null,
-   "wallMs": 1493
+   "wallMs": 1912
   },
   "B.chain.c3.h4": {
    "dt": 0.004,
@@ -6457,7 +6457,7 @@
     551863.659846474
    ],
    "err": null,
-   "wallMs": 3693
+   "wallMs": 4088
   },
   "B.chain.c4.h": {
    "dt": 0.016,
@@ -6474,7 +6474,7 @@
     551863.6598994739
    ],
    "err": null,
-   "wallMs": 1873
+   "wallMs": 1500
   },
   "B.chain.c4.h2": {
    "dt": 0.008,
@@ -6491,7 +6491,7 @@
     551863.6598535313
    ],
    "err": null,
-   "wallMs": 2484
+   "wallMs": 2604
   },
   "B.chain.c4.h4": {
    "dt": 0.004,
@@ -6508,7 +6508,7 @@
     551863.6598423305
    ],
    "err": null,
-   "wallMs": 4854
+   "wallMs": 5409
   },
   "C.plu060Mean.h": {
    "dt": 0.16,
@@ -6531,7 +6531,7 @@
     551863.6598993291
    ],
    "err": null,
-   "wallMs": 2792
+   "wallMs": 2396
   },
   "C.plu060Mean.h2": {
    "dt": 0.08,
@@ -6554,7 +6554,7 @@
     551863.659853469
    ],
    "err": null,
-   "wallMs": 4696
+   "wallMs": 4841
   },
   "C.plu060Mean.h4": {
    "dt": 0.04,
@@ -6577,7 +6577,7 @@
     551863.6598420615
    ],
    "err": null,
-   "wallMs": 9591
+   "wallMs": 12674
   },
   "C.buie.h": {
    "dt": 0.16,
@@ -6600,7 +6600,7 @@
     551856.4431042998
    ],
    "err": null,
-   "wallMs": 2429
+   "wallMs": 2814
   },
   "C.buie.h2": {
    "dt": 0.08,
@@ -6623,7 +6623,7 @@
     551856.4430585515
    ],
    "err": null,
-   "wallMs": 4852
+   "wallMs": 5149
   },
   "C.buie.h4": {
    "dt": 0.04,
@@ -6646,7 +6646,7 @@
     551856.4430473634
    ],
    "err": null,
-   "wallMs": 10665
+   "wallMs": 10127
   },
   "C.mixed.h": {
    "dt": 0.16,
@@ -6669,7 +6669,7 @@
     550902.3060772003
    ],
    "err": null,
-   "wallMs": 2495
+   "wallMs": 3094
   },
   "C.mixed.h2": {
    "dt": 0.08,
@@ -6692,7 +6692,7 @@
     550902.3060314351
    ],
    "err": null,
-   "wallMs": 6404
+   "wallMs": 5383
   },
   "C.mixed.h4": {
    "dt": 0.04,
@@ -6715,7 +6715,7 @@
     550902.3060201592
    ],
    "err": null,
-   "wallMs": 11511
+   "wallMs": 10039
   },
   "C.oldA.h": {
    "dt": 0.16,
@@ -6738,7 +6738,7 @@
     551873.6294173042
    ],
    "err": null,
-   "wallMs": 2466
+   "wallMs": 3494
   },
   "C.oldA.h2": {
    "dt": 0.08,
@@ -6761,7 +6761,7 @@
     551873.6293715273
    ],
    "err": null,
-   "wallMs": 5416
+   "wallMs": 5667
   },
   "C.oldA.h4": {
    "dt": 0.04,
@@ -6784,7 +6784,7 @@
     551873.6293601256
    ],
    "err": null,
-   "wallMs": 14523
+   "wallMs": 10267
   },
   "C.preset.h": {
    "dt": 0.16,
@@ -6799,7 +6799,7 @@
     551863.6598993018
    ],
    "err": null,
-   "wallMs": 1112
+   "wallMs": 895
   },
   "D.ctl.h": {
    "dt": 0.16,
@@ -6822,7 +6822,7 @@
     551886.6641760321
    ],
    "err": null,
-   "wallMs": 2424
+   "wallMs": 2538
   },
   "D.dfm.h": {
    "dt": 0.16,
@@ -6845,7 +6845,7 @@
     551888.3425568859
    ],
    "err": null,
-   "wallMs": 5988
+   "wallMs": 5652
   },
   "D.snow.h": {
    "dt": 0.016,
@@ -6868,7 +6868,7 @@
     551864.0613634194
    ],
    "err": null,
-   "wallMs": 1649
+   "wallMs": 2144
   },
   "D.ctl.h2": {
    "dt": 0.08,
@@ -6891,7 +6891,7 @@
     551886.6641304112
    ],
    "err": null,
-   "wallMs": 5454
+   "wallMs": 6988
   },
   "D.dfm.h2": {
    "dt": 0.08,
@@ -6914,7 +6914,7 @@
     551888.3424966043
    ],
    "err": null,
-   "wallMs": 9361
+   "wallMs": 7440
   },
   "D.snow.h2": {
    "dt": 0.008,
@@ -6937,7 +6937,7 @@
     551864.0612659346
    ],
    "err": null,
-   "wallMs": 4122
+   "wallMs": 2744
   },
   "D.ctl.h4": {
    "dt": 0.04,
@@ -6960,7 +6960,7 @@
     551886.6641187877
    ],
    "err": null,
-   "wallMs": 13476
+   "wallMs": 10214
   },
   "D.dfm.h4": {
    "dt": 0.04,
@@ -6983,7 +6983,7 @@
     551888.3424630872
    ],
    "err": null,
-   "wallMs": 18321
+   "wallMs": 14717
   },
   "D.snow.h4": {
    "dt": 0.004,
@@ -7006,7 +7006,7 @@
     551864.0612417851
    ],
    "err": null,
-   "wallMs": 6066
+   "wallMs": 5483
   },
   "E.a.on.g0.kdk.dt0.16": {
    "dt": 0.16,
@@ -7023,7 +7023,7 @@
     551931.4719247795
    ],
    "err": null,
-   "wallMs": 1563
+   "wallMs": 1832
   },
   "E.a.off.g0.kdk.dt0.16": {
    "dt": 0.16,
@@ -7040,7 +7040,7 @@
     551931.4719247794
    ],
    "err": null,
-   "wallMs": 905
+   "wallMs": 1211
   },
   "E.a.on.g0.kdk.dt0.04": {
    "dt": 0.04,
@@ -7057,7 +7057,7 @@
     551931.471870644
    ],
    "err": null,
-   "wallMs": 7082
+   "wallMs": 5634
   },
   "E.a.off.g0.kdk.dt0.04": {
    "dt": 0.04,
@@ -7074,7 +7074,7 @@
     551931.4718673276
    ],
    "err": null,
-   "wallMs": 3816
+   "wallMs": 3573
   },
   "E.a.on.g0.softened.dt0.16": {
    "dt": 0.16,
@@ -7091,7 +7091,7 @@
     551931.4719968726
    ],
    "err": null,
-   "wallMs": 2137
+   "wallMs": 1388
   },
   "E.a.off.g0.softened.dt0.16": {
    "dt": 0.16,
@@ -7108,7 +7108,7 @@
     551931.4719935127
    ],
    "err": null,
-   "wallMs": 1006
+   "wallMs": 838
   },
   "E.a.on.g0.softened.dt0.04": {
    "dt": 0.04,
@@ -7125,7 +7125,7 @@
     551931.4719359435
    ],
    "err": null,
-   "wallMs": 6052
+   "wallMs": 5490
   },
   "E.a.off.g0.softened.dt0.04": {
    "dt": 0.04,
@@ -7142,7 +7142,7 @@
     551931.4719361966
    ],
    "err": null,
-   "wallMs": 3447
+   "wallMs": 3436
   },
   "E.a.on.g2.kdk.dt0.16": {
    "dt": 0.16,
@@ -7159,7 +7159,7 @@
     551931.4719263008
    ],
    "err": null,
-   "wallMs": 1785
+   "wallMs": 1663
   },
   "E.a.off.g2.kdk.dt0.16": {
    "dt": 0.16,
@@ -7176,7 +7176,7 @@
     551931.4719265949
    ],
    "err": null,
-   "wallMs": 1718
+   "wallMs": 1174
   },
   "E.a.on.g2.kdk.dt0.04": {
    "dt": 0.04,
@@ -7193,7 +7193,7 @@
     551931.4718713337
    ],
    "err": null,
-   "wallMs": 8139
+   "wallMs": 8308
   },
   "E.a.off.g2.kdk.dt0.04": {
    "dt": 0.04,
@@ -7210,7 +7210,7 @@
     551931.4718694966
    ],
    "err": null,
-   "wallMs": 5066
+   "wallMs": 8636
   },
   "E.a.on.g2.softened.dt0.16": {
    "dt": 0.16,
@@ -7227,7 +7227,7 @@
     551931.4719992653
    ],
    "err": null,
-   "wallMs": 1798
+   "wallMs": 1757
   },
   "E.a.off.g2.softened.dt0.16": {
    "dt": 0.16,
@@ -7244,7 +7244,7 @@
     551931.471995221
    ],
    "err": null,
-   "wallMs": 1177
+   "wallMs": 1503
   },
   "E.a.on.g2.softened.dt0.04": {
    "dt": 0.04,
@@ -7261,7 +7261,7 @@
     551931.4719368056
    ],
    "err": null,
-   "wallMs": 7142
+   "wallMs": 8062
   },
   "E.a.off.g2.softened.dt0.04": {
    "dt": 0.04,
@@ -7278,7 +7278,7 @@
     551931.4719378923
    ],
    "err": null,
-   "wallMs": 4786
+   "wallMs": 6509
   },
   "E.a.preset.on": {
    "dt": 0.16,
@@ -7295,7 +7295,7 @@
     551931.4719247795
    ],
    "err": null,
-   "wallMs": 1710
+   "wallMs": 1750
   },
   "E.a.preset.off": {
    "dt": 0.16,
@@ -7312,7 +7312,7 @@
     551931.4719247794
    ],
    "err": null,
-   "wallMs": 867
+   "wallMs": 850
   },
   "E.b.on.declared.dt0.16": {
    "dt": 0.16,
@@ -7335,7 +7335,7 @@
     551888.3425568859
    ],
    "err": null,
-   "wallMs": 3599
+   "wallMs": 3438
   },
   "E.b.off.declared.dt0.16": {
    "dt": 0.16,
@@ -7358,7 +7358,7 @@
     551886.6641760321
    ],
    "err": null,
-   "wallMs": 2708
+   "wallMs": 2852
   },
   "E.b.on.declared.dt0.04": {
    "dt": 0.04,
@@ -7381,7 +7381,7 @@
     551888.3424630872
    ],
    "err": null,
-   "wallMs": 15976
+   "wallMs": 18457
   },
   "E.b.off.declared.dt0.04": {
    "dt": 0.04,
@@ -7404,7 +7404,7 @@
     551886.6641187877
    ],
    "err": null,
-   "wallMs": 11819
+   "wallMs": 11238
   },
   "E.b.on.instantaneous.dt0.16": {
    "dt": 0.16,
@@ -7427,7 +7427,7 @@
     551883.3483194333
    ],
    "err": null,
-   "wallMs": 3944
+   "wallMs": 4593
   },
   "E.b.off.instantaneous.dt0.16": {
    "dt": 0.16,
@@ -7450,7 +7450,7 @@
     551886.6641760321
    ],
    "err": null,
-   "wallMs": 3371
+   "wallMs": 2923
   },
   "E.b.on.instantaneous.dt0.04": {
    "dt": 0.04,
@@ -7473,7 +7473,7 @@
     551883.348233811
    ],
    "err": null,
-   "wallMs": 17766
+   "wallMs": 15784
   },
   "E.b.off.instantaneous.dt0.04": {
    "dt": 0.04,
@@ -7496,7 +7496,7 @@
     551886.6641187877
    ],
    "err": null,
-   "wallMs": 11524
+   "wallMs": 13162
   },
   "E.b.on.osculatingMean.dt0.16": {
    "dt": 0.16,
@@ -7519,7 +7519,7 @@
     551886.6449686582
    ],
    "err": null,
-   "wallMs": 4804
+   "wallMs": 5004
   },
   "E.b.off.osculatingMean.dt0.16": {
    "dt": 0.16,
@@ -7542,7 +7542,7 @@
     551886.6641760321
    ],
    "err": null,
-   "wallMs": 2625
+   "wallMs": 2588
   },
   "E.b.on.osculatingMean.dt0.04": {
    "dt": 0.04,
@@ -7565,7 +7565,7 @@
     551886.6448738606
    ],
    "err": null,
-   "wallMs": 16070
+   "wallMs": 16955
   },
   "E.b.off.osculatingMean.dt0.04": {
    "dt": 0.04,
@@ -7588,7 +7588,7 @@
     551886.6641187877
    ],
    "err": null,
-   "wallMs": 10588
+   "wallMs": 9683
   },
   "E.b.on.circularized.dt0.16": {
    "dt": 0.16,
@@ -7611,7 +7611,7 @@
     551931.4719262428
    ],
    "err": null,
-   "wallMs": 3641
+   "wallMs": 3432
   },
   "E.b.off.circularized.dt0.16": {
    "dt": 0.16,
@@ -7634,7 +7634,7 @@
     551931.4719265845
    ],
    "err": null,
-   "wallMs": 3643
+   "wallMs": 2592
   },
   "E.b.on.circularized.dt0.04": {
    "dt": 0.04,
@@ -7657,7 +7657,7 @@
     551931.471871335
    ],
    "err": null,
-   "wallMs": 15847
+   "wallMs": 17271
   },
   "E.b.off.circularized.dt0.04": {
    "dt": 0.04,
@@ -7680,7 +7680,7 @@
     551931.4718695695
    ],
    "err": null,
-   "wallMs": 11406
+   "wallMs": 12321
   },
   "E.c.on.m0Third": {
    "dt": 0.16,
@@ -7697,7 +7697,7 @@
     551886.6641708765
    ],
    "err": null,
-   "wallMs": 4322
+   "wallMs": 4547
   },
   "E.c.off.m0Third.plain": {
    "dt": 0.16,
@@ -7714,7 +7714,7 @@
     551886.6641707877
    ],
    "err": null,
-   "wallMs": 1863
+   "wallMs": 2714
   },
   "E.c.off.m0Third.boosted": {
    "dt": 0.16,
@@ -7731,7 +7731,7 @@
     551886.6641722862
    ],
    "err": null,
-   "wallMs": 2577
+   "wallMs": 2226
   },
   "E.c.on.m0ThirdNoPN": {
    "dt": 0.16,
@@ -7748,7 +7748,7 @@
     551886.664169672
    ],
    "err": null,
-   "wallMs": 3241
+   "wallMs": 3534
   },
   "E.c.off.m0ThirdNoPN.plain": {
    "dt": 0.16,
@@ -7765,7 +7765,7 @@
     551886.6641690196
    ],
    "err": null,
-   "wallMs": 1352
+   "wallMs": 1342
   },
   "E.c.off.m0ThirdNoPN.boosted": {
    "dt": 0.16,
@@ -7782,7 +7782,7 @@
     551886.6641701431
    ],
    "err": null,
-   "wallMs": 1228
+   "wallMs": 1544
   },
   "E.c.on.m0Charon": {
    "dt": 0.16,
@@ -7795,7 +7795,7 @@
     1413796.5839534812
    ],
    "err": null,
-   "wallMs": 3049
+   "wallMs": 3236
   },
   "E.c.off.m0Charon.plain": {
    "dt": 0.16,
@@ -7812,7 +7812,7 @@
     551886.6641760216
    ],
    "err": null,
-   "wallMs": 1294
+   "wallMs": 1333
   },
   "E.c.on.m1Third": {
    "dt": 0.16,
@@ -7821,7 +7821,7 @@
    "periodsA": [],
    "periodsB": [],
    "err": null,
-   "wallMs": 5339
+   "wallMs": 6073
   },
   "E.c.off.m1Third.plain": {
    "dt": 0.16,
@@ -7838,7 +7838,7 @@
     551886.6641707877
    ],
    "err": null,
-   "wallMs": 2701
+   "wallMs": 1777
   },
   "E.c.on.m1Charon": {
    "dt": 0.16,
@@ -7847,7 +7847,7 @@
    "periodsA": [],
    "periodsB": [],
    "err": null,
-   "wallMs": 3237
+   "wallMs": 3196
   },
   "E.c.off.m1Charon.plain": {
    "dt": 0.16,
@@ -7864,7 +7864,7 @@
     551886.6641760216
    ],
    "err": null,
-   "wallMs": 1302
+   "wallMs": 1231
   },
   "E.c.on.m0ThirdDfm": {
    "dt": 0.16,
@@ -7881,7 +7881,7 @@
     551888.3394814074
    ],
    "err": null,
-   "wallMs": 4090
+   "wallMs": 4123
   },
   "E.c.off.m0ThirdDfm.boosted": {
    "dt": 0.16,
@@ -7898,7 +7898,7 @@
     551888.339481799
    ],
    "err": null,
-   "wallMs": 2297
+   "wallMs": 3177
   }
  }
 }

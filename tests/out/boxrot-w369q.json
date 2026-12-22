@@ -3,7 +3,7 @@
  "libVersion": "w369q-boxrot-lib-3",
  "generator": "tests/exp-w369q-boxrot.mjs",
  "target": "beta/index.html",
- "targetSha256": "694495a3a3de0e1530875fc30cbf8265e480ab9038ade0b9ad40e02a06066e56",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の 2026-12-06 のお答え(🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直す —— 選び直さない)",
  "decl": {
   "bookId": "boxrot",
@@ -453,27 +453,27 @@
  "ok": true,
  "pageErrors": [],
  "timing": {
-  "wallSec": 19.788
+  "wallSec": 20.868
  },
- "elapsedS": 176.895,
+ "elapsedS": 184.07,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第369便q",
   "target": "beta/index.html",
-  "targetSha256": "694495a3a3de0e1530875fc30cbf8265e480ab9038ade0b9ad40e02a06066e56",
-  "generatedAt": "2026-12-21T15:16:27.388Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T02:38:12.479Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7844980,
-    "sha256": "694495a3a3de0e1530875fc30cbf8265e480ab9038ade0b9ad40e02a06066e56",
-    "mtime": "2026-12-21T15:13:19.120Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/data-w372c-boxrot-old.json",
     "bytes": 8506,
     "sha256": "c3acf202f1686d2b25f65f1565b719fd6af12ef036a32c703231673df69055b6",
-    "mtime": "2026-12-21T14:49:55.460Z"
+    "mtime": "2026-12-21T15:25:49.152Z"
    }
   ],
   "code": [
@@ -481,37 +481,37 @@
     "file": "tests/exp-w369q-boxrot.mjs",
     "bytes": 22610,
     "sha256": "eaeb1e6c1b3cfc82414bf251971bd4ab51218dc5405dca9f1ea4fab2f0c679a8",
-    "mtime": "2026-12-21T14:50:13.842Z"
+    "mtime": "2026-12-21T15:25:49.152Z"
    },
    {
     "file": "tests/lib-w369q-boxrot.mjs",
     "bytes": 8825,
     "sha256": "74dd5b8da68ed45f4a94d8b7f0a5aab84ea37b6663092d7d310a8ca7321e88c5",
-    "mtime": "2026-12-21T14:19:39.127Z"
+    "mtime": "2026-12-21T14:19:39.887Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-21T14:19:39.059Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.059Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.067Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-21T14:19:39.087Z"
+    "mtime": "2026-12-21T14:19:39.851Z"
    }
   ],
   "codeSha256": "bda72f1d52fb8a647d25da05b5aa913b34c57e8cf6c7b87fcf33b8efac8cbed9",
@@ -586,9 +586,9 @@
    "complete": true,
    "names": 1338,
    "segments": 1169,
-   "closureShare": 0.28
+   "closureShare": 0.2786
   },
-  "scopeSha256": "18404e5e481cd91110a774b9306dcfb50bef4f2c95248a1f51c562560b851eed",
+  "scopeSha256": "ad367db4e8fbba435c7ff32bc81e4fcdd4131c18c45b69969d67a3bc5fc0ed9f",
   "scopeComplete": true,
   "inputsStable": [
    {
