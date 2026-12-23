@@ -1,9 +1,9 @@
 {
- "version": "w368a-gyro-4",
- "libVersion": "w368a-gyro-lib-3",
+ "version": "w368a-gyro-5",
+ "libVersion": "w368a-gyro-lib-4",
  "generator": "tests/exp-w368a-gyro.mjs",
  "target": "beta/index.html",
- "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の文(2026-11-24 —— 2026-12-07 に引き直し)・(2026-12-06)・(2026-12-13)・統括の検証項目 R566・R582",
  "decl": {
   "zeroBooks": [
@@ -113,6 +113,10 @@
    "spin": 0
   },
   "z3Spin": 0.05000000074505806,
+  "z9NearSpins": [
+   0.001,
+   0.000001
+  ],
   "mainDeg": 50.62,
   "mainDegTol": 0.01,
   "mainTiltDeg": 30,
@@ -124,7 +128,7 @@
   "実在の天体の歳差の率・自転軸の傾きを説明したとは言わない・再現したとは言わない",
   "〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない",
   "軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)",
-  "s = 0 の天体で、動かなかった分がどちら向きの自転に成るかは決めていない(本の動きは熱の列へ —— 開いている問い)・自転の増えは、実在の天体の自転を説明したとは言わない"
+  "s = 0 の天体は、ジャイロトルク効果の経路を通らない(軸は軸引きずりの回しで運ばれる —— 熱 0)・自転の増えは、実在の天体の自転を説明したとは言わない"
  ],
  "zero": {
   "books": [
@@ -720,34 +724,83 @@
     "sRel": null,
     "spinSame": true,
     "spinPrec": "Float64Array",
-    "heat": 8.156254327029661e-8,
-    "q": 8.156254327029661e-8,
+    "heat": 0,
+    "q": 0,
     "spinE": 0,
     "spinK": 0,
     "heatIsQ": true,
-    "ledgerClose": 0,
+    "ledgerClose": null,
     "eClose": null,
     "kClose": null,
-    "ctlKInc": 5.566535786036851e-14,
+    "ctlKInc": -1.1416022046265964e-12,
     "ctlOverSpinE": null,
-    "spinZero": true
+    "spinZero": true,
+    "ledgerDiff": 0
    },
+   "prev": {
+    "gate": "第371便ab の期待: 自転 0 の 1 体の Q > 0 で熱に数える",
+    "holds": false,
+    "note": "記録 —— 門にしない"
+   },
+   "axis": {
+    "s0": [
+     0.49999999999999994,
+     0,
+     0.8660254037844387
+    ],
+    "sEnd": [
+     0.36020312580689484,
+     -0.35948131511887205,
+     0.8608291887705416
+    ],
+    "noGyroSEnd": [
+     0.36020312580689484,
+     -0.35948131511887205,
+     0.8608291887705416
+    ],
+    "sameAsNoGyro": true,
+    "movedRad": 0.38817461524317937,
+    "movedDeg": 22.240767167548768,
+    "tiltStartDeg": 29.99999999999999,
+    "tiltEndDeg": 30.590187980004075,
+    "azTurnDeg": -404.94253496419793,
+    "noGyroMovedRad": 0.38817461524317937,
+    "note": "写し = 同じ受け手から gyro の宣言だけを外した物(本の鍵 gyro:\"on\" は残す —— 鍵なしの運び)"
+   },
+   "near": [
+    {
+     "spin": 0.001,
+     "heat": 0,
+     "q": 2.4874374358528078e-8,
+     "spinE": 2.4874374358528078e-8,
+     "sEnd": 0.0014472292282694576,
+     "note": "記録 —— 門にしない"
+    },
+    {
+     "spin": 0.000001,
+     "heat": 0,
+     "q": 3.5651489327127314e-8,
+     "spinE": 3.5651489327127314e-8,
+     "sEnd": 0.0012524641646145882,
+     "note": "記録 —— 門にしない"
+    }
+   ],
    "a": {
     "s0": 0,
-    "sEnd": 0.0012524640821284631,
+    "sEnd": 0,
     "sRel": null,
-    "spinSame": false,
+    "spinSame": true,
     "spinPrec": "Float64Array",
     "heat": 0,
-    "q": 3.565150735844979e-8,
-    "spinE": 3.565150735844979e-8,
-    "spinK": 3.565150735844994e-8,
-    "heatIsQ": false,
-    "ledgerClose": 0,
-    "eClose": 5.568441889895982e-16,
-    "kClose": 4.2691387822535855e-15,
-    "ctlKInc": 3.187388638589167e-8,
-    "ctlOverSpinE": 0.8940403575485067
+    "q": 0,
+    "spinE": 0,
+    "spinK": 0,
+    "heatIsQ": true,
+    "ledgerClose": null,
+    "eClose": null,
+    "kClose": null,
+    "ctlKInc": -1.1416022046265964e-12,
+    "ctlOverSpinE": null
    },
    "u": {
     "acceptedNow": true,
@@ -775,7 +828,7 @@
  "pageErrors": [],
  "timing": {
   "measure": {
-   "wallSec": 165.458
+   "wallSec": 183.07
   }
  },
  "gates": {
@@ -798,6 +851,7 @@
   "s_ledger": true,
   "s_z5": true,
   "s_z9": true,
+  "s_z9_axis": true,
   "e_step": true,
   "f_copy": true,
   "reject": true,
@@ -817,67 +871,67 @@
   "nan": true
  },
  "ok": true,
- "elapsedS": 505.842,
+ "elapsedS": 581.595,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第368便a",
   "target": "beta/index.html",
-  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-  "generatedAt": "2026-12-21T00:20:46.241Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:11:53.550Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831291,
-    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-    "mtime": "2026-12-20T23:40:19.820Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w368a-gyro.mjs",
-    "bytes": 33674,
-    "sha256": "a57151438a6559a80e5ac1f24bd182d9676f1f0c561fc17dee040ca6f97da5b0",
-    "mtime": "2026-12-20T05:13:07.743Z"
+    "bytes": 35441,
+    "sha256": "6ae2cb14c1057b9e244bfb898eb3f996e5ee446fedfdefbd02e177b2a4ec471b",
+    "mtime": "2026-12-21T15:02:11.604Z"
    },
    {
     "file": "tests/lib-w368a-gyro.mjs",
-    "bytes": 13335,
-    "sha256": "c463a5ada9732bf8fd701c6b3fbcb90855061aa9119babc6d6ba7116066a8fa3",
-    "mtime": "2026-12-20T05:13:07.743Z"
+    "bytes": 15209,
+    "sha256": "66b6bc9f86922fee01a570f4fdbd55f6b835fb276543db30c13693051b78d424",
+    "mtime": "2026-12-21T15:02:11.604Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w359c-gyroadopt.mjs",
     "bytes": 19689,
     "sha256": "e95a876c46a89a2953e82ad0b7824c29696239852a10c9c168c17f815831ff8e",
-    "mtime": "2026-12-20T05:12:54.647Z"
+    "mtime": "2026-12-21T14:19:39.883Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-20T05:12:54.607Z"
+    "mtime": "2026-12-21T14:19:39.851Z"
    }
   ],
-  "codeSha256": "795c9fe9a26e5eb93a62b04d31594ac83dc41238bea169df8a22870f01eaecf0",
-  "harnessVersion": "w368a-gyro-4",
+  "codeSha256": "dc98e1625630834c8a8fcc2909930da0579af4ddb8739cbe1a1498e7d69b8d7f",
+  "harnessVersion": "w368a-gyro-5",
   "stage": "gyro-368a",
   "wave371": "第371便ab —— 動かなかった分を自転へ(spin の欄)・本の主 g 1・ρ 0",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)",
@@ -886,7 +940,7 @@
    "実在の天体の歳差の率・自転軸の傾きを説明したとは言わない・再現したとは言わない",
    "〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない",
    "軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)",
-   "s = 0 の天体で、動かなかった分がどちら向きの自転に成るかは決めていない(本の動きは熱の列へ —— 開いている問い)・自転の増えは、実在の天体の自転を説明したとは言わない"
+   "s = 0 の天体は、ジャイロトルク効果の経路を通らない(軸は軸引きずりの回しで運ばれる —— 熱 0)・自転の増えは、実在の天体の自転を説明したとは言わない"
   ],
   "recheck": {
    "version": "w338c-recheck-lib-1",
@@ -924,7 +978,7 @@
     "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
    },
    "zeroed": 2,
-   "kept": 256,
+   "kept": 269,
    "zeroPathsHead": [
     "/steps/0/tiltDev",
     "/dest/5/endVsDestRad"
@@ -992,11 +1046,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1352,
-   "segments": 1183,
-   "closureShare": 0.2822
+   "names": 1355,
+   "segments": 1186,
+   "closureShare": 0.2815
   },
-  "scopeSha256": "dffad4afe3b7248f835aa3c4c329f1ad2ae16ec36d1f9898ff8b908617949a2e",
+  "scopeSha256": "236119129de7c745d622355d2a4690dbf7ce6caee19aeb17601c4a7ff066bb52",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

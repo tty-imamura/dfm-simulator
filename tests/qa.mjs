@@ -12902,7 +12902,7 @@ const W319D_D3 = await (async () => { try { return await page.evaluate(() => { c
 // 第357便d(R525): 本の数を旗の和で照合する鍵(behavior.coreV2Migrate・behavior.coreV2ReplaceReport・behavior.shellSpinMassLaw)のために、
 //   後から足した**二次元・コア宣言なし**の内蔵の本の id をここに並べ、対象の html の宣言に在る本の数を数える(三次元の新本は W319D_D3.fresh で数える)。
 //   次に二次元の本を足す枝は、この配列に id を足す(行を足すだけ)
-const W357D_ADD2D_IDS = ['boxone'];
+const W357D_ADD2D_IDS = ['boxone', 'ringFogToy'];   // 第372便b(R589 —— 統合): ➿ ringFogToy(二次元・コア宣言なし)の id を足した(上の決まりの通り、id を足すだけ)
 const W357D_ADD2D = (() => { try { const h = fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); return W357D_ADD2D_IDS.filter((id) => h.indexOf('{ id:"' + id + '", ') >= 0).length; } catch (e) { return 0; } })();
 // ==== 第357便d の塊(ここまで)====
 // 第296便b(原仮定者の裁定(第86報)・R158): geoPN=3 のフィットの派生本(🟫 mercurySunInertialFit・🟪 plutoCharonInertialFit —— **core・layers・spaceMesh の宣言なし**・
@@ -14853,7 +14853,10 @@ await w5bRun('gclock', true); async function W5B_gclock(page, add, fpRun, consol
     HP.loadPreset('boxrot', false);
     const rotN = 3000;
     const rotGen369 = ((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate';
-    const rotA = rotGen369 ? 1 : 96, rotB = rotGen369 ? 25 : 104;
+    //   第372便c: 🌀 は箱の運び(universeBox.carry:"self")の本に作り直した —— 共に回して置いた列は添字 6〜9(質量 20・2・0.05・1e-6)。窓は変えない。
+    //   前の作り(座標変換慣性)の言明は、凍結の写し tests/data-w372c-boxrot-old.json の上で behavior.boxrot369q が測り続ける
+    const rotGen372 = ((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).carry === 'self';
+    const rotA = rotGen372 ? 6 : rotGen369 ? 1 : 96, rotB = rotGen372 ? 10 : rotGen369 ? 25 : 104;
     const rot0 = meanR(rotA, rotB);
     for (let k = 0; k < rotN; k++) s.step(0.016);
     res.rotKeep = meanR(rotA, rotB) / rot0;
@@ -21911,6 +21914,8 @@ if (!FAST) {
         const wantNews = (has288cRL ? ['galaxyAnalogyBHCompose'] : []).concat(has288eRL ? ['galaxyAnalogyBHTilt90'] : [], has289eRL ? ['galaxyAnalogyBHTilt90Layers'] : [], ['clusterAnalogyBH'], has287aRL ? ['clusterGrowthCopy'] : [], (has288aRL && canonHas288a) ? ['fixedCaptureCopy'] : [],
           has290eRL ? ['shapeToySpiral'] : [], has290eCRL ? ['shapeToySpiralCore'] : [], has292dRL ? ['earthMoonTide'] : [], has292cRL ? ['earthMoonInertial'] : [], has295cRL.concat(W296B_FITIDS.filter((id) => R.survey.some((z) => z.id === id))).sort((a, b) => R.survey.findIndex((z) => z.id === a) - R.survey.findIndex((z) => z.id === b)), has290cRL ? ['inertialDragPair'] : [], has296cRL ? ['chainDiskToy'] : []);   // 第296便b: 🟫🟪(フィットの派生本)も基点に無い(正本を鎖で刻み直した後に survey に入る —— 親の直後)
         if (has357dRL) wantNews.unshift('boxone');   // 第357便d: 世代の守り —— 正本の survey に ☝️ の行がある世代だけ、期待の並びの頭に足す(下の三次元の本の並べ直しで、survey の順になる)
+        // 第372便: ➿ ringFogToy(二次元の新本)も基点に無い(正本を鎖で刻み直した後に survey に入る)—— 世代の守り: 正本の survey に ➿ の行がある世代だけ、期待の並びに足す(下の三次元の本の並べ直しで、survey の順になる)
+        if (R.survey.some((z) => z.id === 'ringFogToy')) wantNews.push('ringFogToy');
         // 第298便(統括代行 g): 三次元の新本(🌦️🔩🪛🌐🎲 …)も基点に無い(正本を鎖で刻み直した後に survey に入る)。
         //   入る位置は本の並びで決まる(🌦️ は 🌥️ の直後・🔩🪛 は 🔗 の直後・🌐🎲 は末尾)ので、正本に行がある世代だけ、期待の並びに足して survey の順に並べ直す
         //   第299便a(AN282 ①): 正本は第298便の鎖で刻み直した世代(三次元の本が survey に入っている)だけを受ける —— 三次元の本の無い古い世代の分岐を外した
@@ -22066,6 +22071,10 @@ if (!FAST) {
         //   世代の守り: 正本の 1 步の比較(oneStep.differ)に ☝️ の行がある世代だけ本数に足す(行の無い正本は、☝️ の前に刻んだ世代 —— 鎖で作り直すと入る)
         const has357d285 = has292d285 && (O.differ || []).indexOf('boxone') >= 0;
         if (has357d285) { OTHER285.add('boxone'); nBuiltin285.push(nBuiltin285[nBuiltin285.length - 1] + 1); }
+        // 第372便: ➿ ringFogToy(二次元の新本 —— 基点 b92ffa1 には無い本なので、1 步の比較では「違う本」に入る・contactMode の宣言の外)を足した世代は +1。
+        //   世代の守り: 正本の 1 步の比較(oneStep.differ)に ➿ の行がある世代だけ本数に足す(行の無い正本は、➿ の前に刻んだ世代 —— 鎖で作り直すと入る)
+        const has372b285 = has292d285 && (O.differ || []).indexOf('ringFogToy') >= 0;
+        if (has372b285) { OTHER285.add('ringFogToy'); nBuiltin285.push(nBuiltin285[nBuiltin285.length - 1] + 1); }
         // 第298便(統括代行 g): 三次元の新本(三次元の本は別の 1 步 dfmStep3 で走る・基点 b92ffa1 には無い本)を足した世代は
         //   +三次元の新本の数(正本が鎖で刻み直されるまでは前の世代の本数 —— 両方を許す)。🔩🪛 は contactMode none の宣言の側・🌦️🌐🎲 は宣言の外でよい
         //   第299便a(AN282 ①): 正本は第298便の鎖で刻み直した世代(三次元の本を含む本数)だけを受ける —— 前の世代の本数の分岐を外した
@@ -32858,7 +32867,14 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
         && P({ L: NaN }) === null && P({ L: 3, rule: 'ether' }) === null
         && P({ L: 3, c: 0 }) === null && P({ L: -1 }) === null;
       const noPerp = P(Object.assign({}, B3, { rule: 'stretch', perp: false }));
-      return { s3: K(s3), g3: K(g3), c3: K(c3), z: z.map(K), s10: K(s10), g10: K(g10),
+      // 第372便b(C8): 主の規約 fieldDistance(2026-12-21 —— 決定力場に対して光が進んだ距離 ÷ 割る波長)が既定。l = c = f₁ = 6(c/f₁ = 1)
+      const F6 = { L: 6, lambda0: 1, c: 6 };
+      const fd0 = P(Object.assign({}, F6, { beta: 0 })), fd5 = P(Object.assign({}, F6, { beta: 0.5 })), fdDef = P({ L: 6, lambda0: 1, c: 6, beta: 0.5 });
+      const fd = { def: fdDef ? fdDef.ruleName : null, divisor: fd5 ? fd5.divisor : null,
+        z: fd0 ? [fd0.N, fd0.Nperp, fd0.dN] : null, m: fd5 ? [fd5.N, fd5.Nperp, fd5.dN, fd5.NEmitter, fd5.N1219, fd5.Nperp1219] : null,
+        st6: (() => { const r = P(Object.assign({}, F6, { beta: 0.5, rule: 'stretch' })); return [r.N, r.Nperp, r.dN, r.perpMatchesN]; })(),
+        named: P(Object.assign({}, F6, { beta: 0.5, rule: 'fieldDistance' })) !== null };   // 第372便: 世代の守りの問い —— 規約 fieldDistance を名で呼んで null でない世代(既定の名とは別の問い)
+      return { fd, s3: K(s3), g3: K(g3), c3: K(c3), z: z.map(K), s10: K(s10), g10: K(g10),
         s3m: s3.perpMatchesN, g3m: g3.perpMatchesN, c3m: c3.perpMatchesN,
         s3rel: s3.NClosedRel, g3rel: g3.NClosedRel, c3rel: c3.NClosedRel,
         g3lamPerp: g3.lambdaPerp, s3lamPerp: s3.lambdaPerp, s3leg: s3.dPerpLeg,
@@ -32897,9 +32913,22 @@ await w5bRun('compactMeasures', true); async function W5B_compactMeasures(page, 
       && E(pc.g10[2], 40) && Math.abs(pc.g10[5] - 40 / 9) < 1e-14
       && Math.abs(pc.g10[6] - 400 / 9) < 1e-13
       && Math.abs(pc.g10[10] / (20 / Math.pow(0.75, 1.5)) - 1) < 1e-13;
+    // 第372便b(C8): 主の規約 fieldDistance が既定・割る波長は emitter(c/f₁)・場と共に運ばれる装置は 12・12・0(ビット)・比べる列 16・13.856406・2.143594・
+    //   取り下げた定義(2026-12-21)の列 stretch は L=6 でも 12・12・0・perpMatchesN true(前の数のまま)・2026-12-19 の列 12・10.392305
+    const f8 = pc.fd;
+    // 第372便: 世代の守り —— 対象の版の HP.dfmMMPhaseCount が規約 fieldDistance を名で受ける世代だけ (C8) を見る(受けない版は、規約の前の世代 —— (C8) を見ずに、詳細の字に書く)。受ける世代の判定は、下の行のまま
+    const has372fd = f8.named === true;
+    const c8 = !has372fd || f8.def === 'fieldDistance' && f8.divisor === 'emitter' && f8.z && E(f8.z[0], 12) && E(f8.z[1], 12) && E(f8.z[2], 0)
+      && f8.m && E(f8.m[0], 16) && Math.abs(f8.m[1] - 13.856406) <= 5e-7 && Math.abs(f8.m[2] - 2.143594) <= 5e-7 && E(f8.m[3], f8.m[0])
+      && Math.abs(f8.m[4] - 12) <= 5e-7 && Math.abs(f8.m[5] - 10.392305) <= 5e-7
+      && E(f8.st6[0], 12) && E(f8.st6[1], 12) && E(f8.st6[2], 0) && f8.st6[3] === true;
     add('behavior.mmPhaseCount',
-      c1 && c2 && c3 && c4 && c5 && c6 && pc.det && pc.gate,
-      `(C1) **原仮定者の修正版**(L=3・λ₀=1・β=0.5・c=1・stretch): 往路 d=${dO}・λ=${lO}・N₊=${nO} / ` +
+      c1 && c2 && c3 && c4 && c5 && c6 && c8 && pc.det && pc.gate,
+      (!has372fd ? `(C8) 対象の版に主の規約 fieldDistance なし —— 見ない / ` : '') +
+      (!has372fd ? '' : `(C8) **主の規約 fieldDistance**(2026-12-21 —— 決定力場に対して光が進んだ距離 ÷ 割る波長 ${f8.divisor}・既定 ${f8.def}): 場と共に運ばれる装置 ${f8.z ? f8.z.join('・') : '—'} / ` +
+      `比べる列(l=c=f₁=6・v=3)沿った ${f8.m ? f8.m[0] : '—'}・直交 ${f8.m ? f8.m[1].toFixed(6) : '—'}・差 ${f8.m ? f8.m[2].toFixed(6) : '—'} / ` +
+      `取り下げた定義(2026-12-21)の列: stretch(L=6)${f8.st6.join('・')}・2026-12-19 の列 ${f8.m ? f8.m[4].toFixed(6) + '・' + f8.m[5].toFixed(6) : '—'} = ${c8} / `) +
+      `(C1) **原仮定者の修正版 —— 取り下げた定義(2026-12-21)の列・数は前のまま**(L=3・λ₀=1・β=0.5・c=1・stretch): 往路 d=${dO}・λ=${lO}・N₊=${nO} / ` +
       `復路 d=${dB}・λ=${lB.toFixed(6)}(=2/3)・N₋=${nB} / **N=${N}(静止でも 6)**・` +
       `T=${T} 対 Trest=${Tr}(**6 対 8**)— すべてビット厳密=${c1} / ` +
       `(C2) galilean(第250便b の ω−V·k 保存): λ₊=${pc.g3[1]}(圧縮)・λ₋=${pc.g3[4]} → ` +
@@ -42660,7 +42689,8 @@ await w5bRun('framePull', true); async function W5B_framePull(page, add, fpRun, 
       // ==== 第357便e の塊(統括の統合 —— ここから)====
       MIG.push('twoBodyOnly3d');   // 第357便e(R526): 👥 は ⚖️ の pull 世代の宣言の写し(引きずりの宣言が同じ JSON —— frameWeight "pull"・kFrame 0 で走行に効かない)
       MIG.push('twoBodyGyro3d');   // 第368便a(R566): 🔄 は 👥 の pull 世代の宣言の写し(frameWeight "pull"・kFrame 0 で走行に効かない —— 第357便e と同じ作法)
-      if (((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate') MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示 —— 前の作りの頁(root)では、移行前の本として数える
+      if ((((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate') || (((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).carry === 'self')) MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示 —— 前の作りの頁(root)では、移行前の本として数える
+      MIG.push('ringFogToy');   // 第372便b(R589 —— 統合): ➿ は frameWeight "pull" を宣言する本(🪞 と同じ扱い)
       // ==== 第357便e の塊(ここまで)====
       const all = HP.allPresets(); let nShare = 0, nOther = 0; const wrong = [];
       for (const q of all) { const fw = q.physics && q.physics.frameWeight; if (MIG.indexOf(q.id) >= 0) { if (fw !== undefined && fw !== 'pull') wrong.push(q.id); } else if (fw === 'share') nShare++; else { nOther++; wrong.push(q.id); } }
@@ -71237,6 +71267,8 @@ await w5bRun('shapeToys', true); async function W5B_shapeToys(page, add, fpRun, 
         // 第357便d(R525): 二次元の本 ☝️ boxone も履歴の正本の後に入った本(三次元の 👥 twoBodyOnly3d は上の三次元の新本の数えで入る)—— 導出は ① の規則で検査し、正本との照合は対象外
         addedAfterCanon.push('boxone');
         // ==== 第357便(統合の後の直し)の塊(ここまで)====
+        // 第372便: 二次元の本 ➿ ringFogToy も履歴の正本の後に入った本 —— 導出は ① の規則で検査し、正本との照合は対象外
+        addedAfterCanon.push('ringFogToy');
         // 第288便b(原仮定者の裁定(第78報)④): 在位移行した 10 本は正本(履歴)の後に宣言が動いた —— 正本の行は移行表の「前」、ページの行は「後」の導出と照合する
         let MIGT = null; try { MIGT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w288b-unify.json'), 'utf8')); } catch (e) { MIGT = null; }
         const migRows = new Map(((MIGT || {}).rows || []).filter((x) => x.action === 'migrate').map((x) => [x.id, x]));
@@ -73166,14 +73198,14 @@ await w5bRun('shapeToys', true); async function W5B_shapeToys(page, add, fpRun, 
       const b369 = [...new Set((JP.B.changedByBodyCount369 || []).concat(JP.B.sigChangedByBodyCount369 || []))];
       if (b369.length) {
         const old369 = new Map();
-        for (const f of ['data-w369m-mmphase-old.json', 'data-w369q-boxrot-old.json']) {
+        for (const f of ['data-w369m-mmphase-old.json', 'data-w369q-boxrot-old.json', 'data-w372c-boxrot-old.json']) {   // 第372便c: 🌀 の 2 つめの作り直しの前の写しを足した(同じ id —— 後の写しが勝つ)
           try { const o = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', f), 'utf8')).preset; if (o && o.id) old369.set(o.id, o); } catch { /* 読めない写しの本は、写しの外として落ちる */ }
         }
         let decl369 = {};
         try { decl369 = await page.evaluate((ids) => { const o = {}; for (const p of HP.allPresets()) if (ids.includes(p.id)) o[p.id] = Array.isArray(p.bodies) ? p.bodies.length : null; return o; }, b369); } catch (e) { decl369 = {}; }
         for (const id of b369) {
           const o369 = old369.get(id);
-          if (!o369) bad.push('② 天体の数の宣言の記録に凍結の写し(data-w369m-mmphase-old.json・data-w369q-boxrot-old.json)の外の本 ' + id);
+          if (!o369) bad.push('② 天体の数の宣言の記録に凍結の写し(data-w369m-mmphase-old.json・data-w369q-boxrot-old.json・data-w372c-boxrot-old.json)の外の本 ' + id);
           const rB = (JP.rows || []).find((z) => z.id === id);
           if (!rB || rB.inBase !== true || rB.bodyCount369 !== true)
             bad.push('② 天体の数の宣言の記録の本 ' + id + ' の行が「基点にある・走りの天体の数が基点と違う」でない');
@@ -89318,6 +89350,9 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ==== 第368便a の塊(ここから)====
       NEW322B.push('twoBodyGyro3d');   // 第368便a(R566): 後半(👥 の直前)に足した本 🔄 も並びの照合の外(表示の欄の検査は同じ規則で見る —— 第357便e と同じ作法)
       // ==== 第368便a の塊(ここまで)====
+      // ==== 第372便b の塊(ここから)====
+      NEW322B.push('ringFogToy');   // 第372便b(R589 —— 統合): 後半(🪞 の後)に足した本 ➿ も並びの照合の外(表示の欄の検査は同じ規則で見る —— 第368便a と同じ作法)
+      // ==== 第372便b の塊(ここまで)====
       const all = HP.allPresets(), ids = all.map((p) => p.id).filter((id) => !NEW322B.includes(id));
       const i0 = ids.indexOf('plutoCharonKF0Control');
       if (i0 < 0 || ids.slice(i0).join(',') !== C_IDS.join(',')) bad.push('後半の本の並びが固定の一覧と違う(' + (i0 < 0 ? '先頭が無い' : ids.length - i0 + ' 本') + ')');
@@ -96318,6 +96353,10 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // 第368便a・b(世代の注記 —— R566・R567): 第325便f の棚卸しのデータに 🔄 twoBodyGyro3d(👥 の写し —— G_0 = 1・c_0 = 30)と 📒 internalHeatBudget3d(🗺️ の写し)の 2 行(はじめから X_k = G_0/c_0² を満たす本)が足された —— 満たす本の数から外す(☝️・👥 と同じ扱い。2 本の値が動かない事は、上の b56 の照合が外す前に見ている)
       for (const id368 of ['twoBodyGyro3d', 'internalHeatBudget3d']) { const k368 = c56.indexOf(id368); if (k368 >= 0) c56.splice(k368, 1); }
       // ==== 第368便(統合の後の直し 2)の塊(ここまで)====
+      // ==== 第372便b の塊(ここから)====
+      // 第372便b(世代の注記 —— R589): 第325便f の棚卸しのデータに ➿ ringFogToy の 1 行(はじめから X_k = G_0/c_0² を満たす本 —— G_0 = 18・c_0 = 30)が足された —— 満たす本の数から外す(第368便と同じ作法)
+      { const k372b = c56.indexOf('ringFogToy'); if (k372b >= 0) c56.splice(k372b, 1); }
+      // ==== 第372便b の塊(ここまで)====
       const added339 = c56.filter((id) => id === 'saturnRotVertExplore3d').length;
       if (!(c56.length - added339 === 56 && added339 <= 1 && c1.length === 59 && c2.length === 7 && cR.length === 3)) bad.push(`③ 数(満たす ${c56.length}・分類 1 ${c1.length}・分類 2 ${c2.length}・退役 ${cR.length})`);
       const RP = (() => { try { return H.evalExpr('RETIRED_PRESETS'); } catch (e) { return null; } })();
@@ -103496,7 +103535,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
   {
     const bad = [], cases = [];
     try {
-      if (TM334f.TERMS_VERSION_334F !== 'w334f-terms-1' || TM334f.TERM_KINDS_334F.join('|') !== '並進引きずり|軸引きずり|円盤引きずり' || TM334f.TERM_COLS_334F.length !== 5
+      if (TM334f.TERMS_VERSION_334F !== 'w334f-terms-1' || TM334f.TERM_KINDS_334F.join('|') !== '運動引きずり|軸引きずり|円盤引きずり' || TM334f.TERM_COLS_334F.length !== 5
         || TM334f.NEW_EQ_IDS_334F.join('|') !== 'EQ-29|EQ-30|EQ-31|EQ-32|EQ-33' || TM334f.NEW_LABELS_334F.join('|') !== '診断|宣言〔未接続〕'
         || TM334f.PHENO_ROWS_334F.join('|') !== 'P01|P05|P10|P12|P23|P24|P33') bad.push('① 版と宣言');
       const T = TM334f.TRANSCRIPTS_334F;
@@ -111529,14 +111568,14 @@ function view341aOf342f(eq) {
   // 用語 4 つ(原文の字)
   const Q_SUPP4 = 'gclockなどの時間のサンプルで、粒子の時間の進みの表示の計算に自分自身が含まれていない為、質量の大きな粒子の時間の進みが速く見えている。粒子自身を含んだ、粒子の表面の時間を表示する';
   const Q_AN803 = '軸引きずりも含めてゼロ。ただし、軸引きずりの回転軸に自転軸を向ける力により、ジャイロトルクが発生して継続的な歳差運動に繋がる。ジャイロトルクで動かなかった分のエネルギーは消えない。熱になるか、自転速度を増す。自転速度を増す経路が「パワーボール効果」';
-  const TERMS142 = [['**点の時計**', Q_SUPP4, '原仮定者の補足(2026-11-18 —— 第141報)'], ['**パワーボール効果**', Q_AN803, '原仮定者の回答(2026-11-18 —— 第141報の回答 AN803)'],
+  const TERMS142 = [['**点の時計**', Q_SUPP4, '原仮定者の補足(2026-11-18 —— 第141報)'], ['**ジャイロボール効果**', Q_AN803, '原仮定者の回答(2026-11-18 —— 第141報の回答 AN803)'],
     ['**時計が止まる速さの 2 つの場合**', A142[1][1], '原仮定者の回答(2026-11-18 —— 第142報 AN806)'], ['**一番近い表面の接線**', A142[2][1], '原仮定者の回答(2026-11-18 —— 第142報 AN800)']];
   const IDS = ['EQ-78', 'EQ-79', 'EQ-80', 'EQ-81', 'EQ-82', 'EQ-83'];
   const SECOF = { 'EQ-78': '〔第342便a〕', 'EQ-79': '〔第341便b〕', 'EQ-80': '〔第341便d〕', 'EQ-81': '〔第341便e〕', 'EQ-82': '〔第341便f〕', 'EQ-83': '〔第341便g〕' };
   const SEC_MUST = ['原仮定者の回答(2026-11-18 —— 第142報)', 'R377', '**表 1 回答(原仮定者の回答(2026-11-18 —— 第142報))**', '**表 2 AN800 の訂正の鎖', '**表 3 第142報の文と過去の指示を並べて読む所(統括の読み —— 寄せない)**',
     '**表 4 計算式の一覧に足した項(EQ-78〜EQ-83)**', '61440 点', '点はこれ以上増やさない', 'どちらも廃止と書かない', '本便の枝 b〜e の結果はまだ出ていない', 'view341aOf342f', 'docs.report142_342f', 'lint.equations342f',
     'ψ_s = ψ + X_k × mEff_i/√(R_i² + ε²)', '正確には、周囲の決定力場により、表面の位置で変わる', '**④ 決断事項の候補。**', '**⑤ 次の便へ。**', '**⑥ 書かないこと。**'];
-  const NOT342 = [/時間が止まる速さが決まった/, /光速を超えられ(る|ない)と分かった/, /接線で求まると分かった/, /扁平の効きが導けた/, /パワーボール効果で自転が説明できた/, /内部熱が解決した/, /表面の時計が正しくなった/,
+  const NOT342 = [/時間が止まる速さが決まった/, /光速を超えられ(る|ない)と分かった/, /接線で求まると分かった/, /扁平の効きが導けた/, /(パワー|ジャイロ)ボール効果で自転が説明できた/, /内部熱が解決した/, /表面の時計が正しくなった/,
     /定義が確定した/, /式が正しいと分かった/, /時計が正しくなった/, /時計の表示が直った/];
   const s2aNewOf = (eq) => { const s2a = T34.termSection334f(eq), i = s2a.indexOf('- **表面の時計と第341便の式**(第342便f'); return i >= 0 ? s2a.slice(i) : ''; };
   const check = (eq, ph, as, cl, pm) => {
@@ -112053,7 +112092,7 @@ function view342fOf343a(eq) {
   const SEC_MUST = [SRC2, SRCS, SRC143, 'R378', '**表 1 回答と補足(', '**表 2 訂正の鎖 2 本(どの文も消さない', '**表 3 用語(当事者時間と速さの 2 つの測り方', '**表 4 原文どうしを並べて読む所(統括の読み —— 寄せない)**',
     '**表 5 出どころの書き方の訂正(既存の文は書き換えない', '**表 6 計算式の一覧に足した項と行(EQ-84〜EQ-86・訂正の参照・時計の行の参照)**', 'アプリの時計・重力・光学は本便で変えていない', 'どちらも廃止と書かない',
     '本便の枝 b〜g の結果はまだ出ていない', 'view342fOf343a', 'docs.report143_343a', 'lint.equations343a', '**表 7 第143報の回答(原仮定者の回答(2026-11-19 —— 第143報の回答)', '**アプリの点の時計は今のまま**(AN867', '**速いミューオンの寿命は時計の型を比べる列**(AN868 —— 文献の値・未照合', '**③ 決断事項の候補。**', '**④ 次の便へ。**', '**⑤ 書かないこと。**'];
-  const NOT343 = [/時計の型が決まった/, /ミューオンで型が(棄却された|合った)/, /光の経路が(導けた|決まった)/, /当事者時間で重力が導けた/, /水星が合った/, /120° が導けた/, /パワーボール効果で自転/, /弦の積分が正しいと分かった/,
+  const NOT343 = [/時計の型が決まった/, /ミューオンで型が(棄却された|合った)/, /光の経路が(導けた|決まった)/, /当事者時間で重力が導けた/, /水星が合った/, /120° が導けた/, /(パワー|ジャイロ)ボール効果で自転/, /弦の積分が正しいと分かった/,
     /定義が確定した/, /比較が要らなくなった/, /式が正しいと分かった/];
   const s2aNewOf = (eq) => { const s2a = T34.termSection334f(eq), i = s2a.indexOf('- **第342便の式**(第343便a'); return i >= 0 ? s2a.slice(i) : ''; };
   const check = (eq, ph, as, cl, pm) => {
@@ -115441,15 +115480,15 @@ function view343aOf344a(eq) {
       // 第369便r: 鍵 spinDrag.rot の表示の名を〈並進引きずりの回転の分〉(英 rotational part of translational drag)へ移した(🛟 の円盤引きずりの鉛直の型は、名を替えない)。
       //   分かれ目は html の中身(HUD の新しい名の字)—— 新しい世代は、② の html と計算式の一覧の数を〈円盤引きずり〉+〈並進引きずりの回転の分〉で数え、下限 60・30 は同じ。
       //   旧称〈回転引きずり〉が範囲の中に 0 件(①)・SYSTEM_PROMPT に旧称が無い事・変異(③)は、両方の世代で同じ強さ。前の世代の数え方は、下の G369N でない枝に写しのまま
-      const G369N = H.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0;
+      const G369N = H.indexOf('"・運動引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0;
       if (!G369N) {
         if (!(nH >= 60 && nE >= 30 && nA >= 1 && sp.indexOf('円盤引きずり') >= 0 && sp.indexOf('回転引きずり') < 0 && /disk drag/.test(H))) bad.push(`② 新しい呼び名の数(html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
         cases.push(`② 新しい呼び名: html ${nH}・計算式の一覧 ${nE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に在り(旧称なし)・英語 disk drag`);
       } else {
-        const D369 = Object.assign({}, D, { newJa: '並進引きずりの回転の分' });
+        const D369 = Object.assign({}, D, { newJa: '運動引きずりの回転の分' });
         const mH = DN.countNew346b(H, spec('beta/index.html'), D369), mE = DN.countNew346b(E, spec('docs/EQUATIONS.md'), D369);
-        const spOk = (sp.indexOf('円盤引きずり') >= 0 || sp.indexOf('並進引きずりの回転の分') >= 0) && sp.indexOf('回転引きずり') < 0;
-        if (!(nH + mH >= 60 && nE + mE >= 30 && nA >= 1 && mH >= 1 && spOk && /disk drag/.test(H) && /rotational part of translational drag/.test(H))) bad.push(`② 呼び名の数(html ${nH}+${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
+        const spOk = (sp.indexOf('円盤引きずり') >= 0 || sp.indexOf('運動引きずりの回転の分') >= 0) && sp.indexOf('回転引きずり') < 0;
+        if (!(nH + mH >= 60 && nE + mE >= 30 && nA >= 1 && mH >= 1 && spOk && /disk drag/.test(H) && /rotational part of motion dragging/.test(H))) bad.push(`② 呼び名の数(html ${nH}+${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA})か SYSTEM_PROMPT`);
         cases.push(`② 呼び名(鍵 rot の名を並進引きずりの回転の分へ移した世代): html 円盤引きずり ${nH}+並進引きずりの回転の分 ${mH}・計算式の一覧 ${nE}+${mE}・AI_SPEC §5 ${nA}・SYSTEM_PROMPT に旧称なし・英語 disk drag(🛟)と rotational part of translational drag`);
       }
       const p = DN.probe346b(ROOT);
@@ -117475,10 +117514,10 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
     const bad = [], cases = [];
     const jq = descOf348a(H, 0, 'q'), eq = descOf348a(H, 1, 'q'), jk = descOf348a(H, 0, 'kFrame'), ek = descOf348a(H, 1, 'kFrame');
     if (!(jq && eq && jk && ek)) { bad.push('① 説明の行(paramDescs の q・kFrame の日本語と英語)が見つからない'); return { bad, cases }; }
-    if (!(jq.line.indexOf('引きずり近似(kFrame と q)の、源の自転による回転の分') >= 0 && jq.line.indexOf('並進引きずりだけでなく、近距離での効きの違いも含む近似') >= 0 && jq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の日本語の説明に「引きずり近似」の文が無い');
-    if (!(eq.line.indexOf('drag approximation (kFrame and q)') >= 0 && eq.line.indexOf('not only the translational drag but also the difference in effect at short range') >= 0 && eq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の英語の説明に drag approximation の文が無い');
+    if (!(jq.line.indexOf('引きずり近似(kFrame と q)の、源の自転による回転の分') >= 0 && jq.line.indexOf('運動引きずりだけでなく、近距離での効きの違いも含む近似') >= 0 && jq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の日本語の説明に「引きずり近似」の文が無い');
+    if (!(eq.line.indexOf('drag approximation (kFrame and q)') >= 0 && eq.line.indexOf('not only the motion dragging but also the difference in effect at short range') >= 0 && eq.line.indexOf('E3: (R/(R+d))^q') >= 0)) bad.push('① q の英語の説明に drag approximation の文が無い');
     cases.push('① q の説明(日本語・英語)に「引きずり近似」・E3 の式');
-    if (jk.line.indexOf('kFrame と q の引きずりは「引きずり近似」(並進引きずりだけでなく、近距離での効きの違いも含む近似)') < 0) bad.push('② kFrame の日本語の説明に「引きずり近似」の 1 句が無い');
+    if (jk.line.indexOf('kFrame と q の引きずりは「引きずり近似」(運動引きずりだけでなく、近距離での効きの違いも含む近似)') < 0) bad.push('② kFrame の日本語の説明に「引きずり近似」の 1 句が無い');
     if (ek.line.indexOf("The drag of kFrame and q is the 'drag approximation'") < 0) bad.push('② kFrame の英語の説明に drag approximation の 1 句が無い');
     cases.push('② kFrame の説明(日本語・英語)に「引きずり近似」の 1 句');
     const L = H.split('\n');
@@ -117505,7 +117544,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
       const H0 = rd348a(TARGET) || '';
       const R = lintCheck348a(H0); bad = bad.concat(R.bad); cases = cases.concat(R.cases);
       const NQJ = '引きずり近似(kFrame と q)の、源の自転による回転の分が距離とともに', NQE = "of the drag approximation (kFrame and q) (E3";
-      const NKJ = 'kFrame と q の引きずりは「引きずり近似」(並進引きずりだけでなく、近距離での効きの違いも含む近似)。';
+      const NKJ = 'kFrame と q の引きずりは「引きずり近似」(運動引きずりだけでなく、近距離での効きの違いも含む近似)。';
       const G2 = 'ppGeo2:"2: 引きずり近似"', LQ = 'q:"引きずり減衰 q"', SPH = 'const SYSTEM_PROMPT = `';
       const one = (t, a) => t.split(a).length === 2;
       for (const sd of [NQJ, NQE, NKJ, G2, LQ, SPH]) if (!one(H0, sd)) bad.push('⑦ 変異の種「' + sd.slice(0, 20) + '」が html で 1 回でない');
@@ -117558,7 +117597,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
     const rv = (x) => x.split('').reverse().join('');
     const NG = ['付添', '信私', '査審', 'TPGtahC', 'korG', 'inimeG', 'edualC', 'NEPO_SNOISICED', 'scisyhPlacitehtopyH', 'ffodnah_pamdaor', 'etavirp-rotalumis-mfd', 'stnemhcatta', 'lanigiro_541TROPER'].map(rv);
     const PAST = ['確認した', '確かめた', '示した', '説明した', '解決した', '同定した', '再現した', '収束した', 'フィットした', '較正した', '完全に一致', '普遍定数'];
-    const NOT10 = [/引きずり近似の中身が変わった/, /中身が変わった/, /並進引きずりの定義が変わった/, /q の物理が決まった/, /q の物理を決めた/];
+    const NOT10 = [/引きずり近似の中身が変わった/, /中身が変わった/, /(並進|運動)引きずりの定義が変わった/, /q の物理が決まった/, /q の物理を決めた/];
     const strip = (t) => String(t || '').replace(/「[^」]*」/g, '').replace(/[^。\n]*とは書かない[^。\n]*。/g, '');
     const H = rd348a(TARGET) || '';
     const HL = H.split('\n'), nLc = HL.filter((l) => l.indexOf('引きずり近似') >= 0).length, nOc = H.split('引きずり近似').length - 1;
@@ -117591,7 +117630,7 @@ function view345aOf347f(eq) { return view344aOf347f(eq); }
         }
         const s346 = physSecOf(ph, '〔第346便b — ');
         if (!(s346.indexOf(OLDQ) >= 0 && s346.indexOf(Q4) >= 0 && s346.indexOf('引きずり近似') < 0)) bad.push('③ 〔第346便b〕の当時の文が残っていないか書き換わった');
-        if (H.indexOf(NEWQ) < 0) bad.push('③ 表 2 の今の文が html の q の説明と同じでない'); }
+        if (H.indexOf(NEWQ.split('並進引きずり').join('運動引きずり')) < 0) bad.push('③ 表 2 の今の文が html の q の説明と同じでない'); }
       cases.push('③ 表 2 の訂正の鎖(回答 4 → 回答 10)・〔第346便b〕に当時の文・今の文は html と同じ');
       // ④ 用語と決まったこと
       { const p = para(sec, '**② 用語「引きずり近似」');
@@ -142318,8 +142357,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         const D = L.DECL;
         if (!(js(J.decl) === js(D) && D.angTol === 1e-10 && D.closedTol === 1e-10 && D.workTol === 1e-12 && D.heatRatio === 0.7 && D.heatTol === 1e-6 && D.tiltTol === 1e-10 && D.destTol === 1e-6
           && D.mainRateTol === 1e-6 && D.mainTiltTol === 1e-9 && D.zeroBooks.length === 5 && D.rejectCases.length === 9 && js(D.stepList) === js([360, 720, 1440, 2880]))) bad.push('① 門の宣言(角 1e-10・閉じた形 1e-10・仕事 1e-12・熱の比 0.7 ± 1e-6・刻み 1e-10・行き先 1e-6 rad・本 5 本・受けない 9 例)');
-        const G = L.gatesFrom(J);
-        if (!(js(G) === js(J.gates) && Object.keys(G).length === 36 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
+        const G = L.gatesFrom(J);   // 第372便a(lib-4): 門 36 → 37(Z9 の軸の欄 s_z9_axis を足した —— s_z9 の期待は〈自転 0 の受け手は gyro の入口を通らない〉へ)
+        if (!(js(G) === js(J.gates) && Object.keys(G).length === 37 && Object.values(G).every((v) => v === true) && J.ok === true)) bad.push('① 門を正本から作り直す: ' + Object.entries(G).filter(([, v]) => v !== true).map(([k]) => k).join(','));
         cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・門 ${Object.values(G).filter(Boolean).length}/${Object.keys(G).length}(歳差の率 ÷ |Ω| ${J.uniform.rho0.rateOverOm}・閉じた形との差 ${J.uniform.closed.maxDev}・熱の比 ${J.ledger.heatRatio}・本の主 ${J.book.main.azPerOrbitDeg}°/公転)`);
         // ② 軽い部分の測り直し
         const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
@@ -142503,6 +142542,99 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第368便a の塊(ここまで)====
+// ==== 第372便a の塊(ここから —— behavior.gyrozero372a・docs.gyrozero372a の 2 ブロック。root は SKIP)====
+// ---- 第372便a(原仮定者の文「自転軸を軸引きずりの軸に向ける力が歳差の経路。自転ゼロの場合は、軸引きずりの回転が自転をそのまま引きずる」(2026-12-20)・統括の検証項目 R587):
+// ----   **自転 0 の受け手は、ジャイロトルク効果の入口を通らず、軸引きずりの回しでそのまま運ばれる**(軸の運びのループの gyro の入口に〈自転が 0 でない〉を足した 1 行)。
+// ----   自転が 0 でない受け手は今のまま —— 帳簿のトルクの自転速度 ω_T = s + Ω∥ は原仮定者の文(2026-11-23)から(変えない)。世代切替 = beta 対象 ∧ 器・lib がある ∧ 本 🔄 がある。
+// ----   behavior.gyrozero372a: ① html の字(入口の条件が 1 回・帳簿の ω_T の字が 1 回)② 正本 tests/out/gyro-w368a.json の Z9 の欄(版 5 以上 —— 熱 0・Q 0・SpinE 0・自転 0 のまま・
+// ----     帳簿の差 0・軸が gyro の宣言だけを外した写しとビットで同じで動いた・前の期待は記録で偽)③ 対象の html で軽く測り直す(🔄 の写し・受け手 g 0.3・ρ 0・360 步):
+// ----     自転 0 の受け手は、gyro の宣言だけを外した写しと軸・位置がビットで同じで Q 0/否定の対照 —— 自転 1e-6 の受け手は gyro の経路を通り Q > 0(自転 0 で跳ぶ)
+// ----   docs.gyrozero372a: PHYSICS〔第372便a〕(〔第371便 — 統括〕の後・§7 の前)の位置・必須の語(原仮定者の文 2 つ・本の id・鍵)・来歴の番号の語なし・post-merge の塊
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w368a-gyro.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w368a-gyro.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'gyro-w368a.json');
+  const htmlTx372a = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx372a.indexOf('{ id:"twoBodyGyro3d",') >= 0)) {
+    console.log('SKIP behavior.gyrozero372a(第372便a の自転 0 の受け手の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [];
+  try {
+    const js = (x) => JSON.stringify(x), cnt = (t, w) => t.split(w).length - 1;
+    // ① html の字
+    const wGate = 'gy=(gyG===gyG) && S.spin[i]!==0;', wBook = 'wT=S.spin[i]+wp,';
+    if (!(cnt(htmlTx372a, wGate) === 1)) bad.push('① gyro の入口の条件〈自転が 0 でない〉の字が 1 回でない: ' + cnt(htmlTx372a, wGate));
+    if (!(cnt(htmlTx372a, wBook) === 1)) bad.push('① 帳簿の ω_T = s + Ω∥ の字が 1 回でない(変えない): ' + cnt(htmlTx372a, wBook));
+    cases.push(`① 入口の条件 ${cnt(htmlTx372a, wGate)} 回・帳簿の ω_T の字 ${cnt(htmlTx372a, wBook)} 回`);
+    // ② 正本の Z9 の欄
+    const L = await import('file://' + wLib), J = JSON.parse(fs.readFileSync(wOut, 'utf8'));
+    const vH = Number((/^w368a-gyro-(\d+)$/.exec(J.version) || [])[1]), vL = Number((/^w368a-gyro-lib-(\d+)$/.exec(J.libVersion) || [])[1]);
+    const z = (J.spin && J.spin.z9) || {}, zi = z.i || {}, za = z.axis || {};
+    if (!(vH >= 5 && vL >= 4 && J.libVersion === L.LIB_VERSION)) bad.push('② 正本の版(器 5 以上・lib 4 以上・lib と同じ): ' + J.version + ' / ' + J.libVersion);
+    if (!(zi.heat === 0 && zi.q === 0 && zi.spinE === 0 && zi.spinZero === true && zi.ledgerDiff === 0)) bad.push('② Z9 の本の動き(熱・Q・SpinE・自転・帳簿の差がちょうど 0): ' + js([zi.heat, zi.q, zi.spinE, zi.sEnd, zi.ledgerDiff]));
+    if (!(za.sameAsNoGyro === true && za.movedRad > 0)) bad.push('② Z9 の軸(写しとビットで同じ・動いた): ' + js([za.sameAsNoGyro, za.movedRad]));
+    if (!(z.prev && z.prev.holds === false && L.z9Prev371(zi) === false)) bad.push('② 前の期待(Q > 0 で熱に数える)が記録で偽でない');
+    if (!(Array.isArray(z.near) && z.near.length === L.DECL.z9NearSpins.length && z.near.every((r) => r.q > 0))) bad.push('② 自転を 0 に近づけた記録(Q > 0)');
+    if (!(J.gates && J.gates.s_z9 === true && J.gates.s_z9_axis === true && J.ok === true)) bad.push('② 正本の門 s_z9・s_z9_axis・ok');
+    cases.push(`② 正本 ${J.version}/${J.libVersion}: Z9 の熱 ${zi.heat}・Q ${zi.q}・自転の終わり ${zi.sEnd}・軸が写しとビットで同じ ${za.sameAsNoGyro}(動いた角 ${za.movedDeg}°)・前の期待 ${z.prev && z.prev.holds}・自転 → 0 の Q ${(z.near || []).map((r) => r.spin + ':' + r.q).join('・')}`);
+    // ③ 対象の html で軽く測り直す
+    const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+    if (H.errors.length) bad.push('③ html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+    const bk = H.HP.allPresets().find((q) => q.id === 'twoBodyGyro3d'), cl = (x) => JSON.parse(js(x));
+    const run3 = (spin, gyro) => { const q = cl(bk); q.bodies[0].spin = spin; if (gyro) q.bodies[0].gyro = gyro; else delete q.bodies[0].gyro;
+      const v = H.HP.validatePreset(q); if (!v.ok) return { err: (v.errors || []).join('/') };
+      const S = H.HP.coord3d.makeSim(); S.build(v.preset); const s0 = [S.sax[0], S.say[0], S.saz[0]]; for (let k = 0; k < 360; k++) S.step(q.physics.stepDt);
+      return { s0, ax: [S.sax[0], S.say[0], S.saz[0]], pos: [S.x[0], S.y[0], S.z[0], S.x[1], S.y[1], S.z[1]], spin: S.spin[0], st: S._rdGyroOn ? H.evalExpr('inertialDrag3GyroStateOf')(S) : null }; };
+    const g3 = { g: 0.3, rho: 0 }, a3 = run3(0, g3), n3 = run3(0, null), e3 = run3(1e-6, g3);
+    if (a3.err || n3.err || e3.err) bad.push('③ 写しを受理しない: ' + [a3.err, n3.err, e3.err].filter(Boolean).join(' ; '));
+    else {
+      const sameB = (x, y) => x.length === y.length && x.every((v, i) => Object.is(v, y[i]));
+      const mv = Math.acos(Math.max(-1, Math.min(1, a3.s0[0] * a3.ax[0] + a3.s0[1] * a3.ax[1] + a3.s0[2] * a3.ax[2])));
+      if (!(sameB(a3.ax, n3.ax) && sameB(a3.pos, n3.pos) && Object.is(a3.spin, 0) && mv > 0)) bad.push('③ 自転 0: 軸・位置が写しとビットで同じでない/自転が動いた/軸が動かない');
+      if (!(a3.st && a3.st.q === 0 && a3.st.heat === 0 && a3.st.spinE === 0)) bad.push('③ 自転 0: Q・熱・SpinE が 0 でない: ' + js(a3.st && [a3.st.q, a3.st.heat, a3.st.spinE]));
+      if (!(e3.st && e3.st.q > 0)) bad.push('③ 否定の対照: 自転 1e-6 の受け手の Q が 0(gyro の経路を通っていない)');
+      cases.push(`③ 🔄 の写し 360 步: 自転 0 は写しと軸・位置がビットで同じ(動いた角 ${mv} rad)・Q ${a3.st && a3.st.q}/否定の対照 自転 1e-6 の Q ${e3.st && e3.st.q}`);
+    }
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.gyrozero372a', bad.length === 0,
+    `**自転 0 の受け手は、軸引きずりの回しでそのまま運ばれる**(第372便a・原仮定者の文(2026-12-20)・R587 —— 本 🔄 twoBodyGyro3d・器 tests/exp-w368a-gyro.mjs の Z9): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+
+// ---- 第372便a: docs.gyrozero372a は別の最上位のブロック。世代切替は上と同じ
+{
+  await (async () => {   // 第310便c(heap)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w368a-gyro.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w368a-gyro.mjs');
+  const htmlTx372a = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx372a.indexOf('{ id:"twoBodyGyro3d",') >= 0)) {
+    console.log('SKIP docs.gyrozero372a(第372便a の自転 0 の受け手の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  const bad = [], cases = [];
+  try {
+    const q1 = '「自転軸を軸引きずりの軸に向ける力が歳差の経路。自転ゼロの場合は、軸引きずりの回転が自転をそのまま引きずる」(2026-12-20)';
+    const q2 = '「トルクの式の自転速度は、前回ステップの慣性回転と引きずり回転の合成。ただし、引きずり回転は、毎回リセットする。';
+    const ph = rd('docs/PHYSICS.md'), i0 = ph.indexOf('\n〔第372便a — '), iF = ph.indexOf('\n〔第371便 — 統括'), iN = ph.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表');
+    const sec = i0 >= 0 ? ph.slice(i0, Math.min(...[ph.indexOf('\n〔', i0 + 2), iN].filter((x) => x > i0))) : '';
+    if (!(i0 > iF && iF >= 0 && iN > i0)) bad.push('① PHYSICS〔第372便a〕の位置(〔第371便 — 統括〕の後・§7 の前)');
+    const need = ['〔第372便a — 自転 0 の受け手は、軸引きずりの回しでそのまま運ばれる', q1, q2, '(2026-11-23)', 'twoBodyGyro3d', 'behavior.gyrozero372a', '統括の検証項目 R587'];
+    const miss = need.filter((w) => sec.indexOf(w) < 0);
+    if (miss.length) bad.push('① PHYSICS〔第372便a〕の必須の語: ' + miss.join('・').slice(0, 200));
+    cases.push(`① PHYSICS〔第372便a〕(位置・必須の語 ${need.length - miss.length}/${need.length})`);
+    const priv = /第\d+報|AN\d{2,}|回答 \d+|BL-\d+/;
+    if (priv.test(sec)) bad.push('② 足した節に来歴の番号の語');
+    const pm = rd('tools/post-merge-qa.sh');
+    if (!(pm.indexOf('# ==== 第372便a の塊(ここから') >= 0 && pm.indexOf('behavior.gyrozero372a') >= 0 && pm.indexOf('docs.gyrozero372a') >= 0)) bad.push('② post-merge の塊');
+    cases.push('② 来歴の番号の語なし・post-merge の塊');
+  } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.gyrozero372a', bad.length === 0,
+    `**自転 0 の受け手の文書**(第372便a・R587 —— PHYSICS〔第372便a〕・post-merge): ${cases.join(' / ')}`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第372便a の塊(ここまで)====
 // ==== 第369便p の塊(ここから —— behavior.paper1decl369p・docs.paper1decl369p の 2 ブロック。root は SKIP)====
 // ---- 第369便p: **論文1 の主役の本 6 本(⏱️ gclock・🛰️ grcal・🕰️ grcalGps・🌟 grcalLight・⏲️ grcalShapiro・🔭 blens)の宣言 geoPN=1(1PN 準拠)と照合の表**
 // ----   (新設 —— 器 tests/exp-w369p-paper1decl.mjs〔html を読む —— loadHtmlHeadless〕・lib tests/lib-w369p-paper1decl.mjs・正本 tests/out/paper1decl-369p.json)。
@@ -142686,7 +142818,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w369q-boxrot.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w369q-boxrot.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxrot-w369q.json');
   const htmlTx369q = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
-  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*inertia:"coordinate"/.test(htmlTx369q))) {
+  // 第372便c(世代の切替): 🌀 は箱の運び(universeBox.carry:"self")の本へ作り直した —— 前の本(座標変換慣性)は凍結の写し tests/data-w372c-boxrot-old.json から引く(器 -4 と同じ)
+  const old372c = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w372c-boxrot-old.json'), 'utf8')).preset; } catch (e) { return null; } })();
+  const curOld372c = /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*inertia:"coordinate"/.test(htmlTx369q);
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && (curOld372c || (old372c && old372c.id === 'boxrot' && old372c.universeBox && old372c.universeBox.inertia === 'coordinate')))) {
     console.log('SKIP behavior.boxrot369q(第369便q の回る背景の箱の本の前の世代か beta 対象でない — ' + TARGET + ')');
     return;
   }
@@ -142721,7 +142856,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         cases.push(`② 対象の html で作り直して天体 ${M.count.massive}・見張り ${M.count.watch}・他 ${M.count.other}・試験粒子 ${M.count.test}・座標変換慣性の印 ${M.count.coordInertia}・回転の差 位置 ${M.rot.dPos.toExponential(2)}・速さ ${M.rot.dVel.toExponential(2)}・時計の比 ${M.rot.dTau.toExponential(2)}`
           + `・kFrame 0 の最大比 ${M.kf0.maxRatio}・保ち ${M.keep.maxDev.toExponential(2)}・走り直し ${M.rerun.same}・読み(門ではない)光子のずれ ÷ 飛んだ距離 ${M.readings.photonShiftOverFlown}`);
         // ③ 受け手
-        const P = H.HP.allPresets(), bk = clone(P.find((q) => q.id === 'boxrot'));
+        const P = H.HP.allPresets(), bk = clone(curOld372c ? P.find((q) => q.id === 'boxrot') : old372c);   // 第372便c: 前の本は凍結の写し(今の html の本が前の世代ならその本)
         const vA = H.HP.validatePreset(clone(bk));
         const b1 = clone(bk); b1.universeBox.inertia = 'material'; const v1 = H.HP.validatePreset(b1);
         const b2 = clone(bk); b2.physics.spaceMesh = { mode: 'vertex', inertia: 'coordinate' }; const v2 = H.HP.validatePreset(b2);
@@ -142757,7 +142892,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         //    帳簿 meshCoordE・meshCoordPx が復帰で保存の瞬間の値に戻る。変異: CK_SC から meshCoord* を外した写し(headless の写しの中だけ —— 直後に戻す)では偽
         const ck7 = (drop) => {
           const CK = H.evalExpr('CK_SC'), saved = CK.slice();
+          // 第372便c: 今の html の 🌀 が前の世代でなければ、内蔵の表の 🌀 を、凍結の写しへ、headless の写しの中だけ差し替える(直後に戻す)
+          const BP = H.evalExpr('BUILTIN_PRESETS'), iB = BP.findIndex((q) => q.id === 'boxrot'), bSaved = BP[iB];
           try {
+            if (!curOld372c) BP[iB] = clone(old372c);
             if (drop) for (let i = CK.length - 1; i >= 0; i--) if (/^meshCoord/.test(CK[i])) CK.splice(i, 1);
             H.HP.loadPreset('boxrot', false);
             const G = H.evalExpr('sim'), dt = H.evalExpr('appStepDt')(G);
@@ -142769,7 +142907,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
             const back = G.meshCoordE === e0 && G.meshCoordPx === px0 && e0 !== eT;
             for (let k = 0; k < 40; k++) G.step(dt);
             return { ok: fp(G) === fT && fC === fT && eC === eT && back && G.meshCoordE === eT, e0, eT };
-          } finally { CK.length = 0; for (const k of saved) CK.push(k); }
+          } finally { CK.length = 0; for (const k of saved) CK.push(k); BP[iB] = bSaved; }
         };
         const r7 = ck7(false), r7m = ck7(true);
         if (!r7.ok) bad.push('⑦ チェックポイント・複製(指紋と帳簿 meshCoordE・meshCoordPx が保存の瞬間に戻る)');
@@ -142797,7 +142935,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w369q-boxrot.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w369q-boxrot.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxrot-w369q.json');
   const htmlTx369q = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
-  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*inertia:"coordinate"/.test(htmlTx369q))) {
+  // 第372便c(世代の切替): 🌀 は箱の運び(universeBox.carry:"self")の本へ作り直した —— 前の本(座標変換慣性)は凍結の写し tests/data-w372c-boxrot-old.json から引く(器 -4 と同じ)
+  const old372c = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w372c-boxrot-old.json'), 'utf8')).preset; } catch (e) { return null; } })();
+  const curOld372c = /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*inertia:"coordinate"/.test(htmlTx369q);
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && (curOld372c || (old372c && old372c.id === 'boxrot' && old372c.universeBox && old372c.universeBox.inertia === 'coordinate')))) {
     console.log('SKIP docs.boxrot369q(第369便q の回る背景の箱の本の前の世代か beta 対象でない — ' + TARGET + ')');
     return;
   }
@@ -142815,11 +142956,12 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const G2 = L.gatesOf(J);
       if (!(JSON.stringify(G2) === JSON.stringify(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 正本の門(作り直して同じ・全部真)');
       if (!(J.version === X.HARNESS_VERSION && J.libVersion === L.LIB_VERSION && J.meta && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.provenanceVersion && J.meta.stage === 'boxrot-369q'
-        && J.target === 'beta/index.html' && J.meta.scope && J.meta.scopeComplete === true && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 1))
-        bad.push('① 版・来歴(target は beta/index.html・段 boxrot-369q・領域の宣言が完全・入力は対象の html)');
+        && J.target === 'beta/index.html' && J.meta.scope && J.meta.scopeComplete === true && Array.isArray(J.meta.inputs)
+        && (Number(J.version.split('-').pop()) >= 4 ? JSON.stringify(J.meta.inputs.map((q) => q.file)) === JSON.stringify(['beta/index.html', 'tests/data-w372c-boxrot-old.json']) : J.meta.inputs.length === 1)))
+        bad.push('① 版・来歴(target は beta/index.html・段 boxrot-369q・領域の宣言が完全・入力は対象の html〔器 -4 からは凍結の写しも〕)');
       if (JSON.stringify(J.decl) !== JSON.stringify(L.DECL)) bad.push('① 正本の宣言が lib と違う(器を走らせ直す)');
       cases.push(`① 正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}・target ${J.target}`);
-      try { const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)); book = H.HP.allPresets().find((q) => q.id === X.BOOK_ID) || null; }
+      try { const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)); book = (curOld372c ? H.HP.allPresets().find((q) => q.id === X.BOOK_ID) : old372c) || null; }   // 第372便c: 前の本は凍結の写し
       catch (e) { bad.push('② 本が読めない: ' + String(e && e.message || e).slice(0, 120)); }
     }
     if (book) {
@@ -142857,6 +142999,263 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第369便q の塊(ここまで)====
+// ==== 第372便c の塊(ここから —— behavior.boxcarry372c・behavior.boxlight372c・docs.boxcarry372c の 3 ブロック。root は SKIP)====
+// ---- 第372便c(原仮定者の文(2026-12-20)「箱宇宙の検証において、箱宇宙だけを移動回転させる場合、箱の中が空であれば、光が一緒に移動回転する。箱の中の物質は引きずられるが、
+// ----   物質自身の質量があるので、完全な座標変換にはならない。…つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」):
+// ----   **箱の運び(universeBox.carry:"self")の本 🌀 boxrot**(器 tests/exp-w372c-boxcarry.mjs〔html を読む —— loadHtmlHeadless〕・lib tests/lib-w372c-boxcarry.mjs・正本 tests/out/boxcarry-w372c.json)。
+// ----   世代切替 = beta 対象 ∧ 器・lib がある ∧ 対象の html の本 🌀 が universeBox.carry:"self" を宣言する。
+// ----   behavior.boxcarry372c: ① 版(名の型 + 正本の記録)・門の宣言(光の門の 2026-12-21 の言い直しの記録を含む)・lib の自己試験 ② 対象の html で器の runAll を作り直して正本と同じ(相対 1e-9 か絶対 1e-9 の床)
+// ----     ③ 受け手(受理 —— 鍵が残り警告 0 / "self" の外の値は警告して外す / inertia・physics.spaceMesh と同時の宣言は受けない)
+// ----     ④ 鍵の無い本は新しい道を通らない(凍結の写しの前の本・📦 boxtrans・📈 boxexpand の印が偽)・鍵を外した写しは印が偽で指紋が違う
+// ----     ⑤ 状態の契約(チェックポイントと複製が箱の運びの帳簿 _bcV・_bcU を運ぶ・変異 —— CK_ARRS から _bcV を外した写しは偽)⑥ 門が全部真・正本の数を壊すと偽
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w372c-boxcarry.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372c-boxcarry.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxcarry-w372c.json');
+  const htmlTx372c = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*carry:"self"/.test(htmlTx372c))) {
+    console.log('SKIP behavior.boxcarry372c(第372便c の箱の運びの本の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const cmp372c = (a, b) => (a === b ? 0 : (typeof a !== 'number' || typeof b !== 'number') ? Infinity : (Math.abs(a - b) <= 1e-9 ? 0 : Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b))));
+  let X = null, L = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/boxcarry-w372c.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x), clone = (x) => JSON.parse(JSON.stringify(x));
+        let dW = 0;
+        const walk = (a, b) => { if (typeof a === 'number' || typeof b === 'number') { dW = Math.max(dW, cmp372c(a, b)); return; } if (a === null || b === null || typeof a !== 'object') { if (a !== b) dW = Infinity; return; } for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) walk(a[k], b[k]); };
+        // ① 版・門の宣言・自己試験
+        if (!((L.LIB_VERSION === J.libVersion && /^w372c-boxcarry-lib-\d+$/.test(L.LIB_VERSION)) && (X.HARNESS_VERSION === J.version && /^w372c-boxcarry-\d+$/.test(X.HARNESS_VERSION)) && X.BOOK_ID === 'boxrot')) bad.push('① 版(lib・器の名の型と正本の記録)');
+        const D = L.DECL, RS = D.LIGHT_RESTATED || {};
+        if (!(js(J.decl) === js(D) && D.omega === 0.05 && D.WB === 80 && D.eps === 4 && js(D.masses) === js([1e-6, 0.05, 2, 20, 200, 2000]) && js(D.turns) === js([0.25, 1])
+          && D.G1_REL === 1e-2 && D.G1_RATIO === 0.02 && D.G1_TRANS === 1e-12 && D.G2_REL === 1e-3 && D.LIGHT_REL === 1e-2 && D.LIGHT_RATIO === 0.02 && D.LIGHT_NEG === 10
+          && D.flyMin === 1.5 && D.keepTol === 0.05 && D.nRest === 6 && D.nCo === 4)) bad.push('① 門の宣言(Ω 0.05・箱の重み 80・ε 4・質量 6 つ・G1 相対 1e-2 と比 2 ± 0.02・G2 相対 1e-3・光 相対 1e-2 と比 2 ± 0.02・否定 10 倍)');
+        if (!(RS.date === '2026-12-21' && RS.before && RS.before.dev === 3.20116e-4 && RS.before.factor === 1.000363 && RS.before.ok === false && /Omega\*dt/.test(RS.before.rule) && typeof RS.why === 'string' && typeof RS.order === 'string'))
+          bad.push('① 光の門の言い直しの記録(日付・前の宣言・その時の数 3.20116e-4・1.000363 倍・訳・順序)');
+        const ST = L.selfTest();
+        if (!(ST.ok && ST.cases === 28)) bad.push('① lib の自己試験: ' + ST.bad.slice(0, 3).join(' / '));
+        cases.push(`① lib ${L.LIB_VERSION}・器 ${X.HARNESS_VERSION}・自己試験 ${ST.cases} 例(門の検出力の変異を含む)・光の門の言い直しの記録 ${RS.date}(前の数 ${RS.before && RS.before.dev})`);
+        // ② 作り直し
+        const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+        if (H.errors.length) bad.push('② html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+        const M = X.deriveAll(X.runAll(H)), diffs = {};
+        for (const k of ['count', 'g1', 'light', 'g23', 'kf0', 'keep', 'rerun', 'records', 'book']) { dW = 0; walk(JSON.parse(js(M[k])), J[k]); diffs[k] = dW; }
+        const badParts = Object.keys(diffs).filter((k) => !(diffs[k] <= 1e-9));
+        if (badParts.length) bad.push('② 作り直しが正本と違う(' + badParts.map((k) => k + ' ' + diffs[k]).join('・') + ')—— 器を走らせ直す');
+        cases.push(`② 対象の html で作り直して粒 ${M.count.n}(止まって置く ${M.count.rest}・共に回して置く ${M.count.co})・箱の運びの印 ${M.count.carry}・G1 比 ${M.g1.ratio.q}・光 ${M.light.dev}(Ω·Δt の相対 ${M.light.rel})・kFrame 0 の最大比 ${M.kf0.maxRatio}`);
+        // ③ 受け手
+        const P = H.HP.allPresets(), bk = clone(P.find((q) => q.id === 'boxrot'));
+        const vA = H.HP.validatePreset(clone(bk));
+        const b1 = clone(bk); b1.universeBox.carry = 'full'; const v1 = H.HP.validatePreset(b1);
+        const b2 = clone(bk); b2.universeBox.inertia = 'coordinate'; const v2 = H.HP.validatePreset(b2);
+        const b3 = clone(bk); b3.physics.spaceMesh = { mode: 'vertex', inertia: 'coordinate' }; const v3 = H.HP.validatePreset(b3);
+        if (!(vA.ok && vA.warnings.length === 0 && vA.preset.universeBox.carry === 'self' && vA.preset.universeBox.inertia === undefined)) bad.push('③ 受理(鍵が残り警告 0・inertia なし)');
+        if (!(v1.ok && v1.preset && v1.preset.universeBox.carry === undefined && v1.warnings.length >= 1)) bad.push('③ "self" の外の値は警告して外す');
+        if (!(v2.ok === false && v3.ok === false)) bad.push('③ 同時の宣言の拒否(inertia・physics.spaceMesh と一緒なら受けない)');
+        if (!(bk.physics.spaceMesh === undefined && bk.bodies.every((b) => b.testParticle === undefined) && bk.universeBox.omega === D.omega && bk.physics.frameWeight === 'pull' && bk.physics.G === 0 && bk.rays === undefined)) bad.push('③ 本の宣言(spaceMesh なし・試験粒子の印なし・箱の Ω・重み pull・G 0・光線なし)');
+        cases.push(`③ 受け手 —— 受理(警告 ${vA.warnings.length})・外の値は警告して外す(警告 ${v1.warnings.length})・同時の宣言は受けない(inertia・spaceMesh)`);
+        // ④ 鍵の無い本は新しい道を通らない・鍵を外した写し
+        const crypto = await import('node:crypto');
+        const fp = (S) => { const h = crypto.createHash('sha256'); for (const k of ['x', 'y', 'vx', 'vy', 'tau', 'spin']) h.update(Buffer.from(S[k].buffer, S[k].byteOffset, S[k].byteLength)); h.update(String(S.t)); return h.digest('hex'); };
+        const runN = (m, N) => { const S = H.evalExpr('makeSim')(); S.build(m); const dt = H.evalExpr('appStepDt')(S); for (let k = 0; k < N; k++) S.step(dt); return S; };
+        const lock = (p) => { const v = H.HP.validatePreset(clone(p)); const m = clone(v.preset); m.physics = H.evalExpr('xkLockPhysicsCopy')(m.physics); return m; };
+        let OLD = null; try { OLD = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'data-w372c-boxrot-old.json'), 'utf8')).preset; } catch (e) { OLD = null; }
+        const others = [['前の本(凍結の写し)', OLD], ['boxtrans', P.find((q) => q.id === 'boxtrans')], ['boxexpand', P.find((q) => q.id === 'boxexpand')]];
+        for (const [nm, p] of others) { if (!p) { bad.push('④ 本が無い ' + nm); continue; } const S = runN(lock(p), 0); if (S.hasBoxCarry !== false || S._bcV !== null) bad.push('④ 鍵の無い本 ' + nm + ' が箱の運びの印を持つ'); }
+        const m0 = lock(bk), mNo = clone(m0); delete mNo.universeBox.carry;
+        const Sa = runN(m0, 300), Sc = runN(mNo, 300);
+        if (!(Sa.hasBoxCarry === true && Sa.hasCoordInertia === false && Sa.boxCarryN > 0 && !Sa.hasNaN())) bad.push('④ 本の走行の箱の運びの印・步の数');
+        if (!(Sc.hasBoxCarry === false && fp(Sc) !== fp(Sa))) bad.push('④ 変異(鍵を外した写しは印が偽で指紋が違う)');
+        cases.push(`④ 鍵の無い本 ${others.length} 本は印が偽・本の 300 步の運び ${Sa.boxCarryN} 步(χ ${Sa.boxCarryChiMin}〜${Sa.boxCarryChiMax})・鍵を外した写しは印が偽で指紋が違う`);
+        // ⑤ 状態の契約
+        const ck5 = (drop) => {
+          const CK = H.evalExpr('CK_ARRS'), saved = CK.slice();
+          try {
+            if (drop) for (let i = CK.length - 1; i >= 0; i--) if (CK[i] === '_bcV') CK.splice(i, 1);
+            H.HP.loadPreset('boxrot', false);
+            const G = H.evalExpr('sim'), dt = H.evalExpr('appStepDt')(G);
+            for (let k = 0; k < 40; k++) G.step(dt);
+            const ck = H.evalExpr('ckSnapOne')(G), C = H.evalExpr('cloneSimState')();
+            for (let k = 0; k < 40; k++) { G.step(dt); C.step(dt); }
+            const fT = fp(G), fC = fp(C), nT = G.boxCarryN;
+            H.evalExpr('ckRestoreOne')(G, ck);
+            for (let k = 0; k < 40; k++) G.step(dt);
+            return { ok: G.hasBoxCarry === true && fp(G) === fT && fC === fT && G.boxCarryN === nT, nT };
+          } finally { CK.length = 0; for (const k of saved) CK.push(k); }
+        };
+        const CKA = H.evalExpr('CK_ARRS'), CKS = H.evalExpr('CK_SC');
+        if (!(['_bcV', '_bcU'].every((k) => CKA.includes(k)) && ['boxCarryN', 'boxCarryChiMin', 'boxCarryChiMax', 'boxCarryStop', 'boxCarryPhotonOpen'].every((k) => CKS.includes(k)))) bad.push('⑤ 状態の契約の名(CK_ARRS の _bcV・_bcU・CK_SC の 5 つ)');
+        const r5 = ck5(false), r5m = ck5(true);
+        if (!r5.ok) bad.push('⑤ チェックポイント・複製(指紋と箱の運びの步の数が通しと同じ)');
+        if (r5m.ok !== false) bad.push('⑤ 変異(CK_ARRS から _bcV を外した写しで偽にならない)');
+        cases.push(`⑤ 状態の契約 —— 保存 → 40 步 → 復帰 → 40 步の指紋が通しと同じ・複製も同じ・変異(_bcV を外す)は偽`);
+        // ⑥ 門
+        const G2 = L.gatesOf(J);
+        if (!(js(G2) === js(J.gates) && Object.values(G2).every((v) => v === true) && J.ok === true)) bad.push('⑥ 門: ' + Object.entries(G2).filter(([, v]) => v !== true).map(([k]) => k).join(','));
+        const mut = (f) => { const Jm = clone(J); f(Jm); return L.gatesOf(Jm); };
+        const mk = [mut((j) => { j.count.rest = 5; }).count, mut((j) => { j.count.carry = false; }).count, mut((j) => { j.g1.ok = false; }).g1, mut((j) => { j.g23.ok = false; }).g23,
+          mut((j) => { j.kf0.maxRatio = 1.4; }).kf0, mut((j) => { j.keep.maxDev = 0.06; }).keep, mut((j) => { j.rerun.same = false; }).rerun, mut((j) => { j.light.ok = false; }).light];
+        if (!mk.every((v) => v === false)) bad.push('⑥ 変異(正本の数を壊すと門が偽): ' + js(mk));
+        cases.push(`⑥ 門 ${Object.values(G2).filter(Boolean).length}/${Object.keys(G2).length}・正本の数を壊した ${mk.length} 例は全部偽`);
+      } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.boxcarry372c', bad.length === 0,
+      `**箱の運びの本 🌀 boxrot**(第372便c —— universeBox.carry:"self"・箱だけを回すと、粒は自分の重みの分だけ遅れる): ${cases.join(' / ')}`
+      + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- 第372便c: behavior.boxlight372c は別の最上位のブロック。世代切替は上と同じ
+// ----   behavior.boxlight372c: ① 正本の光の門(空の箱 —— 1 次の項 Ω·Δt と相対 1e-2・比 2 ± 0.02・否定の対照)と、言い直しの記録が正本に出る(前の宣言で落ちた数)
+// ----     ② 光の規則は空の箱の所だけ: 空の箱の光子は回り(開いた所の数 0)、光の源になる重い粒の在る箱(写しは G 1)では、箱だけでない場の所の光子を回さずに数える(開いた所の数 > 0)
+// ----     ③ 描画の光線: 鍵の本が rays(n>0)を宣言すると受けて警告・n 0 と鍵の無い本は警告しない ④ lib の光の判定の変異(小さ過ぎ・大き過ぎ・比・否定)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w372c-boxcarry.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372c-boxcarry.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxcarry-w372c.json');
+  const htmlTx372c = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*carry:"self"/.test(htmlTx372c))) {
+    console.log('SKIP behavior.boxlight372c(第372便c の箱の運びの本の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  let L = null, J = null, err0 = null;
+  try { L = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/boxcarry-w372c.json が読めない');
+    else {
+      try {
+        const js = (x) => JSON.stringify(x), clone = (x) => JSON.parse(JSON.stringify(x)), Lg = J.light || {};
+        // ① 正本の光の門と言い直しの記録
+        const re = L.lightOf(Lg.dev, Lg.devHalf, Lg.neg, Lg.omDt);
+        if (!(Lg.ok === true && re.ok === true && Math.abs(Lg.dev / Lg.omDt - 1) <= 1e-2 && Math.abs(Lg.ratio - 2) <= 0.02 && Lg.neg > 10 * Lg.omDt && Lg.photonOpen === 0
+          && js(Lg.arrivals.full) === js([1, 1]) && js(Lg.arrivals.half) === js([1, 1]))) bad.push('① 正本の光の門(相対 1e-2・比 2 ± 0.02・否定 10 倍・開いた所 0・到着)');
+        if (!(Lg.restated && Lg.restated.date === '2026-12-21' && Lg.restated.before.dev === 3.20116e-4 && L.lightOf(3.20116e-4, 1.600574e-4, 5.34231e-2, 3.2e-4).ok === true && !(3.20116e-4 <= 3.2e-4)))
+          bad.push('① 言い直しの記録が正本に出ない(前の宣言 ≤ Ω·Δt で落ちた数 3.20116e-4)');
+        cases.push(`① 空の箱の光 ずれ ÷ 飛んだ距離 ${Lg.dev}(Ω·Δt ${Lg.omDt} の相対 ${Lg.rel})・比 ${Lg.ratio}・否定 ${Lg.neg}・言い直し ${Lg.restated && Lg.restated.date}(前の宣言では ${Lg.restated && Lg.restated.before.factor} 倍で落ちた)`);
+        // ② 光の規則の範囲
+        const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET));
+        const bk = clone(H.HP.allPresets().find((q) => q.id === 'boxrot'));
+        // 光の源になる天体は、光学の係数(重力の G から導く —— 本は G 0 で、光の源が無い)が在る時だけ。重い粒の在る箱の写しは G 1(光の源が在る)
+        const runPh = (bodies, G) => {
+          const c = clone(bk); c.bodies = bodies; c.physics.G = G; c.photonEmit = [{ body: 0, t: 0, lambda: 500, aim: 1 }];
+          const v = H.HP.validatePreset(c); const m = clone(v.preset); m.physics = H.evalExpr('xkLockPhysicsCopy')(m.physics);
+          const S = H.evalExpr('makeSim')(); S.build(m); const dt = H.evalExpr('appStepDt')(S); let alive = 0;
+          for (let k = 0; k < 400; k++) { S.step(dt); if (S.photons && S.photons.length) alive++; }
+          return { open: S.boxCarryPhotonOpen, alive, carry: S.hasBoxCarry };
+        };
+        const P0 = { type: 'single', m: 1e-6, x: 0, y: 0, vx: 0, vy: 0, spin: 0, pinned: false }, P1 = { type: 'single', m: 1e-6, x: 70, y: 0, vx: 0, vy: 3.5, spin: 0, pinned: false };
+        const rE = runPh([P0, P1], 0), rH = runPh([P0, P1, { type: 'single', m: 2000, x: 30, y: 10, vx: 0, vy: 1.5, spin: 0, pinned: false }], 1);
+        if (!(rE.carry && rE.alive > 0 && rE.open === 0)) bad.push('② 空の箱の光子は回す(開いた所の数 0)');
+        if (!(rH.carry && rH.alive > 0 && rH.open > 0)) bad.push('② 重い粒の在る箱の、箱だけでない場の所の光子は回さずに数える(開いた所の数 > 0)');
+        cases.push(`② 光の規則の範囲 —— 空の箱 開いた所 ${rE.open}・重い粒の在る箱 開いた所 ${rH.open}(回さない —— 式を作っていない所)`);
+        // ③ 描画の光線の警告
+        const w = (p) => H.HP.validatePreset(p).warnings || [];
+        const c1 = clone(bk); c1.rays = { n: 8, spread: 0.2 }; const c0 = clone(bk); c0.rays = { n: 0, spread: 0.2 }; const cN = clone(bk); delete cN.universeBox.carry; cN.rays = { n: 8, spread: 0.2 };
+        const w1 = w(c1), w0 = w(c0), wN = w(cN);
+        if (!(H.HP.validatePreset(clone(c1)).ok && w1.length === 1 && /rays/.test(w1[0]) && /universeBox\.carry/.test(w1[0]) && /drawn rays/.test(w1[0]) && !/第\s*\d+\s*便/.test(w1[0]) && w0.length === 0 && wN.length === 0))
+          bad.push('③ 描画の光線の警告(鍵の本 + rays n>0 は受けて警告 1・日英・便の名なし / n 0 と鍵の無い本は警告 0)');
+        cases.push(`③ 描画の光線 —— 鍵の本 + rays は警告 ${w1.length}・n 0 は ${w0.length}・鍵の無い本は ${wN.length}`);
+        // ④ lib の光の判定の変異
+        const om = 3.2e-4, mk = [L.lightOf(om * 0.5, om * 0.25, 5e-2, om).ok, L.lightOf(om * 1.02, om * 0.51, 5e-2, om).ok, L.lightOf(om, om / 2.1, 5e-2, om).ok, L.lightOf(om, om / 2, 1e-3, om).ok];
+        if (!(mk.every((v) => v === false) && L.lightOf(om * 1.003, om * 0.5015, 5e-2, om).ok === true)) bad.push('④ lib の光の判定の変異: ' + js(mk));
+        cases.push(`④ 光の判定 —— 小さ過ぎ・大き過ぎ・比 2.1・否定の対照が効かない の ${mk.length} 例は全部偽・合う例は真`);
+      } catch (e) { bad.push('読めない: ' + String(e && e.stack || e).slice(0, 200)); }
+    }
+    add('behavior.boxlight372c', bad.length === 0,
+      `**空の箱の光**(第372便c —— 箱だけを回すと、空の箱の中の光は箱と一緒に回る・箱だけでない場の所は式を作っていない): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- 第372便c: docs.boxcarry372c は別の最上位のブロック。世代切替は上と同じ
+// ----   docs.boxcarry372c: ① 正本の門・版・来歴(target は beta/index.html・段 boxcarry-372c・領域の宣言が完全・入力は対象の html)
+// ----     ② 本の文(ja/en の名・自分の重み・1 − χ・空の箱の光・画面の視点)・来歴の語と旧い記号なし ③ 理論の文 T10(ja/en)に 2026-10-01 と 2026-12-20 の原仮定者の文を日付で並べる・便の名なし
+// ----     ④ 段の行・.gitignore・post-merge ⑤ PHYSICS〔第372便c〕(言い直しの事実の数を含む)⑥ 書かない語・禁句(器・lib・本の文)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w372c-boxcarry.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372c-boxcarry.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'boxcarry-w372c.json');
+  const htmlTx372c = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && /\{ id:"boxrot",[^\n]*\n(?:[^\n]*\n){0,40}?[^\n]*universeBox:\{[^\n]*carry:"self"/.test(htmlTx372c))) {
+    console.log('SKIP docs.boxcarry372c(第372便c の箱の運びの本の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  let X = null, L = null, J = null, err0 = null;
+  try { X = await import('file://' + wHarn); L = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  {
+    const bad = [], cases = [];
+    const RT = rd('tests/lib-w281a-regentable.mjs'), GI = rd('.gitignore'), PM = rd('tools/post-merge-qa.sh'), PH = rd('docs/PHYSICS.md');
+    let book = null, LAWSJ = null, LAWSE = null;
+    if (err0) bad.push('器/lib が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/boxcarry-w372c.json が読めない');
+    else {
+      const G2 = L.gatesOf(J);
+      if (!(JSON.stringify(G2) === JSON.stringify(J.gates) && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 正本の門(作り直して同じ・全部真)');
+      if (!(J.version === X.HARNESS_VERSION && J.libVersion === L.LIB_VERSION && J.meta && J.meta.harnessVersion === X.HARNESS_VERSION && J.meta.provenanceVersion && J.meta.stage === 'boxcarry-372c'
+        && J.target === 'beta/index.html' && J.meta.scope && J.meta.scopeComplete === true && Array.isArray(J.meta.inputs) && J.meta.inputs.length === 1))
+        bad.push('① 版・来歴(target は beta/index.html・段 boxcarry-372c・領域の宣言が完全・入力は対象の html)');
+      if (JSON.stringify(J.decl) !== JSON.stringify(L.DECL)) bad.push('① 正本の宣言が lib と違う(器を走らせ直す)');
+      cases.push(`① 正本の門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・版 ${J.version}・target ${J.target}`);
+      try { const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)); book = H.HP.allPresets().find((q) => q.id === X.BOOK_ID) || null;
+        const LW = H.evalExpr('LAWS'); LAWSJ = LW.ja.T10; LAWSE = LW.en.T10; }
+      catch (e) { bad.push('② 本が読めない: ' + String(e && e.message || e).slice(0, 120)); }
+    }
+    if (book) {
+      const ds = book.descStruct || {}, en = (book.en && book.en.descStruct) || {};
+      const txt = [book.name, ds.summary, ds.observe, ds.control].join('\n'), txtEn = [book.en && book.en.name, en.summary, en.observe, en.control].join('\n');
+      const okBook = book.name === '箱宇宙 — 箱だけが回る(自分の重みで遅れる)' && book.en.name === 'Box Universe — Only the Box Rotates (Self-Weight Lag)' && book.emoji === '🌀'
+        && ds.observe.indexOf('自分の重み') >= 0 && ds.observe.indexOf('1 − χ') >= 0 && ds.observe.indexOf('空の箱の中では箱と一緒に回る') >= 0 && ds.observe.indexOf('画面の視点') >= 0
+        && en.observe.indexOf('its own weight') >= 0 && en.observe.indexOf('1 − χ') >= 0 && en.observe.indexOf('Light inside an empty box turns together with the box') >= 0
+        && !/空間メッシュ|space mesh|spaceMesh|座標変換慣性|coordinate inertia/i.test(txt + '\n' + txtEn);
+      if (!okBook) bad.push('② 本の文(名 ja/en・絵文字・自分の重み・1 − χ・空の箱の光・画面の視点・前の作りの語なし)');
+      const PROV_B = /第\s*\d+(?:\s*[〜~]\s*\d+)?\s*便|第\s*\d+\s*報|原仮定者|決断事項|統括|検証項目\s*R\d|\bAN\d{2,4}\b|\bR\d{3}\b|本便|DECISIONS|\bwaves?[\s-]*\d+|\boriginator|\badjudicat|\bcoordinator|\bhypothesist|\breport[\s-]*\d+/;
+      const OLDSYM = /κ|K_s|(?<![A-Za-z0-9_])r_d(?![A-Za-z0-9])|\bkappa(?:0|_T)?\b|\bR_c\b/;
+      for (const [nm, tx] of [['ja', txt], ['en', txtEn]]) { if (PROV_B.test(tx)) bad.push('② 本の文(' + nm + ')に来歴の語'); if (OLDSYM.test(tx)) bad.push('② 本の文(' + nm + ')に旧い記号か裸のカッパ'); }
+      cases.push('② 本 🌀 の名と説明(ja/en —— 自分の重みの分だけ遅れる・空の箱の光・画面の視点)・来歴の語と旧い記号なし');
+      // ③ T10
+      const Q1 = '「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。相対距離が変わる拡縮以外は検知出来ない」';
+      const Q2 = ['「宇宙全体を移動回転させる事は、アプリの画面で視点を動かしたり回転させるのと同じ」', '完全な引きずりにならないのが正解である」', '軸引きずりは背景軸引きずりとして見える」'];
+      const okT = (t) => typeof t === 'string' && t.indexOf('2026-10-01') >= 0 && t.indexOf('2026-12-20') >= 0 && t.indexOf(Q1) >= 0 && Q2.every((q) => t.indexOf(q) >= 0) && !/第\s*\d+\s*便|第\s*\d+\s*報/.test(t);
+      if (!(okT(LAWSJ) && okT(LAWSE) && /side by side, leaning to neither/.test(LAWSE) && /どちらにも寄せずに並べて置く/.test(LAWSJ) && !/rotation does not appear/.test(LAWSE))) bad.push('③ 理論の文 T10(ja/en —— 2 つの日付の原仮定者の文を字のまま並べる・どちらにも寄せない・便の名なし・前の字なし)');
+      cases.push('③ 理論の文 T10 —— 2026-10-01 と 2026-12-20 の文を日付で並べる(ja/en)');
+    }
+    if (!(/S\('boxcarry-372c', 'node tests\/exp-w372c-boxcarry\.mjs', \['tests\/out\/boxcarry-w372c\.json'\]/.test(RT) && RT.indexOf('// ==== 第372便c の塊(ここから)====') > RT.indexOf('// ==== 第369便q の塊(ここまで)===='))) bad.push('④ 段の行 boxcarry-372c(第369便q の塊の後)');
+    if (!(GI.indexOf('!tests/out/boxcarry-w372c.json') >= 0 && GI.indexOf('# ==== 第372便c の塊(ここから)====') > GI.indexOf('# ==== 第369便q の塊(ここまで)===='))) bad.push('④ .gitignore の例外(第369便q の塊の後)');
+    if (!(PM.indexOf('# ==== 第372便c の塊(ここから)====') > PM.indexOf('# ==== 第371便e の塊(ここまで)====') && /behavior\.boxcarry372c behavior\.boxlight372c docs\.boxcarry372c/.test(PM))) bad.push('④ post-merge に第372便c の塊(第371便e の塊の後)');
+    cases.push('④ 段の行・.gitignore・post-merge');
+    {
+      const i0 = PH.indexOf('\n〔第372便c — '), i7 = PH.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表〔第146便〕');
+      const sec = i0 >= 0 ? secUntilNext329c(PH, i0 + 1, /\n〔第\d+便[a-z0-9]* — |\n## /) : '';
+      const want = ['箱宇宙だけを移動回転させると、完全な引きずりにならない', '3.20116', '1.000363', '2026-12-21', '`behavior.boxcarry372c`', '`behavior.boxlight372c`', '`docs.boxcarry372c`'];
+      if (!(i0 >= 0 && i7 > i0)) bad.push('⑤ PHYSICS〔第372便c〕が無いか「## 7. 論文 ↔」の後ろ');
+      else for (const w of want) if (sec.indexOf(w) < 0) bad.push('⑤ PHYSICS〔第372便c〕に「' + w.slice(0, 40) + '」が無い');
+      cases.push('⑤ PHYSICS〔第372便c〕(光の門の言い直しの事実の数・鍵の名)');
+    }
+    const rvC = (t) => t.split('').reverse().join(''), cpC = (a) => String.fromCodePoint(...a);
+    const W372 = ['ためか確', 'たし認確', 'たし示', 'たし現再', 'たし決解', 'たい導', 'たし直'].map(rvC);   // 書かない語(逆さの字で持つ)
+    const NGC = [cpC([0x79c1, 0x4fe1]), cpC([0x6dfb, 0x4ed8]), cpC([0x5be9, 0x67fb])].concat(['TPGtahC', 'korG', 'inimeG', 'edualC', '-TPG', 'supO', 'tennoS', 'ukiaH', 'elbaF'].map(rvC));   // 禁句(文字で持たない)
+    const bookTx = book ? [book.name, (book.descStruct || {}).summary, (book.descStruct || {}).observe, (book.descStruct || {}).control].join('\n') : '';
+    for (const [nm, tx] of [['器', rd('tests/exp-w372c-boxcarry.mjs')], ['lib', rd('tests/lib-w372c-boxcarry.mjs')], ['本の文', bookTx]]) {
+      for (const w of NGC) if (tx.indexOf(w) >= 0) bad.push('⑥ ' + nm + ' に禁句(' + w.length + ' 字)');
+      if (nm === '本の文') { const s = tx.replace(/「[^」]*」/g, ''); for (const w of W372) if (s.indexOf(w) >= 0) bad.push('⑥ ' + nm + ' に書かない語(' + w.length + ' 字)'); }
+      if (/\bR5\d\d\b|検証項目/.test(tx)) bad.push('⑥ ' + nm + ' に検証項目の番号');
+    }
+    cases.push('⑥ 書かない語・禁句・検証項目の番号(器・lib・本の文)');
+    add('docs.boxcarry372c', bad.length === 0,
+      `**箱の運びの本 🌀 boxrot の文書**(第372便c —— 本の文・理論の文 T10・段・.gitignore・post-merge・PHYSICS): ${cases.join(' / ')}`
+      + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ==== 第372便c の塊(ここまで)====
 // ==== 第369便m の塊(ここから —— behavior.mmPhaseDef369m・docs.mmPhaseDef369m の 2 ブロック。root は SKIP)====
 // ---- 第369便m(原仮定者の文(2026-12-11)「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。…
 // ----   位相がズレるのは、DFMの実装として誤り。」・統括の検証項目 R572): **🪞 の作り直し —— 水平の面を上から見た図・回転台・定義の器 HP.dfmMMPhaseDef**
@@ -142988,7 +143387,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const g2 = Lm.gatesOf(Object.assign({}, J, { m: m2 }));
       if (!(J.version === X.HARNESS_VERSION && J.libVersion === Lm.LIB_VERSION && /^w369m-mmphasedef-\d+$/.test(J.version))) bad.push('⑧ 正本の版');
       if (js(m2) !== js(J.m)) bad.push('⑧ 器を作り直した測りが正本と違う');
-      if (!(js(g2) === js(J.gates) && js(Lm.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 14 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('⑧ 門(14 全部真・作り直しと同じ)');
+      if (!(js(g2) === js(J.gates) && js(Lm.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 18 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('⑧ 門(18 全部真・作り直しと同じ —— 第372便b の版 2 で 14 → 18)');
       if (js(J.decl) !== js(Lm.DECL)) bad.push('⑧ 正本の床・幅の宣言が lib と違う');
       reb369m = `正本 ${J.version}・門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・作り直しと同じ=${js(m2) === js(J.m)}`;
     } catch (e) { bad.push('⑧ 器・正本が読めない: ' + String(e && e.message || e).slice(0, 120)); }
@@ -143037,7 +143436,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const RT = (await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-regentable.mjs')));
       const row = RT.REGEN_STEPS.find((r) => r && r.key === 'mmphasedef-369m');
       const rtx = rd('tests/lib-w281a-regentable.mjs'), gi = rd('.gitignore'), lst = rd('tests/lib-w361f-unstablefix.mjs');
-      if (!(J.ok === true && Object.keys(J.gates || {}).length === 14 && Object.values(J.gates).every((v) => v === true))) bad.push('④ 正本の門');
+      if (!(J.ok === true && Object.keys(J.gates || {}).length === 18 && Object.values(J.gates).every((v) => v === true))) bad.push('④ 正本の門(18 —— 第372便b の版 2 で 14 → 18)');
       if (!(J.meta && J.meta.stage === 'mmphasedef-369m' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('④ 正本の来歴(段の名・刻印の html の sha・版)');
       if (!(rtx.indexOf("S('mmphasedef-369m', 'node tests/exp-w369m-mmphasedef.mjs', ['tests/out/mmphasedef-w369m.json']") >= 0 && rtx.indexOf('// ==== 第369便m の塊(ここから)====') >= 0 && row && row.cmd === 'node tests/exp-w369m-mmphasedef.mjs' && row.role !== 'history')) bad.push('④ 段の表の行');
       if (gi.indexOf('!tests/out/mmphasedef-w369m.json') < 0) bad.push('④ .gitignore の例外');
@@ -143059,6 +143458,192 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   }
 }
 // ==== 第369便m の塊(ここまで)====
+// ==== 第372便b の塊(ここから —— behavior.ring372b・behavior.mmDrag372b・docs.ring372b の 3 ブロック。root は SKIP)====
+// ---- 第372便b(原仮定者の文(2026-12-21)「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」・(2026-12-20)「装置の名は「光ファイバージャイロ」を使用する」
+// ----   「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」・統括の検証項目 R589):
+// ----   **光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy・干渉計の主の規約 fieldDistance**
+// ----   世代切替 = beta 対象 ∧ 対象の html に function dfmRingPhase が在る ∧ 器 tests/exp-w372b-ring.mjs が在る。
+// ----   behavior.ring372b: ① 器を対象の html で作り直して正本と同じ(測りの全部 m・門 15 全部真・版・宣言)② QA の中で別に書いた閉じた式(Δt = 4πR·u/(c² − u²)・差 = f₁Δt)
+// ----     ③ 名の付いた定数 2 つ(割る波長 DFM_PHASE_DIVISOR = "emitter"・場が台と一緒に回る割合 DFM_RING_KR_MAIN = 1)が html に 1 つずつ・読み口は計算の物理に繋がない
+// ----     ④ 本の形と字(観測カード ≤ 8 行・各欄 ≤ 120 字・原文の字・書かない語)⑤ 段の行・.gitignore の例外・終了コードの一覧・post-merge の塊
+// ----   behavior.mmDrag372b: 干渉計の主の規約 fieldDistance(既定・割る波長 c/f₁)—— 場と共に運ばれる装置は 12・12・0(ビット)・比べる列 16・13.856406・2.143594・
+// ----     取り下げた定義(2026-12-21)の列(stretch 12・12・0・2026-12-19 の列 12・10.392305)・記録の列(λ₀ で割る数・当事者時間の列)を QA の中で別に書いた式と照らす・
+// ----     正本 mmphasedef-w369m の field の欄と同じ・🪞 の観測カードと説明の字(2026-12-21 の文・2026-12-11 の定義の文を並べる・比べる列の印)
+// ----   docs.ring372b: PHYSICS〔第372便b — 〕の見出しの型の節(「## 7.」の前 —— 見出しの字・原文の字・正本の数・開いている問い・書かない語)・AI_SPEC の項に器と鍵の名・post-merge の塊
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w372b-ring.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w372b-ring.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'ring-w372b.json');
+  const htmlTx372b = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx372b.indexOf('\nfunction dfmRingPhase(') >= 0)) {
+    console.log('SKIP behavior.ring372b / behavior.mmDrag372b(第372便b の円周の読み口の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  let X = null, Lr = null, J = null, err0 = null, H = null;
+  try { X = await import('file://' + wHarn); Lr = await import('file://' + wLib); } catch (e) { err0 = String(e && e.message || e).slice(0, 160); }
+  try { J = JSON.parse(fs.readFileSync(wOut, 'utf8')); } catch (e) { J = null; }
+  try { H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)); } catch (e) { err0 = err0 || ('html が読めない: ' + String(e && e.message || e).slice(0, 120)); }
+  const rd372b = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } };
+  // ---- behavior.ring372b
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('器・lib・html が読めない: ' + err0);
+    else if (!J) bad.push('正本 tests/out/ring-w372b.json が読めない');
+    else {
+      if (H.errors.length) bad.push('html の読み込みのエラー: ' + H.errors[0].slice(0, 120));
+      // ① 器を作り直して正本と同じ
+      const m2 = X.measure(H.HP), js = (x) => JSON.stringify(x);
+      const g2 = Lr.gatesOf(Object.assign({}, J, { m: m2 }));
+      if (!(J.version === X.HARNESS_VERSION && /^w372b-ring-\d+$/.test(J.version) && J.libVersion === Lr.LIB_VERSION && /^w372b-ring-lib-\d+$/.test(J.libVersion))) bad.push('① 正本の版');
+      if (js(m2) !== js(J.m)) bad.push('① 器を作り直した測りが正本と違う');
+      if (!(js(g2) === js(J.gates) && js(Lr.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 15 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 門(15 全部真・作り直しと同じ)');
+      if (js(J.decl) !== js(Lr.DECL)) bad.push('① 正本の宣言が lib と違う');
+      cases.push(`① 正本 ${J.version}・門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・作り直しと同じ=${js(m2) === js(J.m)}`);
+      // ② QA の中で別に書いた閉じた式(R 1・c 1・f₁ 20・Ω 0.1 —— u = 0.1)
+      const u = 0.1, dtW = 4 * Math.PI * 1 * u / (1 - u * u), rel = (a, b) => Math.abs(a / b - 1);
+      if (!(rel(J.m.rot.dt, dtW) <= 1e-12 && rel(J.m.rot.dN, 20 * dtW) <= 1e-12 && rel(J.m.turns3.dt, 3 * dtW) <= 1e-12)) bad.push('② 閉じた式(QA の中で別に書いた形)と違う: ' + J.m.rot.dt);
+      if (!(Object.is(J.m.stat.dN, 0) && Object.is(J.m.trans.dN, 0) && Object.is(J.m.cmpKR1.dN, 0) && Math.abs(J.m.ctrl.dN - 0.2) <= 2e-13)) bad.push('② 静止・移動・比べる列(場が台と一緒に回る割合 1)の 0 と正対照 0.2');
+      // 第372便b の続き(地表付近の決定力場についての 2026-12-21 の答え〈並進にはほぼ一致するが、自転には一致しない〉): 主 = 台に固定した円周が台の回転を読む(場が台と一緒に回る割合 0)
+      if (!(Object.is(J.m.plat.dN, J.m.rot.dN) && rel(J.m.plat.dN, 20 * dtW) <= 1e-12 && Object.is(J.m.platNeg.dN, -J.m.plat.dN) && rel(J.m.platTurns3.dN, 3 * 20 * dtW) <= 1e-12)) bad.push('② 主(台に固定・台の回転)が閉じた式と違う: ' + J.m.plat.dN);
+      // 比べる列 割合 0.5: 素材の場に対する回転 0.05 —— 同じ閉じた式(QA の中で別に書いた形)
+      { const u5 = 0.05; if (!(rel(J.m.cmpKR05.dN, 20 * 4 * Math.PI * u5 / (1 - u5 * u5)) <= 1e-12)) bad.push('② 比べる列 割合 0.5 が閉じた式と違う: ' + J.m.cmpKR05.dN); }
+      cases.push(`② 主(台に固定・台の回転 0.1)${J.m.plat.dN.toFixed(6)}・比べる列 割合 1 ${J.m.cmpKR1.dN}・割合 0.5 ${J.m.cmpKR05.dN.toFixed(6)}・Δt=${J.m.rot.dt.toFixed(6)}(4πRu/(c²−u²) と相対 ${rel(J.m.rot.dt, dtW).toExponential(1)})・差 ${J.m.rot.dN.toFixed(6)}・積分との差 ${J.table.rotIntegRel.toExponential(1)}・3 巻き ${J.m.turns3.dN.toFixed(6)}・正対照 ${J.m.ctrl.dN}`);
+      // ③ 名の付いた定数と、計算の物理に繋がない事
+      const nDiv = htmlTx372b.split('\nconst DFM_PHASE_DIVISOR="emitter";').length - 1, nKR = htmlTx372b.split('\nconst DFM_RING_KR_MAIN=0;').length - 1;
+      const i0 = htmlTx372b.indexOf('\nfunction dfmRingPhase('), i1 = htmlTx372b.indexOf('\n}\n', i0), body = htmlTx372b.slice(i0, i1 + 2);
+      if (!(nDiv === 1 && nKR === 1)) bad.push(`③ 名の付いた定数(割る波長 ${nDiv}・kR ${nKR} —— 1 つずつ)`);
+      if (/\bsim\.|\bS\.step|photon|\bstep\(/.test(body)) bad.push('③ 読み口の本文に計算の物理の字');
+      if (!(J.m.divisor === 'emitter' && J.m.kRDefault === 0 && J.m.kTDefault === 1)) bad.push('③ 主の割る波長と kR・kT');
+      cases.push(`③ 定数 DFM_PHASE_DIVISOR="emitter"・DFM_RING_KR_MAIN=0(各 1 つ —— 地表付近の決定力場についての 2026-12-21 の答えで 1 → 0)・読み口は計算の物理に繋がない`);
+      // ④ 本の形と字
+      const pd = H.HP.allPresets().find((q) => q.id === 'ringFogToy');
+      if (!pd) bad.push('④ 本 ringFogToy が無い');
+      else {
+        const oc = pd.obsCard || [];
+        const mx = Math.max(...oc.map((r) => Math.max(r.q.length, r.model.length, r.obs.length)));
+        if (!(oc.length <= 8 && mx <= 120)) bad.push(`④ 観測カード ${oc.length} 行・最大 ${mx} 字`);
+        const ds = pd.descStruct || {}, en = (pd.en && pd.en.descStruct) || {};
+        const all = [].concat(oc.map((r) => r.q + ' ' + r.model), ['summary', 'observe', 'control'].map((k) => (ds[k] || '') + '\n' + (en[k] || '')),
+          Object.values(pd.parameterAudit || {}).map((v) => [].concat(v).join('\n')), [String(pd.name), String((pd.en && pd.en.name) || '')]).join('\n');
+        const NEED = ['「装置の名は「光ファイバージャイロ」を使用する」', '「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」',
+          '「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」',
+          '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '「観測に合わせる」', '光が保持する波長 λ₀ で割る列', '51.029001',
+          '「北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」', '場が台の回転と一緒に回る割合 0', '開いている問い', 'Fiber-Optic Gyroscope'];
+        const miss = NEED.filter((w) => all.indexOf(w) < 0);
+        if (miss.length) bad.push('④ 本の字に無い: ' + miss.map((w) => w.slice(0, 24)).join(' / '));
+        const FORBID = ['DFM は、地表に固定した輪が 0 を読む', '回転が箱の内部から検知できる', 'null を予測', '1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '伺っている', '回転は引きずらない', 'スカラーの総和', '決まった', 'originator', '原仮定者', '文に無い', 'NOT IN THE TEXT', '一様回転引きずり', '観測と合った', 'GR と同じ'];
+        const hit = FORBID.filter((w) => all.indexOf(w) >= 0);
+        if (hit.length) bad.push('④ 書かない語: ' + hit.join(','));
+        if (!(pd.sampleClass === 'principle' && !pd.abBody && [].concat(pd.notClaim || []).indexOf('cal') >= 0)) bad.push('④ principle・A/B なし・notClaim cal');
+        cases.push(`④ 本 ➿ ringFogToy: カード ${oc.length} 行(最大 ${mx} 字)・原文の字 ${NEED.length - miss.length}/${NEED.length}・書かない語 ${hit.length}`);
+      }
+      // ⑤ 段の行・.gitignore・終了コードの一覧・post-merge
+      try {
+        const RT = await import('file://' + path.join(ROOT, 'tests', 'lib-w281a-regentable.mjs'));
+        const row = RT.REGEN_STEPS.find((r) => r && r.key === 'ring-372b');
+        if (!(row && row.cmd === 'node tests/exp-w372b-ring.mjs' && row.role !== 'history' && rd372b('tests/lib-w281a-regentable.mjs').indexOf('// ==== 第372便b の塊(ここから)====') >= 0)) bad.push('⑤ 段の表の行');
+      } catch (e) { bad.push('⑤ 段の表が読めない: ' + String(e && e.message || e).slice(0, 100)); }
+      if (rd372b('.gitignore').indexOf('!tests/out/ring-w372b.json') < 0) bad.push('⑤ .gitignore の例外');
+      if (rd372b('tests/lib-w361f-unstablefix.mjs').indexOf("'exp-w372b-ring.mjs': 'pass'") < 0) bad.push('⑤ lib-w361f の LIST');
+      const pm = rd372b('tools/post-merge-qa.sh');
+      if (!(pm.indexOf('# ==== 第372便b の塊(ここから)====') >= 0 && ['behavior.ring372b', 'docs.ring372b', 'behavior.mmDrag372b'].every((k) => pm.indexOf(k) >= 0))) bad.push('⑤ post-merge の塊');
+      if (!(J.meta && J.meta.stage === 'ring-372b' && /^[0-9a-f]{64}$/.test(J.targetSha256 || '') && J.meta.harnessVersion === J.version)) bad.push('⑤ 正本の来歴');
+    }
+    add('behavior.ring372b', bad.length === 0,
+      `**光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy**(2026-12-20・2026-12-21 の文 —— 位相は決定力場に対して光が進んだ距離で数える・割る波長は c/f₁ の列と λ₀ の列を並べる(2026-12-21)・主は、場が台の回転に一致しない置き方〔割合 0 —— 地表付近の決定力場についての 2026-12-21 の答え〕): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+  // ---- behavior.mmDrag372b
+  {
+    const bad = [], cases = [];
+    if (err0) bad.push('html が読めない: ' + err0);
+    else {
+      const P = H.HP.dfmMMPhaseCount, E = Object.is;
+      const F6 = { L: 6, lambda0: 1, c: 6 };
+      const z = P(Object.assign({}, F6, { beta: 0 })), m = P(Object.assign({}, F6, { beta: 0.5 })), st = P(Object.assign({}, F6, { beta: 0.5, rule: 'stretch' })), df = P({ L: 6, lambda0: 1, c: 6, beta: 0.5 });
+      if (!(df && df.ruleName === 'fieldDistance' && m.divisor === 'emitter')) bad.push('① 既定の規約 fieldDistance・割る波長 emitter');
+      if (!(E(z.N, 12) && E(z.Nperp, 12) && E(z.dN, 0))) bad.push('② 場と共に運ばれる装置が 12・12・0(ビット)でない');
+      if (!(E(z.NHeld, z.N) && E(z.NperpHeld, z.Nperp))) bad.push('② 場と共に運ばれる装置で λ₀ の列が c/f₁ の列と同じでない(v₁ 0 で λ₀ = c/f₁)');
+      if (!(E(m.N, 16) && Math.abs(m.Nperp - 13.856406) <= 5e-7 && Math.abs(m.dN - 2.143594) <= 5e-7)) bad.push('③ 比べる列 16・13.856406・2.143594');
+      if (!(E(st.N, 12) && E(st.Nperp, 12) && E(st.dN, 0) && st.perpMatchesN === true && Math.abs(m.N1219 - 12) <= 5e-7 && Math.abs(m.Nperp1219 - 10.392305) <= 5e-7)) bad.push('④ 取り下げた定義(2026-12-21)の列');
+      // ⑤ 記録の列を QA の中で別に書いた式と照らす(λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v₁/c)²)・v₁ は光の向きの成分 —— 沿った腕 ±3・直交する腕 β·v = 1.5)
+      const lamH = (v1) => 1 * ((6 - v1) / 6) / Math.sqrt(1 - (v1 / 6) * (v1 / 6));
+      const nH = 12 / lamH(3) + 4 / lamH(-3), nHp = 2 * (6 / Math.sqrt(0.75)) / lamH(1.5);
+      const rel = (a, b) => Math.abs(a / b - 1);
+      if (!(rel(m.NHeld, nH) <= 1e-12 && rel(m.NperpHeld, nHp) <= 1e-12 && rel(m.NProper, 16 * Math.sqrt(0.75)) <= 1e-12 && rel(m.NperpProper, 12) <= 1e-12)) bad.push('⑤ 記録の列(λ₀ で割る数・当事者時間の列)が別に書いた式と違う');
+      cases.push(`主 fieldDistance(割る波長 ${m.divisor})/場と共に運ばれる ${z.N}・${z.Nperp}・${z.dN}/比べる列 ${m.N}・${m.Nperp.toFixed(6)}・${m.dN.toFixed(6)}/取り下げた列 stretch ${st.N}・${st.Nperp}・${st.dN}・2026-12-19 ${m.N1219.toFixed(6)}・${m.Nperp1219.toFixed(6)}/記録 λ₀ ${m.NHeld.toFixed(6)}・${m.NperpHeld.toFixed(6)}・当事者時間 ${m.NProper.toFixed(6)}・${m.NperpProper.toFixed(6)}`);
+      // ⑥ 正本 mmphasedef-w369m の field の欄と同じ
+      try {
+        const K = JSON.parse(rd372b('tests/out/mmphasedef-w369m.json'));
+        if (!(K.table && JSON.stringify(K.table.fieldMain) === JSON.stringify([z.N, z.Nperp, z.dN]) && JSON.stringify(K.table.fieldCmp) === JSON.stringify([m.N, m.Nperp, m.dN])
+          && JSON.stringify(K.table.held) === JSON.stringify([m.NHeld, m.NperpHeld, m.dNHeld]) && K.gates && K.gates.g5a_fieldMain === true && K.gates.g5d_main === true)) bad.push('⑥ 正本 mmphasedef-w369m の field の欄と違う');
+      } catch (e) { bad.push('⑥ 正本 mmphasedef-w369m が読めない'); }
+      // ⑦ 🪞 の字
+      const pd = H.HP.allPresets().find((q) => q.id === 'mmPhaseToy');
+      const oc = (pd && pd.obsCard) || [];
+      const ds = (pd && pd.descStruct) || {}, en = (pd && pd.en && pd.en.descStruct) || {};
+      const all = [].concat(oc.map((r) => r.q + ' ' + r.model), [ds.summary, ds.observe, en.summary, en.observe].map(String)).join('\n');
+      const NEED = ['「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」', '地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」',
+        '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。', '光が保持する波長 λ₀ で割る列を並べる', '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '23.094011', '地表の装置は、この置き方に当たらない', '13.856406', '2.143594', '10.392305', '取り下げた定義(2026-12-21)'];
+      const miss = NEED.filter((w) => all.indexOf(w) < 0);
+      if (miss.length) bad.push('⑦ 🪞 の字に無い: ' + miss.map((w) => w.slice(0, 24)).join(' / '));
+      const FORBID = ['1560:', '1561:', '1562:', '伺っている', '取り下げた定義(2026-12-11)', '2026-12-11 の定義を取り下げ', '割る波長は文に無い', '割る波長は、文に無い', 'NOT IN THE TEXT', '決まった', 'originator', '回転は引きずらない'];
+      const hit = FORBID.filter((w) => all.indexOf(w) >= 0);
+      if (hit.length) bad.push('⑦ 🪞 の書かない語: ' + hit.join(','));
+      cases.push(`🪞 の字: 2026-12-21 の文と 2026-12-11 の定義の文を並べる・比べる列の数 ${NEED.length - miss.length}/${NEED.length}・書かない語 ${hit.length}`);
+    }
+    add('behavior.mmDrag372b', bad.length === 0,
+      `**干渉計の主の規約 fieldDistance —— 決定力場に対して光が進んだ距離 ÷ 割る波長**(2026-12-21 の文・割る波長は c/f₁ の列と λ₀ の列を並べる —— 初めの列は名の付いた定数 1 つ): ${cases.join(' / ')}` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+  })();   // 第310便c(heap)
+}
+// ---- docs.ring372b: 公開の文書の〔第372便b〕の節(見出しの字・原文の字・正本の数・開いている問い・書かない語)と AI_SPEC の項と post-merge の塊
+{
+  const htmlR372b = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && htmlR372b.indexOf('\nfunction dfmRingPhase(') >= 0)) {
+    console.log('SKIP docs.ring372b(第372便b の円周の読み口の前の世代か beta 対象でない —— ' + TARGET + ')');
+  } else {
+    const bad = [];
+    const rd = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } };
+    const ph = rd('docs/PHYSICS.md'), ai = rd('docs/AI_SPEC.md'), pm = rd('tools/post-merge-qa.sh');
+    const i0 = ph.indexOf('〔第372便b — '), i7 = ph.indexOf('## 7. 論文 ↔ シミュレータ 対応表');
+    const iN = i0 >= 0 ? ph.indexOf('\n〔第', i0 + 5) : -1;
+    const sec = (i0 >= 0 && i7 > i0) ? ph.slice(i0, (iN > i0 && iN < i7) ? iN : i7) : '';
+    if (!sec) bad.push('① PHYSICS〔第372便b〕の節が「## 7.」の前に無い');
+    if (sec && !(sec.indexOf('干渉計と光ファイバージャイロ') >= 0 && sec.indexOf('位相は決定力場に対して光が進んだ距離で数える') >= 0)) bad.push('① 見出しの字');
+    const QUOTES = ['「位相は決定力場に対して光が進んだ距離で数える」', '「移動速度は、光が進む方向の成分」', '「装置の名は「光ファイバージャイロ」を使用する」',
+      '「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」',
+      '地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」',
+      '北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」', '地表付近の決定力場は、地球の自転とほぼ一致する」',
+      'ただし、シミュレーションで背景側の支配天体を明示していない場合は、規約として無視をする」',
+      '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '「先程の気付きについて撤回する」', '「新たな気付きが有った。「決定力場による空間の決定」と、「決定力場の時間差分による引きずり」を混ぜていた。光は光学的に進むので、天体の位置関係で決まる空間の影響を受けるが、引きずりの影響を受けない。物質は、自分自身の引きずりで慣性移動し、自分以外の引きずりの重みを重力として加速する。つまり、光と物質は別々の作用を考える必要がある。例を挙げると、「物質は局所光速でも、光の軌道にならない」」', '「観測に合わせる」',
+      '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。'];
+    const WORDS = ['dfmRingPhase', 'ringFogToy', 'fieldDistance', 'DFM_PHASE_DIVISOR', 'behavior.ring372b', 'behavior.mmDrag372b', 'ring-372b', 'tests/out/ring-w372b.json', '開いている問い', '光が保持する波長 λ₀ で割る列', '場が台の回転と一緒に回る割合 0', '51.029001'];
+    if (sec) {
+      const miss = QUOTES.concat(WORDS).filter((w) => sec.indexOf(w) < 0);
+      if (miss.length) bad.push('② 節に無い字: ' + miss.map((w) => w.slice(0, 28)).join(' / '));
+      if (sec.split('回転は引きずらない').length - 1 > 1) bad.push('③ 撤回された文が経過の 1 句より多い');
+      const fb = ['1560:', '1561:', 'Gemini', 'ChatGPT', 'Grok', '伺っている', 'DFM は、地表に固定した輪が 0 を読む', '8.022296', '4.930046', '7.2921150', '1550 nm', '25.132741', '4AΩf₁/c²', '照合した', '机の一致', '観測と合った', 'スカラーの総和', 'c/f₁ に決まった', '発光体の c/f₁ を選んだ']
+        .filter((w) => sec.indexOf(w) >= 0).concat([/\bAN\d/, /裁定\s*\d/, /第\d{2,3}報/, /\bBL-\d/, /\bKC?-\d/].filter((r) => r.test(sec)).map((r) => String(r)));
+      if (fb.length) bad.push('③ 書かない語・private の名: ' + fb.join(','));
+    }
+    // ④ 正本の数(節の数の出どころは正本)
+    try {
+      const J = JSON.parse(rd('tests/out/ring-w372b.json')), T = J.table;
+      const want = [T.rotDt.toFixed(6), T.rotDN.toFixed(6), T.turns3DN.toFixed(6), T.restN.toFixed(6), String(T.ctrlDN), T.cmpKR05DN.toFixed(6)];
+      const missN = want.filter((w) => sec.indexOf(w) < 0);
+      if (sec && missN.length) bad.push('④ 節の数が正本と違う(無い字): ' + missN.join(' , '));
+      const K = JSON.parse(rd('tests/out/mmphasedef-w369m.json')), TK = K.table;
+      const wantK = [TK.fieldCmp[1].toFixed(6), TK.fieldCmp[2].toFixed(6)];
+      const missK = wantK.filter((w) => sec.indexOf(w) < 0);
+      if (sec && missK.length) bad.push('④ 節の 🪞 の数が正本と違う(無い字): ' + missK.join(' , '));
+    } catch (e) { bad.push('④ 正本が読めない: ' + String(e && e.message || e).slice(0, 100)); }
+    const a0 = ai.lastIndexOf('\n## 470.'), aTail = a0 >= 0 ? ai.slice(a0 + 8) : '';
+    if (!(aTail.indexOf('dfmRingPhase') >= 0 && aTail.indexOf('behavior.ring372b') >= 0 && aTail.indexOf('tests/out/ring-w372b.json') >= 0)) bad.push('⑤ AI_SPEC の項(§470 の後)に器と鍵の名が無い');
+    if (!(pm.indexOf('# ==== 第372便b の塊(ここから)====') >= 0 && pm.indexOf('docs.ring372b') >= 0)) bad.push('⑥ post-merge の塊');
+    add('docs.ring372b', bad.length === 0,
+      `PHYSICS〔第372便b〕(${sec.length} 字 —— 原文の字・正本の数・開いている問い・書かない語)・AI_SPEC(§470 の後)・post-merge の塊` + (bad.length ? ' / FAIL: ' + bad.join(' / ') : ''));
+  }
+}
+// ==== 第372便b の塊(ここまで)====
 // ==== 第369便r の塊(ここから —— docs.equations369r・docs.text369r の 2 ブロック。root は SKIP)====
 // ---- 第369便r(字と UI —— 鍵の名・計算・受理の判定・既定の値は変えない。器と段と正本は足さない):
 // ----   docs.equations369r: 計算式の一覧の EQ-195(ジャイロトルク効果の軸の応答と、動かなかった分の熱 —— 実装〔opt-in〕)・EQ-196(EQ-39 の回転の分 —— 宣言〔未接続〕)と、EQ-39 の 2 行の分け。
@@ -143142,10 +143727,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
     const bad = [], cases = [];
     try {
       const H = H369r, line = (re) => (H.split('\n').find((l) => re.test(l)) || '');
-      const NEW = '並進引きずりの回転の分';
+      const NEW = '運動引きずりの回転の分';
       const hj = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"三次元/), he = line(/^  hudSpin3:\(rot,ax,k,w,md\)=>"3D/), kt = line(/^  \{key:"spinDrag", ja:/);
-      if (!(hj.indexOf('"・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0 && hj.indexOf('円盤引きずり') < 0)) bad.push('① HUD(日)の名');
-      if (!(he.indexOf('rotational part of translational drag (the previous-definition computation') >= 0 && he.indexOf('disk drag') < 0)) bad.push('① HUD(英)の名');
+      if (!(hj.indexOf('"・運動引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)"') >= 0 && hj.indexOf('円盤引きずり') < 0)) bad.push('① HUD(日)の名');
+      if (!(he.indexOf('rotational part of motion dragging (the previous-definition computation') >= 0 && he.indexOf('disk drag') < 0)) bad.push('① HUD(英)の名');
       // 鍵の表(COORD3D_SUPPORTED)と approxManyCrossCheck の中の字は、この便では替えない(多くの段の領域に入る —— 再生成の段が大きく増える。字の替えは統括の決め)
       if (!(kt.indexOf('慣性決定力の円盤引きずり・軸引きずり') >= 0)) bad.push('① 鍵の表の行が読めない');
       const VKEYS = ['validateRelativeDragInvSq/physics.relativeDrag.invSq.sourceMoment', 'validateRelativeDragInvSq/rot', 'validateDragCoreBody/dragCore#11', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rot', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm#2', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep', 'validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep#2'];
@@ -143158,7 +143743,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const sp0 = H.indexOf('const SYSTEM_PROMPT = `'), sp = sp0 >= 0 ? H.slice(sp0, H.indexOf('`;', sp0)) : '';
       const r12 = (sp.split('\n').find((l) => l.startsWith('12. 三次元の慣性決定力: ')) || '');
       const as = rd369r('docs/AI_SPEC.md');
-      if (!(r12.indexOf('宣言の説明: 回転の分は並進引きずりに含まれるので、二重に数えないと、軸の方向では軸引きずりは 0・赤道面では逆回り。今の既定の計算 mu2 の形は、軸の上で最大・赤道で 0') >= 0 && r12.indexOf(NEW + '(鍵 rot —— 前の名は円盤引きずり。') >= 0)) bad.push('② SYSTEM_PROMPT の規則 12 の分布の字');
+      if (!(r12.indexOf('宣言の説明: 回転の分は運動引きずりに含まれるので、二重に数えないと、軸の方向では軸引きずりは 0・赤道面では逆回り。今の既定の計算 mu2 の形は、軸の上で最大・赤道で 0') >= 0 && r12.indexOf(NEW + '(鍵 rot —— 前の名は円盤引きずり。') >= 0)) bad.push('② SYSTEM_PROMPT の規則 12 の分布の字');
       if (!(r12 && as.indexOf('\n' + r12 + '\n') >= 0)) bad.push('② AI_SPEC が規則 12 を逐語で持たない');
       if (!(as.indexOf('\n(注 —— この規則の字は、後の便で改めた: 鍵 `rot` の表示の名は〈並進引きずりの回転の分〉〔第369便r〕') >= 0)) bad.push('② AI_SPEC §70 の注 1 行');
       cases.push('② 規則 12 の分布の字(宣言の説明と既定の計算 mu2 の形)・AI_SPEC の逐語・§70 の注');
@@ -143831,6 +144416,45 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第370便d の塊(ここまで)====
+// ==== 第372便e の塊(ここから —— docs.doppler372e の 1 ブロック。root は SKIP)====
+// ---- 第372便e(原仮定者の文(2026-12-21)「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」・統括の検証項目 R588):
+// ----   **光のドップラー効果の読み口 HP.dfmDoppler1d と器 tests/exp-w370d-dopplershift.mjs を、2026-12-14 の並びの式と 2026-12-16 の手順へ戻した**(読み口と器の照らしは
+// ----   behavior.doppler1d371e〔版上げ〕・器の作り直しは behavior.dopplershift370d)。世代切替 = beta 対象 ∧ 対象の html の読み口の札が 2026-12-14 ∧ 器が在る。
+// ----   docs.doppler372e: ① PHYSICS〔第372便e〕(〔第371便 — 統括〕の後・§7 の前)の位置と必須の語(原仮定者の文 3 つ —— 2026-12-21・2026-12-14・2026-12-16 —— を字のまま・
+// ----     取り下げた定義の札・鍵の名・記録の例の数〈正本の字〉)② 来歴の番号の語なし・post-merge の塊
+{
+  const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
+  const htmlTx372e = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && htmlTx372e.indexOf('\nfunction dfmDoppler1d(') >= 0 && htmlTx372e.indexOf('definition:"2026-12-14"') >= 0)) {
+    console.log('SKIP docs.doppler372e(第372便e の光のドップラーの戻しの前の世代か beta 対象でない — ' + TARGET + ')');
+  } else {
+    const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+    const bad = [], cases = [];
+    try {
+      const J = JSON.parse(rd('tests/out/dopplershift-w370d.json') || 'null');
+      const ph = rd('docs/PHYSICS.md'), i0 = ph.indexOf('\n〔第372便e — '), iF = ph.indexOf('\n〔第371便 — 統括'), iN = ph.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表');
+      const sec = i0 >= 0 ? ph.slice(i0, Math.min(...[ph.indexOf('\n〔', i0 + 2), iN].filter((x) => x > i0))) : '';
+      if (!(i0 > iF && iF >= 0 && iN > i0)) bad.push('① PHYSICS〔第372便e〕の位置(〔第371便 — 統括〕の後・§7 の前)');
+      const need = ['〔第372便e — 光のドップラー効果を、通常の式に戻した',
+        '「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」(2026-12-21)', '「移動速度は、光が進む方向の成分」(2026-12-21)',
+        '「f_2 = f_1 * ((c_2-v_2)/c_2)/((c_1-v_1)/c_1) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」(2026-12-14)',
+        '「DFMでは、f_1から、λ_0を介して、f_2を求める計算手順を推奨する」', '取り下げた定義', '`HP.dfmDoppler1d`', '`lambda0`', '`gates1214`', '`behavior.doppler1d371e`', '`docs.doppler372e`', '統括の検証項目 R588']
+        .concat(J && J.cases && J.cases.e ? [String(J.cases.e.d1214)] : ['(正本が読めない)']);
+      const miss = need.filter((w) => sec.indexOf(w) < 0);
+      if (miss.length) bad.push('① PHYSICS〔第372便e〕の必須の語: ' + miss.join('・').slice(0, 200));
+      cases.push(`① PHYSICS〔第372便e〕(位置・必須の語 ${need.length - miss.length}/${need.length})`);
+      const priv = /第\d+報|AN\d{2,}|回答 \d+|BL-\d+|「\d{3,4}: /;
+      if (priv.test(sec)) bad.push('② 足した節に来歴の番号の語(原仮定者の文の頭の番号を含む)');
+      const pm = rd('tools/post-merge-qa.sh');
+      if (!(pm.indexOf('# ==== 第372便e の塊(ここから') >= 0 && pm.indexOf('docs.doppler372e') >= 0)) bad.push('② post-merge の塊');
+      cases.push('② 来歴の番号の語なし・post-merge の塊');
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('docs.doppler372e', bad.length === 0,
+      `**光のドップラー効果を、通常の式に戻した文書**(第372便e・R588 —— PHYSICS〔第372便e〕・post-merge): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+}
+// ==== 第372便e の塊(ここまで)====
 // ==== 第370便f の塊(ここから —— behavior.keplerdesk370f・docs.keplerdesk370f の 2 ブロック。root は SKIP)====
 // ---- 第370便f(統括の検証項目 R580): **周期と長半径の関係の机の器**(tests と文書だけ —— アプリ・エンジン・内蔵の本・状態の札〈立っていない〉は変えない)
 // ----   (新設 —— 器 tests/exp-w370f-keplerdesk.mjs〔html を読まない・ファイルを読まない純関数〕・正本 tests/out/keplerdesk-w370f.json・段 keplerdesk-370f)。世代切替 = beta 対象 ∧ 器が在る。
@@ -143992,6 +144616,10 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----     正本の列とビットで同じ(同じ字の式 —— 器は html を読まない)③ 零試験(場が同じ・止まる / 同じ速度)で比が 1(丁度)④ 拒否(ベクトル・横切る成分の名・配列・
 // ----     局所光速以上の速さ・有限でない入力)の文 ⑤ 計算の物理に繋がない(関数の本文に sim・step・photon の字が無い・2 回呼んで同じ)
 // ----     ⑥ 器の版 -2・門 gates1219 の 3 つが真・記録の動く例と式の差は門にしない(正本の記録 record.d1219 の札)
+// ----   第372便e(R588 —— 版上げ。原仮定者の文(2026-12-21)「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」):
+// ----     読み口を 2026-12-14 の並びの式と 2026-12-16 の手順(f₁ → λ₀ → f₂)へ戻した。① 注の原文の字を 2026-12-21・2026-12-14・2026-12-16 へ(2026-12-19 の字は〈取り下げた定義〉の注)
+// ----     ② 比べる相手を器の正本の 2026-12-14 の列・2026-12-16 の手順の列へ(ビットで同じ)・読み口は取り下げた因子と f₀ を返さない ③ c₀ を介した鎖の零試験を λ₀ で
+// ----     ⑥ 器の版 -3 以上・門 gates1214 の 4 つと、取り下げた定義の門 gates1219 の 3 つが真(合わせた判定 ok に入れ続ける)・記録 record.d1219 の札〈取り下げた定義〉
 {
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
   const wHarn = path.join(ROOT, 'tests', 'exp-w370d-dopplershift.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'dopplershift-w370d.json');
@@ -144015,31 +144643,34 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         // ① 読み口と原文の字
         const i0 = htmlTx371e.indexOf('\nfunction dfmDoppler1d('), i1 = htmlTx371e.indexOf('\n}\n', i0), body = htmlTx371e.slice(i0, i1 + 2);
         const head = htmlTx371e.slice(Math.max(0, i0 - 4000), i0);
-        const WANT = ['f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)',
-          'f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)', 'f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))',
-          '「λ_0 = c_0 / f_0」', '原仮定者の文(2026-12-19 —— 原文のまま)', '視線に沿った 1 次元', '開いている問い'];
+        //   第372便e: 注の原文の字は 2026-12-21 の文・2026-12-14 の並びの式・2026-12-16 の手順(2026-12-19 の移動速度による変換は〈取り下げた定義(2026-12-21)〉の注)
+        const WANT = ['原仮定者の文(2026-12-21 —— 原文のまま)', '「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」', '「移動速度は、光が進む方向の成分」',
+          '「f_2 = f_1 * ((c_2-v_2)/c_2)/((c_1-v_1)/c_1) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」', '「DFMでは、f_1から、λ_0を介して、f_2を求める計算手順を推奨する」',
+          '「c_0 / λ_0 = f_1 * 1/((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2)」', '「λ_0 = (c_0 / f_1) * ((c_1-v_1)/c_1)) / ((1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2))」',
+          '「f_2 = ((c_0/λ_0) * ((c_2-v_2)/c_2)) / ((1-(v_2/c_2)^2)^(1/2) * (c_2 / c_0)^(1/2))」', '取り下げた定義(2026-12-21)', '視線に沿った 1 次元'];
         const miss = WANT.filter((w) => head.indexOf(w) < 0);
         if (typeof D !== 'function') bad.push('① HP.dfmDoppler1d が無い');
         if (miss.length) bad.push('① 読み口の注に原文の字が無い: ' + miss.join(' / '));
         cases.push(`① 読み口 HP.dfmDoppler1d・注に原文の字 ${WANT.length - miss.length}/${WANT.length}`);
         // ② 器の正本の 6 例とビットで同じ
-        const KEYS = [['motion', 'd1219Motion'], ['lorentz', 'd1219Lorentz'], ['gravity', 'd1219Gravity'], ['ratio', 'd1219'], ['f0', 'd1219F0'], ['lambda0', 'd1219Lambda0'], ['f2FromF0', 'd1219F2FromF0']];
+        //   第372便e: 比べる相手は 2026-12-14 の並びの式の列と 2026-12-16 の手順の列(返す鍵 lambda0 は同じ名で中身が 2026-12-16 の λ₀)
+        const KEYS = [['motion', 'd1214Motion'], ['lorentz', 'd1214Lorentz'], ['gravity', 'd1214Gravity'], ['ratio', 'd1214'], ['c0OverLambda0', 'd1216C0OverLambda0'], ['lambda0', 'd1216Lambda0'], ['f2FromLambda0', 'd1216F2']];
         let nSame = 0;
         for (const n of Object.keys(X.DECL.carryRef)) {
           const C = J.cases[n], I = C && C.in1219;
           if (!I) { bad.push('② 正本の例 ' + n + ' に入力 in1219 が無い'); continue; }
           const r = D({ c1: I.c1, v1: I.v1, c2: I.c2, v2: I.v2, c0: I.c0 });
-          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a) : ['ok'];
+          const off = r && r.ok ? KEYS.filter(([a, b]) => !Object.is(r[a], C[b])).map(([a]) => a).concat(['f0', 'f2FromF0'].filter((k) => k in r)).concat(r.definition === '2026-12-14' && r.procedure === '2026-12-16' && r.version === 2 ? [] : ['definition/procedure/version']) : ['ok'];
           if (off.length) bad.push('② 例 ' + n + ' で読み口と正本の列が違う: ' + off.join(','));
           else nSame++;
         }
-        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 因子・合わせた比・f₀・λ₀・f₀ からの f₂ が正本の列とビットで同じ`);
+        cases.push(`② 正本の 6 例のうち ${nSame} 例で、読み口の 3 つの要素・並びの比・c₀/λ₀・λ₀・λ₀ からの f₂ が正本の 2026-12-14・2026-12-16 の列とビットで同じ(取り下げた因子と f₀ は返さない・札 2026-12-14/2026-12-16・版 2)`);
         // ③ 零試験
         const z1 = D({ c1: 0.8, v1: 0, c2: 0.8, v2: 0 }), z2 = D({ c1: 1, v1: 0.3, c2: 1, v2: 0.3 }), z3 = D({ c1: 1, v1: 0, c2: 1, v2: 0, c0: 1, f1: 7 });
         if (!(z1.ok && z1.motion === 1 && z1.lorentz === 1 && z1.gravity === 1 && z1.ratio === 1)) bad.push('③ 場が同じ・止まる で比が 1 でない');
         if (!(z2.ok && z2.ratio === 1)) bad.push('③ 場が同じ・同じ速度 で比が 1 でない');
-        if (!(z3.ok && z3.f0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromF0 === 7 && z3.f2 === 7)) bad.push('③ c₀ を介した鎖(止まる・c₁ = c₂ = c₀)で f₀ = f₂ = f₁ でない');
-        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・c₀ を介した鎖で f₀ = f₂ = f₁(丁度)');
+        if (!(z3.ok && z3.c0OverLambda0 === 7 && z3.lambda0 === 1 / 7 && z3.f2FromLambda0 === 7 && z3.f2 === 7)) bad.push('③ λ₀ を介した手順(止まる・c₁ = c₂ = c₀)で c₀/λ₀ = f₂ = f₁ でない');
+        cases.push('③ 零試験 —— 場が同じ・止まる / 同じ速度 で比 1・λ₀ を介した手順で c₀/λ₀ = f₂ = f₁(丁度)');
         // ④ 拒否
         const rj = [[D({ c1: 1, v1: [0.5, 0.1], c2: 1, v2: 0 }), 'vector'], [D({ c1: 1, v1: { x: 0.5 }, c2: 1, v2: 0 }), 'vector'], [D([1, 0.5, 1, 0]), 'vector'],
           [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, vPerp: 0.1 }), 'key'], [D({ c1: 1, v1: 0.5, c2: 1, v2: 0, n: [0, 1] }), 'key'],
@@ -144054,16 +144685,17 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
         if (JSON.stringify(k1) !== JSON.stringify(k2)) bad.push('⑤ 2 回呼んで違う');
         cases.push('⑤ 関数の本文に sim・step・photon の字が無い・2 回呼んで同じ');
         // ⑥ 器の版・門
-        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 2)) bad.push('⑥ 器の版が -2 より前');
-        const G9 = X.gates1219Of(J);
-        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 門 gates1219 を正本の値で作り直して違うか、門が偽');
-        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札か、干渉計の段の数');
-        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1219.toPrecision(7) + ' 対 ' + J.cases[n].carried.toPrecision(7)).join('・');
-        cases.push(`⑥ 器 ${J.version}・門 gates1219 ${Object.values(G9).filter(Boolean).length}/3・記録(門ではない —— 2026-12-19 の式 対 運んだ比)${mv}`);
+        if (!(X.HARNESS_VERSION === J.version && /^w370d-dopplershift-\d+$/.test(J.version) && Number(J.version.split('-').pop()) >= 3)) bad.push('⑥ 器の版が -3 より前');
+        const G9 = X.gates1219Of(J), G4 = X.gates1214Of(J);
+        if (!(JSON.stringify(G9) === JSON.stringify(J.gates1219) && Object.keys(G9).length === 3 && Object.values(G9).every((v) => v === true))) bad.push('⑥ 取り下げた定義の門 gates1219 を正本の値で作り直して違うか、門が偽');
+        if (!(JSON.stringify(G4) === JSON.stringify(J.gates1214) && Object.keys(G4).length === 4 && Object.values(G4).every((v) => v === true) && J.ok === true)) bad.push('⑥ 門 gates1214 を正本の値で作り直して違うか、門が偽か、ok が偽');
+        if (!(J.record && J.record.d1219 && /門ではない/.test(J.record.d1219.label) && /取り下げた定義\(2026-12-21\)/.test(J.record.d1219.label) && J.mm1219 && J.mm1219.v0.total === 12 && J.mm1219.v3.total === 12)) bad.push('⑥ 記録 record.d1219 の札〈取り下げた定義〉か、干渉計の段の数');
+        const mv = ['b', 'c', 'd', 'e'].map((n) => n + ' ' + J.cases[n].d1214.toPrecision(8) + ' 対 ' + J.cases[n].carried.toPrecision(8)).join('・');
+        cases.push(`⑥ 器 ${J.version}・門 gates1214 ${Object.values(G4).filter(Boolean).length}/4(2026-12-14 の式 対 運んだ比 ${mv})・取り下げた定義の門 gates1219 ${Object.values(G9).filter(Boolean).length}/3`);
       } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
     }
     add('behavior.doppler1d371e', bad.length === 0,
-      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-19 の列の照らし**(第371便e・R585 —— 入力は視線に沿った 1 次元だけ・**記録の動く例が式と合わない事は、門にしない**): ${cases.join(' / ')}`
+      `**光のドップラー効果の読み口 HP.dfmDoppler1d と、器の 2026-12-14 の式・2026-12-16 の手順の列の照らし**(第371便e・R585/第372便e・R588 —— 入力は視線に沿った 1 次元だけ・2026-12-19 の式は取り下げた定義の記録): ${cases.join(' / ')}`
       + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
   }
   })();   // 第310便c(heap)
@@ -144115,6 +144747,131 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第371便e の塊(ここまで)====
+// ==== 第372便h の塊(ここから —— lint.renameResidue372 の 1 ブロック。root は SKIP)====
+// ---- 第372便h(原仮定者の文(2026-12-14)「「並進引きずり」を「運動引きずり」に改名する。理由は、「並進」が「回転」を含まない単語の為」・
+// ----   原仮定者の文(2026-12-19)「「パワーボール効果」を「ジャイロボール効果」に改名する。理由は、パワーボールが商品名である事と、ジャイロで由来が分かる為」—— 名だけの改め):
+// ----   lint.renameResidue372(Node だけ —— 文書の字を読む・純関数は塊の中): 宣言 tests/data-w372h-rename.json(語の対・名指しのファイルと範囲・除く物)を、改名の当てと同じ所から読む。
+// ----     ① 宣言が読める・版・語の対 11・名指し 9・除く物の字(qTexts)が DFM まとめの〈> - 〉の行(原仮定者の文)に字のまま在る
+// ----     ② 名指しのファイルの範囲の中(鉤括弧の外・原仮定者の文の行の外・除く物の字の外・html は注釈の外)に、前の名(式 oldRe —— 並進引きずり|パワーボール|[Tt]ranslational drag|TRANSLATIONAL DRAG|Powerball|power-ball|the powerball)が 0 件
+// ----     ③ 新しい名が在る(html・計算式の一覧・DFM まとめ —— 各 1 件以上)
+// ----     ④ 変異の自己試験(範囲の中に前の名を足した写し → 落ちる/鉤括弧の中・原仮定者の文の行・注釈の行・範囲の外の節に足した写し → 落ちない)。
+// ----   除く物は原仮定者の文の行と字だけ —— 検査は弱めない(照らす名が替わるだけ)。日付の付いた節・記録の葉・論文の原稿・root の index.html は名指しの外。
+{
+  const bad = [], cases = [];
+  if (!TARGET.startsWith('beta/')) console.log('SKIP lint.renameResidue372(root 対象 —— 名の改名の残りの字は beta 対象の走行で 1 回見る)');
+  else {
+    try {
+      const rd372h = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return null; } };
+      const D = JSON.parse(rd372h('tests/data-w372h-rename.json') || 'null');
+      const OLD_RE_372H = new RegExp(D.oldRe, 'g');   // 前の名の式(字でも: 並進引きずり|パワーボール|[Tt]ranslational drag|TRANSLATIONAL DRAG|Powerball|power-ball|the powerball)
+      const NEW_RE_372H = new RegExp(D.newRe, 'g');
+      if (!(D && D.version === 'w372h-rename-1' && D.pairs.length === 11 && D.files.length === 9 && D.qTexts.length >= 1)) bad.push('① 宣言の版・語の対・名指しの数');
+      const mdQuoteLines = (md) => md.split('\n').filter((l) => l.startsWith('> - ')).map((l) => l.slice(4).split('**').join('').replace(/\s+/g, ''));
+      // 除く印(鉤括弧の中・qTexts の字)
+      const maskOf = (line) => {
+        const m = new Array(line.length).fill(false); let d = 0;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '「') { d++; m[i] = true; continue; }
+          if (ch === '」' && d) { m[i] = true; d--; continue; }
+          m[i] = d > 0;
+        }
+        for (const q of D.qTexts) { let k = line.indexOf(q); while (k >= 0) { for (let t = k; t < k + q.length; t++) m[t] = true; k = line.indexOf(q, k + 1); } }
+        return m;
+      };
+      // 行の後ろの // 注釈の始まり(文字列の中は数えない —— 台本と同じ読み)
+      const codeEnd = (line) => {
+        if (line.trimStart().startsWith('//')) return 0;
+        let q = null;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (q) { if (ch === '\\') { i++; continue; } if (ch === q) q = null; }
+          else if (ch === "'" || ch === '"' || ch === '`') q = ch;
+          else if (ch === '/' && line[i + 1] === '/' && (i === 0 || ' \t;,){}'.includes(line[i - 1]))) return i;
+        }
+        return line.length;
+      };
+      const eligible = (scope, lines, mdQ) => {
+        const ok = new Array(lines.length).fill(true);
+        if (scope === 'aispec5') {
+          const a = lines.findIndex((l) => l.startsWith('## 5. The preset specification'));
+          const b = lines.findIndex((l, i) => i > a && /^## 6/.test(l));
+          for (let i = 0; i < lines.length; i++) ok[i] = a >= 0 && i >= a && (b < 0 || i < b);
+        } else if (scope === 'phenomena') {
+          lines.forEach((l, i) => { ok[i] = !/^\s*(-|>)\s*\*\*第[0-9〜]+便.*の(調べ|更新)\*\*/.test(l); });
+        } else if (scope === 'head20') {
+          lines.forEach((l, i) => { ok[i] = i < 20; });
+        } else if (scope === 'summaryMd') {
+          lines.forEach((l, i) => { ok[i] = !l.startsWith('> - '); });
+        } else if (scope === 'summaryHtml') {
+          const strip = (l) => l.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, '');
+          lines.forEach((l, i) => { ok[i] = !(l.startsWith('<li>') && mdQ.has(strip(l))); });
+        }
+        return ok;
+      };
+      // 名指しのファイルの、範囲の中の前の名を数える(texts: ファイル → 字。差し替えた写しを渡せる)
+      const scan = (texts) => {
+        const hits = [];
+        const mdQ = new Set(mdQuoteLines(texts['docs/DFM_SUMMARY.md'] || ''));
+        for (const f of D.files) {
+          const t = texts[f.file];
+          if (t === null || t === undefined) { hits.push({ file: f.file, line: 0, w: '(読めない)' }); continue; }
+          const lines = t.split('\n'), ok = eligible(f.scope, lines, mdQ);
+          lines.forEach((line, i) => {
+            if (!ok[i]) return;
+            const end = f.code === 'js' ? codeEnd(line) : line.length, m = maskOf(line);
+            OLD_RE_372H.lastIndex = 0; let r;
+            while ((r = OLD_RE_372H.exec(line))) if (r.index < end && !m[r.index]) hits.push({ file: f.file, line: i + 1, w: r[0] });
+          });
+        }
+        return hits;
+      };
+      const T0 = Object.fromEntries(D.files.map((f) => [f.file, rd372h(f.file)]));
+      // ① 除く物の字は、原仮定者の文の行に字のまま在る
+      const mdQ0 = mdQuoteLines(T0['docs/DFM_SUMMARY.md'] || '').join('\n');
+      const qMiss = D.qTexts.filter((q) => mdQ0.indexOf(q.replace(/\s+/g, '')) < 0);
+      if (qMiss.length) bad.push('① 除く物の字が原仮定者の文の行に無い: ' + qMiss.map((q) => q.slice(0, 20)).join(' / '));
+      cases.push(`① 宣言 ${D.version}・語の対 ${D.pairs.length}・名指し ${D.files.length}・除く物の字 ${D.qTexts.length}(原仮定者の文の行に在る ${D.qTexts.length - qMiss.length})`);
+      // ② 残りの字
+      const h0 = scan(T0);
+      for (const h of h0.slice(0, 6)) bad.push(`② ${h.file}:${h.line} に前の名「${h.w}」`);
+      cases.push(`② 名指しの範囲の中の前の名 ${h0.length} 件`);
+      // ③ 新しい名が在る
+      const nNew = (f) => ((T0[f] || '').match(NEW_RE_372H) || []).length;
+      const nH = nNew('beta/index.html'), nE = nNew('docs/EQUATIONS.md'), nS = nNew('docs/DFM_SUMMARY.md');
+      if (!(nH >= 1 && nE >= 1 && nS >= 1)) bad.push(`③ 新しい名の数(html ${nH}・計算式の一覧 ${nE}・DFM まとめ ${nS})`);
+      cases.push(`③ 新しい名: html ${nH}・計算式の一覧 ${nE}・DFM まとめ ${nS}`);
+      // ④ 変異
+      const withF = (f, fn) => Object.assign({}, T0, { [f]: fn(T0[f]) });
+      const addLine = (t, at, s) => { const L = t.split('\n'); L.splice(at, 0, s); return L.join('\n'); };
+      const aiFrom = (t) => t.split('\n').findIndex((l) => l.startsWith('## 5. The preset specification')) + 1;
+      const aiAfter = (t) => { const L = t.split('\n'); const a = L.findIndex((l) => l.startsWith('## 5. The preset specification')); return L.findIndex((l, i) => i > a && /^## 6/.test(l)) + 1; };
+      const MUT = [
+        ['計算式の一覧の地の文に前の名を足す', withF('docs/EQUATIONS.md', (t) => addLine(t, 3, '並進引きずりの式')), true],
+        ['html のコードの字に前の名を足す', withF('beta/index.html', (t) => addLine(t, 3, 'const x372h = "Powerball";')), true],
+        ['README の頭に前の名を足す', withF('README.md', (t) => addLine(t, 2, 'translational dragging')), true],
+        ['AI_SPEC §5 に前の名を足す', withF('docs/AI_SPEC.md', (t) => addLine(t, aiFrom(t), 'パワーボール効果')), true],
+        ['DFM まとめの地の文に前の名を足す', withF('docs/DFM_SUMMARY.md', (t) => addLine(t, 3, 'the powerball')), true],
+        ['鉤括弧の中に前の名を足す', withF('docs/EQUATIONS.md', (t) => addLine(t, 3, '「並進引きずり」')), false],
+        ['原仮定者の文の行(> - )に前の名を足す', withF('docs/DFM_SUMMARY.md', (t) => addLine(t, 3, '> - 並進引きずり')), false],
+        ['html の注釈の行に前の名を足す', withF('beta/index.html', (t) => addLine(t, 3, '// 並進引きずり')), false],
+        ['AI_SPEC の §6 以降に前の名を足す', withF('docs/AI_SPEC.md', (t) => addLine(t, aiAfter(t), 'パワーボール効果')), false],
+        ['README の 21 行め以降に前の名を足す', withF('README.md', (t) => addLine(t, 30, 'Powerball')), false],
+      ];
+      const sc = [];
+      for (const [nm, Tm, shouldFail] of MUT) {
+        const n = scan(Tm).length - h0.length, failed = n > 0;
+        if (failed !== shouldFail) bad.push(`④ 変異「${nm}」が${shouldFail ? '落ちない' : '落ちた'}`);
+        sc.push(nm + ' → ' + (failed ? '落ちる' : '落ちない'));
+      }
+      cases.push(`④ 変異の自己試験 ${MUT.length} 種: ` + sc.join(' / '));
+    } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+    add('lint.renameResidue372', bad.length === 0,
+      `**名の改名の残りの字**(第372便h —— 名指しの範囲に前の名が 0・除く物は原仮定者の文の行と字だけ・変異): ${cases.join(' / ')}`
+      + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  }
+}
+// ==== 第372便h の塊(ここまで)====
 
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====

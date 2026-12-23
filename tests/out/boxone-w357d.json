@@ -3,7 +3,7 @@
  "libVersion": "w357d-boxone-lib-1",
  "generator": "tests/exp-w357d-boxone.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の指示(2026-11-21)「論文2: 主にgeoPN=0を使用。「もしも宇宙に天体が１つだけだったら」の思考実験で始まる。…」・統括の検証項目 R525",
  "decl": {
   "bookId": "boxone",
@@ -186,7 +186,7 @@
  "pageErrors": [],
  "timing": {
   "measure": {
-   "wallSec": 3.773
+   "wallSec": 3.128
   }
  },
  "gates": {
@@ -197,19 +197,19 @@
   "self": true
  },
  "ok": true,
- "elapsedS": 6.191,
+ "elapsedS": 4.535,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第357便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:44:58.858Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T23:16:07.687Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -217,31 +217,31 @@
     "file": "tests/exp-w357d-boxone.mjs",
     "bytes": 12521,
     "sha256": "3887fafb434bdfddbada6fa172a8d3980b50642ff66f6306ab88c25e845c283e",
-    "mtime": "2026-12-20T05:12:54.563Z"
+    "mtime": "2026-12-21T14:19:39.811Z"
    },
    {
     "file": "tests/lib-w357d-boxone.mjs",
     "bytes": 6804,
     "sha256": "a067b8b6b573adbef56515468684397d53f168311c0d67bde2198dbd5cdfdd60",
-    "mtime": "2026-12-20T05:12:54.635Z"
+    "mtime": "2026-12-21T14:19:39.875Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "5b555162fbdb385807f7d165dc2d887f39697a9d25565202b5d67f729ade188d",
@@ -271,11 +271,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1335,
-   "segments": 1166,
-   "closureShare": 0.2793
+   "names": 1338,
+   "segments": 1169,
+   "closureShare": 0.2786
   },
-  "scopeSha256": "48ee3e6733ff581d67a64f014fb5e60e04d2d93dcc7fad72d6ebd74f49388ec4",
+  "scopeSha256": "7155ca2787d7937c76769aca936a63fed63540eb1b692d0b0871382c65940a17",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

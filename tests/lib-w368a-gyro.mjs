@@ -6,8 +6,11 @@
 //   第371便ab(版 lib-2): 歳差の経路の動かなかった分を自転のエネルギーへ —— 原仮定者の文(2026-12-13)「自転軸が安定した天体では、全て歳差の経路になる」
 //   「歳差の経路で、歳差運動に繋がらなかったエネルギーが、パワーボール効果で回転エネルギーになる」。式は Q = (1 − g) I|ω_T||Ω⊥|² dt・Q_A = ρQ(熱)・Q_B = (1 − ρ)Q(自転へ)・
 //   s′ = sgn(s)√(s² + 2Q_B/I)・s = 0 の間は Q_B も熱の列へ(向きの決め方は原仮定者の文に無い —— 開いている問い)。門の幅は走らせる前に置いた(DECL の spin・main の欄)。
+//   第372便a(版 lib-4): 自転 0 の受け手は gyro の入口を通さない —— 原仮定者の文「自転軸を軸引きずりの軸に向ける力が歳差の経路。自転ゼロの場合は、
+//   軸引きずりの回転が自転をそのまま引きずる」(2026-12-20)。門 s_z9 の期待を〈熱 0・Q 0・自転 0 のまま・帳簿は 3 つの量がちょうど 0〉へ(前の期待〈Q > 0 で熱に数える〉は
+//   記録の欄 z9.prev に残す)・門 s_z9_axis を足す(gyro の宣言だけを外した写しと、8 公転の後の軸の向きがビットで同じ・軸が動いた)。ほかの門と幅は変えない。
 // ■ 門の幅は、走らせる前に置いた(結果を見て変えない)。
-export const LIB_VERSION = 'w368a-gyro-lib-3';
+export const LIB_VERSION = 'w368a-gyro-lib-4';
 export const BOOK_ID = 'twoBodyGyro3d';
 const D2R = Math.PI / 180;
 
@@ -46,18 +49,25 @@ export const DECL = Object.freeze({
   /** 第371便ab: 動かなかった分を自転へ(本 🔄 の写し・8 公転・360 步/公転)。Z5 = g × ρ の 6 例・閉じ 2 つ(帳簿 = (熱 + Σ Q_B − Σ Q) ÷ Σ Q・
    *  エネルギー = (状態の s から数えた ½I(s_end² − s_0²) − Σ Q_B) ÷ Σ Q_B)の幅。Z9 = s 0・g 0.3・ρ 0 の 1 体(本の動きは〈熱の列へ〉だけ —— 宣言した軸の + へ・受理で拒否は写しの欄) */
   spinG: Object.freeze([0.3, 0.7]), spinRho: Object.freeze([0, 0.5, 1]), spinOrbits: 8, closeTol: 1e-12, z9: Object.freeze({ g: 0.3, rho: 0, spin: 0 }), z3Spin: Math.fround(0.05),
+  /** 第372便a: Z9(自転 0)の門 —— 熱・Q・SpinE がちょうど 0・自転の終わりがちょうど 0(帳簿は Q = 0 なので比でなく差 = 0 で閉じる —— closeTol は変えない)。
+   *  軸の欄: 同じ受け手から gyro の宣言だけを外した写し(本の鍵は残す —— 鍵なしの運び)と、8 公転の後の軸の単位ベクトルがビットで同じ・初めとの角 > 0。
+   *  記録だけ(門にしない): 自転を 0 に近づけた時の熱と Q(z9NearSpins の自転 —— 自転 0 で跳ぶ事を残す) */
+  z9NearSpins: Object.freeze([1e-3, 1e-6]),
   /** 本 🔄 の主(g 1・ρ 0)の門: 1 公転の歳差の角 50.62° ± 1%(rho0Deg・rho0Tol と同じ幅)・8 公転の終わりの傾き 30° ± 1e-6° */
   mainDeg: 50.62, mainDegTol: 0.01, mainTiltDeg: 30, mainTiltTolDeg: 1e-6,
   /** 比べる列 ρ 0.5(本の前の主の宣言 —— 器の中の例だけ) */
   rhoCtl: 0.5,
 });
 
+/** 第371便ab の Z9 の門(前の期待 —— 第372便a から記録だけ): 自転 0 の 1 体の Q > 0 で熱に数える */
+export const z9Prev371 = (z9i, D = DECL) => !!(z9i && z9i.heatIsQ === true && z9i.spinZero === true && z9i.q > 0 && typeof z9i.ledgerClose === 'number' && Number.isFinite(z9i.ledgerClose) && Math.abs(z9i.ledgerClose) <= D.closeTol);
+
 export const NOT_CLAIM = Object.freeze([
   '太陽系の天体の g・ρ の値を言わない(g と ρ は、宣言の値 —— 天体の構造から出した値ではない)',
   '実在の天体の歳差の率・自転軸の傾きを説明したとは言わない・再現したとは言わない',
   '〈背景の軸引きずりあり〉の列は、2 つの源が釣り合う所を見せる列で、銀河の大きさの主張ではない',
   '軸引きずりの捻れの量と内部熱は、この本では計算しない(内部熱は未解決)',
-  's = 0 の天体で、動かなかった分がどちら向きの自転に成るかは決めていない(本の動きは熱の列へ —— 開いている問い)・自転の増えは、実在の天体の自転を説明したとは言わない',
+  's = 0 の天体は、ジャイロトルク効果の経路を通らない(軸は軸引きずりの回しで運ばれる —— 熱 0)・自転の増えは、実在の天体の自転を説明したとは言わない',
 ]);
 
 /* ───────── 小さな道具 ───────── */
@@ -127,7 +137,9 @@ export function gatesFrom(J, D = DECL) {
   g.s_z4 = !!(P.z4 && P.z4.heat === 0 && fin(P.z4.eClose) && Math.abs(P.z4.eClose) <= D.closeTol);
   g.s_ledger = cs.length === D.spinG.length * D.spinRho.length && cs.every((r) => fin(r.ledgerClose) && Math.abs(r.ledgerClose) <= D.closeTol);
   g.s_z5 = cs.length === D.spinG.length * D.spinRho.length && cs.every((r) => r.spinE === 0 ? r.spinSame === true : (fin(r.eClose) && Math.abs(r.eClose) <= D.closeTol));
-  g.s_z9 = !!(P.z9 && P.z9.i && P.z9.i.heatIsQ === true && P.z9.i.spinZero === true && P.z9.i.q > 0 && fin(P.z9.i.ledgerClose) && Math.abs(P.z9.i.ledgerClose) <= D.closeTol);
+  // 第372便a(lib-4): 自転 0 の受け手は gyro の入口を通らない —— 熱 0・Q 0・SpinE 0・自転 0 のまま・帳簿の差 0(前の期待は z9Prev371 —— 記録だけ)
+  g.s_z9 = !!(P.z9 && P.z9.i && P.z9.i.heat === 0 && P.z9.i.q === 0 && P.z9.i.spinE === 0 && P.z9.i.spinZero === true && P.z9.i.ledgerDiff === 0);
+  g.s_z9_axis = !!(P.z9 && P.z9.axis && P.z9.axis.sameAsNoGyro === true && P.z9.axis.movedRad > 0);
   g.e_step = !!(J.steps && J.steps.every((r) => r.tiltDev <= D.tiltTol));
   g.f_copy = !!(J.copy && J.copy.canon === true && J.copy.toParticle === true && J.copy.moved > 0);
   g.reject = !!(J.reject && J.reject.length === D.rejectCases.length && J.reject.every((r) => r.rejected === true));

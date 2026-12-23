@@ -93,6 +93,9 @@ const SITE_CLASS = {
     why: '鍵名の検査だけ(W_bg と D₀ を二重に数えない)' },
   'dfmGeoToyBgLawStep :: dfmGeoToyBgLawStep': { use: 'geoPN=3 トイの法則版 share-p1(1 步 —— 源の加速度の場へ D0:0 を渡すだけ・D₀ は読まない)', replaceable: 'n/a',
     why: '背景は W_bg(backgroundComplex)だけ —— D₀ を分母に置かない(frameWeightPow は核の指数 p)' },
+  // 第372便: 箱の運びの読み口 —— 分け前 χ の W_self の核の指数 p を frameWeightPow から読むだけ(D₀ は読まない)
+  'boxCarryChi :: boxCarryChi': { use: '箱の運びの分け前 χ(universeBox.carry:"self" —— W_self の核の指数 p を frameWeightPow から読むだけ・D₀ は読まない)', replaceable: 'n/a',
+    why: '分母は W_self + W_B(箱の決定力)だけ —— D₀ を分母に置かない(frameWeightPow は核の指数 p)' },
   'validateSpaceMesh :: validateSpaceMesh': { use: '受理契約(physics.spaceMesh.D0 の検証)', replaceable: 'n/a',
     why: '検証器であって力学の読み口ではない' },
   'frameWeightPow :: frameWeightPow': { use: '単位換算(重みの指数 p を返す)', replaceable: 'n/a',

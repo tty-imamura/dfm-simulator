@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第292便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T06:52:18.198Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T23:15:56.212Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -18,37 +18,37 @@
     "file": "tests/exp-w292d-tide.mjs",
     "bytes": 32619,
     "sha256": "be42e6580fae4d84fa2da107c53d19ba3729a3d0ecd2fea3842af114b6c784c5",
-    "mtime": "2026-12-20T05:12:54.531Z"
+    "mtime": "2026-12-21T14:19:39.779Z"
    },
    {
     "file": "tests/lib-w292d-tide.mjs",
     "bytes": 11080,
     "sha256": "1b51896cc55bd56d3b948e846ec64463668dc1bae77654df39a0ea561969bf9d",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w302h-splitrec.mjs",
     "bytes": 2409,
     "sha256": "b07ea5da5a2e4ac7bbe026388aac612d79ac571da2803c2be313fea7f19c20ea",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "1f762f3670db3bb06f26fe7f892320fe68d57751c27cf60306dd02d857d7fee2",
@@ -98,11 +98,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1379,
-   "segments": 1210,
-   "closureShare": 0.2888
+   "names": 1382,
+   "segments": 1213,
+   "closureShare": 0.288
   },
-  "scopeSha256": "12a391f7fdb5c219e3e834039dea8677852392e83b6ceaf84889bdefbc920ba8",
+  "scopeSha256": "2e9d84070a3cb9a385653cc6c017c7739a90201e578fa3f92be03b8b421a96f4",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -373,7 +373,7 @@
    "dt": 0.016,
    "steps": 1475370,
    "T": 23605.920000000002,
-   "wallSec": 6.332,
+   "wallSec": 3.952,
    "inertia": [
     12.155147777125288,
     0.011120375007752413
@@ -423,7 +423,7 @@
    "dt": 0.008,
    "steps": 2950740,
    "T": 23605.920000000002,
-   "wallSec": 10.136,
+   "wallSec": 6.873,
    "inertia": [
     12.155147777125288,
     0.011120375007752413
@@ -502,7 +502,7 @@
    "gain": 0,
    "tide": false,
    "velocity": "v",
-   "wallSec": 6.066,
+   "wallSec": 3.472,
    "dJEarth": 0,
    "dJMoon": 0,
    "tideHeat": 0,
@@ -520,7 +520,7 @@
    "gain": 0,
    "tide": true,
    "velocity": "v",
-   "wallSec": 6.184,
+   "wallSec": 4.565,
    "dJEarth": -1.074392193823668e-12,
    "dJMoon": 5.87666900494468e-16,
    "tideHeat": 7.543641534915281e-15,
@@ -744,71 +744,71 @@
     "gain": 0,
     "tide": false,
     "velocity": "v",
-    "wallSec": 6.066
+    "wallSec": 3.472
    },
    {
     "gain": 0,
     "tide": true,
     "velocity": "v",
-    "wallSec": 6.184
+    "wallSec": 4.565
    },
    {
     "gain": 100,
     "tide": false,
     "velocity": "v",
-    "wallSec": 6.253
+    "wallSec": 3.898
    },
    {
     "gain": 100,
     "tide": true,
     "velocity": "v",
-    "wallSec": 6.857
+    "wallSec": 5.124
    },
    {
     "gain": 100,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 7.736
+    "wallSec": 5.583
    },
    {
     "gain": 1000,
     "tide": false,
     "velocity": "v",
-    "wallSec": 5.724
+    "wallSec": 4.775
    },
    {
     "gain": 1000,
     "tide": true,
     "velocity": "v",
-    "wallSec": 7.986
+    "wallSec": 4.954
    },
    {
     "gain": 1000,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 8.204
+    "wallSec": 5.347
    },
    {
     "gain": 10000,
     "tide": false,
     "velocity": "v",
-    "wallSec": 5.608
+    "wallSec": 4.006
    },
    {
     "gain": 10000,
     "tide": true,
     "velocity": "v",
-    "wallSec": 7.278
+    "wallSec": 6.334
    },
    {
     "gain": 10000,
     "tide": true,
     "velocity": "xdot",
-    "wallSec": 8.548
+    "wallSec": 6.384
    }
   ],
   "ok": true
  },
  "ok": true,
- "elapsedS": 96.228
+ "elapsedS": 67.05
 }

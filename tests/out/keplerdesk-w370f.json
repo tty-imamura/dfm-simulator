@@ -204,12 +204,12 @@
    2
   ],
   [
-   "並進引きずりの分",
+   "運動引きずりの分",
    "−9.56",
    2
   ],
   [
-   "円の極限の並進引きずり",
+   "円の極限の運動引きずり",
    "−10",
    0
   ],
@@ -485,7 +485,7 @@
    "sameAtPrinted": true
   },
   {
-   "name": "並進引きずりの分",
+   "name": "運動引きずりの分",
    "printed": "−9.56",
    "digits": 2,
    "value": -9.558467959131201,
@@ -493,7 +493,7 @@
    "sameAtPrinted": true
   },
   {
-   "name": "円の極限の並進引きずり",
+   "name": "円の極限の運動引きずり",
    "printed": "−10",
    "digits": 0,
    "value": -10,
@@ -567,35 +567,35 @@
   "finite": true
  },
  "ok": true,
- "elapsedS": 0.117,
+ "elapsedS": 0.1,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第370便f",
   "target": "tests/exp-w370f-keplerdesk.mjs",
-  "targetSha256": "d82709ce2992cdb18fe790aeaa74a0309f9f4a1037fc18eb64d9036d43491b87",
-  "generatedAt": "2026-12-13T15:26:24.639Z",
+  "targetSha256": "40a3b22d4145e8740b8f2cc337ba2b6ae79144cbe57840003da28225b0d3bbd8",
+  "generatedAt": "2026-12-21T23:16:19.260Z",
   "inputs": [],
   "code": [
    {
     "file": "tests/exp-w370f-keplerdesk.mjs",
-    "bytes": 16542,
-    "sha256": "d82709ce2992cdb18fe790aeaa74a0309f9f4a1037fc18eb64d9036d43491b87",
-    "mtime": "2026-12-13T15:26:24.480Z"
+    "bytes": 16698,
+    "sha256": "40a3b22d4145e8740b8f2cc337ba2b6ae79144cbe57840003da28225b0d3bbd8",
+    "mtime": "2026-12-21T16:59:50.004Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-13T14:29:50.769Z"
+    "mtime": "2026-12-21T14:19:39.851Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-13T14:29:50.741Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    }
   ],
-  "codeSha256": "033ba5fd41c1c871639d6850c7ab0c5a254fcb76fb9e91171f69d4aad0438a66",
+  "codeSha256": "4181d52375aa08d89bf6a2f0970885c2bde68176798138851481af55121311c4",
   "harnessVersion": "w370f-keplerdesk-1",
   "stage": "keplerdesk",
   "engine": "Node(html を読まない —— 純関数の式と、整数の分数)・1 プロセス",

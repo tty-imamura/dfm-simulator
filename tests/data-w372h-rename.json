@@ -1,0 +1,108 @@
+{
+ "version": "w372h-rename-1",
+ "about": "名の改名(並進引きずり → 運動引きずり 2026-12-14・パワーボール → ジャイロボール 2026-12-19)の宣言。今の姿の文書の、名指しのファイルと範囲・語の対・除く物(鉤括弧の中・原仮定者の文の行・原仮定者の文を字のまま照らす字 qTexts)。改名の当てと、残りの字の検査(lint.renameResidue372)が、同じこの宣言を読む。名だけの改め —— 定義は前のまま。",
+ "pairs": [
+  [
+   "translational dragging",
+   "motion dragging"
+  ],
+  [
+   "Translational dragging",
+   "Motion dragging"
+  ],
+  [
+   "translational drag",
+   "motion dragging"
+  ],
+  [
+   "Translational drag",
+   "Motion dragging"
+  ],
+  [
+   "TRANSLATIONAL DRAGGING",
+   "MOTION DRAGGING"
+  ],
+  [
+   "TRANSLATIONAL DRAG",
+   "MOTION DRAGGING"
+  ],
+  [
+   "並進引きずり",
+   "運動引きずり"
+  ],
+  [
+   "パワーボール",
+   "ジャイロボール"
+  ],
+  [
+   "Powerball",
+   "Gyroball"
+  ],
+  [
+   "power-ball",
+   "gyroball"
+  ],
+  [
+   "the powerball",
+   "the gyroball"
+  ]
+ ],
+ "oldRe": "並進引きずり|パワーボール|[Tt]ranslational drag|TRANSLATIONAL DRAG|Powerball|power-ball|the powerball",
+ "newRe": "運動引きずり|ジャイロボール|[Mm]otion dragging|MOTION DRAGGING|Gyroball|gyroball",
+ "files": [
+  {
+   "file": "beta/index.html",
+   "scope": "all",
+   "code": "js"
+  },
+  {
+   "file": "docs/AI_SPEC.md",
+   "scope": "aispec5"
+  },
+  {
+   "file": "docs/AI_SPEC_CORE.md",
+   "scope": "all"
+  },
+  {
+   "file": "docs/EQUATIONS.md",
+   "scope": "all"
+  },
+  {
+   "file": "docs/DFM_SUMMARY.md",
+   "scope": "summaryMd"
+  },
+  {
+   "file": "docs/DFM_SUMMARY.html",
+   "scope": "summaryHtml"
+  },
+  {
+   "file": "docs/PHENOMENA_STATUS.md",
+   "scope": "phenomena"
+  },
+  {
+   "file": "README.md",
+   "scope": "head20"
+  },
+  {
+   "file": "tests/data-w279a-samplestatus-src.json",
+   "scope": "all"
+  }
+ ],
+ "scopes": {
+  "all": "全部の行",
+  "aispec5": "〈## 5. The preset specification〉の行から、次の〈## 6〉の行の前まで",
+  "summaryMd": "〈> - 〉で始まる行(原仮定者の文 —— 括弧で括っていない)の外",
+  "summaryHtml": "md の〈> - 〉の行と同じ字(タグを外し空白を除く)の <li> の行の外",
+  "phenomena": "〈第NNN便の調べ/更新〉の見出しの行の外",
+  "head20": "行 1〜20",
+  "js": "注釈(// の行・行の後ろの //)の外"
+ },
+ "qTexts": [
+  "物質による座標空間の引きずりが、並進引きずりである。宇宙に天体が１つなら、移動も回転も検知出来ず、完全な座標変換になる",
+  "赤道面での引きずりは、並進引きずりは順回転だが、軸引きずりでは逆回転となる。その為、源の回転速度や、距離によって、引きずりの見え方が変化する",
+  "並進引きずりは移動と回転を含み、並進引きずりの引きずられる側の部位差分による回転が軸引きずりである。軸引きずりは、源の回転の赤道面方向で強く現れるが、源が無回転で横を通り過ぎても並進引きずりと共に発生する",
+  "軸引きずりは、源の回転の赤道面方向で強く現れるが、源が無回転で横を通り過ぎても並進引きずりと共に発生する",
+  "源が無回転で横を通り過ぎても並進引きずりと共に発生する",
+  "赤道面での引きずりは、並進引きずりは順回転だが、軸引きずりでは逆回転となる"
+ ]
+}

@@ -3,7 +3,7 @@
  "libVersion": "w307a-sphereaxial-lib-1",
  "generator": "tests/exp-w307a-sphereaxial.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の裁定(第100報)(軸引きずり = 受け手の球面の近い側と遠い側の回転引きずりの差分 —— 赤道で歯車の逆回転・軸へ近付くと弱まりつつ同じ向きへ)・決断事項 AN345 ①②(今の μ² の符号の反転では作れない・角度分布は分母の距離則に依る)・統括の検証項目 R209",
  "axialVersion": "w307a-axial-sphere-1",
  "axialLaw": "sphere-rigid-halfcurl",
@@ -3730,43 +3730,43 @@
  "ok": true,
  "timing": {
   "Q": {
-   "wallSec": 0.021
+   "wallSec": 0.028
   },
   "Z": {
-   "wallSec": 0.315
+   "wallSec": 0.313
   },
   "A": {
-   "wallSec": 5.145
+   "wallSec": 3.276
   },
   "L": {
-   "wallSec": 15.09
+   "wallSec": 9.688
   },
   "F": {
-   "wallSec": 15.017
+   "wallSec": 7.147
   },
   "C": {
-   "wallSec": 2.61
+   "wallSec": 2.221
   },
   "E": {
-   "wallSec": 11.209
+   "wallSec": 10.516
   },
   "R": {
-   "wallSec": 7.388
+   "wallSec": 8.139
   }
  },
- "elapsedS": 58.808,
+ "elapsedS": 43.067,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第307便a",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:42:31.287Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:37:45.240Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -3774,31 +3774,31 @@
     "file": "tests/exp-w307a-sphereaxial.mjs",
     "bytes": 42578,
     "sha256": "585312c9f0296e2a48039f8ec576d3ac797bb79d39c999c90bd68f9f61ba68ac",
-    "mtime": "2026-12-20T05:12:54.539Z"
+    "mtime": "2026-12-21T14:19:39.787Z"
    },
    {
     "file": "tests/lib-w307a-sphereaxial.mjs",
     "bytes": 9620,
     "sha256": "b536fac7acc6c391b3841b0a8c8fdba86a89a56e07a5d834225bbc0e1d14e7c5",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "8df0413f67940ea91f0137cf3f04ce3dcaa051d86c3ed3e516c1a5a06d88218d",
@@ -3851,11 +3851,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1373,
-   "segments": 1204,
-   "closureShare": 0.2862
+   "names": 1376,
+   "segments": 1207,
+   "closureShare": 0.2855
   },
-  "scopeSha256": "35d3385d4f30223db8f6ea513b5895ad89f62074d2ba7afbd3806a748f7ddec3",
+  "scopeSha256": "e9714c308d07f167081db02bd608d86469472c48a0824e882ce5bd0d7aa67ad9",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

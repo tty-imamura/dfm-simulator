@@ -1,0 +1,865 @@
+{
+ "version": "w372c-boxcarry-2",
+ "libVersion": "w372c-boxcarry-lib-2",
+ "generator": "tests/exp-w372c-boxcarry.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+ "ruling": "原仮定者の 2026-12-20 の文(箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解・箱の中が空であれば光が一緒に移動回転する)と、2026-12-12 の文(boxrot サンプルを作り直す)",
+ "decl": {
+  "bookId": "boxrot",
+  "omega": 0.05,
+  "V": 1,
+  "WB": 80,
+  "eps": 4,
+  "r0": 100,
+  "masses": [
+   0.000001,
+   0.05,
+   2,
+   20,
+   200,
+   2000
+  ],
+  "turns": [
+   0.25,
+   1
+  ],
+  "dtHalf": 0.5,
+  "G1_REL": 0.01,
+  "G1_RATIO": 0.02,
+  "G1_TRANS": 1e-12,
+  "LIGHT_REL": 0.01,
+  "LIGHT_RATIO": 0.02,
+  "LIGHT_NEG": 10,
+  "LIGHT_RESTATED": {
+   "date": "2026-12-21",
+   "before": {
+    "rule": "dev <= Omega*dt; ratio 2 +- 0.2; neg > 10*Omega*dt",
+    "dev": 0.000320116,
+    "omDt": 0.00032,
+    "factor": 1.000363,
+    "ratio": 2.000008,
+    "neg": 0.0534231,
+    "ok": false
+   },
+   "after": "abs(dev/(Omega*dt) - 1) <= 1e-2 (both sides); ratio 2 +- 0.02; neg > 10*Omega*dt (unchanged)",
+   "why": "前の上限は 1 次の項そのもので、高い次の項の分を入れていなかった(宣言の形の誤り)。同じ器の物質の門が走らせる前から持っていた形と幅(相対 1e-2・比 2 ± 0.02)に揃えた —— 測った数に合わせた幅ではない",
+   "order": "前の宣言の lib のコミットは器の初めの試走の後(字は試走の前に書いてあり、変えていない)。言い直しは走り直しの前にコミットした"
+  },
+  "G2_REL": 0.001,
+  "flyMin": 1.5,
+  "keepTol": 0.05,
+  "nRest": 6,
+  "nCo": 4
+ },
+ "notClaim": [
+  "現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)",
+  "重い天体の在る箱の中の光の向きは、文に無い —— 式を作っていない(光の検査は空の箱だけ)",
+  "背景軸引きずり(箱の回転が中身の自転へ入る道)は入れていない —— 式が文に無い",
+  "自分の重みの大きさの規則(同じ核の距離 0 の値 m ÷ ε²)は、この版の置き方 —— 別の規則(引きずり半径で決まる規則)では、質量と遅れの関係が違う",
+  "運ぶ源は箱だけ(ほかの粒の重みは分子にも分母にも入れない —— この本は G=0)",
+  "宇宙全体の回転(画面の視点の回転)は、この器は測らない"
+ ],
+ "count": {
+  "n": 10,
+  "rest": 6,
+  "co": 4,
+  "test": 0,
+  "carry": true,
+  "coordInertia": false,
+  "warnings": 0,
+  "carryKey": "self",
+  "omega": 0.05,
+  "G": 0,
+  "D0": 0,
+  "kFrame": 1,
+  "frameWeight": "pull",
+  "softening": 4,
+  "universeBox": {
+   "mode": "exp",
+   "H0": 0,
+   "D": 80,
+   "dPower": 0,
+   "L": 260,
+   "cx": 0,
+   "cy": 0,
+   "vx": 0,
+   "vy": 0,
+   "omega": 0.05,
+   "amp": 0,
+   "freq": 0,
+   "phase": 0,
+   "carry": "self"
+  },
+  "masses": [
+   2000,
+   200,
+   20,
+   2,
+   0.05000000074505806,
+   9.999999974752427e-7,
+   20,
+   2,
+   0.05000000074505806,
+   9.999999974752427e-7
+  ]
+ },
+ "steps": 4909,
+ "dt": 0.0064,
+ "t": 31.417599999997584,
+ "g1": {
+  "ok": true,
+  "bad": [],
+  "rows": [
+   {
+    "turn": 0.25,
+    "dt": 0.0064,
+    "dPosD": 0.0002513724,
+    "dPosS": 0.0002530706,
+    "E1": 0.0002513408,
+    "wr": 0.0001685874
+   },
+   {
+    "turn": 1,
+    "dt": 0.0064,
+    "dPosD": 0.001005817,
+    "dPosS": 0.001003877,
+    "E1": 0.001005312,
+    "wr": 0.0001685874
+   },
+   {
+    "turn": 0.25,
+    "dt": 0.0032,
+    "dPosD": 0.0001256655,
+    "dPosS": 0.0001282539,
+    "E1": 0.0001256576,
+    "wr": 0.0003371748
+   },
+   {
+    "turn": 1,
+    "dt": 0.0032,
+    "dPosD": 0.0005027823,
+    "dPosS": 0.0005004146,
+    "E1": 0.000502656,
+    "wr": 0.0003371748
+   }
+  ],
+  "ratio": {
+   "q": 2.000329,
+   "one": 2.000503
+  },
+  "trans": [
+   {
+    "turn": 0.25,
+    "lagD": 7.816199e-10,
+    "lagS": -0.0001602933,
+    "wr": 0.0004214685,
+    "decl": 7.8125e-10,
+    "lagDMinusDecl": 3.698805e-13
+   },
+   {
+    "turn": 1,
+    "lagD": 7.81337e-10,
+    "lagS": -0.00005149598,
+    "wr": 0.0004214685,
+    "decl": 7.8125e-10,
+    "lagDMinusDecl": 8.699571e-14
+   }
+  ]
+ },
+ "light": {
+  "dev": 0.000320116,
+  "devHalf": 0.0001600574,
+  "ratio": 2.000008,
+  "neg": 0.0534231,
+  "omDt": 0.00032,
+  "rel": 0.0003625666,
+  "relMax": 0.01,
+  "negMin": 0.0032,
+  "restated": {
+   "date": "2026-12-21",
+   "before": {
+    "rule": "dev <= Omega*dt; ratio 2 +- 0.2; neg > 10*Omega*dt",
+    "dev": 0.000320116,
+    "omDt": 0.00032,
+    "factor": 1.000363,
+    "ratio": 2.000008,
+    "neg": 0.0534231,
+    "ok": false
+   },
+   "after": "abs(dev/(Omega*dt) - 1) <= 1e-2 (both sides); ratio 2 +- 0.02; neg > 10*Omega*dt (unchanged)",
+   "why": "前の上限は 1 次の項そのもので、高い次の項の分を入れていなかった(宣言の形の誤り)。同じ器の物質の門が走らせる前から持っていた形と幅(相対 1e-2・比 2 ± 0.02)に揃えた —— 測った数に合わせた幅ではない",
+   "order": "前の宣言の lib のコミットは器の初めの試走の後(字は試走の前に書いてあり、変えていない)。言い直しは走り直しの前にコミットした"
+  },
+  "ok": true,
+  "steps": {
+   "full": 333,
+   "half": 666,
+   "neg": 333
+  },
+  "arrivals": {
+   "full": [
+    1,
+    1
+   ],
+   "half": [
+    1,
+    1
+   ],
+   "neg": [
+    1,
+    0
+   ]
+  },
+  "photonOpen": 0
+ },
+ "g23": {
+  "cols": {
+   "rotRest": [
+    {
+     "turn": 0.25,
+     "n": 6,
+     "g2": true,
+     "round": true,
+     "zero": true,
+     "mono": true,
+     "ok": true,
+     "rows": [
+      {
+       "m": 0.000001,
+       "decl": 7.8125e-10,
+       "readS": 0,
+       "readD": 0,
+       "diff": -7.8125e-10,
+       "tol": 0.0003371748,
+       "roundDiff": 1.026765e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 0.05,
+       "decl": 0.00003906097,
+       "readS": 0.00003762327,
+       "readD": 0.00003906019,
+       "diff": -0.000001437702,
+       "tol": 0.0003371748,
+       "roundDiff": 0.000001334241,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 2,
+       "decl": 0.001560062,
+       "readS": 0.001559301,
+       "readD": 0.001560061,
+       "diff": -7.613882e-7,
+       "tol": 0.0003371748,
+       "roundDiff": 6.577708e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 20,
+       "decl": 0.01538462,
+       "readS": 0.01538409,
+       "readD": 0.01538461,
+       "diff": -5.258436e-7,
+       "tol": 0.0003371748,
+       "roundDiff": 4.208344e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 200,
+       "decl": 0.1351351,
+       "readS": 0.1351348,
+       "readD": 0.1351351,
+       "diff": -3.349023e-7,
+       "tol": 0.0003371748,
+       "roundDiff": 2.193924e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 2000,
+       "decl": 0.6097561,
+       "readS": 0.6097559,
+       "readD": 0.6097561,
+       "diff": -1.567706e-7,
+       "tol": 0.0006097561,
+       "roundDiff": 2.120796e-8,
+       "wr": 0.0001685874
+      }
+     ]
+    },
+    {
+     "turn": 1,
+     "n": 6,
+     "g2": true,
+     "round": true,
+     "zero": true,
+     "mono": true,
+     "ok": true,
+     "rows": [
+      {
+       "m": 0.000001,
+       "decl": 7.8125e-10,
+       "readS": 0,
+       "readD": 0,
+       "diff": -7.8125e-10,
+       "tol": 0.0003371748,
+       "roundDiff": 2.416767e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 0.05,
+       "decl": 0.00003906097,
+       "readS": 0.00003883221,
+       "readD": 0.00003906019,
+       "diff": -2.287654e-7,
+       "tol": 0.0003371748,
+       "roundDiff": 4.696571e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 2,
+       "decl": 0.001560062,
+       "readS": 0.001559791,
+       "readD": 0.001560061,
+       "diff": -2.718239e-7,
+       "tol": 0.0003371748,
+       "roundDiff": 5.125595e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 20,
+       "decl": 0.01538462,
+       "readS": 0.01538449,
+       "readD": 0.01538461,
+       "diff": -1.228204e-7,
+       "tol": 0.0003371748,
+       "roundDiff": 3.621641e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 200,
+       "decl": 0.1351351,
+       "readS": 0.1351356,
+       "readD": 0.1351351,
+       "diff": 4.761823e-7,
+       "tol": 0.0003371748,
+       "roundDiff": 2.473393e-7,
+       "wr": 0.0001685874
+      },
+      {
+       "m": 2000,
+       "decl": 0.6097561,
+       "readS": 0.6097564,
+       "readD": 0.6097561,
+       "diff": 3.339927e-7,
+       "tol": 0.0006097561,
+       "roundDiff": 1.252022e-7,
+       "wr": 0.0001685874
+      }
+     ]
+    }
+   ],
+   "transRest": [
+    {
+     "turn": 0.25,
+     "n": 6,
+     "g2": true,
+     "round": true,
+     "zero": true,
+     "mono": true,
+     "ok": true,
+     "rows": [
+      {
+       "m": 0.000001,
+       "decl": 7.8125e-10,
+       "readS": 0,
+       "readD": 0,
+       "diff": -7.8125e-10,
+       "tol": 0.000842937,
+       "roundDiff": 0.0001602941,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 0.05,
+       "decl": 0.00003906097,
+       "readS": 0,
+       "readD": 0.00003906019,
+       "diff": -0.00003906097,
+       "tol": 0.000842937,
+       "roundDiff": 0.0001993543,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 2,
+       "decl": 0.001560062,
+       "readS": 0.001782493,
+       "readD": 0.001560062,
+       "diff": 0.000222431,
+       "tol": 0.000842937,
+       "roundDiff": 0.00006213761,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 20,
+       "decl": 0.01538462,
+       "readS": 0.01549156,
+       "readD": 0.01538461,
+       "diff": 0.0001069463,
+       "tol": 0.000842937,
+       "roundDiff": 0.00005334707,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 200,
+       "decl": 0.1351351,
+       "readS": 0.1352969,
+       "readD": 0.1351351,
+       "diff": 0.0001617625,
+       "tol": 0.000842937,
+       "roundDiff": 0.000001469174,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 2000,
+       "decl": 0.6097561,
+       "readS": 0.6097499,
+       "readD": 0.6097561,
+       "diff": -0.000006227498,
+       "tol": 0.000842937,
+       "roundDiff": 0.0001665208,
+       "wr": 0.0004214685
+      }
+     ]
+    },
+    {
+     "turn": 1,
+     "n": 6,
+     "g2": true,
+     "round": true,
+     "zero": true,
+     "mono": true,
+     "ok": true,
+     "rows": [
+      {
+       "m": 0.000001,
+       "decl": 7.8125e-10,
+       "readS": 0,
+       "readD": 0,
+       "diff": -7.8125e-10,
+       "tol": 0.000842937,
+       "roundDiff": 0.00005149677,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 0.05,
+       "decl": 0.00003906097,
+       "readS": 0.000008317633,
+       "readD": 0.00003906019,
+       "diff": -0.00003074334,
+       "tol": 0.000842937,
+       "roundDiff": 0.00008223933,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 2,
+       "decl": 0.001560062,
+       "readS": 0.00166465,
+       "readD": 0.001560062,
+       "diff": 0.0001045874,
+       "tol": 0.000842937,
+       "roundDiff": 0.00005309142,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 20,
+       "decl": 0.01538462,
+       "readS": 0.01539057,
+       "readD": 0.01538461,
+       "diff": 0.000005950486,
+       "tol": 0.000842937,
+       "roundDiff": 0.0000455455,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 200,
+       "decl": 0.1351351,
+       "readS": 0.1351881,
+       "readD": 0.1351351,
+       "diff": 0.0000529348,
+       "tol": 0.000842937,
+       "roundDiff": 0.000001438817,
+       "wr": 0.0004214685
+      },
+      {
+       "m": 2000,
+       "decl": 0.6097561,
+       "readS": 0.6097451,
+       "readD": 0.6097561,
+       "diff": -0.00001102408,
+       "tol": 0.000842937,
+       "roundDiff": 0.00006252007,
+       "wr": 0.0004214685
+      }
+     ]
+    }
+   ]
+  },
+  "ok": true
+ },
+ "kf0": {
+  "n": 4,
+  "maxRatio": 1.862203,
+  "maxDev": 0.8622027,
+  "nan": false
+ },
+ "keep": {
+  "n": 10,
+  "maxRatio": 1.000544,
+  "maxDev": 0.0005435315
+ },
+ "rerun": {
+  "steps": 4909,
+  "same": true
+ },
+ "records": {
+  "label": "記録 —— 門ではない",
+  "coRotating": [
+   {
+    "m": 0.000001,
+    "turn": 0.25,
+    "lag": 1.375911e-7,
+    "radialOut": 0.0002530705,
+    "oneMinusChi": 7.8125e-10
+   },
+   {
+    "m": 0.000001,
+    "turn": 1,
+    "lag": -2.06762e-7,
+    "radialOut": 0.001003876,
+    "oneMinusChi": 7.8125e-10
+   },
+   {
+    "m": 0.05,
+    "turn": 0.25,
+    "lag": 1.377808e-7,
+    "radialOut": 0.0002530705,
+    "oneMinusChi": 0.00003906097
+   },
+   {
+    "m": 0.05,
+    "turn": 1,
+    "lag": -1.870903e-7,
+    "radialOut": 0.001004257,
+    "oneMinusChi": 0.00003906097
+   },
+   {
+    "m": 2,
+    "turn": 0.25,
+    "lag": 2.450985e-7,
+    "radialOut": 0.0002566563,
+    "oneMinusChi": 0.001560062
+   },
+   {
+    "m": 2,
+    "turn": 1,
+    "lag": 7.985722e-7,
+    "radialOut": 0.00105217,
+    "oneMinusChi": 0.001560062
+   },
+   {
+    "m": 20,
+    "turn": 0.25,
+    "lag": 0.00000333012,
+    "radialOut": 0.000542453,
+    "oneMinusChi": 0.01538462
+   },
+   {
+    "m": 20,
+    "turn": 1,
+    "lag": 0.00005451167,
+    "radialOut": 0.005663506,
+    "oneMinusChi": 0.01538462
+   },
+   {
+    "m": 200,
+    "turn": 0.25,
+    "lag": 0.00199615,
+    "radialOut": 0.02253024,
+    "oneMinusChi": 0.1351351
+   },
+   {
+    "m": 200,
+    "turn": 1,
+    "lag": 0.02314464,
+    "radialOut": 0.3128071,
+    "oneMinusChi": 0.1351351
+   },
+   {
+    "m": 2000,
+    "turn": 0.25,
+    "lag": 0.1235281,
+    "radialOut": 0.3848596,
+    "oneMinusChi": 0.6097561
+   },
+   {
+    "m": 2000,
+    "turn": 1,
+    "lag": 0.4004131,
+    "radialOut": 2.960022,
+    "oneMinusChi": 0.6097561
+   }
+  ],
+  "book": [
+   {
+    "i": 0,
+    "m": 2000,
+    "place": "rest",
+    "lag": 0.6097561,
+    "unrotatedAng": -0.7639066,
+    "oneMinusChi": 0.6097561
+   },
+   {
+    "i": 1,
+    "m": 200,
+    "place": "rest",
+    "lag": 0.1351345,
+    "unrotatedAng": -0.2091741,
+    "oneMinusChi": 0.1351351
+   },
+   {
+    "i": 2,
+    "m": 20,
+    "place": "rest",
+    "lag": 0.01538519,
+    "unrotatedAng": -0.02416209,
+    "oneMinusChi": 0.01538462
+   },
+   {
+    "i": 3,
+    "m": 2,
+    "place": "rest",
+    "lag": 0.001560104,
+    "unrotatedAng": -0.002450738,
+    "oneMinusChi": 0.001560062
+   },
+   {
+    "i": 4,
+    "m": 0.05000000074505806,
+    "place": "rest",
+    "lag": 0.00003829741,
+    "unrotatedAng": -0.0000613582,
+    "oneMinusChi": 0.00003906097
+   },
+   {
+    "i": 5,
+    "m": 9.999999974752427e-7,
+    "place": "rest",
+    "lag": 1.33028e-7,
+    "unrotatedAng": -1.227214e-9,
+    "oneMinusChi": 7.8125e-10
+   },
+   {
+    "i": 6,
+    "m": 20,
+    "place": "co",
+    "lag": 0.000004319331,
+    "unrotatedAng": 9.381596e-18,
+    "oneMinusChi": 0.01538462
+   },
+   {
+    "i": 7,
+    "m": 2,
+    "place": "co",
+    "lag": -9.523358e-7,
+    "unrotatedAng": 4.364699e-18,
+    "oneMinusChi": 0.001560062
+   },
+   {
+    "i": 8,
+    "m": 0.05000000074505806,
+    "place": "co",
+    "lag": 1.530763e-7,
+    "unrotatedAng": -2.771611e-19,
+    "oneMinusChi": 0.00003906097
+   },
+   {
+    "i": 9,
+    "m": 9.999999974752427e-7,
+    "place": "co",
+    "lag": 1.33028e-7,
+    "unrotatedAng": 5.099777e-20,
+    "oneMinusChi": 7.8125e-10
+   }
+  ],
+  "bookChi": [
+   0.3902439,
+   1
+  ],
+  "bookCarrySteps": 4909,
+  "bookStop": null,
+  "unrotatedNan": false,
+  "rotatedNan": false
+ },
+ "book": {
+  "id": "boxrot",
+  "emoji": "🌀",
+  "name": "箱宇宙 — 箱だけが回る(自分の重みで遅れる)",
+  "group": "箱宇宙の実験",
+  "nBodies": 10
+ },
+ "selfTest": {
+  "ok": true,
+  "cases": 28,
+  "bad": []
+ },
+ "settleUnstable": 0,
+ "gates": {
+  "count": true,
+  "g1": true,
+  "light": true,
+  "g23": true,
+  "kf0": true,
+  "keep": true,
+  "rerun": true,
+  "self": true,
+  "settle": true
+ },
+ "ok": true,
+ "pageErrors": [],
+ "timing": {
+  "wallSec": 3.676
+ },
+ "elapsedS": 5.258,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第372便c",
+  "target": "beta/index.html",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:39:44.702Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w372c-boxcarry.mjs",
+    "bytes": 19089,
+    "sha256": "48ba67507aada5f790df198093dc93086e2fd37ce36c25605d0f6b80b818862c",
+    "mtime": "2026-12-21T15:25:49.152Z"
+   },
+   {
+    "file": "tests/lib-w372c-boxcarry.mjs",
+    "bytes": 17295,
+    "sha256": "d58442e48ed2aaf70074fc5efe0c387cda5c28a04177c7a12209e918be69a7c1",
+    "mtime": "2026-12-21T15:25:49.156Z"
+   },
+   {
+    "file": "tests/lib-w279b-headless.mjs",
+    "bytes": 6003,
+    "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
+    "mtime": "2026-12-21T14:19:39.823Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-21T14:19:39.823Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-21T14:19:39.831Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-21T14:19:39.851Z"
+   }
+  ],
+  "codeSha256": "610a42861b82b29c31262174c622e77f7fe22d803e90c0d05001491ff3b30823",
+  "harnessVersion": "w372c-boxcarry-2",
+  "stage": "boxcarry-372c",
+  "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・🌀 の宣言と、その写し(回らない・kFrame 0・粒 1 つ・倍精度・刻み ½・空の箱の光)を走らせる",
+  "notClaim": [
+   "現実の宇宙が箱である・回っている、とは主張しない(思考実験の本)",
+   "重い天体の在る箱の中の光の向きは、文に無い —— 式を作っていない(光の検査は空の箱だけ)",
+   "背景軸引きずり(箱の回転が中身の自転へ入る道)は入れていない —— 式が文に無い",
+   "自分の重みの大きさの規則(同じ核の距離 0 の値 m ÷ ε²)は、この版の置き方 —— 別の規則(引きずり半径で決まる規則)では、質量と遅れの関係が違う",
+   "運ぶ源は箱だけ(ほかの粒の重みは分子にも分母にも入れない —— この本は G=0)",
+   "宇宙全体の回転(画面の視点の回転)は、この器は測らない"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 392,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "門を導く部分(deriveAll —— 器と lib の式・settleRun)だけ。html の步(runAll)は 1 回だけ(Math をずらさない)",
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "boxrot"
+   ],
+   "roots": [
+    "HP.allPresets",
+    "HP.validatePreset",
+    "T",
+    "appStepDt",
+    "ctx",
+    "makeSim",
+    "xkLockPhysicsCopy"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "names": 1338,
+   "segments": 1169,
+   "closureShare": 0.2786
+  },
+  "scopeSha256": "ad367db4e8fbba435c7ff32bc81e4fcdd4131c18c45b69969d67a3bc5fc0ed9f",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}

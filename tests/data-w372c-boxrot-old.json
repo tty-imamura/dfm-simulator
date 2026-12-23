@@ -1,0 +1,200 @@
+{
+ "_note": "凍結の写し: 箱の運び(universeBox.carry:\"self\")で作り直す前の 🌀 boxrot の宣言(HP.allPresets() が返した物・連続背景の箱を座標変換慣性 universeBox.inertia:\"coordinate\" で回し、見張りの粒を共に回して置いた本)。前の器(exp-w369q-boxrot)と前の鍵が、この写しから前の本を引く(検査は緩めない)。",
+ "sourceHtmlSha256Head": "5a515810e588",
+ "preset": {
+  "id": "boxrot",
+  "catalog": "extended",
+  "name": "箱宇宙 — 回る背景の箱(座標変換)",
+  "emoji": "🌀",
+  "group": "箱宇宙の実験",
+  "scaleTier": "cosmic",
+  "sampleClass": "principle",
+  "familyId": "boxinertia",
+  "familyRole": "variant",
+  "descStruct": {
+   "summary": "背景宇宙を箱(連続背景 UniverseBox)に見立てて角速度 Ω=0.05 で回す。箱の中に天体が 1 つ(m=200)と、軽い見張りの粒(質量 0.05 —— 箱と共に回る輪 3 つと、箱に対して固有運動を持つ時計 2 つ)。",
+   "observe": "慣性を、箱(連続背景)に対する相対的な移動として計算する(座標変換慣性 universeBox.inertia:\"coordinate\" —— この本は、その定義どおりに計算した時の姿)。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換 —— T10)。画面は回らない座標なので、全体が一緒に回って見える。",
+   "control": "kFrame=0 にすると座標変換慣性が切れて、粒は直線に飛ぶ(おすすめA/B)。",
+   "brief": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる。達・1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60。較正対象外。"
+  },
+  "en": {
+   "name": "Box Universe — Rotating Background Box (Coordinate Transformation)",
+   "descStruct": {
+    "summary": "The background universe, taken as a box (the continuous-background UniverseBox), rotates at Ω=0.05. Inside sit one body (m=200) and light watcher particles (mass 0.05 — three rings co-rotating with the box and two clocks with proper motion relative to it). ",
+    "observe": "Inertia is computed as motion relative to the box (the continuous background) — coordinate inertia, universeBox.inertia:\"coordinate\"; this sample shows what that definition gives when computed as stated. In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation — T10). The view uses non-rotating coordinates, so everything is seen turning together. ",
+    "control": "Set kFrame to 0 and the coordinate inertia switches off: the particles fly off in straight lines (suggested A/B).",
+    "brief": "Compare a rotating box with an unrotated copy. Met: after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60. Out of calibration scope."
+   },
+   "description": "The background universe, taken as a box (the continuous-background UniverseBox), rotates at Ω=0.05. Inside sit one body (m=200) and light watcher particles (mass 0.05 — three rings co-rotating with the box and two clocks with proper motion relative to it). Inertia is computed as motion relative to the box (the continuous background) — coordinate inertia, universeBox.inertia:\"coordinate\"; this sample shows what that definition gives when computed as stated. In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation — T10). The view uses non-rotating coordinates, so everything is seen turning together. Set kFrame to 0 and the coordinate inertia switches off: the particles fly off in straight lines (suggested A/B).",
+   "status": {
+    "purpose": "Compare a rotating box with an unrotated copy",
+    "state": "after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60",
+    "mismatch": null,
+    "outlook": null
+   }
+  },
+  "activeParams": [
+   "kFrame"
+  ],
+  "camera": {
+   "scale": 300
+  },
+  "world": {
+   "boundary": "none",
+   "size": 0
+  },
+  "timeRef": {
+   "basis": "observe",
+   "tObs": 3.84,
+   "note": "観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)・検査の窓は 1/4 回転(4909 步)"
+  },
+  "universeBox": {
+   "mode": "exp",
+   "H0": 0,
+   "D": 80,
+   "dPower": 0,
+   "L": 260,
+   "cx": 0,
+   "cy": 0,
+   "vx": 0,
+   "vy": 0,
+   "omega": 0.05,
+   "amp": 0,
+   "freq": 0,
+   "phase": 0,
+   "inertia": "coordinate"
+  },
+  "physics": {
+   "G": 0,
+   "D0": 0,
+   "kFrame": 1,
+   "q": 2,
+   "kRep": 0,
+   "muF": 0,
+   "gammaN": 0,
+   "kappaS": 0,
+   "kappaT": 0,
+   "cLight": 30,
+   "contactK": 1000,
+   "contactCap": 200,
+   "bM": 25,
+   "etaRad": 0,
+   "pRad": 4,
+   "gravityX": 0,
+   "gravityY": 0,
+   "geoPN": 0,
+   "lambdaPN": 1,
+   "pnAlpha": 1.5,
+   "radiusScale": 1,
+   "softening": 4,
+   "timeScale": 2,
+   "stepDt": 0.0064,
+   "frameWeight": "pull"
+  },
+  "bodies": [
+   {
+    "type": "single",
+    "m": 200,
+    "x": 0,
+    "y": 0,
+    "vx": 0,
+    "vy": 0,
+    "spin": 0,
+    "pinned": false
+   },
+   {
+    "type": "ring",
+    "n": 8,
+    "cx": 0,
+    "cy": 0,
+    "rIn": 70,
+    "rOut": 70,
+    "mMin": 0.05,
+    "mMax": 0.05,
+    "spinMin": 0,
+    "spinMax": 0,
+    "vMode": "omega",
+    "aroundMass": 0,
+    "omega": 0.05,
+    "vNoise": 0,
+    "direction": 1,
+    "pinned": false
+   },
+   {
+    "type": "ring",
+    "n": 8,
+    "cx": 0,
+    "cy": 0,
+    "rIn": 130,
+    "rOut": 130,
+    "mMin": 0.05,
+    "mMax": 0.05,
+    "spinMin": 0,
+    "spinMax": 0,
+    "vMode": "omega",
+    "aroundMass": 0,
+    "omega": 0.05,
+    "vNoise": 0,
+    "direction": 1,
+    "pinned": false
+   },
+   {
+    "type": "ring",
+    "n": 8,
+    "cx": 0,
+    "cy": 0,
+    "rIn": 190,
+    "rOut": 190,
+    "mMin": 0.05,
+    "mMax": 0.05,
+    "spinMin": 0,
+    "spinMax": 0,
+    "vMode": "omega",
+    "aroundMass": 0,
+    "omega": 0.05,
+    "vNoise": 0,
+    "direction": 1,
+    "pinned": false
+   },
+   {
+    "type": "single",
+    "m": 0.05,
+    "x": 52,
+    "y": 52,
+    "vx": -2,
+    "vy": 2.6,
+    "spin": 0,
+    "pinned": false
+   },
+   {
+    "type": "single",
+    "m": 0.05,
+    "x": -65,
+    "y": 26,
+    "vx": -1.3,
+    "vy": -2.85,
+    "spin": 0,
+    "pinned": false
+   }
+  ],
+  "overlays": {
+   "rotationCurve": true,
+   "tempHistogram": false,
+   "field": false,
+   "trail": true
+  },
+  "description": "背景宇宙を箱(連続背景 UniverseBox)に見立てて角速度 Ω=0.05 で回す。箱の中に天体が 1 つ(m=200)と、軽い見張りの粒(質量 0.05 —— 箱と共に回る輪 3 つと、箱に対して固有運動を持つ時計 2 つ)。慣性を、箱(連続背景)に対する相対的な移動として計算する(座標変換慣性 universeBox.inertia:\"coordinate\" —— この本は、その定義どおりに計算した時の姿)。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換 —— T10)。画面は回らない座標なので、全体が一緒に回って見える。kFrame=0 にすると座標変換慣性が切れて、粒は直線に飛ぶ(おすすめA/B)。",
+  "status": {
+   "purpose": "回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる",
+   "objective": "met",
+   "state": "1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60",
+   "calibration": "out-of-scope",
+   "mismatch": null,
+   "outlook": null,
+   "evidence": [
+    "box.rot-support",
+    "tests/out/boxrot-w369q.json"
+   ]
+  }
+ }
+}

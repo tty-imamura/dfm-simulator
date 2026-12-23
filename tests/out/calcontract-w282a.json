@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第282便a(原仮定者の裁定(第72報)②③⑤⑥・R77/R78 —— 較正契約の 3 系統と f=1 の棚卸し)",
   "target": "beta/index.html",
-  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-  "generatedAt": "2026-12-20T23:54:58.598Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T23:16:10.575Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831291,
-    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-    "mtime": "2026-12-20T23:40:19.820Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734300,
-    "sha256": "d2a812e2742d597c59c2b0b3a12660c860a5e7d2d1b17164a5975154965944dc",
-    "mtime": "2026-12-20T23:54:28.000Z"
+    "bytes": 1732798,
+    "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
+    "mtime": "2026-12-21T23:11:54.313Z"
    }
   ],
   "code": [
@@ -24,19 +24,19 @@
     "file": "tests/exp-w282a-calcontract.mjs",
     "bytes": 23707,
     "sha256": "45c81c3b45a942c825547f1b6cf1b3ce675eed9f1045a79dfe42aa57f53e058a",
-    "mtime": "2026-12-20T05:12:54.523Z"
+    "mtime": "2026-12-21T14:19:39.771Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "9717abe447822e682a584b0915c0a1c1066d83829dca1c80480051d098f86805",
@@ -64,16 +64,16 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1338,
-   "segments": 1169,
-   "closureShare": 0.2812
+   "names": 1341,
+   "segments": 1172,
+   "closureShare": 0.2805
   },
-  "scopeSha256": "884548d0319df98fd55a802f219bb26e77c76cded8e9f1d067fa5421befeb5af",
+  "scopeSha256": "e5f82c7c322ce559bcd2c9a021b7cd0674d0d3906630342d410860e22a618365",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "dda635bf59d6386b72aef11eb95e68966d8d8d27709c38fe1fc399cfc60fbd2f",
+    "stableSha256": "2cd096d92681c3d8351d7bd752a55143388c3b7f6b2f10e707d4f547ea48ac6c",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -137,7 +137,7 @@
    },
    {
     "file": "tests/out/calaudit-w249-diag.json",
-    "stableSha256": "ad9a7901396c33759bb22c221ad43c7a86df84234eefdacc61748a0d47b6efbe",
+    "stableSha256": "3d43e40c902775c006874554f02f203a90bbf028bfe63cec9b713d52d009da40",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/carriedOverFrom",
@@ -315,7 +315,7 @@
    }
   }
  },
- "nPresets": 191,
+ "nPresets": 192,
  "rows": [
   {
    "id": "gclock",
@@ -4775,6 +4775,28 @@
    "oldRepresentative": null
   },
   {
+   "id": "ringFogToy",
+   "emoji": "➿",
+   "sampleClass": "principle",
+   "oldPopulation": false,
+   "system": "outside",
+   "target": null,
+   "kFrame": 1,
+   "geoPN": 0,
+   "frameWeight": "pull",
+   "lambdaPN": 1,
+   "fDeclared": null,
+   "law": null,
+   "fEffective": null,
+   "fRatios": null,
+   "fSource": "出典不明",
+   "fSourceKind": "unknown",
+   "lawVersion": "kF1・geoPN0・pull・f=出典不明",
+   "observables": [],
+   "oldVerdict4": null,
+   "oldRepresentative": null
+  },
+  {
    "id": "starSeed",
    "emoji": "🌱",
    "sampleClass": "principle",
@@ -4883,62 +4905,62 @@
     "reason": "検証器の拒否文言(プリセットではない)"
    },
    {
-    "line": 7522,
+    "line": 7533,
     "text": "//   ・`sampleClass:\"calibration\"` では**拒否**(下の geoPN 門と同じ場所で機械固定する)。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 7534,
+    "line": 7545,
     "text": "// **診断であって採用則ではない** —— 宣言すると警告を 1 行出し、`sampleClass:\"calibration\"` では拒否する。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 8789,
+    "line": 8800,
     "text": "// geoPN=3(トイの輸送)・spaceMesh の宣言(座標変換慣性/織り込み)・sampleClass:\"calibration\"・single 以外の天体。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 8831,
+    "line": 8842,
     "text": "return 'physics.meshVelocity は sampleClass:\"calibration\" では使えない(**検証仮説の構成則** —— 現実較正へ入れない)';",
     "reason": "検証器の拒否文言(プリセットではない)"
    },
    {
-    "line": 11288,
+    "line": 11299,
     "text": "//    **`sampleClass:\"calibration\"` では拒否**する(現実較正の受理契約は内蔵のまま)。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 13301,
+    "line": 13312,
     "text": "//   ② `sampleClass:\"calibration\"`(現実較正)で **0<kFrame<1 の分数**を書くときだけ、",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 13332,
+    "line": 13343,
     "text": "// (無ければ従来どおり 2 へ丸めて警告)。`sampleClass:\"calibration\"` では**拒否**する",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28340,
+    "line": 28413,
     "text": "// **sampleClass:\"calibration\" では拒否**(現実較正の受理契約は内蔵のまま 0.01)",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28530,
+    "line": 28603,
     "text": "//   `modeSaveWarnings` の \"kFrameFraction\" と同じ文)を出す。較正クラス(sampleClass:\"calibration\")でも同じ(受理して警告)。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28539,
+    "line": 28612,
     "text": "//   (a) `sampleClass:\"calibration\"` では**拒否**(検証エラー)—— トイを現実較正に混ぜない",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28550,
+    "line": 28623,
     "text": "//   **(a) は迂回しない** —— `sampleClass:\"calibration\"` では geoPN=3 も toyAllowDrag も拒否する。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 43148,
+    "line": 43309,
     "text": "//   calTarget … sampleClass:\"calibration\" の宣言(分類の「現実較正」DFM 版・kF0 版の両方)。**較正の対象であって合格ではない**",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    }
@@ -5200,7 +5222,7 @@
   },
   "outside": {
    "system": "outside",
-   "population": 113,
+   "population": 114,
    "ids": [
     "gclock",
     "grcal",
@@ -5313,18 +5335,19 @@
     "spinDipoleBinary",
     "gasCohSurface",
     "mmPhaseToy",
+    "ringFogToy",
     "starSeed",
     "saturnRotVertExplore3d"
    ],
    "oldPopulationMembers": 0,
    "byTarget": {
-    "—": 113
+    "—": 114
    },
    "lawVersions": {
     "kF0・geoPN1・share・f=出典不明": 14,
     "kF0・geoPN0・share・f=出典不明": 26,
     "kF1・geoPN0・share・f=出典不明": 27,
-    "kF1・geoPN0・pull・f=出典不明": 4,
+    "kF1・geoPN0・pull・f=出典不明": 5,
     "kF1・geoPN2・pull・f=1・λ_PN=0": 1,
     "kF0・geoPN3・share・f=出典不明・λ_PN=0": 19,
     "kF0・geoPN1・pull・f=出典不明": 1,

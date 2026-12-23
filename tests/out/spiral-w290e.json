@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第290便e",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T07:06:26.507Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T23:16:30.917Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -18,25 +18,25 @@
     "file": "tests/exp-w290e-spiral.mjs",
     "bytes": 38354,
     "sha256": "706944e6731d555937d3048ad490cb567c6384185f32e08fa549df27e0a689ee",
-    "mtime": "2026-12-20T05:12:54.531Z"
+    "mtime": "2026-12-21T14:19:39.779Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "4dc540ffe9a366b181b532f6365013b2c77071c96330b9d44c9061755df1cd84",
@@ -84,11 +84,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1338,
-   "segments": 1169,
-   "closureShare": 0.2803
+   "names": 1341,
+   "segments": 1172,
+   "closureShare": 0.2796
   },
-  "scopeSha256": "6e05127bfaa1b73033bcaf410cf2c497e8c07cf797925de9628e25b9a9aa73f6",
+  "scopeSha256": "168a05edb9e966b93f94c779b897d359d7d9998489bb7d27c839fd8eef4a5d02",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -1182,71 +1182,71 @@
      "label": "🍭 N",
      "n": 144,
      "steps": 200,
-     "wallSec": 0.033080859,
-     "rateStepsPerSec": 6045.7922208126465
+     "wallSec": 0.02924917,
+     "rateStepsPerSec": 6837.800867511795
     },
     {
      "label": "🍭 2N",
      "n": 288,
      "steps": 200,
-     "wallSec": 0.098395517,
-     "rateStepsPerSec": 2032.6129289000025
+     "wallSec": 0.095988157,
+     "rateStepsPerSec": 2083.590374591732
     },
     {
      "label": "🍭 4N",
      "n": 576,
      "steps": 200,
-     "wallSec": 0.355291842,
-     "rateStepsPerSec": 562.9175127527977
+     "wallSec": 0.31138558,
+     "rateStepsPerSec": 642.2905004143095
     },
     {
      "label": "🍭 内蔵(450)",
      "n": 450,
      "steps": 200,
-     "wallSec": 0.199018219,
-     "rateStepsPerSec": 1004.9331212234393
+     "wallSec": 0.201845751,
+     "rateStepsPerSec": 990.8556360941183
     },
     {
      "label": "🎢 N",
      "n": 145,
      "steps": 200,
-     "wallSec": 0.033427193,
-     "rateStepsPerSec": 5983.152698463195
+     "wallSec": 0.034561502,
+     "rateStepsPerSec": 5786.785539586792
     },
     {
      "label": "🎢 2N",
      "n": 289,
      "steps": 200,
-     "wallSec": 0.12208253,
-     "rateStepsPerSec": 1638.2360359012876
+     "wallSec": 0.098801343,
+     "rateStepsPerSec": 2024.2639819177357
     },
     {
      "label": "🎢 4N",
      "n": 577,
      "steps": 200,
-     "wallSec": 0.421323272,
-     "rateStepsPerSec": 474.6948798973535
+     "wallSec": 0.328791229,
+     "rateStepsPerSec": 608.2887326656758
     },
     {
      "label": "🎢 内蔵(451)",
      "n": 451,
      "steps": 200,
-     "wallSec": 0.20959024,
-     "rateStepsPerSec": 954.2429074941657
+     "wallSec": 0.219027267,
+     "rateStepsPerSec": 913.1283184024754
     },
     {
      "label": "🥏",
      "n": 300,
      "steps": 200,
-     "wallSec": 0.103478439,
-     "rateStepsPerSec": 1932.7697821185725
+     "wallSec": 0.098826451,
+     "rateStepsPerSec": 2023.7496942999603
     },
     {
      "label": "📀",
      "n": 301,
      "steps": 200,
-     "wallSec": 0.115740061,
-     "rateStepsPerSec": 1728.010148534482
+     "wallSec": 0.107478496,
+     "rateStepsPerSec": 1860.8373529901273
     }
    ],
    "note": "Node headless の壁時計(揮発値)。iPhone の実機は統括が後で測る"
@@ -1278,5 +1278,5 @@
   "kArmImplemented": false
  },
  "ok": false,
- "elapsedS": 61.734
+ "elapsedS": 38.765
 }

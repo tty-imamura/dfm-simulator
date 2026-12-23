@@ -3,26 +3,26 @@
   "provenanceVersion": "w272e-1",
   "wave": "第285便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T06:52:08.947Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T23:15:41.770Z",
   "inputs": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732226,
-    "sha256": "c9bc01890378b4dfa8f04c16812291d7af276a19ea7a2d2c94f21b7c1c890a4b",
-    "mtime": "2026-12-20T06:46:46.294Z"
+    "bytes": 1732798,
+    "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
+    "mtime": "2026-12-21T23:11:54.313Z"
    },
    {
     "file": "tests/out/pn1-w285b.json",
-    "bytes": 59038,
-    "sha256": "3c7bb804d02b383c2c880de892c65fab8e73adff87dc7458c84a9ef25d4dfa35",
-    "mtime": "2026-12-20T06:52:06.546Z"
+    "bytes": 59039,
+    "sha256": "c8dd3227208775372a1cbb1c3c8db6e8e3decb4c26a517d07222033281dd4458",
+    "mtime": "2026-12-21T23:15:40.405Z"
    },
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -30,31 +30,31 @@
     "file": "tests/exp-w285d-obscompare.mjs",
     "bytes": 10615,
     "sha256": "1b19a6d79fc7ba10d72b57c3d771f76706c93dd534b445a3d34086a96d904217",
-    "mtime": "2026-12-20T05:12:54.527Z"
+    "mtime": "2026-12-21T14:19:39.775Z"
    },
    {
     "file": "tests/lib-w285d-obscompare.mjs",
     "bytes": 9703,
     "sha256": "f6ceb9b002a1a7580fe1724cbcda2a0acbd7b35ddef9d5068ba394ccd608c920",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w288f-htmlstage.mjs",
     "bytes": 10343,
     "sha256": "c6425fa01e5360716b3e98872f9d0ac3c56cc75f79875bb4abb12d74e16160e1",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "8773740f06a6d90fe2a10d8813a4d0f3ac07dfdadf75ea89defbdbf8ac7947ed",
@@ -134,16 +134,16 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1355,
-   "segments": 1186,
-   "closureShare": 0.2909
+   "names": 1358,
+   "segments": 1189,
+   "closureShare": 0.2901
   },
-  "scopeSha256": "7fa4f956dd3b61a72128d2f3529df28af10a4078d8c864cdb4c64c5f87c0c1ef",
+  "scopeSha256": "93cb1a2f35d60860dc26355994a5b0210cb9d1daeab3e8d38e2ae00d1d3a7e88",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "dda635bf59d6386b72aef11eb95e68966d8d8d27709c38fe1fc399cfc60fbd2f",
+    "stableSha256": "2cd096d92681c3d8351d7bd752a55143388c3b7f6b2f10e707d4f547ea48ac6c",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -207,7 +207,7 @@
    },
    {
     "file": "tests/out/calaudit-w249-diag.json",
-    "stableSha256": "ad9a7901396c33759bb22c221ad43c7a86df84234eefdacc61748a0d47b6efbe",
+    "stableSha256": "3d43e40c902775c006874554f02f203a90bbf028bfe63cec9b713d52d009da40",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/carriedOverFrom",
@@ -239,7 +239,7 @@
    },
    {
     "file": "tests/out/pn1-w285b.json",
-    "stableSha256": "05ba0d5e2cd106c6704af4487971ee0a5e4db94aca79a827e44bbfc0a30ac5e2",
+    "stableSha256": "4a3b334d2e22515d01922592a9c7541fc499b09b6ff7a28647136b2fd7c86865",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -303,5 +303,5 @@
   "較正した",
   "帯の中なら合格"
  ],
- "elapsedS": 4.164
+ "elapsedS": 2.612
 }

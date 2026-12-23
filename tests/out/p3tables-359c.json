@@ -83,7 +83,7 @@
    "version": "w322b-binbooks-2",
    "libVersion": "w322b-binbooks-lib-2",
    "wave": "第322便b",
-   "generatedAt": "2026-12-20T08:37:33.541Z",
+   "generatedAt": "2026-12-22T00:31:29.371Z",
    "codeSha256": "df8985a2457ae726614ac3005f94a7df4308497e936e78b150d54653e4cb9a1b",
    "ok": true
   }
@@ -3455,46 +3455,46 @@
    "wallSec": 0.001
   },
   "build": {
-   "wallSec": 0.011
+   "wallSec": 0.01
   },
   "check": {
-   "wallSec": 0.013
+   "wallSec": 0.012
   },
   "mutate": {
-   "wallSec": 0.064
+   "wallSec": 0.071
   }
  },
- "elapsedS": 0.203,
+ "elapsedS": 0.221,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第359便c",
   "target": "tests/lib-w359c-p3tables.mjs",
   "targetSha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
-  "generatedAt": "2026-12-20T12:45:24.481Z",
+  "generatedAt": "2026-12-22T04:40:04.109Z",
   "inputs": [
    {
     "file": "tests/out/convbody-347b.json",
     "bytes": 67227,
     "sha256": "dc93ed578d6d027ca73aedcc0114f7d787f5dddf7c0093716a2ae5264a2ed18e",
-    "mtime": "2026-12-20T05:12:54.719Z"
+    "mtime": "2026-12-21T14:19:39.947Z"
    },
    {
     "file": "tests/out/draglong-347d.json",
     "bytes": 47155,
     "sha256": "f496abd63660af76fb30de26bf85c5501be4cceeda341a68b2e9a12ce27b26c5",
-    "mtime": "2026-12-20T05:12:54.743Z"
+    "mtime": "2026-12-21T14:19:39.967Z"
    },
    {
     "file": "tests/out/spintorque-347e.json",
     "bytes": 149214,
     "sha256": "3f06ae5055d139be601e3a6b41f00fd575f86702b83b1b4e6a97293bb0b973c4",
-    "mtime": "2026-12-20T05:12:54.931Z"
+    "mtime": "2026-12-21T14:19:40.131Z"
    },
    {
     "file": "tests/out/binbooks-w322b.json",
-    "bytes": 93887,
-    "sha256": "3455083744208f0121f4c1afbd954cdba9c947c39d8e3d6db15d7d6df987872d",
-    "mtime": "2026-12-20T08:37:33.542Z"
+    "bytes": 93885,
+    "sha256": "d71254b83f43206575883747c26f8bbcc52f35db9e52d50648639abab57c4fec",
+    "mtime": "2026-12-22T00:31:29.373Z"
    }
   ],
   "code": [
@@ -3502,25 +3502,25 @@
     "file": "tests/exp-w359c-p3tables.mjs",
     "bytes": 9703,
     "sha256": "e00e394f493c002b0fdb495dcf86d1f91bbcbe5f0213d6e1f38131461561bcf3",
-    "mtime": "2026-12-20T05:12:54.563Z"
+    "mtime": "2026-12-21T14:19:39.811Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-20T05:12:54.607Z"
+    "mtime": "2026-12-21T14:19:39.851Z"
    },
    {
     "file": "tests/lib-w359c-p3tables.mjs",
     "bytes": 29669,
     "sha256": "b5b69f89e351e816aab940fb9db72b35ba5a70f41418a463eba05c007e9d27d0",
-    "mtime": "2026-12-20T05:12:54.647Z"
+    "mtime": "2026-12-21T14:19:39.883Z"
    }
   ],
   "codeSha256": "2c0ec75f9ead639b26e8b73247e2b36703afcb775848b83f5d089af258a535d8",

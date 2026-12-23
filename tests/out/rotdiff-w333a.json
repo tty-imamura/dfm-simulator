@@ -3,7 +3,7 @@
  "libVersion": "w333a-rotdiff-lib-1",
  "generator": "tests/exp-w333a-rotdiff.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "reuseFrom": null,
  "declTail": {
   "sum2": {
@@ -20876,22 +20876,22 @@
  },
  "timing": {
   "pure": {
-   "wallSec": 0.342
+   "wallSec": 0.419
   },
   "books": {
-   "wallSec": 0.343
+   "wallSec": 0.42
   },
   "columns": {
-   "wallSec": 0.673
+   "wallSec": 0.697
   },
   "dragSpin": {
-   "wallSec": 0.674
+   "wallSec": 0.697
   },
   "equiv": {
-   "wallSec": 0.701
+   "wallSec": 0.728
   },
   "align": {
-   "wallSec": 0.88
+   "wallSec": 0.943
   }
  },
  "gates": {
@@ -20903,19 +20903,19 @@
   "alignTable": true
  },
  "ok": true,
- "elapsedS": 2.578,
+ "elapsedS": 2.631,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第333便a",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T12:45:11.725Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:39:49.307Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -20923,61 +20923,61 @@
     "file": "tests/exp-w333a-rotdiff.mjs",
     "bytes": 26478,
     "sha256": "c6bab4f2b161fa0e62b6e7fec4eeaeecd608bab0fca7eb2729a15f8d84b0139f",
-    "mtime": "2026-12-20T05:12:54.551Z"
+    "mtime": "2026-12-21T14:19:39.799Z"
    },
    {
     "file": "tests/lib-w333a-rotdiff.mjs",
     "bytes": 28077,
     "sha256": "467f2829bf0e9d28d2c988d8b2bfa413ee9420ca9ea10f0c47e03be808ceb5ed",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/exp-w332a-eqband.mjs",
     "bytes": 46334,
     "sha256": "942e9ed9679c9c08b5a55c2ac8901ae50a6fa701ce09e488737528e6b6b38e01",
-    "mtime": "2026-12-20T05:12:54.551Z"
+    "mtime": "2026-12-21T14:19:39.799Z"
    },
    {
     "file": "tests/lib-w332a-eqband.mjs",
     "bytes": 47971,
     "sha256": "9be3334518065ac9cffba8a37a9034ded7fee5dc0255876b9b3808ec23fc99e2",
-    "mtime": "2026-12-20T05:12:54.603Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w331c-k1scale.mjs",
     "bytes": 37022,
     "sha256": "d43190711c382b88956c5291431c4142dc4cc3188f067f39dcfcd626cdf03ada",
-    "mtime": "2026-12-20T05:12:54.599Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w330b-dragweight.mjs",
     "bytes": 43091,
     "sha256": "16dc19e6e053fecf8c9dbb0a137009d99ee313575952dee677e5980c062338eb",
-    "mtime": "2026-12-20T05:12:54.599Z"
+    "mtime": "2026-12-21T14:19:39.843Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "c3b3c9d734c70defabeeb33c00dc48b0b21e49211455ab4cb8a2bd9bc7d9e80b",
@@ -21016,11 +21016,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1359,
-   "segments": 1190,
-   "closureShare": 0.2848
+   "names": 1362,
+   "segments": 1193,
+   "closureShare": 0.2841
   },
-  "scopeSha256": "5aa5dcb9ccf5f13bea56d98c5ce3f9e049badf690637e7d91382d84d1b9277d4",
+  "scopeSha256": "174daedbd4c65d30f0d13f463f8382b86a96bea8856f399fe542b5abe5c6e2c3",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

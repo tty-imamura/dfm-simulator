@@ -2279,6 +2279,35 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.keplerdesk370f docs.keplerdesk370f"
 #   (behavior.doppler1d371e —— 読み口 HP.dfmDoppler1d と器の正本の列がビットで同じ・零試験・拒否の文・計算の物理に繋がない / behavior.boxrotlong371e —— 記録の欄 long の形・門は今のまま)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.doppler1d371e behavior.boxrotlong371e"
 # ==== 第371便e の塊(ここまで)====
+# ==== 第372便a の塊(ここから)====
+# 第372便a(統括の検証項目 R587 —— 自転 0 の受け手は gyro の入口を通らず、軸引きずりの回しでそのまま運ばれる): 枝 a の新設 2 本
+#   (behavior.gyrozero372a —— html の入口の字・正本の Z9 の欄・軽い測り直しと否定の対照 / docs.gyrozero372a —— PHYSICS〔第372便a〕・この塊)と、器 gyro-368a の版上げ(Z9 の期待と軸の欄)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.gyrozero372a docs.gyrozero372a behavior.gyro368a"
+# ==== 第372便a の塊(ここまで)====
+# ==== 第372便b の塊(ここから)====
+# 第372便b(統括の検証項目 R589 —— 本 🪞 の作り直しと、光ファイバージャイロ〈円周〉の本 ➿ ringFogToy・読み口 HP.dfmRingPhase): 枝 b の新設 3 本
+#   (behavior.ring372b —— 器を作り直して正本と同じ・門・別に書いた閉じた式・本の形・段と例外と終了コードの一覧 / docs.ring372b —— PHYSICS〔第372便b〕・AI_SPEC・この塊・書かない語 /
+#   behavior.mmDrag372b —— 干渉計の主の規約 fieldDistance・比べる列・取り下げた定義の列・割る波長の定数)と、期待を版上げした behavior.mmPhaseCount・behavior.mmPhaseDef369m・docs.mmPhaseDef369m
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.ring372b docs.ring372b behavior.mmDrag372b behavior.mmPhaseCount behavior.mmPhaseDef369m docs.mmPhaseDef369m"
+# ==== 第372便b の塊(ここまで)====
+# ==== 第372便c の塊(ここから)====
+# 第372便c(回る箱の本 🌀 の作り直し —— 箱の運び universeBox.carry:"self"): 枝 c の新設 3 本(behavior.boxcarry372c —— 器を走らせ直して正本と同じ・受理と拒否・
+#   鍵の無い本は新しい道を通らない・状態の契約・変異 / behavior.boxlight372c —— 空の箱の光・箱だけでない場の光は回さない・描画の光線の警告 /
+#   docs.boxcarry372c —— 本の文・理論の文 T10・段の行・.gitignore・この塊・PHYSICS〔第372便c〕)。凍結の写しを読む世代へ切り替えた behavior.boxrot369q・docs.boxrot369q・
+#   behavior.boxrotlong371e は、第369便q・第371便e の塊が既に足している(二重に足さない)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxcarry372c behavior.boxlight372c docs.boxcarry372c"
+# ==== 第372便c の塊(ここまで)====
+# ==== 第372便e の塊(ここから)====
+# 第372便e(統括の検証項目 R588 —— 光のドップラー効果の読み口と器を 2026-12-14 の並びの式と 2026-12-16 の手順へ戻した): 枝 e の新設 1 本
+#   (docs.doppler372e —— PHYSICS〔第372便e〕・この塊)と、版上げ(behavior.doppler1d371e —— 比べる相手を新しい列へ)・器 dopplershift-370d の版 -3
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.doppler372e behavior.doppler1d371e behavior.dopplershift370d"
+# ==== 第372便e の塊(ここまで)====
+# ==== 第372便h の塊(ここから)====
+# 第372便h(統括の検証項目 R592 —— 名の改名〈並進引きずり → 運動引きずり 2026-12-14・パワーボール → ジャイロボール 2026-12-19〉): 新設 1 本
+#   (lint.renameResidue372 —— 宣言 tests/data-w372h-rename.json の名指しの範囲に前の名が 0・除く物は原仮定者の文の行と字だけ・変異)。
+#   照らす名を替えた在位の鍵(lint.terms334f・lint.terms335g・docs.report142_342f・lint.diskDragName346b・docs.report145ans10_348a・behavior.keplerdesk370f)は、各便の塊が既に足している
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.renameResidue372"
+# ==== 第372便h の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

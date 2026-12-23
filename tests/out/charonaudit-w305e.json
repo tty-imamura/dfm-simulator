@@ -3,26 +3,26 @@
   "provenanceVersion": "w272e-1",
   "wave": "第305便e",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T08:51:02.637Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T00:53:46.437Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "paper/data/solar-observations.csv",
     "bytes": 600819,
     "sha256": "56e194b1d39a0512ec18c77b8248bf894ce5454a2dfebaeb6305e94cfba89ff2",
-    "mtime": "2026-12-20T05:12:54.471Z"
+    "mtime": "2026-12-21T14:19:39.728Z"
    },
    {
     "file": "tests/data-w306e-decl305.json",
     "bytes": 9357,
     "sha256": "d1f905caef307d86aae81e7681254b9c8bb8f4e0243564c28280f247752c181a",
-    "mtime": "2026-12-20T05:12:54.487Z"
+    "mtime": "2026-12-21T14:19:39.741Z"
    }
   ],
   "code": [
@@ -30,31 +30,31 @@
     "file": "tests/exp-w305e-charonaudit.mjs",
     "bytes": 33107,
     "sha256": "434cb11451186aead9a3f4f54c445ab568e93fafa0fac8938aadf7fb488b7eec",
-    "mtime": "2026-12-20T05:12:54.539Z"
+    "mtime": "2026-12-21T14:19:39.787Z"
    },
    {
     "file": "tests/lib-w306e-pre.mjs",
     "bytes": 6131,
     "sha256": "aab5d86cdd4d70fd771157ecf398e4008c95aebe5d86665a6bfd7915b44d4e21",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "024076f7365555ca67da7ba6777c8e55a6fdabfe4f748cceadaa8b2239d0bd11",
@@ -83,11 +83,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1351,
-   "segments": 1182,
-   "closureShare": 0.2822
+   "names": 1354,
+   "segments": 1185,
+   "closureShare": 0.2815
   },
-  "scopeSha256": "9a03662242a19f20ba5799d65a7d7c660cceeb00e664821164ec7cd40b5e81b6",
+  "scopeSha256": "3b7485c8c882806a7e129e6136c050b094db7e8167e8af04dddd6a2f9649ae96",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -268,7 +268,7 @@
   "rows": [
    {
     "eps": 0.01,
-    "wallSec": 4.152,
+    "wallSec": 3.99,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -292,7 +292,7 @@
    },
    {
     "eps": 0.005,
-    "wallSec": 4.792,
+    "wallSec": 4.223,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -316,7 +316,7 @@
    },
    {
     "eps": 0.0025,
-    "wallSec": 5.042,
+    "wallSec": 4.116,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -372,7 +372,7 @@
    "M1": 551863.6598934275,
    "late": 551863.6598878212,
    "M4": 551863.6598945792,
-   "wallSec": 9.335
+   "wallSec": 7.917
   },
   "diffs": {
    "rev2MinusM1": -8.83941538631916e-7,
@@ -385,7 +385,7 @@
  "band": {
   "rows": [
    {
-    "wallSec": 4.272,
+    "wallSec": 4.417,
     "dt": 0.16,
     "steps": 2759319,
     "revN": 8,
@@ -408,7 +408,7 @@
     }
    },
    {
-    "wallSec": 8.591,
+    "wallSec": 8.161,
     "dt": 0.08,
     "steps": 5518637,
     "revN": 8,
@@ -431,7 +431,7 @@
     }
    },
    {
-    "wallSec": 20.678,
+    "wallSec": 16.98,
     "dt": 0.04,
     "steps": 11037274,
     "revN": 8,
@@ -578,5 +578,5 @@
   "「観測と一致した」",
   "「時計の換算で合った」"
  ],
- "elapsedS": 137.91
+ "elapsedS": 118.455
 }

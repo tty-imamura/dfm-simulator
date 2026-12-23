@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第288便c",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T07:05:31.293Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-21T23:11:12.570Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    }
   ],
   "code": [
@@ -18,49 +18,49 @@
     "file": "tests/exp-w288c-pairfuse.mjs",
     "bytes": 17302,
     "sha256": "3c8c2b03d2369f8213c76b812ffbcffa0a7f33982c0c78a376db3dc58456e22e",
-    "mtime": "2026-12-20T05:12:54.527Z"
+    "mtime": "2026-12-21T14:19:39.775Z"
    },
    {
     "file": "tests/exp-w287a-growth.mjs",
     "bytes": 39315,
     "sha256": "b9f02812b2afd4f46124da09e6cdc6b628f6d90e4cd112227d285ac04dcc4aa7",
-    "mtime": "2026-12-20T05:12:54.527Z"
+    "mtime": "2026-12-21T14:19:39.775Z"
    },
    {
     "file": "tests/lib-w287a-growth.mjs",
     "bytes": 6124,
     "sha256": "53e5bc1d6bd8d7645ec35035dfc1131d35d3ccd34cb3dc6e63dd093553f2f589",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/exp-w286a-cluster.mjs",
     "bytes": 33707,
     "sha256": "e632d5b08153f65bb6ce03c3055fcc4c83b4a4936f7d5fc4448be45658adfce1",
-    "mtime": "2026-12-20T05:12:54.527Z"
+    "mtime": "2026-12-21T14:19:39.775Z"
    },
    {
     "file": "tests/exp-w283f-cluster.mjs",
     "bytes": 32819,
     "sha256": "f2486e54c636e479f0328968b3e4f17eef3cf621e3845d9a3b8c7a68f61ab5df",
-    "mtime": "2026-12-20T05:12:54.527Z"
+    "mtime": "2026-12-21T14:19:39.771Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "b27f4497ee162cd9880916666b6996e7cb9a46d6cd0d8ec1c032e42d4fb8678d",
@@ -128,11 +128,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1339,
-   "segments": 1170,
-   "closureShare": 0.2807
+   "names": 1342,
+   "segments": 1173,
+   "closureShare": 0.28
   },
-  "scopeSha256": "63674795dd315009edf3230cc9233116b3382fd58f343ce031819c9432e5025f",
+  "scopeSha256": "174ee9e190da328c572f441d2b5c4941aa9d85c20c798895002036f2fe342b73",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -153,10 +153,10 @@
     "stop": null,
     "nCap": null,
     "off": {
-     "wallSec": 3.720356578
+     "wallSec": 2.94349532
     },
     "on": {
-     "wallSec": 1.455650646
+     "wallSec": 1.320247834
     }
    },
    {
@@ -172,10 +172,10 @@
     "stop": null,
     "nCap": null,
     "off": {
-     "wallSec": 10.093177302
+     "wallSec": 9.116495263
     },
     "on": {
-     "wallSec": 3.743740761
+     "wallSec": 3.689080525
     }
    },
    {
@@ -191,10 +191,10 @@
     "stop": null,
     "nCap": 1,
     "off": {
-     "wallSec": 0.733473815
+     "wallSec": 0.638567569
     },
     "on": {
-     "wallSec": 0.231589476
+     "wallSec": 0.255189172
     }
    },
    {
@@ -210,10 +210,10 @@
     "stop": null,
     "nCap": null,
     "off": {
-     "wallSec": 3.069374774
+     "wallSec": 2.695539081
     },
     "on": {
-     "wallSec": 3.59808771
+     "wallSec": 2.57896258
     }
    }
   ],
@@ -240,10 +240,10 @@
     "resultSha": "4b822c211dff5b55500988f7960ec5d53af46c909f5c2e71f79f940527ea017c",
     "sameResult": true,
     "off": {
-     "wallSec": 10.803
+     "wallSec": 6.771
     },
     "on": {
-     "wallSec": 2.931
+     "wallSec": 2.94
     }
    },
    {
@@ -253,10 +253,10 @@
     "resultSha": "be446ff4e41dd77841891da1ea7aa8f479c3cc4b468a0c57c4d8999adb31c461",
     "sameResult": true,
     "off": {
-     "wallSec": 10.483
+     "wallSec": 6.505
     },
     "on": {
-     "wallSec": 5.656
+     "wallSec": 2.821
     }
    },
    {
@@ -266,19 +266,19 @@
     "resultSha": "5a44f54fc1e91a3629a4415b3ee4fbce643d1b882c34801dafabbdf8155af033",
     "sameResult": true,
     "off": {
-     "wallSec": 13.869
+     "wallSec": 6.989
     },
     "on": {
-     "wallSec": 5.005
+     "wallSec": 2.676
     }
    }
   ],
   "steps": 26588,
   "off": {
-   "wallSec": 35.155
+   "wallSec": 20.265
   },
   "on": {
-   "wallSec": 13.591999999999999
+   "wallSec": 8.437000000000001
   },
   "ok": true
  },
@@ -346,10 +346,10 @@
    "steps": 26588,
    "sameResult": true,
    "off": {
-    "wallSec": 35.155
+    "wallSec": 20.265
    },
    "on": {
-    "wallSec": 13.591999999999999
+    "wallSec": 8.437000000000001
    }
   },
   "jeans": {
@@ -364,6 +364,6 @@
   },
   "note": "壁時計は同じ機械・同じ時間帯の OFF/ON(機械の負荷で動く —— 鍵 wallSec は安定 hash の除外語彙)。改善率は同じ N・同じ門でだけ"
  },
- "elapsedS": 160.73,
+ "elapsedS": 112.484,
  "ok": true
 }

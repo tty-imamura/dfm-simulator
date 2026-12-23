@@ -3910,6 +3910,16 @@ export const REGEN_STEPS = [
     note: '第369便q: 回る背景の箱(箱の Ω)と回転を 0 にした写しの 1/4 回転の相対の量(位置・速さ・時計の比)/kFrame 0 の写しの輪の飛び/共動の輪の保ち/走り直しの指紋/'
       + '読み(箱の座標での光子のずれ・運動量とエネルギーの変化・座標変換慣性の追従比)' }),
   // ==== 第369便q の塊(ここまで)====
+  // ==== 第372便c の塊(ここから)====
+  // ---- 第372便c(原仮定者の文(2026-12-20)「…つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」):
+  //   **箱の運び(universeBox.carry:"self")の本 🌀 boxrot の器**(段 boxcarry-372c —— 正本 tests/out/boxcarry-w372c.json・lib tests/lib-w372c-boxcarry.mjs)。
+  //   html を読む(loadHtmlHeadless —— 受理器・build・步をそのまま)・引く本は 🌀 の 1 本(presets ["boxrot"])。他の正本は読まない。1 プロセス。所要は第372便c の枝の実測 4 s
+  S('boxcarry-372c', 'node tests/exp-w372c-boxcarry.mjs', ['tests/out/boxcarry-w372c.json'], 5, { secSource: 'w372c-branch', node: true, after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '本と写しの 1/4 回転・粒 1 つの写し(質量 6 × 置き方 3 × 精度 2)の 1 回転・空の箱の光を全部走らせて門にする(短い窓を持たない —— 全部で 4 s の桁)',
+    volatilePaths: { 'tests/out/boxcarry-w372c.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第372便c: 箱だけを回す・並進する時の運び(U = v + χ(u_B − v))/質量 0 の粒の位置の差と 1 次の刻みの誤差の式/遅れ = 1 − χ(質量 6 つ・丸めの幅)/'
+      + '空の箱の光(1 次の項 Ω·Δt と相対 1e-2 —— 2026-12-21 に言い直した宣言)/kFrame 0 の写しの飛び/本の粒の保ち/走り直しの指紋' }),
+  // ==== 第372便c の塊(ここまで)====
   // ==== 第369便m の塊(ここから)====
   // ---- 第369便m(統括の検証項目 R572): **🪞 mmPhaseToy(水平の面の回転台)と定義の器 HP.dfmMMPhaseDef の器**(段 mmphasedef-369m —— 正本 tests/out/mmphasedef-w369m.json・
   //   lib tests/lib-w369m-mmphasedef.mjs)。12 の方位の腕の長さ・直交・器の位相の差/殺しの試験/stretch との一致/比べる列の名/到着の時刻の差。html だけを読む・1 プロセス。
@@ -3918,8 +3928,19 @@ export const REGEN_STEPS = [
     after: [],
     quickVerify: false, quickVerifyWhy: '本 1 本の 12 の方位と純関数の数を全部数えても 2 s の桁で、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/mmphasedef-w369m.json': META_RUN.concat(['/elapsedS']) },
-    note: '第369便m: 門 14(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
+    note: '第369便m: 門 18(12 の方位の床 —— 状態の単精度から宣言・殺しの試験 1e-12・stretch 6/6/0・classicalMedium と旧名のビット同一・到着の時刻の差 3.669205e-16 s)' }),
   // ==== 第369便m の塊(ここまで)====
+  // ==== 第372便b の塊(ここから)====
+  // ---- 第372便b(統括の検証項目 R589): **光ファイバージャイロ(円周)の読み口 HP.dfmRingPhase と本 ➿ ringFogToy の器**(段 ring-372b —— 正本 tests/out/ring-w372b.json・
+  //   lib tests/lib-w372b-ring.mjs)。静止・台と場ごとの移動で差 0/台に固定・台の回転(版 2 の主 —— 場は回転と一緒に回らない)と回転だけの差の宣言の値・
+  //   積分と閉じた式の一致(相対 1e-12)/符号/巻き数/正対照/比べる列(場が台と一緒に回る割合 1・0.5)/決定性/本の形。
+  //   記録だけの行(円周を場に対して移動させる置き方・λ₀ で割る数ほか)。html だけを読む・1 プロセス。ほかの段の正本も lib も読まない。所要は第372便b の枝の実測 22 s
+  S('ring-372b', 'node tests/exp-w372b-ring.mjs', ['tests/out/ring-w372b.json'], 22, { secSource: 'w372b-branch', node: true,
+    after: [],
+    quickVerify: false, quickVerifyWhy: '純関数の 2 方向の積分(1 周 40000 歩)を 20 行ほど数えて 20 s の桁で、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/ring-w372b.json': META_RUN.concat(['/elapsedS']) },
+    note: '第372便b(版 2): 門 15(受けない入力・主の割る波長と kR 0・静止 0・移動 0・台に固定・台の回転 25.386607・回転だけ 1.269330/25.386607・積分と閉じた式 1e-12・符号・巻き数・正対照 0.2・比べる列 割合 1 で 0・0.5 で 12.597865・決定性・本の形・走り直し)' }),
+  // ==== 第372便b の塊(ここまで)====
   // ==== 第370便a の塊(ここから)====
   // ---- 第370便a: **論文 2 の 2 つの検査の器**(段 carryforms-370a —— 正本 tests/out/carryforms-w370a.json)。自己を運ぶ式の 2 つの書き方(分子に自分を入れた平均と v を分けた形)の差 6 群 × 2000 組/
   //   否定の対照/玩具/天体が 2 つ(回る枠 4 配置と足した場合 36・並進の枠)/公開の lib carriedVelocity の列。html を読まない純関数・入力のファイルは無い・1 プロセス。
@@ -4661,6 +4682,11 @@ export const EXTERNAL_VOLATILE = {
   //   現行の正本 emonly-300b の入力)
   'tests/data-w336a-sun3d299b.json': [],
   // ==== 第336便a の塊(ここまで)====
+  // ==== 第372便c の塊(ここから)====
+  // 第372便c: 箱の運びで作り直す前の 🌀 boxrot(座標変換慣性)の宣言の凍結の写し(tests/exp-w369q-boxrot.mjs が読む —— 書き換えない・除く欄は無い。
+  //   正本 boxrot-w369q の入力と QA behavior.boxrot369q・docs.boxrot369q・behavior.boxcarry372c の入力)
+  'tests/data-w372c-boxrot-old.json': [],
+  // ==== 第372便c の塊(ここまで)====
 };
 
 /** 第282便e: 正本(相対パス)の除外 Pointer —— 書く段の宣言の和 + 表の外の宣言。**宣言が無ければ []**(除外なし)。 */

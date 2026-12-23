@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第275便b",
   "target": "beta/index.html",
-  "targetSha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-  "generatedAt": "2026-12-21T00:11:21.648Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T04:38:49.232Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831291,
-    "sha256": "772e3ef5383ed13a6e6bf67684d22105433134c5020095e78f7e676773b6a9c6",
-    "mtime": "2026-12-20T23:40:19.820Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734300,
-    "sha256": "d2a812e2742d597c59c2b0b3a12660c860a5e7d2d1b17164a5975154965944dc",
-    "mtime": "2026-12-20T23:54:28.000Z"
+    "bytes": 1732798,
+    "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
+    "mtime": "2026-12-21T23:11:54.313Z"
    }
   ],
   "code": [
@@ -24,25 +24,25 @@
     "file": "tests/exp-w275b-d0audit.mjs",
     "bytes": 25665,
     "sha256": "aa0a9a8bccdd8fbca78436fa952c15846f05a9500ee65d24f31993334c9328bc",
-    "mtime": "2026-12-20T05:12:54.519Z"
+    "mtime": "2026-12-21T14:19:39.767Z"
    },
    {
     "file": "tests/lib-w275b-dsplit.mjs",
     "bytes": 10918,
     "sha256": "0320d33c45339e747b2095a3fa57cffc22b77800afb878f561210588bccc9440",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    }
   ],
   "codeSha256": "c66261a9e9696fe8da7d1b428cbe45729c37ee5e6979ce207677959f8f2ecc40",
@@ -63,16 +63,16 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1335,
-   "segments": 1166,
-   "closureShare": 0.2793
+   "names": 1338,
+   "segments": 1169,
+   "closureShare": 0.2786
   },
-  "scopeSha256": "83da696c668b377d7a3be85b10b4cce177c4da460d318fd9765ccd0ac7250579",
+  "scopeSha256": "c5a1f3fb9a9d606c7d8976ab4c0d1e628e7883988515d990af6451f54f5cdf52",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "dda635bf59d6386b72aef11eb95e68966d8d8d27709c38fe1fc399cfc60fbd2f",
+    "stableSha256": "2cd096d92681c3d8351d7bd752a55143388c3b7f6b2f10e707d4f547ea48ac6c",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -136,7 +136,7 @@
    },
    {
     "file": "tests/out/calaudit-w249-diag.json",
-    "stableSha256": "ad9a7901396c33759bb22c221ad43c7a86df84234eefdacc61748a0d47b6efbe",
+    "stableSha256": "3d43e40c902775c006874554f02f203a90bbf028bfe63cec9b713d52d009da40",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/carriedOverFrom",
@@ -2084,7 +2084,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.32,
+     "wallSec": 0.504,
      "rev2Sec": 19413888.609576274,
      "residPct": -0.001430864544999472,
      "sigma": null
@@ -2120,7 +2120,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.527,
+     "wallSec": 0.656,
      "rev2Sec": 19413888.581042584,
      "residPct": -0.0014310115185500732,
      "sigma": null
@@ -2156,7 +2156,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.97,
+     "wallSec": 1.143,
      "rev2Sec": 19413888.5738127,
      "residPct": -0.0014310487587955456,
      "sigma": null
@@ -2202,7 +2202,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.242,
+     "wallSec": 0.385,
      "rev2Sec": 19413888.609576274,
      "residPct": -0.001430864544999472,
      "sigma": null
@@ -2238,7 +2238,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.485,
+     "wallSec": 0.717,
      "rev2Sec": 19413888.581042584,
      "residPct": -0.0014310115185500732,
      "sigma": null
@@ -2274,7 +2274,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.947,
+     "wallSec": 1.296,
      "rev2Sec": 19413888.5738127,
      "residPct": -0.0014310487587955456,
      "sigma": null
@@ -2320,7 +2320,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.229,
+     "wallSec": 0.293,
      "rev2Sec": 19413888.609576274,
      "residPct": -0.001430864544999472,
      "sigma": null
@@ -2356,7 +2356,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.466,
+     "wallSec": 0.644,
      "rev2Sec": 19413888.581042584,
      "residPct": -0.0014310115185500732,
      "sigma": null
@@ -2392,7 +2392,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.918,
+     "wallSec": 1.18,
      "rev2Sec": 19413888.5738127,
      "residPct": -0.0014310487587955456,
      "sigma": null
@@ -2422,7 +2422,7 @@
       "kFrame": 0,
       "softening": 0.05
      },
-     "wallSec": 0.072,
+     "wallSec": 0.099,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2441,7 +2441,7 @@
       "kFrame": 0,
       "softening": 0.05
      },
-     "wallSec": 0.071,
+     "wallSec": 0.106,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2460,7 +2460,7 @@
       "kFrame": 0,
       "softening": 0.05
      },
-     "wallSec": 0.071,
+     "wallSec": 0.091,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2506,7 +2506,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.479,
+     "wallSec": 0.62,
      "rev2Sec": 19414266.578568034,
      "residPct": 0.000516007568758472,
      "sigma": null
@@ -2542,7 +2542,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.673,
+     "wallSec": 0.794,
      "rev2Sec": 19414254.920992166,
      "residPct": 0.0004559608192463727,
      "sigma": null
@@ -2578,7 +2578,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 1.207,
+     "wallSec": 1.76,
      "rev2Sec": 19414249.618583973,
      "residPct": 0.00042864876225119446,
      "sigma": null
@@ -2620,7 +2620,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.328,
+     "wallSec": 0.466,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2652,7 +2652,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.652,
+     "wallSec": 1.08,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2684,7 +2684,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 1.318,
+     "wallSec": 1.707,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2730,7 +2730,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.306,
+     "wallSec": 0.373,
      "rev2Sec": 19413890.993608918,
      "residPct": -0.0014185846840195462,
      "sigma": null
@@ -2766,7 +2766,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 0.618,
+     "wallSec": 0.748,
      "rev2Sec": 19413890.96657364,
      "residPct": -0.0014187239394311865,
      "sigma": null
@@ -2802,7 +2802,7 @@
       "frameWeight": "share",
       "nBodies": 2
      },
-     "wallSec": 1.256,
+     "wallSec": 1.508,
      "rev2Sec": 19413890.960099872,
      "residPct": -0.0014187572850220766,
      "sigma": null
@@ -2832,7 +2832,7 @@
       "kFrame": 1,
       "softening": 0.05
      },
-     "wallSec": 0.154,
+     "wallSec": 0.206,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2851,7 +2851,7 @@
       "kFrame": 1,
       "softening": 0.05
      },
-     "wallSec": 0.097,
+     "wallSec": 0.121,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null
@@ -2870,7 +2870,7 @@
       "kFrame": 1,
       "softening": 0.05
      },
-     "wallSec": 0.097,
+     "wallSec": 0.158,
      "rev2Sec": null,
      "residPct": null,
      "sigma": null

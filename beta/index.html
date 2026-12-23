@@ -2117,7 +2117,7 @@ ja: {
   // 第298便a(原仮定者の裁定(第88報)・R165): 二次元の本の Z の宣言(coord2dZ)・三次元の HUD
   modeWarn_coord2dZ:(keys)=>"二次元の本(physics.coord 未宣言・\"2d\")に Z の宣言 "+keys+" —— 走行は二次元のまま(z は積分しない)。三次元で走らせるなら physics.coord:\"3d\" を宣言する。値は捨てていない。",
   hudDragLedger:(re,w)=>"引きずりの帳簿(semic): R_E="+re+"(W="+w+" —— 外部支持を含む帳簿の残差・刻みで 1 次に 0 へ)",   // 第302便d(R188)
-  hudSpin3:(rot,ax,k,w,md)=>"三次元の慣性決定力: 並進"+(rot? "・並進引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)" : "")+(ax? ((md==="sphere")? "・軸引きずり(球面 ½∇×u ×"+k+" —— 赤道で逆・軸上で同じ向き・|ω|max "+w+")" : (md==="bevel")? "・軸引きずり(鏡映 ×"+k+" —— 角度差の 2 倍で傾く軸・赤道で逆・45° で 90°・|ω|max "+w+")" : (md==="invsq")? "・軸引きずり(新則 invSq —— 鏡映 × sinθ × 受け手の近遠の差分 ×"+k+"・|ω|max "+w+")" : "・軸引きずり A_k="+k+"(|ω|max "+w+" —— 姿勢だけを回す)") : ""),   // 第309便a: md = "invsq"(新しい引きずり則)   // 第307便a: md = axialModel   // 第298便c(R167)
+  hudSpin3:(rot,ax,k,w,md)=>"三次元の慣性決定力: 並進"+(rot? "・運動引きずりの回転の分(前の定義の計算 —— 赤道で最大・軸上で 0)" : "")+(ax? ((md==="sphere")? "・軸引きずり(球面 ½∇×u ×"+k+" —— 赤道で逆・軸上で同じ向き・|ω|max "+w+")" : (md==="bevel")? "・軸引きずり(鏡映 ×"+k+" —— 角度差の 2 倍で傾く軸・赤道で逆・45° で 90°・|ω|max "+w+")" : (md==="invsq")? "・軸引きずり(新則 invSq —— 鏡映 × sinθ × 受け手の近遠の差分 ×"+k+"・|ω|max "+w+")" : "・軸引きずり A_k="+k+"(|ω|max "+w+" —— 姿勢だけを回す)") : ""),   // 第309便a: md = "invsq"(新しい引きずり則)   // 第307便a: md = axialModel   // 第298便c(R167)
   hudMeshDeprecated:"physics.spaceMesh(旧法則版の空間メッシュ)は廃止—— この本は退役の履歴として走る(新しく作る設定は慣性決定力 relativeDrag.law:\"inertial\" と三次元で)",   // 第298便c
   coord3dHaltCleared:"(設定は戻っています —— ▶ で再開)",
   coord3dHaltPause:(wa,wb,isAB)=>"三次元では未対応の設定で再生を止めました("+(isAB? "A: "+(wa||"—")+" / B: "+(wb||"—") : (wa||"—"))+")。その設定を 0/OFF に戻してから ▶ で再開してください(A/B は両側とも同じ時刻で止まっています)",
@@ -2791,7 +2791,7 @@ ja: {
   params:{D0:"背景決定力 D₀", q:"引きずり減衰 q", kRep:"スピン斥力 kRep", muF:"摩擦→スピン変換 muF", gammaN:"衝突減衰 γn", kappaS:"スピン拡散 S_k", kappaT:"時空係数 X_k", cLight:"基準光速 c_0", G:"基準重力 G_0", bM:"ウィーン定数 b_m", etaRad:"放射冷却 η_rad", pRad:"放射指数 p", cHeat:"熱容量 C(内部温度モード)", gravityX:"一様重力 g_x", gravityY:"一様重力 g_y", geoPN:"geoPN(目的の組)", kFrame:"空間引きずり kFrame", lambdaPN:"1PN補正 λ_PN", pnAlpha:"1PN係数 α(0.5=時間率のみ, 1.5=完全)", dispMag:"粒子表示倍率", timeScale:"時間経過倍率", softening:"ソフトニング ε"},
   paramDescs:{
     D0:"遠方宇宙が及ぼす決定力の底値(A5)。大きいほど空間が遠方に固定されて安定し、近くの質量による空間引きずり(kFrame)の効きが相対的に弱まる。0=遠方の錨なし(源が1つでもあれば χ=W/(W+D₀)→1 — 近くの質量だけが基準になる。源が1つも無い点では χ=0 に落とす)。",
-    q:"引きずり近似(kFrame と q)の、源の自転による回転の分が距離とともに弱まる速さの指数(E3: (R/(R+d))^q)。並進引きずりだけでなく、近距離での効きの違いも含む近似。大きいほど引きずりが天体の近くに限定される。",
+    q:"引きずり近似(kFrame と q)の、源の自転による回転の分が距離とともに弱まる速さの指数(E3: (R/(R+d))^q)。運動引きずりだけでなく、近距離での効きの違いも含む近似。大きいほど引きずりが天体の近くに限定される。",
     kRep:"スピン=熱を持つ粒子同士が押し合う力(A10/E5′)。この宇宙の「圧力」の正体で、熱いガスが膨らむ(🎈)のも対流(♨️)もこの力から生まれる。",
     muF:"接触した粒子のすべり(相対速度)をスピン=熱へ変換する摩擦の効率(A9/E9)。0にすると衝突しても加熱されない(💥で対照実験ができる)。",
     gammaN:"衝突の法線方向の減衰(跳ね返りの失われやすさ)。0=よく弾む、1=ぶつかると速度が失われやすい。失われたエネルギーは帳簿に記録される(T7)。",
@@ -2806,7 +2806,7 @@ ja: {
     gravityX:"画面全体に働く横方向の一様な外部重力場(v1.17)。決定力Wには寄与しないので、時計・光・引きずりを歪めずに「地上の実験室」を作れる。運動量は場との交換として帳簿に記録。",
     gravityY:"画面全体に働く縦方向の一様な外部重力場(既定の視点〔視点の傾き θ=+90〕では +y が画面の上 —— 下向きは負の値)。⚾自由落下・♨️対流・🧪浮力の「下向きの重力」はこれ。ビーカータグ(♨️🧪)は −0.031(換算 ≈9.8 m/s² の下向き — 旧日常較正を引き継ぎ)、日常タグ(⚾)は実値 −9.8(そのまま 9.8 m/s² の下向き)。0にすると無重力になる。",
     geoPN:"**目的の組**: 0: 汎用 / 1: 1PN準拠 / 2: 引きずり近似 / 3: 慣性決定力 / 4: 空間メッシュ(旧法則版 spaceMesh.lawVersion の置き場 —— 新しい物理ではない)。v2.0の測地線モード(E12)。1にすると、時計を遅らせるのと同じ ψ = X_k W から物質の運動を作用原理で導き、1PN補正が働く(☿)。同時に物質へのE6′引きずりは無効化(二重計上禁止)。2にすると v−u 統一測地線則(v2.0第2段階): u≠0 のまま導いた式で、フレーム輸送・渦度コリオリ(引きずりの正体)・1PN が一本の式から出る — kFrame=0 では kF0 の役割(λ_PN=1 ∧ kFrame=0)として geoPN=1 と同じ EIH 型の 1PN の経路へ送られる(v−u 則の式を u=0 に還元した結果ではなく kF0 の契約による。400 步の状態は 6 本で一致したが〔実測〕、法則として同一とは断言しない)。0=従来(legacy)。**geoPN は「主な用途」の分類で、モードが違っても制限はセーブ時の警告だけ**: 0=汎用(主に原理実証 —— physics.geodesic:true を宣言すると測地線〔1PN〕も使える —— 保存時に警告)/ 1=1PN準拠(観測再現の組・GR 1PN —— kFrame=0 以外は保存時に警告 —— kFrame>0 は GR 1PN に引きずりを重ねた実験設定として v−u 則で走る)/ 2=引きずり近似(q で近似 —— kFrame=1 以外は保存時に警告)/ 3=慣性決定力(引きずりを慣性決定力で計算 —— physics.relativeDrag.law:\"inertial\" が未宣言なら保存時に警告)/ 4=空間メッシュ(旧法則版の置き場 —— 旧法則版が走らない・慣性を重ねた・kFrame>0 で toyAllowDrag の明示が無いときは保存・読込で警告)。**走る法則は宣言から決まる**(測地線 ON ∧ kFrame=0 → EIH 型の 1PN・kFrame>0 → v−u 則・3 で旧法則版 physics.spaceMesh.lawVersion〔scalar/local/complex/vMinusU〕を宣言していればその旧法則版 —— 数値は従来どおり。scalar/local/complex は **3=トイ(慣性決定力場)**)。値は保存どおりに保存・再読込される(旧法則版の宣言が無い 3 も 3 のまま —— 測地線の法則で走り、HUD に law: を出す)。旧法則版の内部整合(トイは kFrame=0・spaceMesh の inertia/weave と排他・vMinusU は kFrame=0)は残すが、矛盾した宣言は拒否せず警告して旧法則版を無効化する(ステップ会計の geoToy:denied)。physics.spaceMesh.toyAllowDrag:true を宣言したサンプルだけは kFrame>0 のままトイが走り、**E6′ の追従キックと同じ步で重なる**(二重計上の可能性がある診断構成・HUD に overlay:drag)。vMinusU を宣言した 3 は**トイではなく速度分解の契約**(ẋ=v+u・v̇=a_space−Jᵀv —— 輸送経路 physics.meshVelocity・1PN の有無 pn・1PN が読む速度 pnVelocity・初期速度の意味 velocityMeaning を別々に宣言する)。",
-    kFrame:"質量が動く・回ると「近くの空間」(決定フレーム)ごと引きずり、そこにある物質と光を運ぶ効果の強さ(A4/A5/E6′)。kFrame と q の引きずりは「引きずり近似」(並進引きずりだけでなく、近距離での効きの違いも含む近似)。1=完全な相対空間、0=引きずりなしのニュートン的空間。銀河外縁の回転速度増強(T4)の主役。サンプル JSON の標準は **0 か 1 の二値**である(分数の補正はそのサンプル限りで予測に使えない)。0<kFrame<1 の分数は**値をそのまま保持**する。宣言 `physics.kFrameApprox`(「space-mesh-effective」= 空間メッシュの影響の実効近似 /「sample-only」= そのサンプル限り)が無い分数は、読み込み時と保存時に**警告 1 行**(実験設定であり予測に使えない)。現実較正クラス(sampleClass:calibration)でも受理し、**較正の合否の母集団には数えない**(判定器の側で除く)。旧版で読み込み時に 0/1 へ書き換えられたまま保存された値は、元の分数に戻せない。",
+    kFrame:"質量が動く・回ると「近くの空間」(決定フレーム)ごと引きずり、そこにある物質と光を運ぶ効果の強さ(A4/A5/E6′)。kFrame と q の引きずりは「引きずり近似」(運動引きずりだけでなく、近距離での効きの違いも含む近似)。1=完全な相対空間、0=引きずりなしのニュートン的空間。銀河外縁の回転速度増強(T4)の主役。サンプル JSON の標準は **0 か 1 の二値**である(分数の補正はそのサンプル限りで予測に使えない)。0<kFrame<1 の分数は**値をそのまま保持**する。宣言 `physics.kFrameApprox`(「space-mesh-effective」= 空間メッシュの影響の実効近似 /「sample-only」= そのサンプル限り)が無い分数は、読み込み時と保存時に**警告 1 行**(実験設定であり予測に使えない)。現実較正クラス(sampleClass:calibration)でも受理し、**較正の合否の母集団には数えない**(判定器の側で除く)。旧版で読み込み時に 0/1 へ書き換えられたまま保存された値は、元の分数に戻せない。",
     lambdaPN:"測地線モード(geoPN≥1 — geoPN=2 の a₁ₚₙ(w) 項も同じスイッチで制御)の1PN補正の強さ(0〜1の連続値)。1PN加速度は λ_PN/c₀² に比例するので、c₀を固定したまま1PN強度だけを較正できる。0にするとニュートン重力に戻り、楕円軌道が閉じる — ☿水星のA/B対照実験用。",
     pnAlpha:"1PN補正の強さの内訳(E12)。1.5=完全(GRのβ=γ=1相当 — 水星の前進42.98″/世紀の全量)、0.5=時間率のみ(前進が1/3になる)。V18〜V20で機械検証。",
     dispMag:"粒子の描画半径だけを拡大する表示専用の倍率(既定1)。観測値の半径(実単位サンプル)だと小さくて見辛い場合に使用する。接触判定・慣性・物理には一切影響しない — 純粋な虫めがね。",
@@ -3483,7 +3483,7 @@ en: {
   // wave 298a: Z declarations in a 2D book (coord2dZ) and the 3D HUD
   modeWarn_coord2dZ:(keys)=>"a 2D book (physics.coord undeclared or \"2d\") carries Z declarations "+keys+" - it still runs in 2D (z is not integrated). Declare physics.coord:\"3d\" to run in 3D. The values have not been discarded.",
   hudDragLedger:(re,w)=>"drag ledger (semic): R_E="+re+" (W="+w+" - residual of a ledger that includes external support; goes to 0 at first order in the step)",   // wave 302d (R188)
-  hudSpin3:(rot,ax,k,w,md)=>"3D inertial determinacy: translation"+(rot? ", rotational part of translational drag (the previous-definition computation - largest on the equator, zero on the axis)" : "")+(ax? ((md==="sphere")? ", axial drag (sphere half-curl x"+k+" - reversed on the equator, same sense on the axis; |omega|max "+w+")" : (md==="bevel")? ", axial drag (mirror x"+k+" - axis tilted by twice the angle; reversed on the equator, 90 deg at 45 deg; |omega|max "+w+")" : (md==="invsq")? ", axial drag (invSq law - mirror x sin(theta) x near-far difference across the receiver x"+k+"; |omega|max "+w+")" : ", axial drag A_k="+k+" (|omega|max "+w+" - turns the attitude only)") : ""),
+  hudSpin3:(rot,ax,k,w,md)=>"3D inertial determinacy: translation"+(rot? ", rotational part of motion dragging (the previous-definition computation - largest on the equator, zero on the axis)" : "")+(ax? ((md==="sphere")? ", axial drag (sphere half-curl x"+k+" - reversed on the equator, same sense on the axis; |omega|max "+w+")" : (md==="bevel")? ", axial drag (mirror x"+k+" - axis tilted by twice the angle; reversed on the equator, 90 deg at 45 deg; |omega|max "+w+")" : (md==="invsq")? ", axial drag (invSq law - mirror x sin(theta) x near-far difference across the receiver x"+k+"; |omega|max "+w+")" : ", axial drag A_k="+k+" (|omega|max "+w+" - turns the attitude only)") : ""),
   hudMeshDeprecated:"physics.spaceMesh (the legacy space-mesh law) is retired - this sample runs as retired history (new setups use the inertial determinacy relativeDrag.law:\"inertial\" in 3D)",
   coord3dHaltCleared:" (setting restored - press ▶ to resume)",
   coord3dHaltPause:(wa,wb,isAB)=>"Playback paused on a setting 3D does not support ("+(isAB? "A: "+(wa||"-")+" / B: "+(wb||"-") : (wa||"-"))+"). Set it back to 0/off, then press ▶ to resume (in A/B both sides stopped at the same time)",
@@ -4127,8 +4127,8 @@ en: {
     dispMag:"Display-only magnification of particle rendering radii (default 1). Use when real-unit radii are too small to see. Never affects contact physics, inertia or the simulation itself — a pure magnifying glass.",
     G:"Reference gravity G_0 (key G): this sample's reference value for the strength of mutual gravity between particles (some samples copy the gravitational constant G). In this universe gravity is the gradient of determinacy W (A6/E4: a=G_0∇W). Set 0 to switch self-gravity off (independent of the uniform field g_x/g_y).",
     D0:"Baseline determinacy contributed by the distant universe (A5). The larger it is, the more space is anchored far away — and the weaker the relative grip of nearby masses (kFrame drag). 0 = no distant anchor: wherever there is at least one source, chi = W/(W+D0) tends to 1 and only the nearby masses are the reference (at a point with no source at all, chi is held at 0).",
-    kFrame:"How strongly moving or spinning masses drag the 'nearby space' (the determinacy frame) along, carrying matter and light with it (A4/A5/E6′). The drag of kFrame and q is the 'drag approximation' (it covers not only the translational drag but also the difference in effect at short range). 1 = fully relational space, 0 = Newtonian rigid space. The lead actor of the outer-velocity enhancement in rotation curves (T4). IN A SAMPLE JSON THE STANDARD IS BINARY - 0 OR 1 (a fractional correction only holds for that one sample and cannot be used for prediction). A FRACTIONAL 0<kFrame<1 IS KEPT AS IT IS. Without the declaration physics.kFrameApprox ('space-mesh-effective' = an effective approximation of the space-mesh influence, or 'sample-only' = that sample only) a fraction gets ONE WARNING ON LOAD AND ON SAVE (an experimental setup, not usable for prediction). The reality-calibration class (sampleClass:calibration) accepts it too, and the calibration judge does NOT COUNT such a sample in the pass/fail population. A value that an older version rewrote to 0/1 on load and then saved cannot be restored to its original fraction.",
-    q:"Falloff exponent, with distance, of the rotation part (from the source's spin) of the drag approximation (kFrame and q) (E3: (R/(R+d))^q). An approximation that covers not only the translational drag but also the difference in effect at short range. Larger q confines the drag closer to the body.",
+    kFrame:"How strongly moving or spinning masses drag the 'nearby space' (the determinacy frame) along, carrying matter and light with it (A4/A5/E6′). The drag of kFrame and q is the 'drag approximation' (it covers not only the motion dragging but also the difference in effect at short range). 1 = fully relational space, 0 = Newtonian rigid space. The lead actor of the outer-velocity enhancement in rotation curves (T4). IN A SAMPLE JSON THE STANDARD IS BINARY - 0 OR 1 (a fractional correction only holds for that one sample and cannot be used for prediction). A FRACTIONAL 0<kFrame<1 IS KEPT AS IT IS. Without the declaration physics.kFrameApprox ('space-mesh-effective' = an effective approximation of the space-mesh influence, or 'sample-only' = that sample only) a fraction gets ONE WARNING ON LOAD AND ON SAVE (an experimental setup, not usable for prediction). The reality-calibration class (sampleClass:calibration) accepts it too, and the calibration judge does NOT COUNT such a sample in the pass/fail population. A value that an older version rewrote to 0/1 on load and then saved cannot be restored to its original fraction.",
+    q:"Falloff exponent, with distance, of the rotation part (from the source's spin) of the drag approximation (kFrame and q) (E3: (R/(R+d))^q). An approximation that covers not only the motion dragging but also the difference in effect at short range. Larger q confines the drag closer to the body.",
     kRep:"Repulsion between spinning (= hot) particles (A10/E5′) — the origin of 'pressure' in this universe. Hot gas inflating (🎈) and convection (♨️) are driven by this force.",
     muF:"Efficiency of converting sliding contact (relative velocity) into spin = heat (A9/E9). At 0, collisions no longer heat anything (try the 💥 contrast experiment).",
     gammaN:"Normal-direction damping of collisions (how easily bounce is lost). 0 = bouncy, 1 = collisions absorb velocity. The lost energy is ledgered (T7).",
@@ -4413,7 +4413,7 @@ const ACCEPT_REASONS = {
   // 第320便a(原仮定者の裁定(第122報)AN471・R262): 源のモーメントの半径 invSq.sourceMoment の受理の文
   "validateInvSq/physics.relativeDrag.invSq.sourceMoment": (a0)=>'physics.relativeDrag.invSq.sourceMoment は {kind:"J"|"obs"|"capObs", f?:{<天体の添字>: f}} —— 引きずる側(源)の回転と軸のモーメントの半径 R_src(J: R_obs√(5f/2)〔f は源の慣性係数 —— 天体ごとに宣言・宣言の無い天体は R_d のまま〕・obs: R_obs・capObs: min(R_obs, 6.5×10⁶ m))。受け手の R_d・並進の β・分母は変えない'+(a0? '(' + a0 + ')' : ''),
   "validateInvSq/physics.relativeDrag.invSq.sourceMoment#2": 'physics.relativeDrag.invSq.sourceMoment は K1 の規則の本(kernel:"k1"・rdRule:"kappaM")だけ・outerShell とは一緒にしない(外殻の源のモーメントは別の量)',
-  "validateRelativeDragInvSq/physics.relativeDrag.invSq.sourceMoment": 'physics.relativeDrag.invSq.sourceMoment は spinDrag(並進引きずりの回転の分か軸引きずり)と一緒にだけ(源のモーメントは回転と軸の項にだけ入る —— spinDrag の無い本では何もしない宣言)',
+  "validateRelativeDragInvSq/physics.relativeDrag.invSq.sourceMoment": 'physics.relativeDrag.invSq.sourceMoment は spinDrag(運動引きずりの回転の分か軸引きずり)と一緒にだけ(源のモーメントは回転と軸の項にだけ入る —— spinDrag の無い本では何もしない宣言)',
   "validatePreset/physics.relativeDrag.invSq.sourceMoment": (a0, a1)=>'physics.relativeDrag.invSq.sourceMoment.f の添字 '+a0+' の天体は R_src を置けない('+a1+' —— f は dragCore を宣言しない single の天体〔半径 radius > 0 —— 規則の R_d = Y_k m の天体〕だけ)',
   "validatePreset/physics.relativeDrag.invSq.sourceMoment#2": 'physics.relativeDrag.invSq.sourceMoment の kind:"capObs" は物理の単位の宣言 scaleExp {L, M} が要る(上限 6.5×10⁶ m を本の長さの単位へ換算する)',
   // 第321便d(決断事項 AN502・統括の検証項目 R269): f の添字の天体より前に 1 粒子でない天体(群)がある宣言の拒否の文
@@ -4469,7 +4469,7 @@ const ACCEPT_REASONS = {
   // ==== 第324便e の塊(ここまで)====
   "validateRelativeDragInvSq/msg": '{rot, axial, axialModel?, axialGain?, axialNorm?, axisHold?}',
   "validateRelativeDragInvSq/msg#2": (a0)=>'未知の鍵 '+a0,
-  "validateRelativeDragInvSq/rot": 'rot は "surfaceFlip"(並進引きずりの回転の分 —— 源の球の M2)か "off"',
+  "validateRelativeDragInvSq/rot": 'rot は "surfaceFlip"(運動引きずりの回転の分 —— 源の球の M2)か "off"',
   "validateRelativeDragInvSq/axial": 'axial は "on" か "off"',
   "validateRelativeDragInvSq/rot#2": 'rot と axial が両方 "off"(何もしない宣言は書かない)',
   "validateRelativeDragInvSq/axialCoupling": 'axialCoupling(μ² 則の係数)は宣言しない',
@@ -4544,7 +4544,7 @@ const ACCEPT_REASONS = {
   "validateDragCoreBody/dragCore#8": 'dragCore(構造核のある源)は physics.relativeDrag.solver:"network-pcg-v1" と一緒に宣言しない —— 源ごとに核が違うと結合 c_ij が非対称になり、対称正定値を前提にした共役勾配法が使えない',
   "validateDragCoreBody/dragCore#9": 'dragCore(構造核のある源)は physics.relativeDrag.spinSource と一緒に宣言しない —— 自転源の表裏核は一様球(dragCore 無し)だけ(構造核へ広げるのは未決)',
   "validateDragCoreBody/dragCore#10": 'dragCore(構造核のある源)は physics.relativeDrag.spinDrag.axialModel:"sphere" と一緒に宣言しない —— 球面の軸引きずりは行の分母の勾配を点の核で作る(表の核の勾配は未決)',
-  "validateDragCoreBody/dragCore#11": 'dragCore(構造核のある源)は physics.relativeDrag.spinDrag.axialModel:"bevel" と一緒に宣言しない —— 鏡映の軸引きずりの強さは並進引きずりの回転の分の分母とその動径の勾配を点の核で作る(表の核の勾配は未決)',
+  "validateDragCoreBody/dragCore#11": 'dragCore(構造核のある源)は physics.relativeDrag.spinDrag.axialModel:"bevel" と一緒に宣言しない —— 鏡映の軸引きずりの強さは運動引きずりの回転の分の分母とその動径の勾配を点の核で作る(表の核の勾配は未決)',
   "validateDragCoreBody/dragCore#12": 'dragCore は核の軟化 ε>0 が要る(relativeDrag.eps か physics.softening —— ε=0 では受け手が源の中で体積平均が発散する)',
   "validateDragCoreSpin/dragCore.spin": (a0,a1)=>'dragCore.spin(核の自転の角速度 —— 天体の spin と同じ単位〔rad/本の時間〕)は '+a0+'〜'+a1+' の有限数(天体の spin の値域 —— 外は丸めずに拒否)',
   "validateDragCoreSpin/dragCore.spinAxis": (a0,a1)=>'dragCore.spinAxis に未知の鍵 '+a0+' —— '+a1,
@@ -4595,27 +4595,27 @@ const ACCEPT_REASONS = {
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag": 'physics.relativeDrag.spinDrag と spinSource は同時に宣言しない(三次元では spinSource:"surfaceFlip" は spinDrag:{rot:"surfaceFlip", axial:"off"} と同じ)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag#2": 'physics.relativeDrag.spinDrag は {rot, axial, axialCoupling?}',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag#3": (a0)=>'physics.relativeDrag.spinDrag に未知の鍵 '+a0+'(rot・axial・axialCoupling)',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.rot": 'physics.relativeDrag.spinDrag.rot は "surfaceFlip"(並進引きずりの回転の分 —— 自転する源の表裏を一様球で体積平均・前の定義の計算で、赤道面で最大・軸上で 0)か "off"',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axial": 'physics.relativeDrag.spinDrag.axial は "on"(軸引きずり —— 今の既定の計算 mu2 の形は軸上で最大・赤道で 0〔宣言の説明では、回転の分は並進引きずりに含まれるので、軸の方向で 0・赤道面で逆回り〕・受け手の自転を源の軸の向きに回す)か "off"',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.rot": 'physics.relativeDrag.spinDrag.rot は "surfaceFlip"(運動引きずりの回転の分 —— 自転する源の表裏を一様球で体積平均・前の定義の計算で、赤道面で最大・軸上で 0)か "off"',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axial": 'physics.relativeDrag.spinDrag.axial は "on"(軸引きずり —— 今の既定の計算 mu2 の形は軸上で最大・赤道で 0〔宣言の説明では、回転の分は運動引きずりに含まれるので、軸の方向で 0・赤道面で逆回り〕・受け手の自転を源の軸の向きに回す)か "off"',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialModel": 'physics.relativeDrag.spinDrag.axialModel は "mu2"(既定 —— 今の μ² 則・源の軸の向き・赤道で 0)か "sphere"(受け手の球面の剛体回転 ½∇×u —— 赤道で逆・軸上で同じ向き)か "bevel"(源の自転を受け手への向きについて鏡映した軸 —— 角度差の 2 倍で傾く・赤道で逆・45° で 90°・軸へ sinθ で弱まる)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialModel#2": 'physics.relativeDrag.spinDrag.axialModel:"sphere" は axial:"on" と一緒にだけ',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling": 'physics.relativeDrag.spinDrag.axialCoupling(A_k [L³/M])は μ² 則の係数 —— axialModel:"sphere" では宣言しない(係数は無次元の axialGain・既定 1 = 並進引きずりの回転の分の係数のまま)',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling": 'physics.relativeDrag.spinDrag.axialCoupling(A_k [L³/M])は μ² 則の係数 —— axialModel:"sphere" では宣言しない(係数は無次元の axialGain・既定 1 = 運動引きずりの回転の分の係数のまま)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialModel#3": 'physics.relativeDrag.spinDrag.axialModel:"sphere" は Wbg の宣言の本だけ(gain の旧法則の凍結比較 —— background・compose:"sum"・norm:"none" —— では宣言しない)',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain": (a0,a1)=>'physics.relativeDrag.spinDrag.axialGain(球面の軸引きずりの無次元の係数 —— 既定 1 = 並進引きずりの回転の分の係数のまま)は '+a0+'〜'+a1+' の有限数',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain": (a0,a1)=>'physics.relativeDrag.spinDrag.axialGain(球面の軸引きずりの無次元の係数 —— 既定 1 = 運動引きずりの回転の分の係数のまま)は '+a0+'〜'+a1+' の有限数',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm": 'physics.relativeDrag.spinDrag.axialNorm は axialModel:"bevel" のときだけ(鏡映の核の強さの規格化)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialModel#4": 'physics.relativeDrag.spinDrag.axialModel:"bevel" は axial:"on" と一緒にだけ',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#2": 'physics.relativeDrag.spinDrag.axialCoupling(A_k [L³/M])は μ² 則の係数 —— axialModel:"bevel" では宣言しない(係数は無次元の axialGain・既定 1 = 並進引きずりの回転の分の係数のまま)',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#2": 'physics.relativeDrag.spinDrag.axialCoupling(A_k [L³/M])は μ² 則の係数 —— axialModel:"bevel" では宣言しない(係数は無次元の axialGain・既定 1 = 運動引きずりの回転の分の係数のまま)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialModel#5": 'physics.relativeDrag.spinDrag.axialModel:"bevel" は Wbg の宣言の本だけ(gain の旧法則の凍結比較 —— background・compose:"sum"・norm:"none" —— では宣言しない)',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#2": (a0,a1)=>'physics.relativeDrag.spinDrag.axialGain(鏡映の軸引きずりの無次元の係数 A —— 既定 1 = 並進引きずりの回転の分の係数のまま)は '+a0+'〜'+a1+' の有限数',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm#2": 'physics.relativeDrag.spinDrag.axialNorm は "diff"(既定 —— 近い側と遠い側の並進引きずりの回転の分の速さの差を受け手の直径で割った角速度 −∂g/∂r)か "speed"(速さの型 g/r —— 比較用)',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#2": (a0,a1)=>'physics.relativeDrag.spinDrag.axialGain(鏡映の軸引きずりの無次元の係数 A —— 既定 1 = 運動引きずりの回転の分の係数のまま)は '+a0+'〜'+a1+' の有限数',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm#2": 'physics.relativeDrag.spinDrag.axialNorm は "diff"(既定 —— 近い側と遠い側の運動引きずりの回転の分の速さの差を受け手の直径で割った角速度 −∂g/∂r)か "speed"(速さの型 g/r —— 比較用)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#3": 'physics.relativeDrag.spinDrag.axialGain は axialModel:"sphere" のときだけ("bevel" も —— μ² 則の係数は axialCoupling)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#3": (a0)=>'physics.relativeDrag.spinDrag.axialCoupling(軸引きずりの係数 A_k [L³/M] —— 倍率 axialGain とは別の宣言・未較正)は axial:"on" のとき 0〜'+a0+' の有限数',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialCoupling#4": 'physics.relativeDrag.spinDrag.axialCoupling は axial:"on" のときだけ',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialGain#4": 'physics.relativeDrag.spinDrag.axialGain は axialModel:"sphere"(axial:"on")のときだけ("bevel" も)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axialNorm#3": 'physics.relativeDrag.spinDrag.axialNorm は axialModel:"bevel"(axial:"on")のときだけ',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag#4": 'physics.relativeDrag.spinDrag の rot と axial が両方 "off"(何もしない宣言は書かない)',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep": 'physics.relativeDrag.spinDrag.rotStep は "linear"(既定 —— 今の x += h u)か "rigid"(並進引きずりの回転の分の変位を受け手ごとの剛体の回転で —— 速度は回さない)',
-  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep#2": 'physics.relativeDrag.spinDrag.rotStep:"rigid" は rot:"surfaceFlip"(並進引きずりの回転の分)と一緒にだけ',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep": 'physics.relativeDrag.spinDrag.rotStep は "linear"(既定 —— 今の x += h u)か "rigid"(運動引きずりの回転の分の変位を受け手ごとの剛体の回転で —— 速度は回さない)',
+  "validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep#2": 'physics.relativeDrag.spinDrag.rotStep:"rigid" は rot:"surfaceFlip"(運動引きずりの回転の分)と一緒にだけ',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.rotStep#3": 'physics.relativeDrag.spinDrag.rotStep:"rigid" は Wbg の宣言の本だけ(旧法則の凍結比較では宣言しない)',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axisHold": 'physics.relativeDrag.spinDrag.axisHold は axial:"on"(軸引きずり)と一緒にだけ',
   "validateRelativeDragInertial/physics.relativeDrag.spinDrag.axisHold#2": 'physics.relativeDrag.spinDrag.axisHold は Wbg の宣言の本だけ(旧法則の凍結比較では宣言しない)',
@@ -5073,6 +5073,9 @@ const ACCEPT_REASONS = {
   "validatePreset/universeBox.friction": "universeBox.friction が不正のため dfm に修正",
   "validatePreset/universeBox.inertia": "universeBox.inertia は \"coordinate\"(座標変換慣性)だけ —— 外しました",   // 第369便q
   "validatePreset/universeBox.inertia#2": "universeBox.inertia と physics.spaceMesh は同時に宣言できません(座標変換慣性の入口は universeBox.inertia の 1 つ)",   // 第369便q
+  "validatePreset/universeBox.carry": "universeBox.carry は \"self\"(自分の重みを分母に入れて箱が運ぶ)だけ —— 外しました",   // 第372便c
+  "validatePreset/universeBox.carry#2": "universeBox.carry は universeBox.inertia・physics.spaceMesh と同時に宣言できません(運び方の入口は 1 つ)",   // 第372便c
+  "validatePreset/universeBox.carry#3": "universeBox.carry:\"self\" と rays の組: 描画の光線は箱と一緒に回らず、光子の計算と食い違います / With universeBox.carry:\"self\", drawn rays do not rotate with the box and differ from the computed photons",   // 第372便c
   "validatePreset/photonEmit": "photonEmit は配列が必要です",
   "validatePreset/photonEmit#2": "photonEmit を32件に切り詰め",
   "validatePreset/photonEmit#3": "photonEmit の要素はオブジェクトが必要です",
@@ -5270,7 +5273,7 @@ ja: {
   T11:"散逸チャネルを全て切り、可逆積分器(leapfrog)で解いた宇宙だけが、速度・スピンの反転で過去へ巻き戻る — 時間の矢は法則ではなく散逸から生まれる。ただしカオスが数値誤差を指数増幅するため、巻き戻りには有限の地平がある",
   // 第35便(台帳4-61): 自由な箱 — 膨張の動力学化(BOX_UNIVERSE §4.2/§10.1 の裁定)
   T12:"壁を固定も規定もしない自由な箱では、膨張則は「与えるもの」ではなく「解かれるもの」になる — 自己重力(E4)だけなら減速して収縮に転じ、壁が熱ければスピン斥力=圧力(E5′)が押し広げる。膨張の原因が系の外(レール)から内(慣性と圧力)へ移る。フリードマン方程式のDFM類似の機構デモであり、FLRW宇宙論の再現主張ではない",
-  T10:"箱宇宙(一定範囲の外を単純化する近似)の並進・回転は内部から検知できないとみなす — 検知できるなら、より大きな箱宇宙が要る。拡大縮小だけは検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁が内部へ運ぶ一次変形は約半分(利得g(r)・中心1/2 —— 質点の壁の性質)。回転は、慣性を箱(連続背景UniverseBox)に対する相対的な移動として計算すると(座標変換慣性)、箱の座標で見る限り、内部の相対の位置・相対の速さ・時計の比に出ない(🌀)",
+  T10:"箱宇宙(一定範囲の外を単純化する近似)。2026-10-01 の文:「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。相対距離が変わる拡縮以外は検知出来ない」。2026-12-20 の文:「宇宙全体を移動回転させる事は、アプリの画面で視点を動かしたり回転させるのと同じ」「箱宇宙の検証において、箱宇宙だけを移動回転させる場合、箱の中が空であれば、光が一緒に移動回転する。箱の中の物質は引きずられるが、物質自身の質量があるので、完全な座標変換にはならない。慣性移動は自分自身の引きずりであるが、アプリでは計算上分けている。箱宇宙を移動させる際に、自分自身が止まり続けようとする慣性を無視すると、結果がずれる。つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」「箱宇宙だけが移動回転しても、引きずられる。これは、太陽系に対する、銀河の引きずりが対応している。移動する引きずりは、引きずられる対象の慣性系を座標の基準にすると見えなくなるが、軸引きずりは背景軸引きずりとして見える」 —— 2 つの日付の文は、どちらにも寄せずに並べて置く。拡大縮小は検知でき、光の波長を引き伸ばす(赤方偏移)。質点リングの壁が内部へ運ぶ一次変形は約半分(利得g(r)・中心1/2 —— 質点の壁の性質)。🌀 は箱だけを回す: 空の箱の光は箱と一緒に回り、質量の在る粒は自分の重みの分だけ遅れる(遅れ 1−χ・χ = W_box/(W_self+W_box))。背景軸引きずりは、まだ式に無い",
 },
 en: {
   A1:"Space has no substance; it is defined only by the relative configuration of masses (no absolute space)",
@@ -5312,7 +5315,7 @@ en: {
   T11:"Only a universe with every dissipative channel switched off and solved with a reversible integrator (leapfrog) rewinds into its past when velocity and spin are reversed — the arrow of time comes from dissipation, not from the laws. Chaos amplifies round-off exponentially, so the rewind has a finite horizon",
   // 35th delivery (ledger 4-61): the free box — dynamics of expansion
   T12:"When the wall is neither pinned nor prescribed, the expansion law stops being something you give and becomes something you solve for — self-gravity alone (E4) decelerates the expansion and turns it into collapse, while hot walls push it open through spin repulsion = pressure (E5′). The cause of expansion moves from outside the system (a rail) to inside it (inertia and pressure). A mechanism demo of the DFM analogue of the Friedmann equation, not a reproduction of FLRW cosmology",
-  T10:"The box universe (an approximation lumping everything beyond a chosen scale) is deemed internally undetectable in translation and rotation — detecting them would require a larger box. Only expansion/contraction is detectable, stretching light wavelengths (redshift). A point-mass ring wall carries only about half of a first-order deformation inward (gain g(r), 1/2 at the center — a property of the point-mass wall). With inertia computed as motion relative to the box (the continuous UniverseBox) — coordinate inertia — rotation does not appear, in box coordinates, in the interior relative positions, relative speeds or clock ratios (🌀)",
+  T10:"The box universe (an approximation lumping everything beyond a chosen scale). The statement of 2026-10-01 (quoted in the original Japanese): 「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。相対距離が変わる拡縮以外は検知出来ない」 — gist: the box stands for the background universe; its translation, rotation and scaling are coordinate transformations, and only scaling, which changes relative distances, is detectable. The statements of 2026-12-20 (quoted in the original Japanese): 「宇宙全体を移動回転させる事は、アプリの画面で視点を動かしたり回転させるのと同じ」「箱宇宙の検証において、箱宇宙だけを移動回転させる場合、箱の中が空であれば、光が一緒に移動回転する。箱の中の物質は引きずられるが、物質自身の質量があるので、完全な座標変換にはならない。慣性移動は自分自身の引きずりであるが、アプリでは計算上分けている。箱宇宙を移動させる際に、自分自身が止まり続けようとする慣性を無視すると、結果がずれる。つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」「箱宇宙だけが移動回転しても、引きずられる。これは、太陽系に対する、銀河の引きずりが対応している。移動する引きずりは、引きずられる対象の慣性系を座標の基準にすると見えなくなるが、軸引きずりは背景軸引きずりとして見える」 — gist: moving or rotating the whole universe is the same as moving or rotating the viewpoint on the app screen; moving or rotating only the box universe drags its contents — light in an empty box moves and rotates with it, but matter has its own mass, so the drag is not complete and not a full coordinate transformation; the axial part shows as background axial drag. The two dated statements are placed side by side, leaning to neither. Expansion/contraction is detectable and stretches light wavelengths (redshift). A point-mass ring wall carries only about half of a first-order deformation inward (gain g(r), 1/2 at the center — a property of the point-mass wall). 🌀 rotates only the box: light in the empty box rotates with it, and a particle with mass lags by its own weight (lag 1−χ, χ = W_box/(W_self+W_box)). Background axial drag is not yet in the equations",
 },
 };
 function lawText(key){ return (LANG==="en" && LAWS.en[key]) || LAWS.ja[key]; }
@@ -7051,7 +7054,7 @@ const APP_VERSION = "1.49";            // エクスポートの appVersion に�
 //   BETA_BUILD・beta/sw.js の CACHE 接尾辞・CHANGELOG の beta 節の見出しの 3 か所を同じ値へ書き換える
 //   (QA lint.betaBuild300 が形・beta 線・CHANGELOG の便・SW・見出し・生成文書の見出しの一致を見る)。
 //   第219便〜第299便は "v1.4x-b1" の固定だった(v1.43.0 昇格に伴う次期プレビュー線の 1 番)。
-const BETA_BUILD = "v1.50-b371";   // 第219便: v1.43.0 昇格に伴い次期プレビュー線へ —— 第300便d: 便名(上の注記)
+const BETA_BUILD = "v1.50-b372";   // 第219便: v1.43.0 昇格に伴い次期プレビュー線へ —— 第300便d: 便名(上の注記)
 const DT = 0.016, SUBSTEPS = 2;          // dt/substeps はアプリ管理(LLMへは非公開)
 // 第297便c(原仮定者の裁定(第87報)「時間経過倍率 1 倍で、1 公転 360 ステップ程度を標準として、時間スケールを見直す」・統括の検証項目 R163):
 // **画面の時間の標準**。物理の入力(G・c・質量・速度・scaleExp)は 1 つも動かさず、本ごとに**画面の積分刻み** `physics.stepDt` を宣言する
@@ -7351,6 +7354,14 @@ const SPACE_MESH_INERTIA = ["material","action","coordinate"];
 // 第369便q: 連続背景の箱の鍵 universeBox.inertia:"coordinate" で入る座標変換慣性の設定(physics.spaceMesh の受理器が
 //   {mode:"vertex", inertia:"coordinate"} を正規化した形と同じ —— inertiaGain・inertiaSupport・inertiaVertices・inertiaReaction・inertiaRemoval は既定)
 const UB_COORD_CFG = Object.freeze({mode:"vertex", gravity:false, inertia:"coordinate"});
+// 第372便c(2026-12-20「箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」): 連続背景の箱の鍵 universeBox.carry:"self"。
+//   宣言した本だけ、箱が中身を運ぶ道を、次の形に替える(S._boxCarry —— 座標変換慣性の道 _meshCoordForce の隣の、別の関数):
+//     観測の移動 U = v + χ (u_B(x) − v)・χ = kFrame · W_B ÷ (W_self + W_B)・W_self = m ÷ (ε²)^{p/2}(引きずりの重みと同じ核の、距離 0 の値 —— 軟化の長さ ε・重みの指数 p)。
+//     慣性の速さ v は、力が無ければ変わらず、向きだけを、自分を分母に入れた場所の分け前 χ·Ω で回す(状態は S._bcV —— S.vx・S.vy は観測の移動 U)。
+//   E6′ の追従キックは、宣言した本では当てない(dragHookKick・dragHookApply が同じ段階で 0 にする —— 運びは上の 1 本だけ)。
+//   箱の中の光は、光の位置を運ぶ場が箱だけの所(重い天体の重みが 0 の所)でだけ、その場の回転で向きを回す(photonStep —— 重い天体の在る所の光の向きは、文に無い: 回さずに数えるだけ)。
+//   宣言の無い本は、真偽値 1 つ(S.hasBoxCarry)で素通りする(1 bit も変わらない)。
+const UB_CARRY_SELF = "self";
 const SPACE_MESH_INERTIA_REACTION = ["pair","reservoir"];
 // 第258便a(第50報・3 審査 v16 Q1c): **非局所性の門は「加速度の突然カット」ではなく「場の支持関数」で**。
 // 〔第257便a ⑤3〕の否定結果(T2 は 1 つの大域相似写像であって局所メッシュではない ——
@@ -13865,11 +13876,11 @@ const BUILTIN_PRESETS = [
   sampleClass:"principle",
   descStruct:{
     summary:"「もしも宇宙に天体が 1 つだけだったら」の思考実験の入口。質点リングの壁(M=1440)の中に、質量を持つ天体が 1 つ(m=200)と、源にならない見張りの粒(試験粒子 10 個 —— うち 2 つは時計)を置き、全部を同じ速度 6 で並進させる(箱の中の天体の数を 1 と数え、壁の質点は数えない)。",
-    observe:"壁と天体が決定力の源で(D0=0)、見張りの粒は源にならない —— 粒は場を変えず、天体と同じ速度で天体のまわりに止まっている。箱の中から読める量は、天体と粒の相対の位置・相対の速さ・時計の比 τ/t で、検査は、全体を並進させた走行とさせない走行で、600 步の後のこの 3 つの差が門(1e-3)の内であることを見る(実測の差は状態の単精度の丸めの桁)—— この 3 つの量では、天体と箱の並進は内部から検知できない(A5・T10)。天体と同じに動く下の時計は遅れず(τ/t≈1)、天体に対して固有運動(4.5)を持つ上の時計だけが遅れる(τ/t≈0.989 —— E7R)。天体の位置の決定力は壁の分だけで、天体自身の決定力は天体に効かない(今の模型では自己の項は 0)。背景宇宙(箱)の回転は 🌀 で見る(座標変換慣性 —— 箱の座標で見る限り、内部の相対の位置・相対の速さ・時計の比に出ない)。膨張は 📈・🫧 で見る(相対の距離が変わるので検知できる)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。運動量 P はモニタで見る(A13)。",
+    observe:"壁と天体が決定力の源で(D0=0)、見張りの粒は源にならない —— 粒は場を変えず、天体と同じ速度で天体のまわりに止まっている。箱の中から読める量は、天体と粒の相対の位置・相対の速さ・時計の比 τ/t で、検査は、全体を並進させた走行とさせない走行で、600 步の後のこの 3 つの差が門(1e-3)の内であることを見る(実測の差は状態の単精度の丸めの桁)—— この 3 つの量では、天体と箱の並進は内部から検知できない(A5・T10)。天体と同じに動く下の時計は遅れず(τ/t≈1)、天体に対して固有運動(4.5)を持つ上の時計だけが遅れる(τ/t≈0.989 —— E7R)。天体の位置の決定力は壁の分だけで、天体自身の決定力は天体に効かない(今の模型では自己の項は 0)。背景宇宙(箱)だけを回す姿は 🌀 で見る(空の箱の光は箱と一緒に回り、質量の在る粒は自分の重みの分だけ箱から遅れる)。膨張は 📈・🫧 で見る(相対の距離が変わるので検知できる)。表面の時計は近似(自己の項は球の表面の値・外部の場と速さは中心の値・自転の表面の速さは含めない —— 正確には、周囲の決定力場により、表面の位置で変わる)。運動量 P はモニタで見る(A13)。",
     control:"⏮で初期位置に戻る。"},
   en:{name:"Box Universe — A Box with a Single Body", descStruct:{
     summary:"The entry to the thought experiment \"what if the universe held only one body\". Inside a point-mass ring wall (M=1440) sit one massive body (m=200) and watcher particles that are not sources (10 test particles, two of them clocks); everything translates at the same velocity 6 (the body count is the number of bodies inside the box; the wall's point masses are not counted). ",
-    observe:"The wall and the body are the sources of determinacy (D0=0) and the watchers are not, so they leave the field unchanged and rest around the body, moving with it. What can be read from inside the box is the relative position and relative speed of the body and the watchers and the clock ratio τ/t; the check compares a run with the whole system translating and one without, and requires these three to differ by less than the gate (1e-3) after 600 steps (the measured difference is at the single-precision rounding of the state) — by these three quantities the translation of the body and the box is undetectable from inside (A5, T10). The lower clock moving with the body does not run slow (τ/t≈1); only the upper clock with a proper motion (4.5) relative to the body runs slow (τ/t≈0.989, E7R). The determinacy at the body's position is the wall's share only; the body's own determinacy does not act on the body (in the present model the self term is 0). Rotation of the background box is shown in 🌀 (coordinate inertia — in box coordinates it does not appear in the interior relative positions, relative speeds or clock ratios); expansion is shown in 📈 and 🫧 (relative distances change, so it is detectable). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Momentum P is shown on the monitor (A13). ",
+    observe:"The wall and the body are the sources of determinacy (D0=0) and the watchers are not, so they leave the field unchanged and rest around the body, moving with it. What can be read from inside the box is the relative position and relative speed of the body and the watchers and the clock ratio τ/t; the check compares a run with the whole system translating and one without, and requires these three to differ by less than the gate (1e-3) after 600 steps (the measured difference is at the single-precision rounding of the state) — by these three quantities the translation of the body and the box is undetectable from inside (A5, T10). The lower clock moving with the body does not run slow (τ/t≈1); only the upper clock with a proper motion (4.5) relative to the body runs slow (τ/t≈0.989, E7R). The determinacy at the body's position is the wall's share only; the body's own determinacy does not act on the body (in the present model the self term is 0). Rotating only the background box is shown in 🌀 (light in an empty box turns with the box, and a particle with mass lags the box by its own weight); expansion is shown in 📈 and 🫧 (relative distances change, so it is detectable). The surface clock is an approximation (the self term at the sphere's surface, the external field and speed at the centre, no rotational surface speed; strictly, it varies over the surface position with the surrounding determinant field). Momentum P is shown on the monitor (A13). ",
     control:"Press ⏮ to reset."}},
   activeParams:["kFrame","cLight"],
   camera:{scale:420}, world:{boundary:"none",size:0},
@@ -13915,39 +13926,44 @@ const BUILTIN_PRESETS = [
   ],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,monitor:true} },
 
-// 第369便q: 🌀 を〈回る背景の箱 + 座標変換慣性〉に作り直した(id と絵文字はそのまま・claims は置かない)。背景宇宙を連続背景 UniverseBox の箱に見立てて Ω=0.05 で回し、
-//   慣性を箱に対する相対的な移動として計算する(universeBox.inertia:"coordinate" —— 箱を源にする道だけ・重みは pull・G=0)。
-//   経過: 座標変換慣性の宣言は、前は physics.spaceMesh の中に在った(physics.spaceMesh とそのサンプルは 2026-10-12 に廃止)。箱の座標変換慣性は
-//   空間メッシュの力の法則(_spaceMeshForce・頂点対の道)を通らない。門は behavior.boxrot369q(器 tests/exp-w369q-boxrot.mjs・正本 tests/out/boxrot-w369q.json)。
-//   前の作り(質点リングの壁 96 個・レール Ω=0.15・share・内側の輪は Ω/2 —— 中心の利得は約 1/2)は公開の文書の記録へ。
-//   根の文: 「空間メッシュに対する相対的な移動が慣性である。つまり、空間メッシュの回転と一致して公転している粒子は、遠心力が消える」(2026-09-12)・
-//   「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。相対距離が変わる拡縮以外は検知出来ない」(2026-10-01)。
-//   見張りの粒は試験粒子の印を持たない(箱の宇宙では試験粒子の契約が入らない —— 質量 0.05 の源として走る・質量の和 1.3 は天体 200 の 0.65%)。
-{ id:"boxrot", catalog:"extended", name:"箱宇宙 — 回る背景の箱(座標変換)", emoji:"🌀", group:"箱宇宙の実験",
+// 第372便c: 🌀 を〈箱だけを移動回転させると、完全な引きずりにならない〉に作り直した(id と絵文字はそのまま・claims は置かない)。
+//   根の文: 「箱宇宙の検証において、箱宇宙だけを移動回転させる場合、箱の中が空であれば、光が一緒に移動回転する。箱の中の物質は引きずられるが、
+//   物質自身の質量があるので、完全な座標変換にはならない」「つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」(2026-12-20)・
+//   「論文2では、boxrotサンプルを作り直す。後日別途、geoPN=3版を作成する」(2026-12-12)。前の文(並べる): 「箱宇宙: 背景宇宙を箱に見立てる。背景宇宙の移動、回転、拡縮は座標変換。
+//   相対距離が変わる拡縮以外は検知出来ない」(2026-10-01)。
+//   運びは箱の鍵 universeBox.carry:"self"(S._boxCarry —— 自分の重み m/ε² を分母に・慣性の速さ v を分けて足す)。座標変換慣性(universeBox.inertia)は宣言しない。
+//   粒は 2 列: 止まって置く列(質量 1e-6・0.05・2・20・200・2000 —— 箱だけが回り始める)と、箱と共に回して置く列(質量 1e-6・0.05・2・20)。G=0(重力なし)・粒どうしは運ばない。
+//   門は behavior.boxcarry372c(器 tests/exp-w372c-boxcarry.mjs・正本 tests/out/boxcarry-w372c.json)。前の本(第369便q の座標変換慣性の本)の宣言は
+//   凍った写し tests/data-w372c-boxrot-old.json に在り、前の器 tests/exp-w369q-boxrot.mjs と前の鍵は、その写しを測り続ける。
+{ id:"boxrot", catalog:"extended", name:"箱宇宙 — 箱だけが回る(自分の重みで遅れる)", emoji:"🌀", group:"箱宇宙の実験",
   scaleTier:"cosmic",
   sampleClass:"principle",
   familyId:"boxinertia", familyRole:"variant",
   descStruct:{
-    summary:"背景宇宙を箱(連続背景 UniverseBox)に見立てて角速度 Ω=0.05 で回す。箱の中に天体が 1 つ(m=200)と、軽い見張りの粒(質量 0.05 —— 箱と共に回る輪 3 つと、箱に対して固有運動を持つ時計 2 つ)。",
-    observe:"慣性を、箱(連続背景)に対する相対的な移動として計算する(座標変換慣性 universeBox.inertia:\"coordinate\" —— この本は、その定義どおりに計算した時の姿)。箱の座標で見ると、天体と粒の相対の位置・相対の速さ・時計の比 τ/t は、回らない箱と同じ(検査は 1/4 回転の後の差が門の内であることを見る)—— この 3 つの量では、背景宇宙の回転は内部から検知できない(座標変換 —— T10)。画面は回らない座標なので、全体が一緒に回って見える。",
-    control:"kFrame=0 にすると座標変換慣性が切れて、粒は直線に飛ぶ(おすすめA/B)。"},
-  en:{name:"Box Universe — Rotating Background Box (Coordinate Transformation)", descStruct:{
-    summary:"The background universe, taken as a box (the continuous-background UniverseBox), rotates at Ω=0.05. Inside sit one body (m=200) and light watcher particles (mass 0.05 — three rings co-rotating with the box and two clocks with proper motion relative to it). ",
-    observe:"Inertia is computed as motion relative to the box (the continuous background) — coordinate inertia, universeBox.inertia:\"coordinate\"; this sample shows what that definition gives when computed as stated. In box coordinates the relative positions, relative speeds and clock ratios τ/t of the body and the watchers are the same as in a non-rotating box (the check requires their difference after a quarter turn to be inside the gate) — by these three quantities the rotation of the background universe is undetectable from inside (a coordinate transformation — T10). The view uses non-rotating coordinates, so everything is seen turning together. ",
-    control:"Set kFrame to 0 and the coordinate inertia switches off: the particles fly off in straight lines (suggested A/B)."}},
+    summary:"背景宇宙を箱(連続背景 UniverseBox)に見立て、箱だけを角速度 Ω=0.05 で回す。箱の中の粒は 2 列 —— 止まって置いた粒(質量 1e-6〜2000 の 6 つ)と、箱と共に回して置いた粒(質量 1e-6〜20 の 4 つ)。重力は切ってある(G=0)。",
+    observe:"箱は中の粒を運ぶが、粒は自分の重み(質量 m ÷ ε²)を分母に持つので、運ばれる割合は χ = W_B ÷ (W_self + W_B) —— 止まって置いた粒は χ·Ω で回り、箱から 1 − χ だけ遅れる(質量が大きいほど遅れる・質量 0 なら遅れない)。止まって置いた右の列で、重い粒ほど遅れて見える。光は、空の箱の中では箱と一緒に回る(検査は空の箱で見る)。画面は回らない座標 —— 宇宙全体を回す事は、画面の視点を回す事と同じ(T10 —— この画面に、その口は無い)。",
+    control:"kFrame=0 にすると箱の運びが切れて、止まって置いた粒は止まったまま、共に回して置いた粒は直線に飛ぶ(おすすめA/B)。"},
+  en:{name:"Box Universe — Only the Box Rotates (Self-Weight Lag)", descStruct:{
+    summary:"The background universe, taken as a box (the continuous-background UniverseBox), is rotated on its own at Ω=0.05. Inside are two columns of particles — six placed at rest (masses 1e-6 to 2000) and four placed co-rotating with the box (masses 1e-6 to 20). Gravity is off (G=0). ",
+    observe:"The box carries the particles, but each particle keeps its own weight (mass m ÷ ε²) in the denominator, so the carried share is χ = W_B ÷ (W_self + W_B) — a particle placed at rest turns at χ·Ω and lags the box by 1 − χ (heavier lags more; mass 0 does not lag). In the right-hand column placed at rest, heavier particles fall visibly behind. Light inside an empty box turns together with the box (the check uses an empty box). The view uses non-rotating coordinates — rotating the whole universe is the same as rotating the view (T10 — this screen has no control for that). ",
+    control:"Set kFrame to 0 and the box's carry switches off: particles placed at rest stay at rest and co-rotating ones fly off in straight lines (suggested A/B)."}},
   activeParams:["kFrame"],
   camera:{scale:300}, world:{boundary:"none",size:0},
-  timeRef:{basis:"observe", tObs:3.84, note:"観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)・検査の窓は 1/4 回転(4909 步)"},
-  universeBox:{mode:"exp", H0:0, D:80, dPower:0, L:260, cx:0, cy:0, vx:0, vy:0, omega:0.05, amp:0, freq:0, phase:0, inertia:"coordinate"},
+  timeRef:{basis:"observe", tObs:3.84, note:"観察の基準 600 步 —— 円盤・環の粒子群(1 公転を与えない)・検査の窓は 1/4 回転(4909 步)と 1 回転"},
+  universeBox:{mode:"exp", H0:0, D:80, dPower:0, L:260, cx:0, cy:0, vx:0, vy:0, omega:0.05, amp:0, freq:0, phase:0, carry:"self"},
   physics:{G:0, D0:0, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0,
     cLight:30, contactK:1000, contactCap:200, bM:25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, stepDt:0.0064, frameWeight:"pull"},
   bodies:[
-    {type:"single", m:200, x:0, y:0, vx:0, vy:0, spin:0, pinned:false},
-    {type:"ring", n:8, cx:0, cy:0, rIn:70, rOut:70, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false},
-    {type:"ring", n:8, cx:0, cy:0, rIn:130, rOut:130, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false},
-    {type:"ring", n:8, cx:0, cy:0, rIn:190, rOut:190, mMin:0.05, mMax:0.05, spinMin:0, spinMax:0, vMode:"omega", aroundMass:0, omega:0.05, vNoise:0, direction:1, pinned:false},
-    {type:"single", m:0.05, x:52, y:52, vx:-2.0, vy:2.6, spin:0, pinned:false},
-    {type:"single", m:0.05, x:-65, y:26, vx:-1.3, vy:-2.85, spin:0, pinned:false}
+    {type:"single", m:2000, x:50, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:200, x:115, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:20, x:145, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:2, x:170, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:0.05, x:195, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:0.000001, x:220, y:0, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:20, x:-145, y:0, vx:0, vy:-7.25, spin:0, pinned:false},
+    {type:"single", m:2, x:-170, y:0, vx:0, vy:-8.5, spin:0, pinned:false},
+    {type:"single", m:0.05, x:-195, y:0, vx:0, vy:-9.75, spin:0, pinned:false},
+    {type:"single", m:0.000001, x:-220, y:0, vx:0, vy:-11, spin:0, pinned:false}
   ],
   overlays:{rotationCurve:true,tempHistogram:false,field:false,trail:true} },
 
@@ -24005,7 +24021,7 @@ const BUILTIN_PRESETS = [
 // (上界 2·max_i Σ_j C_d m_j K = 0.0020 ≪ 1)であって普遍定数ではない。観測値・1PN・月 8.85 年に合わせていない。
 // 初期値: 相対 (20,0)・相対速度 (0.01 v_c, v_c)・v_c=√(GM/r)=√(11/20)=0.7416198487095663・重心系(運動量 0)。
 // 器 tests/exp-w290c-inertial.mjs・正本 tests/out/inertial-w290c.json(段 inertial290)。
-{ id:"inertialDragPair", name:"慣性引きずりの 2 体 — 座標の差分で動かす並進引きずり", emoji:"🐌", group:"運動と時空",
+{ id:"inertialDragPair", name:"慣性引きずりの 2 体 — 座標の差分で動かす運動引きずり", emoji:"🐌", group:"運動と時空",
   scaleTier:"stellar",
   sampleClass:"principle",
   fidelity:"toy",
@@ -24020,10 +24036,10 @@ const BUILTIN_PRESETS = [
     {q:"帳簿(実測)", model:"v は不変・位置エネルギーが変わる: W₀ 1.25 で ΔE=4.6e-6・外部支持の仕事 W=1.2e-5(semic の記帳)・ΔE−W は dt に比例(積分器と同じ一次)。閉じた系の保存ではない", obs:"—"},
     {q:"言わないこと", model:"1PN と同等・円盤引きずりが創発・連鎖で円盤・慣性決定力場を既定で接続、とは書かない。円盤引きずり(手前/反対)と連鎖は未実装", obs:"—"}],
   descStruct:{
-    summary:"**慣性決定力場の並進引きずりを、宣言した本だけで走らせる診断**。新しい法則版 physics.relativeDrag.law:\"inertial\" は、各物理ステップで**移動ベクトル V=(座標の差分)/Δt**(核の位置更新の後・移送の前の座標を毎步標本化)から **u_i=(1/W₀) Σ_{j≠i} m_j K_ε(r_ij)(V_j−V_i)**・K_ε=r/(r²+ε²)²(遠方 r⁻³)を作り、**位置だけを x+=u·dt で動かす**(v へは足さない・u は毎步作り直す・自己項は計算しない・最初の步は u=0)。**既定の合成則は solve**(力学速度 v の差 s_i=(1/W₀) Σ_j m_j K_ε(v_j−v_i) から (I+L)u=s を解く —— 各源の寄与を単純には足さない)で、上の加算は compose:\"sum\" を明示したときだけ走る旧法則版(比較用)。**引きずり OFF(W₀ を掛けない)で既定経路とビット同一**。既存の q 付き場・u=A/W・E6′・pairSlip には足していない(kFrame=0)。**円盤引きずり(手前/反対)と連鎖は未実装。較正ではない。** W₀ = 1.25 [M/L³] は安定条件(上界 2·max deg ≪ 1)を満たす宣言値で、全系に共通の値とは呼ばない。",
-    observe:"トレイルで軽い方(m=1)の近点の向きが周ごとに順行へ回るのを見る(W₀ 1.25 で 1 周あたり約 0.0104 rad —— 5 周で約 3°)。B 側(引きずり OFF —— W₀ を掛けない)は宣言なしとビット同一で、軟化 ε=0.05 による小さな逆行(−6e-5 rad/周 —— 限定模型の引きずり OFF も −5.9e-5)だけが残る。回るのは**力ではなく座標移送**による(v は 1 bit も触らない・u は毎步作り直す)。上界 2·max deg は 0.0021 で安定条件の内側。円盤引きずり(手前/反対)と連鎖は未実装で、ここに現れるのは並進引きずりだけ。",
+    summary:"**慣性決定力場の運動引きずりを、宣言した本だけで走らせる診断**。新しい法則版 physics.relativeDrag.law:\"inertial\" は、各物理ステップで**移動ベクトル V=(座標の差分)/Δt**(核の位置更新の後・移送の前の座標を毎步標本化)から **u_i=(1/W₀) Σ_{j≠i} m_j K_ε(r_ij)(V_j−V_i)**・K_ε=r/(r²+ε²)²(遠方 r⁻³)を作り、**位置だけを x+=u·dt で動かす**(v へは足さない・u は毎步作り直す・自己項は計算しない・最初の步は u=0)。**既定の合成則は solve**(力学速度 v の差 s_i=(1/W₀) Σ_j m_j K_ε(v_j−v_i) から (I+L)u=s を解く —— 各源の寄与を単純には足さない)で、上の加算は compose:\"sum\" を明示したときだけ走る旧法則版(比較用)。**引きずり OFF(W₀ を掛けない)で既定経路とビット同一**。既存の q 付き場・u=A/W・E6′・pairSlip には足していない(kFrame=0)。**円盤引きずり(手前/反対)と連鎖は未実装。較正ではない。** W₀ = 1.25 [M/L³] は安定条件(上界 2·max deg ≪ 1)を満たす宣言値で、全系に共通の値とは呼ばない。",
+    observe:"トレイルで軽い方(m=1)の近点の向きが周ごとに順行へ回るのを見る(W₀ 1.25 で 1 周あたり約 0.0104 rad —— 5 周で約 3°)。B 側(引きずり OFF —— W₀ を掛けない)は宣言なしとビット同一で、軟化 ε=0.05 による小さな逆行(−6e-5 rad/周 —— 限定模型の引きずり OFF も −5.9e-5)だけが残る。回るのは**力ではなく座標移送**による(v は 1 bit も触らない・u は毎步作り直す)。上界 2·max deg は 0.0021 で安定条件の内側。円盤引きずり(手前/反対)と連鎖は未実装で、ここに現れるのは運動引きずりだけ。",
     control:"ワンタップ対照A/B: B 側は**同じ宣言の引きずり OFF(W₀ を掛けない —— enabled:false)**(用量 0 の否定対照 —— 宣言なしとビット同一に走る)。トレイルで近点の向きの回り方を並べる。比較の相手は 🪗(足した力で近点が回る別の玩具)で、こちらは**力ではなく座標移送**で回る(v は 1 bit も触らない)。"},
-  en:{name:"Inertial dragging pair — translational dragging driven by coordinate differences",
+  en:{name:"Inertial dragging pair — motion dragging driven by coordinate differences",
     obsCard:[
       {q:"What is placed", model:"toy units (G=1), m=10 and 1, separation 20, near-circular; geoPN=0, kFrame=0; only the declared inertial path runs", obs:"- (a principle sample; nothing transcribed)"},
       {q:"The law (one step)", model:"default solve (293g): s_i=(1/W₀) sum_j m_j r/(r^2+eps^2)^2 (v_j-v_i), v=velocity; (I+L)u=s; x+=u dt. Old sum: compose:\"sum\"", obs:"-"},
@@ -24034,8 +24050,8 @@ const BUILTIN_PRESETS = [
       {q:"Ledger (measured)", model:"v untouched, potential energy moves: W₀ 1.25 dE=4.6e-6, support work W=1.2e-5 (semic booking); dE-W scales with dt; not a closed system", obs:"-"},
       {q:"Not claimed", model:"not 1PN-equivalent; no emergent disk dragging; no chain disc; off by default; near/far and chain not implemented", obs:"-"}],
     descStruct:{
-      summary:"A DIAGNOSTIC THAT RUNS REPORT 80's TRANSLATIONAL DRAGGING OF THE INERTIAL DETERMINACY FIELD ONLY IN A SAMPLE THAT DECLARES IT (item 6). The new law version physics.relativeDrag.law:\"inertial\" builds, every physics step, a MOVEMENT VECTOR V = (coordinate difference)/dt (the coordinates are sampled each step after the core's position update and before the transport) and from it u_i = (1/W₀) sum_{j!=i} m_j K_eps(r_ij)(V_j - V_i) with K_eps = r/(r^2+eps^2)^2 (r^-3 far away), and MOVES ONLY THE POSITIONS, x += u dt (never added to v; u is rebuilt every step; no self term; u = 0 on the first step). FROM AN EARLIER UPDATE THE DEFAULT COMPOSITION RULE IS solve (from the dynamical-velocity differences s_i = (1/W₀) sum_j m_j K_eps (v_j - v_i) it solves (I+L)u = s - the contributions of the sources are not simply added); the sum above runs only when compose:\"sum\" is declared (the former law version, for comparison). WITH THE DRAG OFF (W₀ NOT APPLIED) IT IS BIT-IDENTICAL TO THE DEFAULT PATH. Nothing is added to the existing q-weighted field, u=A/W, E6' or pairSlip (kFrame=0). DISK DRAGGING (NEAR/FAR SIDE) AND THE CHAIN ARE NOT IMPLEMENTED. THIS IS NOT A CALIBRATION. W₀ = 1.25 [M/L^3] is a declared value that satisfies the stability condition (bound 2 max deg << 1); it is not called a value shared by all systems.",
-      observe:"Use the trail to watch the apsides of the light body (m=1) turn prograde orbit by orbit (about 0.0104 rad per orbit at W₀ 1.25 - about 3 degrees in five orbits). Side B (the drag off - W₀ not applied) is bit-identical to no declaration and keeps only a small retrograde turn from the softening eps=0.05 (-6e-5 rad per orbit; the limited model with the drag off gives -5.9e-5). The turn comes from COORDINATE TRANSPORT, not from a force (v is not touched by a single bit; u is rebuilt every step). The bound 2 max deg is 0.0021, inside the stability condition. Disk dragging (near/far side) and the chain are not implemented; only translational dragging appears here.",
+      summary:"A DIAGNOSTIC THAT RUNS REPORT 80's MOTION DRAGGING OF THE INERTIAL DETERMINACY FIELD ONLY IN A SAMPLE THAT DECLARES IT (item 6). The new law version physics.relativeDrag.law:\"inertial\" builds, every physics step, a MOVEMENT VECTOR V = (coordinate difference)/dt (the coordinates are sampled each step after the core's position update and before the transport) and from it u_i = (1/W₀) sum_{j!=i} m_j K_eps(r_ij)(V_j - V_i) with K_eps = r/(r^2+eps^2)^2 (r^-3 far away), and MOVES ONLY THE POSITIONS, x += u dt (never added to v; u is rebuilt every step; no self term; u = 0 on the first step). FROM AN EARLIER UPDATE THE DEFAULT COMPOSITION RULE IS solve (from the dynamical-velocity differences s_i = (1/W₀) sum_j m_j K_eps (v_j - v_i) it solves (I+L)u = s - the contributions of the sources are not simply added); the sum above runs only when compose:\"sum\" is declared (the former law version, for comparison). WITH THE DRAG OFF (W₀ NOT APPLIED) IT IS BIT-IDENTICAL TO THE DEFAULT PATH. Nothing is added to the existing q-weighted field, u=A/W, E6' or pairSlip (kFrame=0). DISK DRAGGING (NEAR/FAR SIDE) AND THE CHAIN ARE NOT IMPLEMENTED. THIS IS NOT A CALIBRATION. W₀ = 1.25 [M/L^3] is a declared value that satisfies the stability condition (bound 2 max deg << 1); it is not called a value shared by all systems.",
+      observe:"Use the trail to watch the apsides of the light body (m=1) turn prograde orbit by orbit (about 0.0104 rad per orbit at W₀ 1.25 - about 3 degrees in five orbits). Side B (the drag off - W₀ not applied) is bit-identical to no declaration and keeps only a small retrograde turn from the softening eps=0.05 (-6e-5 rad per orbit; the limited model with the drag off gives -5.9e-5). The turn comes from COORDINATE TRANSPORT, not from a force (v is not touched by a single bit; u is rebuilt every step). The bound 2 max deg is 0.0021, inside the stability condition. Disk dragging (near/far side) and the chain are not implemented; only motion dragging appears here.",
       control:"One-tap A/B: side B carries THE SAME DECLARATION WITH THE DRAG OFF (W₀ not applied - enabled:false) (the zero-dose negative control - it runs bit-identically to no declaration). Use trails to compare how the apsides turn. Compare with 🪗 (a different toy where an added force turns the apsides); here they turn by COORDINATE TRANSPORT, not by a force (v is not touched by a single bit)."},
     parameterAudit:{
       observedInputs:["NONE - this sample transcribes no observation"],
@@ -24093,7 +24109,7 @@ const BUILTIN_PRESETS = [
   descStruct:{
     summary:"**磁石に付いたパチンコ玉のように連鎖する引きずり**の原理サンプル(法則は A8 のスピン引きずりと E6′ の輸送則・「geoPN=4 のサンプルは、多粒子での、磁石に付いたパチンコ玉のように連鎖する引きずりを実装する」)。自転する中心(一様球)に引きずられた内側の粒が、隣の粒の源になって外へ連鎖する。連鎖そのものは既存の**共通の移動速度を全体で解く** solve((I+L)u=s・s_i=Σ_j m_j K_ε(r_ij)(v_j−v_i)/W₀—— 直接つながらない粒へも中間の粒を通じて伝わる)が持ち、この本はその上に (1) **自転する源の表裏核**(宣言 spinSource:\"surfaceFlip\" —— 源の点の速度 Ω×ρ を一様球で体積平均した接線成分。表側と裏側の Ω×ρ は逆向きで、近い側の核が大きいぶんだけ残る —— 表裏核と同じ形で、核だけが慣性決定力の K_ε)と (2) **多粒子で収束を確かめる解法**(宣言 solver:\"network-pcg-v1\" —— 辺 c_ij=m_i a_ij が対称なので質量で対称化した系を対角前処理の共役勾配法で解く。収束は元の式の残差で判定し、収まらなければ u を採用せず停止して知らせる)を足した。隣の u を別に足す項は無い(同じ引きずりを二度数えない)。",
     observe:"トレイルで、静止して置いた 80 個の粒子が自転する中心に引かれて回り出すのを見る(2000 步で内帯 r=6–12 は平均 2.17 rad・外帯 r=18–24 は 0.196 rad)。中心から直接受ける項は遠方で r⁻⁴ で弱まるが、外帯の u の大半は**隣の粒子を通じて届く**(t=0 の診断: 外帯の接線 u は連鎖の解 0.0965・直接の項だけなら 0.00998)。共役勾配法の反復は 2000 步で最大 40 回・残差は許容 1e-10 の内側・未収束 0。dt を半分にしても Δθ は 0.3% 以内。重力は G=0.005 のニュートン(落下は小さい)で、**円盤の形成・回転曲線の再現ではない**。 **長い走行**: 既定の步(semic —— 引きずりの u をドリフトの前の位置で解く)の dt 0.016・t=288 で半径 100 を越えた粒子は 1/80・中央半径 10.6(旧の分割では 80/80・673)—— **既定の刻みの大半の飛びは分割で早まった分**。収束した結合積分 rk4 でも少数の粒子の放出が残る(2/80・中央半径 11.1)。",
-    control:"ワンタップ対照A/B: B 側は**連鎖を切った対照**(同じ宣言で pairs を中心と各粒子の 80 対だけにする —— 粒子どうしの辺なし)。B では外帯の粒子は中心から直接の項しか受けず(2000 步で Δθ 0.0880 rad)、A の 0.196 rad の 0.45 倍に留まる。内帯は逆に B の方が速い(A では外の粒子の分まで引きずるので内帯の u が分け合われる)。比べる相手は 🐌(2 体の並進引きずり —— 連鎖も自転源も無い)。"},
+    control:"ワンタップ対照A/B: B 側は**連鎖を切った対照**(同じ宣言で pairs を中心と各粒子の 80 対だけにする —— 粒子どうしの辺なし)。B では外帯の粒子は中心から直接の項しか受けず(2000 步で Δθ 0.0880 rad)、A の 0.196 rad の 0.45 倍に留まる。内帯は逆に B の方が速い(A では外の粒子の分まで引きずるので内帯の u が分け合われる)。比べる相手は 🐌(2 体の運動引きずり —— 連鎖も自転源も無い)。"},
   en:{name:"Chain-dragging mini disc — a spinning centre and many particles (principle)",
     obsCard:[
       {q:"What is placed", model:"toy units; one centre (m=100, uniform sphere of radius 6, spin 0.5, pinned) + 80 particles at rest (m=5, disc radius 6 to 24, seed 20261008); G=0.005 (the fall in 2000 steps is smaller than a band)", obs:"- (a principle sample; nothing transcribed)"},
@@ -24107,7 +24123,7 @@ const BUILTIN_PRESETS = [
     descStruct:{
       summary:"A PRINCIPLE SAMPLE OF DRAGGING THAT CHAINS LIKE PACHINKO BALLS STUCK TO A MAGNET (laws: the spin dragging A8 and the transport law E6′, that the geoPN=4 sample implements many-particle dragging chaining like pachinko balls on a magnet). Inner particles dragged by a spinning centre (a uniform sphere) become sources for their neighbours, and the drag chains outward. The chain itself belongs to the existing solve for a COMMON MOVING VELOCITY OVER THE WHOLE SYSTEM ((I+L)u=s, s_i=sum_j m_j K_eps(r_ij)(v_j-v_i)/W₀ - it reaches particles that are not directly linked through the ones between). This wave adds (1) THE FRONT/BACK KERNEL OF A SPINNING SOURCE (spinSource:\"surfaceFlip\" - the tangential part of the source points' velocity Omega x rho averaged over a uniform sphere; the near and far sides move in opposite directions and the nearer side's larger kernel leaves a remainder - the same form as the earlier front/back kernel, with the inertial-determinacy kernel K_eps) and (2) A SOLVER THAT CHECKS CONVERGENCE WITH MANY PARTICLES (solver:\"network-pcg-v1\" - the edges c_ij=m_i a_ij are symmetric, so the mass-symmetrised system is solved by conjugate gradients with a diagonal preconditioner; convergence is judged on the original equation, and a step that does not converge is not adopted - the run stops with a notice). There is no extra term adding the neighbours' u again (the same drag is not counted twice).",
       observe:"Use the trail to watch 80 particles placed at rest start to turn, pulled by the spinning centre (in 2000 steps the inner band r=6-12 turns 2.17 rad on average, the outer band r=18-24 0.196 rad). The term received directly from the centre falls off as r^-4, yet most of the outer band's u ARRIVES THROUGH THE NEIGHBOURS (diagnostic at t=0: chain solution 0.0965 against 0.00998 from the direct term alone). The conjugate-gradient solver needs at most 40 iterations in 2000 steps, the residual stays inside the 1e-10 tolerance, and no step fails. Halving dt changes dTheta by under 0.3%. Gravity is Newtonian with G=0.005 (the fall is small); THIS IS NOT DISC FORMATION OR A ROTATION CURVE. LONG RUN: with the default step (semic - the drag u solved at the pre-drift position), dt 0.016, t=288: 1/80 particles beyond radius 100, median radius 10.6 (the old split gave 80/80, 673) - MOST OF THE EARLY BLOW-UP AT THE DEFAULT STEP WAS THE SPLIT'S. The converged coupled rk4 still ejects a few (2/80, median 11.1).",
-      control:"One-tap A/B: side B is THE CHAIN-CUT CONTROL (same declaration with pairs restricted to the 80 centre-particle pairs - no particle-particle edges). On side B the outer band receives only the direct term (dTheta 0.0880 rad in 2000 steps), 0.45 of side A's 0.196 rad. The inner band turns faster on side B (on side A it shares its u with the outer particles it drags). Compare with 🐌 (translational dragging of two bodies - no chain, no spinning source)."},
+      control:"One-tap A/B: side B is THE CHAIN-CUT CONTROL (same declaration with pairs restricted to the 80 centre-particle pairs - no particle-particle edges). On side B the outer band receives only the direct term (dTheta 0.0880 rad in 2000 steps), 0.45 of side A's 0.196 rad. The inner band turns faster on side B (on side A it shares its u with the outer particles it drags). Compare with 🐌 (motion dragging of two bodies - no chain, no spinning source)."},
     parameterAudit:{
       observedInputs:["NONE - this sample transcribes no observation"],
       fixedConventions:["toy units, G=0.005, cLight=30, geoPN=4, kFrame=0 (inertial chain: geodesic off, no 1PN)",
@@ -24159,7 +24175,7 @@ const BUILTIN_PRESETS = [
     {q:"空間メッシュ(実測)", model:"受動プローブの門 相対 3.4e-11・r=8 の円の循環 36.6(自転 0 の対照 6.4e-5)・格子幅 5/2/1 の補間の誤差 rms 0.063/0.030/0.0072", obs:"—"},
     {q:"言わないこと", model:"円盤や銀河の形成・平坦な回転曲線とは書かない。W₀ は宣言値(フィットしない)", obs:"—"}],
   descStruct:{
-    summary:"**geoPN=4(慣性決定力の多粒子版)の三次元の標準の本**(法則は A8 のスピン引きずりと E6′ の輸送則の三次元・「geoPN=4 は慣性決定力の多粒子版・三次元が既定」)。🔗 chainDiskToy を書き換えずに写し、physics.coord:\"3d\" で走らせる。中心の一様球だけが自転軸を有効化し(傾き 0 —— +z)、三次元の慣性決定力の宣言 relativeDrag.spinDrag で**円盤引きずり**(rot:\"surfaceFlip\" —— 源の点の速度 Ω â×ρ を一様球で体積平均した ⟨K_ε ρ⟩ = M1(r) ê から m Ω M1 (â×ê)/W₀。外積が sin を持つので赤道面で最大・軸上で 0)を足す。**並進引きずり**は既存の連立 (I+L)u=s を x・y・z の 3 右辺で解く(係数は同じ)。軸引きずりはこの本では宣言しない(axial:\"off\")。粒子が z=0 の面にあり軸が +z のとき、三次元の走行は二次元の 🔗 と全状態がビット同一になる(器の零試験)。空間メッシュの表示は旧 physics.spaceMesh ではなく**この本の慣性決定力の場**(表示点を質量ゼロ・反作用なしの受け手として、同じ步の解 u_j と同じ核で u を求める受動プローブ —— Z=0 の面・矢印と凍結場の流線)で、自転する中心のまわりの渦が見える。",
+    summary:"**geoPN=4(慣性決定力の多粒子版)の三次元の標準の本**(法則は A8 のスピン引きずりと E6′ の輸送則の三次元・「geoPN=4 は慣性決定力の多粒子版・三次元が既定」)。🔗 chainDiskToy を書き換えずに写し、physics.coord:\"3d\" で走らせる。中心の一様球だけが自転軸を有効化し(傾き 0 —— +z)、三次元の慣性決定力の宣言 relativeDrag.spinDrag で**円盤引きずり**(rot:\"surfaceFlip\" —— 源の点の速度 Ω â×ρ を一様球で体積平均した ⟨K_ε ρ⟩ = M1(r) ê から m Ω M1 (â×ê)/W₀。外積が sin を持つので赤道面で最大・軸上で 0)を足す。**運動引きずり**は既存の連立 (I+L)u=s を x・y・z の 3 右辺で解く(係数は同じ)。軸引きずりはこの本では宣言しない(axial:\"off\")。粒子が z=0 の面にあり軸が +z のとき、三次元の走行は二次元の 🔗 と全状態がビット同一になる(器の零試験)。空間メッシュの表示は旧 physics.spaceMesh ではなく**この本の慣性決定力の場**(表示点を質量ゼロ・反作用なしの受け手として、同じ步の解 u_j と同じ核で u を求める受動プローブ —— Z=0 の面・矢印と凍結場の流線)で、自転する中心のまわりの渦が見える。",
     observe:"表示の「空間メッシュ」を ON にすると、Z=0 の面の矢印と流線が自転する中心のまわりを回る。表示を ON/OFF しても状態は 1 bit も変わらない(器)。トレイルで粒子が回り出すのは 🔗 と同じ(帯ごとの Δθ も同じ値)。 **長い走行(x・y は 🔗 とビット同一)**: 既定の步(semic —— 引きずりの u をドリフトの前の位置で解く)の dt 0.016・t=288 で半径 100 を越えた粒子は 1/80・中央半径 10.6(旧の分割では 80/80・673)—— **既定の刻みの大半の飛びは分割で早まった分**。収束した結合積分 rk4 でも少数の粒子の放出が残る(2/80・中央半径 11.1)。",
     control:"ワンタップ対照A/B: B 側は円盤引きずりを外す(spinDrag を宣言しない —— 並進の連鎖だけ)。比べる相手は 🔗(二次元・同じ値)と 🪛(軸を 30° 傾けた写し)。"},
   en:{name:"Chain-dragging mini disc (3D) — a centre with an enabled spin axis and many particles (principle)",
@@ -24171,7 +24187,7 @@ const BUILTIN_PRESETS = [
       {q:"Space mesh (measured)", model:"passive-probe gate 3.4e-11 relative; circulation on r=8 36.6 (spin-0 control 6.4e-5); interpolation error rms 0.063/0.030/0.0072 for cells 5/2/1", obs:"-"},
       {q:"Not claimed", model:"no disc or galaxy formation, no flat rotation curve; W₀ is declared (not fitted)", obs:"-"}],
     descStruct:{
-      summary:"THE 3D STANDARD SAMPLE OF geoPN=4 (THE MANY-BODY INERTIAL-DETERMINACY MODE) (laws: the spin dragging A8 and the transport law E6′ in 3D; geoPN=4 is the many-body version of the inertial determinacy and 3D is its default). 🔗 chainDiskToy is copied untouched and run with physics.coord 3d. Only the central uniform sphere enables its spin axis (tilt 0 - +z), and the 3D inertial-determinacy declaration relativeDrag.spinDrag adds the DISK DRAG (rot surfaceFlip - the source points' velocity Omega a x rho averaged over the uniform sphere gives <K_eps rho> = M1(r) e, hence m Omega M1 (a x e)/W₀; the cross product carries the sine, so it is largest on the equator and zero on the axis). The TRANSLATIONAL DRAG solves the existing system (I+L)u=s for the x, y and z right-hand sides (same coefficients). No axial drag is declared here (axial off). With the particles on z=0 and the axis along +z the 3D run is bit-identical to the 2D 🔗 (the harness's null test). The space-mesh display is not the legacy physics.spaceMesh but THIS SAMPLE'S INERTIAL-DETERMINACY FIELD (a passive probe: a massless receiver with no reaction at each display point, using the same step's solution u_j and the same kernel - plane Z=0, arrows and frozen-field streamlines), and it shows the vortex round the spinning centre.",
+      summary:"THE 3D STANDARD SAMPLE OF geoPN=4 (THE MANY-BODY INERTIAL-DETERMINACY MODE) (laws: the spin dragging A8 and the transport law E6′ in 3D; geoPN=4 is the many-body version of the inertial determinacy and 3D is its default). 🔗 chainDiskToy is copied untouched and run with physics.coord 3d. Only the central uniform sphere enables its spin axis (tilt 0 - +z), and the 3D inertial-determinacy declaration relativeDrag.spinDrag adds the DISK DRAG (rot surfaceFlip - the source points' velocity Omega a x rho averaged over the uniform sphere gives <K_eps rho> = M1(r) e, hence m Omega M1 (a x e)/W₀; the cross product carries the sine, so it is largest on the equator and zero on the axis). The MOTION DRAGGING solves the existing system (I+L)u=s for the x, y and z right-hand sides (same coefficients). No axial drag is declared here (axial off). With the particles on z=0 and the axis along +z the 3D run is bit-identical to the 2D 🔗 (the harness's null test). The space-mesh display is not the legacy physics.spaceMesh but THIS SAMPLE'S INERTIAL-DETERMINACY FIELD (a passive probe: a massless receiver with no reaction at each display point, using the same step's solution u_j and the same kernel - plane Z=0, arrows and frozen-field streamlines), and it shows the vortex round the spinning centre.",
       observe:"Turn on the space mesh in the display settings and the arrows and streamlines on the plane Z=0 circle the spinning centre. Switching the display on or off changes the state by not a single bit (harness). The particles start to turn as in 🔗 (the same band values). LONG RUN (x, y bit-identical to 🔗): with the default step (semic - the drag u solved at the pre-drift position), dt 0.016, t=288: 1/80 particles beyond radius 100, median radius 10.6 (the old split gave 80/80, 673) - MOST OF THE EARLY BLOW-UP AT THE DEFAULT STEP WAS THE SPLIT'S. The converged coupled rk4 still ejects a few (2/80, median 11.1).",
       control:"One-tap A/B: side B drops the disk drag (no spinDrag - translational chain only). Compare with 🔗 (2D, the same values) and 🪛 (the copy with the axis tilted 30 degrees)."},
     parameterAudit:{
@@ -24638,8 +24654,8 @@ const BUILTIN_PRESETS = [
   notClaim:["cal", "binary_geo3"],
   abBody:{label:{ja:"ジャイロトルク効果を外す(gyro なし —— 今の運び)", en:"gyro-torque effect off (no gyro - the current transport)"}, physicsPatch:{relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM", sourceMoment:{kind:"obs"}}, pairs:"all", history:"positions", initMotion:"observed", spinDrag:{rot:"off", axial:"on", axialModel:"bevel"}}}},
   obsCard:[{"q":"何を置いたか","model":"👥 の二体を a = 50 に縮めた写し。源(重い方)は半径 20・自転 20・軸 +ẑ・源のモーメントは観測の半径。受け手(軽い方)は傾き 30°・自転 0.05・gyro:{g:1, rho:0}","obs":"—(原理サンプル —— 観測を転写しない)"},{"q":"主の宣言(ρ 0 —— 歳差の経路だけ)","model":"歳差(Ω のまわりで逆回り)1 公転 +50.62°・8 公転の終わりの傾き 30.00°(傾きは保つ)。g 1 なので、歳差の経路で動かなかった分は 0","obs":"受け手の Ω は −ẑ(赤道面の軸引きずりは源の自転と逆)。軸が安定した天体の置き方(全て歳差の経路)"},{"q":"比べる列 ρ 0.5・ρ 1(器で計算)","model":"ρ 0.5(2 つの経路): 1 公転 +25.31°・8 公転の終わりの傾き 167.56°(順方向の受け手は倒れ、90° を越えると逆方向の受け手になり、起きる側へ)/ρ 1(起こす/倒すだけ): 8 公転の終わりの傾き 179.64°","obs":"本の中の切り替えではない(正本の数)"},{"q":"比べる列 背景の軸引きずり W ẑ(ρ 0.5)","model":"W = 源の項の平均 3.977e-4 の 0.5 倍 → 8 公転の終わりの傾き 114.95°(倒す向き)・2 倍 → 0.90°(起こす向き)","obs":"2 つの源が釣り合う所を見せる列(銀河の大きさの主張ではない)"},{"q":"行き先(純計算)","model":"2 つの源が一直線なら 0° か 180° だけ。向きが 6° ずれると比で連続に動く(比 0.9 → 132°・1 → 87°・1.1 → 45°・2 → 6°)","obs":"純計算の数"},{"q":"見えるようにした倍率","model":"👥 の宣言のまま(a 100・源の半径 1・自転 0.05)の 1 公転: 歳差 1.61e-8°・傾きは保つ(ρ 0.5 の列 歳差 8.03e-9°・傾き 4.01e-9°)—— 倍率 約 3.2e9","obs":"—"},{"q":"ノブ","model":"〈選択粒子の編集〉の「ジャイロ g」「ジャイロ rho」(受け手を選んで 0〜1)。対照は gyro を外す(歳差は逆回り 1 公転 −50.62°)","obs":"—"},{"q":"言わないこと","model":"g と ρ は宣言の値(天体の構造から出した値ではない)・天体の値・実在の歳差の説明は言わない(観測の歳差と並べていない)。捻れの量と内部熱は計算しない","obs":"—"}],
-  descStruct:{summary:"**ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を、天体が 2 つで見せる本**。👥 の重力(E4)の二体を a = 50 に縮め、重い方を源(半径 20・自転 20)、軽い方を受け手(傾き 30°・自転 0.05)に置いた。本の鍵 spinDrag.gyro:\"on\" と受け手の gyro:{g:1, rho:0}(歳差の経路だけ —— 2 つの経路が見える ρ 0.5 は比べる列)で、受け手の自転軸が、源の軸引きずりの回転 Ω に応答する: 経路 B(歳差)は Ω のまわりで逆回り(こまの式 —— 自分の自転と逆回りになるのは、自転が Ω と同じ回りの時)、経路 A(起こす/倒す)は自転の向きを Ω の向きへ寄せる(源の回転に対して順方向の受け手は倒れ、逆方向の受け手は起き上がる —— 引きずりの回転軸 Ω に対しては、同じ回りなら起き、逆回りなら倒れる)。向きの文: 「順方向の受け手は、引きずりの回転軸が逆向きなので、軸が倒れる力が加わる。逆方向の受け手は、引きずりの回転軸が同じ向きなので、軸が起き上がる力が加わる。」(2026-12-11)。式は dŝ/dt = g [ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ]。仮説の文: 「軸引きずり: 並進引きずりの、引きずられる側の部位差分による回転が、軸引きずりである。宇宙に天体が２つなら、相手の回転軸との相対角度に応じて、ギアやベベルギアの様に逆回転する。赤道面では、軸引きずりは軸を起き上がらせる力になる為、ジャイロトルク効果で歳差運動を引き起こす」(2026-12-06)・「歳差運動について、銀河由来と太陽由来を確認する。」(2026-12-07)・「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。」(2026-12-07)。この本は、その内の、ジャイロトルク効果から歳差運動への側を、天体が 2 つで見せます。経路の文: 「自転軸が安定した天体では、全て歳差の経路になる」「歳差の経路で、歳差運動に繋がらなかったエネルギーが、パワーボール効果で回転エネルギーになる」(2026-12-13) —— g < 1 では、動かなかった分 Q = (1 − g) I|ω_T||Ω⊥|² の内 (1 − ρ) が自転のエネルギーへ(s′ = sgn(s)√(s² + 2Q_B/I)・源の自転は減らさない)、ρ が熱の列へ。自転 0 の受け手で、どちら向きの自転に成るかは開いている問い(その間は熱の列へ)。この本の主は g 1 で、動かなかった分は 0。〈捻れ〉の量と内部熱は、この本では計算しません(内部熱は未解決 —— 2026-12-07)。開いている問い(歳差の向き): 「銀河由来の軸引きずりで加わる力のジャイロトルク効果により、太陽と太陽系の全惑星の自転軸の歳差は、それぞれの自転と逆向きに回転している」(2026-12-11) と、今の式の銀河由来の分だけの列(太陽と 8 惑星)は、自転と逆回り 7(太陽・水星・地球・火星・木星・土星・海王星)・同じ回り 2(金星・天王星)。2026-12-12 の文「太陽系の公転から見た自転が、同じ向きなら起こす力なので歳差は逆回転、逆向きなら倒す力なので歳差は順回転になる」では、公転から見て逆向きに自転する金星と天王星が、同じ回りの側に成る —— 列と同じ向き(回りは「それぞれの自転に対する回り」—— 2026-12-12)。開いているのは、観測との照合(この本は天体が 2 つで、太陽系の向きの照合はしない)。ノブの文: 「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」(2026-11-24)・「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」(2026-12-06)。数は正本 tests/out/gyro-w368a.json。DFM は学習向きの仮定のモデルで、現実の宇宙とは主張しない。", observe:"受け手の軸の先は、1 公転に +50.62° ずつ回り(歳差 —— 源の Ω と逆回り)、傾きは 30° のまま(8 公転の終わりに 30.00°)。比べる列(観測カードの表 —— 器で計算): ρ 0.5 は 2 つの経路(1 公転 +25.31°・傾きが 30° から増えて、8 公転の終わりに 167.56° —— 源の回転に対して順方向の受け手は倒れ、90° を越えると逆方向の受け手になり、起きる側へ。2026-12-11 の向きの文と合う)・ρ 1 は倒れるだけ(179.64°)・ρ 0.5 に背景の軸引きずりを足すと、背景が弱い時は倒れ(114.95°)、強い時は起きる(0.90°)。2 つの源が一直線なら行き先は 0° か 180° だけで、向きがずれると強さの比で連続に動く。", control:"ワンタップの対照は gyro を外す(今の運び —— 歳差は Ω と同じ向きに回る: 1 公転 −50.62°)。比べる本は 👥(引きずりの比)。〈選択粒子の編集〉で受け手の g・rho を変えられる。"},
-  en:{name:"Gyro-torque effect — two bodies (the raise/tilt and precession routes, the ratio knob, 3D)", obsCard:[{"q":"What is placed","model":"👥 shrunk to a = 50. Source: radius 20, spin 20, axis +z. Receiver: tilt 30 deg, spin 0.05, gyro {g 1, rho 0}","obs":"- (a principle sample; nothing transcribed)"},{"q":"Main declaration (rho 0 - the precession route only)","model":"precession (opposite to Omega, about Omega) +50.62 deg per orbit; tilt 30.00 deg after 8 orbits (tilt kept). With g 1 the part left unmoved on the precession route is 0","obs":"receiver Omega is -z (opposite to the source spin). The setting of a body with a stable spin axis (all on the precession route)"},{"q":"Columns rho 0.5, rho 1 (in the check)","model":"rho 0.5 (both routes): +25.31 deg per orbit; tilt 167.56 deg after 8 orbits (a receiver spinning the same way as the source - prograde relative to the source's rotation - tilts over; past 90 deg it becomes retrograde and turns to the rising side); rho 1 (raise/tilt only): tilt 179.64 deg after 8 orbits","obs":"not a switch in the book (canonical numbers)"},{"q":"Column: background axial drag W z (rho 0.5)","model":"W = 0.5 x source-term mean 3.977e-4 -> tilt 114.95 deg after 8 orbits (tilting); 2 x -> 0.90 deg (raising)","obs":"shows where two sources balance (no claim about the galaxy)"},{"q":"Destination (pure calculation)","model":"sources on one line: 0 or 180 deg only. A 6 deg offset: ratio 0.9 -> 132, 1 -> 87, 1.1 -> 45, 2 -> 6 deg","obs":"pure-calculation numbers"},{"q":"Magnification","model":"👥 declaration as is, one orbit: precession 1.61e-8 deg, tilt kept (rho 0.5: precession 8.03e-9 deg, tilt 4.01e-9 deg) - about 3.2e9","obs":"-"},{"q":"Knobs","model":"\"gyro g\" and \"gyro rho\" in Edit selected body (0-1). The control removes gyro (precession -50.62 deg per orbit)","obs":"-"},{"q":"Not claimed","model":"g and rho are declared, not structural; no real precession explained; no reproduction; twist and heat not computed","obs":"-"}], descStruct:{summary:"A BOOK SHOWING THE TWO ROUTES OF THE GYRO-TORQUE EFFECT (RAISE/TILT AND PRECESSION) WITH TWO BODIES. The 👥 two-body under gravity (E4) is shrunk to a = 50; the heavy body is the source (radius 20, spin 20) and the light body the receiver (tilt 30 deg, spin 0.05). With the book key spinDrag.gyro \"on\" and the receiver gyro:{g:1, rho:0} (the precession route only - rho 0.5, where both routes show, is a comparison column) the receiver axis responds to the axial-drag rotation Omega of the source: route B (precession) turns opposite to Omega, about Omega (the spinning-top rule - it is opposite to the receiver's own spin only when that spin turns the same way as Omega) and route A (raise/tilt) moves the spin direction toward Omega (relative to the source's rotation, a prograde receiver tilts over and a retrograde receiver rises; relative to the drag rotation axis Omega, it rises when turning the same way and tilts when turning the opposite way). The direction statement: 「順方向の受け手は、引きずりの回転軸が逆向きなので、軸が倒れる力が加わる。逆方向の受け手は、引きずりの回転軸が同じ向きなので、軸が起き上がる力が加わる。」(2026-12-11) (gist: a prograde receiver has the drag rotation axis reversed and is tilted over; a retrograde receiver has it aligned and is raised). The equation is ds/dt = g [rho sgn(s) Omega_perp - (1 - rho) Omega x s]. The original author wrote (Japanese original kept): 「軸引きずり: 並進引きずりの、引きずられる側の部位差分による回転が、軸引きずりである。宇宙に天体が２つなら、相手の回転軸との相対角度に応じて、ギアやベベルギアの様に逆回転する。赤道面では、軸引きずりは軸を起き上がらせる力になる為、ジャイロトルク効果で歳差運動を引き起こす」(2026-12-06); 「歳差運動について、銀河由来と太陽由来を確認する。」(2026-12-07); 「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。」(2026-12-07) (gist: axial drag is the rotation from the part-wise difference of translational drag; with two bodies it counter-rotates like gears and raises the axis in the equatorial plane, causing precession through the gyro-torque effect; check the galactic and solar origins of precession; the twist of axial drag is a route, via the gyro-torque and power-ball effects, to precession and internal heat). This book shows the gyro-torque-to-precession side of that route with two bodies; the amount of twist and the internal heat are not computed here (internal heat is unresolved - 2026-12-07). The route statement: 「自転軸が安定した天体では、全て歳差の経路になる」「歳差の経路で、歳差運動に繋がらなかったエネルギーが、パワーボール効果で回転エネルギーになる」(2026-12-13) (gist: a body with a stable spin axis takes the precession route only; the energy that did not become precession becomes rotational energy). With g < 1, (1 - rho) of the unmoved part Q = (1 - g) I |omega_T| |Omega_perp|^2 goes into the spin energy (s' = sgn(s) sqrt(s^2 + 2 Q_B / I); the source spin is not reduced) and rho into the heat column. For a receiver with spin 0, which way it would spin is an open question (meanwhile that part goes to the heat column). The main declaration of this book has g 1, so the unmoved part is 0. ", observe:"Open question (precession sense): 「銀河由来の軸引きずりで加わる力のジャイロトルク効果により、太陽と太陽系の全惑星の自転軸の歳差は、それぞれの自転と逆向きに回転している」(2026-12-11) (gist: through the gyro-torque effect of the galaxy-derived axial drag, the spin-axis precession of the Sun and every planet turns opposite to its own spin) and the galaxy-derived-only column of the current equation (Sun and 8 planets) - opposite to the spin for 7 (Sun, Mercury, Earth, Mars, Jupiter, Saturn, Neptune), the same way for 2 (Venus, Uranus). By the 2026-12-12 statement 「太陽系の公転から見た自転が、同じ向きなら起こす力なので歳差は逆回転、逆向きなら倒す力なので歳差は順回転になる」 (gist: a spin in the same sense as the Solar System's orbital motion gives a raising force and a precession opposite to the spin; a spin in the opposite sense gives a toppling force and a precession the same way as the spin), Venus and Uranus, which spin opposite to the orbital motion, fall on the same-way side - the direction of the column (the sense is relative to each body's own spin: 「それぞれの自転に対する回り」, 2026-12-12). What stays open is the comparison with observation (this book has two bodies and does not check the Solar System directions). The knob statements: 「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」(2026-11-24); 「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」(2026-12-06) (gist: both routes exist and their ratio is a knob; the knob is the effectiveness itself, body-specific). Numbers in tests/out/gyro-w368a.json. DFM is an assumed model for learning, not claimed to be the real universe.The receiver axis turns +50.62 deg per orbit (precession - opposite to the source Omega) and the tilt stays at 30 deg (30.00 deg after 8 orbits). Comparison columns (observation-card table - computed in the check): rho 0.5 takes both routes (+25.31 deg per orbit; the tilt grows from 30 deg to 167.56 deg after 8 orbits - a receiver prograde to the source's rotation tilts over, and past 90 deg becomes retrograde and turns to the rising side, consistent with the 2026-12-11 direction statement); rho 1 tilts only (179.64 deg); adding a background axial drag to rho 0.5 tilts when the background is weak (114.95 deg) and raises when strong (0.90 deg). With two sources on one line the destination is only 0 or 180 deg; an offset moves it continuously with the strength ratio.", control:"The one-tap control removes gyro (the current transport - precession turns with Omega: -50.62 deg per orbit). Compare with 👥. The receiver g and rho can be changed in Edit selected body."}, parameterAudit:{observedInputs:["NONE - this sample transcribes no observation"], fixedConventions:["the 👥 declaration shrunk to a = 50 (positions x 0.5, velocities x sqrt 2, P = 2221.44); book units G = 1, c0 = 30", "spinDrag {rot off, axial on, axialModel bevel, gyro on}; invSq K1 + rdRule kappaM + sourceMoment obs", "receiver tilt 30 deg, spin 0.05, gyro {g 1, rho 0}; source radius 20, spin 20, axis +z"], fitted:["NOTHING - g and rho are declared values"], derived:["source-term mean |Omega| over one orbit 3.977e-4 (W of the comparison columns = 0.5 and 2 times this)", "magnification about 3.2e9 against the 👥 declaration"], numerical:["screen step stepDt = P/360 = 6.170670747442174", "route B: Rodrigues about the full omega; route A: closed-form angle tan(theta/2) e^(-g rho |Omega| dt)"]}},
+  descStruct:{summary:"**ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を、天体が 2 つで見せる本**。👥 の重力(E4)の二体を a = 50 に縮め、重い方を源(半径 20・自転 20)、軽い方を受け手(傾き 30°・自転 0.05)に置いた。本の鍵 spinDrag.gyro:\"on\" と受け手の gyro:{g:1, rho:0}(歳差の経路だけ —— 2 つの経路が見える ρ 0.5 は比べる列)で、受け手の自転軸が、源の軸引きずりの回転 Ω に応答する: 経路 B(歳差)は Ω のまわりで逆回り(こまの式 —— 自分の自転と逆回りになるのは、自転が Ω と同じ回りの時)、経路 A(起こす/倒す)は自転の向きを Ω の向きへ寄せる(源の回転に対して順方向の受け手は倒れ、逆方向の受け手は起き上がる —— 引きずりの回転軸 Ω に対しては、同じ回りなら起き、逆回りなら倒れる)。向きの文: 「順方向の受け手は、引きずりの回転軸が逆向きなので、軸が倒れる力が加わる。逆方向の受け手は、引きずりの回転軸が同じ向きなので、軸が起き上がる力が加わる。」(2026-12-11)。式は dŝ/dt = g [ρ sgn(s) Ω⊥ − (1 − ρ) Ω × ŝ]。仮説の文: 「軸引きずり: 並進引きずりの、引きずられる側の部位差分による回転が、軸引きずりである。宇宙に天体が２つなら、相手の回転軸との相対角度に応じて、ギアやベベルギアの様に逆回転する。赤道面では、軸引きずりは軸を起き上がらせる力になる為、ジャイロトルク効果で歳差運動を引き起こす」(2026-12-06)・「歳差運動について、銀河由来と太陽由来を確認する。」(2026-12-07)・「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。」(2026-12-07)。この本は、その内の、ジャイロトルク効果から歳差運動への側を、天体が 2 つで見せます。経路の文: 「自転軸が安定した天体では、全て歳差の経路になる」「歳差の経路で、歳差運動に繋がらなかったエネルギーが、パワーボール効果で回転エネルギーになる」(2026-12-13) —— g < 1 では、動かなかった分 Q = (1 − g) I|ω_T||Ω⊥|² の内 (1 − ρ) が自転のエネルギーへ(s′ = sgn(s)√(s² + 2Q_B/I)・源の自転は減らさない)、ρ が熱の列へ。自転 0 の受け手は、ジャイロトルク効果の経路を通らない: 「自転軸を軸引きずりの軸に向ける力が歳差の経路。自転ゼロの場合は、軸引きずりの回転が自転をそのまま引きずる」(2026-12-20) —— 軸は、軸引きずりの回転でそのまま運ばれる(熱 0・動かなかった分 0)。この本の主は g 1 で、動かなかった分は 0。〈捻れ〉の量と内部熱は、この本では計算しません(内部熱は未解決 —— 2026-12-07)。開いている問い(歳差の向き): 「銀河由来の軸引きずりで加わる力のジャイロトルク効果により、太陽と太陽系の全惑星の自転軸の歳差は、それぞれの自転と逆向きに回転している」(2026-12-11) と、今の式の銀河由来の分だけの列(太陽と 8 惑星)は、自転と逆回り 7(太陽・水星・地球・火星・木星・土星・海王星)・同じ回り 2(金星・天王星)。2026-12-12 の文「太陽系の公転から見た自転が、同じ向きなら起こす力なので歳差は逆回転、逆向きなら倒す力なので歳差は順回転になる」では、公転から見て逆向きに自転する金星と天王星が、同じ回りの側に成る —— 列と同じ向き(回りは「それぞれの自転に対する回り」—— 2026-12-12)。開いているのは、観測との照合(この本は天体が 2 つで、太陽系の向きの照合はしない)。ノブの文: 「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」(2026-11-24)・「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」(2026-12-06)。数は正本 tests/out/gyro-w368a.json。DFM は学習向きの仮定のモデルで、現実の宇宙とは主張しない。", observe:"受け手の軸の先は、1 公転に +50.62° ずつ回り(歳差 —— 源の Ω と逆回り)、傾きは 30° のまま(8 公転の終わりに 30.00°)。比べる列(観測カードの表 —— 器で計算): ρ 0.5 は 2 つの経路(1 公転 +25.31°・傾きが 30° から増えて、8 公転の終わりに 167.56° —— 源の回転に対して順方向の受け手は倒れ、90° を越えると逆方向の受け手になり、起きる側へ。2026-12-11 の向きの文と合う)・ρ 1 は倒れるだけ(179.64°)・ρ 0.5 に背景の軸引きずりを足すと、背景が弱い時は倒れ(114.95°)、強い時は起きる(0.90°)。2 つの源が一直線なら行き先は 0° か 180° だけで、向きがずれると強さの比で連続に動く。", control:"ワンタップの対照は gyro を外す(今の運び —— 歳差は Ω と同じ向きに回る: 1 公転 −50.62°)。比べる本は 👥(引きずりの比)。〈選択粒子の編集〉で受け手の g・rho を変えられる。"},
+  en:{name:"Gyro-torque effect — two bodies (the raise/tilt and precession routes, the ratio knob, 3D)", obsCard:[{"q":"What is placed","model":"👥 shrunk to a = 50. Source: radius 20, spin 20, axis +z. Receiver: tilt 30 deg, spin 0.05, gyro {g 1, rho 0}","obs":"- (a principle sample; nothing transcribed)"},{"q":"Main declaration (rho 0 - the precession route only)","model":"precession (opposite to Omega, about Omega) +50.62 deg per orbit; tilt 30.00 deg after 8 orbits (tilt kept). With g 1 the part left unmoved on the precession route is 0","obs":"receiver Omega is -z (opposite to the source spin). The setting of a body with a stable spin axis (all on the precession route)"},{"q":"Columns rho 0.5, rho 1 (in the check)","model":"rho 0.5 (both routes): +25.31 deg per orbit; tilt 167.56 deg after 8 orbits (a receiver spinning the same way as the source - prograde relative to the source's rotation - tilts over; past 90 deg it becomes retrograde and turns to the rising side); rho 1 (raise/tilt only): tilt 179.64 deg after 8 orbits","obs":"not a switch in the book (canonical numbers)"},{"q":"Column: background axial drag W z (rho 0.5)","model":"W = 0.5 x source-term mean 3.977e-4 -> tilt 114.95 deg after 8 orbits (tilting); 2 x -> 0.90 deg (raising)","obs":"shows where two sources balance (no claim about the galaxy)"},{"q":"Destination (pure calculation)","model":"sources on one line: 0 or 180 deg only. A 6 deg offset: ratio 0.9 -> 132, 1 -> 87, 1.1 -> 45, 2 -> 6 deg","obs":"pure-calculation numbers"},{"q":"Magnification","model":"👥 declaration as is, one orbit: precession 1.61e-8 deg, tilt kept (rho 0.5: precession 8.03e-9 deg, tilt 4.01e-9 deg) - about 3.2e9","obs":"-"},{"q":"Knobs","model":"\"gyro g\" and \"gyro rho\" in Edit selected body (0-1). The control removes gyro (precession -50.62 deg per orbit)","obs":"-"},{"q":"Not claimed","model":"g and rho are declared, not structural; no real precession explained; no reproduction; twist and heat not computed","obs":"-"}], descStruct:{summary:"A BOOK SHOWING THE TWO ROUTES OF THE GYRO-TORQUE EFFECT (RAISE/TILT AND PRECESSION) WITH TWO BODIES. The 👥 two-body under gravity (E4) is shrunk to a = 50; the heavy body is the source (radius 20, spin 20) and the light body the receiver (tilt 30 deg, spin 0.05). With the book key spinDrag.gyro \"on\" and the receiver gyro:{g:1, rho:0} (the precession route only - rho 0.5, where both routes show, is a comparison column) the receiver axis responds to the axial-drag rotation Omega of the source: route B (precession) turns opposite to Omega, about Omega (the spinning-top rule - it is opposite to the receiver's own spin only when that spin turns the same way as Omega) and route A (raise/tilt) moves the spin direction toward Omega (relative to the source's rotation, a prograde receiver tilts over and a retrograde receiver rises). The direction statement: 「順方向の受け手は、引きずりの回転軸が逆向きなので、軸が倒れる力が加わる。逆方向の受け手は、引きずりの回転軸が同じ向きなので、軸が起き上がる力が加わる。」(2026-12-11) (gist: a prograde receiver has the drag rotation axis reversed and is tilted over; a retrograde receiver has it aligned and is raised). The equation is ds/dt = g [rho sgn(s) Omega_perp - (1 - rho) Omega x s]. The original author wrote (Japanese original kept): 「軸引きずり: 並進引きずりの、引きずられる側の部位差分による回転が、軸引きずりである。宇宙に天体が２つなら、相手の回転軸との相対角度に応じて、ギアやベベルギアの様に逆回転する。赤道面では、軸引きずりは軸を起き上がらせる力になる為、ジャイロトルク効果で歳差運動を引き起こす」(2026-12-06); 「歳差運動について、銀河由来と太陽由来を確認する。」(2026-12-07); 「軸引きずりの捻れは、ジャイロトルク効果やパワーボール効果などを介した、歳差運動や内部熱の発生経路。」(2026-12-07) (gist: axial drag is the rotation from the part-wise difference of motion dragging; with two bodies it counter-rotates like gears and raises the axis in the equatorial plane, causing precession through the gyro-torque effect; check the galactic and solar origins of precession; the twist of axial drag is a route, via the gyro-torque and gyroball effects, to precession and internal heat). This book shows the gyro-torque-to-precession side of that route with two bodies; the amount of twist and the internal heat are not computed here (internal heat is unresolved - 2026-12-07). The route statement: 「自転軸が安定した天体では、全て歳差の経路になる」「歳差の経路で、歳差運動に繋がらなかったエネルギーが、パワーボール効果で回転エネルギーになる」(2026-12-13) (gist: a body with a stable spin axis takes the precession route only; the energy that did not become precession becomes rotational energy). With g < 1, (1 - rho) of the unmoved part Q = (1 - g) I |omega_T| |Omega_perp|^2 goes into the spin energy (s' = sgn(s) sqrt(s^2 + 2 Q_B / I); the source spin is not reduced) and rho into the heat column. A spin-0 receiver skips the gyro-torque routes: 「自転軸を軸引きずりの軸に向ける力が歳差の経路。自転ゼロの場合は、軸引きずりの回転が自転をそのまま引きずる」(2026-12-20) (gist: turning the spin axis toward the axial-drag axis is the precession route; at zero spin the axial-drag rotation just carries the spin) - its axis is carried as it is (no heat, no unmoved part); a receiver with nonzero spin is as before. The main declaration of this book has g 1, so the unmoved part is 0. ", observe:"Open question (precession sense): 「銀河由来の軸引きずりで加わる力のジャイロトルク効果により、太陽と太陽系の全惑星の自転軸の歳差は、それぞれの自転と逆向きに回転している」(2026-12-11) (gist: through the gyro-torque effect of the galaxy-derived axial drag, the spin-axis precession of the Sun and every planet turns opposite to its own spin) and the galaxy-derived-only column of the current equation (Sun and 8 planets) - opposite to the spin for 7 (Sun, Mercury, Earth, Mars, Jupiter, Saturn, Neptune), the same way for 2 (Venus, Uranus). By the 2026-12-12 statement 「太陽系の公転から見た自転が、同じ向きなら起こす力なので歳差は逆回転、逆向きなら倒す力なので歳差は順回転になる」 (gist: a spin in the same sense as the Solar System's orbital motion gives a raising force and a precession opposite to the spin; a spin in the opposite sense gives a toppling force and a precession the same way as the spin), Venus and Uranus, which spin opposite to the orbital motion, fall on the same-way side - the direction of the column (the sense is relative to each body's own spin: 「それぞれの自転に対する回り」, 2026-12-12). What stays open is the comparison with observation (this book has two bodies and does not check the Solar System directions). The knob statements: 「つまり、両方の経路が有り、比率は天体の構造などに起因するので、ノブにする」(2026-11-24); 「ジャイロトルク効果のノブは、効き具合そのものであり、固体天体と気体天体で大きく異なり、天体固有で変わる」(2026-12-06) (gist: both routes exist and their ratio is a knob; the knob is the effectiveness itself, body-specific). Numbers in tests/out/gyro-w368a.json. DFM is an assumed model for learning, not claimed to be the real universe.The receiver axis turns +50.62 deg per orbit (precession - opposite to the source Omega) and the tilt stays at 30 deg (30.00 deg after 8 orbits). Comparison columns (observation-card table - computed in the check): rho 0.5 takes both routes (+25.31 deg per orbit; the tilt grows from 30 deg to 167.56 deg after 8 orbits - a receiver prograde to the source's rotation tilts over, and past 90 deg becomes retrograde and turns to the rising side, consistent with the 2026-12-11 direction statement); rho 1 tilts only (179.64 deg); adding a background axial drag to rho 0.5 tilts when the background is weak (114.95 deg) and raises when strong (0.90 deg). With two sources on one line the destination is only 0 or 180 deg; an offset moves it continuously with the strength ratio.", control:"The one-tap control removes gyro (the current transport - precession turns with Omega: -50.62 deg per orbit). Compare with 👥. The receiver g and rho can be changed in Edit selected body."}, parameterAudit:{observedInputs:["NONE - this sample transcribes no observation"], fixedConventions:["the 👥 declaration shrunk to a = 50 (positions x 0.5, velocities x sqrt 2, P = 2221.44); book units G = 1, c0 = 30", "spinDrag {rot off, axial on, axialModel bevel, gyro on}; invSq K1 + rdRule kappaM + sourceMoment obs", "receiver tilt 30 deg, spin 0.05, gyro {g 1, rho 0}; source radius 20, spin 20, axis +z"], fitted:["NOTHING - g and rho are declared values"], derived:["source-term mean |Omega| over one orbit 3.977e-4 (W of the comparison columns = 0.5 and 2 times this)", "magnification about 3.2e9 against the 👥 declaration"], numerical:["screen step stepDt = P/360 = 6.170670747442174", "route B: Rodrigues about the full omega; route A: closed-form angle tan(theta/2) e^(-g rho |Omega| dt)"]}},
   parameterAudit:{observedInputs:["**無し** —— 本サンプルは観測を 1 つも転写していない"], fixedConventions:["👥 の宣言を a = 50 に縮めた(位置 × 0.5・速度 × √2・P = 2221.44)・本の単位 G = 1・c₀ = 30", "spinDrag {rot off・axial on・axialModel bevel・gyro on}・invSq の K1 + rdRule \"kappaM\" + sourceMoment obs", "受け手 傾き 30°・自転 0.05・gyro {g 1・rho 0}/源 半径 20・自転 20・軸 +ẑ"], fitted:["**無し** —— g と ρ は宣言の値"], derived:["源の項の平均(受け手の位置の |Ω| の 1 公転の時間平均)3.977e-4(比べる列の W = この 0.5 倍・2 倍)", "見えるようにした倍率 約 3.2e9(👥 の宣言のままの歳差との比)"], numerical:["画面の刻み stepDt = P/360 = 6.170670747442174", "経路 B は全 ω のまわりの Rodrigues・経路 A は閉じた形の角 tan(θ/2) e^(−gρ|Ω|dt)"]},
   activeParams:["geoPN"],
   timeRef:{basis:"orbit", pRef:2221.4414690791828, pair:[0, 1], def:"revolution", source:"玩具のケプラー周期 2π√(a³/(GM))(a = 50)", stepsPerOrbit:360},
@@ -26948,36 +26964,40 @@ const BUILTIN_PRESETS = [
 // 到着の時刻の差は HP.dfmMMPhase の dt(位相に換算しない)。その dphi(2πcΔt/λ)は〈古典の換算〉で、比べる列。
 // 前の置き方(中心天体の上の半径の腕と接線の腕)の宣言は tests/data-w369m-mmphase-old.json に凍結(古い検査はそれを読む)。
 // 「DFM は MM null を予測する」とは書かない —— 定義から、等しい腕の位相の差は 0、とだけ書く(観測を説明した、とは書かない)
+// 第372便b: 2026-12-21 の文(位相は決定力場に対して光が進んだ距離で数える・地表の物質はほぼ完全に引きずられている)で説明と観測カードを書き直した。
+//   主の置き方 = 装置は決定力場と一緒に運ばれる(差 0)。比べる列 = 装置が場に対して動く、と置いた数(HP.dfmMMPhaseCount の主の規約 fieldDistance)。
+//   2026-12-11 の定義の文は、取り下げたと読まない —— 並べて置く。前の stretch の規約と 2026-12-19 の列は、取り下げた定義(2026-12-21)の列として器に残る
 { id:"mmPhaseToy", name:"2腕の往復位相 — 水平の面・回転台", emoji:"🪞", group:"光の伝播",
   scaleTier:"planetary", sampleClass:"principle", notClaim:["cal","solar_cal"],
   obsCard:[
-    {q:"(1) 定義(2026-12-11)", model:"位相 = 腕の往復に並ぶ波長の数 2L/λ₀。波長は発光の瞬間に、発光体の移動に対して相対で決まる(定義 —— 導いた物ではない)", obs:"—(原理サンプル — 観測転写はしない)"},
-    {q:"(2) 等しい腕・水平同士(L=11 m・λ₀=500 nm)", model:"波長の数 N₁=N₂=4.4×10⁷ → 位相の差 = **0**(ビット)", obs:"—"},
+    {q:"(1) 数え方(2026-12-21)", model:"位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長。発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列を並べる", obs:"—(原理サンプル — 観測転写はしない)"},
+    {q:"(2) 装置が場と共に運ばれる(主の置き方)", model:"腕がどの向きでも、場に対して光が進む距離は往復 2L → 4.4×10⁷ と 4.4×10⁷(L=11 m・λ=500 nm)・差 = **0**(ビット)", obs:"—"},
     {q:"(3) 正対照: 片方の腕を ΔL 長く(先に通す)", model:"位相の差 = **4πΔL/λ₀**(ΔL=1 mm で **25132.741 rad**)", obs:"—"},
     {q:"(4) 装置を回す(回転台・12 の方位)", model:"腕は等しい長さ・直交のまま → 位相の差 = **0**(どの方位でも)", obs:"—"},
-    {q:"(5) 装置が動く(光速の 50% でも)", model:"波長の数は動きに依らない(定義)→ 位相の差 = 0。距離 3・波長 1 の往復の数え方でも 6 と 6", obs:"—"},
-    {q:"(6) 到着の時刻の差(位相とは別の量)", model:"光は空間に対して進むので残る(1887 年の装置・残風 10⁻⁴c で Δt=3.669×10⁻¹⁶ s)。位相には換算しない", obs:"—"},
-    {q:"(7) 比べる列: 波長を空間に固定する古典", model:"到着の時刻から換算すると 0.22 縞(1.3823 rad)—— **DFM の位相ではない**", obs:"—"},
-    {q:"言わないこと", model:"観測を説明した・導いた、とは言わない。等しい腕の 0 は、2026-12-11 の定義の帰結", obs:"—"}],
+    {q:"(5) 比べる列: 装置が場に対して動く、と置く", model:"腕 6・c/f₁ 1・光速 6・速さ 3: 沿った腕 16・直交する腕 13.856406・差 2.143594 —— 地表の装置は、この置き方に当たらない", obs:"—"},
+    {q:"(6) 到着の時刻の差", model:"場に対する装置の速さ(残風)が在る時だけ残る。位相の数の差は f₁ × 到着の時刻の差(残風 10⁻⁴c・1887 年の装置で Δt=3.669×10⁻¹⁶ s)", obs:"—"},
+    {q:"(7) 比べる列: 残風 10⁻⁴c と置く", model:"位相の数の差 0.22 縞(1.3823 rad)—— 地表の装置は、この置き方に当たらない(場に対する移動は検出限界以下 —— 2026-12-21)", obs:"—"},
+    {q:"言わないこと", model:"観測を説明した・導いた、とは言わない。2026-12-11 の定義の文は、2026-12-21 の数え方と並べて置く(取り下げた、とは書かない)", obs:"—"}],
   descStruct:{
-    summary:"**2 本の水平の腕を往復した光の位相を、腕に並ぶ波長の数で数える玩具**。DFM の定義(2026-12-11):「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」—— これは**定義**であって、模型のほかの法則から導いた物ではない。画面は**実験室の水平の面を上から見た図**(重力は面に垂直 —— 地面は描かない・面の内に重い源を置かない)。**重力による時間の進みの差が入らない様、腕は 2 本とも水平**。装置は B(光源・分岐器・検出器 —— 止める)と鏡 M1(腕 1)・鏡 M2(腕 2)で、腕は等しい長さ・直交。M1 と M2 は **B を中心にした回転台**(`pinned`+`railOmega`=0.2・`railCx`/`railCy`=B)で回り、装置の向きが画面で変わる。位相は純関数 `HP.dfmMMPhaseDef` が出す: 波長の数 N₁=2L₁/λ₀・N₂=2L₂/λ₀・位相の差 2π(N₁−N₂)。**入力に、装置の速さ・向き・場は無い**。到着の時刻の差は、位相とは別の欄(`HP.dfmMMPhase` の Δt —— 位相に換算しない)。",
-    observe:"**(1) 定義**: 位相 = 腕の往復に並ぶ波長の数。**(2) 等しい腕(水平同士)**: 1887 年の装置の数(L=11 m・λ₀=500 nm)で N₁=N₂=4.4×10⁷・位相の差は**ビットで 0**。**(3) 正対照(先に通す)**: 片方の腕を ΔL 長くすると、位相の差は **4πΔL/λ₀**(ΔL=1 mm で 25132.741 rad)。**(4) 装置を回す**: 回転台で装置の向きを 12 の方位(30° 刻み)へ回しても、腕は等しい長さ・直交のままで、位相の差は 0。**(5) 装置が動く**: 波長の数は動きに依らない(定義)。往復の数え方(2026-09-09 の解説 —— 距離 3・波長 1・光速の 50% で動く装置)でも、平行の腕 6・直交の腕 6・差 0 で、定義の器の数と同じ。**(6) 到着の時刻の差**: 光は空間に対して進む(法則 A11 —— 到着の時刻の欄だけが使う。2026-10-02「DFMでは、「光は空間を、その地点で決まる速度で、進む」」)ので、到着の時刻の差は位相とは別の量として残る(2026-09-09「光が戻ってくるまでの時間は、この実験では光の移動距離で決まるので、6対8で長くなる」)。1887 年の装置・残風 10⁻⁴c で Δt=3.669×10⁻¹⁶ s —— **位相には換算しない**。**(7) 比べる列**: 波長を空間に固定して到着の時刻から換算する古典の数え方なら 0.22 縞(1.3823008 rad)—— **DFM の位相ではない**。同じ到着の時刻の器のサニャック対照(閉路 A=1 m²・Ω=1000 rad/s で 167.668 rad=8πAΩ/(λc)・回転の量)も、比べる列の側の数である。往復の数え方の器 `HP.dfmMMPhaseCount` の比べる列は、規約の名を **classicalMedium**(媒質の枠の、古典のドップラー —— 等しい腕で数がズレる)とした。QA `behavior.mmPhaseDef369m` が、走っている本の 12 の方位・正対照・往復の数え方との一致・観測カードの字を見る。",
+    summary:"**2 本の水平の腕を往復した光の位相を数える玩具**。位相の数え方(2026-12-21):「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」。装置の置き方(2026-12-21):「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。つまり、引きずり版の「球殻定理」。根拠は、腕がどの方向でも光が往復できる為。地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」—— この本の主の置き方は、**装置が決定力場と一緒に運ばれている**(場に対する装置の速さ 0)で、腕がどの向きでも、場に対して光が進む距離は往復 2L —— 2 本の差は 0。**割る波長は、発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列の 2 つを並べる** —— 「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」(2026-12-21)。読み口の初めの列は c/f₁。装置が場に対して止まる主の置き方では λ₀ = c/f₁ なので、2 つの列は同じ数。場に対して動く比べる列では、λ₀ の列は 23.094011・17.888544・差 5.205467。並べて置く定義の文(2026-12-11):「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」—— 主の置き方の数(等しい腕で 0)は、どちらの文でも同じ。速く動く装置についての言い方は、2 つの文で違う所が在り、開いている問いとして並べる。画面は**実験室の水平の面を上から見た図**(重力は面に垂直 —— 地面は描かない・面の内に重い源を置かない)。**重力による時間の進みの差が入らない様、腕は 2 本とも水平**。装置は B(光源・分岐器・検出器 —— 止める)と鏡 M1(腕 1)・鏡 M2(腕 2)で、腕は等しい長さ・直交。M1 と M2 は **B を中心にした回転台**(`pinned`+`railOmega`=0.2・`railCx`/`railCy`=B)で回り、装置の向きが画面で変わる。位相は純関数 `HP.dfmMMPhaseDef`(主の置き方の数 —— 波長の数 N₁=2L₁/λ・N₂=2L₂/λ・位相の差 2π(N₁−N₂)。場に対して光が進んだ距離 2L を c/f₁ で割った数と同じ)と、`HP.dfmMMPhaseCount` の主の規約 `fieldDistance`(装置の、決定力場に対する速さを入れられる)が出す。到着の時刻の差は、別の欄(`HP.dfmMMPhase` の Δt)。",
+    observe:"**(1) 数え方**: 位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(主は発光体の c/f₁)。反射は「進行している光の波長は変わらないが、反射すると光の進行方向を正として再計算となる」(2026-12-16)—— 鏡は装置と共に動く。**(2) 装置が場と共に運ばれる(主)**: 1887 年の装置の数(L=11 m・λ=500 nm)で、沿った腕も直交する腕も 4.4×10⁷・位相の差は**ビットで 0**(腕がどの向きでも)。**(3) 正対照(先に通す)**: 片方の腕を ΔL 長くすると、位相の差は **4πΔL/λ₀**(ΔL=1 mm で 25132.741 rad)。**(4) 装置を回す**: 回転台で装置の向きを 12 の方位(30° 刻み)へ回しても、腕は等しい長さ・直交のままで、位相の差は 0。**(5) 比べる列 —— 装置が場に対して動く、と置く**: 腕 6・c/f₁ 1・光速 6・場に対して 3 で動く装置では、沿った腕は往路 12・復路 4 で 16、直交する腕(前方 30° へ向けて通して戻す光 —— 片道 6.928203)は 13.856406、差 2.143594。地表の装置は、この置き方に当たらない(「地表付近の決定力場に対する地表自体の移動は検出限界以下」2026-12-21)。**(6) 到着の時刻の差**(関連する原理 A11): 場に対する装置の速さ(残風)が在る時だけ残る。この数え方では、位相の数の差は f₁ × 到着の時刻の差に成る(1887 年の装置・残風 10⁻⁴c の比べる列で Δt=3.669×10⁻¹⁶ s)。**(7) 比べる列**: 同じ残風 10⁻⁴c と置くと、位相の数の差は 0.22 縞(1.3823008 rad)—— 地表の装置は、この置き方に当たらない。同じ到着の時刻の器のサニャック対照(閉路 A=1 m²・Ω=1000 rad/s で 167.668 rad=8πAΩ/(λc)・回転の量)も、比べる列の側の数である。**(8) 前の数え方(取り下げた定義(2026-12-21)の列 —— 数は残す)**: 往復の数え方の規約 stretch(波長を経路と同じ比で伸ばす —— どの速さでも 6 と 6)と、2026-12-19 の〈移動速度による変換〉を脚ごとに当てた列(沿った 12・直交 10.392305)は、`HP.dfmMMPhaseCount` の規約と検査の記録に、前の数のまま在る。比べる列 classicalMedium(媒質の枠の、古典のドップラー)も、そのまま。QA `behavior.mmPhaseDef369m`・`behavior.mmDrag372b` が、走っている本の 12 の方位・正対照・主の規約・比べる列・前の数え方の列・観測カードの字を見る。",
     control:"**正対照を先に**: 片方の腕を ΔL 長くした写し(鏡 M1 の x を ΔL だけ外へ)で、位相の差が 4πΔL/λ₀ に成る事を、検査が先に見る(定義の数が出る事の確かめ —— 0 だけを見る検査にしない)。おすすめの手動対照: `railOmega` を 0 にすると装置の向きが止まる/鏡 M1 を少し動かすと腕の長さに差が付き、位相の差が 4πΔL/λ₀ で現れる。古い置き方(中心天体の上の半径の腕と接線の腕)の数 —— 引きずり無しの 0.22 縞・随伴の中の 6.9646×10⁻⁴ rad・高度と素材の列 —— は、DFM の位相としては出さない(公開の検証の経過の、前の節に残る)。**較正系(🌘 など)は触っていない**。"},
   en:{name:"Two-Arm Round-Trip Phase — Horizontal Plane, Turntable", descStruct:{
-    summary:"A TOY THAT COUNTS THE PHASE OF LIGHT ROUND-TRIPPING TWO HORIZONTAL ARMS AS THE NUMBER OF WAVELENGTHS LAID ALONG EACH ARM. The DFM definition (2026-12-11, quoted in the original Japanese): 「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」 — gist: in DFM the wavelength of light at the instant of emission is fixed relative to the motion of the emitter; with emitter and reflectors equidistant, turning the apparatus does not change the wavelength, hence not the detected phase; a phase shift would be an implementation error. This is a DEFINITION, not something derived from the model's other laws. The screen is the LABORATORY'S HORIZONTAL PLANE SEEN FROM ABOVE (gravity is perpendicular to the plane; no heavy source lies in the plane). BOTH ARMS ARE HORIZONTAL so that no difference in the rate of time due to gravity enters. The apparatus is B (source, splitter and detector — held fixed) and mirrors M1 (arm 1) and M2 (arm 2), equal and perpendicular arms; M1 and M2 ride a TURNTABLE CENTRED ON B (pinned + railOmega=0.2, railCx/railCy = B), so the apparatus orientation turns on screen. The pure function HP.dfmMMPhaseDef gives the phase: N₁=2L₁/λ₀, N₂=2L₂/λ₀, phase difference 2π(N₁−N₂). ITS INPUTS CONTAIN NO APPARATUS SPEED, ORIENTATION OR FIELD. The arrival-time difference is a separate column (Δt of HP.dfmMMPhase — not converted to a phase).",
-    observe:"(1) DEFINITION: phase = number of wavelengths along the round trip. (2) EQUAL HORIZONTAL ARMS: with the 1887 apparatus numbers (L=11 m, λ₀=500 nm), N₁=N₂=4.4e7 and the phase difference is BIT-EXACTLY ZERO. (3) POSITIVE CONTROL, PASSED FIRST: lengthen one arm by ΔL and the phase difference is 4πΔL/λ₀ (25132.741 rad at ΔL=1 mm). (4) TURNING THE APPARATUS: at 12 azimuths (30° steps) the arms stay equal and perpendicular, and the phase difference stays 0. (5) MOVING APPARATUS: the wavelength count does not depend on motion (definition); the round-trip count of the 2026-09-09 account (distance 3, wavelength 1, apparatus at half the speed of light) gives 6 on the parallel arm and 6 on the perpendicular arm, the same as the definition. (6) ARRIVAL-TIME DIFFERENCE: light advances relative to space (law A11 — used only by the arrival-time column), so the arrival-time difference remains as a quantity separate from the phase (Δt = 3.669e-16 s for the 1887 apparatus with a residual wind of 1e-4 c) — NOT CONVERTED TO A PHASE. (7) COMPARISON COLUMN: a classical count that fixes the wavelength in space and converts the arrival time gives 0.22 fringe (1.3823008 rad) — NOT A DFM PHASE; the Sagnac control of the same arrival-time analyser (167.668 rad for A=1 m², Ω=1000 rad/s, a rotation quantity) also belongs to that comparison side. In the round-trip count HP.dfmMMPhaseCount the comparison convention is now named classicalMedium (classical Doppler in the medium frame — the count shifts even with equal arms). QA behavior.mmPhaseDef369m checks the 12 azimuths of the running sample, the positive control, the agreement with the round-trip count and the card text.",
+    summary:"A TOY THAT COUNTS THE PHASE OF LIGHT ROUND-TRIPPING TWO HORIZONTAL ARMS. Phase counting (2026-12-21, quoted in the original Japanese): 「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」 — gist: the phase is counted by the distance the light travels relative to the determinacy field, and the speed that enters is the component along the direction the light travels. Placement of the apparatus (2026-12-21): 「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。つまり、引きずり版の「球殻定理」。根拠は、腕がどの方向でも光が往復できる為。地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」 — gist: the matter of the Earth's surface and interior is almost completely dragged along with the Earth's inertial motion; the motion of the surface itself relative to the near-surface determinacy field is below the detection limit, while motion or rotation relative to the surface is detectable as the Sagnac effect. The main placement of this sample: THE APPARATUS IS CARRIED WITH THE DETERMINACY FIELD, so whichever way the arms point, the light travels 2L relative to the field per round trip and the difference between the two arms is 0. TWO DIVIDING-WAVELENGTH COLUMNS ARE SHOWN SIDE BY SIDE: one divides by the emitter's c/f₁ and one by the wavelength the light holds, λ₀ — 「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」 (2026-12-21; gist: examine both, because it is not known which is closer to the observations). The reader's first column is c/f₁. In the main placement (the apparatus at rest relative to the field) λ₀ = c/f₁, so the two columns agree; in the comparison column (moving relative to the field) the λ₀ column gives 23.094011, 17.888544 (difference 5.205467). The definition placed alongside (2026-12-11): 「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。つまり、発光体と反射板が等距離ならば、装置の向きを変えても相対的に波長が変わらない。つまり、装置内で検出する位相も変わらない。位相がズレるのは、DFMの実装として誤り。」 — gist: the wavelength at emission is fixed relative to the motion of the emitter; with emitter and reflectors equidistant, turning the apparatus does not change the detected phase. In the main placement both texts give the same number (0 for equal arms); for a fast-moving apparatus the two texts are worded differently, and this is listed as an open question. The screen is the LABORATORY'S HORIZONTAL PLANE SEEN FROM ABOVE (gravity is perpendicular to the plane; no heavy source lies in the plane). BOTH ARMS ARE HORIZONTAL so that no difference in the rate of time due to gravity enters. The apparatus is B (source, splitter and detector, held fixed) and mirrors M1 (arm 1) and M2 (arm 2), equal and perpendicular arms; M1 and M2 ride a TURNTABLE CENTRED ON B (pinned + railOmega=0.2, railCx/railCy = B). The pure function HP.dfmMMPhaseDef gives the main-placement count (N₁=2L₁/λ, N₂=2L₂/λ, phase difference 2π(N₁−N₂), the same number as the field distance 2L divided by c/f₁), and the main rule fieldDistance of HP.dfmMMPhaseCount takes the speed of the apparatus relative to the field. The arrival-time difference is a separate column (Δt of HP.dfmMMPhase).",
+    observe:"(1) COUNTING: phase count = distance travelled by the light relative to the determinacy field ÷ the dividing wavelength (main: the emitter's c/f₁). Reflection follows 「進行している光の波長は変わらないが、反射すると光の進行方向を正として再計算となる」 (2026-12-16) — the mirrors move with the apparatus. (2) APPARATUS CARRIED WITH THE FIELD (main): with the 1887 apparatus numbers (L=11 m, λ=500 nm) both the arm along the motion and the perpendicular arm give 4.4e7, and the phase difference is BIT-EXACTLY ZERO whichever way the arms point. (3) POSITIVE CONTROL, PASSED FIRST: lengthen one arm by ΔL and the phase difference is 4πΔL/λ₀ (25132.741 rad at ΔL=1 mm). (4) TURNING THE APPARATUS: at 12 azimuths (30° steps) the arms stay equal and perpendicular, and the phase difference stays 0. (5) COMPARISON COLUMN, a comparison placement where the apparatus moves relative to the field: with arm 6, c/f₁ 1, light speed 6 and the apparatus moving at 3, the arm along the motion gives 12 out and 4 back, 16 in total; the perpendicular arm (light sent 30° forward so that it runs along the arm and back, 6.928203 each way) gives 13.856406; difference 2.143594. The apparatus on the surface does not fit this placement (the motion of the surface itself relative to the near-surface field is below the detection limit, 2026-12-21). (6) ARRIVAL-TIME DIFFERENCE (related principle A11): it remains only when the apparatus has a speed relative to the field (a residual wind); in this counting the phase-count difference is f₁ times the arrival-time difference (Δt = 3.669e-16 s for the 1887 apparatus with a residual wind of 1e-4 c, a comparison placement). (7) Comparison column: with the same residual wind of 1e-4 c the phase-count difference is 0.22 fringe (1.3823008 rad), a comparison placement that the apparatus on the surface does not fit; the Sagnac control of the same arrival-time analyser (167.668 rad for A=1 m², Ω=1000 rad/s, a rotation quantity) also belongs to the comparison side. (8) EARLIER COUNTS (columns of the definition withdrawn on 2026-12-21, numbers kept): the round-trip rule stretch (the wavelength stretched in the same ratio as the path, 6 and 6 at any speed) and the column that applies the 2026-12-19 conversion by motion leg by leg (12 along, 10.392305 perpendicular) remain in the rules of HP.dfmMMPhaseCount and in the check records with their earlier numbers; the comparison rule classicalMedium (classical Doppler in the medium frame) is unchanged. QA behavior.mmPhaseDef369m and behavior.mmDrag372b check the 12 azimuths of the running sample, the positive control, the main rule, the comparison column, the earlier-count columns and the card text.",
     control:"POSITIVE CONTROL FIRST: a copy with one arm longer by ΔL (mirror M1 moved outward by ΔL) must give 4πΔL/λ₀ before any zero is trusted. Suggested manual controls: set railOmega to 0 to stop the turntable; nudge mirror M1 to make the arms unequal and the phase difference appears as 4πΔL/λ₀. The numbers of the earlier layout (a radial and a tangential arm on a central body — 0.22 fringe without dragging, 6.9646e-4 rad inside the entrainment, the altitude and material columns) are not shown as DFM phases (they stay in the earlier section of the public verification record). THE CALIBRATION SAMPLES (🌘 and others) WERE NOT TOUCHED."}},
   parameterAudit:{
     observedInputs:["SI 装置の 2 値のみ(L=11 m・λ₀=500 nm —— 1887 年の装置の桁を借りた**表示の単位**であって、観測の転写ではない)"],
-    fixedConventions:["位相 = 腕の往復に並ぶ波長の数 2L/λ₀(DFM の定義 2026-12-11 —— 定義であって導出ではない)。器の入力に装置の速さ・向き・場は無い",
+    fixedConventions:["位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。割る波長は、発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列を並べる(2026-12-21 —— 読み口の初めの列は c/f₁)。主の置き方は、装置が決定力場と一緒に運ばれる(場に対する速さ 0)—— 本の器の数 2L/λ は、この置き方の数",
       "画面 = 実験室の水平の面を上から見た図(重力は面に垂直 —— 面の内に重い源を置かない・地面は描かない)",
       "B は止める(pinned)。鏡 M1・M2 は B を中心にした回転台(pinned+railOmega=0.2・railCx/railCy=B)—— 等しい腕・直交",
-      "到着の時刻の差は位相とは別の欄(HP.dfmMMPhase の Δt —— 位相に換算しない)。その 2πcΔt/λ は古典の換算(比べる列)で、DFM の位相ではない",
+      "到着の時刻の差は位相とは別の欄(HP.dfmMMPhase の Δt)。場に対する装置の速さ(残風)が在る比べる列では、位相の数の差 = f₁Δt(2πcΔt/λ と同じ形)—— 地表の装置は、この置き方に当たらない",
       "装置は frameSource:false かつ m=10⁻⁶(装置どうしは引きずり合わない)・geoPN=0・境界なし"],
     fitted:["なし(railOmega=0.2 は装置の向きを見せるための用量であってフィットではない)"],
     derived:["等しい腕: N₁=N₂=4.4×10⁷(L=11 m・λ₀=500 nm)・位相の差 0(ビット)",
       "正対照: ΔL=1 mm で 4πΔL/λ₀=25132.741 rad",
-      "到着の時刻の差(比べる列の器・残風 10⁻⁴c): Δt=3.669×10⁻¹⁶ s/古典の換算 1.3823008 rad(DFM の位相ではない)"],
+      "比べる列(装置が場に対して残風 10⁻⁴c で動くと置く): Δt=3.669×10⁻¹⁶ s・位相の数の差 1.3823008 rad —— 地表の装置は、この置き方に当たらない",
+      "比べる列(腕 6・c/f₁ 1・光速 6・場に対して 3): 沿った腕 16・直交する腕 13.856406・差 2.143594(HP.dfmMMPhaseCount の主の規約 fieldDistance)"],
     numerical:["定義の器は閉じた式(倍精度)。回転台はエンジンのレールの再構成(位置は中心 + 半径 × 方位の余弦・正弦)。エンジンの状態は器が 1 バイトも書き換えない"]},
   activeParams:["softening"],
   validT:32,   // 回転台 1 周 = 2π/0.2 ≈ 31.4
@@ -26997,22 +27017,74 @@ const BUILTIN_PRESETS = [
     {type:"single", m:0.000001, x:0,y:10, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false, railOmega:0.2, railCx:0, railCy:0}],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,trailTargets:"all",monitor:true} },
 
+// 第372便b: ➿ringFogToy — 光ファイバージャイロ(円周の 2 方向の位相)。2026-12-20 の文(装置の名・円周のサンプル)と 2026-12-21 の文(位相は決定力場に
+//   対して光が進んだ距離で数える)で作った。画面 = 円周の上の印 8 と中心の印の回転台(pinned + railOmega —— 本 🪞 と同じ作り)。位相の数は純関数
+//   HP.dfmRingPhase が出す(エンジン・歩み・光子には繋がない)。割る波長は、c/f₁ の列と λ₀ の列を並べる(2026-12-21 —— 初めの列 c/f₁ は DFM_PHASE_DIVISOR)。
+//   主の置き方は、地表付近の決定力場についての 2026-12-21 の答え(並進にはほぼ一致するが、自転には一致しない)で、場が台の回転に一致しない(kR = 0)
+//   (初めの版は kR = 1 —— 同じ日の前の文)。コリオリの項は入れていない(主の置き方では経路として要らない)。
+{ id:"ringFogToy", name:"光ファイバージャイロ — 円周の 2 方向の位相", emoji:"➿", group:"光の伝播",
+  scaleTier:"planetary", sampleClass:"principle", notClaim:["cal","solar_cal"],
+  obsCard:[
+    {q:"(1) 数え方(2026-12-21)", model:"位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長。発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列を並べる", obs:"—(原理サンプル — 観測転写はしない)"},
+    {q:"(2) 静止(Ω 0)", model:"2 方向とも 125.663706(= 2π × 20 —— 半径 1・光速 1・f₁ 20)・差 = **0**", obs:"—"},
+    {q:"(3) 台に固定・台を回す(主 —— 場は台の回転に一致しない)", model:"台の回転 Ω 0.1: Δt 1.269330・c/f₁ の列の差 **25.386607**・λ₀ の列の差 51.029001(円周を台に対して回しても同じ)", obs:"—"},
+    {q:"(4) 符号・巻き数・台と場ごとの移動", model:"逆回りで −25.386607・3 巻きで 76.159822(3 倍)・移動 0.5c(場は台の移動にほぼ一致)で差 0", obs:"—"},
+    {q:"(5) 比べる列: 場が台の回転と一緒に回る、と置く", model:"割合 1 で差 0・割合 0.5 で 12.597865(c/f₁ の列)", obs:"—"},
+    {q:"(6) 正対照(先に通す)", model:"静止の円周の反時計回りの道に ΔL 0.01 で差 0.2(= ΔL·f₁/c)", obs:"—"},
+    {q:"(7) 開いている問い", model:"2 つの列のどちらが観測に近いか・円周を場に対して移動させる置き方・アプリの核と 2026-12-21 の文の並び", obs:"—"},
+    {q:"言わないこと", model:"観測を説明した・導いた、とは言わない。地表に固定した環状の干渉計の観測の値とは照らしていない", obs:"—"}],
+  descStruct:{
+    summary:"**円周に沿って 2 方向へ進む光の位相の数を比べる玩具**。「装置の名は「光ファイバージャイロ」を使用する」「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」(2026-12-20)。位相の数え方(2026-12-21):「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」。割る波長は、発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列の 2 つを並べる —— 「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」(2026-12-21)。読み口の初めの列は c/f₁。**主の置き方**: 決定力場は、台の移動にはほぼ一致するが、台の回転には一致しない、と置く(地表付近の決定力場について、並べた置き方のうち、並進にはほぼ一致するが自転には一致しない、の方 —— 2026-12-21 の答え「観測に合わせる」)。装置の置き方(2026-12-21):「地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」。置き方: 光は円周(光ファイバー)に沿って進み、その所の決定力場に対する速さは局所光速 c。干渉計(発光と受け取り)は円周の上の 1 点で、円周と共に動く。台は回り、移動する。円周(コイル)を台に固定して台を回しても、円周を台に対して回しても、円周の素材が場に対して回るので、2 方向の、場に対して光が進む距離が違い、位相の数に差が出る。この本の初めの版の主は、同じ日の前の文(地表付近の決定力場は、地球の自転とほぼ一致する)で、場が台と一緒に回る置き方だった —— 同じ日の答えで改めた(その置き方の数は、比べる列)。画面は円周の上の印 8(干渉計を含む)と中心の印で、円周は回転台(`pinned`+`railOmega`=0.1・`railCx`/`railCy`=中心)で回る。位相の数は純関数 `HP.dfmRingPhase` が出す(回転だけの差は閉じた式・1 方向ごとの数は 1 本の積分 —— 画面の歩みとは繋がない)。",
+    observe:"**(1) 数え方**(関連する原理 A11): 位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長。発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列を並べる(どちらが観測に近いかは、照らしていない)。単位 1 の例(半径 1・光速 1・f₁ 20・1 巻き)で、止まった時の 1 方向の数は 2π × 20 = 125.663706。**(2) 静止**: 2 方向とも 125.663706・差は**ビットで 0**(2 つの列とも)。**(3) 台に固定した円周・台を回す(主)**: 台の回転 Ω 0.1 で、場は台の回転に一致しないので、円周の素材は場に対して縁の速さ 0.1 で動き、到着の時刻の差は 1.269330(Δt = 4πR·n·u/(c² − u²))・c/f₁ の列の位相の数の差は **25.386607**(2 方向 139.626340 と 114.239733)・λ₀ の列の差は 51.029001。逆回りで −25.386607・3 巻きで 76.159822(3 倍)。円周を台に対して Ω 0.1 で回しても、同じ数。閉じた式と、1 方向ごとの 1 本の積分が、相対 1e-12 の内で同じ。**(4) 台と場ごとの移動**: 移動 0.5c は、場が台の移動にほぼ一致する置き方なので、差は 0(回転と合わせても、回転だけと同じ 25.386607)。**(5) 比べる列 —— 場が台の回転と一緒に回る、と置く**: 割合 1 で差 0(同じ日の前の文〈地表付近の決定力場は、地球の自転とほぼ一致する〉の置き方 —— 同じ日の答えで改めた)・割合 0.5 で 12.597865(λ₀ の列 25.227284)。**(6) 地表に固定した環状の干渉計**: 2026-12-21 の文の一部:「北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」。主の置き方では、地表に固定した輪は、台(地表)の回転を、距離の数え方の分として読む(この本は二次元の玩具 —— 緯度の式・地球の大きさの数は置かない)。コリオリの項(2026-10-22 の文)の経路は、主の置き方では要らなくなった(式は作っていない)。観測の値とは照らしていない。**(7) 正対照(先に通す)**: 静止の円周の反時計回りの道に ΔL 0.01 を足すと、差は 0.2(= ΔL·f₁/c)。**(8) 開いている問い**: 割る波長の 2 つの列のどちらが観測に近いか・円周を台(場)に対して移動させる置き方(2026-12-21 の〈地表に対する移動〉—— 検査の記録の行だけ: 移動だけなら差 0・移動 + 回転では、共に動く受け手が読む振動数 × 時間が、どの列とも合わない)・地表に固定した環状の干渉計の観測の値(文献を照らしていない)・アプリの核(光を、引きずりの場の速さと共に運ぶ道 ほか)と 2026-12-21 の文の並び(この版では核を変えていない)。QA `behavior.ring372b` が、門 ①〜⑨ と本の形を見る。",
+    control:"**正対照を先に**: 静止の円周の片方の道に ΔL を足すと、差が ΔL·f₁/c に成る事を、検査が先に見る(0 だけを見る検査にしない)。**対照**: 静止で差 0・台と場ごとの移動で差 0・台の回転の符号で反転・巻き数に比例・台に固定して台を回すのと、円周を台に対して回すのが同じ数。おすすめの手動対照: `railOmega` を 0 にすると円周が止まる(画面の回転は見せる為の用量で、読みの数は純関数の入力で決まる)。場が台の回転と一緒に回る置き方(割合 1・0.5)の数は、検査の比べる列に在る —— 画面のつまみにしない。"},
+  en:{name:"Fiber-Optic Gyroscope — Two-Way Phase on a Ring", descStruct:{
+    summary:"A TOY THAT COMPARES THE PHASE COUNTS OF LIGHT GOING BOTH WAYS ROUND A RING. Quoted in the original Japanese: 「装置の名は「光ファイバージャイロ」を使用する」「円周上を光が局所光速で移動するサンプルを用意する。円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」 (2026-12-20) — gist: the device is named a fiber-optic gyroscope; a ring on which light moves at the local speed of light, with an interferometer on the ring, is moved and rotated, and the phase difference of the two directions is examined. Phase counting (2026-12-21): 「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」 — gist: the phase is counted by the distance the light travels relative to the determinacy field, and the speed that enters is the component along the light. Dividing wavelength: two columns are shown side by side, one dividing by the emitter's c/f₁ and one dividing by the wavelength the light holds, λ₀ — 「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」 (2026-12-21; gist: examine both (a) and (b), because it is not known which is closer to the observations). The reader's first column is c/f₁. THE MAIN PLACEMENT: the determinacy field is placed almost matching the platform's motion but not matching the platform's rotation (of the placements laid out for the near-surface field, the one that almost matches translation but not rotation; the answer of 2026-12-21, 「観測に合わせる」 — gist: match the observations). Placement of the apparatus (2026-12-21): 「地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」 — gist: motion of the surface itself relative to the near-surface field is below the detection limit, while motion or rotation relative to the surface is detectable as the Sagnac effect. Set-up: the light runs along the ring (the fibre) at the local speed of light c relative to the field at each point; the interferometer (emitter and receiver) is one point on the ring and moves with it; the platform rotates and moves. Whether the ring is fixed to the platform and the platform turns, or the ring turns relative to the platform, the ring material rotates relative to the field, so the field distances of the two directions differ and the phase counts differ. The first version of this sample took the field rotating with the platform as the main placement, after an earlier text of the same day (the near-surface field almost matches the Earth's rotation); the answer of the same day changed it, and those numbers are now a comparison column. The screen shows 8 marks on the ring (one is the interferometer) and a centre mark; the ring turns on a turntable (pinned + railOmega=0.1). The pure function HP.dfmRingPhase gives the counts (closed form for the rotation-only difference, one integral per direction; not tied to the screen steps).",
+    observe:"(1) COUNTING (related principle A11): phase count = field distance ÷ the dividing wavelength; the column dividing by the emitter's c/f₁ and the column dividing by the wavelength the light holds, λ₀, are shown side by side (which is closer to the observations has not been checked). Unit example (radius 1, light speed 1, f₁ 20, one turn): 2π × 20 = 125.663706 each way at rest. (2) AT REST: both directions 125.663706, difference BIT-EXACTLY ZERO (in both columns). (3) RING FIXED TO THE PLATFORM, PLATFORM TURNING (main): at a platform rotation of Ω 0.1 the field does not match the rotation, so the ring material moves at rim speed 0.1 relative to the field; the arrival-time difference is 1.269330 (Δt = 4πR·n·u/(c² − u²)); the c/f₁ column gives a phase-count difference of 25.386607 (139.626340 and 114.239733) and the λ₀ column 51.029001. The reverse rotation gives −25.386607 and three turns give 76.159822 (three times). Turning the ring relative to the platform at Ω 0.1 gives the same number. The closed form and one integral per direction agree within 1e-12 relative. (4) MOVING THE PLATFORM WITH ITS FIELD: a motion of 0.5c that the field almost matches gives difference 0 (with rotation, the same 25.386607 as rotation alone). (5) COMPARISON COLUMNS, placing the field rotating with the platform: fraction 1 gives 0 (the placement of the earlier text of the same day, changed by the answer of the same day); fraction 0.5 gives 12.597865 (λ₀ column 25.227284). (6) A RING INTERFEROMETER FIXED TO THE SURFACE: part of a text of 2026-12-21: 「北極点や南極点に装置を置けば、24時間で一周の回転の検出を想定」 — gist: placing the device at the North or South Pole, one rotation in 24 hours is expected to be detected. In the main placement a ring fixed to the surface reads the rotation of the platform (the surface) as part of the distance counting (this is a two-dimensional toy; no latitude formula and no number from the size of the Earth). The Coriolis-term path (text of 2026-10-22) is no longer needed in the main placement (no formula was made). The observed values have not been checked. (7) POSITIVE CONTROL, PASSED FIRST: adding ΔL 0.01 to the counter-clockwise path of the ring at rest gives a difference of 0.2 (= ΔL·f₁/c). (8) OPEN QUESTIONS: which of the two dividing-wavelength columns is closer to the observations; moving the ring relative to the platform and its field (only in the record rows: motion alone gives 0, motion plus rotation matches none of the columns for the frequency read by a co-moving receiver times the time); the observed values for a ring interferometer fixed to the surface (the literature has not been checked); how the app core (the path that carries light with the speed of the dragging field, and others) lines up with the texts of 2026-12-21 (the core is not changed in this version). QA behavior.ring372b checks gates 1 to 9 and the shape of the sample.",
+    control:"POSITIVE CONTROL FIRST: adding ΔL to one path of the ring at rest must give ΔL·f₁/c before any zero is trusted. CONTROLS: rest gives 0; moving the platform with its field gives 0; the sign of the platform rotation reverses the difference; the difference scales with the number of turns; turning the platform with the ring fixed gives the same number as turning the ring relative to the platform. Suggested manual control: set railOmega to 0 to stop the ring (the on-screen rotation is only for display; the reading is fixed by the inputs of the pure function). The numbers for a field rotating with the platform (fractions 1 and 0.5) are comparison columns of the checks and are not a knob on screen."}},
+  parameterAudit:{
+    observedInputs:["なし(単位 1 の例 —— 半径 1・光速 1・f₁ 20。観測の転写ではない)"],
+    fixedConventions:["位相 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列を並べる(2026-12-21 —— どちらが観測に近いかは分からない)。読み口の初めの列は c/f₁", "主の置き方: 場が台の回転と一緒に回る割合 0・場が台の移動に一致する割合 1(読み口の名の付いた内の定数 —— 地表付近の決定力場についての 2026-12-21 の答え)。円周の中心は台の回転の軸の上", "光は円周に沿って、その所の決定力場に対して局所光速 c で進む。干渉計は円周の上の 1 点で円周と共に動く", "コリオリの項は入れていない —— 主の置き方では経路として要らない(式は作っていない)", "画面 = 円周の上の印 8 と中心の印の回転台(pinned+railOmega=0.1)。読みは純関数 HP.dfmRingPhase(エンジン・歩み・光子には繋がない)"],
+    fitted:["なし(railOmega=0.1 は円周の回転を見せるための用量であってフィットではない)"],
+    derived:["静止: 2 方向とも 125.663706・差 0(ビット)", "台に固定・台の回転 Ω 0.1(主): Δt=1.269330・c/f₁ の列の差 25.386607・λ₀ の列の差 51.029001(円周を台に対して回すのと同じ・閉じた式と積分が相対 1e-12 の内)・逆回りで −25.386607・3 巻きで 76.159822", "台と場ごとの移動 0.5c: 差 0・正対照 ΔL 0.01 で 0.2", "比べる列(場が台の回転と一緒に回る、と置く): 割合 1 で 0・割合 0.5 で 12.597865"],
+    numerical:["回転だけの差は閉じた式(倍精度 —— 桁落ちの無い形)。1 方向ごとの数は 1 本の積分(RK4・1 周 40000 歩)。エンジンの状態は読み口が 1 バイトも書き換えない"]},
+  activeParams:["softening"],
+  validT:63,   // 回転台 1 周 = 2π/0.1 ≈ 62.8
+  camera:{scale:30}, world:{boundary:"none",size:0}, seed:20261221,
+  timeRef:{basis:"observe", tObs:9.6, note:"観察の基準 600 步 —— 公転の対を代表にしない構成"},
+  physics:{G:18, D0:2, D0pull:0.00275, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.02,
+    cLight:30, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1,
+    pnAlpha:1.5, radiusScale:1, softening:0.05, timeScale:1, dragRef:"interior",
+    frameWeight:"pull"},
+  bodies:[
+    // 中心の印(台の回転の軸 —— 止める)。面の内に重い源を置かない
+    {type:"single", m:0.000001, x:0,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false},
+    // 円周の上の印 8(1 つめが干渉計 —— 発光と受け取り)—— 中心の印を軸にした回転台(同じ railOmega)
+    {type:"single", m:0.000001, x:10,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.4, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:6,y:8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:0,y:10, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:-6,y:8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:-10,y:0, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:-6,y:-8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:0,y:-10, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0},
+    {type:"single", m:0.000001, x:6,y:-8, vx:0,vy:0, spin:0, pinned:true, radius:0.25, frameSource:false, railOmega:0.1, railCx:0, railCy:0}],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true,trailTargets:"all",monitor:true} },
+
 // 第77便: 🌱starSeed — 星の種ローター(コアv2 の実演)。裁定(2026-08-05): コアのスピン加速の
 // 主要因=自己重力圧縮(contract — J保存で Ω=J/I 上昇・核融合は密度増の副産物)。さらに加速する
 // 副機構としてパワーボール原理(ジャイロ器具の2Dアナログ — 殻の振動加速度が「手首の揺すり」。
 // コアが差動〔軸自由〕なら加速・rigid〔軸固定〕なら減速)。実測 tests/exp-4-78.mjs
-{ id:"starSeed", name:"星の種ローター — 圧縮とパワーボール", emoji:"🌱", group:"自転と減光",
+{ id:"starSeed", name:"星の種ローター — 圧縮とジャイロボール", emoji:"🌱", group:"自転と減光",
   scaleTier:"stellar",   // 第74便: 5段階スケール(UI分類・表示換算専用 — 物理不変)
   sampleClass:"principle",
   notClaim:["toy"],   // 第88便 EXT-04: しない主張(宣言専用 — 表示のみ)
   familyId:"rotorform", familyRole:"retired",   // 第283便b(原仮定者の裁定(第73報)④・R84): **退役(履歴)**。表示専用 —— presetSig は familyRole を見ない。ID・物理・claims・保存 JSON は不変(BUILTIN_PRESETS から消さない)
   descStruct:{
-    summary:"回る速さがどんどん増し、だんだん暗くなっていく「星の種」の成長を、原理から確かめるサンプル。星の種(prestellar core 類似)が光学迷彩矮星へ育つ過程の原理実験 — コアv2(拡張: 中心コアを J_core を主変数とする独立サブシステムにした)の最初の実演。親天体(固定)のまわりの鏡像楕円軌道に2つの種を置く: 種A=差動コア(軸が自由)・種B=剛体コア(軸を固定)。スピン加速の主要因は自己重力圧縮 — コア半径が縮むと角運動量保存(A13)で角速度が増す(Ω=J/I・核融合は密度が増す過程の副産物でありエネルギー源の主役ではない)。副機構はパワーボール原理: 楕円軌道の重力による揺すり(加速度の変動)が、軸の自由な差動コアの回転を加速する — ジャイロ効果のトレーニング器具と同じで、軸を固定した種Bは同じ揺すりで逆に減速する。",
-    observe:"実測(seed固定・6000步): 種Aのコア角速度は1.5から約162へ(圧縮でコア半径3→0.44・J保存の上昇×パワーボールの汲み上げ)、減光は0.14から実測0.99へ — 明るい種が周回しながら暗黒天体へ育つ(2層減光・A9)。種B(軸固定)は同じ揺すりで殻スピンが3から2.61へ減速する。ポンプと圧縮を切った対照では角速度1.5のまま・減光0.14のまま — 何も育たない。帳簿: パワーボールの角運動量はリザーバと等量交換・仕事はHUDの「コア仕事W」に明示され、総角運動量は帳簿込みで保存する(相対ずれ3e-6・A13/T7)。※実在の原始星のスピン進化・磁気制動の再現主張ではない(Negative Claims)。",
+    summary:"回る速さがどんどん増し、だんだん暗くなっていく「星の種」の成長を、原理から確かめるサンプル。星の種(prestellar core 類似)が光学迷彩矮星へ育つ過程の原理実験 — コアv2(拡張: 中心コアを J_core を主変数とする独立サブシステムにした)の最初の実演。親天体(固定)のまわりの鏡像楕円軌道に2つの種を置く: 種A=差動コア(軸が自由)・種B=剛体コア(軸を固定)。スピン加速の主要因は自己重力圧縮 — コア半径が縮むと角運動量保存(A13)で角速度が増す(Ω=J/I・核融合は密度が増す過程の副産物でありエネルギー源の主役ではない)。副機構はジャイロボール原理: 楕円軌道の重力による揺すり(加速度の変動)が、軸の自由な差動コアの回転を加速する — ジャイロ効果のトレーニング器具と同じで、軸を固定した種Bは同じ揺すりで逆に減速する。",
+    observe:"実測(seed固定・6000步): 種Aのコア角速度は1.5から約162へ(圧縮でコア半径3→0.44・J保存の上昇×ジャイロボールの汲み上げ)、減光は0.14から実測0.99へ — 明るい種が周回しながら暗黒天体へ育つ(2層減光・A9)。種B(軸固定)は同じ揺すりで殻スピンが3から2.61へ減速する。ポンプと圧縮を切った対照では角速度1.5のまま・減光0.14のまま — 何も育たない。帳簿: ジャイロボールの角運動量はリザーバと等量交換・仕事はHUDの「コア仕事W」に明示され、総角運動量は帳簿込みで保存する(相対ずれ3e-6・A13/T7)。※実在の原始星のスピン進化・磁気制動の再現主張ではない(Negative Claims)。",
     control:"おすすめ対照は画面内蔵 — 種A(右・差動)と種B(左・軸固定)が同じ揺すりへの逆応答を同時に見せる。kFrame=0 にすると引きずり経由の揺すり成分が変わり、タップで各種の減光実効値を確認できる。"},
-  en:{name:"Star-Seed Rotor — Compression & Powerball", descStruct:{
-    summary:"A sample tracing, from first principles, how a 'star seed' spins up faster and faster and grows steadily darker. A principle experiment on how a star seed (prestellar-core analogue) grows into an optical-camouflage dwarf — the first demonstration of Core v2 (extension: the central core becomes an independent subsystem with J_core as its primary variable). Two seeds ride mirrored elliptical orbits around a pinned parent: seed A has a differential core (free axis), seed B a rigid core (locked axis). The main driver of core spin-up is self-gravitational compression — as the core radius shrinks, conservation of angular momentum (A13) raises the angular velocity (Ω=J/I; fusion is a byproduct of the rising density, not the prime mover). The secondary booster is the powerball principle: the gravitational shaking of an eccentric orbit (varying acceleration) accelerates a free-axis differential core — just like the gyroscopic training ball — while the locked-axis seed B is slowed by the very same shaking. ",
-    observe:"Measured (fixed seed, 6000 steps): seed A's core angular velocity grows from 1.5 to about 162 (core radius 3→0.44 under compression with J conserved, times the powerball pumping), and its dimming rises from 0.14 to a measured 0.99 — a bright seed orbits while maturing into a dark body (two-layer dimming, A9). Seed B (locked axis) is decelerated by the same shaking, its shell spin dropping from 3 to 2.61. In the control with pump and compression off, nothing grows — the angular velocity stays 1.5 and the dimming 0.14. Ledgers: the powerball's angular momentum is exchanged one-for-one with the reservoir, its work is shown explicitly as 'core work W' in the HUD, and total angular momentum is conserved ledger-inclusive (relative drift 3e-6 — A13/T7). Not a claim about real protostellar spin evolution or magnetic braking (Negative Claims). ",
+  en:{name:"Star-Seed Rotor — Compression & Gyroball", descStruct:{
+    summary:"A sample tracing, from first principles, how a 'star seed' spins up faster and faster and grows steadily darker. A principle experiment on how a star seed (prestellar-core analogue) grows into an optical-camouflage dwarf — the first demonstration of Core v2 (extension: the central core becomes an independent subsystem with J_core as its primary variable). Two seeds ride mirrored elliptical orbits around a pinned parent: seed A has a differential core (free axis), seed B a rigid core (locked axis). The main driver of core spin-up is self-gravitational compression — as the core radius shrinks, conservation of angular momentum (A13) raises the angular velocity (Ω=J/I; fusion is a byproduct of the rising density, not the prime mover). The secondary booster is the gyroball principle: the gravitational shaking of an eccentric orbit (varying acceleration) accelerates a free-axis differential core — just like the gyroscopic training ball — while the locked-axis seed B is slowed by the very same shaking. ",
+    observe:"Measured (fixed seed, 6000 steps): seed A's core angular velocity grows from 1.5 to about 162 (core radius 3→0.44 under compression with J conserved, times the gyroball pumping), and its dimming rises from 0.14 to a measured 0.99 — a bright seed orbits while maturing into a dark body (two-layer dimming, A9). Seed B (locked axis) is decelerated by the same shaking, its shell spin dropping from 3 to 2.61. In the control with pump and compression off, nothing grows — the angular velocity stays 1.5 and the dimming 0.14. Ledgers: the gyroball's angular momentum is exchanged one-for-one with the reservoir, its work is shown explicitly as 'core work W' in the HUD, and total angular momentum is conserved ledger-inclusive (relative drift 3e-6 — A13/T7). Not a claim about real protostellar spin evolution or magnetic braking (Negative Claims). ",
     control:"The suggested control is built into the screen — seed A (right, differential) and seed B (left, locked axis) show opposite responses to the same shaking side by side. Set kFrame=0 to change the dragging component of the shaking; tap either seed to inspect its effective dimming."}},
   activeParams:["kFrame","cLight","G"],
   validT:96,   // 実測窓(6000步=t≈96)と一致
@@ -27117,7 +27189,7 @@ const SAMPLE_STATUS={
 "projectile":{"purpose":"一様重力だけで自由落下と放物運動を見せる","objective":"partial","state":"場の式と配置の検査のみで軌道の定量門は無い","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["field.uniform-gravity","projectile.layout"],"en":{"purpose":"Show free fall and projectile motion under uniform gravity alone","state":"only the field formula and the layout are checked; there is no quantitative orbit gate","mismatch":null,"outlook":null,"brief":"Show free fall and projectile motion under uniform gravity alone. Partial: only the field formula and the layout are checked; there is no quantitative orbit gate. Out of calibration scope."},"brief":"一様重力だけで自由落下と放物運動を見せる。部分・場の式と配置の検査のみで軌道の定量門は無い。較正対象外。"},
 "echo":{"purpose":"保存系は巻き戻り摩擦系は戻らないことを比べる","objective":"met","state":"反転後の復帰と摩擦での不復帰が門を通過","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["echo.leapfrog-return","echo.friction-noreturn"],"en":{"purpose":"Compare a conservative universe that rewinds with a frictional one that does not","state":"the return after reversal and the non-return with friction pass their gates","mismatch":null,"outlook":null,"brief":"Compare a conservative universe that rewinds with a frictional one that does not. Met: the return after reversal and the non-return with friction pass their gates. Out of calibration scope."},"brief":"保存系は巻き戻り摩擦系は戻らないことを比べる。達・反転後の復帰と摩擦での不復帰が門を通過。較正対象外。"},
 "compactForceToy":{"purpose":"3 候補の追加力が近点を回す向きを比べる","objective":"met","state":"力の符号と整合を純関数とエンジンで確認","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["behavior.compactForce"],"en":{"purpose":"Compare which way three candidate extra forces turn the apsides","state":"force signs and consistency are checked in the pure functions and the engine","mismatch":null,"outlook":null,"brief":"Compare which way three candidate extra forces turn the apsides. Met: force signs and consistency are checked in the pure functions and the engine. Out of calibration scope."},"brief":"3 候補の追加力が近点を回す向きを比べる。達・力の符号と整合を純関数とエンジンで確認。較正対象外。"},
-"inertialDragPair":{"purpose":"法則版 inertial の並進引きずりを宣言した本だけで走らせ近点移動と上界を測る","objective":"met","state":"合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/inertial-w290c.json"],"en":{"purpose":"Run inertial-law dragging only where declared; measure apsidal advance","state":"solve default; drag off bit-identical; limited model to 1.1e-5; bound 0.0021; no rotation/chain","mismatch":null,"outlook":null,"brief":"Run inertial-law dragging only where declared; measure apsidal advance. Met: solve default; drag off bit-identical; limited model to 1.1e-5; bound 0.0021; no rotation/chain. Out of calibration scope."},"brief":"法則版 inertial の並進引きずりを宣言した本だけで走らせ近点移動と上界を測る。達・合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装。較正対象外。"},
+"inertialDragPair":{"purpose":"法則版 inertial の運動引きずりを宣言した本だけで走らせ近点移動と上界を測る","objective":"met","state":"合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/inertial-w290c.json"],"en":{"purpose":"Run inertial-law dragging only where declared; measure apsidal advance","state":"solve default; drag off bit-identical; limited model to 1.1e-5; bound 0.0021; no rotation/chain","mismatch":null,"outlook":null,"brief":"Run inertial-law dragging only where declared; measure apsidal advance. Met: solve default; drag off bit-identical; limited model to 1.1e-5; bound 0.0021; no rotation/chain. Out of calibration scope."},"brief":"法則版 inertial の運動引きずりを宣言した本だけで走らせ近点移動と上界を測る。達・合成則 solve が既定・引きずり OFF でビット同一・Δϖ は限定模型と相対 1.1e-5・上界 0.0021・回転と連鎖は未実装。較正対象外。"},
 "chainDiskToy":{"purpose":"自転する中心と多粒子で引きずりが隣の粒子を通じて外へ連鎖するかを測る","objective":"met","state":"共役勾配法の反復 最大 40・残差は許容 1e-10 の内側・外帯の角変位は連鎖を切った対照の 2.22 倍・円盤の形成や回転曲線ではない","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/chain-w296c.json"],"en":{"purpose":"Test whether drag chains outward through neighbours of a spinning centre","state":"CG <=40 iterations within 1e-10; outer band 2.22x the chain-cut control; no disc claim","mismatch":null,"outlook":null,"brief":"Test whether drag chains outward through neighbours of a spinning centre. Met: CG <=40 iterations within 1e-10; outer band 2.22x the chain-cut control; no disc claim. Out of calibration scope."},"brief":"自転する中心と多粒子で引きずりが隣の粒子を通じて外へ連鎖するかを測る。達・共役勾配法の反復 最大 40・残差は許容 1e-10 の内側・外帯の角変位は連鎖を切った対照の 2.22 倍・円盤の形成や回転曲線ではない。較正対象外。"},
 "chainDiskToy3d":{"purpose":"🔗 を三次元で走らせ円盤引きずりの連鎖と空間メッシュの渦を測る","objective":"met","state":"零試験で二次元の 🔗 とビット同一・帯の Δθ 2.169/0.577/0.196 rad・プローブの門 3.4e-11・循環 36.6","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/drag3d-w298c.json"],"en":{"purpose":"Run 🔗 in 3D; measure the disk-drag chain and the mesh vortex","state":"bit-identical to 2D 🔗; band dTheta 2.169/0.577/0.196 rad; probe gate 3.4e-11; circulation 36.6","mismatch":null,"outlook":null,"brief":"Run 🔗 in 3D; measure the disk-drag chain and the mesh vortex. Met: bit-identical to 2D 🔗; band dTheta 2.169/0.577/0.196 rad; probe gate 3.4e-11; circulation 36.6. Out of calibration scope."},"brief":"🔗 を三次元で走らせ円盤引きずりの連鎖と空間メッシュの渦を測る。達・零試験で二次元の 🔗 とビット同一・帯の Δθ 2.169/0.577/0.196 rad・プローブの門 3.4e-11・循環 36.6。較正対象外。"},
 "chainDiskToy3dTilt":{"purpose":"中心の自転軸を 30° 傾け円盤引きずりの面外成分と軸引きずりを測る","objective":"met","state":"面外の変位 最大 6.86・帯の Δθ 2.223/0.470/0.157 rad・軸引きずりの |ω| 最大 0.0214(総和正規化後・姿勢のみ)","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/drag3d-w298c.json"],"en":{"purpose":"Tilt the centre's axis 30 deg; measure out-of-plane and axial drag","state":"z offset up to 6.86; band dTheta 2.223/0.470/0.157 rad; axial |omega| up to 0.0214 (normalised)","mismatch":null,"outlook":null,"brief":"Tilt the centre's axis 30 deg; measure out-of-plane and axial drag. Met: z offset up to 6.86; band dTheta 2.223/0.470/0.157 rad; axial |omega| up to 0.0214 (normalised). Out of calibration scope."},"brief":"中心の自転軸を 30° 傾け円盤引きずりの面外成分と軸引きずりを測る。達・面外の変位 最大 6.86・帯の Δθ 2.223/0.470/0.157 rad・軸引きずりの |ω| 最大 0.0214(総和正規化後・姿勢のみ)。較正対象外。"},
@@ -27202,7 +27274,8 @@ const SAMPLE_STATUS={
 "spinlens":{"purpose":"回る星の場で光の曲がりが非対称になるかを見る","objective":"met","state":"非対称度 0.678・kF0 対照で 0","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["spinlens.kframe-control"],"en":{"purpose":"See whether a rotating star bends light asymmetrically","state":"asymmetry 0.678, and 0 in the kF0 control","mismatch":null,"outlook":null,"brief":"See whether a rotating star bends light asymmetrically. Met: asymmetry 0.678, and 0 in the kF0 control. Out of calibration scope."},"brief":"回る星の場で光の曲がりが非対称になるかを見る。達・非対称度 0.678・kF0 対照で 0。較正対象外。"},
 "blens":{"purpose":"上下の連星で光線束が曲がる向きを見る","objective":"met","state":"上下で偏向の符号が反転し門を通過","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["behavior.blens"],"en":{"purpose":"See which way a ray bundle bends past a vertical binary","state":"the deflection flips sign above and below and passes the gate","mismatch":null,"outlook":null,"brief":"See which way a ray bundle bends past a vertical binary. Met: the deflection flips sign above and below and passes the gate. Out of calibration scope."},"brief":"上下の連星で光線束が曲がる向きを見る。達・上下で偏向の符号が反転し門を通過。較正対象外。"},
 "reddening":{"purpose":"波長ごとの吸収で雲越しの光が赤へ寄るかを見る","objective":"met","state":"青/赤の比 0.0154 が窓内・用量反応は一定","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["claim.reddening"],"en":{"purpose":"See whether wavelength-dependent absorption reddens light through a cloud","state":"blue/red ratio 0.0154 lies in its window; the dose response is constant","mismatch":null,"outlook":null,"brief":"See whether wavelength-dependent absorption reddens light through a cloud. Met: blue/red ratio 0.0154 lies in its window; the dose response is constant. Out of calibration scope."},"brief":"波長ごとの吸収で雲越しの光が赤へ寄るかを見る。達・青/赤の比 0.0154 が窓内・用量反応は一定。較正対象外。"},
-"mmPhaseToy":{"purpose":"2 本の水平の腕の位相を、腕に並ぶ波長の数で数える","objective":"met","state":"正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/mmphasedef-w369m.json"],"en":{"purpose":"Count two horizontal arms' phase as the wavelengths along each arm","state":"the positive-control phases follow the analytic formula; equal arms: 0 at 12 azimuths","mismatch":null,"outlook":null,"brief":"Count two horizontal arms' phase as the wavelengths along each arm. Met: the positive-control phases follow the analytic formula; equal arms: 0 at 12 azimuths. Out of calibration scope."},"brief":"2 本の水平の腕の位相を、腕に並ぶ波長の数で数える。達・正対照の位相差が解析式どおり・等しい腕は 12 の方位で 0(定義の帰結)。較正対象外。"},
+"mmPhaseToy":{"purpose":"2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える","objective":"met","state":"場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/mmphasedef-w369m.json"],"en":{"purpose":"Two arms' phase: field distance ÷ wavelength (2 columns)","state":"with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula","mismatch":null,"outlook":null,"brief":"Two arms' phase: field distance ÷ wavelength (2 columns). Met: with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula. Out of calibration scope."},"brief":"2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える。達・場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり。較正対象外。"},
+"ringFogToy":{"purpose":"円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える","objective":"partial","state":"台の回転 0.1 で差 25.386607(c/f₁)・51.029001(λ₀)・静止と移動 0・場も回る列 0・観測は未照合","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/ring-w372b.json"],"en":{"purpose":"Ring phase both ways: field distance ÷ wavelength (2 columns)","state":"platform turning at 0.1: 25.386607 (c/f₁), 51.029001 (λ₀); rest, translation 0; no observation check","mismatch":null,"outlook":null,"brief":"Ring phase both ways: field distance ÷ wavelength (2 columns). Partial: platform turning at 0.1: 25.386607 (c/f₁), 51.029001 (λ₀); rest, translation 0; no observation check. Out of calibration scope."},"brief":"円周の 2 方向の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える。部分・台の回転 0.1 で差 25.386607(c/f₁)・51.029001(λ₀)・静止と移動 0・場も回る列 0・観測は未照合。較正対象外。"},
 "gas":{"purpose":"温度差のある気体が熱平衡へ向かうかを見る","objective":"met","state":"温度分散の比 0.647 が門 <0.75 を通過","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["behavior.gas"],"en":{"purpose":"See whether gases at different temperatures head to equilibrium","state":"the temperature-spread ratio 0.647 passes the <0.75 gate","mismatch":null,"outlook":null,"brief":"See whether gases at different temperatures head to equilibrium. Met: the temperature-spread ratio 0.647 passes the <0.75 gate. Out of calibration scope."},"brief":"温度差のある気体が熱平衡へ向かうかを見る。達・温度分散の比 0.647 が門 <0.75 を通過。較正対象外。"},
 "pressure":{"purpose":"熱の斥力が周りの気体を押し広げるかを測る","objective":"met","state":"半径比 1.18・熱斥力 0 の対照 1.02","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["behavior.pressure"],"en":{"purpose":"Measure whether thermal repulsion pushes the surrounding gas out","state":"radius ratio 1.18 against 1.02 with the repulsion off","mismatch":null,"outlook":null,"brief":"Measure whether thermal repulsion pushes the surrounding gas out. Met: radius ratio 1.18 against 1.02 with the repulsion off. Out of calibration scope."},"brief":"熱の斥力が周りの気体を押し広げるかを測る。達・半径比 1.18・熱斥力 0 の対照 1.02。較正対象外。"},
 "conduction":{"purpose":"接触なしの粒の列で熱が伝わるかを見る","objective":"met","state":"距離に応じた温度の順と減衰比が門内","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["behavior.conduction"],"en":{"purpose":"See whether heat travels along a row of non-touching grains","state":"the distance ordering of temperatures and the decay ratio pass","mismatch":null,"outlook":null,"brief":"See whether heat travels along a row of non-touching grains. Met: the distance ordering of temperatures and the decay ratio pass. Out of calibration scope."},"brief":"接触なしの粒の列で熱が伝わるかを見る。達・距離に応じた温度の順と減衰比が門内。較正対象外。"},
@@ -27217,7 +27290,7 @@ const SAMPLE_STATUS={
 "chaincycle":{"purpose":"壁温だけで鎖の凍結と解離を往復させる","objective":"met","state":"凍結末と解離末の窓を通過(E1)","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["claim.chaincycle","behavior.phase-multiseed"],"en":{"purpose":"Cycle chains between freezing and dissociation by wall temperature alone","state":"both the frozen and dissociated windows pass (E1)","mismatch":null,"outlook":null,"brief":"Cycle chains between freezing and dissociation by wall temperature alone. Met: both the frozen and dissociated windows pass (E1). Out of calibration scope."},"brief":"壁温だけで鎖の凍結と解離を往復させる。達・凍結末と解離末の窓を通過(E1)。較正対象外。"},
 "boxone":{"purpose":"天体が 1 つだけの箱で、並進が内部の相対の量に出ないかを見る","objective":"met","state":"並進ありと並進を引いた写しの 600 步の相対の量の差が門 1e-3 の内・走り直しで指紋が同じ","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/boxone-w357d.json"],"en":{"purpose":"Whether translation shows inside a box with a single body","state":"relative quantities within the 1e-3 gate; same fingerprint on rerun","mismatch":null,"outlook":null,"brief":"Whether translation shows inside a box with a single body. Met: relative quantities within the 1e-3 gate; same fingerprint on rerun. Out of calibration scope."},"brief":"天体が 1 つだけの箱で、並進が内部の相対の量に出ないかを見る。達・並進ありと並進を引いた写しの 600 步の相対の量の差が門 1e-3 の内・走り直しで指紋が同じ。較正対象外。"},
 "boxtrans":{"purpose":"並進する箱の中で共動と時計を比べる","objective":"met","state":"共動 τ/t 0.9994・固有運動 0.9881 が門内","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["box.trans-clocks"],"en":{"purpose":"Compare co-motion and clocks inside a translating box","state":"co-moving τ/t 0.9994 and peculiar motion 0.9881 pass the gate","mismatch":null,"outlook":null,"brief":"Compare co-motion and clocks inside a translating box. Met: co-moving τ/t 0.9994 and peculiar motion 0.9881 pass the gate. Out of calibration scope."},"brief":"並進する箱の中で共動と時計を比べる。達・共動 τ/t 0.9994・固有運動 0.9881 が門内。較正対象外。"},
-"boxrot":{"purpose":"回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる","objective":"met","state":"1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["box.rot-support","tests/out/boxrot-w369q.json"],"en":{"purpose":"Compare a rotating box with an unrotated copy","state":"after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60","mismatch":null,"outlook":null,"brief":"Compare a rotating box with an unrotated copy. Met: after 1/4 turn, gaps in relative position, speed and clock ratio ≤3e-4 (gate 1e-3); radius ratio kF1 0.999, kF0 2.60. Out of calibration scope."},"brief":"回る背景の箱の中の相対の量を、回転を 0 にした写しと比べる。達・1/4 回転の相対の位置・速さ・時計の比の差 ≤3e-4(門 1e-3)・半径比 kF1 0.999・kF0 2.60。較正対象外。"},
+"boxrot":{"purpose":"箱だけを回し、粒が自分の重みの分だけ遅れる事を、宣言の遅れ 1−χ と比べる","objective":"met","state":"遅れは宣言と相対 1e-3 の内(質量 6 つ)・空の箱の光は箱と回る(Ω·Δt と相対 3.6e-4)・kF0 1.86","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["box.rot-support","tests/out/boxcarry-w372c.json"],"en":{"purpose":"Rotate only the box; compare each lag with the declared 1−χ","state":"lags within 1e-3 of declared (6 masses); empty-box light turns with the box (3.6e-4 of Ω·Δt); kF0 1.86","mismatch":null,"outlook":null,"brief":"Rotate only the box; compare each lag with the declared 1−χ. Met: lags within 1e-3 of declared (6 masses); empty-box light turns with the box (3.6e-4 of Ω·Δt); kF0 1.86. Out of calibration scope."},"brief":"箱だけを回し、粒が自分の重みの分だけ遅れる事を、宣言の遅れ 1−χ と比べる。達・遅れは宣言と相対 1e-3 の内(質量 6 つ)・空の箱の光は箱と回る(Ω·Δt と相対 3.6e-4)・kF0 1.86。較正対象外。"},
 "boxexpand":{"purpose":"膨張させた壁に内側がどこまで追随するかを測る","objective":"met","state":"追随は a でなく √a(比 0.9996)","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["box.expand-sqrt"],"en":{"purpose":"Measure how far the interior follows an expanded wall","state":"it follows √a rather than a (ratio 0.9996)","mismatch":null,"outlook":null,"brief":"Measure how far the interior follows an expanded wall. Met: it follows √a rather than a (ratio 0.9996). Out of calibration scope."},"brief":"膨張させた壁に内側がどこまで追随するかを測る。達・追随は a でなく √a(比 0.9996)。較正対象外。"},
 "boxcomoving":{"purpose":"連続背景で完全共動と膨張の時計を見せる","objective":"met","state":"赤方偏移が規定 a(t) と相対 1e-6 未満","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["box.redshift"],"en":{"purpose":"Show full co-motion and the expansion clock with a continuous background","state":"the redshift matches the prescribed a(t) to better than 1e-6","mismatch":null,"outlook":null,"brief":"Show full co-motion and the expansion clock with a continuous background. Met: the redshift matches the prescribed a(t) to better than 1e-6. Out of calibration scope."},"brief":"連続背景で完全共動と膨張の時計を見せる。達・赤方偏移が規定 a(t) と相対 1e-6 未満。較正対象外。"},
 "boxbound":{"purpose":"膨張の中で連星の束縛が残るかを測る","objective":"met","state":"宣言した膨張率と時間窓の門を通過","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["behavior.boxbound"],"en":{"purpose":"Measure whether a bound binary survives expansion","state":"passes the gate for the declared expansion rate and window","mismatch":null,"outlook":null,"brief":"Measure whether a bound binary survives expansion. Met: passes the gate for the declared expansion rate and window. Out of calibration scope."},"brief":"膨張の中で連星の束縛が残るかを測る。達・宣言した膨張率と時間窓の門を通過。較正対象外。"},
@@ -27270,7 +27343,7 @@ const SAMPLE_STATUS={
 "alphaCenABDFM":{"purpose":"観測質量のまま kF1 を α Cen へ当てる","objective":"partial","state":"照合の走行は台帳に記帳","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/calaudit-w249.json","docs.calibration-verdict-sync"],"en":{"purpose":"Apply kF1 to α Cen with the observed masses","state":"the comparison runs are in the ledger","mismatch":null,"outlook":null,"brief":"Apply kF1 to α Cen with the observed masses. Partial: the comparison runs are in the ledger. Out of calibration scope."},"brief":"観測質量のまま kF1 を α Cen へ当てる。部分・照合の走行は台帳に記帳。較正対象外。"},
 "siriusAB":{"purpose":"シリウス AB を kF0 で照合する","objective":"partial","state":"焦点は実単位・kF0 の連星の公転周期(限定した量だけ・系全体ではない)","calibration":"pass-limited","mismatch":null,"outlook":"写像未確定","evidence":["tests/out/calaudit-w249.json","behavior.siriusAB"],"en":{"purpose":"Compare Sirius AB with kF0","state":"focus: the orbital period of a real-unit kF0 binary (that quantity only, not the whole system)","mismatch":null,"outlook":"mapping unresolved","brief":"Compare Sirius AB with kF0. Partial: focus: the orbital period of a real-unit kF0 binary (that quantity only, not the whole system). Calibration: limited pass; mapping unresolved."},"brief":"シリウス AB を kF0 で照合する。部分・焦点は実単位・kF0 の連星の公転周期(限定した量だけ・系全体ではない)。較正は量限定合・写像未確定。"},
 "siriusABDFM":{"purpose":"観測質量のまま kF1 をシリウスへ当てる","objective":"partial","state":"照合の走行は台帳に記帳","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/calaudit-w249.json","docs.calibration-verdict-sync"],"en":{"purpose":"Apply kF1 to Sirius with the observed masses","state":"the comparison runs are in the ledger","mismatch":null,"outlook":null,"brief":"Apply kF1 to Sirius with the observed masses. Partial: the comparison runs are in the ledger. Out of calibration scope."},"brief":"観測質量のまま kF1 をシリウスへ当てる。部分・照合の走行は台帳に記帳。較正対象外。"},
-"twoBodyGyro3d":{"purpose":"天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る","objective":"met","state":"歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/gyro-w368a.json"],"en":{"purpose":"Two bodies: both gyro-torque routes in the motion","state":"precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested","mismatch":null,"outlook":null,"brief":"Two bodies: both gyro-torque routes in the motion. Met: precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); planets' precession untested. Out of calibration scope."},"brief":"天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。達・歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)—— 惑星の歳差の向きは観測未照合。較正対象外。"},
+"twoBodyGyro3d":{"purpose":"天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る","objective":"met","state":"歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)・自転 0 は熱 0 —— 惑星は観測未照合","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/gyro-w368a.json"],"en":{"purpose":"Two bodies: both gyro-torque routes in the motion","state":"precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); spin 0: no heat; planets untested","mismatch":null,"outlook":null,"brief":"Two bodies: both gyro-torque routes in the motion. Met: precession +50.62 deg/orbit; tilt 30.00 deg at 8 orbits (precession route only); spin 0: no heat; planets untested. Out of calibration scope."},"brief":"天体が 2 つだけで、ジャイロトルク効果の 2 つの経路(起こす/倒す・歳差)を運動の計算に入れて見る。達・歳差 +50.62°/周・8 周の後の傾き 30.00°(歳差の経路だけ)・自転 0 は熱 0 —— 惑星は観測未照合。較正対象外。"},
 "twoBodyOnly3d":{"purpose":"天体が 2 つだけの宇宙で、互いの引きずりと局所重力の決まり方を見る","objective":"met","state":"引きずりと局所重力の比 = 質量の比 10・共通の並進は門 1e-10 の内・近点の比 1.1100(h/4)","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/twobody-w357e.json"],"en":{"purpose":"How two bodies alone set each other's drag and local gravity","state":"drag and gravity ratios = mass ratio 10; translation within 1e-10; apsidal ratio 1.1100","mismatch":null,"outlook":null,"brief":"How two bodies alone set each other's drag and local gravity. Met: drag and gravity ratios = mass ratio 10; translation within 1e-10; apsidal ratio 1.1100. Out of calibration scope."},"brief":"天体が 2 つだけの宇宙で、互いの引きずりと局所重力の決まり方を見る。達・引きずりと局所重力の比 = 質量の比 10・共通の並進は門 1e-10 の内・近点の比 1.1100(h/4)。較正対象外。"},
 "binaryCheckEqualInertial3d":{"purpose":"連星の geoPN=3 三次元の検証サンプル(等質量)—— OFF を差し引いた近点の移動の比を 1 + (4/3)η と並べる","objective":"met","state":"比 1.3331(h/4・c₀ = 30)・1 + (4/3)η = 1.33333","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/binbooks-w322b.json"],"en":{"purpose":"geoPN=3 3D binary check sample (equal masses): OFF-subtracted apsidal-shift ratio vs 1 + (4/3)eta","state":"ratio 1.3331 (h/4, c0 = 30); 1 + (4/3)eta = 1.33333","mismatch":null,"outlook":null,"brief":"geoPN=3 3D binary check sample (equal masses): OFF-subtracted apsidal-shift ratio vs 1 + (4/3)eta. Met: ratio 1.3331 (h/4, c0 = 30); 1 + (4/3)eta = 1.33333. Out of calibration scope."},"brief":"連星の geoPN=3 三次元の検証サンプル(等質量)—— OFF を差し引いた近点の移動の比を 1 + (4/3)η と並べる。達・比 1.3331(h/4・c₀ = 30)・1 + (4/3)η = 1.33333。較正対象外。"},
 "binaryCheckRatio3Inertial3d":{"purpose":"連星の geoPN=3 三次元の検証サンプル(質量比 1:3)—— 近点の移動の比が質量比で変わるのを 1 + (4/3)η と並べる","objective":"met","state":"比 1.2498(h/4・c₀ = 30)・1 + (4/3)η = 1.25000","calibration":"out-of-scope","mismatch":null,"outlook":null,"evidence":["tests/out/binbooks-w322b.json"],"en":{"purpose":"geoPN=3 3D binary check sample (mass ratio 1:3): the apsidal-shift ratio moves with the mass ratio","state":"ratio 1.2498 (h/4, c0 = 30); 1 + (4/3)eta = 1.25000","mismatch":null,"outlook":null,"brief":"geoPN=3 3D binary check sample (mass ratio 1:3): the apsidal-shift ratio moves with the mass ratio. Met: ratio 1.2498 (h/4, c0 = 30); 1 + (4/3)eta = 1.25000. Out of calibration scope."},"brief":"連星の geoPN=3 三次元の検証サンプル(質量比 1:3)—— 近点の移動の比が質量比で変わるのを 1 + (4/3)η と並べる。達・比 1.2498(h/4・c₀ = 30)・1 + (4/3)η = 1.25000。較正対象外。"},
@@ -30033,9 +30106,20 @@ function validatePreset(obj, opts){
           else o.inertia="coordinate";
         } else warnings.push(reasonText("validatePreset/universeBox.inertia"));
       }
+      // 第372便c: carry —— "self"(箱だけを移動回転させた時の運び: 自分の重みを分母に入れ、慣性の速さ v を分けて足す)だけを受ける。ほかの値は外して警告。
+      //   座標変換慣性(inertia)・physics.spaceMesh と同時の宣言は受けない(運び方の入口は 1 つ)。宣言の無い本は、ここを 1 度も通らない(正規の形に鍵が増えない)
+      if(B.carry!==undefined){
+        if(B.carry===UB_CARRY_SELF){
+          if(B.inertia!==undefined || (p.physics && typeof p.physics==="object" && p.physics[SPACE_MESH_KEY]!==undefined && p.physics[SPACE_MESH_KEY]!==null)) bad(reasonText("validatePreset/universeBox.carry#2"));
+          else o.carry=UB_CARRY_SELF;
+        } else warnings.push(reasonText("validatePreset/universeBox.carry"));
+      }
       if(!numBad) p.universeBox=o;
     }
   }
+  // 箱の運び(carry:"self")の本が描画の光線(rays)を宣言した組は、受けるが警告する: 光子の歩み(photonStep)は空の箱で光の向きを箱と回すが、
+  //   描画の光線(traceRay)は場の核だけを共有し、向きの回しを持たない(絵と計算が食い違う事を黙って残さない)。rays が 0 本なら警告しない
+  if(p.universeBox && p.universeBox.carry===UB_CARRY_SELF && p.rays && p.rays.n>0) warnings.push(reasonText("validatePreset/universeBox.carry#3"));
   // 第33便(台帳4-63): photonEmit — 光子の放出スケジュール。光の状態は「放出波長 λ と
   // 放出時尺度 a_emit」の2値で保持する(観測波長 λ_obs=λ·a_obs/a_emit)。
   // body/aim は構築後の粒子インデックスで、ここでは粒子数と照合できないため範囲検査は
@@ -32163,7 +32247,8 @@ function makeSim(){
       H0:BU.H0||0, amp:BU.amp||0, freq:BU.freq||0, phase:BU.phase||0,
       coef:BU.coef||0, expo:(BU.expo===undefined?1:BU.expo),   // 第32便: pow モード
       friction:(BU.friction==="flrw"? "flrw":"dfm"),    // 第33便: FLRW 摩擦比較モード
-      ...(BU.inertia==="coordinate"? {inertia:"coordinate"} : {})} : null;    // 第369便q: 箱の座標変換慣性(宣言した本だけ鍵を持つ —— ほかの本の箱は同じ形)
+      ...(BU.inertia==="coordinate"? {inertia:"coordinate"} : {}),    // 第369便q: 箱の座標変換慣性(宣言した本だけ鍵を持つ —— ほかの本の箱は同じ形)
+      ...(BU.carry===UB_CARRY_SELF? {carry:UB_CARRY_SELF} : {})} : null;    // 第372便c: 箱の運び(宣言した本だけ鍵を持つ —— ほかの本の箱は同じ形)
     S.boxA=null;
     // 第32便: 赤方偏移の基準 a_ref=a(0)(phase≠0 の sin/pow は a(0)≠1 — z(0)=0 を保証)と履歴バッファ
     S.boxARef = S.box? boxScaleAt(S.box,0).a : 1;
@@ -32383,6 +32468,10 @@ function makeSim(){
     // 記録するのは「いつ・どれだけ・支持範囲の出入りの步だったか」だけである(0 で埋めない)
     S._mcSinkJ=null; S._mcSnap6=null;
     S.meshCoordSinkL=0; S.meshCoordSinkGive=0; S.meshCoordSinkN=0; S.meshCoordSink=null;
+    // 第372便c: 箱の運び(universeBox.carry:"self")の状態と読み口。慣性の速さ v(S._bcV)と、直前に S.vx・S.vy へ書いた観測の移動 U(S._bcU)は倍精度。
+    //   build の 1 度だけ、宣言の速さを v として、初めの U を S.vx・S.vy へ書く(未宣言の本は null・0 のまま —— 1 bit 不変)
+    S._bcV=null; S._bcU=null; S.boxCarryN=0; S.boxCarryChiMin=null; S.boxCarryChiMax=null; S.boxCarryStop=null; S.boxCarryPhotonOpen=0;
+    if(S.hasBoxCarry) boxCarryInit(S);
     // 第259便a: geoPN=3(トイの測地線モード)の帳簿と読み口。未宣言なら常に 0/null
     S.geoToyPx=0; S.geoToyPy=0; S.geoToyL=0; S.geoToyE=0; S.geoToyEmesh=0;
     S.geoToyMeshPx=0; S.geoToyMeshPy=0; S.geoToyMeshL=0;
@@ -32487,6 +32576,8 @@ function makeSim(){
     // 第369便q: 座標変換慣性は、連続背景の箱の鍵 universeBox.inertia:"coordinate" からも入る(設定は UB_COORD_CFG —— 既定だけ・箱を源にする道だけ)。
     //   physics.spaceMesh(廃止の鍵)の宣言が在れば、今までどおりそちらを読む(受理器が両方の同時の宣言を受けない)
     S.hasCoordInertia=!!(__sm && __sm.inertia==="coordinate") || !!(!__sm && S.box && S.box.inertia==="coordinate");
+    // 第372便c: 箱の鍵 universeBox.carry:"self"(自分の重みを分母に入れて箱が運ぶ —— S._boxCarry)。受理器が inertia・spaceMesh との同時の宣言を受けないので、ここは真偽値 1 つ
+    S.hasBoxCarry=!!(!__sm && S.box && S.box.carry===UB_CARRY_SELF && !S.hasCoordInertia);
     S.hasSpaceMesh=!!(__sm && (__sm.gravity===true || (__sm.inertia && __sm.inertia!=="coordinate")));
     S.hasPairWeave=!!(__sm && (__sm.weave==="pair" || __sm.weave==="pairFull"
       || __sm.weave==="pairPN" || __sm.weave==="pairPNFull"));
@@ -32588,7 +32679,7 @@ function makeSim(){
     // 第258便e: S._core が読む**唯一の真偽値**。実キックの控え(第258便a)と仕事の記録(第258便b)の
     // どちらかを宣言した宇宙だけ 1 になり、_core の 4 か所は dragHookKick/dragHookApply を呼ぶ。
     // 両方未宣言(= 内蔵プリセットは全本)では 0 で、_core は 1 命令も余分に走らない(JIT 崖)
-    S._hookOn=(S.hasCoordInertia||S.hasDragWork)?1:0;
+    S._hookOn=(S.hasCoordInertia||S.hasDragWork||S.hasBoxCarry)?1:0;   // 第372便c: 箱の運び(carry:"self")も E6′ の追従キックをフックで 0 にする
     S.dragWorkStop=(S.hasDragWork && S.params[COUPLE_SINK_KEY]!==undefined
       && S.params[COUPLE_SINK_KEY]!=="spin")? "coupleSink" : null;
     // 第261便d(第53報・統括が設定した検証仮説 (2)): coupleSink の受け先を `S._core` の外でも読めるように
@@ -34133,6 +34224,41 @@ function makeSim(){
     S.meshCoordE+=dEt; S.meshCoordEmesh-=dEt;    // メッシュ側の帳簿(= −粒子側の離散仕事)
     S.resPx-=spx; S.resPy-=spy; S.resL-=sl;
   };
+  // ===== 第372便c(2026-12-20「箱宇宙の検証において、箱宇宙だけを移動回転させる場合、箱の中が空であれば、光が一緒に移動回転する。
+  //   箱の中の物質は引きずられるが、物質自身の質量があるので、完全な座標変換にはならない」): 箱の運び(universeBox.carry:"self")=====
+  // **座標変換慣性の道(_meshCoordForce・上)の隣の、別の関数**。上の道の字は 1 文字も変えていない(宣言した本だけが、こちらを通る)。
+  //   観測の移動 U = v + χ (u_B(x) − v)・χ = kFrame · W_B ÷ (W_self + W_B)・W_self = m ÷ (ε²)^{p/2}(boxCarryChi)。
+  //   根の文: 「自分自身は分母に入る。分子にも入れた場合と、vとして別途加算した場合が、同じになる想定。vを分けた方がシンプル」(2026-11-12)・
+  //   「つまり、その場所の引きずりの場と一緒に回る。ただし、引きずられる側は、重み計算の分母に自分自身が入っている」(2026-12-13)。
+  //   この版の置き方: 慣性の速さ v の向きは、自分を分母に入れた分け前 χ·Ω で回す・自分の重みは引きずりの重みと同じ核の距離 0 の値・
+  //   運ぶ源は箱だけ(ほかの粒の重みは分子にも分母にも入れない —— この本は G=0)。
+  // 步の形(1 次): 核は S.vx・S.vy(= 直前の U)で位置を進める(E6′ の追従キックはフックが 0 にする)→ ここで、核が速さを変えた分(力)を v へ足し、
+  //   v の向きを χ·Ω·dt 回し、進んだ位置で U を作り直して S.vx・S.vy へ書く。規定運動(pinned)の粒は運ばない。
+  S._boxCarry = function(dt){
+    const n=S.n, B=S.box;
+    if(!B){ S.boxCarryStop="box"; return; }
+    let V=S._bcV, U=S._bcU;
+    if(!V || V.length!==2*n || !U || U.length!==2*n){ boxCarryInit(S); S.boxCarryStop="reinit"; return; }
+    if(!Number.isFinite(dt) || dt===0){ S.boxCarryStop="dt"; return; }
+    const sc=boxScaleAt(B,S.t), WB=boxWAt(B,sc.a), bH=sc.H, om=B.omega;
+    const vxA=S.vx, vyA=S.vy, x=S.x, y=S.y, pin=S.pinned;
+    let cmin=Infinity, cmax=-Infinity;
+    for(let i=0;i<n;i++){
+      if(pin[i]){ V[2*i]=vxA[i]; V[2*i+1]=vyA[i]; U[2*i]=vxA[i]; U[2*i+1]=vyA[i]; continue; }
+      let vx=V[2*i]+(vxA[i]-U[2*i]), vy=V[2*i+1]+(vyA[i]-U[2*i+1]);   // 核が速さを変えた分(力)
+      const chi=boxCarryChi(S,i,WB);
+      const a=chi*om*dt;
+      if(a!==0){ const c=Math.cos(a), sn=Math.sin(a), tx=c*vx-sn*vy; vy=sn*vx+c*vy; vx=tx; }
+      const bx=x[i]-B.cx, by=y[i]-B.cy;
+      const ubx=B.vx-om*by+bH*bx, uby=B.vy+om*bx+bH*by;
+      V[2*i]=vx; V[2*i+1]=vy;
+      vxA[i]=vx+chi*(ubx-vx); vyA[i]=vy+chi*(uby-vy);
+      U[2*i]=vxA[i]; U[2*i+1]=vyA[i];
+      if(chi<cmin) cmin=chi; if(chi>cmax) cmax=chi;
+    }
+    S.boxCarryN++; S.boxCarryStop=null;
+    if(cmin<=cmax){ S.boxCarryChiMin=cmin; S.boxCarryChiMax=cmax; }
+  };
   // ===== 第255便a(ChatGPT §8.1): 有限のメッシュ角運動量(physics.spaceMesh.reservoir)=====
   // **メッシュに有限の慣性 I_m を与え、軌道 L とメッシュ J を γ で交換する**。純関数は
   // `HP.dfmMeshRotorExchange`(L+J 保存・L²/2I_o+J²/2I_m+Q 保存・Q̇≥0)。ここはその源接続で、
@@ -34230,6 +34356,7 @@ function makeSim(){
       // reservoir(回転子交換)も同じ位置(未宣言はどちらも真偽値 1 つで素通り)
       if(S.hasPairWeave) S._pairWeaveForce(dt);
       if(S.hasCoordInertia) S._meshCoordForce(dt);   // 第257便a(同上 — 真偽値 1 つで素通り)
+      if(S.hasBoxCarry) S._boxCarry(dt);             // 第372便c: 箱の運び(universeBox.carry:"self" —— 真偽値 1 つで素通り)
       if(S.hasGeoToy) dfmGeoToyStep(S,dt);           // 第259便a: geoPN=3 のトイ積分器(同じ位置)
       if(S.hasShapeToy) dfmShapeToyStep(S,dt);      // 第274便d: 形状トイ(同じ位置・未宣言は真偽値 1 つ)
       if(S.hasCoreField) dfmCoreFieldStep(S,dt);    // 第276便d: Core 力学(同じ位置・未宣言は真偽値 1 つ)
@@ -34255,6 +34382,7 @@ function makeSim(){
       geoCoreDispatch(S,dt,0);                           // 第259便a(同上)
       if(S.hasPairWeave) S._pairWeaveForce(dt);          // 第255便a(同上 — S._core の後)
       if(S.hasCoordInertia) S._meshCoordForce(dt);      // 第257便a(同上)
+      if(S.hasBoxCarry) S._boxCarry(dt);                // 第372便c(同上)
       if(S.hasGeoToy) dfmGeoToyStep(S,dt);              // 第259便a: geoPN=3 のトイ積分器
       if(S.hasShapeToy) dfmShapeToyStep(S,dt);          // 第274便d: 形状トイ(同じ位置)
       if(S.hasCoreField) dfmCoreFieldStep(S,dt);        // 第276便d: Core 力学(同じ位置)
@@ -37702,6 +37830,7 @@ function mcSinkJOf(S){
   return z;
 }
 function dragHookKick(S,i,mi,vxi,vyi,dvx,dvy){
+  if(S.hasBoxCarry){ S.vx[i]-=dvx; S.vy[i]-=dvy; return; }   // 第372便c: 箱の運びの本は E6′ の追従キックを当てない(直後の += と相殺 —— 運びは S._boxCarry の 1 本)
   if(S.hasCoordInertia){
     // ===== 第259便a: **同段階置換**(`inertiaRemoval:"inStep"`)=====
     // このフックは `_core` が `vx[i]+=kF·Δu` を書く**直前**に呼ばれる。ここで同じ量を先に引けば、
@@ -37720,6 +37849,7 @@ function dragHookKick(S,i,mi,vxi,vyi,dvx,dvy){
   if(S._dwOn===1) dwAddKick(mi,vxi,vyi,dvx,dvy);
 }
 function dragHookApply(S,n,m,vx,vy,spin,Imom,accVx,accVy,accS,spinOn){
+  if(S.hasBoxCarry){ accVx.fill(0,0,n); accVy.fill(0,0,n); accS.fill(0,0,n); return; }   // 第372便c: 同上(E6′ の要求・反作用・残余トルクを、速度とスピンへ書く前に 0 に)
   if(S._dwOn===1) dwAddApply(n,m,vx,vy,spin,Imom,accVx,accVy,accS,spinOn);   // 第259便a: 仕事は**消す前**に読む
   if(S.hasCoordInertia){
     // 第259便a: `inertiaRemoval:"inStep"` では、③/③′ が速度へ書く**直前**のここで対象粒子の
@@ -37796,6 +37926,30 @@ function boxHistPass(S){
           }
         }
       }
+}
+// ===== 第372便c: 箱の運び(universeBox.carry:"self")の分け前と初め =====
+// χ_i = kFrame · W_B ÷ (W_self + W_B)・W_self = m_i ÷ (ε²)^{p/2}(引きずりの重みと同じ核 m/(d²+ε²)^{p/2} の、距離 0 の値 —— 質量に比例・質量 0 で 0)
+function boxCarryChi(S,i,WB){
+  if(!(WB>0)) return 0;
+  const p=S.params, pw=frameWeightPow(p), e2=p.softening*p.softening;
+  const Ws=S.m[i]/((pw===2)? e2 : Math.pow(e2,pw/2));
+  return p.kFrame*WB/(Ws+WB);
+}
+// build の 1 度だけ: 宣言の速さを慣性の速さ v として控え、初めの観測の移動 U を S.vx・S.vy へ書く(規定運動の粒は U = v)
+function boxCarryInit(S){
+  const n=S.n, B=S.box;
+  S._bcV=new Float64Array(2*n); S._bcU=new Float64Array(2*n);
+  if(!B) return;
+  const sc=boxScaleAt(B,S.t), WB=boxWAt(B,sc.a), bH=sc.H, om=B.omega;
+  for(let i=0;i<n;i++){
+    const vx=S.vx[i], vy=S.vy[i];
+    S._bcV[2*i]=vx; S._bcV[2*i+1]=vy;
+    if(!S.pinned[i]){
+      const chi=boxCarryChi(S,i,WB), bx=S.x[i]-B.cx, by=S.y[i]-B.cy;
+      S.vx[i]=vx+chi*((B.vx-om*by+bH*bx)-vx); S.vy[i]=vy+chi*((B.vy+om*bx+bH*by)-vy);
+    }
+    S._bcU[2*i]=S.vx[i]; S._bcU[2*i+1]=S.vy[i];
+  }
 }
 // ===== 第33便(台帳4-63): 光子の伝播(1ステップ分)— 第258便e で S._core の外へ出した =====
 // 光学は traceRay と同一(E8R: 重い粒子 rayHeavy(偏向角 α_min 基準)の 2∇ψ 屈折・
@@ -37875,6 +38029,13 @@ function photonStep(S, ph, dt, O){
   const cl=Math.sqrt(cxv*cxv+cyv*cyv); cxv/=cl; cyv/=cl;
   const adv=(Wu>0)? (neff/O.c0)*dl/Wu : 0;   // 第243便: 門 >0
   ph.x+=cxv*dl+uNx*adv; ph.y+=cyv*dl+uNy*adv;
+  // 第372便c: 箱の運び(universeBox.carry:"self")の本だけ —— 光の位置を運ぶ場が箱だけの所(重い天体の重みが 0)で、その場の回転 kFrame·W_B·Ω ÷ W′ で向きを回す
+  //   (「箱の中が空であれば、光が一緒に移動回転する」2026-12-20)。重い天体の在る所の光の向きは文に無い —— 回さずに数える(S.boxCarryPhotonOpen)
+  if(S.hasBoxCarry && O.WB>0 && Wu>0){
+    if(_RF.w===0 && _RF.wu===0){ const a=O.kF*O.WB*O.BX.omega/Wu*dt;
+      if(a!==0){ const c=Math.cos(a), sn=Math.sin(a), tx=c*cxv-sn*cyv; cyv=sn*cxv+c*cyv; cxv=tx; } }
+    else S.boxCarryPhotonOpen++;
+  }
   ph.dx=cxv; ph.dy=cyv;
 }
 // E8R 光線積分(v1.7・ψ統一。描画と V8 検証で共有。偏向 α_max≥RAY_ALPHA_MIN の天体だけが
@@ -42540,7 +42701,7 @@ const RETIRED_PRESETS={
   nebulaRotor:{ja:"ローター群の星雲は減光の原器 🕳️ と自己形成 🥚 で見られる", en:"the rotor-swarm nebula is covered by the dimming prototype 🕳️ and the self-forming 🥚", see:["lfbotTrap","collapse"]},   // 第326便a: see の退役の本(🕳️🥚 —— 原仮定者の回答(2026-11-03 —— AN530)で退役)を在位の本へ付け替えた(理由の文は退役の時点の履歴のまま)
   nebulaShell:{ja:"🌑 の重殻の変種で、🌑 と一緒に退役した", en:"the heavy-shell variant of 🌑, retired together with it", see:["lfbotTrap","collapse"]},   // 第326便a: see の退役の本(🕳️🥚 —— 原仮定者の回答(2026-11-03 —— AN530)で退役)を在位の本へ付け替えた(理由の文は退役の時点の履歴のまま)
   nebulaBipolar:{ja:"🌑 の双極の変種で、🌑 と一緒に退役した", en:"the bipolar variant of 🌑, retired together with it", see:["lfbotTrap","collapse"]},   // 第326便a: see の退役の本(🕳️🥚 —— 原仮定者の回答(2026-11-03 —— AN530)で退役)を在位の本へ付け替えた(理由の文は退役の時点の履歴のまま)
-  starSeed:{ja:"圧縮とパワーボールの経路は 🥚 の自己形成で見られる(パワーボールの機構の最小試験は QA に残す)", en:"the compression and power-ball path is seen in the self-forming 🥚 (the minimal power-ball test stays in QA)", see:["collapse","lfbotTrap"]},   // 第326便a: see の退役の本(🕳️🥚 —— 原仮定者の回答(2026-11-03 —— AN530)で退役)を在位の本へ付け替えた(理由の文は退役の時点の履歴のまま)
+  starSeed:{ja:"圧縮とジャイロボールの経路は 🥚 の自己形成で見られる(ジャイロボールの機構の最小試験は QA に残す)", en:"the compression and gyroball path is seen in the self-forming 🥚 (the minimal gyroball test stays in QA)", see:["collapse","lfbotTrap"]},   // 第326便a: see の退役の本(🕳️🥚 —— 原仮定者の回答(2026-11-03 —— AN530)で退役)を在位の本へ付け替えた(理由の文は退役の時点の履歴のまま)
   // 第284便b(原仮定者の裁定(第74報)⑤「不用なサンプルを廃止する(galaxyMeshSpiralGeoToyLite・psrDoubleABPN・psrJ1757PN・psrJ1946PN)」・AN35):
   //   退役 6 本(指定 4 本+⭕ emAuditNewton〔🌙 と実効 JSON 同一〕+🪝 psrDoubleABCF〔⚡ の f=1 署名と同時〕)。理由と代わりに見る本
   galaxyMeshSpiralGeoToyLite:{ja:"円盤 80 粒の軽量コピーで、空間メッシュの原理は 🪁 が、中心 DFM BH のアナロジーは 🌚 が持つ", en:"the 80-particle light copy; the space-mesh principle lives in 🪁 and the centre DFM BH analogy in 🌚", see:["galaxyMeshSpiral","shapeToySpiralCore"]},   // 第300便a: see の退役の本(🪁🌚🧩 —— 第90報で退役)を在位の本へ付け替えた(理由の文は退役の時点の履歴のまま)
@@ -44673,6 +44834,7 @@ function applyPhaseEdits(S,o){
 // 保存則主張の対象外(⏮や実験ノブと同じ位置づけ)。光子の放出スケジュール進行は対象外
 let ckSnap=null;
 const CK_ARRS=["m","x","y","vx","vy","spin","R","rotA","tau","tauSurf","uPx","uPy","hasU","pinned",
+  "_bcV","_bcU",   // 第372便c: 箱の運び(universeBox.carry:"self")の慣性の速さ v と、直前に S.vx・S.vy へ書いた U(宣言した本だけ配列がある)
   "_rdGyroG","_rdGyroRho","_rdGyroQ",   // 第368便a: ジャイロトルク効果の天体ごとの g・rho(選択粒子の編集で変わる)と受け手ごとの熱の累計(宣言した天体の在る本だけ配列がある)
   "mEff","rotAc","lSw","radOv","rMulv","lSwAuto",   // 第81便: コアv1 配列は廃止
   "pulseOm","pulsePh","shellGas","ssQov","ssDec","layN","layM","layR","layRl","layJ","layJx","layJy",   // 第226便: パルス時計チャネル / 第229便: 殻の相 / 第246便: 観測 Q の転写 / 第247便a: 宣言フラグ
@@ -44737,6 +44899,7 @@ const CK_SC=["t","resPx","resPy","resL","radE","radL","wallEin","wallEout","wall
   "j2N","j2A2Max","j2R2Max","j2FigLx","j2FigLy","j2FigLz",   // 第305便c(R201): 三次元の J₂ の帳簿(宣言した本だけ鍵がある —— 無い本は undefined で素通り)
   "inertialDragE0","inertialDragSemicMiss",
   "meshCoordPx","meshCoordPy","meshCoordL","meshCoordE","meshCoordEmesh","meshCoordChi","meshCoordN","meshCoordStop","meshCoordDvI","meshCoordDvE6",
+  "boxCarryN","boxCarryChiMin","boxCarryChiMax","boxCarryStop","boxCarryPhotonOpen",   // 第372便c: 箱の運びの読み口(步の数・分け前の最小と最大・止まった理由・向きが文に無い所の光の步の数)
   "meshCoordSrc","meshCoordRemoval","meshCoordSink","meshCoordOut","meshCoordGive","meshCoordSinkL","meshCoordSinkGive","meshCoordSinkN",   // 第369便q: 座標変換慣性(_meshCoordForce)の累計の帳簿(Px・Py・L・E・Emesh・SinkL・SinkGive・SinkN —— += で步をまたいで積む)と直近の步の読み口(数・文字列・null —— 步ごとに書き直す)。前は退役の本だけが通る道で、写しの外だった
   "resPz","resLx","resLy","g3ConPx","g3ConPy","g3ConPz","g3ConLx","g3ConLy","g3ConLz","g3WorkE","g3WorkKE","g3SpinE","g3WorkN","g3AxisTurnN"];   // 第322便a(R270): geoPN=2 の三次元のリザーバの残りの成分・拘束の口座・仕事の口座・軸が回った回数(三次元の本だけ鍵がある —— 二次元の本は undefined で素通り)   // 第302便d: semic の帳簿の起点 E₀(最初の步の核の前)と写しの無い步の数(semic の本だけ —— 他の本は undefined で素通り)   // 第302便b(R187): 局所重力 G_loc の帳簿(宣言した本だけ鍵がある —— 無い本は undefined で素通り)   // 第301便f: 近点サブステップの近点半径(auto は走行中の最小値 —— 次の步が読む)と計数   // 第293便e: 合成則 solve の帳簿(宣言の無い本では undefined —— 復元で素通り)   // 第292便d: 明示潮汐の帳簿(宣言の無い本では undefined —— 復元で素通り)   // 第290便c: 慣性引きずりの指紋と帳簿(宣言の無い本では undefined —— 復元で素通り)
 // 第299便a(統括の検証項目 R169・AN277 ⑥): 慣性決定力の**直近の步の値・累計・核の標本**(CK_SC・CK_ARRS の外 —— 宣言した本だけ鍵・配列がある)。
@@ -47743,7 +47906,7 @@ const SYSTEM_PROMPT = `あなたは「仮想物理シミュレータ」のプリ
 9. 出力の前に、要望を〈主題・必須要素・観察したい変化〉へ内部で分解し、それを満たす最小の構成だけを含める(分解の説明は出力しない)。曖昧な要望は「要望→設定の対応」の定番構成から最も近いものを選ぶ。
 10. 時間: 時間経過倍率は timeScale=1 が標準。公転する系は physics.stepDt に「最内の公転周期 ÷ 360」を書き(1 公転 ≈360 步)、最上位に timeRef:{"pRef":その周期,"pair":[中心の番号,周回体の番号],"def":"osculating","stepsPerOrbit":360} を添える(番号は ring/disk を展開した後の粒子の並び)。公転しない系(気体・衝突・光線など)は timeRef:{"basis":"observe","tObs":観察したい時間} とし timeScale は 1〜4。stepDt を省くと刻みは既定のまま・timeRef を省くと取込時の整形が同じ規則で補う。
 11. 座標: 既定は二次元(physics.coord を書かない)。三次元で走らせるときだけ physics.coord:"3d" を書き、single に z,vz(既定 0)、ring/disk に incl(軌道面の傾き°)・node(昇交点の向き°)を足せる。右手系で +z=x×y(既定の視点では画面の手前)。三次元では kFrame・kRep・muF・kappaS・etaRad・gravityX・gravityY を 0 にし、geoPN は 0 か 1(1 は EIH の 1PN —— 二次元と同じ式の 3 成分・approxMany とは一緒にしない)にする(三次元の geoPN=4 は規則 12)。geoPN=2・光線・熱(tint)・融合・コア・層・壁(boundary)は三次元では受理で拒否される。自転軸は single の spinAxis:{"enable":true,"tiltDeg":+z からの傾き,"azimuthDeg":+x からの方位,"precessionRate":歳差の角速度(rad/時間・規定運動),"source":出所} で粒子ごとに有効化する(全粒子に付けなくてよい)。二次元の本に z・vz・incl を書くと警告が出る(走行は二次元のまま)。
-12. 三次元の慣性決定力: geoPN=4(慣性決定力の多粒子版)の既定は三次元(physics.coord:"3d")で、二次元の 4 の本も互換で受理される。慣性決定力の引きずりの宣言(physics.relativeDrag)と、自転する源の並進引きずりの回転の分(鍵 rot —— 前の名は円盤引きずり。前の定義の計算で、赤道面で最大・自転軸の上で 0)・軸引きずり(宣言の説明: 回転の分は並進引きずりに含まれるので、二重に数えないと、軸の方向では軸引きずりは 0・赤道面では逆回り。今の既定の計算 mu2 の形は、軸の上で最大・赤道で 0 —— 受け手の向きだけを回す)の宣言 spinDrag(三次元の本だけ)は内蔵の本とアプリの生成器が付けるもので、この出力では書かない。physics.spaceMesh(旧法則版の空間メッシュ)は廃止(受理で拒否される)なので書かない(空間メッシュの表示は三次元の本では慣性決定力の場を描く)。慣性決定力の引きずりの強さは、受け手が感じる慣性決定力の総和(背景慣性決定力を含む —— 背景は分母にだけ入る)で割る(既定の合成則がその形。鍵 norm・background は書かない)。背景慣性決定力は鍵 Wbg [M/L³](正の数 —— 引きずりは W₀ が小さいほど強い。未推定は {Wbg:null, enabled:false}・引きずり無しは enabled:false)で直接書く(gain は廃止・書かない。旧 gain は Wbg = 1/gain として読まれる)。
+12. 三次元の慣性決定力: geoPN=4(慣性決定力の多粒子版)の既定は三次元(physics.coord:"3d")で、二次元の 4 の本も互換で受理される。慣性決定力の引きずりの宣言(physics.relativeDrag)と、自転する源の運動引きずりの回転の分(鍵 rot —— 前の名は円盤引きずり。前の定義の計算で、赤道面で最大・自転軸の上で 0)・軸引きずり(宣言の説明: 回転の分は運動引きずりに含まれるので、二重に数えないと、軸の方向では軸引きずりは 0・赤道面では逆回り。今の既定の計算 mu2 の形は、軸の上で最大・赤道で 0 —— 受け手の向きだけを回す)の宣言 spinDrag(三次元の本だけ)は内蔵の本とアプリの生成器が付けるもので、この出力では書かない。physics.spaceMesh(旧法則版の空間メッシュ)は廃止(受理で拒否される)なので書かない(空間メッシュの表示は三次元の本では慣性決定力の場を描く)。慣性決定力の引きずりの強さは、受け手が感じる慣性決定力の総和(背景慣性決定力を含む —— 背景は分母にだけ入る)で割る(既定の合成則がその形。鍵 norm・background は書かない)。背景慣性決定力は鍵 Wbg [M/L³](正の数 —— 引きずりは W₀ が小さいほど強い。未推定は {Wbg:null, enabled:false}・引きずり無しは enabled:false)で直接書く(gain は廃止・書かない。旧 gain は Wbg = 1/gain として読まれる)。
 13. 近似の原則: 背景宇宙の近似として、直属の支配天体の方向を固定する。地球が支配天体の系でも月の公転周期は恒星月で読む(朔望月へ換算しない)。天体表面の一様重力(gravityX/gravityY)は直属の支配天体の方向に固定した一定のベクトルとして書く(毎步回さない —— 三次元では一様重力を使わない)。宣言は任意で最上位に approximation:{"background":"dominant-direction-fixed","periodBasis":"sidereal"} か {"uniformGravity":"dominant-direction-fixed"} を書ける(力学は変わらない)。
 
 # ジェネレータ(bodiesの要素。typeごとに全フィールド必須)
@@ -47754,7 +47917,7 @@ const SYSTEM_PROMPT = `あなたは「仮想物理シミュレータ」のプリ
 - ring/disk/box には省略可の bulkVx,bulkVy(母集団の並進速度)を指定できる。移動する天体(vx,vyを持つ single)の周りに円盤・環を置くときは、必ず同じ値を bulkVx,bulkVy に与えて核と一体で動かすこと。
 - ring/disk/box には省略可の particleRadius(個々の粒子の半径 — 群の配置の半径 radius・rIn/rOut・w/h とは別の欄。正の値・長さの値域 0〜5000。宣言すると rMul は半径に使わない)を指定できる。環・星団・銀河のように粒子数を減らして近似した多粒子の系では physics.contactMode:"none"(接触判定なし — 接触ばね・減衰・摩擦をすべて止める。粒子同士の接触が現実より多くなるため)と中心天体の pinned:true を宣言する。粒子同士の衝突・合体や銀河同士の衝突を見せる系は contactMode:"normal"(既定と同じ)にし、中心の固定を外す。
 - single には省略可の zonal(扁平中心天体の帯状重力補正 E13)を指定できる: {"refR":基準半径,"calib":1,"J":{"2":0.0163,"4":-0.0009}}。偶数次 J2〜J12 のみ・|J|≤0.1・refR:1〜5000・calib:0〜2。中心の大質量 pinned 粒子に付けると周回粒子の楕円軌道の近点が前進する(内側ほど速い差動近点移動 — 画面左上に実測/解析の近点移動が表示される)。土星なら J2≈0.0163。要望が扁平天体・歳差・近点移動のときだけ使う高度な属性で、通常のプリセットでは指定しない。
-- single/ring/disk には省略可の core(コアv2 — 中心コアの独立サブシステム)を指定できる: {"mode":"rigid"|"differential"|"active"|"cavity","massFrac":0.01〜0.95,"radius":0.01〜200,"omega":−50〜50,"Kcs":0〜10,"pump":0〜5,"contract":0〜0.2,"sourceRate":0〜100,"voidFraction":0.01〜1}。m は総質量のままで、massFrac=Mc/m・radius=コア半径 R_c(絶対値)・omega=初期コア角速度 Ω_c(角運動量 J=½·Mc·R_c²·Ω として保持され、以後 J が主変数)。差動分だけが ω += (Mc/m)·(Ω_c−s)·(R_c/(R_c+d))^q として追加の空間引きずりに効く。mode: rigid=殻と剛体回転(差動なし)・differential=独立回転・active=differential+sourceRate で内部エネルギー注入・cavity=空洞(massFrac の代わりに voidFraction。引きずりの符号が反転)。Kcs はコア⇄殻のトルク結合(緩和率)・contract は収縮率(J 保存で Ω 上昇)・pump はパワーボール係数。要望がコア/深部回転・空洞天体・2層天体・光学迷彩矮星のときだけ使う高度な属性。
+- single/ring/disk には省略可の core(コアv2 — 中心コアの独立サブシステム)を指定できる: {"mode":"rigid"|"differential"|"active"|"cavity","massFrac":0.01〜0.95,"radius":0.01〜200,"omega":−50〜50,"Kcs":0〜10,"pump":0〜5,"contract":0〜0.2,"sourceRate":0〜100,"voidFraction":0.01〜1}。m は総質量のままで、massFrac=Mc/m・radius=コア半径 R_c(絶対値)・omega=初期コア角速度 Ω_c(角運動量 J=½·Mc·R_c²·Ω として保持され、以後 J が主変数)。差動分だけが ω += (Mc/m)·(Ω_c−s)·(R_c/(R_c+d))^q として追加の空間引きずりに効く。mode: rigid=殻と剛体回転(差動なし)・differential=独立回転・active=differential+sourceRate で内部エネルギー注入・cavity=空洞(massFrac の代わりに voidFraction。引きずりの符号が反転)。Kcs はコア⇄殻のトルク結合(緩和率)・contract は収縮率(J 保存で Ω 上昇)・pump はジャイロボール係数。要望がコア/深部回転・空洞天体・2層天体・光学迷彩矮星のときだけ使う高度な属性。
 - core.shed(省略可): コアの回転が限界を超えたら**殻の一部をガス粒へ割って放出する**保存的な質量放出。{"omegaCrit":発火する|Ω_c|,"frac":放出する殻質量の比(0〜0.6],"n":粒数(4〜128・偶数),"rLaunch":放出半径(親半径R単位),"jFrac":コアJの移送比0〜1,"once":true/false,"rInner":最内層の半径(親半径R単位・既定=rLaunch),"layers":層数1〜8(既定1・n は layers×偶数へ正規化),"cooldown":再発火までの最短時間(once:false のときだけ効く)}。layers≧2 なら粒は rInner·R〜rLaunch·R の等間隔の層に置かれる(元の半径の円周だけでなくコアとの間にも配置される)。once:false は「Ω が再び omegaCrit を超えたら再発火」= 外殻が徐々に剥がれる。質量・運動量・角運動量・エネルギーは帳簿込みで閉じ、収支が負なら発火しない。core.burst(省略可): {"rate":放出率,"frac":放出する|J|の総比率} でコアの回転エネルギーを気体殻へ保存的に注入する(爆発)。要望が質量放出・恒星風・超新星・白色矮星/中性子星のときだけ使う高度な属性。
 - core.rTarget / core.bindLedger / core.shed.bare(省略可 — コア収縮の終端と裸コア終端): "rTarget":収縮の終端半径(0〜200・既定0=無制限 — contract は到達で止まる)。"bindLedger":"pairU" は「点粒子に自己重力エネルギーは無い」ことの宣言で、結合Eの状態関数 U_bind=−a·G·Mc²/R_c("bindA"=a・0〜10・既定0.6)を記録専用で持ち、各ステップの収縮に avail=ΔU_bind−ΔE_rot<0 ならその収縮を行わない予算門が掛かる。core.shed の "bare":true と "bareBelow":しきい値(≤1 はコア質量比・>1 は絶対質量・既定0.01)は、殻質量がしきい値を下回ったら次の発火で残りの殻を全部出して Mc=M(massFrac=1)の終端状態にする(保存契約「残骸>コア」の唯一の例外・1粒子1回だけ)。いずれも opt-in で未宣言なら従来と1bit不変。要望が「コアの収縮がどこで止まるか」「回転が速すぎて縮めない核」「白色矮星/中性子星が最後に裸のコアになる」のときだけ使う高度な属性。
 - single には省略可の radius(半径の明示指定 0.01〜100。未指定は radiusScale·rMul·√|m|)・lightSweep(減光 0〜1 — 高速スピンコアが自星の光を外に出さない: 観測温度が0になり見掛けは冷たい。放射冷却も(1−lS)倍)を指定できる。要望がダークマター/光学迷彩矮星・見えない天体・拡がった天体のときだけ使う高度な属性で、通常のプリセットでは指定しない。disk/ring にも群共通の lightSweep(数値か "auto")を指定できる(恒星集団の減光実験用)。
@@ -52997,6 +53160,11 @@ function dfmCompactForce(o){
 //   として残す。dt は到着の時刻の差(光は空間に対して進む —— 位相とは別の量)。dphi・dphiExact(=2πc·Δt/λ)は
 //   **古典の換算**(波長を空間に固定した数え方 —— 比べる列)であって、**DFM の位相ではない**。DFM の位相は
 //   定義の器 dfmMMPhaseDef(腕に並ぶ波長の数 2L/λ₀)が出す。鍵の名 dphi は、前の検査が読むので残す。
+// 第372便b(2026-12-21 の文「位相は決定力場に対して光が進んだ距離で数える」): この器の脚は、光が局所の場 u に対して速さ c で
+//   進む解なので、決定力場に対して光が進んだ距離は c·t。その距離を発光体の c/f₁(= λ)で割ると、2 本の位相の数の差は c·Δt/λ ——
+//   dphi(=2πc·Δt/λ)は、2026-12-21 の数え方の位相の数の差 × 2π と同じ形に成る(c/f₁ で割る列 —— 割る波長は、c/f₁ の列と λ₀ の列を並べる。2026-12-21)。
+//   上の〈DFM の位相ではない〉は、2026-12-11 の定義の下の注(取り下げた、とは読まない —— 並べて残す)。
+//   主の置き方(装置が決定力場と一緒に運ばれる —— 残風 w = v − u = 0)では、dt も dphi も 0。残風を置いた数は比べる列。
 function dfmMMPhase(cfg){
   const o=cfg||{};
   const c=(o.c>0)? Number(o.c) : 299792458, lam=(o.lambda>0)? Number(o.lambda) : 5e-7;
@@ -53182,7 +53350,8 @@ function dfmMMWavelength(cfg){
 // **距離は 3 規約で共通**(装置が β=|v|/c で動き、鏡までの静止長が L のとき、往路は追いかける分だけ
 // 伸びて d₊=L/(1−β)・復路は迎えに行く分だけ縮んで d₋=L/(1+β) — 反射イベントを時刻で追った
 // t±=L/(c∓v) と同じ値)。**違うのは「その距離を割る波長」だけ**で、ここが規約である:
-//   rule="stretch"  … **原仮定者の修正版**。空間波長が光路と**同じ比で**伸縮する
+//   rule="stretch"  … 〔第372便b: **取り下げた定義(2026-12-21)の列** —— 数は 1 ビットも変えずに残す〕
+//                     **原仮定者の修正版**。空間波長が光路と**同じ比で**伸縮する
 //                     (λ₊=λ₀/(1−β)・λ₋=λ₀/(1+β))。→ N₊=N₋=L/λ₀ で **N=2L/λ₀ は β に依らない**。
 //                     第369便m: 原仮定者の 2026-12-11 の定義「発光した瞬間の光の波長は、発光体の移動に
 //                     対して相対で決まる」の数え方である(定義 —— 導いた物ではない)。定義そのものの器は
@@ -53210,13 +53379,33 @@ function dfmMMWavelength(cfg){
 // 返値: {dOut,lambdaOut,NOut, dBack,lambdaBack,NBack, N, T, Trest, Tperp, Nperp,
 //        dN:N−N⊥, dT:T−T⊥, dPhiFixedLambda:2πc·dT/λ₀, …(内訳: dPerpLeg・lambdaPerp・
 //        NperpOut/NperpBack・perpMatchesN・NClosed(規約の閉形式)・rule・beta・gamma…)}
+// ===== 第372便b — 主の規約 rule="fieldDistance"(既定)=====================================================
+// 原仮定者の文(2026-12-21 —— 原文のまま): 「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」
+//   「マイケルソン・モーリーの実験については、地球の地表および地中の物質は、地球の慣性運動に対してほぼ完全に引きずられている、とする。…」
+// 数え方: 位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長。距離は上の共通の距離(往路 L/(1−β)・復路 L/(1+β)・
+//   直交する腕は前方へ向けて通す光の片道 L/√(1−β²))。反射は「進行している光の波長は変わらないが、反射すると光の進行方向を
+//   正として再計算となる」(2026-12-16)—— 鏡は装置と共に動く。β は、装置の、決定力場に対する速さ(〈ほぼ完全に引きずられている〉
+//   置き方では 0 —— 腕がどの向きでも 2 本の差は 0。β ≠ 0 は、装置が場に対して動く、と置いた比べる列)。
+// **割る波長は、2 つの列を並べる** —— 発光体の波長 c/f₁(= 入力 lambda0)で割る列と、光が保持する波長 λ₀ で割る列
+//   (「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」(2026-12-21))。光が保持する波長 λ₀(2026-12-16 の手順の式 ——
+//   λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v₁/c)²)・v₁ = 発光体の、決定力場に対する速度の、光が進む方向の成分)で割る数は、同じ返値に
+//   並べる列として在る。初めの列(N)をどちらにするかは、下の名の付いた定数 1 つ(DFM_PHASE_DIVISOR —— 今は c/f₁)で選ぶ —— 列の入れ替えは
+//   この 1 行で済む(光ファイバージャイロの読み口 dfmRingPhase も、同じ定数を読む)。
+// 返値の列: NEmitter(÷ c/f₁)・NHeld(÷ λ₀ —— 並べる列・本の説明に数を出す)。記録の列(本の画面には出さない): NProper(c/f₁ の数 × √(1−β²) ——
+//   発光体の時計〈当事者時間〉で数えた列)・N1219(取り下げた定義(2026-12-21)—— 2026-12-19 の〈移動速度による変換〉を
+//   脚ごとに当てた列 f₁·((c−v₁)/c)·t)。直交する腕の光の、決定力場の中の向きは n̂ = (β, √(1−β²))(v₁/c = β²)。
+const DFM_PHASE_DIVISOR="emitter";   // 割る波長: "emitter" = 発光体の c/f₁(主)| "held" = 光が保持する波長 λ₀(並べる列)
+function dfmPhaseDivisorOf(c, lamEmit, v1){   // 割る波長の 2 つ(c/f₁ と λ₀)を返す —— 主は DFM_PHASE_DIVISOR が選ぶ
+  const held=lamEmit*((c-v1)/c)/Math.sqrt(1-(v1/c)*(v1/c));
+  return { emitter:lamEmit, held, main:(DFM_PHASE_DIVISOR==="held")? held : lamEmit };
+}
 function dfmMMPhaseCount(cfg){
   const o=cfg||{};
   const c=(o.c!==undefined)? Number(o.c) : 1;
   const lam0=(o.lambda0!==undefined)? Number(o.lambda0) : 1;
   const L=(o.L!==undefined)? Number(o.L) : 1;
   const b=(o.beta!==undefined)? Number(o.beta) : 0;
-  const rule=(o.rule===undefined || o.rule===null)? "stretch" : String(o.rule);
+  const rule=(o.rule===undefined || o.rule===null)? "fieldDistance" : String(o.rule);   // 第372便b: 既定を主の規約 fieldDistance へ(前の既定 stretch は、名で呼べば同じ数)
   const wantPerp=(o.perp===undefined)? true : !!o.perp;
   // 第369便m: 比べる列の名を classicalMedium へ替えた。旧名 galilean は、同じ計算の道へ写す(数は不変)
   const ruleC=(rule==="classicalMedium")? "galilean" : rule;
@@ -53225,7 +53414,34 @@ function dfmMMPhaseCount(cfg){
   if(![c,lam0,L,b].every(Number.isFinite)) return null;
   if(!(c>0) || !(lam0>0) || !(L>=0)) return null;
   if(!(Math.abs(b)<1)) return null;                       // β≥1 は適用域外(装置が光速以上)
-  if(ruleC!=="stretch" && ruleC!=="galilean" && ruleC!=="comoving") return null;
+  if(ruleC!=="stretch" && ruleC!=="galilean" && ruleC!=="comoving" && ruleC!=="fieldDistance") return null;
+  if(ruleC==="fieldDistance"){   // 第372便b: 決定力場に対して光が進んだ距離 ÷ 割る波長(上の注)
+    const v=b*c, gF=Math.sqrt(1-b*b);
+    const legOf=(d, v1)=>{ const w=dfmPhaseDivisorOf(c, lam0, v1);
+      return { d, v1, lambdaEmitter:w.emitter, lambdaHeld:w.held, lambdaMain:w.main,
+        NEmitter:d/w.emitter, NHeld:d/w.held, N:d/w.main, N1219:(c/lam0)*((c-v1)/c)*(d/c) }; };
+    const out=legOf(L/(1-b), v), back=legOf(L/(1+b), -v);
+    const sum=(k)=>out[k]+back[k];
+    const N=sum("N"), NE=sum("NEmitter"), NH=sum("NHeld"), N19=sum("N1219");
+    const T=(out.d+back.d)/c;
+    let perp=null;
+    if(wantPerp){ const dp=L/gF, pl=legOf(dp, v*b);   // 直交する腕: 光の向き n̂=(β, √(1−β²)) —— v₁ = v·n̂ = β·v(往路・復路とも)
+      perp={ dLeg:dp, v1:pl.v1, lambdaEmitter:pl.lambdaEmitter, lambdaHeld:pl.lambdaHeld, lambdaMain:pl.lambdaMain,
+        N:2*pl.N, NEmitter:2*pl.NEmitter, NHeld:2*pl.NHeld, N1219:2*pl.N1219, T:2*dp/c }; }
+    const NP=NE*gF, NPp=perp? perp.NEmitter*gF : null;
+    return { rule, ruleName:"fieldDistance", divisor:DFM_PHASE_DIVISOR, c, lambda0:lam0, L, beta:b, gamma:(gF>0)? 1/gF : Infinity, perp:wantPerp,
+      dOut:out.d, lambdaOut:out.lambdaMain, NOut:out.N, dBack:back.d, lambdaBack:back.lambdaMain, NBack:back.N,
+      N, NEmitter:NE, NHeld:NH, NProper:NP, N1219:N19, legs:{ out, back },
+      T, Trest:2*L/c, Tperp:perp? perp.T : null, Nperp:perp? perp.N : null, perpDetail:perp,
+      NperpEmitter:perp? perp.NEmitter : null, NperpHeld:perp? perp.NHeld : null, NperpProper:NPp, Nperp1219:perp? perp.N1219 : null,
+      dPerpLeg:perp? perp.dLeg : null, lambdaPerp:perp? perp.lambdaMain : null,
+      dN:perp? (N-perp.N) : null, dNEmitter:perp? (NE-perp.NEmitter) : null, dNHeld:perp? (NH-perp.NHeld) : null,
+      dNProper:perp? (NP-NPp) : null, dN1219:perp? (N19-perp.N1219) : null,
+      dT:perp? (T-perp.T) : null, perpMatchesN:perp? (perp.N===N) : null,
+      perpNote:(!wantPerp)? "直交腕は計算していない(perp:false)"
+        : "fieldDistance: 決定力場に対して光が進んだ距離 ÷ 割る波長(初めの列は発光体の c/f₁ —— λ₀ で割る列を並べる)。装置が場に対して止まっていれば、腕の向きに依らず 2 本は同じ",
+      note:"位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。β は装置の、決定力場に対する速さ" };
+  }
   const co=(ruleC==="comoving");
   // ---- 距離(comoving 以外は共通 — 反射イベントの時刻 t±=L/(c∓v) と同じ)
   const dOut=co? L : L/(1-b), dBack=co? L : L/(1+b);
@@ -53275,6 +53491,10 @@ function dfmMMPhaseCount(cfg){
 // **入力に、装置の速さ・向き・場は無い**(定義の下で、位相の数はそれらに依らない —— 等しい腕の 0 は定義の帰結)。
 // 到着の時刻の差は、位相とは別の量(光は空間に対して進む)—— dfmMMPhase の dt の欄に在り、この器は出さない。
 // dfmMMPhase の dphi(=2πcΔt/λ)は〈古典の換算〉で、DFM の位相ではない。
+// 第372便b(2026-12-21 の文「位相は決定力場に対して光が進んだ距離で数える」): この器の数は、2026-12-21 の数え方の**主の置き方**
+//   (装置が決定力場と一緒に運ばれる —— 場に対して光が進む距離は往復 2L・割る波長を発光体の c/f₁ と置く)の数と同じ。
+//   装置が場に対して動く、と置いた比べる列は dfmMMPhaseCount の主の規約 fieldDistance(β を入れられる)が出す ——
+//   その置き方では、上の〈入力に装置の速さは無い〉〈dphi は DFM の位相ではない〉の注は当たらない(2026-12-11 の定義の文と並べて残す)。
 // cfg: {L1・L2(腕の長さ —— 発光体から反射板まで)・lambda0(発光の瞬間の波長 —— 正)}。非有限・負の長さ・λ₀≤0 は null。
 // 返値: {N1, N2, dN:N1−N2, dphi:2π(N1−N2), L1, L2, lambda0, definition:"2026-12-11"}。読み取り専用の純関数。
 function dfmMMPhaseDef(cfg){
@@ -53287,24 +53507,30 @@ function dfmMMPhaseDef(cfg){
   const dN=2*(L1-L2)/lam0;
   return { N1, N2, dN, dphi:2*Math.PI*dN, L1, L2, lambda0:lam0, definition:"2026-12-11" };
 }
-// ===== 第371便e — 光のドップラー効果の**読み口**(2026-12-19 の式 —— 視線に沿った 1 次元の入力だけ) =====
-// 原仮定者の文(2026-12-19 —— 原文のまま):
+// ===== 第371便e — 光のドップラー効果の**読み口**(第372便e から 2026-12-14 の式と 2026-12-16 の手順 —— 視線に沿った 1 次元の入力だけ) =====
+// 原仮定者の文(2026-12-21 —— 原文のまま):
+//   「サニャック効果を重視し、位相を維持するドップラー効果は取り下げ、通常のドップラー効果の式に戻す」・「移動速度は、光が進む方向の成分」
+// 戻した先 —— 原仮定者の文(2026-12-14 —— 原文のまま):
+//   「f_2 = f_1 * ((c_2-v_2)/c_2)/((c_1-v_1)/c_1) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」
+// 手順 —— 原仮定者の文(2026-12-16 —— 原文のまま):
+//   「DFMでは、f_1から、λ_0を介して、f_2を求める計算手順を推奨する」
+//   「c_0 / λ_0 = f_1 * 1/((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2)」
+//   「λ_0 = (c_0 / f_1) * ((c_1-v_1)/c_1)) / ((1-(v_1/c_1)^2)^(1/2) * (c_1 / c_0)^(1/2))」
+//   「f_2 = ((c_0/λ_0) * ((c_2-v_2)/c_2)) / ((1-(v_2/c_2)^2)^(1/2) * (c_2 / c_0)^(1/2))」
+//   「進行している光の波長は変わらないが、反射すると光の進行方向を正として再計算となる」
+//   λ_0 の字の括弧 1 つ(「((c_1-v_1)/c_1))」)は字のまま引き、数えは閉じた括弧の読み((c_0/f_1) × ((c_1−v_1)/c_1) ÷ (…))。
+// 器は、上の字の式そのもの(別の形に書き換えない)。返すのは 3 つの要素(移動速度・ローレンツ・重力)と、並びの比 f_2/f_1。
+//   c0 を渡された時は、手順の c_0/λ_0・λ_0・λ_0 からの f_2 も返す(返す鍵 lambda0 は、同じ名で中身が 2026-12-16 の λ_0 —— 前の版は 2026-12-19 の c_0/f_0)。
+// 取り下げた定義(2026-12-21)—— 原仮定者の文(2026-12-19 —— 原文のまま。今の姿ではない —— 比べる列は器 tests/exp-w370d-dopplershift.mjs の d1219 の列):
 //   「決定力場を局所光速で進む光の方向を正とした場合の、「移動速度による変換」は「f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2)」と
 //     定義する。これにより、発光体から見て、自分の速度に関わらず、相対的に同じ距離は同じ位相の数で光が届く」
-//   「光速に近付く事による当事者時間の遅れによるローレンツ変換は「f_2 = f_1 * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2)」」
-//   「重力による赤方偏移は「f_2 = f_1 * (c_1/c_2)^(1/2)」」
-//   「これらを合わせると、光のドップラー効果の式は「f_2 = f_1 * ((c_1-v_1)/c_1)/((c_2-v_2)/c_2) * ((1-(v_1/c_1)^2)/(1-(v_2/c_2)^2))^(1/2) * (c_1/c_2)^(1/2)」となる」
-//   「DFMでは、光の波長や周波数は、発光時に基準光速で換算すると、経路で局所光速が変化しても、受け手に辿り着くまで変化しない。
-//     基準光速での周波数は「f_0 =  f_1 * ((c_1-v_1)/c_1) * (1-(v_1/c_1)^2)^(1/2) * (c_1/c_0)^(1/2)」であり、受け手では
-//     「f_2 =  f_0 / (((c_2-v_2)/c_2) * (1-(v_2/c_2)^2)^(1/2) * (c_2/c_0)^(1/2))」となる」
-//   「DFMアプリでは、光は主に波長で計算している。「λ_0 = c_0 / f_0」。宇宙自体が膨張した場合は、光の波長も一緒に長くなる」
-// 器は、上の字の式そのもの(別の形に書き換えない)。返すのは 3 つの因子(移動速度・ローレンツ・重力)と、合わせた比 f_2/f_1。
-//   c0 を渡された時は、f_0・λ_0 = c_0/f_0・受け手の f_2(f_0 からの字の式)も返す。
-// 入力は**視線に沿った 1 次元だけ**: f1(発光体の振動数 —— 省けば 1)・c1・v1(発光体の所の局所光速と、光の進む向きを正とした速度)・
+//   この読み口は、取り下げた定義の因子と f_0 を返さない。
+// 入力は**視線に沿った 1 次元だけ**: f1(発光体の振動数 —— 省けば 1)・c1・v1(発光体の所の局所光速と、光の進む向きを正とした速度 —— 光が進む方向の成分)・
 //   c2・v2(受け手の所の同じ量)・c0(基準光速 —— 省いてよい)。数でない入力(ベクトル・配列・物)と、ほかの名の入力は受けない(拒否の文を返す)。
-//   斜めや直交する光での v の読みと、動く発光体を止まった受け手が読む振動数にこの式を当てるかは、開いている問い —— この器は、どの読みも選ばない。
+//   前の版の注に在った問い(斜めや直交する光での v の読み・動く発光体を止まった受け手が読む振動数にこの式を当てるか)は、2026-12-21 の 2 つの文
+//   (通常の式に戻す・移動速度は光が進む方向の成分)で閉じた —— 光が進む方向の成分を、v として渡す。
 // 計算の物理(歩み・天体・光子)には繋がない。読み取り専用の純関数。
-// 返値: {ok:true, motion, lorentz, gravity, ratio, f1, f2, (c0 を渡した時)f0, lambda0, f2FromF0, definition:"2026-12-19"}
+// 返値: {ok:true, motion, lorentz, gravity, ratio, f1, f2, definition:"2026-12-14", version:2, (c0 を渡した時)c0, c0OverLambda0, lambda0, f2FromLambda0, procedure:"2026-12-16"}
 //   / {ok:false, reject:"vector"|"key"|"domain", reason}。
 const DFM_DOPPLER1D_KEYS=["f1","c1","v1","c2","v2","c0"];
 function dfmDoppler1d(cfg){
@@ -53319,15 +53545,17 @@ function dfmDoppler1d(cfg){
   if(![f1,c1,v1,c2,v2].every(Number.isFinite) || (c0!==undefined && !Number.isFinite(c0))) return { ok:false, reject:"domain", reason:"有限でない入力が在る(f1・c1・v1・c2・v2 は要る・c0 は省いてよい)" };
   if(!(c1>0) || !(c2>0) || (c0!==undefined && !(c0>0)) || !(f1>0)) return { ok:false, reject:"domain", reason:"局所光速・基準光速・振動数は正" };
   if(!(Math.abs(v1)<c1) || !(Math.abs(v2)<c2)) return { ok:false, reject:"domain", reason:"速度の大きさは、その所の局所光速より小さい" };
-  const motion=((c1-v1)/c1)/((c2-v2)/c2);
+  const motion=((c2-v2)/c2)/((c1-v1)/c1);
   const lorentz=((1-(v1/c1)**2)/(1-(v2/c2)**2))**(1/2);
   const gravity=(c1/c2)**(1/2);
   const ratio=motion*lorentz*gravity;
-  const r={ ok:true, motion, lorentz, gravity, ratio, f1, f2:f1*ratio, definition:"2026-12-19" };
+  const r={ ok:true, motion, lorentz, gravity, ratio, f1, f2:f1*ratio, definition:"2026-12-14", version:2 };
   if(c0!==undefined){
-    const f0=f1*((c1-v1)/c1)*(1-(v1/c1)**2)**(1/2)*(c1/c0)**(1/2);
-    r.c0=c0; r.f0=f0; r.lambda0=c0/f0;
-    r.f2FromF0=f0/(((c2-v2)/c2)*(1-(v2/c2)**2)**(1/2)*(c2/c0)**(1/2));
+    const c0OverLambda0=f1*1/((c1-v1)/c1)*(1-(v1/c1)**2)**(1/2)*(c1/c0)**(1/2);
+    const lambda0=(c0/f1)*((c1-v1)/c1)/((1-(v1/c1)**2)**(1/2)*(c1/c0)**(1/2));
+    r.c0=c0; r.c0OverLambda0=c0OverLambda0; r.lambda0=lambda0;
+    r.f2FromLambda0=((c0/lambda0)*((c2-v2)/c2))/((1-(v2/c2)**2)**(1/2)*(c2/c0)**(1/2));
+    r.procedure="2026-12-16";
   }
   return r;
 }
@@ -53509,6 +53737,116 @@ function dfmMMLambdaSweep(cfg){
     stretchSweepNonNull:S? (S.dNsweep!==0) : null,
     stretchBoundaryConsistent:S? S.boundary.rhoConsistent : null,
     note:"光路の波数計数差 ΔN_path・掃引寄与 ΔN_sweep=−Δν·ΔT・検出器の縞移動 δN_detector=−ν₀·δ(Δτ) は別の 3 量。ΔN_path=0(stretch)は検出器の null ではない(detectorNull:null)" };
+}
+// ===== 第372便b — 光ファイバージャイロ(円周)の**読み口**: 円周の 2 方向の位相の数 ===============================
+// 原仮定者の文(字のまま): 「装置の名は「光ファイバージャイロ」を使用する」「円周上を光が局所光速で移動するサンプルを用意する。
+//   円周上に干渉計が有り、円周を移動回転させて、2方向の位相差を調べる」(2026-12-20)/「位相は決定力場に対して光が進んだ距離で
+//   数える」「移動速度は、光が進む方向の成分」(2026-12-21)
+//   〔第372便b の続き: 初めの版の主は、同じ日の前の文(地表付近の決定力場は地球の自転とほぼ一致する)で kR = 1 と置いた —— 地表付近の
+//    決定力場についての同じ日の答え(並進にはほぼ一致するが、自転には一致しない)で改めた〕
+// 置き方: 光は円周(光ファイバー)に沿って進み、その所の決定力場に対する速さは c(局所光速 —— 場の中で一定)。干渉計(発光と受け取り)
+//   は円周の上の 1 点(角 theta0)で、円周と共に動く。円周の中心は、台の回転の軸の上。
+//   台は omegaPlat で回り、移動 V で動く。決定力場は、台の回転と一緒に回る割合 kR・台の移動に一致する割合 kT で動く
+//   (場の速度 = kT·V + kR·omegaPlat ẑ×r)。円周(コイル)は、台に対して omega で回る。
+//   → 円周の素材の、決定力場に対する回転 = omega + (1−kR)·omegaPlat・並進 = (1−kT)·V。
+// **主の置き方**: kR = 0(場は台の回転に一致しない)・kT = 1(場は台の移動にほぼ一致する)—— 地表付近の決定力場についての 2026-12-21 の
+//   答え(並べた置き方のうち、並進にはほぼ一致するが、自転には一致しない)。kR は名の付いた内の定数 DFM_RING_KR_MAIN 1 つ(入力 kR で
+//   比べる列を作れる —— 割合 1・0.5 は比べる列〈場が台の回転と一緒に回る〉。本の画面のつまみにはしない)。
+// 位相の数 = 決定力場に対して光が進んだ距離 D ÷ 割る波長。発光体の c/f₁ で割る列と、光が保持する波長 λ₀ で割る列(NHeld)を
+//   並べる(「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」(2026-12-21))。初めの列は定数 DFM_PHASE_DIVISOR ——
+//   干渉計の読み口 dfmMMPhaseCount と同じ定数(今は c/f₁)。
+// 円周の素材が場に対して並進しない時(主の置き方は、いつもこれ): 閉じた式 —— u = (円周の素材の、場に対する回転) × R・
+//   t± = (2πR·turns (+ dL))/(c ∓ u)・Δt = (2·2πR·turns·u + dL·(c+u))/(c² − u²)(引き算の桁落ちの無い形)。差は閉じた式で返す
+//   (2 方向を別々に積んで引くと、小さい回転では丸めに埋もれる)。1 方向ごとの数は、別に 1 本の積分(RK4)でも数え、
+//   積分の欄(integ)に返す —— 閉じた式との一致を、検査が見る。
+// 円周の素材が場に対して並進する時(kT < 1 と V ≠ 0 —— 比べる行・記録だけ): 閉じた式は無い —— 1 方向ごとに 1 本の積分で数え、
+//   差はその引き算(closed は null)。
+// 並べる列(返値に在る —— 本の説明に数を出す): NHeld(÷ λ₀ —— 発光の時の発光体の速度の、光が進む方向の成分で 1 回だけ決める ——
+//   「進行している光の波長は変わらない」2026-12-16)。記録の列(本の画面には出さない): NHeldLocal(λ₀ を、光の通る所ごとに、その所の円周の素材の速度で引き直す ——
+//   文に無い、比べの列)・N1219(取り下げた定義(2026-12-21)—— 2026-12-19 の〈移動速度による変換〉を通る所ごとに当てた列)・
+//   NProper(c/f₁ の数 × √(1−(u/c)²) —— 発光体の時計で数えた列。並進の無い時だけ)・f2(共に動く受け手が、戻した手順で読む振動数)。
+// コリオリの項(一様に回る引きずりに要る項 —— 2026-10-22 の文)は、この読み口に入れていない —— 主の置き方(場は回転と一緒に回らない)
+//   では、経路として要らない(式は作っていない・観測の値とは照らしていない)。エンジン(歩み・光子)には繋がない。読み取り専用の純関数。
+// cfg: {R(半径 —— 既定 1)・c(局所光速 —— 既定 1)・f1(発光体の振動数 —— 既定 20)・omega(円周の、台に対する回転 —— 符号つき)・
+//       omegaPlat(台の回転)・V:{x,y}|Vx,Vy(台と場ごとの移動)・turns(巻き数 —— 正の整数)・theta0(干渉計の角)・
+//       dL(正対照: 反時計回りの道だけに足す長さ —— 0 以上)・kR・kT(0〜1 —— 既定は主の置き方)・n(積分の 1 周あたりの歩 —— 既定 40000)}
+// 非有限・範囲の外(R≤0・c≤0・f1≤0・turns が正の整数でない・dL<0・kR/kT が 0〜1 の外・素材の場に対する速さが c 以上)は null。
+const DFM_RING_KR_MAIN=0;   // 場が台の回転と一緒に回る割合(主は 0 —— 地表付近の決定力場についての 2026-12-21 の答え)。比べる列(1・0.5)は入力 kR で
+const DFM_RING_KT_MAIN=1;   // 場が台の移動に一致する割合(主は 1)
+function dfmRingPhase(cfg){
+  const o=cfg||{};
+  if(typeof o!=="object") return null;
+  const num=(k,d)=>(o[k]===undefined || o[k]===null)? d : Number(o[k]);
+  const R=num("R",1), c=num("c",1), f1=num("f1",20), Om=num("omega",0), OmP=num("omegaPlat",0);
+  const turns=num("turns",1), th0=num("theta0",0), dL=num("dL",0);
+  const kR=num("kR",DFM_RING_KR_MAIN), kT=num("kT",DFM_RING_KT_MAIN);
+  const Vx=Number((o.V && o.V.x!==undefined)? o.V.x : (o.Vx||0)), Vy=Number((o.V && o.V.y!==undefined)? o.V.y : (o.Vy||0));
+  const nStep=(o.n===undefined)? 40000 : Math.round(Number(o.n));
+  if(![R,c,f1,Om,OmP,turns,th0,dL,kR,kT,Vx,Vy,nStep].every(Number.isFinite)) return null;
+  if(!(R>0) || !(c>0) || !(f1>0) || !(dL>=0)) return null;
+  if(!(turns>=1 && turns<=10000 && Math.round(turns)===turns)) return null;
+  if(!(kR>=0 && kR<=1 && kT>=0 && kT<=1)) return null;
+  if(!(nStep>=100 && nStep<=400000)) return null;
+  const wRel=Om+(1-kR)*OmP;            // 円周の素材の、決定力場に対する回転(kR = 1 なら omega そのもの・kR = 0 なら omega + omegaPlat)
+  const wF=kR*OmP, wR=wF+wRel;         // 場の回転・円周の回転(積分の角の為)
+  const Wx=(1-kT)*Vx, Wy=(1-kT)*Vy;    // 円周の、決定力場に対する並進
+  const u=wRel*R, Wm=Math.sqrt(Wx*Wx+Wy*Wy);
+  if(!(Math.abs(u)+Wm<c)) return null; // 素材の、場に対する速さが c 以上の入力は受けない
+  const TAU=2*Math.PI, Lrel=TAU*R*turns, lamE=c/f1;
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const f2Of=(lam,v2)=>(c/lam)*((c-v2)/c)/Math.sqrt(1-(v2/c)*(v2/c));   // 戻した手順(2026-12-16)の受け手の振動数(同じ場 —— c₁ = c₂ = c₀)
+  // ---- 1 方向の 1 本の積分(RK4・状態 [角 θ, 距離 D, Niil, N1219])—— dir = +1 反時計回り・−1 時計回り
+  const integ=(dir, extra)=>{
+    const W=[Wx,Wy];
+    const tang=(th)=>[-Math.sin(th), Math.cos(th)];
+    const sOf=(th)=>{ const t=tang(th), wt=dot(W,t); return -wt+dir*Math.sqrt(c*c-dot(W,W)+wt*wt); };   // |W + s·t̂| = c
+    const nAt=(th)=>{ const t=tang(th), s=sOf(th); return [(W[0]+s*t[0])/c, (W[1]+s*t[1])/c]; };      // 光の、場の中の向き
+    const wAt=(th)=>{ const t=tang(th); return [W[0]+wRel*R*t[0], W[1]+wRel*R*t[1]]; };                 // 素材の、場に対する速度
+    const ne=nAt(th0), v1=dot(wAt(th0),ne), lamH=dfmPhaseDivisorOf(c, lamE, v1).held;
+    const der=(y)=>{ const th=y[0], s=sOf(th), nn=nAt(th), vl=dot(wAt(th),nn);
+      return [(s+wF*R)/R, c, c/dfmPhaseDivisorOf(c, lamE, vl).held, f1*(c-vl)/c]; };
+    const T0=Lrel/c, h=T0/nStep, goal=TAU*turns+extra/R;
+    let t=0, y=[th0,0,0,0], rel=0;
+    for(let k=0;k<200*nStep;k++){
+      const k1=der(y), y2=y.map((v,i)=>v+h/2*k1[i]), k2=der(y2), y3=y.map((v,i)=>v+h/2*k2[i]), k3=der(y3),
+        y4=y.map((v,i)=>v+h*k3[i]), k4=der(y4);
+      const yN=y.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i])), tN=t+h;
+      const relN=(yN[0]-th0)-wR*tN;
+      if(Math.abs(relN)>=goal){
+        const sfr=(goal-Math.abs(rel))/(Math.abs(relN)-Math.abs(rel));
+        const yy=y.map((v,i)=>v+sfr*(yN[i]-v)), tA=t+sfr*h;
+        const v2=dot(wAt(yy[0]),nAt(yy[0])), f2=f2Of(lamH,v2);
+        return { t:tA, D:yy[1], v1, v2, lambdaHeld:lamH, f2, NEmitter:yy[1]/lamE, NHeld:yy[1]/lamH, NHeldLocal:yy[2], N1219:yy[3], f2T:f2*tA };
+      }
+      t=tN; y=yN; rel=relN;
+    }
+    return null;
+  };
+  const iP=integ(+1, dL), iM=integ(-1, 0);
+  if(!iP || !iM) return null;
+  const mainOf=(r)=>(DFM_PHASE_DIVISOR==="held")? r.NHeld : r.NEmitter;
+  const integOut={ ccw:iP, cw:iM, dt:iP.t-iM.t, dNEmitter:iP.NEmitter-iM.NEmitter, dNHeld:iP.NHeld-iM.NHeld,
+    dNHeldLocal:iP.NHeldLocal-iM.NHeldLocal, dN1219:iP.N1219-iM.N1219, dN:mainOf(iP)-mainOf(iM) };
+  // ---- 閉じた式(円周の素材が場に対して並進しない時)
+  let closed=null;
+  if(Wx===0 && Wy===0){
+    const den=c*c-u*u, tP=(Lrel+dL)/(c-u), tM=Lrel/(c+u), dt=(2*Lrel*u+dL*(c+u))/den;
+    const wP=dfmPhaseDivisorOf(c, lamE, u), wM=dfmPhaseDivisorOf(c, lamE, -u), gU=Math.sqrt(1-(u/c)*(u/c));
+    const one=(t, w, v)=>({ t, D:c*t, v1:v, v2:v, lambdaHeld:w.held, f2:f2Of(w.held, v), NEmitter:c*t/lamE, NHeld:c*t/w.held,
+      NHeldLocal:c*t/w.held, N1219:f1*((c-v)/c)*t, NProper:(c*t/lamE)*gU });
+    const P=one(tP, wP, u), M=one(tM, wM, -u);
+    const dNE=f1*dt;   // = (D₊ − D₋) ÷ (c/f₁)
+    const dNH=(dL===0)? Lrel*f1*c*gU*4*u*c/(den*den) : (P.NHeld-M.NHeld);   // ÷ λ₀ の差(dL = 0 は桁落ちの無い形)
+    closed={ ccw:P, cw:M, dt, dNEmitter:dNE, dNHeld:dNH, dNHeldLocal:dNH, dN1219:f1*dL/c, dNProper:dNE*gU,
+      dN:(DFM_PHASE_DIVISOR==="held")? dNH : dNE };
+  }
+  const main=closed||integOut;
+  return { R, c, f1, omega:Om, omegaPlat:OmP, V:{x:Vx,y:Vy}, turns, theta0:th0, dL, kR, kT, n:nStep,
+    divisor:DFM_PHASE_DIVISOR, lambdaEmitter:lamE, rimSpeedRelField:u, transRelField:{x:Wx,y:Wy}, relLength:Lrel,
+    Nccw:mainOf(main.ccw), Ncw:mainOf(main.cw), dN:main.dN, dt:main.dt, dNEmitter:main.dNEmitter, dNHeld:main.dNHeld,
+    source:closed? "closed" : "integral", closed, integ:integOut,
+    coriolis:"入れていない(主の置き方 —— 場は回転と一緒に回らない —— では経路として要らない。式は作っていない)",
+    note:"位相の数 = 決定力場に対して光が進んだ距離 ÷ 割る波長(2026-12-21 の文)。割る波長は、c/f₁ の列と λ₀ の列を並べる(2026-12-21 —— 初めの列は c/f₁)" };
 }
 // ===== 第253便c(第45報)— **メッシュ上の波動法則候補**の右辺(3 審査 v11 §6.1)===============
 // 動くメッシュ(決定空間)の上を光線がどう進むかについての **1 つの候補**である。分散関係を
@@ -62595,7 +62933,9 @@ function inertialDrag3AxialApply(S,n,dt){
         S.inertialDrag3HoldAxN++;
         continue;
       }
-      const gyG=(S._rdGyroOn && S._rdGyroG)? S._rdGyroG[i] : NaN, gy=(gyG===gyG);   // 第368便a(R566): 本の鍵 gyro:"on" × gyro を宣言した天体だけ(ほかは今の運び)
+      const gyG=(S._rdGyroOn && S._rdGyroG)? S._rdGyroG[i] : NaN, gy=(gyG===gyG) && S.spin[i]!==0;   // 第368便a(R566): 本の鍵 gyro:"on" × gyro を宣言した天体だけ(ほかは今の運び)
+      //   第372便a(R587): 自転 0 の受け手は gyro の入口を通さない —— 鍵なしの運び(下の else)へ。原仮定者の文「自転軸を軸引きずりの軸に向ける力が歳差の経路。
+      //   自転ゼロの場合は、軸引きずりの回転が自転をそのまま引きずる」(2026-12-20)。自転が 0 でない受け手は今のまま(帳簿の ω_T = s + Ω∥ は 2026-11-23 の文から —— 変えない)
       let nx, ny, nz, qB=0;
       if(gy){   // 第368便a: 経路 B(歳差 —— こまの式)= 全 ω のまわりに −g(1 − ρ)|ω|dt(Rodrigues の全項)/経路 A(起こす/倒す)= ŝ_eff を ω̂ へ(閉じた形の角)
         const gyR=S._rdGyroRho[i], th=-gyG*(1-gyR)*om*dt, c=Math.cos(th), sn=Math.sin(th), kx=wx/om, ky=wy/om, kz=wz/om, kd=(kx*ax+ky*ay+kz*az)*(1-c);
@@ -67191,14 +67531,17 @@ window.HP = { sim, loadPreset, allPresets, validatePreset, SYSTEM_PROMPT, extrac
   // 第369便m: MM の**定義の器**(腕に並ぶ波長の数 2L/λ₀ で位相を数える —— 2026-12-11 の定義。入力に装置の
   // 速さ・向き・場は無い)。QA behavior.mmPhaseDef369m が全方位・正対照・stretch との一致を見る
   dfmMMPhaseDef,
-  // 第371便e: 光のドップラー効果の読み口(2026-12-19 の式 —— 移動速度・ローレンツ・重力の 3 つの因子と、合わせた比。
-  // 入力は視線に沿った 1 次元だけ —— ベクトル・ほかの名の入力は拒否の文)。計算の物理には繋がない純関数
+  // 第371便e: 光のドップラー効果の読み口(第372便e から 2026-12-14 の式と 2026-12-16 の手順 —— 移動速度・ローレンツ・重力の 3 つの要素と並びの比・
+  // c₀ を渡すと λ₀ を介した f₂。入力は視線に沿った 1 次元だけ —— ベクトル・ほかの名の入力は拒否の文)。計算の物理には繋がない純関数
   dfmDoppler1d,
   // 第252便c(第44報): MM の**連続波チャネル**(固定波長の位相 Δφ=−2πν₀Δτ+ψ と、線形チャープで動く
   // 縞の計数 ΔN=−Δν·Δτ を**別欄**で返す純関数)と、3 規約の**波長掃引**チャネル(固定 λ₀ の ΔN と
   // 掃引の ΔN_sweep・受動鏡境界 ρ=(ω−V·k)/2πν₀ の検算)。どちらも読み取り専用で力学へは接続しない。
   // QA behavior.mmCoherent が階段(i)〜(iv)を・behavior.mmLambdaSweep が 3 規約と境界検算を機械固定する
   dfmMMCoherent, dfmMMLambdaSweep,
+  // 第372便b: 光ファイバージャイロ(円周)の読み口 —— 円周の 2 方向の位相の数(決定力場に対して光が進んだ距離 ÷ 割る波長)。
+  // 主の置き方は、場は台の回転に一致しない(kR = 0 —— 地表付近の決定力場についての 2026-12-21 の答え)。回転だけの差は閉じた式・1 方向ごとの数は 1 本の積分。計算の物理には繋がない純関数
+  dfmRingPhase,
   // 第253便c(第45報・3 審査 v11 §6.1): **メッシュ上の波動法則候補**の右辺(純関数)。
   // ω=u_mesh·k+c|k| の Hamilton 方程式 ẋ=u_mesh+c·k̂ / k̇=−(∇u_mesh)ᵀk−|k|∇c を 1 点で返すだけで、
   // **エンジン・photon/traceRay へは接続しない**。幾何から一意には出ない候補の 1 本である。

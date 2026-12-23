@@ -8,7 +8,7 @@
  "emxVersion": "w303c-emx4-1",
  "generator": "tests/exp-w312d-confirm.mjs",
  "target": "beta/index.html",
- "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+ "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
  "ruling": "原仮定者の裁定(第114報): 水星・金星・火星で絞り込んだ候補を、木星と「太陽と地球と月」で確認する —— 決断事項 AN398(軌道に依る R_d を天体の性質として採らない・候補から決めた規則で R_d を置き残差を測る・合わせない・1 つの天体に 1 つの宣言・太陽は固定・G_loc の分は各系で)・AN396・AN336・統括の検証項目 R233。確認の材料(在位へ入れない)。v2(第313便d —— 原仮定者の裁定(第115報)AN399・AN402・統括の検証項目 R237): 全天体の規則 kappa0(太陽も・κ₀ 固定)の口・受理の目安の cap を外す",
  "invSqVersion": "w310a-invsq-wbg0-1",
  "quick": false,
@@ -178,7 +178,7 @@
     },
     "betaMax": 5.135605990686731e-8,
     "isqSteps": 1740861,
-    "wallSec": 683.184
+    "wallSec": 622.755
    },
    "jupiter|q01|rd2OverMp:8.10046e-27:moonP=earth|kernel=k2|div=2|N=8": {
     "key": "jupiter|q01|rd2OverMp:8.10046e-27:moonP=earth|kernel=k2|div=2|N=8",
@@ -207,7 +207,7 @@
     "betaMax": 1.0450602602525163e-8,
     "isqSteps": 760089,
     "overlap": 0,
-    "wallSec": 196.667,
+    "wallSec": 176.853,
     "status": "run"
    },
    "jupiter|q11|rd2OverMp:8.10046e-27:moonP=earth|kernel=k2|div=2|N=8": {
@@ -237,7 +237,7 @@
     "betaMax": 1.045060259138874e-8,
     "isqSteps": 760089,
     "overlap": 0,
-    "wallSec": 197.195,
+    "wallSec": 180.978,
     "status": "run"
    },
    "jupiter|q01|rd2OverMp:8.10046e-27:moonP=earth|kernel=k2|div=1|N=8": {
@@ -267,7 +267,7 @@
     "betaMax": 1.0450336831615362e-8,
     "isqSteps": 380044,
     "overlap": 0,
-    "wallSec": 94.804,
+    "wallSec": 90.743,
     "status": "run"
    },
    "jupiter|q11|rd2OverMp:8.10046e-27:moonP=earth|kernel=k2|div=1|N=8": {
@@ -297,7 +297,7 @@
     "betaMax": 1.045033682051679e-8,
     "isqSteps": 380044,
     "overlap": 0,
-    "wallSec": 93.351,
+    "wallSec": 89.773,
     "status": "run"
    },
    "earthmoon|q00|-|div=2|N=118": {
@@ -338,7 +338,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 7.617
+    "wallSec": 6.909
    },
    "earthmoon|q10|-|div=2|N=118": {
     "key": "earthmoon|q10|-|div=2|N=118",
@@ -378,7 +378,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 8.643
+    "wallSec": 7.327
    },
    "earthmoon|q00|-|div=1|N=118": {
     "key": "earthmoon|q00|-|div=1|N=118",
@@ -418,7 +418,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 3.786
+    "wallSec": 3.415
    },
    "earthmoon|q10|-|div=1|N=118": {
     "key": "earthmoon|q10|-|div=1|N=118",
@@ -458,7 +458,7 @@
     },
     "betaMax": null,
     "isqSteps": null,
-    "wallSec": 4.421
+    "wallSec": 3.674
    },
    "jupiter|q00|-|div=2|N=8": {
     "key": "jupiter|q00|-|div=2|N=8",
@@ -484,7 +484,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.987,
+    "wallSec": 1.637,
     "status": "run"
    },
    "jupiter|q10|-|div=2|N=8": {
@@ -511,7 +511,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.907,
+    "wallSec": 1.66,
     "status": "run"
    },
    "jupiter|q00|-|div=1|N=8": {
@@ -538,7 +538,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.021,
+    "wallSec": 0.921,
     "status": "run"
    },
    "jupiter|q10|-|div=1|N=8": {
@@ -565,7 +565,7 @@
     "betaMax": 0,
     "isqSteps": 0,
     "overlap": 0,
-    "wallSec": 1.222,
+    "wallSec": 1.035,
     "status": "run"
    }
   }
@@ -733,7 +733,7 @@
    },
    "planet3": {
     "version": "w313d-planet3-3",
-    "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
+    "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
     "kernel": "k2"
    }
   },
@@ -1147,7 +1147,7 @@
      "div": 1,
      "n": 1,
      "steps": 1740861,
-     "wallSec": 683.184
+     "wallSec": 622.755
     },
     "jupiter|drag|h/2": {
      "system": "jupiter",
@@ -1155,7 +1155,7 @@
      "div": 2,
      "n": 2,
      "steps": 1520178,
-     "wallSec": 393.86199999999997
+     "wallSec": 357.831
     },
     "jupiter|drag|h/1": {
      "system": "jupiter",
@@ -1163,7 +1163,7 @@
      "div": 1,
      "n": 2,
      "steps": 760088,
-     "wallSec": 188.155
+     "wallSec": 180.516
     },
     "earthmoon|nodrag|h/2": {
      "system": "earthmoon",
@@ -1171,7 +1171,7 @@
      "div": 2,
      "n": 2,
      "steps": 6963437,
-     "wallSec": 16.26
+     "wallSec": 14.236
     },
     "earthmoon|nodrag|h/1": {
      "system": "earthmoon",
@@ -1179,7 +1179,7 @@
      "div": 1,
      "n": 2,
      "steps": 3481720,
-     "wallSec": 8.207
+     "wallSec": 7.089
     },
     "jupiter|nodrag|h/2": {
      "system": "jupiter",
@@ -1187,7 +1187,7 @@
      "div": 2,
      "n": 2,
      "steps": 1520178,
-     "wallSec": 3.894
+     "wallSec": 3.2969999999999997
     },
     "jupiter|nodrag|h/1": {
      "system": "jupiter",
@@ -1195,15 +1195,15 @@
      "div": 1,
      "n": 2,
      "steps": 760088,
-     "wallSec": 2.243
+     "wallSec": 1.956
     }
    },
    "rate": {
     "jupiter": {
-     "rateStepsPerSec": 3917.868378415064
+     "rateStepsPerSec": 4235.680704081197
     },
     "earthmoon": {
-     "rateStepsPerSec": 2548.158329234877
+     "rateStepsPerSec": 2795.418744128911
     }
    },
    "stage2": {
@@ -1211,37 +1211,37 @@
     "jupiter": {
      "h": {
       "steps": 380044,
-      "spentSec": 97
+      "spentSec": 90
      },
      "h2": {
       "steps": 760088,
-      "spentSec": 194
+      "spentSec": 179
      },
      "h4": {
       "steps": 1520176,
-      "spentSec": 388
+      "spentSec": 359
      }
     },
     "earthmoon": {
      "h": {
       "steps": 1740861,
-      "spentSec": 683
+      "spentSec": 623
      },
      "h2": {
       "steps": 3481722,
-      "spentSec": 1366
+      "spentSec": 1246
      },
      "h4": {
       "steps": 6963444,
-      "spentSec": 2733
+      "spentSec": 2491
      },
      "long354": {
       "steps": 5222583,
-      "spentSec": 2050
+      "spentSec": 1868
      },
      "long1062": {
       "steps": 15667749,
-      "spentSec": 6149
+      "spentSec": 5605
      }
     }
    }
@@ -1258,64 +1258,64 @@
  "ok": true,
  "timing": {
   "E": {
-   "wallSec": 683.439
+   "wallSec": 623.027
   },
   "T": {
-   "wallSec": 0.009
+   "wallSec": 0.006
   },
   "C": {
-   "wallSec": 0.07
+   "wallSec": 0.055
   }
  },
- "elapsedS": 684.816,
+ "elapsedS": 624.496,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第313便d",
   "target": "beta/index.html",
-  "targetSha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-  "generatedAt": "2026-12-20T11:54:18.676Z",
+  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "generatedAt": "2026-12-22T03:38:49.552Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7831417,
-    "sha256": "5de6f09824f27f799b5ab75632601bb0d4f68675da39a82606f9c0790d648cd7",
-    "mtime": "2026-12-20T05:18:17.199Z"
+    "bytes": 7893421,
+    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+    "mtime": "2026-12-21T21:57:48.336Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
     "bytes": 194518,
     "sha256": "e724f91935066ce8205f01ad755e0e9c8eef957202c25ffbe72bdf82d19f060a",
-    "mtime": "2026-12-20T05:12:54.487Z"
+    "mtime": "2026-12-21T14:19:39.741Z"
    },
    {
     "file": "tests/data-w306a-decl305.json",
     "bytes": 25529,
     "sha256": "ed22f3e086bac8c11a09145953e46a7d0f02d2344a1f806f3a37d89d5b2e1f1a",
-    "mtime": "2026-12-20T05:12:54.487Z"
+    "mtime": "2026-12-21T14:19:39.741Z"
    },
    {
     "file": "tests/out/planet3-w311d.json",
-    "bytes": 83143,
-    "sha256": "582f0d2982d64fb103b4a3bd47be779e84a8a56d2c92fecd94ae4987d1dc283f",
-    "mtime": "2026-12-20T11:14:46.502Z"
+    "bytes": 83151,
+    "sha256": "fef5ab906f4687ce73f667c293d1b9d88556ae6464ea89877d806a13a20a4a6e",
+    "mtime": "2026-12-22T03:10:06.541Z"
    },
    {
     "file": "tests/out/an336-w306a.json",
-    "bytes": 89977,
-    "sha256": "c93f680963486472935cf82f142c74281f67d0352fc4cbc374c594a9c726a987",
-    "mtime": "2026-12-20T08:57:44.226Z"
+    "bytes": 89978,
+    "sha256": "b692c6d302fd369119cd85d9ab0080489ca9d41674f90fc6c2ba57e6eade102c",
+    "mtime": "2026-12-22T01:03:59.249Z"
    },
    {
     "file": "paper/data/pn1-ephemeris-candidates.csv",
     "bytes": 21528,
     "sha256": "970fe0843da886e28e789fe10ad10bc26f9939ad5a826a7353016c01fe8beba8",
-    "mtime": "2026-12-20T05:12:54.471Z"
+    "mtime": "2026-12-21T14:19:39.728Z"
    },
    {
     "file": "paper/data/pn1-primary-audit-20261015.csv",
     "bytes": 4489,
     "sha256": "d07e8f91249e11dd70ebe666e5691f69ad1be78d06761b0d3d760f9263844446",
-    "mtime": "2026-12-20T05:12:54.471Z"
+    "mtime": "2026-12-21T14:19:39.728Z"
    }
   ],
   "code": [
@@ -1323,85 +1323,85 @@
     "file": "tests/exp-w312d-confirm.mjs",
     "bytes": 52144,
     "sha256": "9ada64437dca1d0b0a9dbd5a799c30b8ba670019b184b7dd8088dd6ad8178f9e",
-    "mtime": "2026-12-20T05:12:54.543Z"
+    "mtime": "2026-12-21T14:19:39.791Z"
    },
    {
     "file": "tests/lib-w315c-legacy7.mjs",
     "bytes": 6556,
     "sha256": "a375d959d4f13ff833938bb0b3c63b1c059428f616b69d95bfb1a6f0140072fe",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w312d-confirm.mjs",
     "bytes": 19950,
     "sha256": "3da97537c3c0e9feda171b17a68dde2960adbb38f02b657bda30c7cfa844ee63",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/exp-w311d-planet3.mjs",
     "bytes": 66373,
     "sha256": "1e643e00f24f926a75fa9e311f08a0de5235cfccb6c4a009697b8a15ca4f7c13",
-    "mtime": "2026-12-20T05:12:54.543Z"
+    "mtime": "2026-12-21T14:19:39.791Z"
    },
    {
     "file": "tests/lib-w311d-planet3.mjs",
     "bytes": 23994,
     "sha256": "46c10ca1b5641f00e3458cb12e427ebf11402b5b1d88ecfd2cf6ab1bde97493c",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/exp-w303c-earthmoon.mjs",
     "bytes": 73463,
     "sha256": "11b93ede35632be26dbe4fc9050fafd7ea4d688c723c028c5af861d3187cd7da",
-    "mtime": "2026-12-20T05:12:54.535Z"
+    "mtime": "2026-12-21T14:19:39.783Z"
    },
    {
     "file": "tests/lib-w306a-an336.mjs",
     "bytes": 15115,
     "sha256": "a26d12de0e5b9a4ca3e6a13df85d613103e0b6539a318deb4eaad01d9c2c3ed3",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/lib-w304e-apsis.mjs",
     "bytes": 13145,
     "sha256": "10a7133bcd289d70ecdd85fbcc10543b7291119ca83a5d51972d94ca216d43f8",
-    "mtime": "2026-12-20T05:12:54.591Z"
+    "mtime": "2026-12-21T14:19:39.835Z"
    },
    {
     "file": "tests/exp-w299c-planets3d.mjs",
     "bytes": 52888,
     "sha256": "33bc2b4c801d143a33bd5dea5491fc37773a826c4454e684e77432248a1a6b5b",
-    "mtime": "2026-12-20T05:12:54.535Z"
+    "mtime": "2026-12-21T14:19:39.779Z"
    },
    {
     "file": "tests/lib-w299c-planets3d.mjs",
     "bytes": 16742,
     "sha256": "2a011b455f8fa09e351f853712c37e25a6322b2c87d5ef05d51815670aad50cc",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-20T05:12:54.579Z"
+    "mtime": "2026-12-21T14:19:39.823Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-20T05:12:54.587Z"
+    "mtime": "2026-12-21T14:19:39.831Z"
    },
    {
     "file": "tests/lib-w337f-jsonread.mjs",
     "bytes": 26506,
     "sha256": "2c2cf9533fac811574b301b5a2a8107a3f4de2345a0b7578b168e58f56d882a5",
-    "mtime": "2026-12-20T05:12:54.607Z"
+    "mtime": "2026-12-21T14:19:39.851Z"
    }
   ],
   "codeSha256": "2c9e149ac16416df75dee7afeb94a5dec543ccb9f356aae6b82409cf363fc9b2",
@@ -1487,11 +1487,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1397,
-   "segments": 1228,
-   "closureShare": 0.2928
+   "names": 1400,
+   "segments": 1231,
+   "closureShare": 0.292
   },
-  "scopeSha256": "c4df526c23280a97b8979441cf73a893f8938d593d603fd13d3bae3a38639c16",
+  "scopeSha256": "9dd3bcbf044b582fa716a3cb4ad829f6f84acc1a5913aa5944805da82baa0655",
   "scopeComplete": true,
   "inputsStable": [
    {
@@ -1508,7 +1508,7 @@
    },
    {
     "file": "tests/out/planet3-w311d.json",
-    "stableSha256": "b5b47029845e334a89d41c7c114da095365f15f7ddc687bdc543e14a718fb789",
+    "stableSha256": "ba9730dabc40682b91f75d5ecc7b6c74bb1cd931cae54091d9b1dbd61d16403e",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/E/rows/*/wallSec",
@@ -1522,7 +1522,7 @@
    },
    {
     "file": "tests/out/an336-w306a.json",
-    "stableSha256": "4f783affdee70d6f5f59f6c8a13b2a9284b7e06da4d9e3c91a3b64c99452d572",
+    "stableSha256": "eb586f72cdf9e5617dd7c969ded5b4ad34024575ad7960be39cfb98d3f07c31c",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
