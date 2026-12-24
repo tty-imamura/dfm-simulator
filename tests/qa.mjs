@@ -145006,6 +145006,121 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ==== 第373便a の塊(ここまで)====
 
 
+// ==== 第373便c の塊(ここから —— behavior.repro373・docs.repro373 の 2 ブロック。root は SKIP)====
+// ---- 第373便c(統括の検証項目 R594): **論文 1〜5 の計算の台本と記録(tests/repro/)—— Node の速い記録 3 本の走らせ直しと、目録・説明・文書の照らし**
+// ----   (新設 —— 道具 tools/repro-manifest.mjs・目録 tests/repro/MANIFEST.json・説明 tests/repro/README.md。html・計算の核・受理器・本の宣言・在位の正本は変えない)。
+// ----   世代切替 = beta 対象 ∧ 道具と目録が在る。python と C は、CI では走らせていない —— ここでも走らせない。
+// ----   behavior.repro373: rayfield(検証版の頁を読む)・sync_offset・fastmatter を、写しの階(OS の一時の階)で走らせ、記録と相対 1e-12 で比べる。変異 = 記録の 1 桁を替えた写しは落ちる。
+// ----   docs.repro373: ① 目録を木から作り直して同じ ② check の字 OK は、上の 3 本にだけ在る ③ 説明の 2 文と、題の階の名 ④ 箱の中の道の字が 0
+// ----     ⑤ PHYSICS〔第373便b〕の節 ⑥ 変異(sha256 の 1 字・大きさ・欄・一覧に無いファイル・OK の付け過ぎ)で落ちる
+{
+  await (async () => {   // heap
+  const kTool = path.join(ROOT, 'tools', 'repro-manifest.mjs'), kDir = path.join(ROOT, 'tests', 'repro'), kMan = path.join(kDir, 'MANIFEST.json');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kTool) && fs.existsSync(kMan))) {
+    console.log('SKIP behavior.repro373(第373便c の計算の記録の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [], TOL = 1e-12, tmp = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'repro373-'));
+  try {
+    const { spawnSync } = await import('node:child_process');
+    // 記録の形(鍵と並び)・字は同じ、数は相対 TOL。0 は 0 とだけ同じ
+    const cmp = (a, b, at, out) => {
+      if (typeof a === 'number' && typeof b === 'number') {
+        const d = Math.abs(a - b), m = Math.max(Math.abs(a), Math.abs(b)), r = d === 0 ? 0 : d / m;
+        out.n++; if (r > out.max) out.max = r; if (!(r <= TOL)) out.diff.push(`${at}: ${a} ≠ ${b}`);
+      } else if (a && b && typeof a === 'object' && typeof b === 'object') {
+        const ka = Object.keys(a), kb = Object.keys(b);
+        if (Array.isArray(a) !== Array.isArray(b) || ka.join('\n') !== kb.join('\n')) { out.diff.push(`${at}: 鍵の並びが違う`); return; }
+        for (const k of ka) cmp(a[k], b[k], at + '/' + k, out);
+      } else if (a !== b) out.diff.push(`${at}: 字が違う`);
+    };
+    const run = (rec, now) => { const o = { n: 0, max: 0, diff: [] }; cmp(rec, now, '', o); return o; };
+    const SCRIPTS = [['p1/ring-and-arm', 'rayfield', (d) => [path.join(ROOT, TARGET), d]], ['p3/two-body', 'sync_offset', () => [ROOT]], ['p3/two-body', 'fastmatter', () => []]];
+    const t0 = Date.now();
+    for (const [topic, nm, args] of SCRIPTS) {
+      const d = path.join(tmp, nm); fs.mkdirSync(d);
+      const f = path.join(d, nm + '.mjs'); fs.copyFileSync(path.join(kDir, topic, nm + '.mjs'), f);
+      const t = Date.now(), p = spawnSync(process.execPath, [f, ...args(d)], { cwd: d, encoding: 'utf8', timeout: 30000, maxBuffer: 1 << 26 });
+      if (p.status !== 0 || !fs.existsSync(path.join(d, nm + '.json'))) { bad.push(`${nm}: 終了コード ${p.status}・${String(p.stderr || '').trim().split('\n').pop().slice(0, 160)}`); continue; }
+      const recTxt = fs.readFileSync(path.join(kDir, topic, nm + '.json'), 'utf8'), rec = JSON.parse(recTxt), now = JSON.parse(fs.readFileSync(path.join(d, nm + '.json'), 'utf8')), r = run(rec, now);
+      if (r.n < 10) bad.push(`${nm}: 比べた数が ${r.n} 個しか無い`);
+      if (r.diff.length) bad.push(`${nm}: ${r.diff.length} か所が違う(${r.diff.slice(0, 3).join(' , ')})`);
+      // 変異: 記録の、0 でない数の、頭の桁を 1 つ替えた写し
+      const mutTxt = recTxt.replace(/([:[,]\s*-?)([1-9])(\d*\.\d+)/, (_, a, b, c) => a + (b === '9' ? '8' : String(+b + 1)) + c);
+      const m = mutTxt === recTxt ? null : run(JSON.parse(mutTxt), now);
+      if (!m || m.diff.length !== r.diff.length + 1) bad.push(`${nm}: 変異〈記録の 1 桁を替えた写し〉が落ちない`);
+      cases.push(`${nm} ${((Date.now() - t) / 1000).toFixed(2)} s・数 ${r.n} 個・相対の差の最大 ${r.max.toExponential(1)}・記録の 1 桁を替えた写しは${m && m.diff.length ? '落ちる' : '落ちない'}`);
+    }
+    const sec = (Date.now() - t0) / 1000;
+    if (sec > 10) bad.push(`3 本で ${sec.toFixed(1)} 秒(10 秒まで)`);
+  } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  add('behavior.repro373', bad.length === 0,
+    `**論文 1〜5 の計算の記録 —— Node の速い 3 本を走らせ直して、記録と相対 1e-12**(第373便c・R594): ${cases.join(' / ')} —— 写し違いが無い事を見るだけで、独立の裏づけではない・観測との一致の主張ではない`
+    + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}` : ''));
+  })();
+}
+{
+  await (async () => {   // heap
+  const kTool = path.join(ROOT, 'tools', 'repro-manifest.mjs'), kDir = path.join(ROOT, 'tests', 'repro'), kMan = path.join(kDir, 'MANIFEST.json'), kRead = path.join(kDir, 'README.md');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kTool) && fs.existsSync(kMan))) {
+    console.log('SKIP docs.repro373(第373便c の計算の記録の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [];
+  try {
+    const X = await import('file://' + kTool), have = JSON.parse(fs.readFileSync(kMan, 'utf8')), { manifest, bad: b0 } = X.buildManifest(ROOT), t = manifest.tally;
+    // ① 目録
+    bad.push(...b0.map((s) => '① ' + s), ...X.diffManifest(have, manifest).map((s) => '① ' + s));
+    if (fs.readFileSync(kMan, 'utf8') !== X.manifestText(manifest) && !bad.length) bad.push('① 目録の字が、作り直した字と違う');
+    cases.push(`① 目録: 題 ${t.topics}・ファイル ${t.files}・${(t.bytes / 1e6).toFixed(2)} MB・OK ${t.check.OK} と OK-R ${t.check['OK-R']}・宣言した幅が在る ${t.prior[X.PRIORS[0]]}/合わせた ${t.prior[X.PRIORS[1]]}/もう見ていた ${t.prior[X.PRIORS[2]]}`);
+    // ② OK は、behavior.repro373 が走らせる台本(と、その記録の行)にだけ
+    const RERUN = ['p1/ring-and-arm/rayfield', 'p3/two-body/sync_offset', 'p3/two-body/fastmatter'];
+    const okBad = (m) => m.topics.flatMap((q) => q.files).filter((r) => r.check === 'OK' && !RERUN.includes(r.path.replace(/\.[^.]+$/, ''))).map((r) => r.path);
+    bad.push(...okBad(manifest).map((p) => `② ${p} の check が OK(走らせ直す検査が無い)`));
+    cases.push('② OK の字は、走らせ直す 3 本の内');
+    // ③ 説明
+    const rm = fs.existsSync(kRead) ? fs.readFileSync(kRead, 'utf8') : '', S2 = ['python と C は、CI では走らせていない', '仮定の計算の記録で、観測との一致の主張ではない'];
+    if (rm.startsWith('---')) bad.push('③ README の頭が --- で始まる');
+    for (const s of S2) if (!rm.includes(s)) bad.push(`③ README に〈${s}〉が無い`);
+    for (const q of manifest.topics) if (!rm.includes('`' + q.topic + '/`')) bad.push(`③ README の階の表に ${q.topic} が無い`);
+    for (const m of rm.matchAll(/\| `(p\d+\/[^/`]+)\/` \| \d \|/g)) if (!manifest.topics.some((q) => q.topic === m[1])) bad.push(`③ README の階の表の ${m[1]} が、木に無い`);
+    cases.push(`③ README: 2 文・題 ${manifest.topics.length} の階の名`);
+    // ④ 箱の中の道(字を 2 つに切って置く —— この検査の行が、同じ探しに当たらない為)
+    const DIRS = ['/ho' + 'me/', '/t' + 'mp/'], files = ['README.md', 'MANIFEST.json', ...manifest.topics.flatMap((q) => [q.part.path, ...q.files.map((r) => r.path)])];
+    const pathHit = files.filter((f) => { const p = path.join(kDir, f); if (!fs.existsSync(p)) return false; const s = fs.readFileSync(p, 'utf8'); return DIRS.some((d) => s.includes(d)); });
+    bad.push(...pathHit.map((f) => `④ ${f} に、箱の中の道の字`));
+    cases.push(`④ 箱の中の道の字: ${files.length} ファイルで ${pathHit.length}`);
+    // ⑤ PHYSICS
+    const PH = fs.readFileSync(path.join(ROOT, 'docs', 'PHYSICS.md'), 'utf8'), at = PH.indexOf('\n〔第373便b — '), end7 = PH.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表〔第146便〕');
+    if (at < 0) bad.push('⑤ PHYSICS に〔第373便b〕の節が無い');
+    else {
+      const rest = PH.slice(at + 1), e = rest.search(/\n〔第\d+便[a-z0-9]* — |\n## /), sec = e < 0 ? rest : rest.slice(0, e);
+      if (!(end7 > at)) bad.push('⑤〔第373便b〕の節が、## 7. より前に無い');
+      for (const s of [...S2, 'tests/repro/']) if (!sec.includes(s)) bad.push(`⑤〔第373便b〕の節に〈${s}〉が無い`);
+      cases.push(`⑤ PHYSICS〔第373便b〕${sec.length} 字`);
+    }
+    // ⑥ 変異 —— 目録の写しだけを替える(木には書かない)
+    const cl = () => JSON.parse(JSON.stringify(have)), f0 = (m) => m.topics[0].files[0];
+    const MUT = [
+      ['替えない写し', (m) => m, false],
+      ['sha256 の 1 字', (m) => { const r = f0(m); r.sha256 = (r.sha256[0] === '0' ? '1' : '0') + r.sha256.slice(1); return m; }, true],
+      ['大きさ + 1', (m) => { f0(m).bytes += 1; return m; }, true],
+      ['欄 run を消す', (m) => { delete f0(m).run; return m; }, true],
+      ['ファイルの行を 1 つ抜く', (m) => { m.topics[0].files.splice(1, 1); return m; }, true],
+    ];
+    const sc = [];
+    if (!bad.some((s) => s.startsWith('①'))) for (const [nm, fn, want] of MUT) { const hit = X.diffManifest(fn(cl()), manifest).length > 0; if (hit !== want) bad.push(`⑥ 変異〈${nm}〉が${want ? '落ちない' : '落ちた'}`); sc.push(`${nm} → ${hit ? '落ちる' : '落ちない'}`); }
+    const over = cl(); for (const r of over.topics.flatMap((q) => q.files)) if (r.check === 'OK-R') { r.check = 'OK'; break; }
+    const overHit = okBad(over).length > okBad(have).length; if (!overHit) bad.push('⑥ 変異〈OK の付け過ぎ〉が落ちない');
+    cases.push('⑥ 変異: ' + [...sc, `OK の付け過ぎ → ${overHit ? '落ちる' : '落ちない'}`].join('・'));
+  } catch (e) { bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.repro373', bad.length === 0,
+    `**論文 1〜5 の計算の台本と記録の、目録・説明・文書**(第373便c・R594): ${cases.join(' / ')}` + (bad.length ? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 8).join(' , ')}` : ''));
+  })();
+}
+// ==== 第373便c の塊(ここまで)====
+
+
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
 // ---- 第352便y(原仮定者の整理(2026-11-24 —— 第148報)・原仮定者の回答(2026-11-24 —— 第148報)・統括の検証項目 R462):
 // ----   **背景軸引きずりの大きさの窓(条件の一覧・前提の組ごとの窓・重力の側の列の入力の感度・離心率のある軌道の (M) の歪みの平均 —— 仮の値の行は印つき)**

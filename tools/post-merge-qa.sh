@@ -2314,6 +2314,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.renameResidue372"
 #   docs.records373a —— PHYSICS〔第373便a〕・段の行・.gitignore・終了コードの一覧・この塊)
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.wholerot373a behavior.pairk373a behavior.planetk373a behavior.ringhist373a behavior.teleaberr373a docs.records373a"
 # ==== 第373便a の塊(ここまで)====
+# ==== 第373便c の塊(ここから)====
+# 第373便c(統括の検証項目 R594 —— 論文 1〜5 の計算の台本と記録 tests/repro/): 新設 2 本
+#   (behavior.repro373 —— Node の速い 3 本を写しの階で走らせ直して記録と相対 1e-12・docs.repro373 —— 目録・説明・PHYSICS〔第373便b〕・変異)。
+#   tests/repro/ のファイルを足した・替えた後は、先に node tools/repro-manifest.mjs --write で目録を作り直す
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.repro373 docs.repro373"
+# ==== 第373便c の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
