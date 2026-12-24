@@ -10,6 +10,7 @@
   "残りの主な出どころは、太陽の引きずりの強さが、年の内と、地球と月の所で違う分(second/r2_8.txt)。",
   "月の軌道の面と近点が、1PN より年 15.7・12.6 ミリ秒角、余計に回る。この量に、走らせる前の線は無い。",
   "地球と月だけの 2 体なら、16.4 mm の差は、地球と月の GM を相対 1.3×10⁻¹⁰ 動かすと吸われ、0.03 mm が残る。見分けられない。",
+  "second の行の $D は、r1.py が道の表を書く、一時の階(r1.py の行の頭で決める)。",
   "走らせると、横の記録を書き直す。違いは git diff で見る。"
  ],
  "parts": [
@@ -156,7 +157,7 @@
    "records": [
     "second/r3.txt"
    ],
-   "run": "OPENBLAS_NUM_THREADS=1 bash -c 'for n in y18 y37; do echo $n; python3 -B tests/repro/p3/moon-range/second/r3.py $n \"$D\"; done' > tests/repro/p3/moon-range/second/r3.txt",
+   "run": "for n in y18 y37; do echo $n; OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/second/r3.py $n $D; done > tests/repro/p3/moon-range/second/r3.txt",
    "sec": 1,
    "runtime": "python 3.13.18・numpy 2.5.3",
    "paperTag": "論文3 太陽系の天体との照合",
