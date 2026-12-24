@@ -4009,6 +4009,10 @@ export const REGEN_STEPS = [
     quickVerify: false, quickVerifyWhy: '入力のファイル 2 本 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/planetk-w373a.json': META_RUN.concat(['/node', '/vsPrev', '/elapsedS']) },
     note: '第373便a: 惑星 8 つの一次の式の表(相対 1e-9)と、9 体の走り 9 本の平均の恒星周期(有効数字 9 桁)・変異' }),
+  S('ringhist-373a', 'node tests/exp-w373a-ringhist.mjs', ['tests/out/ringhist-w373a.json'], 1, { secSource: 'w373a-branch', node: true, after: [],
+    quickVerify: false, quickVerifyWhy: '純関数 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/ringhist-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime'].concat(['/node', '/vsPrev', '/elapsedS']) },
+    note: '第373便a: 閉じた式・波の山の数え・並進と回転の表 16 行・楕円積分の 1 次の形・1925 年の環の 2 つの列と割合・変異' }),
   // ==== 第373便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
