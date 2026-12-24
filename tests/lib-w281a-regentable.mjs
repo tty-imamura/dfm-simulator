@@ -4013,6 +4013,10 @@ export const REGEN_STEPS = [
     quickVerify: false, quickVerifyWhy: '純関数 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/ringhist-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime'].concat(['/node', '/vsPrev', '/elapsedS']) },
     note: '第373便a: 閉じた式・波の山の数え・並進と回転の表 16 行・楕円積分の 1 次の形・1925 年の環の 2 つの列と割合・変異' }),
+  S('teleaberr-373a', 'node tests/exp-w373a-teleaberr.mjs', ['tests/out/teleaberr-w373a.json'], 28, { secSource: 'w373a-branch', node: true, after: [],
+    quickVerify: false, quickVerifyWhy: '純関数 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/teleaberr-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime'].concat(['/node', '/vsPrev', '/vsSecond', '/zeroKindOver', '/elapsedS']) },
+    note: '第373便a: 年周・日周・腕(置き方 2 × 冪 3)・はっきりした境・口径の像・別に書いた計算・変異(速さの一次の形・1 回で切り替わる置き方の時だけの数)' }),
   // ==== 第373便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
