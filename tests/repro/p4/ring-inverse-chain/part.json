@@ -1,0 +1,318 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p4/ring-inverse-chain",
+ "title": "NGC 3198 の回転曲線 —— 逆算と、円盤を環に分けた前向きの計算、観測との差の表",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。見えない質量が要らない、とは言わない。",
+  "環の核の表(約 6.8 MB)は、ここに置いていない。先に作って、環境変数 RING_TABLE で渡す: export RING_TABLE=$(mktemp) && node tests/repro/p4/ring-inverse-chain/ring_dump.mjs paper/data/cluster-galaxy-observations.csv > $RING_TABLE",
+  "出た数(環の器・連鎖つき・合わせる数 2 つ): 合わせに入れていない外の 10 点の外れ(rms)は、重み m/r の 18 列で 1.7〜5.8 km/s、重み m/r² の 18 列で 13〜44 km/s。",
+  "比べる基準: 一定の速さ 1 つを同じ 9 点で合わせただけでも、外の 10 点の外れは 5.4 km/s。外の曲線がほぼ平らなので、m/r の列の外れが小さい事は、式を選ぶ力の弱い試し。",
+  "重み m/r² の列が曲線に合うには、留めが半径と共に減る必要が在る(行列の式で、およそ半径の −1.8 乗)。その減り方を出す式は、無い。",
+  "同じ留めでは、天の川の曲線は通らない(重み m/r の 18 列で、天の川に要る留めは NGC 3198 の 2.4〜19 倍)。",
+  "遠くで平らに成る場の形(a_fields)は、曲線を見た後に置いた形で、模型の式から出した物ではない。",
+  "計算の道具が複数の芯を使うと、込んだ箱では何十倍も遅く成る —— OPENBLAS_NUM_THREADS=1 で走らせた秒を書いた。",
+  "走らせると、横の記録を書き直す。違いは git diff で見る。"
+ ],
+ "parts": [
+  {
+   "file": "common.py",
+   "records": [],
+   "run": "ほかの台本が読む",
+   "sec": 0,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合",
+   "check": "OK-R",
+   "rerun": "走らせ直した(読む側の台本の中)"
+  },
+  {
+   "file": "ringlib.py",
+   "records": [],
+   "run": "ほかの台本が読む",
+   "sec": 0,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く",
+   "check": "OK-R",
+   "rerun": "走らせ直した(読む側の台本の中)"
+  },
+  {
+   "file": "scanlib.py",
+   "records": [],
+   "run": "b_ring.py と e_chain.py が読む",
+   "sec": 0,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は、自分の重みの留め β と、質量と光の比 Υ。10〜24 kpc の 9 点で合わせ、26〜44 kpc の 10 点は合わせに入れていない。ただし、10 点の値は、前から見ていた。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く",
+   "check": "OK-R",
+   "rerun": "走らせ直した(読む側の台本の中)"
+  },
+  {
+   "file": "ring_dump.mjs",
+   "records": [],
+   "run": "node tests/repro/p4/ring-inverse-chain/ring_dump.mjs paper/data/cluster-galaxy-observations.csv > $RING_TABLE",
+   "sec": 17,
+   "runtime": "Node v22.23.5",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。後ろに fine を付けると、刻みを半分にした表(67 秒)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・同じ箱)。前の走りの表と 1 字も違わない。表は置いていない"
+  },
+  {
+   "file": "a_fields.py",
+   "records": [
+    "a_fields.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/a_fields.py",
+   "sec": 3,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。場の形の数(形により 2〜4)を合わせる。両端の 2 点か、内の 9 点で合わせ、残りの点を見る。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。Υ 0.5(0.3〜0.7 で動かした行も在る)・10〜44 kpc の 19 点",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "b_ring.py",
+   "records": [
+    "b_ring.json",
+    "b_ring.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/b_ring.py > tests/repro/p4/ring-inverse-chain/b_ring.txt",
+   "sec": 7,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は留め 1 つ。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。Υ 0.5",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "c_inverse.py",
+   "records": [
+    "c_inverse.json",
+    "c_inverse.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/c_inverse.py > tests/repro/p4/ring-inverse-chain/c_inverse.txt",
+   "sec": 8,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 差分(見えない質量の読み)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。観測の曲線から、式で逆に出した数(定義からの読み)で、予測ではない。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。Υ 0.5(0.3 と 0.7 の幅)・43 点。内側から積む時の始まり 1.28 kpc",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "e_chain.py",
+   "records": [
+    "e_chain.json",
+    "e_chain_fine.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/e_chain.py",
+   "sec": 6,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 検証の結果(標準の試験と対照)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は留め 1 つ。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。Υ・合わせる範囲・刻みを替えた比べ。e_chain_fine.json は、fine の表を渡した時の記録",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "f_two.py",
+   "records": [
+    "f_two.json",
+    "f_two.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/f_two.py > tests/repro/p4/ring-inverse-chain/f_two.txt",
+   "sec": 24,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は、自分の重みの留め β と、質量と光の比 Υ。10〜24 kpc の 9 点で合わせ、26〜44 kpc の 10 点は合わせに入れていない。ただし、10 点の値は、前から見ていた。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。1.28〜44 kpc の 40 点。重み × 式 × 回りの取り方の 36 列",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "g_lambda.py",
+   "records": [
+    "g_lambda.json",
+    "g_lambda.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/g_lambda.py > tests/repro/p4/ring-inverse-chain/g_lambda.txt",
+   "sec": 4,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は、混ぜの割合と留め。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。Υ 0.5。後ろの半分は、移動の分の重みだけを 1/r² に替えた列",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "h_diff.py",
+   "records": [
+    "h_diff.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/h_diff.py",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 差分(見えない質量の読み)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。差の 3 つの式は、数える前に台本の頭に置いた。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。前向きの列は f_two.json の留めと Υ。見える質量だけの列は Υ 0.5",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "i_fig.py",
+   "records": [
+    "figA_inverse.dat",
+    "figB_columns.txt",
+    "figB_curves.dat",
+    "figC_diff.dat"
+   ],
+   "run": "python3 -B tests/repro/p4/ring-inverse-chain/i_fig.py",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 差分(見えない質量の読み)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "図の座標の表。c_inverse.json と h_diff.json を並べ替えるだけ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "j_mw.py",
+   "records": [
+    "j_mw.json",
+    "j_mw.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/j_mw.py > tests/repro/p4/ring-inverse-chain/j_mw.txt",
+   "sec": 4,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 検証の結果(標準の試験と対照)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。留めと Υ は NGC 3198 の 9 点で合わせた値。天の川では、8.2 kpc で 230 km/s に成る留めを逆に出す。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。天の川の質量の型・距離 8.2 kpc・速さ 230 km/s は、文献の値・原典は未照合",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "k_hold.py",
+   "records": [
+    "k_hold.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/k_hold.py",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。観測の曲線から、式で逆に出した数で、予測ではない。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。円盤を 0.5〜50 kpc の 100 本の環に分けた器(0.5 kpc 刻み)。重みは m/r と m/r²。留めは半径に依らないと置く。Υ 0.5・10〜44 kpc の 19 点",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/ringk.py",
+   "records": [],
+   "run": "second の台本が読む",
+   "sec": 0,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。環の核を角の積分の式で作り、厚みを軟化の長さ h(0.0001〜0.6 kpc)で入れる。曲線は 80 節の直線",
+   "check": "OK-R",
+   "rerun": "走らせ直した(読む側の台本の中)"
+  },
+  {
+   "file": "second/r1_forward.py",
+   "records": [
+    "second/r1_h0.0001.json",
+    "second/r1_h0.3.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r1_forward.py 0.0001",
+   "sec": 15,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は、自分の重みの留め β と、質量と光の比 Υ。10〜24 kpc の 9 点で合わせ、26〜44 kpc の 10 点は合わせに入れていない。ただし、10 点の値は、前から見ていた。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。環の核を角の積分の式で作り、厚みを軟化の長さ h(0.0001〜0.6 kpc)で入れる。曲線は 80 節の直線。1 本の秒。もう 1 本は、引数を 0.3 にする",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/r2_inv.py",
+   "records": [
+    "second/r2_inv.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r2_inv.py > tests/repro/p4/ring-inverse-chain/second/r2_inv.txt",
+   "sec": 5,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 差分(見えない質量の読み)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。逆算と、両端の 2 点で合わせた渦 1 つの場。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。環の核を角の積分の式で作り、厚みを軟化の長さ h(0.0001〜0.6 kpc)で入れる。曲線は 80 節の直線",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない。曲線の節がもっと粗い時の前の記録は、今の台本では出し直せないので置いていない —— 29 行めまでは同じ字、要る留めの 16 行は、値で最大 0.025、冪で最大 0.01 違う"
+  },
+  {
+   "file": "second/r3.py",
+   "records": [
+    "second/r3.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r3.py > tests/repro/p4/ring-inverse-chain/second/r3.txt",
+   "sec": 16,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 検証の結果(標準の試験と対照)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は、自分の重みの留め β と、質量と光の比 Υ。10〜24 kpc の 9 点で合わせ、26〜44 kpc の 10 点は合わせに入れていない。ただし、10 点の値は、前から見ていた。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。環の核を角の積分の式で作り、厚みを軟化の長さ h(0.0001〜0.6 kpc)で入れる。曲線は 80 節の直線。合わせの誤差の内(χ² の増え 2.3 まで)で外の外れが動く幅・天の川の留めの比・直接だけと連鎖の比べ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/r4.py",
+   "records": [
+    "second/r4.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r4.py > tests/repro/p4/ring-inverse-chain/second/r4.txt",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 検証の結果(標準の試験と対照)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は、行ごとに、記録に書いた。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。環の核を角の積分の式で作り、厚みを軟化の長さ h(0.0001〜0.6 kpc)で入れる。曲線は 80 節の直線",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/r5_const.py",
+   "records": [
+    "second/r5_const.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r5_const.py > tests/repro/p4/ring-inverse-chain/second/r5_const.txt",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文4 検証の結果(標準の試験と対照)",
+   "prior": "合わせた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。合わせる数は、一定の速さ 1 つ。",
+   "conditions": "NGC 3198(43 点・公開の転写 tests/fixtures/ngc3198-rotmod-w329b.json。原表とは照らしていない)。文献の値・原典は未照合。模型を使わない比べる基準",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  }
+ ]
+}
