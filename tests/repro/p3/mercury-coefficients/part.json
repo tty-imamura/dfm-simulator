@@ -1,0 +1,180 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p3/mercury-coefficients",
+ "title": "軌道の大きさの差 —— 係数を選び直す・新しい項を足す・質量を直す、の比べ",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。係数 11/3 も 11 も、1PN の式との差から出した数で、観測から出した数ではない。",
+  "列の名: K0 = 今の計算 (−14, 10, 0)。K-a1 = 今の 2 つの係数を両方選び直す (−3, 9/2, 0)。K-a2 = 局所重力の次数を残し、速さの項を足す (−20/3, 8/3, 11/3)。K-a3 = 今の式を残し、新しい項を 1 つ足す (8, 10, −11)。K-a4 = 1PN と同じ形 (−4, 4, 1)。K-b = 運動は今のまま、測る時に動径へ 11/3 × GM/c² を足す。M = 質量を直す列。どれも比べる列で、アプリの計算は変えていない。",
+  "走らせる前に置いた線: 測距は、残り 12 m 以下は〈幅の内〉、120 m を超えれば〈立っていない〉、間は〈開いている〉と、走らせる前に置いた。 近点の比 1 と周期の係数は、着いても〈合わせた〉と書く。月は、余計な回りが 1PN の測地歳差の 0.064 倍を超えるか、往復の残りが 20 cm を超えれば〈立っていない〉。規則そのものの積分と式の差は 10⁻³。",
+  "出た数(水星・金星・火星の残りの二乗平均の根): K0 1478 m・K-a1 15.9 m・K-a2 42.4 m・K-a3 191 m・K-b 46.6 m・惑星ごとに別の太陽の GM を許すと 189 m。月では、K-a1・K-a2・K-a3・K-b のどれも、面の余計な回りか往復の残りが、置いた線の外。",
+  "数は、どれも planet-table-range と moon-range の部品を読んで出す(3 つの階を一緒に置く)。",
+  "走らせると、横の記録を書き直す。違いは git diff で見る。"
+ ],
+ "parts": [
+  {
+   "file": "fit_k.py",
+   "records": [
+    "fit_k.txt",
+    "fit_k.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/fit_k.py > tests/repro/p3/mercury-coefficients/fit_k.txt",
+   "sec": 5,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "残り 12 m 以下は〈幅の内〉、120 m を超えれば〈立っていない〉、間は〈開いている〉と、走らせる前に置いた。前から見ていた数: 今の計算の残り 1478 m・動径へ 11/3 足した列の 47 m・その係数を自由にした 3.664。",
+   "conditions": "参照の道は、公開の J2000 の状態からの、太陽のまわりの楕円(惑星どうしの引力なし)・一次(1/c²)・刻み 0.25 日。測距の時刻は、年の範囲と点の数を置いた乱数(種 1)で、実の観測の時刻の表ではない。相手は 1PN の式",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "fit_n.py",
+   "records": [
+    "fit_n.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/fit_n.py > tests/repro/p3/mercury-coefficients/fit_n.txt",
+   "sec": 5,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言していない列(1 番めの計算の後に足した)。",
+   "conditions": "参照の道は、公開の J2000 の状態からの、太陽のまわりの楕円(惑星どうしの引力なし)・一次(1/c²)・刻み 0.25 日。測距の時刻は、年の範囲と点の数を置いた乱数(種 1)で、実の観測の時刻の表ではない。相手は 1PN の式。局所重力の次数を 2・1・0・−3/4 に替えた列と、惑星 1 つずつの残り",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "twobody_kc.c",
+   "records": [],
+   "run": "two_k.py が、一時の階で組んで走らせる",
+   "sec": 0,
+   "runtime": "gcc 13.3.0",
+   "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "式との差 10⁻³。",
+   "conditions": "two_k.py の行と同じ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(two_k.pyの中)"
+  },
+  {
+   "file": "two_k.py",
+   "records": [
+    "two_k.txt",
+    "two_k.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/two_k.py > tests/repro/p3/mercury-coefficients/two_k.txt",
+   "sec": 2,
+   "runtime": "python 3.13.18(標準の道具だけ)・gcc 13.3.0",
+   "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "規則そのものの積分と閉じた式の差が 10⁻³ の内、と走らせる前に置いた。近点の比と周期の係数は〈合わせた〉。",
+   "conditions": "2 体・質量比 0〜1・離心率 0.2 と 0.5・GM/c² を半分にして 0 へ延ばす。8 惑星の行は、閉じた式と、公開の J2000 の状態からの要素",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "nb_k.py",
+   "records": [
+    "nb_k.txt",
+    "nb_k.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/nb_k.py > tests/repro/p3/mercury-coefficients/nb_k.txt",
+   "sec": 101,
+   "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "残り 12 m 以下は〈幅の内〉、120 m を超えれば〈立っていない〉、間は〈開いている〉と、走らせる前に置いた。前から見ていた数: 今の計算の残り 1478 m・動径へ 11/3 足した列の 47 m・その係数を自由にした 3.664。",
+   "conditions": "太陽と 6 惑星の互いのニュートンの引力を入れた走り(planet-table-range/second/fit.py の部品)・刻み 0.5 日・種 77・非線形の繰り返し",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "moon9.c",
+   "records": [],
+   "run": "moon_k.py が、一時の階で組んで読む",
+   "sec": 0,
+   "runtime": "gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "moon_k.py の行と同じ。",
+   "conditions": "moon_k.py の行と同じ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(moon_k.pyの中)"
+  },
+  {
+   "file": "moon_k.py",
+   "records": [
+    "moon_rates.txt",
+    "moon_rates.json",
+    "moon_range.txt",
+    "moon_range.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/moon_k.py range 8 > tests/repro/p3/mercury-coefficients/moon_range.txt(回りの表は、range 8 を rates に、moon_range を moon_rates に替える —— 114 秒)",
+   "sec": 165,
+   "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "余計な回りは測地歳差の 0.064 倍、往復の残りは 20 cm、と走らせる前に置いた。K0 の行は、前から見ていた。",
+   "conditions": "点の 3 体(太陽・地球・月)・一次(1/c²)・木星ほかの惑星・天体の形・潮汐は入れていない。相手は 1PN の 3 体の式。比べる量は、地球の中心と月の中心の間を光が往復した時間を、地球の時計で読んだ長さ。1 日 1 点。天体の GM と軌道の要素は、文献の値・原典は未照合。回りは 37.2 年、往復は 8 年。最後の列の幾つかは、繰り返しが収まり切っていない(記録の〈収束〉の欄)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/two.c",
+   "records": [
+    "second/two.txt"
+   ],
+   "run": "D=$(mktemp -d) && gcc -O2 -o $D/two tests/repro/p3/mercury-coefficients/second/two.c -lm && $D/two > tests/repro/p3/mercury-coefficients/second/two.txt",
+   "sec": 1,
+   "runtime": "gcc 13.3.0",
+   "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+   "prior": "もう見ていた数",
+   "priorNote": "前の計算の数を見た後の、別の台本での追試。合う・合わないの線(15 %)は、走らせる前に置いた。",
+   "conditions": "試験粒子・離心率 0.05・0.2056・0.6・1 周",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/orb.c",
+   "records": [],
+   "run": "second/range.py が、一時の階で組んで読む",
+   "sec": 0,
+   "runtime": "gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "前の計算の数を見た後の、別の台本での追試。合う・合わないの線(15 %)は、走らせる前に置いた。",
+   "conditions": "second/range.py の行と同じ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(second/range.pyの中)"
+  },
+  {
+   "file": "second/range.py",
+   "records": [
+    "second/range.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/second/range.py > tests/repro/p3/mercury-coefficients/second/range.txt",
+   "sec": 20,
+   "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "前の計算の数を見た後の、別の台本での追試。合う・合わないの線(15 %)は、走らせる前に置いた。",
+   "conditions": "要素は J2000 の平均の要素(文献の値・原典は未照合)・惑星どうしの引力なし・時刻は乱数 3 通り・往復の光・非線形の繰り返し。火星だけの行は、条件が悪く、数として使わない",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。n=0 の 1 行のほかは、前の記録と 1 字も違わない。n=0 の行は、前の記録が、係数の書き間違い(Λ −10)を直す前の物(8600.64 m)だったので、今の台本(Λ −6)の数(401.09 m)を置いた"
+  },
+  {
+   "file": "second/extra.py",
+   "records": [
+    "second/extra.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/second/extra.py > tests/repro/p3/mercury-coefficients/second/extra.txt",
+   "sec": 12,
+   "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "前の計算の数を見た後の、別の台本での追試。合う・合わないの線(15 %)は、走らせる前に置いた。 この走りは、range.py の後の足しで、列の幾つかは先に宣言していない。",
+   "conditions": "second/range.py と同じ。質量の読みの表は、手の式",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  }
+ ]
+}
