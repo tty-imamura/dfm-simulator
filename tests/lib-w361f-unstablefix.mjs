@@ -37,6 +37,9 @@ export const LIST = Object.freeze({
   'exp-w370f-keplerdesk.mjs': 'one',   // 第370便f の器(一行の型)
   'exp-w372b-ring.mjs': 'pass',   // 第372便b の器(渡す型)
   'exp-w373a-wholerot.mjs': 'one', 'exp-w373a-pairk.mjs': 'one', 'exp-w373a-planetk.mjs': 'one', 'exp-w373a-ringhist.mjs': 'one', 'exp-w373a-teleaberr.mjs': 'one',   // 第373便a の器(一行の型)
+  'exp-w373d-boxmove.mjs': 'pass',   // 第373便d の器(渡す型)
+  'exp-w373d-pairsym.mjs': 'pass',   // 第373便d の器(渡す型)
+  'exp-w373d-psrshape.mjs': 'pass',   // 第373便d の器(渡す型)
 });
 export const FIXED_361F = Object.freeze(Object.keys(LIST).filter((n) => LIST[n] === 'two'));
 export const GATE_LINE = '  if (!out.ok) process.exitCode = 1;';

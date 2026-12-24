@@ -2320,6 +2320,13 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.wholerot373a behavior.pairk373a beh
 #   tests/repro/ のファイルを足した・替えた後は、先に node tools/repro-manifest.mjs --write で目録を作り直す
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.repro373 docs.repro373"
 # ==== 第373便c の塊(ここまで)====
+# ==== 第373便d の塊(ここから)====
+# 第373便d(統括の検証項目 R595 —— 計算の核を変えない本): 本 1 冊ごとの behavior と、在る本だけを見る docs.books373d
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.books373d"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxmove373d"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pairsym373d"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.psrshape373d"
+# ==== 第373便d の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

@@ -36,20 +36,20 @@
   "X_k を維持して c_0 を合わせる"
  ],
  "tally": {
-  "builtin": 192,
+  "builtin": 195,
   "retired": 61,
-  "live": 131,
+  "live": 134,
   "bySat": {
    "live:ng:gZeroXNonZero": 31,
    "live:ng:mismatch": 38,
-   "live:ok:within": 60,
+   "live:ok:within": 62,
    "retired:ng:mismatch": 25,
    "retired:ok:within": 36,
-   "live:ok:zeroExact": 2
+   "live:ok:zeroExact": 3
   },
   "byClass": {
    "X_k を維持して G_0 を合わせる": 8,
-   "X_k = G_0/c_0²": 122,
+   "X_k = G_0/c_0²": 125,
    "X_k を維持して c_0 を合わせる": 1
   },
   "undecided": [
@@ -19952,6 +19952,135 @@
    "class": "X_k = G_0/c_0²",
    "basis": "satisfied",
    "reason": "画面のアナログの宣言が X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)",
+   "undecided": false
+  },
+  {
+   "id": "boxmove",
+   "emoji": "🚃",
+   "group": "箱宇宙の実験",
+   "retired": false,
+   "sampleClass": "principle",
+   "scaleTier": "cosmic",
+   "realUnits": false,
+   "G": 0,
+   "c": 30,
+   "X": 0,
+   "declared": {
+    "G": true,
+    "c": true,
+    "X": true
+   },
+   "lock": {
+    "ok": true,
+    "reason": "zeroExact",
+    "tgt": 0,
+    "rel": null,
+    "bitSame": true
+   },
+   "builtSame": true,
+   "lockAfterLoad": true,
+   "uses": {
+    "activeParams": [],
+    "rays": false,
+    "photonEmit": false,
+    "qLock": false,
+    "geoPN": 0,
+    "claims": 0,
+    "obsCard": 0,
+    "observedGc": false
+   },
+   "objective": null,
+   "calibration": null,
+   "calibrationPopulation": false,
+   "class": "X_k = G_0/c_0²",
+   "basis": "satisfied",
+   "reason": "G_0 = 0・X_k = 0(時空効果なし)で導出値そのもの —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)。第373便d で足した本(測りは無い —— 満たす本)",
+   "undecided": false
+  },
+  {
+   "id": "binarySymmetricEqualInertial3d",
+   "emoji": "👯",
+   "group": "運動と時空",
+   "retired": false,
+   "sampleClass": "principle",
+   "scaleTier": "stellar",
+   "realUnits": false,
+   "G": 1,
+   "c": 30,
+   "X": 0.0011111111111111111,
+   "declared": {
+    "G": true,
+    "c": true,
+    "X": true
+   },
+   "lock": {
+    "ok": true,
+    "reason": "within",
+    "tgt": 0.0011111111111111111,
+    "rel": 0,
+    "bitSame": true
+   },
+   "builtSame": true,
+   "lockAfterLoad": true,
+   "uses": {
+    "activeParams": [],
+    "rays": false,
+    "photonEmit": false,
+    "qLock": false,
+    "geoPN": 3,
+    "claims": 0,
+    "obsCard": 4,
+    "observedGc": false
+   },
+   "objective": null,
+   "calibration": null,
+   "calibrationPopulation": false,
+   "class": "X_k = G_0/c_0²",
+   "basis": "satisfied",
+   "reason": "画面のアナログの宣言が X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)。第373便d で足した本(測りは無い —— 満たす本)",
+   "undecided": false
+  },
+  {
+   "id": "binaryPulsarShapeInertial3d",
+   "emoji": "♎",
+   "group": "運動と時空",
+   "retired": false,
+   "sampleClass": "principle",
+   "scaleTier": "stellar",
+   "realUnits": false,
+   "G": 1,
+   "c": 30,
+   "X": 0.0011111111111111111,
+   "declared": {
+    "G": true,
+    "c": true,
+    "X": true
+   },
+   "lock": {
+    "ok": true,
+    "reason": "within",
+    "tgt": 0.0011111111111111111,
+    "rel": 0,
+    "bitSame": true
+   },
+   "builtSame": true,
+   "lockAfterLoad": true,
+   "uses": {
+    "activeParams": [],
+    "rays": false,
+    "photonEmit": false,
+    "qLock": false,
+    "geoPN": 3,
+    "claims": 0,
+    "obsCard": 4,
+    "observedGc": false
+   },
+   "objective": null,
+   "calibration": null,
+   "calibrationPopulation": false,
+   "class": "X_k = G_0/c_0²",
+   "basis": "satisfied",
+   "reason": "画面のアナログの宣言が X_k = G_0/c_0² —— 既に満たす(読み込みで自動 ON・値は 1 bit も変わらない)。第373便d で足した本(測りは無い —— 満たす本)",
    "undecided": false
   }
  ]

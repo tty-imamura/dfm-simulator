@@ -4018,6 +4018,24 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/teleaberr-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },
     note: '第373便a: 年周・日周・腕(置き方 2 × 冪 3)・はっきりした境・口径の像・別に書いた計算・変異(速さの一次の形・1 回で切り替わる置き方の時だけの数)' }),
   // ==== 第373便a の塊(ここまで)====
+  // ==== 第373便d の塊(ここから)====
+  // ---- 第373便d(統括の検証項目 R595): 計算の核を変えない本の器(1 冊 1 段 —— 本を外す時は、その段も一緒に外せる)
+  S('boxmove-373d', 'node tests/exp-w373d-boxmove.mjs', ['tests/out/boxmove-w373d.json'], 3, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/boxmove-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 箱だけが移動する本 🚃 の遅れと、移動と回転を同時にした写しの閉じた式(Node だけ・html を読む・計算の核は変えない)' }),
+  S('pairsym-373d', 'node tests/exp-w373d-pairsym.mjs', ['tests/out/pairsym-w373d.json'], 20, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/pairsym-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 局所重力を対称に置いた等質量の 2 体 👯 の、近点の移動の比(h・h/2・h/4)と、受ける側の写し(Node だけ・html を読む・計算の核は変えない)' }),
+  S('psrshape-373d', 'node tests/exp-w373d-psrshape.mjs', ['tests/out/psrshape-w373d.json'], 33, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/psrshape-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 二重パルサーの質量比と離心率だけを借りた 2 体 ♎ の、近点の移動の比(h・h/2・h/4)と、変異の写し 3 つ(Node だけ・html を読む・計算の核は変えない)' }),
+  // ==== 第373便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

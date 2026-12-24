@@ -1382,6 +1382,18 @@
     "state": "lags within 1e-3 of declared (6 masses); empty-box light turns with the box (3.6e-4 of Ω·Δt); kF0 1.86"
    }
   },
+  "boxmove": {
+   "purpose": "箱だけを移動し、粒の遅れを、自分の重みの分 1−χ と比べる",
+   "objective": "met",
+   "state": "遅れ 0.6098(質量 2000)・0.1350(200)・式との差は最大 1.2e-4・共に動く粒は 6e-5・破線の円は動かない(表示だけ)",
+   "evidence": [
+    "tests/out/boxmove-w373d.json"
+   ],
+   "en": {
+    "purpose": "Move only the box; compare each particle's lag with 1−χ",
+    "state": "lag 0.6098 (mass 2000), 0.1350 (200), within 1.2e-4 of the formula; co-moving 6e-5; dashed circle stays"
+   }
+  },
   "boxexpand": {
    "purpose": "膨張させた壁に内側がどこまで追随するかを測る",
    "objective": "met",
@@ -2130,6 +2142,30 @@
    "en": {
     "purpose": "geoPN=3 3D binary check sample (mass ratio 1:3): the apsidal-shift ratio moves with the mass ratio",
     "state": "ratio 1.2498 (h/4, c0 = 30); 1 + (4/3)eta = 1.25000"
+   }
+  },
+  "binarySymmetricEqualInertial3d": {
+   "purpose": "等質量の 2 体の局所重力を対称に置き、近点移動を 1PN と比べる",
+   "objective": "met",
+   "state": "1PN との比 1.0014・1.0002・0.9998(h・h/2・h/4)・♊(受ける側)1.3331・観測との照合ではない・置き方は選んでいない",
+   "evidence": [
+    "tests/out/pairsym-w373d.json"
+   ],
+   "en": {
+    "purpose": "Equal-mass pair, symmetric local gravity; apsidal shift vs 1PN",
+    "state": "ratio to 1PN 1.0014, 1.0002, 0.9998 (h, h/2, h/4); ♊ 1.3331; no observation check; placement not chosen"
+   }
+  },
+  "binaryPulsarShapeInertial3d": {
+   "purpose": "二重パルサーの質量比と離心率だけを借り、受ける側の置き方の近点の移動を見る",
+   "objective": "partial",
+   "state": "1PN との比 1.3335・1.3329・1.3328(h・h/2・h/4)= 22.53 度/年で、文献の値 16.90(未照合)と合わない",
+   "evidence": [
+    "tests/out/psrshape-w373d.json"
+   ],
+   "en": {
+    "purpose": "Double-pulsar mass ratio and eccentricity; receiver placement",
+    "state": "ratio to 1PN 1.3328 (h/4), i.e. 22.53 deg/yr; disagrees with the literature 16.90 (not cross-checked)"
    }
   },
   "siriusABInertial3d": {
@@ -3578,6 +3614,20 @@
   "w324b": "第324便b(決断事項 AN514・AN515・統括の検証項目 R280): 内蔵の 2 本(🔸📟 —— claims なし)に、その本を読み込み・受理・步で試験している QA の id を足した(behavior.obsSpin324b —— allPresets().find で本を引き受理・60 步のビットと源の J の読み口を照合・docs.obsSpin324b —— 正本の表と本の文の数)",
   "w339a": "第339便a(原仮定者の回答 AN712・統括の検証項目 R355): 内蔵の 1 本(🛟 —— claims なし)に、その本を読み込み・受理・步で試験している QA の id を足した(behavior.rotvert339a —— allPresets().find で本を引き受理・鍵 ON と鍵 OFF の写しの步・lib との点の照合・docs.rotvert339a —— 正本の表と節)",
   "w357d": "第357便d(統括の検証項目 R525): 内蔵の 1 本(☝️ —— claims なし)に、その本を読み込み・受理・步で試験している QA の id を足した(behavior.boxone357d —— allPresets().find で本を引き受理・並進ありと並進を引いた写しの 600 步・走り直しの指紋・保存・docs.boxone357d —— 正本の門と本の文と節)",
-  "w357e": "第357便e(統括の検証項目 R526): 内蔵の 1 本(👥 —— claims なし)に、その本を読み込み・受理・步で試験している QA の id を足した(behavior.twobody357e —— allPresets().find で本を引き受理・数え上げと背景のビット・共通の並進・引きずりと局所重力の比・質量比の列・走り直し・docs.twobody357e —— 正本の門と本の文と節)"
+  "w357e": "第357便e(統括の検証項目 R526): 内蔵の 1 本(👥 —— claims なし)に、その本を読み込み・受理・步で試験している QA の id を足した(behavior.twobody357e —— allPresets().find で本を引き受理・数え上げと背景のビット・共通の並進・引きずりと局所重力の比・質量比の列・走り直し・docs.twobody357e —— 正本の門と本の文と節)",
+  "behavior.boxmove373d": [
+   "boxmove"
+  ],
+  "behavior.pairsym373d": [
+   "binarySymmetricEqualInertial3d"
+  ],
+  "behavior.psrshape373d": [
+   "binaryPulsarShapeInertial3d"
+  ],
+  "docs.books373d": [
+   "boxmove",
+   "binarySymmetricEqualInertial3d",
+   "binaryPulsarShapeInertial3d"
+  ]
  }
 }
