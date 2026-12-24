@@ -30348,6 +30348,14 @@ r=x_j−x_i・V は相対速度(velocity:"v" は v_j−v_i〔既定〕・"xdot" 
 
 慣性引きずりは 🔄・📒 が在位に加わった(21 → 23)。三次元の有効化した軸は 🔄 の受け手 1・📒 の 5 体(在位の本 12 → 14・在位の body 宣言 35 → 41・全 body 宣言 120 → 126)。明示潮汐と天体の潮汐は 📒 が在位で初めての本(在位 0 → 1 —— 退役の 🌜 は前のまま)。正本 `tests/out/corecensus-w293c.json` は第368便の鎖が作り直す(段 corecensus293)。
 
+**第373便の更新(統合の後の直し —— 鎖の前に、鎖が作り直す正本の行を同じ器の棚卸しで引いた)。** 第373便d の内蔵の本 👯 binarySymmetricEqualInertial3d と ♎ binaryPulsarShapeInertial3d(どちらも三次元 —— `relativeDrag.law:"inertial"`)・🚃 boxmove(二次元の箱)を足した。いまの html を器 `tests/exp-w293c-corecensus.mjs` で数えると、次の 1 行が動く(他の行は上の表のまま —— 3 本とも core・layers・dragCore を宣言しない):
+
+| 経路(鍵) | 在位の本 | 退役の本 | 在位の body 宣言 | 全 body 宣言 |
+|---|---|---|---|---|
+| 慣性引きずり `relativeDrag.law:"inertial"` | 25 | 11 | 25 | 36 |
+
+慣性引きずりは 👯・♎ が在位に加わった(23 → 25)。🚃 は慣性引きずりを宣言しない。正本 `tests/out/corecensus-w293c.json` は第373便の鎖が作り直す(段 corecensus293)。
+
 html の本文で `core:{` を含む在位の本は 19 本だが、body に宣言しているのは **15 本(18 body)** である。残る 4 本のうち 🧮 psrJ1757DFM・🩺 psrJ1946DFM・⏰ gw150914Merge4s は `massCalibration.history.core`(第285便f・第288便b で外した補正コアの履歴 —— build は読まない)、🌫️ collapse は隣の 🥚 の説明のコメントで、どれもコアなし対照の対象にならない(較正の在位 4 本のうち比べられるのは 📿 psrB1534 だけ)。置換の 6 項(`HP.coreV2ReplaceReport`)は在位の 18 body のうち置換可 4(📿 2・🏮・🛸)で、残りは m・R を build が導く(needsResolve)・Rc≥R(🦀)・殻項の差(🥀)・K_cs(🛞)で不可。
 
 **⑤ コアなし対照**(2000 步・dt 0.016。正本 `control.rows`)。8 量の欄は最大差(粒子数が同じ步だけ)。「融合/分裂/放出」は 2000 步の件数(コアあり / なし)。T_obs・Q は参考の観測層。
