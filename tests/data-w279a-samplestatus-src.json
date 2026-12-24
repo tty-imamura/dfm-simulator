@@ -876,13 +876,13 @@
   "mercury": {
    "purpose": "測地線 1PN の有無で近日点前進を比べる",
    "objective": "met",
-   "state": "基線差引の比 2.98 が理論 3±0.6 内",
+   "state": "基線差引の比 3.01(近日点の角を歩みの点で拾う読み方)が理論 3±0.6 内",
    "evidence": [
     "behavior.mercury-builtin"
    ],
    "en": {
     "purpose": "Compare perihelion advance with and without the geodesic 1PN term",
-    "state": "the baseline-subtracted ratio 2.98 lies within the theoretical 3±0.6"
+    "state": "the baseline-subtracted ratio 3.01 (perihelion read at step points) lies within the theoretical 3±0.6"
    }
   },
   "saturn": {
@@ -912,13 +912,13 @@
   "binary": {
    "purpose": "連星の間隔と周連星円盤を保つ",
    "objective": "met",
-   "state": "間隔 122.9・円盤 240/240 残存が門内",
+   "state": "間隔 125.0・円盤 240/240 残存が門内",
    "evidence": [
     "behavior.binary"
    ],
    "en": {
     "purpose": "Keep a binary's separation and its circumbinary disc",
-    "state": "separation 122.9 and 240/240 disc particles retained pass the gate"
+    "state": "separation 125.0 and 240/240 disc particles retained pass the gate"
    }
   },
   "fig8": {
@@ -1360,13 +1360,13 @@
   "boxtrans": {
    "purpose": "並進する箱の中で共動と時計を比べる",
    "objective": "met",
-   "state": "共動 τ/t 0.9994・固有運動 0.9881 が門内",
+   "state": "共動 τ/t 1.0000・固有運動 0.9887 が門内",
    "evidence": [
     "box.trans-clocks"
    ],
    "en": {
     "purpose": "Compare co-motion and clocks inside a translating box",
-    "state": "co-moving τ/t 0.9994 and peculiar motion 0.9881 pass the gate"
+    "state": "co-moving τ/t 1.0000 and peculiar motion 0.9887 pass the gate"
    }
   },
   "boxrot": {

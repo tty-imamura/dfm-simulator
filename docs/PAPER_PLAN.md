@@ -183,6 +183,7 @@
 | `Shapiro delay (idealized Cassini-conjunction geometry: $r_1 = 1\,$AU, $r_2 = 8.43\,$AU, $b = R_\odot$, round trip)` | `$(4GM_\odot/c^3)\ln(4r_1r_2/b^2) \approx 281\ \mu$s` | `Cassini radio links constrain the PPN coefficient of this formula: $\gamma - 1 = (2.1 \pm 2.3)\times10^{-5}$~\cite{Bertotti2003}` | `formula-level agreement` | 文献の値・未照合 |
 | `Mercury perihelion advance (main term $+42.98''$/century)` | `base dynamics: static field $0$ (Newtonian reduction), E6$'$ gives only a Lense--Thirring-sign regression; geodesic option E12: $+42.98''$/century ($\beta = \gamma = 1$, Sec.~\ref{sec:e12})` | `$+42.98''$/century` | `\textbf{not reproduced} by E1$'$--E11; recovered by E12` | 文献の値・未照合(この行に出典の字は無い) |
 - 第369便p の更新: 上の表 2c は、第356便a の時の版の原稿の字のまま(検査が逐語で読む写し —— 字は変えていない)。今の原稿の照合の表の DFM の欄は、`$+38.6\ \mu$s/day (gravity $+45.7$, motion $-7.1$; inputs in Table~\ref{tab:inputs})`・`$4GM_\odot/(c^2R_\odot) = 1.7510''$ (no additional parameter)`(PHYSICS〔第369便p〕)。
+- 第373便e の注: 上の表 2c のシャピロ遅延の行の `idealized Cassini-conjunction geometry` と、下の表 2d の `$r_2$ (Saturn)` は、原稿の字の写し(検査が逐語で読むので、字は変えていない)。いまの読みは、配置は仮の物(カッシーニの上合の配置そのものではない)・r₂ = 8.43 AU は太陽からの距離として仮に置いた値(探査機の合では、8.43 AU は地球からの距離 —— 文献の値・未照合)。式・入力・約 281 μs は変わらない(PHYSICS〔第373便e〕)。
 
 **表 2d 入力の表の写し(今の版の原稿の付録の入力の表と SI の表の字のまま —— 原稿に字の無い値は「未」)。**
 
