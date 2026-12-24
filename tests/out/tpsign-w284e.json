@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第284便e",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-21T23:26:42.519Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:28:39.634Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732798,
-    "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
-    "mtime": "2026-12-21T23:11:54.313Z"
+    "bytes": 1734314,
+    "sha256": "9086a16c1ff5443ee4b994c6afcd599cf85a6e09235d0a058a94534ba90e4b39",
+    "mtime": "2026-12-24T07:17:19.639Z"
    }
   ],
   "code": [
@@ -24,31 +24,31 @@
     "file": "tests/exp-w284e-tpsign.mjs",
     "bytes": 16799,
     "sha256": "ff45be9de88b0dcc01effa396e0a2f8ae88348fec9a463a29a7c3d9e80b48bc6",
-    "mtime": "2026-12-21T14:19:39.775Z"
+    "mtime": "2026-12-23T23:38:29.622Z"
    },
    {
     "file": "tests/lib-w283c-calstages.mjs",
     "bytes": 39201,
     "sha256": "c6e9b7ef66592b357bc0931831642147d75072bbc73ef16e99cb8ef0b4376c79",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.678Z"
    },
    {
     "file": "tests/exp-w249b-calaudit.mjs",
     "bytes": 367425,
     "sha256": "b156938d6623b2a367612e2440e8c696c5e5a1b348dec7667659f545527d59b4",
-    "mtime": "2026-12-21T14:19:39.755Z"
+    "mtime": "2026-12-23T23:38:29.602Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.674Z"
    }
   ],
   "codeSha256": "256cce544dca4d92633f301923ba885c47ee487a1525e5b8396fdc6f7b7c5650",
@@ -96,14 +96,14 @@
    ],
    "names": 1338,
    "segments": 1169,
-   "closureShare": 0.2786
+   "closureShare": 0.2778
   },
-  "scopeSha256": "83b030334b35de94938140d7832bf7bc2026f4424aed7cca72bdf70aa6f3bbbf",
+  "scopeSha256": "4117427e7b954fbe70c1babc30ad39e3328a79ed9283ac4a0f389c9b28be9a7c",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "2cd096d92681c3d8351d7bd752a55143388c3b7f6b2f10e707d4f547ea48ac6c",
+    "stableSha256": "7b2f56d5395d38c61905d1bce2a8bd0327262c68843e703c97ce2f242710e178",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -211,15 +211,15 @@
  "after": {
   "source": "canon",
   "file": "tests/out/calaudit-w249.json",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "when": "2026-12-21T23:11:54.124Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "when": "2026-12-24T07:17:19.504Z",
   "canonFourValues": {
    "合": 0,
    "量限定合": 2,
    "否": 1,
    "保留": 16
   },
-  "wallSec": 0.012
+  "wallSec": 0.008
  },
  "signed": {
   "solarInner": {
@@ -592,7 +592,7 @@
       "needPeriastra": 20,
       "periastraOk": false,
       "stoppedBy": "declared-max-steps",
-      "wallSec": 45.604,
+      "wallSec": 34.111,
       "tags": [
        "dt"
       ],
@@ -807,7 +807,7 @@
       "needPeriastra": 20,
       "periastraOk": false,
       "stoppedBy": "declared-max-steps",
-      "wallSec": 85.138,
+      "wallSec": 78.794,
       "tags": [
        "dt"
       ],
@@ -975,5 +975,5 @@
    "decideNext": "必要な窓(近点数)と誤差予算"
   }
  ],
- "elapsedS": 0.337
+ "elapsedS": 0.104
 }

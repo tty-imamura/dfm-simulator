@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第282便a(原仮定者の裁定(第72報)②③⑤⑥・R77/R78 —— 較正契約の 3 系統と f=1 の棚卸し)",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-21T23:16:10.575Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:31:44.883Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732798,
-    "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
-    "mtime": "2026-12-21T23:11:54.313Z"
+    "bytes": 1734314,
+    "sha256": "9086a16c1ff5443ee4b994c6afcd599cf85a6e09235d0a058a94534ba90e4b39",
+    "mtime": "2026-12-24T07:17:19.639Z"
    }
   ],
   "code": [
@@ -24,19 +24,19 @@
     "file": "tests/exp-w282a-calcontract.mjs",
     "bytes": 23707,
     "sha256": "45c81c3b45a942c825547f1b6cf1b3ce675eed9f1045a79dfe42aa57f53e058a",
-    "mtime": "2026-12-21T14:19:39.771Z"
+    "mtime": "2026-12-23T23:38:29.618Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.674Z"
    }
   ],
   "codeSha256": "9717abe447822e682a584b0915c0a1c1066d83829dca1c80480051d098f86805",
@@ -66,14 +66,14 @@
    ],
    "names": 1341,
    "segments": 1172,
-   "closureShare": 0.2805
+   "closureShare": 0.2797
   },
-  "scopeSha256": "e5f82c7c322ce559bcd2c9a021b7cd0674d0d3906630342d410860e22a618365",
+  "scopeSha256": "4d3343b568d800e3ffbea243561dd43217c052fe9b1f2b28d60e26d5d6c26dc0",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "2cd096d92681c3d8351d7bd752a55143388c3b7f6b2f10e707d4f547ea48ac6c",
+    "stableSha256": "7b2f56d5395d38c61905d1bce2a8bd0327262c68843e703c97ce2f242710e178",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -315,7 +315,7 @@
    }
   }
  },
- "nPresets": 192,
+ "nPresets": 195,
  "rows": [
   {
    "id": "gclock",
@@ -518,6 +518,28 @@
   {
    "id": "boxrot",
    "emoji": "🌀",
+   "sampleClass": "principle",
+   "oldPopulation": false,
+   "system": "outside",
+   "target": null,
+   "kFrame": 1,
+   "geoPN": 0,
+   "frameWeight": "pull",
+   "lambdaPN": 1,
+   "fDeclared": null,
+   "law": null,
+   "fEffective": null,
+   "fRatios": null,
+   "fSource": "出典不明",
+   "fSourceKind": "unknown",
+   "lawVersion": "kF1・geoPN0・pull・f=出典不明",
+   "observables": [],
+   "oldVerdict4": null,
+   "oldRepresentative": null
+  },
+  {
+   "id": "boxmove",
+   "emoji": "🚃",
    "sampleClass": "principle",
    "oldPopulation": false,
    "system": "outside",
@@ -3988,6 +4010,50 @@
    "oldRepresentative": null
   },
   {
+   "id": "binarySymmetricEqualInertial3d",
+   "emoji": "👯",
+   "sampleClass": "principle",
+   "oldPopulation": false,
+   "system": "outside",
+   "target": null,
+   "kFrame": 0,
+   "geoPN": 3,
+   "frameWeight": "pull",
+   "lambdaPN": 0,
+   "fDeclared": null,
+   "law": null,
+   "fEffective": null,
+   "fRatios": null,
+   "fSource": "出典不明",
+   "fSourceKind": "unknown",
+   "lawVersion": "kF0・geoPN3・pull・f=出典不明・λ_PN=0",
+   "observables": [],
+   "oldVerdict4": null,
+   "oldRepresentative": null
+  },
+  {
+   "id": "binaryPulsarShapeInertial3d",
+   "emoji": "♎",
+   "sampleClass": "principle",
+   "oldPopulation": false,
+   "system": "outside",
+   "target": null,
+   "kFrame": 0,
+   "geoPN": 3,
+   "frameWeight": "pull",
+   "lambdaPN": 0,
+   "fDeclared": null,
+   "law": null,
+   "fEffective": null,
+   "fRatios": null,
+   "fSource": "出典不明",
+   "fSourceKind": "unknown",
+   "lawVersion": "kF0・geoPN3・pull・f=出典不明・λ_PN=0",
+   "observables": [],
+   "oldVerdict4": null,
+   "oldRepresentative": null
+  },
+  {
    "id": "boxBinaryToy",
    "emoji": "🫂",
    "sampleClass": "principle",
@@ -4940,27 +5006,27 @@
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28413,
+    "line": 28503,
     "text": "// **sampleClass:\"calibration\" では拒否**(現実較正の受理契約は内蔵のまま 0.01)",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28603,
+    "line": 28693,
     "text": "//   `modeSaveWarnings` の \"kFrameFraction\" と同じ文)を出す。較正クラス(sampleClass:\"calibration\")でも同じ(受理して警告)。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28612,
+    "line": 28702,
     "text": "//   (a) `sampleClass:\"calibration\"` では**拒否**(検証エラー)—— トイを現実較正に混ぜない",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 28623,
+    "line": 28713,
     "text": "//   **(a) は迂回しない** —— `sampleClass:\"calibration\"` では geoPN=3 も toyAllowDrag も拒否する。",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    },
    {
-    "line": 43309,
+    "line": 43399,
     "text": "//   calTarget … sampleClass:\"calibration\" の宣言(分類の「現実較正」DFM 版・kF0 版の両方)。**較正の対象であって合格ではない**",
     "reason": "検証器・受理契約のコメント(プリセットではない)"
    }
@@ -5222,7 +5288,7 @@
   },
   "outside": {
    "system": "outside",
-   "population": 114,
+   "population": 117,
    "ids": [
     "gclock",
     "grcal",
@@ -5234,6 +5300,7 @@
     "boxone",
     "boxtrans",
     "boxrot",
+    "boxmove",
     "boxexpand",
     "boxcomoving",
     "boxbound",
@@ -5315,6 +5382,8 @@
     "twoBodyOnly3d",
     "binaryCheckEqualInertial3d",
     "binaryCheckRatio3Inertial3d",
+    "binarySymmetricEqualInertial3d",
+    "binaryPulsarShapeInertial3d",
     "boxBinaryToy",
     "spaceMeshBinaryToy",
     "saturn",
@@ -5341,19 +5410,19 @@
    ],
    "oldPopulationMembers": 0,
    "byTarget": {
-    "—": 114
+    "—": 117
    },
    "lawVersions": {
     "kF0・geoPN1・share・f=出典不明": 14,
     "kF0・geoPN0・share・f=出典不明": 26,
     "kF1・geoPN0・share・f=出典不明": 27,
-    "kF1・geoPN0・pull・f=出典不明": 5,
+    "kF1・geoPN0・pull・f=出典不明": 6,
     "kF1・geoPN2・pull・f=1・λ_PN=0": 1,
     "kF0・geoPN3・share・f=出典不明・λ_PN=0": 19,
     "kF0・geoPN1・pull・f=出典不明": 1,
     "kF1・geoPN2・share・f=出典不明・λ_PN=0": 2,
     "kF0・geoPN4・share・f=出典不明・λ_PN=0": 8,
-    "kF0・geoPN3・pull・f=出典不明・λ_PN=0": 8,
+    "kF0・geoPN3・pull・f=出典不明・λ_PN=0": 10,
     "kF0・geoPN4・pull・f=出典不明・λ_PN=0": 1,
     "kF0・geoPN0・pull・f=出典不明・CF": 1,
     "kF0・geoPN0・share・f=出典不明・λ_PN=0": 1
