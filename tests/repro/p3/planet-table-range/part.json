@@ -1,0 +1,177 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p3/planet-table-range",
+ "title": "惑星の測距の模擬 —— 今の計算と 1PN の式の差は、初めの状態を決め直しても残るか",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。2 つの式の差を、式で作った測距の上で数えた物で、実の測距へ当てた残りではない。",
+  "〈今の計算〉= 公開のアプリの慣性決定力の組(取り分 10ψ・局所重力の次数 2・受け手の置き方)を一次の係数に直した (−14, 10, 0, 0)。〈1PN〉= (−4, 4, 1, 0)。",
+  "惑星ごとの近点・k・長半径・周期の表は、ここに写していない —— tests/exp-w373a-planetk.mjs と、その正本を見る。",
+  "出た数(rangefit3d): 水星(4 年)・金星・火星の初めの状態と太陽の GM を同時に決め直した残りは 2.498・2.024・0.898 km、3 つ合わせて 1.478 km。光の道の式も同じだけ動径へずらすと 0.091・0.026・0.035 km、合わせて 0.047 km。惑星どうしの引力を入れた別の計算(second/fit.py)では 1.429 km と 0.048 km。",
+  "測っていない事: 実の観測の時刻と重み・小惑星・地上の局の位置・太陽のプラズマ・二次(1/c⁴)の項。",
+  "走らせると、横の記録を書き直す。違いは git diff で見る。"
+ ],
+ "parts": [
+  {
+   "file": "rangefit3d.py",
+   "records": [
+    "rangefit3d_h0.25.json"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/rangefit3d.py",
+   "sec": 16,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "一次(1/c²)の線形の式。参照の道は、公開の J2000 の状態(tests/data-w318c-solar16-input.json)からの、太陽のまわりの楕円で、惑星どうしの引力は入れていない。測距の時刻は、年の範囲と点の数を置いて乱数(種 1)で引いた物で、実の観測の時刻の表ではない。太陽から 5 度以内は外す。刻み 0.25 日",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "checks.py",
+   "records": [
+    "checks.json"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/checks.py",
+   "sec": 14,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "一次(1/c²)の線形の式。参照の道は、公開の J2000 の状態(tests/data-w318c-solar16-input.json)からの、太陽のまわりの楕円で、惑星どうしの引力は入れていない。測距の時刻は、年の範囲と点の数を置いて乱数(種 1)で引いた物で、実の観測の時刻の表ではない。太陽から 5 度以内は外す。刻み 0.25 日。替えた条件: 刻み 0.5 日・光のずらしの量・種 2〜6・日心の位置で見た残り",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "extra.py",
+   "records": [
+    "extra.txt"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/extra.py > tests/repro/p3/planet-table-range/extra.txt",
+   "sec": 14,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "一次(1/c²)の線形の式。参照の道は、公開の J2000 の状態(tests/data-w318c-solar16-input.json)からの、太陽のまわりの楕円で、惑星どうしの引力は入れていない。測距の時刻は、年の範囲と点の数を置いて乱数(種 1)で引いた物で、実の観測の時刻の表ではない。太陽から 5 度以内は外す。刻み 0.25 日。替えた条件: 最小二乗の打ち切り 10⁻⁹〜10⁻¹³・惑星の組・位相ごとの平均",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "thirdcoef.py",
+   "records": [
+    "thirdcoef.txt"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/thirdcoef.py > tests/repro/p3/planet-table-range/thirdcoef.txt",
+   "sec": 8,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "一次(1/c²)の線形の式。参照の道は、公開の J2000 の状態(tests/data-w318c-solar16-input.json)からの、太陽のまわりの楕円で、惑星どうしの引力は入れていない。測距の時刻は、年の範囲と点の数を置いて乱数(種 1)で引いた物で、実の観測の時刻の表ではない。太陽から 5 度以内は外す。刻み 0.25 日。近点の比と k の、どちらも変えない向き (−2, −1, 2) へ 1 目盛り動かした時の残り",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "twobody_k.c",
+   "records": [
+    "twobody_k.csv"
+   ],
+   "run": "D=$(mktemp -d) && gcc -O2 -o $D/tb tests/repro/p3/planet-table-range/twobody_k.c -lm && $D/tb > tests/repro/p3/planet-table-range/twobody_k.csv",
+   "sec": 3,
+   "runtime": "gcc 13.3.0",
+   "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "2 体・質量比 0・1/100・1/10・1/3・1 と、離心率 0.05・0.2・0.2056・0.5・0.9068。近点は 1 周の間。GM/c² を 2 回半分にして 0 へ延ばす。離心率 0.9068 では、刻みの誤差が近点の比に 0.003 残る",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/fit.py",
+   "records": [
+    "second/fit_pert.json"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/second/fit.py 0.5 1 tests/repro/p3/planet-table-range/second/fit_pert.json",
+   "sec": 202,
+   "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "一次(1/c²)の補正を太陽の項だけに入れた、太陽 + 6 惑星の走り。惑星どうしはニュートンの引力。刻み 0.5 日(外挿の積み方)。測距の時刻は、年の範囲と点の数を置いて乱数で引いた物(種 77)。合わせは、非線形の繰り返し 4 回と、弱い縛り",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/var.py",
+   "records": [
+    "second/var_nopert.txt",
+    "second/var_pert.txt"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/second/var.py 0.5 0 - 77 > tests/repro/p3/planet-table-range/second/var_nopert.txt; python3 -B tests/repro/p3/planet-table-range/second/var.py 0.5 1 - 5 6 > tests/repro/p3/planet-table-range/second/var_pert.txt",
+   "sec": 327,
+   "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "一次(1/c²)の補正を太陽の項だけに入れた、太陽 + 6 惑星の走り。惑星どうしはニュートンの引力。刻み 0.5 日(外挿の積み方)。測距の時刻は、年の範囲と点の数を置いて乱数で引いた物。種 5・6(引力在り)と、種 77(惑星の質量を 10⁻¹² 倍)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。var_pert.txt は記録と 1 字も違わない。var_nopert.txt は、前の記録に在った 2 行と 1 字も違わず、前の記録に無かった 3 行め(光も一緒)は、この走りの数"
+  },
+  {
+   "file": "second/hand.py",
+   "records": [
+    "second/hand.txt"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/second/hand.py > tests/repro/p3/planet-table-range/second/hand.txt",
+   "sec": 8,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "試験粒子(係数の組 5 つ・離心率 0.05・0.2056・0.5)と、2 体(η 10/121・0.1875・0.25)。軌道を角で積み、1/c² を半分にして 0 へ延ばす",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/per.py",
+   "records": [
+    "second/per.txt"
+   ],
+   "run": "python3 -B tests/repro/p3/planet-table-range/second/per.py > tests/repro/p3/planet-table-range/second/per.txt",
+   "sec": 4,
+   "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "太陽 + 8 惑星(衛星は惑星の重心へまとめる)・ニュートンの引力だけ・刻み 1 日・窓 250〜3000 年(前と後ろ)。割る周期は文献の値(原典は未照合)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "second/nb.c",
+   "records": [],
+   "run": "second/fit.py と second/var.py が、一時の階で作って走らせる",
+   "sec": 0,
+   "runtime": "gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "一次(1/c²)の補正を太陽の項だけに入れた、太陽 + 6 惑星の走り。惑星どうしはニュートンの引力。刻み 0.5 日(外挿の積み方)。測距の時刻は、年の範囲と点の数を置いて乱数で引いた物",
+   "check": "OK-R",
+   "rerun": "走らせ直した(second/fit.py の中)"
+  },
+  {
+   "file": "second/per.c",
+   "records": [],
+   "run": "second/per.py が、一時の階で作って走らせる",
+   "sec": 0,
+   "runtime": "gcc 13.3.0",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。0 と比べた数(ずらしだけの差を戻す試し)にも、宣言した絶対の幅は無い。",
+   "conditions": "second/per.py の行と同じ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(second/per.py の中)"
+  }
+ ]
+}
