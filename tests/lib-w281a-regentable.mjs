@@ -3993,6 +3993,49 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/keplerdesk-w370f.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイルは 0 本(/meta/inputs/*/mtime は当たる所が無い)
     note: '第370便f: 門 10(Δk = −11 ちょうど 15 点・水星の k と内訳・円の極限・長半径の差・測距の 3 例と比べる列・零試験・否定の対照・在位の字の印字の桁)—— 状態の札は変えない' }),
   // ==== 第370便f の塊(ここまで)====
+  // ==== 第373便a の塊(ここから)====
+  // ---- 第373便a(検証項目 R593): **論文の結びの数の、標準の形の記録 5 本**(どれも **html を読まない**・1 プロセス・乱数は決まった種だけ)。前の記録の数(tests/lib-w373a-<名>prev.mjs)と、
+  //   走らせる前に置いた幅(tests/lib-w373a-records.mjs の DECL)で比べる。wholerot の after は import する tests/lib-w335b-carryledger.mjs を使う段 carryforms-370a の after を写す(順序だけ)。
+  //   planetk は段 solar16table-368b の正本の長半径と離心率を読む。/node・/vsPrev・/residues(teleaberr は /vsSecond・/zeroKindOver も)は、走らせた Node の版で末尾が変わる欄 —— 除外の宣言には入れていない(正本は Node 22 で作る)。所要は第373便a の木の実測
+  S('wholerot-373a', 'node tests/exp-w373a-wholerot.mjs', ['tests/out/wholerot-w373a.json'], 10, { secSource: 'w373a-branch', node: true, after: ['obscompare', 'samplestatus', 'inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'axialfield-333b', 'ledger-334b', 'binarylaw-334d'],
+    quickVerify: false, quickVerifyWhy: '純関数(公開の運ぶ速度の lib を呼ぶ) —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/wholerot-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },
+    note: '第373便a: 4000 配置 × 6 の相対の量・天体 2 つの枠の取り替え・入れ替え 12・時間発展の比べる列・否定の対照と変異' }),
+  S('pairk-373a', 'node tests/exp-w373a-pairk.mjs', ['tests/out/pairk-w373a.json'], 18, { secSource: 'w373a-branch', node: true, after: [],
+    quickVerify: false, quickVerifyWhy: '純関数 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/pairk-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },
+    note: '第373便a: 置き方 8 × 質量比 6 × 離心率 2 の近点の比と周期・長半径の係数(前の記録の印字の桁)・刻み半分・変異' }),
+  S('planetk-373a', 'node tests/exp-w373a-planetk.mjs', ['tests/out/planetk-w373a.json'], 65, { secSource: 'w373a-branch', node: true, after: ['solar16table-368b'],
+    quickVerify: false, quickVerifyWhy: '入力のファイル 2 本 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/planetk-w373a.json': META_RUN.concat(['/elapsedS']) },
+    note: '第373便a: 惑星 8 つの一次の式の表(相対 1e-9)と、9 体の走り 9 本の平均の恒星周期(有効数字 9 桁)・変異' }),
+  S('ringhist-373a', 'node tests/exp-w373a-ringhist.mjs', ['tests/out/ringhist-w373a.json'], 1, { secSource: 'w373a-branch', node: true, after: [],
+    quickVerify: false, quickVerifyWhy: '純関数 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/ringhist-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },
+    note: '第373便a: 閉じた式・波の山の数え・並進と回転の表 16 行・楕円積分の 1 次の形・1925 年の環の 2 つの列と割合・変異' }),
+  S('teleaberr-373a', 'node tests/exp-w373a-teleaberr.mjs', ['tests/out/teleaberr-w373a.json'], 28, { secSource: 'w373a-branch', node: true, after: [],
+    quickVerify: false, quickVerifyWhy: '純関数 —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/teleaberr-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },
+    note: '第373便a: 年周・日周・腕(置き方 2 × 冪 3)・はっきりした境・口径の像・別に書いた計算・変異(速さの一次の形・1 回で切り替わる置き方の時だけの数)' }),
+  // ==== 第373便a の塊(ここまで)====
+  // ==== 第373便d の塊(ここから)====
+  // ---- 第373便d(統括の検証項目 R595): 計算の核を変えない本の器(1 冊 1 段 —— 本を外す時は、その段も一緒に外せる)
+  S('boxmove-373d', 'node tests/exp-w373d-boxmove.mjs', ['tests/out/boxmove-w373d.json'], 3, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/boxmove-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 箱だけが移動する本 🚃 の遅れと、移動と回転を同時にした写しの閉じた式(Node だけ・html を読む・計算の核は変えない)' }),
+  S('pairsym-373d', 'node tests/exp-w373d-pairsym.mjs', ['tests/out/pairsym-w373d.json'], 20, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/pairsym-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 局所重力を対称に置いた等質量の 2 体 👯 の、近点の移動の比(h・h/2・h/4)と、受ける側の写し(Node だけ・html を読む・計算の核は変えない)' }),
+  S('psrshape-373d', 'node tests/exp-w373d-psrshape.mjs', ['tests/out/psrshape-w373d.json'], 33, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/psrshape-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 二重パルサーの質量比と離心率だけを借りた 2 体 ♎ の、近点の移動の比(h・h/2・h/4)と、変異の写し 3 つ(Node だけ・html を読む・計算の核は変えない)' }),
+  // ==== 第373便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

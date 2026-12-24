@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第276便a",
   "target": "beta/index.html",
-  "targetSha256": "7f46e1b20e467ab7e177d74a1122a09bf1694a961e014d9e4597f27bf45fd631",
-  "generatedAt": "2026-12-22T12:59:18.968Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:43:52.468Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893536,
-    "sha256": "7f46e1b20e467ab7e177d74a1122a09bf1694a961e014d9e4597f27bf45fd631",
-    "mtime": "2026-12-22T12:28:18.379Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    }
   ],
   "code": [
@@ -18,13 +18,13 @@
     "file": "tests/exp-w276a-d0audit2.mjs",
     "bytes": 32888,
     "sha256": "36d8efe95cf779132279d5632e9cabf30e194569a085ca70badbe9d753360298",
-    "mtime": "2026-12-22T05:01:39.190Z"
+    "mtime": "2026-12-23T23:38:29.618Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    }
   ],
   "codeSha256": "4dada9df8e6273aac07dde09603c052f2fd2db1aabc77d1252dd67f071a96c3b",
@@ -58,7 +58,7 @@
   "ok": true
  },
  "sites": {
-  "total": 639,
+  "total": 642,
   "groups": 79,
   "byReplaceable": {
    "n/a": 18,
@@ -79,9 +79,9 @@
     "key": "(top-level) :: -",
     "topFn": "(top-level)",
     "innerDef": null,
-    "n": 284,
+    "n": 287,
     "tokens": {
-     "D0": 245,
+     "D0": 248,
      "D0pull": 38,
      "frameWeightPow": 1
     },
@@ -105,258 +105,261 @@
      13888,
      13916,
      13954,
-     13983,
-     14010,
-     14036,
-     14063,
-     14101,
-     14154,
-     14208,
-     14279,
-     14328,
-     14382,
-     14428,
-     14460,
-     14492,
-     14518,
-     14563,
-     14664,
-     14735,
-     14784,
-     14842,
-     14919,
-     15006,
-     15042,
-     15094,
-     15147,
-     15260,
-     15304,
-     15348,
-     15430,
-     15478,
-     15562,
-     15626,
-     15704,
-     15785,
-     15788,
-     15861,
-     15936,
-     16051,
-     16055,
-     16124,
-     16128,
-     16201,
-     16205,
-     16282,
-     16339,
-     16397,
-     16461,
-     16535,
-     16602,
-     16669,
-     16739,
-     16775,
-     16800,
-     16824,
-     16872,
-     16907,
-     16929,
-     16969,
-     17024,
-     17049,
-     17097,
-     17130,
-     17163,
-     17232,
-     17276,
-     17322,
-     17383,
-     17443,
-     17502,
-     17566,
-     17602,
-     17668,
-     17766,
-     17822,
-     17901,
-     17982,
+     13991,
+     14017,
+     14044,
+     14070,
+     14097,
+     14135,
+     14188,
+     14242,
+     14313,
+     14364,
+     14419,
+     14465,
+     14497,
+     14529,
+     14555,
+     14600,
+     14701,
+     14772,
+     14821,
+     14879,
+     14956,
+     15043,
+     15079,
+     15131,
+     15184,
+     15297,
+     15341,
+     15385,
+     15467,
+     15515,
+     15599,
+     15663,
+     15741,
+     15822,
+     15825,
+     15898,
+     15973,
+     16088,
+     16092,
+     16161,
+     16165,
+     16238,
+     16242,
+     16319,
+     16376,
+     16434,
+     16498,
+     16572,
+     16639,
+     16706,
+     16776,
+     16812,
+     16837,
+     16861,
+     16909,
+     16944,
+     16966,
+     17006,
+     17061,
+     17086,
+     17134,
+     17167,
+     17200,
+     17269,
+     17313,
+     17359,
+     17420,
+     17480,
+     17539,
+     17603,
+     17639,
+     17705,
+     17803,
+     17859,
+     17938,
      18019,
-     18080,
-     18128,
-     18245,
-     18326,
-     18400,
-     18478,
-     18549,
-     18616,
-     18815,
-     18951,
-     18998,
-     19104,
-     19174,
-     19246,
-     19280,
-     19309,
-     19338,
-     19367,
-     19396,
-     19425,
+     18056,
+     18117,
+     18165,
+     18282,
+     18363,
+     18437,
+     18515,
+     18586,
+     18653,
+     18852,
+     18988,
+     19035,
+     19141,
+     19211,
+     19283,
+     19317,
+     19346,
+     19375,
+     19404,
+     19433,
      19462,
-     19491,
-     19523,
-     19567,
-     19632,
-     19707,
-     19811,
-     19927,
-     20115,
-     20241,
-     20350,
-     20465,
-     20593,
-     20683,
-     20774,
-     20849,
-     20931,
-     21009,
-     21077,
-     21214,
-     21357,
-     21494,
-     21497,
-     21645,
-     21648,
-     21812,
-     21815,
-     21979,
-     21982,
-     22029,
-     22055,
-     22095,
-     22139,
-     22309,
-     22312,
-     22472,
-     22475,
-     22601,
-     22710,
-     22714,
-     22850,
-     22854,
-     22989,
-     22993,
-     23107,
-     23112,
-     23207,
-     23212,
-     23306,
-     23311,
-     23423,
-     23427,
-     23517,
-     23521,
-     23613,
-     23617,
-     23715,
-     23719,
-     23821,
-     23825,
-     23917,
-     23921,
-     24006,
-     24010,
-     24079,
-     24148,
-     24212,
-     24270,
-     24341,
-     24487,
-     24587,
-     24635,
-     24663,
-     24690,
-     24718,
-     24741,
-     24822,
-     24826,
-     24830,
-     24926,
-     24930,
-     25077,
-     25080,
-     25225,
-     25228,
-     25335,
-     25338,
-     25428,
-     25431,
-     25479,
-     25524,
-     25570,
-     25637,
-     25687,
-     25727,
-     25766,
+     19499,
+     19528,
+     19560,
+     19604,
+     19669,
+     19744,
+     19848,
+     19964,
+     20152,
+     20278,
+     20387,
+     20502,
+     20630,
+     20720,
+     20811,
+     20886,
+     20968,
+     21046,
+     21114,
+     21251,
+     21394,
+     21531,
+     21534,
+     21682,
+     21685,
+     21849,
+     21852,
+     22016,
+     22019,
+     22066,
+     22092,
+     22132,
+     22176,
+     22346,
+     22349,
+     22509,
+     22512,
+     22638,
+     22747,
+     22751,
+     22887,
+     22891,
+     23026,
+     23030,
+     23144,
+     23149,
+     23244,
+     23249,
+     23343,
+     23348,
+     23460,
+     23464,
+     23554,
+     23558,
+     23650,
+     23654,
+     23752,
+     23756,
+     23858,
+     23862,
+     23954,
+     23958,
+     24043,
+     24047,
+     24116,
+     24185,
+     24249,
+     24307,
+     24378,
+     24524,
+     24624,
+     24672,
+     24700,
+     24727,
+     24755,
+     24778,
+     24804,
+     24829,
+     24909,
+     24913,
+     24917,
+     25013,
+     25017,
+     25164,
+     25167,
+     25312,
+     25315,
+     25422,
+     25425,
+     25515,
+     25518,
+     25566,
+     25611,
+     25657,
+     25724,
+     25774,
      25814,
-     25870,
-     25997,
-     26073,
-     26123,
-     26217,
-     26346,
-     26396,
-     26421,
-     26446,
-     26513,
-     26544,
-     26590,
-     26645,
-     26693,
-     26737,
+     25853,
+     25901,
+     25957,
+     26084,
+     26160,
+     26210,
+     26304,
+     26433,
+     26483,
+     26508,
+     26533,
+     26600,
+     26631,
+     26677,
+     26732,
      26780,
-     26840,
-     26895,
-     26942,
-     27006,
-     27054,
-     27104,
-     27156,
-     48026,
-     48042,
-     48044,
-     48060,
-     48062,
-     48083,
-     48085,
-     48126,
-     48129,
-     48157,
-     51800,
-     51842,
-     51878,
-     51895,
-     51923,
-     51974,
-     52011,
-     52040,
-     52062,
-     52065,
-     52075,
-     52085,
-     52088,
-     52099,
-     52123,
+     26824,
+     26867,
+     26927,
+     26982,
+     27029,
+     27093,
+     27141,
+     27191,
+     27243,
+     48116,
+     48132,
+     48134,
+     48150,
+     48152,
+     48173,
+     48175,
+     48216,
+     48219,
+     48247,
+     51890,
+     51932,
+     51968,
+     51985,
+     52013,
+     52064,
+     52101,
+     52130,
+     52152,
+     52155,
+     52165,
+     52175,
+     52178,
      52189,
-     52229,
-     52258,
-     52284,
-     52331,
-     52356,
-     52388,
-     52435,
-     52500,
-     52538,
-     67177
+     52213,
+     52279,
+     52319,
+     52348,
+     52374,
+     52421,
+     52446,
+     52478,
+     52525,
+     52590,
+     52628,
+     67267
     ],
     "evidence": [
      "params:{D0:\"背景決定力 D₀\", q:\"引きずり減衰 q\", kRep:\"スピン斥力 kRep\", muF:\"摩擦→スピン変換 muF\", gammaN:\"衝突減衰 γn\", kappaS:\"スピン拡散 S_k\", kappaT:\"時空係数 X_k\", cLight:\"基準光速 c_0\", G:\"基準重力 G_0\", bM:\"ウィーン定数 b_m\", etaRad:\"放射冷却 η_ra",
@@ -382,13 +385,13 @@
      "frameWeightPow": 1
     },
     "lines": [
-     53979,
-     53980,
-     53981,
-     53982,
-     53994,
-     54003,
-     54078
+     54069,
+     54070,
+     54071,
+     54072,
+     54084,
+     54093,
+     54168
     ],
     "evidence": [
      "let D0=o.D0;",
@@ -415,12 +418,12 @@
      "D0": 6
     },
     "lines": [
-     58421,
-     58423,
-     58439,
-     58440,
-     58444,
-     58460
+     58511,
+     58513,
+     58529,
+     58530,
+     58534,
+     58550
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -446,11 +449,11 @@
      "D0pull": 2
     },
     "lines": [
-     33435,
-     33440,
-     33443,
-     33444,
-     33493
+     33525,
+     33530,
+     33533,
+     33534,
+     33583
     ],
     "evidence": [
      "const pw=frameWeightPow(p), pull=frameWeightIsPull(p);   // 第262便d: share は p=1 をそのまま返す(番兵 0 は廃止)",
@@ -476,12 +479,12 @@
      "D0": 7
     },
     "lines": [
-     33967,
-     33973,
-     33989,
-     34030,
-     34031,
-     34054
+     34057,
+     34063,
+     34079,
+     34120,
+     34121,
+     34144
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -507,11 +510,11 @@
      "D0pull": 2
     },
     "lines": [
-     54222,
-     54226,
-     54227,
-     54228,
-     54229
+     54312,
+     54316,
+     54317,
+     54318,
+     54319
     ],
     "evidence": [
      "const p=(o.p===undefined)? (p0? (frameWeightIsPull(p0)? frameWeightPow(p0) : GALMESH_P_DEFAULT) : GALMESH_P_DEFAULT) : Number(o.p);",
@@ -537,11 +540,11 @@
      "D0pull": 2
     },
     "lines": [
-     54817,
-     54821,
-     54822,
-     54823,
-     54824
+     54907,
+     54911,
+     54912,
+     54913,
+     54914
     ],
     "evidence": [
      "const p=(o.p===undefined)? (p0? (frameWeightIsPull(p0)? frameWeightPow(p0) : GALMESH_P_DEFAULT) : GALMESH_P_DEFAULT) : Number(o.p);",
@@ -593,11 +596,11 @@
      "D0": 10
     },
     "lines": [
-     54343,
-     54344,
-     54345,
-     54394,
-     54395
+     54433,
+     54434,
+     54435,
+     54484,
+     54485
     ],
     "evidence": [
      "const chi=(D0===Infinity)? 0 : ((W+D0>0)? W/(W+D0) : 0);",
@@ -621,11 +624,11 @@
      "D0": 10
     },
     "lines": [
-     56509,
-     56510,
-     56511,
-     56550,
-     56559
+     56599,
+     56600,
+     56601,
+     56640,
+     56649
     ],
     "evidence": [
      "let Nx=D0*ubg[0], Ny=D0*ubg[1];",
@@ -651,11 +654,11 @@
      "frameWeightPow": 2
     },
     "lines": [
-     57179,
-     57180,
-     57184,
-     57193,
-     57194
+     57269,
+     57270,
+     57274,
+     57283,
+     57284
     ],
     "evidence": [
      "const D0u=pull? ((p.D0pull!==undefined)? p.D0pull : p.D0) : p.D0;",
@@ -682,10 +685,10 @@
      "D0": 4
     },
     "lines": [
-     64647,
-     64648,
-     64653,
-     64655
+     64737,
+     64738,
+     64743,
+     64745
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -711,9 +714,9 @@
      "D0pull": 2
     },
     "lines": [
-     40865,
-     40866,
-     40877
+     40955,
+     40956,
+     40967
     ],
     "evidence": [
      "const p=S.params, pw=frameWeightPow(p), eps=p.softening, eps2=eps*eps;",
@@ -740,10 +743,10 @@
      "D0": 2
     },
     "lines": [
-     57454,
-     57455,
-     57459,
-     57557
+     57544,
+     57545,
+     57549,
+     57647
     ],
     "evidence": [
      "const pw=frameWeightPow(p), eps=p.softening, G=p.G;",
@@ -770,9 +773,9 @@
      "D0": 3
     },
     "lines": [
-     57666,
-     57668,
-     57702
+     57756,
+     57758,
+     57792
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -797,9 +800,9 @@
      "D0pull": 2
     },
     "lines": [
-     38051,
-     38052,
-     38089
+     38141,
+     38142,
+     38179
     ],
     "evidence": [
      "const p=S.params, kU=2*p.kappaT, eps=p.softening, eps2=eps*eps, q=p.q, c0=p.cLight, D0=p.D0, kF=p.kFrame;",
@@ -826,9 +829,9 @@
      "D0": 2
     },
     "lines": [
-     40192,
-     40193,
-     40198
+     40282,
+     40283,
+     40288
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -853,9 +856,9 @@
      "D0pull": 2
     },
     "lines": [
-     53903,
-     53904,
-     53909
+     53993,
+     53994,
+     53999
     ],
     "evidence": [
      "const p=T.params, kU=2*p.kappaT, eps=p.softening, eps2=eps*eps, q=p.q, c0=p.cLight, D0=p.D0, kF=p.kFrame;",
@@ -879,11 +882,11 @@
      "D0": 7
     },
     "lines": [
-     56691,
-     56694,
-     56696,
-     56753,
-     56776
+     56781,
+     56784,
+     56786,
+     56843,
+     56866
     ],
     "evidence": [
      "const D0=(o.D0===undefined)? 0 : Number(o.D0);",
@@ -909,9 +912,9 @@
      "D0pull": 2
     },
     "lines": [
-     56961,
-     56962,
-     56963
+     57051,
+     57052,
+     57053
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -938,9 +941,9 @@
      "D0": 2
     },
     "lines": [
-     58531,
-     58532,
-     58586
+     58621,
+     58622,
+     58676
     ],
     "evidence": [
      "const pw=frameWeightPow(p), eps=p.softening, eps2=eps*eps;",
@@ -992,8 +995,8 @@
      "D0": 4
     },
     "lines": [
-     37961,
-     37962
+     38051,
+     38052
     ],
     "evidence": [
      "D0u:frameWeightIsPull(pp)? ((pp.D0pull!==undefined)? pp.D0pull : pp.D0) : pp.D0,   // 第241便(第242便: 既定 pull・一般指数。第252便a: D0pull の意味統一 — 未宣言=D₀ へフォールバック/明示値はその値〔0 を含む〕)",
@@ -1016,11 +1019,11 @@
      "D0": 6
     },
     "lines": [
-     54141,
-     54142,
-     54143,
-     54145,
-     54147
+     54231,
+     54232,
+     54233,
+     54235,
+     54237
     ],
     "evidence": [
      "const A=Number(o.A), D0=Number(o.D0), p=Number(o.p), s=Number(o.s);",
@@ -1044,8 +1047,8 @@
      "D0": 6
     },
     "lines": [
-     57224,
-     57225
+     57314,
+     57315
     ],
     "evidence": [
      "const D0=(o.D0===undefined || o.D0===null)? 0 : Number(o.D0);",
@@ -1068,8 +1071,8 @@
      "D0": 6
     },
     "lines": [
-     67079,
-     67090
+     67169,
+     67180
     ],
     "evidence": [
      "const m0=dfmSpaceMeshState(anchor,T,(o.D0!==undefined)? {D0:o.D0} : undefined);",
@@ -1095,7 +1098,7 @@
      "D0": 1
     },
     "lines": [
-     33318
+     33408
     ],
     "evidence": [
      "const pw=frameWeightPow(p), D0p=(p.D0pull!==undefined)? p.D0pull : p.D0;"
@@ -1118,8 +1121,8 @@
      "D0p": 1
     },
     "lines": [
-     33577,
-     33582
+     33667,
+     33672
     ],
     "evidence": [
      "const M=dfmSpaceMeshState(A,S,(cf.D0!==undefined)? {D0:cf.D0} : undefined);",
@@ -1143,8 +1146,8 @@
      "D0p": 1
     },
     "lines": [
-     33731,
-     33735
+     33821,
+     33825
     ],
     "evidence": [
      "const M=dfmSpaceMeshState(A,S,(cf.D0!==undefined)? {D0:cf.D0} : undefined);",
@@ -1169,8 +1172,8 @@
      "D0": 1
     },
     "lines": [
-     37657,
-     37660
+     37747,
+     37750
     ],
     "evidence": [
      "const pull=(fw===undefined)||(fw===\"pull\")||(fw===\"pull3\")||(fw===\"pull4\"), D0p=(p.D0pull!==undefined)? p.D0pull : p.D0;   // 第252便a: 意味統一(未宣言=D₀ / 明示値はその値。0 も真の 0)",
@@ -1193,8 +1196,8 @@
      "D0": 5
     },
     "lines": [
-     52786,
-     52795
+     52876,
+     52885
     ],
     "evidence": [
      "function dfmBinaryChi(mA,mB,a,D0,eps,p){",
@@ -1217,9 +1220,9 @@
      "D0": 5
     },
     "lines": [
-     56478,
-     56491,
-     56492
+     56568,
+     56581,
+     56582
     ],
     "evidence": [
      "const D0=(o.D0===undefined)? 0 : Number(o.D0);",
@@ -1244,9 +1247,9 @@
      "D0p": 1
     },
     "lines": [
-     35335,
-     35436,
-     35437
+     35425,
+     35526,
+     35527
     ],
     "evidence": [
      "muF=p.muF, gammaN=p.gammaN, kappaS=p.kappaS, D0=p.D0, kFrame=p.kFrame,",
@@ -1270,8 +1273,8 @@
      "D0": 4
     },
     "lines": [
-     52773,
-     52774
+     52863,
+     52864
     ],
     "evidence": [
      "const D0=(o.D0>=0)? +o.D0 : 2, C=(o.shell===\"gas\")? ((o.gasCoh!==undefined)? +o.gasCoh : 1) : 1;",
@@ -1294,8 +1297,8 @@
      "D0": 4
     },
     "lines": [
-     52804,
-     52808
+     52894,
+     52898
     ],
     "evidence": [
      "const M=Number(o.M), h=Math.max(0,Number(o.h)), eps=(o.eps>0)? Number(o.eps) : 0, D0=(o.D0>=0)? Number(o.D0) : 0;",
@@ -1318,8 +1321,8 @@
      "D0": 4
     },
     "lines": [
-     52838,
-     52842
+     52928,
+     52932
     ],
     "evidence": [
      "const M=Number(o.M), D0=(o.D0>=0)? Number(o.D0) : 0, v=Number(o.v), bound=Number(o.bound);",
@@ -1342,8 +1345,8 @@
      "D0": 4
     },
     "lines": [
-     54895,
-     54913
+     54985,
+     55003
     ],
     "evidence": [
      "nd.chi=(D0===Infinity)? 0 : ((W+D0>0)? W/(W+D0) : 0);",
@@ -1366,8 +1369,8 @@
      "D0": 4
     },
     "lines": [
-     55350,
-     55351
+     55440,
+     55441
     ],
     "evidence": [
      "const D0=Number((o.D0===undefined)? 0 : o.D0);",
@@ -1390,8 +1393,8 @@
      "D0": 4
     },
     "lines": [
-     55437,
-     55452
+     55527,
+     55542
     ],
     "evidence": [
      "const p=ch.decl.p, D0=ch.decl.D0, eps2=ch.decl.eps*ch.decl.eps, hp=p/2, tauD=ch.decl.tauDrag;",
@@ -1414,9 +1417,9 @@
      "D0": 4
     },
     "lines": [
-     60934,
-     61014,
-     61042
+     61024,
+     61104,
+     61132
     ],
     "evidence": [
      "const eps=p.softening, eps2=eps*eps, G=p.G, q=p.q, kFrame=p.kFrame, D0=p.D0;",
@@ -1440,8 +1443,8 @@
      "D0": 4
     },
     "lines": [
-     64501,
-     64532
+     64591,
+     64622
     ],
     "evidence": [
      "p:(qo.p===undefined)?1:Number(qo.p), D0:(qo.D0===undefined)?0:Number(qo.D0),",
@@ -1465,8 +1468,8 @@
      "D0p": 1
     },
     "lines": [
-     64765,
-     64771
+     64855,
+     64861
     ],
     "evidence": [
      "const eps=p.softening, eps2=eps*eps, G=p.G, q=p.q, kFrame=p.kFrame, D0=p.D0;",
@@ -1490,8 +1493,8 @@
      "D0p": 1
     },
     "lines": [
-     36604,
-     36609
+     36694,
+     36699
     ],
     "evidence": [
      "const denom=S.params.D0+WB+S.sumW[i];",
@@ -1515,8 +1518,8 @@
      "D0pull": 1
     },
     "lines": [
-     48634,
-     48649
+     48724,
+     48739
     ],
     "evidence": [
      "const phO={G:G, D0:0.006, D0pull:3.24204e8/Math.pow(10, sc.M-2*sc.L), kFrame:1, q:q, softening:0.05, timeScale:timeScale, stepDt:stepDt, dispMag:dispMag};   // 第242便: pull 既定の背景 D0pull=3.24204×10⁸ kg/",
@@ -1540,7 +1543,7 @@
      "D0p": 3
     },
     "lines": [
-     52816
+     52906
     ],
     "evidence": [
      "const M=Number(o.M), d=Number(o.d), D0p=(o.D0p>=0)? Number(o.D0p) : 0, eps=(o.eps>0)? Number(o.eps) : 0, p=(o.p>0)? Number(o.p) : 2;"
@@ -1563,8 +1566,8 @@
      "D0": 1
     },
     "lines": [
-     57759,
-     57774
+     57849,
+     57864
     ],
     "evidence": [
      "const den=D0p+WB+fl.Wpull;",
@@ -1587,8 +1590,8 @@
      "D0p": 3
     },
     "lines": [
-     58300,
-     58303
+     58390,
+     58393
     ],
     "evidence": [
      "function dfmSpinPairFuse(S, BD, pin, x, y, m, pw, eps, G, D0p, C){",
@@ -1611,8 +1614,8 @@
      "D0": 3
     },
     "lines": [
-     64418,
-     64428
+     64508,
+     64518
     ],
     "evidence": [
      "const n=mm.length, eps2=o.eps*o.eps, pw=o.p, D0=o.D0, eta=o.eta;",
@@ -1635,7 +1638,7 @@
      "D0": 3
     },
     "lines": [
-     67108
+     67198
     ],
     "evidence": [
      "const m1=dfmSpaceMeshState(a,T,(tr.D0!==null)? {D0:tr.D0} : undefined);"
@@ -1657,7 +1660,7 @@
      "D0p": 2
     },
     "lines": [
-     33343
+     33433
     ],
     "evidence": [
      "const di=D0p+Wt[i], dj=D0p+Wt[j];"
@@ -1679,8 +1682,8 @@
      "D0": 2
     },
     "lines": [
-     37573,
-     37583
+     37663,
+     37673
     ],
     "evidence": [
      "const key=camX+\",\"+camY+\",\"+camScale+\",\"+cw+\",\"+hgt+\",\"+S.params.D0+\",\"+S.params.softening+",
@@ -1703,7 +1706,7 @@
      "D0": 2
     },
     "lines": [
-     46163
+     46253
     ],
     "evidence": [
      "(paramRowSync.D0||(paramRowSync.D0=[])).push(wbgRowSync);   // D₀ 行の同期・換算表示の総なめでも引き直す"
@@ -1725,8 +1728,8 @@
      "D0": 2
     },
     "lines": [
-     52849,
-     52853
+     52939,
+     52943
     ],
     "evidence": [
      "function dfmBinaryMassFactor(mAobs,mBobs,a,D0,eps,kFrame,p){",
@@ -1749,8 +1752,8 @@
      "D0": 2
     },
     "lines": [
-     52869,
-     52873
+     52959,
+     52963
     ],
     "evidence": [
      "function dfmBinaryMassFactorLinear(mAobs,mBobs,a,D0,eps,kFrame,p){",
@@ -1773,8 +1776,8 @@
      "D0": 2
     },
     "lines": [
-     57250,
-     57275
+     57340,
+     57365
     ],
     "evidence": [
      "const den=D0+W;",
@@ -1798,8 +1801,8 @@
      "D0": 1
     },
     "lines": [
-     57839,
-     57855
+     57929,
+     57945
     ],
     "evidence": [
      "const pw=frameWeightPow(p), eps=p.softening, eps2=eps*eps, G=p.G;",
@@ -1888,7 +1891,7 @@
      "D0": 1
     },
     "lines": [
-     33663
+     33753
     ],
     "evidence": [
      "const bgW=p.D0+WB, sumW=S.sumW, eps=p.softening, eps2=eps*eps;"
@@ -1910,7 +1913,7 @@
      "D0": 1
     },
     "lines": [
-     36682
+     36772
     ],
     "evidence": [
      "let w=S.params.D0; const eps=S.params.softening;"
@@ -1932,7 +1935,7 @@
      "D0": 1
     },
     "lines": [
-     37525
+     37615
     ],
     "evidence": [
      "return camX+\",\"+camY+\",\"+camScale+\",\"+cw+\",\"+ch+\",\"+sim.params.D0+\",\"+sim.params.softening+"
@@ -1954,7 +1957,7 @@
      "D0": 1
     },
     "lines": [
-     37603
+     37693
     ],
     "evidence": [
      "let wmax=sim.params.D0+0.001;"
@@ -1976,7 +1979,7 @@
      "frameWeightPow": 1
     },
     "lines": [
-     37934
+     38024
     ],
     "evidence": [
      "const p=S.params, pw=frameWeightPow(p), e2=p.softening*p.softening;"
@@ -1998,7 +2001,7 @@
      "frameWeightPow": 1
     },
     "lines": [
-     37988
+     38078
     ],
     "evidence": [
      "const rPl=frameWeightIsPull(pp), rPw=frameWeightPow(pp);   // 第241便(第242便: 既定 pull・一般指数)/第262便d: pull 判定は isPull・指数は pow(share も 1)"
@@ -2020,7 +2023,7 @@
      "D0": 1
     },
     "lines": [
-     38023
+     38113
     ],
     "evidence": [
      "const Wtot=O.D0+O.WB+_RF.w, Wu=O.D0u+O.WB+_RF.wu;   // 第240便: 随伴の分母は W′(既定は W と同値)/第241便: pull は D0pull"
@@ -2042,7 +2045,7 @@
      "D0": 1
     },
     "lines": [
-     38121
+     38211
     ],
     "evidence": [
      "sim.params.kappaT+\",\"+sim.params.cLight+\",\"+sim.params.D0+\",\"+sim.params.q+\",\"+"
@@ -2064,7 +2067,7 @@
      "D0pull": 1
     },
     "lines": [
-     44335
+     44425
     ],
     "evidence": [
      "if(!(s.physics.D0pull>0) && /DFM$|RealKF1$/.test(String(s.presetId||\"\"))) setTimeout(()=>notify(T(\"fwNoD0pull\"),8000),1200);"
@@ -2086,7 +2089,7 @@
      "frameWeightPow": 1
     },
     "lines": [
-     46130
+     46220
     ],
     "evidence": [
      "return {Wbg:w.Wbg, from:w.from, toy:t.toy, spinRead:t.spinRead, p:frameWeightPow(ph)};   // 第289便f: p = 採用した核の冪(単位 M/L^p)"
@@ -2108,7 +2111,7 @@
      "D0": 1
     },
     "lines": [
-     49047
+     49137
     ],
     "evidence": [
      "const ph1={G:k1.G, D0:0.1, kFrame:0, q:3, geoPN:1, lambdaPN:1, softening:0.05, timeScale:k1.timeScale, stepDt:k1.stepDt, dispMag:k1.dispMag, frameWeight:\"share\"};"
@@ -2130,7 +2133,7 @@
      "D0": 1
     },
     "lines": [
-     51422
+     51512
     ],
     "evidence": [
      "const bgW=p.D0+((S.box && S.boxA)? S.boxA.W : 0);   // tauUpdate と同じ「箱の決定力を足す」書き方"
@@ -2152,7 +2155,7 @@
      "D0": 1
     },
     "lines": [
-     52753
+     52843
     ],
     "evidence": [
      "function chiMassFactors(mA, mB, sep, D0, eps, C){"
@@ -2174,7 +2177,7 @@
      "D0": 1
     },
     "lines": [
-     52755
+     52845
     ],
     "evidence": [
      "const chi=(w)=>w/((D0||0)+w);"
@@ -2196,7 +2199,7 @@
      "D0p": 1
     },
     "lines": [
-     52820
+     52910
     ],
     "evidence": [
      "const w=M*wf(d), chi=w/(D0p+W+w), v=(o.v!==undefined)? Number(o.v) : 0, c=(o.c>0)? Number(o.c) : 0, res=(1-chi)*v;"
@@ -2218,7 +2221,7 @@
      "D0": 1
     },
     "lines": [
-     55395
+     55485
     ],
     "evidence": [
      "bond, kScale:kSc, gammaScale:gSc, D0, p, eps, drive:drv },"
@@ -2240,7 +2243,7 @@
      "D0": 1
     },
     "lines": [
-     56207
+     56297
     ],
     "evidence": [
      "function dfmMeshBlend(node,background,W,gradW,D0,Wdot){"
@@ -2262,7 +2265,7 @@
      "D0": 1
     },
     "lines": [
-     56221
+     56311
     ],
     "evidence": [
      "const Wv=Number(W), D=Number(D0), Wd=(Wdot===undefined || Wdot===null)? 0 : Number(Wdot);"
@@ -2284,7 +2287,7 @@
      "D0": 1
     },
     "lines": [
-     57081
+     57171
     ],
     "evidence": [
      "const g=dfmGalaxyMeshField(list,px,py,{p:pw, eps, D0:Wbg, unSource:srcM, unFit:\"affine\", bg:\"static\","
@@ -2306,7 +2309,7 @@
      "D0": 1
     },
     "lines": [
-     64294
+     64384
     ],
     "evidence": [
      "const bg=(Number(pp.D0)||0)+WB;"

@@ -10,13 +10,13 @@
   "measureSha256": "4ed1ed39d5c08bfde9975c2eae76f3970331717a125f14667e646226a9eecbb0",
   "libSha256": "a5475ca680d19603ad04e35dc753d64b74a6ad9887e108c68e6fb920b9aea4d3",
   "mergeKeyVersion": "w273b-mergekey-1",
-  "mergeKey": "7e13f3312d483baf874a004b48c559135e2b9a0d17b597d6b9ea6990cef44354",
+  "mergeKey": "3ae27f4900688c3a9aa958fa81ec52bac05a3d6de77d403c7d0be6799d014ab1",
   "mergeKeyParts": {
    "target": "beta/index.html",
-   "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+   "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
    "measureSha256": "4ed1ed39d5c08bfde9975c2eae76f3970331717a125f14667e646226a9eecbb0",
    "libSha256": "a5475ca680d19603ad04e35dc753d64b74a6ad9887e108c68e6fb920b9aea4d3",
-   "obsSha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
+   "obsSha256": "9086a16c1ff5443ee4b994c6afcd599cf85a6e09235d0a058a94534ba90e4b39",
    "obsRow": {
     "key": "Charon|orbital_period",
     "recordId": "SOL-25d4320f",
@@ -45,7 +45,7 @@
   },
   "canonicalRun": true,
   "canonicalRunWhy": "",
-  "generatedAt": "2026-12-22T04:28:18.333Z",
+  "generatedAt": "2026-12-24T08:16:48.543Z",
   "pilot": false,
   "stage": "h",
   "dt": 0.016,
@@ -159,7 +159,7 @@
    "source": "Buie M.W. Tholen D.J. Grundy W.M. 2012 AJ 144 15 (adopted two-body Keplerian P)",
    "obsRowPreset": "plutoCharonDiagInput",
    "from": "tests/out/calaudit-w249.json",
-   "calauditSha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047"
+   "calauditSha256": "9086a16c1ff5443ee4b994c6afcd599cf85a6e09235d0a058a94534ba90e4b39"
   },
   "builtinUnchanged": {
    "m": [
@@ -187,25 +187,25 @@
   ],
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1732798,
-    "sha256": "435adea892c33fd301b73d6952d6c52774234f040fa4da96e586a5023e489047",
-    "mtime": "2026-12-21T23:11:54.313Z"
+    "bytes": 1734314,
+    "sha256": "9086a16c1ff5443ee4b994c6afcd599cf85a6e09235d0a058a94534ba90e4b39",
+    "mtime": "2026-12-24T07:17:19.639Z"
    },
    {
     "file": "tests/out/charoneps-w276b.json",
-    "bytes": 182000,
-    "sha256": "bdc96e1db5b64840692f5a560baf8afb0442f43a6ce31f7f0450619d89bbaa7f",
-    "mtime": "2026-12-22T02:55:06.301Z"
+    "bytes": 182001,
+    "sha256": "64de535704c5647083f07c993c757dd40c84b9dfcb78e0e09ee8ea7289ee9699",
+    "mtime": "2026-12-24T07:58:59.871Z"
    }
   ],
   "code": [
@@ -213,43 +213,43 @@
     "file": "tests/exp-w276b-charonfactors.mjs",
     "bytes": 40348,
     "sha256": "a8a41be7994d901a6de8953b51a7d658c646e3e563890f356af67881571b8a85",
-    "mtime": "2026-12-21T14:19:39.767Z"
+    "mtime": "2026-12-23T23:38:29.618Z"
    },
    {
     "file": "tests/lib-w276b-charonfactors.mjs",
     "bytes": 9240,
     "sha256": "a5475ca680d19603ad04e35dc753d64b74a6ad9887e108c68e6fb920b9aea4d3",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w276b-units.mjs",
     "bytes": 6467,
     "sha256": "ada33ba49f7ce73ed6ebff008852f3c11ab334c4a4b5bde9701c8470c7a344e2",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w273b-charonpage.mjs",
     "bytes": 13221,
     "sha256": "4ed1ed39d5c08bfde9975c2eae76f3970331717a125f14667e646226a9eecbb0",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w273b-mergekey.mjs",
     "bytes": 6901,
     "sha256": "117bab590575bc3c52453d45088971ff9f287fd2297557236eac4bcc76e38019",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w337f-jsonread.mjs",
     "bytes": 26506,
     "sha256": "2c2cf9533fac811574b301b5a2a8107a3f4de2345a0b7578b168e58f56d882a5",
-    "mtime": "2026-12-21T14:19:39.851Z"
+    "mtime": "2026-12-23T23:38:29.694Z"
    }
   ],
   "codeSha256": "753c123e26a46f7386e51ffca2c75ce57d4277abccb7c7939bd887b3d411a8f6",
@@ -284,14 +284,14 @@
    "abBody": false,
    "names": 1345,
    "segments": 1176,
-   "closureShare": 0.2794
+   "closureShare": 0.2786
   },
   "scopeSha256": "b5c5619b1d2e638e816c6295e6a205ca5f5b7508b86ef0bcc6fe8bc25ec27794",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/calaudit-w249.json",
-    "stableSha256": "2cd096d92681c3d8351d7bd752a55143388c3b7f6b2f10e707d4f547ea48ac6c",
+    "stableSha256": "7b2f56d5395d38c61905d1bce2a8bd0327262c68843e703c97ce2f242710e178",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/diagnosticsSplit/bytes",
@@ -387,7 +387,7 @@
    },
    {
     "file": "tests/out/charoneps-w276b.json",
-    "stableSha256": "d2b4dc2cb7664e9e9a21bd31e2bd38ce11e08e5bbd05df37dd063649d4c42e7e",
+    "stableSha256": "de94da5ef78d006d579aa5c3343740d228cb83eb7b319a907b45c43b1b5cfbfe",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/columns/*/h/wallSec",
@@ -468,8 +468,8 @@
  },
  "epsilonSeries": {
   "from": "tests/out/charoneps-w276b.json",
-  "sha256": "bdc96e1db5b64840692f5a560baf8afb0442f43a6ce31f7f0450619d89bbaa7f",
-  "generatedAt": "2026-12-22T02:55:06.007Z",
+  "sha256": "64de535704c5647083f07c993c757dd40c84b9dfcb78e0e09ee8ea7289ee9699",
+  "generatedAt": "2026-12-24T07:58:59.644Z",
   "rows": [
    {
     "id": "E_diag_e0.01",
@@ -1210,7 +1210,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694902,
-   "wallSec": 21.181,
+   "wallSec": 12.733,
    "rev2Sec": 551864.0607198718,
    "revN": 60,
    "residSec": 7.621999871800654,
@@ -1263,7 +1263,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694906,
-   "wallSec": 60.859,
+   "wallSec": 40.065,
    "rev2Sec": 551864.3107687836,
    "revN": 60,
    "residSec": 7.872048783581704,
@@ -1316,7 +1316,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694899,
-   "wallSec": 27.258,
+   "wallSec": 18.374,
    "rev2Sec": 551864.0244731456,
    "revN": 60,
    "residSec": 7.585753145627677,
@@ -1369,7 +1369,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694909,
-   "wallSec": 25.083,
+   "wallSec": 18.324,
    "rev2Sec": 551864.3919204075,
    "revN": 60,
    "residSec": 7.953200407559052,
@@ -1422,7 +1422,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694902,
-   "wallSec": 25.046,
+   "wallSec": 18.241,
    "rev2Sec": 551864.0696644123,
    "revN": 60,
    "residSec": 7.630944412318058,
@@ -1475,7 +1475,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694901,
-   "wallSec": 25.72,
+   "wallSec": 18.217,
    "rev2Sec": 551864.0068661424,
    "revN": 60,
    "residSec": 7.568146142410114,
@@ -1528,7 +1528,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20695300,
-   "wallSec": 52.667,
+   "wallSec": 41.264,
    "rev2Sec": 551889.1192713339,
    "revN": 60,
    "residSec": 32.680551333935,
@@ -1581,7 +1581,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694902,
-   "wallSec": 14.933,
+   "wallSec": 13.547,
    "rev2Sec": 551864.0607198718,
    "revN": 60,
    "residSec": 7.621999871800654,
@@ -1634,7 +1634,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20692453,
-   "wallSec": 26.156,
+   "wallSec": 18.473,
    "rev2Sec": 551805.6249434002,
    "revN": 60,
    "residSec": -50.81377659982536,
@@ -1687,7 +1687,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694659,
-   "wallSec": 23.655,
+   "wallSec": 18.234,
    "rev2Sec": 551858.2236925982,
    "revN": 60,
    "residSec": 1.7849725981941447,
@@ -1740,7 +1740,7 @@
    "stage": "h",
    "dt": 0.016,
    "steps": 20694878,
-   "wallSec": 22.325,
+   "wallSec": 18.236,
    "rev2Sec": 551863.4770515951,
    "revN": 60,
    "residSec": 7.038331595133059,

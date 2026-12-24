@@ -1,0 +1,148 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p1/residual-speed",
+ "title": "空間の動きに残る速さと、光行差・環・腕を 1 つの置き方で並べる",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "入力の質量・距離・速さと観測の値は、文献の値・原典は未照合。",
+  "python と C は、CI では走らせていない。",
+  "宣言した幅を外れた置き方も、そのまま残している。4 つを同時に入れる置き方が在るかは、verdict.txt の行を見る。",
+  "〈走らせる前に宣言した幅が在る〉の行の幅は、台本を書いた側の申し立てで、置いた時刻の証しは無い。",
+  "腕の今の上限は、走らせる前に 3.06e-18 と置いた(verdict.txt はこの値)。走らせた後に、文献の幅が 95 % の幅だと読み直し、1.99e-18 に改めた(second/ の台本はこの値)。原典は未照合。"
+ ],
+ "parts": [
+  {
+   "file": "main.py",
+   "records": [
+    "main.json"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/main.py <出力の階> [置き方の名 …]",
+   "sec": 500,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の幅: 年周 K が 20.4955 秒角の ±1 %・S と残りが 0.205 秒角以下/日周が ±5 %・残り 0.032 秒角以下/腕は 0.02 縞(1887 年)と相対差 3.06e-18(今の上限)/水平の環 0.230 ± 0.015 縞/刻みを半分にした変わりが 0.001 秒角以下。光線の形 (A) の K・環の 0.236・残りの速さ 17.97 m/s は、走らせる前に知っていた数の出し直し",
+   "conditions": "速さの 1 次の形。空間の動きは、天体の重み(質量 ÷ 距離^n・n = 1・2・3)の平均と、渦の無い形。地球は 1 点・一様な球・3 層。天体の移動・公転の分(自転も足す列は別)。27 通りの置き方。",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して。27 通りを 2 回に分けて、終わりまで)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "field.py",
+   "records": [],
+   "run": "(道具 —— main.py・extra.py・curl_free_flow.py が読む)",
+   "sec": 0,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "",
+   "prior": "",
+   "conditions": "",
+   "check": "OK-R",
+   "rerun": ""
+  },
+  {
+   "file": "extra.py",
+   "records": [
+    "extra.json"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/extra.py <出力の階>",
+   "sec": 125,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "main.py の数を見た後の続き。個別の幅は無い",
+   "conditions": "速さの 1 次の形。空間の動きは、天体の重み(質量 ÷ 距離^n・n = 1・2・3)の平均と、渦の無い形。地球は 1 点・一様な球・3 層。天体の移動・公転の分(自転も足す列は別)。渦と発散・同じ時刻に着く面・高さ・地球の中身の自転も数える列。",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "verdict.py",
+   "records": [
+    "verdict.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/verdict.py tests/repro/p1/residual-speed",
+   "sec": 0.1,
+   "runtime": "Python 3.13(標準の道具だけ)",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "main.json を、上の幅で読むだけ",
+   "conditions": "main.py と同じ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "curl_free_flow.py",
+   "records": [
+    "curl_free_flow.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/curl_free_flow.py",
+   "sec": 0.2,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "幅の宣言は無い",
+   "conditions": "渦の無い形・重み 1/r だけ",
+   "check": "OK-R",
+   "rerun": "1 回走らせた(2026-12-24)。元の記録は画面だけで残っていないので、比べる相手は無い"
+  },
+  {
+   "file": "second/ref.py",
+   "records": [
+    "second/ref.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/second/ref.py",
+   "sec": 4.3,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "上の数を読んだ後の出し直し。一致は、式の写し違いが無い事の目安で、独立の裏付けではない。0.02 秒角の内なら〈合う〉と、走らせる前に置いた",
+   "conditions": "直線の道に沿った 1 次の積分。重みの冪 n を 1〜3 で連続に振る列と、渦の無い動きに平均を混ぜる列",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "second/arm.py",
+   "records": [
+    "second/arm.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/second/arm.py",
+   "sec": 0.5,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "同上。上限は 1.99e-18",
+   "conditions": "腕の往復の差の、1 日で変わる成分",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "second/spin.py",
+   "records": [
+    "second/spin.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/second/spin.py",
+   "sec": 0.4,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "同上。(A) と (B) が 10 % より違うかを見る、と走らせる前に置いた",
+   "conditions": "地球の中身の自転も足す。一様な球・重み 1/r²",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "second/extra2.py",
+   "records": [
+    "second/extra2.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/residual-speed/second/extra2.py",
+   "sec": 0.5,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "同上",
+   "conditions": "環の式・一様に回る空間・渦の無い 1/r の縦の流れ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録の全部の数と同じ",
+   "diff": "記録の頭の 3 行は、読み込む spin.py の印字(元の記録には無い)。その後の行は元と同じ字"
+  }
+ ]
+}

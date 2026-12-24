@@ -1,0 +1,137 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p1/telescope-image",
+ "title": "望遠鏡の像の光行差 —— 境での光の向きの読み分け",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "入力の質量・距離・速さと観測の値は、文献の値・原典は未照合。",
+  "python と C は、CI では走らせていない。",
+  "条件: 速さの一次の形・決める空間が、境で 1 回で切り替わる置き方(地球 ⊂ 太陽 ⊂ 銀河)。この題の数は、この条件の時だけ。条件を替えて数え直した数は、ここに混ぜていない。",
+  "年周・日周の像と光線の向き・腕・口径の像・衛星と惑星までの往復・木星のそば・連星の行は、ここに置かない。記録 tests/out/teleaberr-w373a.json(器 tests/exp-w373a-teleaberr.mjs)を見る。",
+  "光行差が説明できた、とは書かない。渦を抜いた形を選ぶ訳は、この記録には無い。"
+ ],
+ "parts": [
+  {
+   "file": "parallel_rays.py",
+   "records": [
+    "parallel_rays.json"
+   ],
+   "run": "python3 -B tests/repro/p1/telescope-image/parallel_rays.py <出力の階>",
+   "sec": 13.4,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(望遠鏡の像の光行差)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の幅: 像の向きと光線の向きの差が 0.205 秒角以下なら〈揃う〉・年周 ±1 %。満額の向き(20.49 秒角)は、走らせる前に知っていた数",
+   "conditions": "条件: 速さの一次の形・決める空間が、境で 1 回で切り替わる置き方(地球 ⊂ 太陽 ⊂ 銀河)。1 次に落とさない計算。2 次元・c = 1・V = 1e-3。光線の読み 3 つ(A・R1・R2)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "weighted_path.py",
+   "records": [
+    "weighted_path.json"
+   ],
+   "run": "python3 -B tests/repro/p1/telescope-image/weighted_path.py <出力の階>",
+   "sec": 10.1,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(望遠鏡の像の光行差)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の幅: 年周 20.4955 秒角 ±1 %。知っている事実への当てなので、合っても〈並ぶ〉で、予言には数えない",
+   "conditions": "条件: 速さの一次の形・決める空間が、境で 1 回で切り替わる置き方(地球 ⊂ 太陽 ⊂ 銀河)。重みの冪 1・2・3、天頂角 0・60 度、読み 3 つ(甲・乙・丙)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "boundary_rays.py",
+   "records": [
+    "boundary_rays.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/telescope-image/boundary_rays.py",
+   "sec": 0.2,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(望遠鏡の像の光行差)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の幅: 短い式の値と 1 % の内(式の写し違いを見る為)。衛星・惑星・電波の差の行も、知っている事実への当て",
+   "conditions": "条件: 速さの一次の形・決める空間が、境で 1 回で切り替わる置き方(地球 ⊂ 太陽 ⊂ 銀河)。境が鋭い球",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "moon_round_trip.py",
+   "records": [
+    "moon_round_trip.json"
+   ],
+   "run": "python3 -B tests/repro/p1/telescope-image/moon_round_trip.py <出力の階>",
+   "sec": 0.2,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(望遠鏡の像の光行差)",
+   "prior": "もう見ていた数",
+   "priorNote": "この行に、走らせる前に宣言した幅は無い",
+   "conditions": "条件: 速さの一次の形・決める空間が、境で 1 回で切り替わる置き方(地球 ⊂ 太陽 ⊂ 銀河)。空間の動きの 2 次の分だけ。軌道の当てはめで吸われる分は入れていない",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ",
+   "diff": "元の台本は、口径の像ほかの行も 1 本で出していた。月の行だけを残した"
+  },
+  {
+   "file": "forms.py",
+   "records": [
+    "forms.json"
+   ],
+   "run": "python3 -B tests/repro/p1/telescope-image/forms.py <出力の階>",
+   "sec": 0.7,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(望遠鏡の像の光行差)",
+   "prior": "もう見ていた数",
+   "priorNote": "この行に、走らせる前に宣言した幅は無い",
+   "conditions": "(1) 128³ の格子で、平均から渦だけを抜く射影の、中心の値。境の形 2 つ (2) 回る空間の中の、光の向きの回り",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "app_rays.mjs",
+   "records": [
+    "app_rays.json"
+   ],
+   "run": "node tests/repro/p1/telescope-image/app_rays.mjs beta/index.html <出力の階>",
+   "sec": 0.2,
+   "runtime": "Node 22",
+   "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+   "prior": "もう見ていた数",
+   "priorNote": "幅の宣言は無い",
+   "conditions": "検証版の頁の本 🌗 spinlens と 💡 lensing の光線を、アプリの関数のまま走らせる",
+   "check": "OK-R",
+   "rerun": "頁の読み込みの所だけを、公開の道具に書き直して走らせた(2026-12-24)。差は相対 4.7e-15 まで"
+  },
+  {
+   "file": "sample_readings.py",
+   "records": [
+    "sample_readings.json"
+   ],
+   "run": "python3 -B tests/repro/p1/telescope-image/sample_readings.py <出力の階>",
+   "sec": 1.2,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+   "prior": "もう見ていた数",
+   "priorNote": "幅の宣言は無い",
+   "conditions": "本 🌗 と 💡 の光線を、アプリの式の写しで、読み 3 つ(A・R1・R2)で走らせる。アプリは変えていない。半径は radii.json",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "sample_steps.py",
+   "records": [
+    "sample_steps.txt",
+    "radii.json"
+   ],
+   "run": "python3 -B tests/repro/p1/telescope-image/sample_steps.py",
+   "sec": 2,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+   "prior": "もう見ていた数",
+   "priorNote": "幅の宣言は無い",
+   "conditions": "刻みを 1/2・1/4・1/8 にした時の動きと、自転を 1/100 にした弱い所。radii.json は、app_rays.json の半径 R の写し(入力)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "version": "w373d-psrshape-1",
+ "libVersion": "w373d-pair-lib-1",
+ "generator": "tests/exp-w373d-psrshape.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "17586b667c315686d00c9daa9b25e797d76a495d9c3013b9baa3bf212cccbde6",
+ "notClaim": [
+  "二重パルサーの再現ではない(質量比と離心率だけを借りた —— 大きさ・速さ・自転は写していない)",
+  "受ける側の置き方は、文献の近点の移動と合わない(約 3 割大きい)—— 較正ではない",
+  "連星の作る空間の回り(2026-12-23 の原仮定者の文)は、この本では計算していない",
+  "机の式の値も写しの試しの数も、器を書く前に見ていた —— 式は同じで道具が違うだけの照らしで、独立の裏づけではない",
+  "h・h/2・h/4 を収束の判定に使わない(刻みの感度)",
+  "近点の移動の原因を述べない"
+ ],
+ "accept": {
+  "ok": true,
+  "warnings": 0,
+  "errors": 0
+ },
+ "book": {
+  "id": "binaryPulsarShapeInertial3d",
+  "m": [
+   0.5172628922804798,
+   0.4827371077195201
+  ],
+  "eta": 0.24970199255011252,
+  "gLocDecl": {
+   "law": "kappaC2"
+  },
+  "pair": "receiver",
+  "n": 2,
+  "sameDragAsRef": true,
+  "physicsDiff": [],
+  "bodiesSame": false
+ },
+ "desk": {
+  "eta": 0.24970199255011252,
+  "ratio": 1.3329359900668167
+ },
+ "ratios": [
+  {
+   "div": 1,
+   "ratio": 1.3334716661646628
+  },
+  {
+   "div": 2,
+   "ratio": 1.3329115780081526
+  },
+  {
+   "div": 4,
+   "ratio": 1.3327526226328121
+  }
+ ],
+ "rows": [
+  {
+   "div": 1,
+   "self": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "inertial-drag",
+    "rate": -0.00021148508421585835,
+    "e": 0.08791846811796167,
+    "P": 6285.614833486733
+   },
+   "off": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "inertial-drag",
+    "rate": -0.000492944667759799,
+    "e": 0.08801789619396358,
+    "P": 6284.345759723837
+   },
+   "g1": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "eih-kf0",
+    "rate": -0.00028187187882422606,
+    "e": 0.08799189222146865,
+    "P": 6284.7801334971855
+   },
+   "ratio": 1.3334716661646628
+  },
+  {
+   "div": 2,
+   "self": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "inertial-drag",
+    "rate": 0.0001562650022970091,
+    "e": 0.08773779476330393,
+    "P": 6284.749280269156
+   },
+   "off": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "inertial-drag",
+    "rate": -0.00012505192297741438,
+    "e": 0.08783703032491669,
+    "P": 6283.479210562103
+   },
+   "g1": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "eih-kf0",
+    "rate": 0.00008600253098329899,
+    "e": 0.0878093276038818,
+    "P": 6283.817627476374
+   },
+   "ratio": 1.3329115780081526
+  },
+  {
+   "div": 4,
+   "self": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "inertial-drag",
+    "rate": 0.0002482223516850154,
+    "e": 0.08769269332215217,
+    "P": 6284.533125690287
+   },
+   "off": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "inertial-drag",
+    "rate": -0.00003305899557490816,
+    "e": 0.08779174496036952,
+    "P": 6283.262537521533
+   },
+   "g1": {
+    "status": "run",
+    "complete": true,
+    "nan": false,
+    "warnings": 0,
+    "law": "eih-kf0",
+    "rate": 0.00017799393539157592,
+    "e": 0.08776322567811742,
+    "P": 6283.553094022433
+   },
+   "ratio": 1.3327526226328121
+  }
+ ],
+ "mutants": [
+  {
+   "key": "symmetric",
+   "ja": "置き方を対称(次数 4)に",
+   "separable": true,
+   "desk": 1,
+   "rows": [
+    {
+     "div": 4,
+     "self": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "inertial-drag",
+      "rate": 0.00017795664681077896,
+      "e": 0.08767082661003854,
+      "P": 6284.793453058768
+     },
+     "off": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "inertial-drag",
+      "rate": -0.00003305899557490816,
+      "e": 0.08779174496036952,
+      "P": 6283.262537521533
+     },
+     "g1": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "eih-kf0",
+      "rate": 0.00017799393539157592,
+      "e": 0.08776322567811742,
+      "P": 6283.553094022433
+     },
+     "ratio": 0.999823321189494
+    }
+   ]
+  },
+  {
+   "key": "mass1to3",
+   "ja": "質量比を 1:3 に",
+   "separable": true,
+   "desk": 1.25,
+   "rows": [
+    {
+     "div": 4,
+     "self": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "inertial-drag",
+      "rate": 0.0002307186715865467,
+      "e": 0.0876872735583975,
+      "P": 6284.597644438969
+     },
+     "off": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "inertial-drag",
+      "rate": -0.00003305899940820814,
+      "e": 0.08779177214048263,
+      "P": 6283.262208348301
+     },
+     "g1": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "eih-kf0",
+      "rate": 0.00017799432864044372,
+      "e": 0.08776268231541666,
+      "P": 6283.560306603768
+     },
+     "ratio": 1.2498152643863973
+    }
+   ]
+  },
+  {
+   "key": "mass1to1",
+   "ja": "質量比を 1:1 に(差 4e-4 —— この幅では見分けられない)",
+   "separable": false,
+   "desk": 1.3333333333333333,
+   "rows": [
+    {
+     "div": 4,
+     "self": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "inertial-drag",
+      "rate": 0.00024830622423491406,
+      "e": 0.08769274660260301,
+      "P": 6284.53248572199
+     },
+     "off": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "inertial-drag",
+      "rate": -0.0000330589994124096,
+      "e": 0.08779177214048561,
+      "P": 6283.262208348316
+     },
+     "g1": {
+      "status": "run",
+      "complete": true,
+      "nan": false,
+      "warnings": 0,
+      "law": "eih-kf0",
+      "rate": 0.00017799394233376147,
+      "e": 0.08776325559061639,
+      "P": 6283.5527286776605
+     },
+     "ratio": 1.3331499732693406
+    }
+   ]
+  }
+ ],
+ "advance": {
+  "pn1": 16.899876203477078,
+  "receiver": 22.526453219288353,
+  "literature": 16.899323,
+  "note": "度/年 —— 1PN の式に文献の値(未照合)を入れて計算した数と、その (1 + (4/3)η) 倍。文献の値と合わない"
+ },
+ "decl": {
+  "pair": "receiver",
+  "n": 2,
+  "eta": 0.24970199255011252,
+  "ratio": 1.3329,
+  "tol": 0.005,
+  "orbits": 8,
+  "div": 4
+ },
+ "selfTest": {
+  "ok": true,
+  "cases": 6,
+  "bad": []
+ },
+ "settleUnstable": 0,
+ "gates": {
+  "accept": true,
+  "book": true,
+  "runs": true,
+  "ratio": true,
+  "desk": true,
+  "mutants": true,
+  "selfTest": true,
+  "settle": true
+ },
+ "ok": true,
+ "pageErrors": [],
+ "timing": {
+  "wallSec": 30.516
+ },
+ "elapsedS": 31.727,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第373便d",
+  "target": "beta/index.html",
+  "targetSha256": "17586b667c315686d00c9daa9b25e797d76a495d9c3013b9baa3bf212cccbde6",
+  "generatedAt": "2026-12-24T00:39:58.592Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7910187,
+    "sha256": "17586b667c315686d00c9daa9b25e797d76a495d9c3013b9baa3bf212cccbde6",
+    "mtime": "2026-12-24T00:24:52.578Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w373d-psrshape.mjs",
+    "bytes": 9666,
+    "sha256": "065d55410fb1a7a90b47fd0238dfd9ad2e2c2e3b5452e64e7651965684879ea5",
+    "mtime": "2026-12-24T00:39:26.798Z"
+   },
+   {
+    "file": "tests/lib-w373d-pair.mjs",
+    "bytes": 5264,
+    "sha256": "0719abcdc4f540e3866c8a2b466909ebc69d2fdc28ddbdc8be9bc9ce198e5af1",
+    "mtime": "2026-12-24T00:20:16.182Z"
+   },
+   {
+    "file": "tests/exp-w321b-geo3bin.mjs",
+    "bytes": 39757,
+    "sha256": "9d0506661ab1a375af509e4b5bb7f8946f2aca84488856c190f23d2d5c79bde3",
+    "mtime": "2026-12-23T23:38:27.518Z"
+   },
+   {
+    "file": "tests/lib-w321b-geo3bin.mjs",
+    "bytes": 18517,
+    "sha256": "ddc1e49f5929b4bb1115ee83e19705d7ac476ca494c3b33444a24b3442733278",
+    "mtime": "2026-12-23T23:38:27.558Z"
+   },
+   {
+    "file": "tests/lib-w322b-binbooks.mjs",
+    "bytes": 12239,
+    "sha256": "08d0e68a4afe1f9f669e3dbb21aff5363d7268bec5c6797943d38c73b744aaec",
+    "mtime": "2026-12-23T23:38:27.558Z"
+   },
+   {
+    "file": "tests/lib-w304e-apsis.mjs",
+    "bytes": 13145,
+    "sha256": "10a7133bcd289d70ecdd85fbcc10543b7291119ca83a5d51972d94ca216d43f8",
+    "mtime": "2026-12-23T23:38:27.554Z"
+   },
+   {
+    "file": "tests/lib-w279b-headless.mjs",
+    "bytes": 6003,
+    "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
+    "mtime": "2026-12-23T23:38:27.546Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-23T23:38:27.542Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-23T23:38:27.550Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-23T23:38:27.574Z"
+   }
+  ],
+  "codeSha256": "08eb66b6450121602100501f4c58210ba1b5b2db3c2b89480561157dc6ed62b7",
+  "harnessVersion": "w373d-psrshape-1",
+  "stage": "psrshape-373d",
+  "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)",
+  "notClaim": [
+   "二重パルサーの再現ではない(質量比と離心率だけを借りた —— 大きさ・速さ・自転は写していない)",
+   "受ける側の置き方は、文献の近点の移動と合わない(約 3 割大きい)—— 較正ではない",
+   "連星の作る空間の回り(2026-12-23 の原仮定者の文)は、この本では計算していない",
+   "机の式の値も写しの試しの数も、器を書く前に見ていた —— 式は同じで道具が違うだけの照らしで、独立の裏づけではない",
+   "h・h/2・h/4 を収束の判定に使わない(刻みの感度)",
+   "近点の移動の原因を述べない"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 84,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "表を作る部分(deriveAll)だけ。html の步(runAll)は 1 回だけ",
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "alphaCenAB",
+    "alphaCenABInertial3d",
+    "binary",
+    "binaryPulsarShapeInertial3d",
+    "binaryCheckEqualInertial3d",
+    "binaryCheckRatio3Inertial3d",
+    "boxBinaryToy",
+    "compactForceToy",
+    "coord3dKeplerTilt",
+    "coord3dSpinPrecess",
+    "fig8",
+    "gw150914",
+    "inertialDragPair",
+    "psrB1534",
+    "psrDoubleAB",
+    "psrJ1757DFM",
+    "psrJ1946DFM",
+    "siriusAB",
+    "siriusABInertial3d",
+    "spinDipoleBinary"
+   ],
+   "roots": [
+    "$",
+    "HP.MASS_BASIS",
+    "HP.REL_DRAG_INVSQ_VERSION",
+    "HP.allPresets",
+    "HP.coord3d",
+    "HP.dfmMeshVelocityFieldAt",
+    "HP.geoEffectiveMode",
+    "HP.geoLawOfSim",
+    "HP.geoModeOf",
+    "HP.inertialDragLedgerOf",
+    "HP.presetSig",
+    "HP.sim",
+    "HP.validatePreset",
+    "T",
+    "calTargetOf",
+    "ctx",
+    "cw",
+    "pnSource"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "keepProse": [
+    "familyRole"
+   ],
+   "names": 1362,
+   "segments": 1193,
+   "closureShare": 0.2825
+  },
+  "scopeSha256": "61f33011bce231d047e76086c232092dc96ddcf4850bc540dd3e0b9a1a894452",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}

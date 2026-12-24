@@ -1,0 +1,120 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p1/ring-and-arm",
+ "title": "回る環の位相・直交する腕・地表の空間の動きの残り",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "入力の質量・距離・速さと観測の値は、文献の値・原典は未照合。",
+  "python と C は、CI では走らせていない。",
+  "1925 年の環の数(縞・割合・要る取り分)は、ここに置かない。記録 tests/out/ringhist-w373a.json(器 tests/exp-w373a-ringhist.mjs)を見る。",
+  "元の台本は、桁の多い計算と求積・求根に、外の道具を使っていた。ここの台本は、標準の道具だけに書き直した物(decmath.py ほか)。"
+ ],
+ "parts": [
+  {
+   "file": "rayfield.mjs",
+   "records": [
+    "rayfield.json"
+   ],
+   "run": "node tests/repro/p1/ring-and-arm/rayfield.mjs beta/index.html <出力の階>",
+   "sec": 0.06,
+   "runtime": "Node 22",
+   "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "地球と太陽の 2 体。アプリの光線の所の、空間の動きの重みつき平均(検証版の頁の関数を、字のまま切り出して呼ぶ)",
+   "check": "OK",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と同じ字"
+  },
+  {
+   "file": "ringphase_app.mjs",
+   "records": [
+    "ringphase_app.json"
+   ],
+   "run": "node tests/repro/p1/ring-and-arm/ringphase_app.mjs beta/index.html <出力の階>",
+   "sec": 3.5,
+   "runtime": "Node 22",
+   "paperTag": "論文 1(回る環と直交する腕の位相)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "検証版の頁の関数 dfmRingPhase・dfmMMPhaseCount を、字のまま切り出して呼ぶ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "ring_motion.py",
+   "records": [
+    "ring_motion.json"
+   ],
+   "run": "python3 -B tests/repro/p1/ring-and-arm/ring_motion.py <出力の階>",
+   "sec": 12.6,
+   "runtime": "Python 3.13(標準の道具だけ)",
+   "paperTag": "論文 1(回る環と直交する腕の位相)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "光の道は直線か円・媒質なし・腕の長さは縮まない。割る波長の列は 2 つ(発光体の時計の周期の列と、場に対する速さで引き直した列)。R = c = 1・f = 20。8 つの角",
+   "check": "OK-R",
+   "rerun": "標準の道具だけに書き直して走らせた(2026-12-24)。202 個は同じ数・2 個は相対 7e-15 まで・1 個は、数学では 0 の数(元 −2.5e-29 → 0)",
+   "diff": "1925 年の行(MG1925)を除いた"
+  },
+  {
+   "file": "decmath.py",
+   "records": [],
+   "run": "(道具 —— ring_motion.py が読む)",
+   "sec": 0,
+   "runtime": "Python 3.13(標準の道具だけ)",
+   "paperTag": "",
+   "prior": "",
+   "conditions": "",
+   "check": "OK-R",
+   "rerun": ""
+  },
+  {
+   "file": "surface.py",
+   "records": [
+    "surface.json"
+   ],
+   "run": "python3 -B tests/repro/p1/ring-and-arm/surface.py <出力の階>",
+   "sec": 0.1,
+   "runtime": "Python 3.13(標準の道具だけ)",
+   "paperTag": "論文 1(回る環と直交する腕の位相)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "地表の四角い環は 612.6 m × 339.2 m(鏡 4 枚を時刻ごとに追う)。空間の動きは重み m/r^p",
+   "check": "OK-R",
+   "rerun": "標準の道具だけに書き直して走らせた(2026-12-24)。202 個は同じ数・1 個は、数学では 0 の数(元 −2.7e-51 → 0)",
+   "diff": "1925 年の環の 1 次の行(MG_first_order…)を除いた。鏡 4 枚を追う行(MG_q0・MG_q0.5)は、別の求め方として残した"
+  },
+  {
+   "file": "second/polygon.py",
+   "records": [
+    "second/polygon.json"
+   ],
+   "run": "python3 -B tests/repro/p1/ring-and-arm/second/polygon.py <出力の階>",
+   "sec": 6.5,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(回る環と直交する腕の位相)",
+   "prior": "もう見ていた数",
+   "priorNote": "上の数を読んだ後の出し直し。一致は独立の裏付けではない。走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "光の道は直線か円・媒質なし・腕の長さは縮まない。割る波長の列は 2 つ(発光体の時計の周期の列と、場に対する速さで引き直した列)。環を N 枚の鏡の多角形で追い、円へは N^-2 の外挿。乱数の種は 1",
+   "check": "OK-R",
+   "rerun": "標準の道具と numpy だけに書き直して走らせた(2026-12-24)。差は相対 1.2e-16 まで",
+   "diff": "1925 年の行(B_MG・C_MG_with_q.25)を除いた"
+  },
+  {
+   "file": "second/polygon2.py",
+   "records": [
+    "second/polygon2.json"
+   ],
+   "run": "python3 -B tests/repro/p1/ring-and-arm/second/polygon2.py <出力の階>",
+   "sec": 15.7,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(回る環と直交する腕の位相)",
+   "prior": "もう見ていた数",
+   "priorNote": "同上",
+   "conditions": "光の道は直線か円・媒質なし・腕の長さは縮まない。割る波長の列は 2 つ(発光体の時計の周期の列と、場に対する速さで引き直した列)。地球を層で足した時の、自転の取り分 q と重み",
+   "check": "OK-R",
+   "rerun": "標準の道具と numpy だけに書き直して走らせた(2026-12-24)。差は相対 8.6e-13 まで(根を締める道具が違う)",
+   "diff": "1925 年の行(MG_cf1・MG_lam0)を除いた"
+  }
+ ]
+}

@@ -3,10 +3,10 @@
  "generator": "tests/exp-w297a-refit.mjs",
  "ruling": "原仮定者の裁定(第87報)・統括の検証項目 R161",
  "target": "beta/index.html",
- "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+ "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
  "declared": {
   "rule": "geoPN≥2 の内蔵 = physics.lambdaPN 0(宣言から列挙)",
-  "n": 67,
+  "n": 69,
   "books": [
    {
     "id": "galaxyGeo2",
@@ -801,6 +801,30 @@
     "law": "inertial-drag"
    },
    {
+    "id": "binarySymmetricEqualInertial3d",
+    "emoji": "👯",
+    "geoPN": 3,
+    "lambdaPN": 0,
+    "lambdaBefore": 1,
+    "retired": false,
+    "kFrame": 0,
+    "pn1Before": false,
+    "pn1Now": false,
+    "law": "inertial-drag"
+   },
+   {
+    "id": "binaryPulsarShapeInertial3d",
+    "emoji": "♎",
+    "geoPN": 3,
+    "lambdaPN": 0,
+    "lambdaBefore": 1,
+    "retired": false,
+    "kFrame": 0,
+    "pn1Before": false,
+    "pn1Now": false,
+    "law": "inertial-drag"
+   },
+   {
     "id": "saturnRingRealKF1",
     "emoji": "💿",
     "geoPN": 2,
@@ -828,7 +852,7 @@
    "rows": [
     {
      "lambdaPN": 1,
-     "wallSec": 33.91,
+     "wallSec": 33.42,
      "dt": 0.016,
      "steps": 13278326,
      "sidMeanDays": 27.321613400739437,
@@ -839,7 +863,7 @@
     },
     {
      "lambdaPN": 0,
-     "wallSec": 30.168,
+     "wallSec": 28.301,
      "dt": 0.016,
      "steps": 13278333,
      "sidMeanDays": 27.32163005605137,
@@ -850,7 +874,7 @@
     },
     {
      "lambdaPN": 0,
-     "wallSec": 62.089,
+     "wallSec": 61.293,
      "dt": 0.008,
      "steps": 26556662,
      "sidMeanDays": 27.32162583193032,
@@ -864,7 +888,7 @@
      "history": true,
      "D0pull": 0.0000324204,
      "f": 0.9988,
-     "wallSec": 32.758,
+     "wallSec": 26.876,
      "dt": 0.016,
      "steps": 13277358,
      "sidMeanDays": 27.319623722256047,
@@ -882,7 +906,7 @@
     "h2SidMeanDays": -0.000004224121049389851,
     "h2ApsPeriodYr": -0.0004764155804242165
    },
-   "wallSec": 158.93
+   "wallSec": 149.892
   },
   "emfit": {
    "id": "earthMoonRealKF1",
@@ -922,7 +946,7 @@
      "apsPeriodYr": 8.850019234257942,
      "steps": 13278333,
      "nan": false,
-     "wallSec": 31.585,
+     "wallSec": 25.791,
      "rel": [
       -0.000002560014517039022,
       0.0000021733624793185413
@@ -936,7 +960,7 @@
      "apsPeriodYr": 8.850019234257942,
      "steps": 13278333,
      "nan": false,
-     "wallSec": 31.592,
+     "wallSec": 25.994,
      "rel": [
       -0.000002560014517039022,
       0.0000021733624793185413
@@ -950,7 +974,7 @@
      "apsPeriodYr": 8.849542818677518,
      "steps": 26556662,
      "nan": false,
-     "wallSec": 64.239,
+     "wallSec": 52.705,
      "rel": [
       -0.0000027146213332773783,
       -0.00005165890649505567
@@ -1054,7 +1078,7 @@
    },
    "fitRecordAccepted": false,
    "fitRecordErr": "fitRecord.targets: 単一残差の版(w296b-1)は標的 1 件だけ —— 複数の標的は \"w298b-1\"(標的ごとの残差)",
-   "wallSec": 127.418
+   "wallSec": 104.492
   },
   "qlock": {
    "procedure": "離心ベクトルの角度の累積(地球 pinned)・窓 T=24000(参照プローブの約 1 公転)・Δϖ_drag = kFrame=1 − kFrame=0",
@@ -1115,7 +1139,7 @@
         794.604502767208
        ],
        "nan": false,
-       "wallSec": 32.417
+       "wallSec": 27.362
       },
       {
        "lambdaPN": 0,
@@ -1171,7 +1195,7 @@
         794.6045028390672
        ],
        "nan": false,
-       "wallSec": 28.932
+       "wallSec": 23.8
       },
       {
        "lambdaPN": 0,
@@ -1227,7 +1251,7 @@
         794.6047138290672
        ],
        "nan": false,
-       "wallSec": 54.735
+       "wallSec": 65.126
       }
      ],
      "lambdaEffectRel": [
@@ -1311,7 +1335,7 @@
         794.6167416149328
        ],
        "nan": false,
-       "wallSec": 32.005
+       "wallSec": 52.887
       },
       {
        "lambdaPN": 0,
@@ -1367,7 +1391,7 @@
         794.6167412807823
        ],
        "nan": false,
-       "wallSec": 29.041
+       "wallSec": 45.536
       },
       {
        "lambdaPN": 0,
@@ -1423,7 +1447,7 @@
         794.6169536170271
        ],
        "nan": false,
-       "wallSec": 54.393
+       "wallSec": 90.293
       }
      ],
      "lambdaEffectRel": [
@@ -1452,7 +1476,7 @@
      ]
     }
    },
-   "wallSec": 231.525
+   "wallSec": 305.004
   },
   "galaxy": {
    "id": "galaxyGeo2",
@@ -1491,7 +1515,7 @@
      "lamA": 1,
      "lamB": 1,
      "kFrameB": 0,
-     "wallSec": 176.178
+     "wallSec": 154.324
     },
     {
      "lambdaPN": 0,
@@ -1514,7 +1538,7 @@
      "lamA": 0,
      "lamB": 0,
      "kFrameB": 0,
-     "wallSec": 120.452
+     "wallSec": 96.909
     },
     {
      "lambdaPN": 0,
@@ -1537,12 +1561,12 @@
      "lamA": 0,
      "lamB": 0,
      "kFrameB": 0,
-     "wallSec": 247.457
+     "wallSec": 280.05
     }
    ],
    "lambdaEffect": -0.01842714019167646,
    "h2": 0.0005903245038159088,
-   "wallSec": 544.089
+   "wallSec": 531.284
   },
   "geotoy": {
    "mercuryGeoToy3": {
@@ -1555,7 +1579,7 @@
       "nPeri": 59,
       "steps": 2850201,
       "nan": false,
-      "wallSec": 11.681
+      "wallSec": 10.885
      },
      {
       "tag": "A",
@@ -1564,7 +1588,7 @@
       "nPeri": 59,
       "steps": 5700401,
       "nan": false,
-      "wallSec": 24.519
+      "wallSec": 25.654
      },
      {
       "tag": "B",
@@ -1573,7 +1597,7 @@
       "nPeri": 59,
       "steps": 2850201,
       "nan": false,
-      "wallSec": 4.944
+      "wallSec": 6.073
      },
      {
       "tag": "B",
@@ -1582,7 +1606,7 @@
       "nPeri": 59,
       "steps": 5700401,
       "nan": false,
-      "wallSec": 9.146
+      "wallSec": 18.944
      },
      {
       "tag": "A_before",
@@ -1591,7 +1615,7 @@
       "nPeri": 59,
       "steps": 2850202,
       "nan": false,
-      "wallSec": 12.856
+      "wallSec": 14.893
      },
      {
       "tag": "A_before",
@@ -1600,7 +1624,7 @@
       "nPeri": 59,
       "steps": 5700403,
       "nan": false,
-      "wallSec": 25.994
+      "wallSec": 19.657
      },
      {
       "tag": "B_before",
@@ -1609,7 +1633,7 @@
       "nPeri": 59,
       "steps": 2850202,
       "nan": false,
-      "wallSec": 6.446
+      "wallSec": 4.442
      },
      {
       "tag": "B_before",
@@ -1618,7 +1642,7 @@
       "nPeri": 59,
       "steps": 5700403,
       "nan": false,
-      "wallSec": 14.234
+      "wallSec": 9.185
      }
     ],
     "nullDiff": {
@@ -1643,7 +1667,7 @@
       "hasGeo3": true,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 3.273
+      "wallSec": 2.344
      },
      {
       "tag": "A",
@@ -1652,7 +1676,7 @@
       "hasGeo3": true,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 6.215
+      "wallSec": 4.531
      },
      {
       "tag": "B",
@@ -1661,7 +1685,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 1.433
+      "wallSec": 1.115
      },
      {
       "tag": "B",
@@ -1670,7 +1694,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 2.579
+      "wallSec": 2.25
      },
      {
       "tag": "A_before",
@@ -1679,7 +1703,7 @@
       "hasGeo3": true,
       "hasGeo3PN": true,
       "nan": false,
-      "wallSec": 3.406
+      "wallSec": 2.463
      },
      {
       "tag": "A_before",
@@ -1688,7 +1712,7 @@
       "hasGeo3": true,
       "hasGeo3PN": true,
       "nan": false,
-      "wallSec": 6.035
+      "wallSec": 5.269
      },
      {
       "tag": "B_before",
@@ -1697,7 +1721,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 1.227
+      "wallSec": 1.202
      },
      {
       "tag": "B_before",
@@ -1706,7 +1730,7 @@
       "hasGeo3": false,
       "hasGeo3PN": false,
       "nan": false,
-      "wallSec": 2.483
+      "wallSec": 2.489
      }
     ],
     "nullDiff": {
@@ -1721,7 +1745,7 @@
      "dt": 0.00046394055243581533
     }
    },
-   "wallSec": 136.476
+   "wallSec": 131.399
   },
   "retired": {
    "emAuditDFM": {
@@ -1737,7 +1761,7 @@
       "nPeri": 3,
       "periodS": 2361399.750583582,
       "nan": false,
-      "wallSec": 12.006
+      "wallSec": 10.808
      },
      {
       "lambdaPN": 0,
@@ -1748,7 +1772,7 @@
       "nPeri": 3,
       "periodS": 2361400.640108667,
       "nan": false,
-      "wallSec": 12.333
+      "wallSec": 10.748
      }
     ],
     "advanceRatioAfterOverBefore": 1.0000200756275421,
@@ -1767,7 +1791,7 @@
       "nPeri": 20,
       "periodS": 7600536.776914166,
       "nan": false,
-      "wallSec": 2.369
+      "wallSec": 2.227
      },
      {
       "lambdaPN": 0,
@@ -1778,7 +1802,7 @@
       "nPeri": 20,
       "periodS": 7600534.1614259295,
       "nan": false,
-      "wallSec": 2.801
+      "wallSec": 2.185
      }
     ],
     "advanceRatioAfterOverBefore": -0.27652491560681003,
@@ -1797,7 +1821,7 @@
       "nPeri": 19,
       "periodS": 2502580268.9363136,
       "nan": false,
-      "wallSec": 10.44
+      "wallSec": 8.238
      },
      {
       "lambdaPN": 0,
@@ -1808,7 +1832,7 @@
       "nPeri": 19,
       "periodS": 2502580371.099477,
       "nan": false,
-      "wallSec": 8.103
+      "wallSec": 7.235
      }
     ],
     "advanceRatioAfterOverBefore": 0.999999667723914,
@@ -1827,7 +1851,7 @@
       "nPeri": 20,
       "periodS": 1560378130.6264346,
       "nan": false,
-      "wallSec": 5.524
+      "wallSec": 5.154
      },
      {
       "lambdaPN": 0,
@@ -1838,7 +1862,7 @@
       "nPeri": 20,
       "periodS": 1560378095.27041,
       "nan": false,
-      "wallSec": 4.778
+      "wallSec": 4.49
      }
     ],
     "advanceRatioAfterOverBefore": 0.9999992129364782,
@@ -1857,7 +1881,7 @@
       "nPeri": 2,
       "periodS": 189608.1602929036,
       "nan": false,
-      "wallSec": 14.569
+      "wallSec": 11.189
      },
      {
       "lambdaPN": 0,
@@ -1868,7 +1892,7 @@
       "nPeri": 2,
       "periodS": 189551.04094729264,
       "nan": false,
-      "wallSec": 12.859
+      "wallSec": 10.085
      }
     ],
     "advanceRatioAfterOverBefore": null,
@@ -1887,7 +1911,7 @@
       "nPeri": 20,
       "periodS": 8727.856599277397,
       "nan": false,
-      "wallSec": 4.007
+      "wallSec": 3.496
      },
      {
       "lambdaPN": 0,
@@ -1898,7 +1922,7 @@
       "nPeri": 20,
       "periodS": 8727.557650120116,
       "nan": false,
-      "wallSec": 3.776
+      "wallSec": 3.32
      }
     ],
     "advanceRatioAfterOverBefore": -0.9172328493150497,
@@ -1917,7 +1941,7 @@
       "nPeri": 20,
       "periodS": 8727.25939814897,
       "nan": false,
-      "wallSec": 3.798
+      "wallSec": 3.388
      },
      {
       "lambdaPN": 0,
@@ -1928,7 +1952,7 @@
       "nPeri": 20,
       "periodS": 8727.109950135782,
       "nan": false,
-      "wallSec": 3.503
+      "wallSec": 3.193
      }
     ],
     "advanceRatioAfterOverBefore": 0.034457465105001216,
@@ -1947,7 +1971,7 @@
       "nPeri": 20,
       "periodS": 15472.802416423692,
       "nan": false,
-      "wallSec": 6.928
+      "wallSec": 6.008
      },
      {
       "lambdaPN": 0,
@@ -1958,7 +1982,7 @@
       "nPeri": 20,
       "periodS": 15473.343358552429,
       "nan": false,
-      "wallSec": 6.248
+      "wallSec": 5.825
      }
     ],
     "advanceRatioAfterOverBefore": 0.005748434716877486,
@@ -1977,7 +2001,7 @@
       "nPeri": 20,
       "periodS": 6675.647899209394,
       "nan": false,
-      "wallSec": 2.976
+      "wallSec": 2.616
      },
      {
       "lambdaPN": 0,
@@ -1988,7 +2012,7 @@
       "nPeri": 20,
       "periodS": 6675.49296964219,
       "nan": false,
-      "wallSec": 2.614
+      "wallSec": 2.459
      }
     ],
     "advanceRatioAfterOverBefore": 0.08922483692327496,
@@ -2007,7 +2031,7 @@
       "nPeri": 20,
       "periodS": 8727.635378942832,
       "nan": false,
-      "wallSec": 6.865
+      "wallSec": 4.196
      },
      {
       "lambdaPN": 0,
@@ -2018,7 +2042,7 @@
       "nPeri": 20,
       "periodS": 8727.336454354734,
       "nan": false,
-      "wallSec": 5.608
+      "wallSec": 3.978
      }
     ],
     "advanceRatioAfterOverBefore": -0.9272213742375769,
@@ -2037,7 +2061,7 @@
       "nPeri": 20,
       "periodS": 15473.017519914018,
       "nan": false,
-      "wallSec": 7.95
+      "wallSec": 7.309
      },
      {
       "lambdaPN": 0,
@@ -2048,7 +2072,7 @@
       "nPeri": 20,
       "periodS": 15474.09927845309,
       "nan": false,
-      "wallSec": 8.981
+      "wallSec": 7.022
      }
     ],
     "advanceRatioAfterOverBefore": -0.9903079002349601,
@@ -2067,7 +2091,7 @@
       "nPeri": 20,
       "periodS": 6676.006775419222,
       "nan": false,
-      "wallSec": 3.469
+      "wallSec": 3.135
      },
      {
       "lambdaPN": 0,
@@ -2078,7 +2102,7 @@
       "nPeri": 20,
       "periodS": 6675.696879273691,
       "nan": false,
-      "wallSec": 3.64
+      "wallSec": 2.925
      }
     ],
     "advanceRatioAfterOverBefore": -0.8365120659591337,
@@ -2097,7 +2121,7 @@
       "nPeri": 3,
       "periodS": 180280.19105765971,
       "nan": false,
-      "wallSec": 13.79
+      "wallSec": 10.543
      },
      {
       "lambdaPN": 0,
@@ -2108,7 +2132,7 @@
       "nPeri": 3,
       "periodS": 180275.52564843482,
       "nan": false,
-      "wallSec": 11.11
+      "wallSec": 9.543
      }
     ],
     "advanceRatioAfterOverBefore": 0.8346511925011977,
@@ -2127,7 +2151,7 @@
       "nPeri": 13,
       "periodS": 36246.08507937736,
       "nan": false,
-      "wallSec": 14.218
+      "wallSec": 11.351
      },
      {
       "lambdaPN": 0,
@@ -2138,7 +2162,7 @@
       "nPeri": 13,
       "periodS": 36246.11811360562,
       "nan": false,
-      "wallSec": 14.743
+      "wallSec": 10.938
      }
     ],
     "advanceRatioAfterOverBefore": -0.9455758792056274,
@@ -2147,24 +2171,24 @@
    "saturnRingRealKF1": {
     "skipped": "二体でない(器が無い —— 次の見直しで器を作る)"
    },
-   "wallSec": 233.204
+   "wallSec": 193.627
   }
  },
  "timing": {
-  "wallSec": 1433.344
+  "wallSec": 1417.115
  },
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第297便a",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-22T02:33:41.419Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:35:57.241Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    }
   ],
   "code": [
@@ -2172,31 +2196,31 @@
     "file": "tests/exp-w297a-refit.mjs",
     "bytes": 34140,
     "sha256": "71e65b4af7ef696ea05231ed5487e16e398a66f5bf9c2bab9ce14633ac376b66",
-    "mtime": "2026-12-21T14:19:39.779Z"
+    "mtime": "2026-12-23T23:38:29.626Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.674Z"
    }
   ],
   "codeSha256": "b8440399dc47a7dfe26a3c53da71c0b54d929ad9d0d3063c03ceb9c7cb314176",
@@ -2269,14 +2293,14 @@
    },
    "names": 1339,
    "segments": 1170,
-   "closureShare": 0.2786,
+   "closureShare": 0.2779,
    "presetSelect": {
     "selector": "w329c-presetselect-1",
     "ok": true,
     "fallback": null,
-    "nAll": 192,
-    "nSelected": 67,
-    "nHashed": 69,
+    "nAll": 195,
+    "nSelected": 69,
+    "nHashed": 71,
     "selected": [
      "galaxyGeo2",
      "galaxyGeo2Flat3d",
@@ -2344,6 +2368,8 @@
      "twoBodyOnly3d",
      "binaryCheckEqualInertial3d",
      "binaryCheckRatio3Inertial3d",
+     "binarySymmetricEqualInertial3d",
+     "binaryPulsarShapeInertial3d",
      "saturnRingRealKF1"
     ],
     "hashed": [
@@ -2415,6 +2441,8 @@
      "twoBodyOnly3d",
      "binaryCheckEqualInertial3d",
      "binaryCheckRatio3Inertial3d",
+     "binarySymmetricEqualInertial3d",
+     "binaryPulsarShapeInertial3d",
      "saturnRingRealKF1"
     ],
     "first": "gclock",
@@ -2431,10 +2459,10 @@
     ]
    }
   },
-  "scopeSha256": "a0796480c0f1a127eb745d144286995112e87b2ef17fb74c7be101215ec27190",
+  "scopeSha256": "fa1ec6befe3c3ab5f1d5c9a6255b51b34e873b31d190542417acbbbb31346975",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
  },
- "elapsedS": 1433.344
+ "elapsedS": 1417.115
 }

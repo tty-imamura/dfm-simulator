@@ -2,7 +2,7 @@
  "version": "w315a-symbols-2",
  "generator": "tests/exp-w315a-symbols.mjs",
  "target": "beta/index.html",
- "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+ "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
  "ruling": "原仮定者の裁定(第117報)・決断事項 AN414(記号の体系: 時空係数 X_k・引きずり係数 Y_k・決定力定数 κ_D = 2G/c²・r_s = κ_D m・r_d = Y_k m・光速定数 c・重力定数 G・基準光速 c_0・基準重力 G_0・局所光速 c_loc・局所重力 G_loc・物理対応ロックの読込時の自動 ON)・統括の推奨 AN417・AN419・AN420・統括の検証項目 R242。保存形式の鍵とエンジンの式は変えない(表示の文とロックのフラグだけ)",
  "physLockAutoVersion": "w315a-physlock-auto-1",
  "quick": false,
@@ -470,21 +470,21 @@
   "version": "w315a-physlock-auto-1"
  },
  "P": {
-  "n": 192,
-  "on": 127,
+  "n": 195,
+  "on": 130,
   "off": 65,
   "byRole": {
    "none": {
-    "n": 45,
-    "on": 45
+    "n": 47,
+    "on": 47
    },
    "primary": {
     "n": 30,
     "on": 30
    },
    "variant": {
-    "n": 52,
-    "on": 52
+    "n": 53,
+    "on": 53
    },
    "retired": {
     "n": 65,
@@ -495,7 +495,7 @@
   "retiredOutsideLock": 37,
   "flagEqJudge": true,
   "allBitSame": true,
-  "onDerivedBitSame": 127,
+  "onDerivedBitSame": 130,
   "onIds": [
    "gclock",
    "grcal",
@@ -507,6 +507,7 @@
    "boxone",
    "boxtrans",
    "boxrot",
+   "boxmove",
    "boxexpand",
    "boxcomoving",
    "boxbound",
@@ -596,6 +597,8 @@
    "twoBodyOnly3d",
    "binaryCheckEqualInertial3d",
    "binaryCheckRatio3Inertial3d",
+   "binarySymmetricEqualInertial3d",
+   "binaryPulsarShapeInertial3d",
    "boxBinaryToy",
    "gw150914",
    "gw150914Merge4s",
@@ -746,6 +749,19 @@
    {
     "id": "boxrot",
     "emoji": "🌀",
+    "role": "variant",
+    "on": true,
+    "judge": true,
+    "reason": "zeroExact",
+    "kappaT": 0,
+    "G": 0,
+    "cLight": 30,
+    "bitSame": true,
+    "derivedBitSame": true
+   },
+   {
+    "id": "boxmove",
+    "emoji": "🚃",
     "role": "variant",
     "on": true,
     "judge": true,
@@ -2642,6 +2658,32 @@
     "derivedBitSame": true
    },
    {
+    "id": "binarySymmetricEqualInertial3d",
+    "emoji": "👯",
+    "role": null,
+    "on": true,
+    "judge": true,
+    "reason": "within",
+    "kappaT": 0.0011111111111111111,
+    "G": 1,
+    "cLight": 30,
+    "bitSame": true,
+    "derivedBitSame": true
+   },
+   {
+    "id": "binaryPulsarShapeInertial3d",
+    "emoji": "♎",
+    "role": null,
+    "on": true,
+    "judge": true,
+    "reason": "within",
+    "kappaT": 0.0011111111111111111,
+    "G": 1,
+    "cLight": 30,
+    "bitSame": true,
+    "derivedBitSame": true
+   },
+   {
     "id": "boxBinaryToy",
     "emoji": "🫂",
     "role": null,
@@ -3137,7 +3179,7 @@
  "ok": true,
  "timing": {
   "K": {
-   "wallSec": 0.034
+   "wallSec": 0.028
   },
   "F": {
    "wallSec": 0
@@ -3146,28 +3188,28 @@
    "wallSec": 0
   },
   "P": {
-   "wallSec": 2.424
+   "wallSec": 1.883
   }
  },
- "elapsedS": 4.283,
+ "elapsedS": 3.256,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第315便a",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-22T04:39:43.304Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:43:41.091Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    },
    {
     "file": "tests/data-w306a-decl305.json",
     "bytes": 25529,
     "sha256": "ed22f3e086bac8c11a09145953e46a7d0f02d2344a1f806f3a37d89d5b2e1f1a",
-    "mtime": "2026-12-21T14:19:39.741Z"
+    "mtime": "2026-12-23T23:38:29.589Z"
    }
   ],
   "code": [
@@ -3175,31 +3217,31 @@
     "file": "tests/exp-w315a-symbols.mjs",
     "bytes": 21807,
     "sha256": "07dc9a690366386902bd27574de2deaf38bb50c431334ce22b73e41c488aea45",
-    "mtime": "2026-12-21T14:19:39.791Z"
+    "mtime": "2026-12-23T23:38:29.638Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.674Z"
    }
   ],
   "codeSha256": "1d54d2f9d8c332593789adc67d98e524067b55a23d88eedd10fda8ae3fea6280",
@@ -3250,9 +3292,9 @@
    ],
    "names": 1358,
    "segments": 1189,
-   "closureShare": 0.2817
+   "closureShare": 0.2809
   },
-  "scopeSha256": "0291141c9e193e7fd2a11efd2088af4262e8b674e715d21c459160cb2e9f27fd",
+  "scopeSha256": "34ca9ce88b13f687214b9636aee96ce8ada383a59763de547ed3a438df1f1f16",
   "scopeComplete": true,
   "inputsStable": [
    {

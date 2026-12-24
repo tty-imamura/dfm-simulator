@@ -1,0 +1,2572 @@
+{
+ "schema": "w373c-repro-manifest-1",
+ "note": "仮定の計算の記録で、観測との一致の主張ではない。python と C は、CI では走らせていない。",
+ "topics": [
+  {
+   "topic": "p1/daily-part",
+   "title": "環と共振器の、1 日で変わる分",
+   "part": {
+    "path": "p1/daily-part/part.json",
+    "bytes": 4082,
+    "sha256": "4255a3bd76bd199535b6b4a689b445fb5456b3192c123696cb1fa4ad3076c043"
+   },
+   "files": [
+    {
+     "path": "p1/daily-part/ring_daily.py",
+     "bytes": 4928,
+     "sha256": "c27e4749cebdc77223deb565f56f43d5187cf3cef62cc6472c62c1e48cc98938",
+     "run": "python3 -B tests/repro/p1/daily-part/ring_daily.py <出力の階>",
+     "sec": 67,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/daily-part/ring_daily.json",
+     "bytes": 13480,
+     "sha256": "447e8a5ef3640f19c3fd07a36f2cd23d52df2094e0c92828c2eccd1b5b12a3ca",
+     "of": "ring_daily.py"
+    },
+    {
+     "path": "p1/daily-part/ring_daily.txt",
+     "bytes": 4641,
+     "sha256": "20fb2c44490bb7dfa454c023ba8f4e9b35869892309fac76c8d39ffac5f12a9e",
+     "of": "ring_daily.py"
+    },
+    {
+     "path": "p1/daily-part/resonator.py",
+     "bytes": 2098,
+     "sha256": "c36fa15659f330ebd5d8a7ad7e229232b69eb1a0620891e1a2833a58089127a9",
+     "run": "python3 -B tests/repro/p1/daily-part/resonator.py <出力の階>",
+     "sec": 17,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/daily-part/resonator.json",
+     "bytes": 12678,
+     "sha256": "e9460940d35a8c466cac3789833bc06e285f40bc6dde445d21425720b91f8f14",
+     "of": "resonator.py"
+    },
+    {
+     "path": "p1/daily-part/resonator.txt",
+     "bytes": 2973,
+     "sha256": "c91a90a8f3d2152cb85f52fb87444cc10b9e7778f7d25584787a32d1a8b3a7d4",
+     "of": "resonator.py"
+    },
+    {
+     "path": "p1/daily-part/ellipsoid.py",
+     "bytes": 3177,
+     "sha256": "7b7ab44d99d04dc5f0df4c77ac095ce6ed877746754b7ac56475c1c5c792f673",
+     "run": "python3 -B tests/repro/p1/daily-part/ellipsoid.py <出力の階>",
+     "sec": 43,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/daily-part/ellipsoid.json",
+     "bytes": 1657,
+     "sha256": "6f591d27567309f3ca33d626f54361794087aba1741a4b8ee7154de8973395bd",
+     "of": "ellipsoid.py"
+    },
+    {
+     "path": "p1/daily-part/ellipsoid.txt",
+     "bytes": 1239,
+     "sha256": "ef500f9c3d2f970d6082d19d92588f75d3aaf0b4cf59c091811df19396c15c47",
+     "of": "ellipsoid.py"
+    },
+    {
+     "path": "p1/daily-part/second/direct.py",
+     "bytes": 6473,
+     "sha256": "04ac895434147d92e772d37a49091f1ed5563df78b160415f2245409067a68f2",
+     "run": "python3 -B tests/repro/p1/daily-part/second/direct.py",
+     "sec": 17,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/daily-part/second/direct.txt",
+     "bytes": 2975,
+     "sha256": "96db1700668f8f05dc6b32b0cbd4f207698379009f4c2888cf342446273441e7",
+     "of": "second/direct.py"
+    }
+   ]
+  },
+  {
+   "topic": "p1/residual-speed",
+   "title": "空間の動きに残る速さと、光行差・環・腕を 1 つの置き方で並べる",
+   "part": {
+    "path": "p1/residual-speed/part.json",
+    "bytes": 7379,
+    "sha256": "74900f254ff7bd51fd1db6c258c6b088a50e7e99bb4129041ac2bf0ddca930a4"
+   },
+   "files": [
+    {
+     "path": "p1/residual-speed/main.py",
+     "bytes": 5915,
+     "sha256": "3af40259ffa77c42c78e851bff1c07d9554ef2faa978820d94a5e842675411b1",
+     "run": "python3 -B tests/repro/p1/residual-speed/main.py <出力の階> [置き方の名 …]",
+     "sec": 500,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して。27 通りを 2 回に分けて、終わりまで)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/residual-speed/main.json",
+     "bytes": 66093,
+     "sha256": "974d96dc8e88c0920fdf03ab87bca347974f87cb44558fb23e66f077bc683a2e",
+     "of": "main.py"
+    },
+    {
+     "path": "p1/residual-speed/field.py",
+     "bytes": 5679,
+     "sha256": "8df980de273f565fab603b06dce75b6fa6bc0ac4b9cdd1f1edc76bd356b39bba",
+     "run": "(道具 —— main.py・extra.py・curl_free_flow.py が読む)",
+     "sec": 0,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "",
+     "prior": "",
+     "check": "OK-R",
+     "rerun": ""
+    },
+    {
+     "path": "p1/residual-speed/extra.py",
+     "bytes": 6446,
+     "sha256": "3489f72b29b36f794aecd416f7585e18b2ddb1d6ba701dc4aa63e3a7fb15a6c7",
+     "run": "python3 -B tests/repro/p1/residual-speed/extra.py <出力の階>",
+     "sec": 125,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/residual-speed/extra.json",
+     "bytes": 6050,
+     "sha256": "ccc08d06b7e3a5607acef7b1abc48a7f7c4dc4f6003cfd9eac5b6df0ce46f4e2",
+     "of": "extra.py"
+    },
+    {
+     "path": "p1/residual-speed/verdict.py",
+     "bytes": 1207,
+     "sha256": "ee7eea2a551f3c1ef822b8e432920f77fb3f75271be743b849ae6bd059fa6e21",
+     "run": "python3 -B tests/repro/p1/residual-speed/verdict.py tests/repro/p1/residual-speed",
+     "sec": 0.1,
+     "runtime": "Python 3.13(標準の道具だけ)",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/residual-speed/verdict.txt",
+     "bytes": 4645,
+     "sha256": "c499faf61700de6707192cd432a101a359f4fcb1d72b0e645e8bbebd148d7dca",
+     "of": "verdict.py"
+    },
+    {
+     "path": "p1/residual-speed/curl_free_flow.py",
+     "bytes": 828,
+     "sha256": "4f8914a22ff5ef3d74744aa42538937b93b53ea2b4d4b9f73ac1ba86bc1fadc5",
+     "run": "python3 -B tests/repro/p1/residual-speed/curl_free_flow.py",
+     "sec": 0.2,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "1 回走らせた(2026-12-24)。元の記録は画面だけで残っていないので、比べる相手は無い"
+    },
+    {
+     "path": "p1/residual-speed/curl_free_flow.txt",
+     "bytes": 1078,
+     "sha256": "dddbd10a9c27d4bf096112748a97db0ecd540cb9e615d6bc3b5131069193c696",
+     "of": "curl_free_flow.py"
+    },
+    {
+     "path": "p1/residual-speed/second/ref.py",
+     "bytes": 5150,
+     "sha256": "00e20670683f03dd04899fef95ab4a9f77b022d9763fbb452d5fc65239a844cc",
+     "run": "python3 -B tests/repro/p1/residual-speed/second/ref.py",
+     "sec": 4.3,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/residual-speed/second/ref.txt",
+     "bytes": 1313,
+     "sha256": "f52bd88c6993f7ab2f7c1ce17bcbb7c3e26fd1afc5be424f3ac6509035444154",
+     "of": "second/ref.py"
+    },
+    {
+     "path": "p1/residual-speed/second/arm.py",
+     "bytes": 1626,
+     "sha256": "6e6e1da0bd8f68520e1dec8a4b25ce289f2c7bd5668278227cde8d1f321b793e",
+     "run": "python3 -B tests/repro/p1/residual-speed/second/arm.py",
+     "sec": 0.5,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/residual-speed/second/arm.txt",
+     "bytes": 1278,
+     "sha256": "8b288b3961eafce4816062ae9c42e44d36110fcc2b8e771a21e87304d49c791a",
+     "of": "second/arm.py"
+    },
+    {
+     "path": "p1/residual-speed/second/spin.py",
+     "bytes": 1669,
+     "sha256": "2d61b342abcfd75834c3e33221e09ca9d3e071cf9e73a02e227f29ac85272de6",
+     "run": "python3 -B tests/repro/p1/residual-speed/second/spin.py",
+     "sec": 0.4,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/residual-speed/second/spin.txt",
+     "bytes": 292,
+     "sha256": "b1f707776254bd67000d6de1bf289a670c166c1468c186bfac88e91c67f8b992",
+     "of": "second/spin.py"
+    },
+    {
+     "path": "p1/residual-speed/second/extra2.py",
+     "bytes": 1661,
+     "sha256": "82acff28e7727d8db814ae516b11106ed7889cc6dc3b5715539a4435dc000f93",
+     "run": "python3 -B tests/repro/p1/residual-speed/second/extra2.py",
+     "sec": 0.5,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録の全部の数と同じ"
+    },
+    {
+     "path": "p1/residual-speed/second/extra2.txt",
+     "bytes": 896,
+     "sha256": "2c7bb57eb657c75e5ce516584806a03f90e42ba3c4a09c99212dd8d72d54c063",
+     "of": "second/extra2.py"
+    }
+   ]
+  },
+  {
+   "topic": "p1/ring-and-arm",
+   "title": "回る環の位相・直交する腕・地表の空間の動きの残り",
+   "part": {
+    "path": "p1/ring-and-arm/part.json",
+    "bytes": 6317,
+    "sha256": "94ac9949f3ccd09b2630d1b115d05fce4d6c8d2dcdf504615adfb9263b4ee71e"
+   },
+   "files": [
+    {
+     "path": "p1/ring-and-arm/rayfield.mjs",
+     "bytes": 1912,
+     "sha256": "bafb1dfe6dd85c5631a15623a2cf2e72307b9b76edb8c9bad2716ef85a12e625",
+     "run": "node tests/repro/p1/ring-and-arm/rayfield.mjs beta/index.html <出力の階>",
+     "sec": 0.06,
+     "runtime": "Node 22",
+     "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+     "prior": "もう見ていた数",
+     "check": "OK",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と同じ字"
+    },
+    {
+     "path": "p1/ring-and-arm/rayfield.json",
+     "bytes": 716,
+     "sha256": "207c95fe4d5d741ad8a5e556ec3c893c093ce036c07486cd6bc6a7b1231a389b",
+     "of": "rayfield.mjs"
+    },
+    {
+     "path": "p1/ring-and-arm/ringphase_app.mjs",
+     "bytes": 1385,
+     "sha256": "d12e3818e36fd33f56a47fb475886bcc6dc9035618ad8f80cb52b990b792bc7d",
+     "run": "node tests/repro/p1/ring-and-arm/ringphase_app.mjs beta/index.html <出力の階>",
+     "sec": 3.5,
+     "runtime": "Node 22",
+     "paperTag": "論文 1(回る環と直交する腕の位相)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/ring-and-arm/ringphase_app.json",
+     "bytes": 1076,
+     "sha256": "a28ab73dcb9dfe757e028783c6d67c4f834e0f0822fb683931405fa9b0c808d7",
+     "of": "ringphase_app.mjs"
+    },
+    {
+     "path": "p1/ring-and-arm/ring_motion.py",
+     "bytes": 4718,
+     "sha256": "56946b54ce7421d23bbe946cf924f4b7df208e382b026bbfd7eb1f6d3418bc65",
+     "run": "python3 -B tests/repro/p1/ring-and-arm/ring_motion.py <出力の階>",
+     "sec": 12.6,
+     "runtime": "Python 3.13(標準の道具だけ)",
+     "paperTag": "論文 1(回る環と直交する腕の位相)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "標準の道具だけに書き直して走らせた(2026-12-24)。202 個は同じ数・2 個は相対 7e-15 まで・1 個は、数学では 0 の数(元 −2.5e-29 → 0)"
+    },
+    {
+     "path": "p1/ring-and-arm/ring_motion.json",
+     "bytes": 5304,
+     "sha256": "ec8f749cfbb87a16a0fe905c0c0cdc16115af259fca0f842ada440b2acedb9fa",
+     "of": "ring_motion.py"
+    },
+    {
+     "path": "p1/ring-and-arm/decmath.py",
+     "bytes": 2390,
+     "sha256": "e59dfb5233f5e99da3bf992a87f6033531a45e85b4048f63416576ea16a1802d",
+     "run": "(道具 —— ring_motion.py が読む)",
+     "sec": 0,
+     "runtime": "Python 3.13(標準の道具だけ)",
+     "paperTag": "",
+     "prior": "",
+     "check": "OK-R",
+     "rerun": ""
+    },
+    {
+     "path": "p1/ring-and-arm/surface.py",
+     "bytes": 4703,
+     "sha256": "b4068ece6b1d0066f208df9144db8280e20e4bc9d24cd2eca66f1e5a3ceb2f15",
+     "run": "python3 -B tests/repro/p1/ring-and-arm/surface.py <出力の階>",
+     "sec": 0.1,
+     "runtime": "Python 3.13(標準の道具だけ)",
+     "paperTag": "論文 1(回る環と直交する腕の位相)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "標準の道具だけに書き直して走らせた(2026-12-24)。202 個は同じ数・1 個は、数学では 0 の数(元 −2.7e-51 → 0)"
+    },
+    {
+     "path": "p1/ring-and-arm/surface.json",
+     "bytes": 8254,
+     "sha256": "19069382f447c7311b2ed2192511d0034de3693bde160fc76d26daa4bf9b1030",
+     "of": "surface.py"
+    },
+    {
+     "path": "p1/ring-and-arm/second/polygon.py",
+     "bytes": 5970,
+     "sha256": "3704c8c08e568c298ff2607d0d46e96f5daabb039d07f1681c497fe21b7ba98d",
+     "run": "python3 -B tests/repro/p1/ring-and-arm/second/polygon.py <出力の階>",
+     "sec": 6.5,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(回る環と直交する腕の位相)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "標準の道具と numpy だけに書き直して走らせた(2026-12-24)。差は相対 1.2e-16 まで"
+    },
+    {
+     "path": "p1/ring-and-arm/second/polygon.json",
+     "bytes": 5683,
+     "sha256": "d07dae154de6c383a87259f258b3ade2652273c715a7cacf362fa61df3ceda52",
+     "of": "second/polygon.py"
+    },
+    {
+     "path": "p1/ring-and-arm/second/polygon2.py",
+     "bytes": 2573,
+     "sha256": "3ed155f14ba1f414e81166ce938638b09d8ef1e82dfec4b94441319cf16c20b5",
+     "run": "python3 -B tests/repro/p1/ring-and-arm/second/polygon2.py <出力の階>",
+     "sec": 15.7,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(回る環と直交する腕の位相)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "標準の道具と numpy だけに書き直して走らせた(2026-12-24)。差は相対 8.6e-13 まで(根を締める道具が違う)"
+    },
+    {
+     "path": "p1/ring-and-arm/second/polygon2.json",
+     "bytes": 1117,
+     "sha256": "59ae904d1872cc44857ecee7f17d071e3d21facbe558f99bf68673269e93dfcf",
+     "of": "second/polygon2.py"
+    }
+   ]
+  },
+  {
+   "topic": "p1/telescope-image",
+   "title": "望遠鏡の像の光行差 —— 境での光の向きの読み分け",
+   "part": {
+    "path": "p1/telescope-image/part.json",
+    "bytes": 7348,
+    "sha256": "69d2fd0a73fdbfcb3c2afa757a911561448cdb895fa1505ba53406d244dc38e5"
+   },
+   "files": [
+    {
+     "path": "p1/telescope-image/parallel_rays.py",
+     "bytes": 2801,
+     "sha256": "e7a770c255129d15842324b0f509525a5516795968339b563a99997cd2d9e6d7",
+     "run": "python3 -B tests/repro/p1/telescope-image/parallel_rays.py <出力の階>",
+     "sec": 13.4,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(望遠鏡の像の光行差)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/telescope-image/parallel_rays.json",
+     "bytes": 4667,
+     "sha256": "1f2ba8b47144fb942d6db5f2e035d1ca22803712d0f1df45b3ff4f4e396c6e5c",
+     "of": "parallel_rays.py"
+    },
+    {
+     "path": "p1/telescope-image/weighted_path.py",
+     "bytes": 3734,
+     "sha256": "7bbd6e3aa5da75689d519791ab8342b90fec87fb5c599d04f7a4cb963744718a",
+     "run": "python3 -B tests/repro/p1/telescope-image/weighted_path.py <出力の階>",
+     "sec": 10.1,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(望遠鏡の像の光行差)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/telescope-image/weighted_path.json",
+     "bytes": 1730,
+     "sha256": "4173da133afaeaa22e8bf7a9ebdcd4793daada4a7f46062c76ed833d957dfa16",
+     "of": "weighted_path.py"
+    },
+    {
+     "path": "p1/telescope-image/boundary_rays.py",
+     "bytes": 2989,
+     "sha256": "604f5b6ac6f41bdf7438d0d44070ff94b33621ae152aed32ec837af0468ae392",
+     "run": "python3 -B tests/repro/p1/telescope-image/boundary_rays.py",
+     "sec": 0.2,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(望遠鏡の像の光行差)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/telescope-image/boundary_rays.txt",
+     "bytes": 2074,
+     "sha256": "2b399ef20ec7c4978eb1dbad4c4b081f505244aecab70fe93fa770391f9ac2ae",
+     "of": "boundary_rays.py"
+    },
+    {
+     "path": "p1/telescope-image/moon_round_trip.py",
+     "bytes": 1504,
+     "sha256": "9da1b302062ecf153a43346f8b74adc43cfb7728ee220c1868e0743b21ea1a36",
+     "run": "python3 -B tests/repro/p1/telescope-image/moon_round_trip.py <出力の階>",
+     "sec": 0.2,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(望遠鏡の像の光行差)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/telescope-image/moon_round_trip.json",
+     "bytes": 239,
+     "sha256": "71e687c1b0c2447ea7c3a25a904dc50d1d6f20689955452101d3f0b0a24a259b",
+     "of": "moon_round_trip.py"
+    },
+    {
+     "path": "p1/telescope-image/forms.py",
+     "bytes": 1094,
+     "sha256": "4b16b52b5487b9aa2c52f47ac685fc665cf00dd5c825dbef055e091d051114ed",
+     "run": "python3 -B tests/repro/p1/telescope-image/forms.py <出力の階>",
+     "sec": 0.7,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文 1(望遠鏡の像の光行差)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/telescope-image/forms.json",
+     "bytes": 272,
+     "sha256": "474de1136d3e0be52b24af5030e927ad87006fc4f73d172d64500fceece45578",
+     "of": "forms.py"
+    },
+    {
+     "path": "p1/telescope-image/app_rays.mjs",
+     "bytes": 1308,
+     "sha256": "222ea530565cbe83929ede9bd64f5315798c15275988f0c6c71dab9a63edeef3",
+     "run": "node tests/repro/p1/telescope-image/app_rays.mjs beta/index.html <出力の階>",
+     "sec": 0.2,
+     "runtime": "Node 22",
+     "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "頁の読み込みの所だけを、公開の道具に書き直して走らせた(2026-12-24)。差は相対 4.7e-15 まで"
+    },
+    {
+     "path": "p1/telescope-image/app_rays.json",
+     "bytes": 1210,
+     "sha256": "0af2dbb96dd1bbf97b21bb7f5903ff5c6a077ee748f15d8522f7aa9ff89f18a4",
+     "of": "app_rays.mjs"
+    },
+    {
+     "path": "p1/telescope-image/sample_readings.py",
+     "bytes": 2397,
+     "sha256": "f8ba495a3f33917ff131d792f49482de75a0d62503a0bf8138b1be2972a00ce2",
+     "run": "python3 -B tests/repro/p1/telescope-image/sample_readings.py <出力の階>",
+     "sec": 1.2,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/telescope-image/sample_readings.json",
+     "bytes": 4264,
+     "sha256": "74056578f532abd7a8207e24c022f797a1d0ec40affbc4e0babec117a3a67b2a",
+     "of": "sample_readings.py"
+    },
+    {
+     "path": "p1/telescope-image/sample_steps.py",
+     "bytes": 734,
+     "sha256": "ca75ae98fe57d5c690c8555ea27cc70bd713be795a5d61e149d8df1f53b20b2d",
+     "run": "python3 -B tests/repro/p1/telescope-image/sample_steps.py",
+     "sec": 2,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文1 第 4 章 DFM の光学(局所光速の場としての屈折の読み・偏向・捕獲)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p1/telescope-image/sample_steps.txt",
+     "bytes": 295,
+     "sha256": "ac4334d18ce0df8cbbe7f71a1a52d4ee89e92bc9c5e160f6a13114ca27843cf5",
+     "of": "sample_steps.py"
+    },
+    {
+     "path": "p1/telescope-image/radii.json",
+     "bytes": 86,
+     "sha256": "2b80047b785b256e70d722a88450cc028db01c66a2b450db3540726bb48fb022",
+     "of": "sample_steps.py"
+    }
+   ]
+  },
+  {
+   "topic": "p2/redshift-rate",
+   "title": "距離の率からの箱の分け前の上限と、赤方偏移の 4 つの読み",
+   "part": {
+    "path": "p2/redshift-rate/part.json",
+    "bytes": 4163,
+    "sha256": "77ff1fcc26ae7a90072080f6618fc199ac22ba4641ccfaad7ee1c8f155f0aa61"
+   },
+   "files": [
+    {
+     "path": "p2/redshift-rate/scan.py",
+     "bytes": 7209,
+     "sha256": "9d0520ec2883ee5f8a7a576679e7b7786206e7796770c92c509e646ff8d9c035",
+     "run": "python3 -B tests/repro/p2/redshift-rate/scan.py <出力の階>",
+     "sec": 1.9,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)/論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/redshift-rate/scan.json",
+     "bytes": 11217,
+     "sha256": "3e2bfff057dd96f8e43202267d71ae7588f281a7463edd7f83c309b19ed4af3f",
+     "of": "scan.py"
+    },
+    {
+     "path": "p2/redshift-rate/scan.txt",
+     "bytes": 7225,
+     "sha256": "80af2936dcb7082ddfd4941e2930004f37b0543fb011cdf6ae5eeff0b1a349a4",
+     "of": "scan.py"
+    },
+    {
+     "path": "p2/redshift-rate/extra.py",
+     "bytes": 2196,
+     "sha256": "d69f3ac20c60559f210a963790f0774b9dee1c9478c474687302c3456b960e66",
+     "run": "python3 -B tests/repro/p2/redshift-rate/extra.py",
+     "sec": 0.3,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)/論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/redshift-rate/extra.txt",
+     "bytes": 1031,
+     "sha256": "7f841d99d63cc15ddf3e64910d3f53f4c221d9efc5b71710ee7d8e3db9f69ba5",
+     "of": "extra.py"
+    },
+    {
+     "path": "p2/redshift-rate/second/redshift.py",
+     "bytes": 4191,
+     "sha256": "9d69c4cef4e28d66da369e77128026070c070cba1f3ebd6210111c4a064b21e8",
+     "run": "python3 -B tests/repro/p2/redshift-rate/second/redshift.py",
+     "sec": 2,
+     "runtime": "Python 3.13・numpy 2.5",
+     "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)/論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/redshift-rate/second/redshift.txt",
+     "bytes": 3599,
+     "sha256": "7a2ce84050a856f6dad8b41b3ea5393482da7b78a4091489b2d106e26ced438a",
+     "of": "second/redshift.py"
+    },
+    {
+     "path": "p2/redshift-rate/second/light_particle.mjs",
+     "bytes": 1664,
+     "sha256": "20273dbf451ea485a1dff351a25eec1d2d0b6ab06df25089cf5b43c43ebbcf3e",
+     "run": "node tests/repro/p2/redshift-rate/second/light_particle.mjs beta/index.html",
+     "sec": 1.4,
+     "runtime": "Node 22",
+     "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/redshift-rate/second/light_particle.txt",
+     "bytes": 432,
+     "sha256": "1ce7bba0c8a3ef43b38efba00ed119d5ffddd5e372864a763e2d5ff17a23a197",
+     "of": "second/light_particle.mjs"
+    }
+   ]
+  },
+  {
+   "topic": "p2/whole-rotation",
+   "title": "宇宙全体を回した時に残る量と、箱の則の 2 つの膨張率",
+   "part": {
+    "path": "p2/whole-rotation/part.json",
+    "bytes": 5257,
+    "sha256": "980e8b24e82156fb27d847d1f9f8f75adcdd1fbfe956a7e483229f161272d907"
+   },
+   "files": [
+    {
+     "path": "p2/whole-rotation/box_laws.py",
+     "bytes": 4808,
+     "sha256": "2e1fa1b793e7602bd7bfaa025806bf38b40adc7e17447024331a5d4e12d0462e",
+     "run": "python3 -B tests/repro/p2/whole-rotation/box_laws.py <出力の階>",
+     "sec": 0.1,
+     "runtime": "Python 3.13(標準の道具だけ)",
+     "paperTag": "論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/whole-rotation/box_laws.json",
+     "bytes": 11276,
+     "sha256": "46821892e4a7f755393606dddc0433b08b73194ad658b0531073b4203f9cd2c3",
+     "of": "box_laws.py"
+    },
+    {
+     "path": "p2/whole-rotation/box_light.mjs",
+     "bytes": 6524,
+     "sha256": "07d68d7c400de99007974e67e63c4f5971cfa8e8dad8ab13ea50efe9e081cd08",
+     "run": "node tests/repro/p2/whole-rotation/box_light.mjs beta/index.html <出力の階>",
+     "sec": 7.5,
+     "runtime": "Node 22",
+     "paperTag": "論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/whole-rotation/box_light.json",
+     "bytes": 13134,
+     "sha256": "96ed4e47ea1f9d9743a5b99de95c210e233eebd9867a3bf00768c0b2c6d9eeb1",
+     "of": "box_light.mjs"
+    },
+    {
+     "path": "p2/whole-rotation/second/box_forms.py",
+     "bytes": 6365,
+     "sha256": "e044438701792d0529dd95a4cba68b51f2bbb771888b6741affc7d406bfbe497",
+     "run": "python3 -B tests/repro/p2/whole-rotation/second/box_forms.py <出力の階>",
+     "sec": 0.6,
+     "runtime": "Python 3.13(標準の道具だけ)",
+     "paperTag": "論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)/論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/whole-rotation/second/box_forms.json",
+     "bytes": 10255,
+     "sha256": "143d65b401f7de6574ec7a5f33faafe1ea70dbb9976ffa71926182e69ae2f750",
+     "of": "second/box_forms.py"
+    },
+    {
+     "path": "p2/whole-rotation/second/exact_fractions.py",
+     "bytes": 3325,
+     "sha256": "b3cefb66b97e6436c989655d7f1d7333f32503b973dd752c03ea7a2f54bca739",
+     "run": "python3 -B tests/repro/p2/whole-rotation/second/exact_fractions.py <出力の階>",
+     "sec": 1,
+     "runtime": "Python 3.13(標準の道具だけ)",
+     "paperTag": "論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/whole-rotation/second/exact_fractions.json",
+     "bytes": 203,
+     "sha256": "cf4950e84b564a51d08f215f6a2f37604b257dd219bb36032d7e9ec9ff568975",
+     "of": "second/exact_fractions.py"
+    },
+    {
+     "path": "p2/whole-rotation/second/pair_rotated.mjs",
+     "bytes": 1476,
+     "sha256": "aa78defbde9cba4204f96684b78ae2b9ee86e73df688ab84dec20dd8225ec067",
+     "run": "node tests/repro/p2/whole-rotation/second/pair_rotated.mjs beta/index.html <出力の階>",
+     "sec": 3.4,
+     "runtime": "Node 22",
+     "paperTag": "論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+    },
+    {
+     "path": "p2/whole-rotation/second/pair_rotated.json",
+     "bytes": 584,
+     "sha256": "69527d4b3c20bb7d547bad3a8d9516b532f508ea9be259e49db20cdbcbd8baa9",
+     "of": "second/pair_rotated.mjs"
+    }
+   ]
+  },
+  {
+   "topic": "p3/mercury-coefficients",
+   "title": "軌道の大きさの差 —— 係数を選び直す・新しい項を足す・質量を直す、の比べ",
+   "part": {
+    "path": "p3/mercury-coefficients/part.json",
+    "bytes": 11638,
+    "sha256": "e8158bd04aa95741008d6ec7a215316120159e30cff4b58c2495a3d76e3daf78"
+   },
+   "files": [
+    {
+     "path": "p3/mercury-coefficients/fit_k.py",
+     "bytes": 4605,
+     "sha256": "c37348bb9b92605b1e8a35cfc977bfbc4b00ac25d04a47a7e8dc6928babcac5a",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/fit_k.py > tests/repro/p3/mercury-coefficients/fit_k.txt",
+     "sec": 5,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/mercury-coefficients/fit_k.txt",
+     "bytes": 6445,
+     "sha256": "e340aed4f7f82a345188ab06339d8173c25cb4c35ddddf55ddbac26127ffd84c",
+     "of": "fit_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/fit_k.json",
+     "bytes": 9935,
+     "sha256": "078363adace82958884515477ba74c48bb0cac8524f299f9e9492c6f26b49a19",
+     "of": "fit_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/fit_n.py",
+     "bytes": 3522,
+     "sha256": "7ba533c5aba934e3d4b8a9f9bbe1a3f16f7d412ead646d711b51c0c153ef2af8",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/fit_n.py > tests/repro/p3/mercury-coefficients/fit_n.txt",
+     "sec": 5,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/mercury-coefficients/fit_n.txt",
+     "bytes": 2016,
+     "sha256": "cf8600356bba9ff83cade44e9e044a935b4a2f4b9a0c7a0763fd0e7e911f4a09",
+     "of": "fit_n.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/twobody_kc.c",
+     "bytes": 3305,
+     "sha256": "1d95fb3ff6e8613d388b03ccacf112e9c149c25ff461495974a4031ae7faf097",
+     "run": "two_k.py が、一時の階で組んで走らせる",
+     "sec": 0,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(two_k.pyの中)"
+    },
+    {
+     "path": "p3/mercury-coefficients/two_k.py",
+     "bytes": 4527,
+     "sha256": "40f8ccfc9970b90e1ab9023b6eb352795e98c19e56a412ab824fe81aabded0fc",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/two_k.py > tests/repro/p3/mercury-coefficients/two_k.txt",
+     "sec": 2,
+     "runtime": "python 3.13.18(標準の道具だけ)・gcc 13.3.0",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/mercury-coefficients/two_k.txt",
+     "bytes": 10275,
+     "sha256": "8e34ba2d50ec63fc6615cda82affff2268c40355a3c36fd51902f14f41437f6c",
+     "of": "two_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/two_k.json",
+     "bytes": 26485,
+     "sha256": "2a758730afaed1e0e2b4d34b753873377872f7e7ad112836fe22ef6eff3d3a0d",
+     "of": "two_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/nb_k.py",
+     "bytes": 2220,
+     "sha256": "7eb2daf853e2f0bc2bc624ca1f5ba4f3efc4b2e52e140c461e09bb70a84e62b0",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/nb_k.py > tests/repro/p3/mercury-coefficients/nb_k.txt",
+     "sec": 101,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/mercury-coefficients/nb_k.txt",
+     "bytes": 3063,
+     "sha256": "61070ea1ca8d94aa10006b64db230a135eecf6355006f2aba85290f499084eda",
+     "of": "nb_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/nb_k.json",
+     "bytes": 3587,
+     "sha256": "6f61c193940fcf9681e236dee27fbc7aee4e5ac061719e0d2eff6f2d799d10d5",
+     "of": "nb_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/moon9.c",
+     "bytes": 5909,
+     "sha256": "15036cffcea2141127bb548ae19c5932f7bae98cd19a2f300eb4f034e799bc5c",
+     "run": "moon_k.py が、一時の階で組んで読む",
+     "sec": 0,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(moon_k.pyの中)"
+    },
+    {
+     "path": "p3/mercury-coefficients/moon_k.py",
+     "bytes": 2865,
+     "sha256": "39ce0efe5223b8b0b3ca206b3a3b06f0fac3ae69a05c55f91b0da24c3c1fe0ac",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/moon_k.py range 8 > tests/repro/p3/mercury-coefficients/moon_range.txt(回りの表は、range 8 を rates に、moon_range を moon_rates に替える —— 114 秒)",
+     "sec": 165,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/mercury-coefficients/moon_rates.txt",
+     "bytes": 1125,
+     "sha256": "c4d028934515cce1b243ebd141807e18078ed545df3d823ba98643e8d26ffaf8",
+     "of": "moon_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/moon_rates.json",
+     "bytes": 523,
+     "sha256": "7ca9b56b9a7146f7120a60dbb12c9490a2f2e7d67dc5259aace0be380cc31926",
+     "of": "moon_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/moon_range.txt",
+     "bytes": 3302,
+     "sha256": "ed04f29a2a939e4bc83ed5dedf73dfd163dc07366321c083c9744c2d9aab28ae",
+     "of": "moon_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/moon_range.json",
+     "bytes": 12530,
+     "sha256": "84d86d14026df2f4602ef326aeee2eafc56262bc55789a6b866b5398a47f0be6",
+     "of": "moon_k.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/second/two.c",
+     "bytes": 2728,
+     "sha256": "d9fae03d51cf6fae081da2316331cd01e61bf53870d7142565ccce7c04e46f47",
+     "run": "D=$(mktemp -d) && gcc -O2 -o $D/two tests/repro/p3/mercury-coefficients/second/two.c -lm && $D/two > tests/repro/p3/mercury-coefficients/second/two.txt",
+     "sec": 1,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/mercury-coefficients/second/two.txt",
+     "bytes": 1541,
+     "sha256": "d1e84d57ad218f26770a4520adac88be0c2a7d48ad0ddccdc470651ff06f4ed5",
+     "of": "second/two.c"
+    },
+    {
+     "path": "p3/mercury-coefficients/second/orb.c",
+     "bytes": 1209,
+     "sha256": "14920ad5fe5a95f77585305dfe17c00d84c73811bf728c593ce8f938a475189b",
+     "run": "second/range.py が、一時の階で組んで読む",
+     "sec": 0,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(second/range.pyの中)"
+    },
+    {
+     "path": "p3/mercury-coefficients/second/range.py",
+     "bytes": 6229,
+     "sha256": "9939d50c1df5961297c758d901ea9daab9fc5c2be9f2207088c63ee333e91b5c",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/second/range.py > tests/repro/p3/mercury-coefficients/second/range.txt",
+     "sec": 20,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。n=0 の 1 行のほかは、前の記録と 1 字も違わない。n=0 の行は、前の記録が、係数の書き間違い(Λ −10)を直す前の物(8600.64 m)だったので、今の台本(Λ −6)の数(401.09 m)を置いた"
+    },
+    {
+     "path": "p3/mercury-coefficients/second/range.txt",
+     "bytes": 4527,
+     "sha256": "bc18a267747ed2a87056720c001ed789977edf2c708bb8be558cd33df74a5fef",
+     "of": "second/range.py"
+    },
+    {
+     "path": "p3/mercury-coefficients/second/extra.py",
+     "bytes": 2731,
+     "sha256": "a072bf630b9fb168187d9cd642892c057151367e902494e4e8d3a17c4d817c9e",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/mercury-coefficients/second/extra.py > tests/repro/p3/mercury-coefficients/second/extra.txt",
+     "sec": 12,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/mercury-coefficients/second/extra.txt",
+     "bytes": 2722,
+     "sha256": "8a674c41493f025d6e8ffd97903b9711f490c61429bfa958657e9ab1e0346d3c",
+     "of": "second/extra.py"
+    }
+   ]
+  },
+  {
+   "topic": "p3/moon-range",
+   "title": "月までの距離 —— 太陽を入れた 3 体で、今の計算と 1PN の式の差は、決め直しても残るか",
+   "part": {
+    "path": "p3/moon-range/part.json",
+    "bytes": 13662,
+    "sha256": "dab5ec8012b24504df12d95d0a37fe4aa6a6d860dc37fa670131fc74503f03b3"
+   },
+   "files": [
+    {
+     "path": "p3/moon-range/moon.c",
+     "bytes": 5305,
+     "sha256": "772c4befbe23f7d5ef5847e171437b83e35273e3a91d42afadc88df5bbcc0246",
+     "run": "lib.py が、一時の階で組んで読む",
+     "sec": 0,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(ほかの台本の中)"
+    },
+    {
+     "path": "p3/moon-range/lib.py",
+     "bytes": 5279,
+     "sha256": "805c51820d6ebbfdb6f1f84bebd01e09c1d3911c7c1cc58a5312b37ad078198a",
+     "run": "ほかの台本が読む",
+     "sec": 0,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(ほかの台本の中)"
+    },
+    {
+     "path": "p3/moon-range/main.py",
+     "bytes": 2670,
+     "sha256": "496387424364df49db0177d86c310b8cf86e8d02d0e6b00ef5a7b7089703b91c",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/main.py 8 > tests/repro/p3/moon-range/main_8.txt",
+     "sec": 232,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない。main_3.json は、前の記録に無かったので、この走りの物を置いた"
+    },
+    {
+     "path": "p3/moon-range/main_8.txt",
+     "bytes": 9887,
+     "sha256": "a9a023bd1b1131b09313894bb0f0a1eae8e94b9eb9e54003c17a4b579ef169f5",
+     "of": "main.py"
+    },
+    {
+     "path": "p3/moon-range/main_8.json",
+     "bytes": 38709,
+     "sha256": "69266633cac92d66a2338aa0260698a9a847544cabc8e585cb0896e8d2426b0c",
+     "of": "main.py"
+    },
+    {
+     "path": "p3/moon-range/main_3.txt",
+     "bytes": 1956,
+     "sha256": "6c83c3d4dbedca5208947a9b1895ae0693c39c946acea9758ed2b84dcf10d284",
+     "of": "main.py"
+    },
+    {
+     "path": "p3/moon-range/main_3.json",
+     "bytes": 7668,
+     "sha256": "16e7922556043c8195fda5172f825ad016436b3078af6fe2aba9f1fcdcfa5ab3",
+     "of": "main.py"
+    },
+    {
+     "path": "p3/moon-range/two.py",
+     "bytes": 1663,
+     "sha256": "843c61d770a98c4759b346eaa93ce8c2cd98ae8d6d1eea6261bf8fbd7580fb35",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/two.py > tests/repro/p3/moon-range/two.txt",
+     "sec": 52,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/two.txt",
+     "bytes": 1864,
+     "sha256": "7f2f3bc584cf81c0786cac131fa03478cbaa2f82b4ef773fa5ee6f808319cf2b",
+     "of": "two.py"
+    },
+    {
+     "path": "p3/moon-range/two.json",
+     "bytes": 2223,
+     "sha256": "1748a40dc5c0bec017c8db8ab7feed6277bdade11073c750cf3e3cbfc0a4de39",
+     "of": "two.py"
+    },
+    {
+     "path": "p3/moon-range/ep.py",
+     "bytes": 2056,
+     "sha256": "7f7f2f4542447145aa8a86ff977ea08f11bc2e5a338d7892908fdb905577d147",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/ep.py > tests/repro/p3/moon-range/ep.txt",
+     "sec": 17,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/ep.txt",
+     "bytes": 3486,
+     "sha256": "87ee2989f72c561f6b71341eac54b3c8f1b46ab71cbc3ae2e276775fe81dbdcd",
+     "of": "ep.py"
+    },
+    {
+     "path": "p3/moon-range/ep.json",
+     "bytes": 1612,
+     "sha256": "124fa52060b5e629ade73fc33851e623f9be8812a1cb7235b45709a0879b2154",
+     "of": "ep.py"
+    },
+    {
+     "path": "p3/moon-range/jup.py",
+     "bytes": 3253,
+     "sha256": "0042d5b5c8b6b73ed4f9ef763d26a019edaf86d5a17896b832bc8dae0640e7d1",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/jup.py > tests/repro/p3/moon-range/jup.txt",
+     "sec": 64,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/jup.txt",
+     "bytes": 1258,
+     "sha256": "ecc93d014726220079e4e2baf90b3b08fc0926ef356c21a2ccb5723c3f1e770f",
+     "of": "jup.py"
+    },
+    {
+     "path": "p3/moon-range/jup.json",
+     "bytes": 889,
+     "sha256": "6f597a856af05c39be43fdbe5ed484cdecab8b87a7227d440f8e9189677039c4",
+     "of": "jup.py"
+    },
+    {
+     "path": "p3/moon-range/rates37.py",
+     "bytes": 2868,
+     "sha256": "06e0952b83b970d1a7f97cfb478b41eba0a726b72294e3c0d5ec384d85d26eb1",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/rates37.py > tests/repro/p3/moon-range/rates37.txt",
+     "sec": 89,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/rates37.txt",
+     "bytes": 1062,
+     "sha256": "daa983d8ad257cef17859b68740a94fd825715568afe841a9f5d0bfe738dc172",
+     "of": "rates37.py"
+    },
+    {
+     "path": "p3/moon-range/rates37.json",
+     "bytes": 1609,
+     "sha256": "676de7283b679fc464f79829cfc49b2c4606027300d6e4463655dabacfabc9aa",
+     "of": "rates37.py"
+    },
+    {
+     "path": "p3/moon-range/second/r1.py",
+     "bytes": 5712,
+     "sha256": "66747cc8c6282b51852c0430c4b228c345a3d5627f001090dd79a6d908685895",
+     "run": "D=<表を書く階>; python3 -B tests/repro/p3/moon-range/second/r1.py 8 y8 $D(表は約 12 MB。ほかの弧は 3 y3・18.6 y18・37.2 y37)",
+     "sec": 34,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(r2.py と r3.py の前の段として)。表は置いていない"
+    },
+    {
+     "path": "p3/moon-range/second/r2.py",
+     "bytes": 3734,
+     "sha256": "ef423eefc5cc685718702041fea89254a4664db7ed8e321b1e0884002e9e3a39",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/second/r2.py y8 $D > tests/repro/p3/moon-range/second/r2_8.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/second/r2_3.txt",
+     "bytes": 4715,
+     "sha256": "94d068ebb469b5b4168df9ec90bc53fa02f9e5c8e8d2c175cec1f7fc3adda35e",
+     "of": "second/r2.py"
+    },
+    {
+     "path": "p3/moon-range/second/r2_8.txt",
+     "bytes": 4713,
+     "sha256": "48c3ef5071b07f26c69d2f74605f542ea78d8ab6f5e441ca4dd4eeb0fe971e62",
+     "of": "second/r2.py"
+    },
+    {
+     "path": "p3/moon-range/second/r2_18.txt",
+     "bytes": 4719,
+     "sha256": "ee8a62ff7b10a5bf347747341f1e8b42b6c4270c8f93562fde5931d542dd2c1f",
+     "of": "second/r2.py"
+    },
+    {
+     "path": "p3/moon-range/second/r3.py",
+     "bytes": 2570,
+     "sha256": "3f20b59c5b5785c9e5b6702b59c7fbd696b2efea01679096060d965850b072c7",
+     "run": "for n in y18 y37; do echo $n; OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/second/r3.py $n $D; done > tests/repro/p3/moon-range/second/r3.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/second/r3.txt",
+     "bytes": 1408,
+     "sha256": "dddcc3a9ac7f881647ba4672bb19407d52fa9b18909ad0e2aba7d048e3114c98",
+     "of": "second/r3.py"
+    },
+    {
+     "path": "p3/moon-range/second/r4.py",
+     "bytes": 1221,
+     "sha256": "e37c395064be5899c9c99ca4f060c9775e4819bfabf5cadd78db50f7bf0aca1a",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/second/r4.py > tests/repro/p3/moon-range/second/r4.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18(標準の道具だけ)",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/second/r4.txt",
+     "bytes": 573,
+     "sha256": "85c627bfc582fd15be3d15447b0e2a0089c835a1605e3abb11e90e1f14e1898c",
+     "of": "second/r4.py"
+    },
+    {
+     "path": "p3/moon-range/second/r5.py",
+     "bytes": 1764,
+     "sha256": "271be1e6f898d4b018592d31419dc5bdd1d6c0f53f3e31b59d9de8765e79ac56",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/moon-range/second/r5.py > tests/repro/p3/moon-range/second/r5.txt",
+     "sec": 2,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/moon-range/second/r5.txt",
+     "bytes": 136,
+     "sha256": "a6feaa2bc6235c9711f4eeddebdfd9cfb900f84da04408236a26c8581cd302dd",
+     "of": "second/r5.py"
+    }
+   ]
+  },
+  {
+   "topic": "p3/planet-table-range",
+   "title": "惑星の測距の模擬 —— 今の計算と 1PN の式の差は、初めの状態を決め直しても残るか",
+   "part": {
+    "path": "p3/planet-table-range/part.json",
+    "bytes": 12118,
+    "sha256": "22389d31e8eafe9a94b22e66ce9a0f883c049674596f5e093152e684f090ea97"
+   },
+   "files": [
+    {
+     "path": "p3/planet-table-range/rangefit3d.py",
+     "bytes": 10082,
+     "sha256": "3bdb69352879ba02b5deb2b54b2d3d3374a5e37da3b03d82530c744cf94ca2bb",
+     "run": "python3 -B tests/repro/p3/planet-table-range/rangefit3d.py",
+     "sec": 16,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/rangefit3d_h0.25.json",
+     "bytes": 21899,
+     "sha256": "40b94b175d3ba76965e025f9f3651b4b54cb2b6daaa2ef9f7b1ac2e98892d14b",
+     "of": "rangefit3d.py"
+    },
+    {
+     "path": "p3/planet-table-range/checks.py",
+     "bytes": 2116,
+     "sha256": "27efb80f6348b4d0ca317d75833a4696cb5a52bdaba81c58dd6d7ea0fdb0147c",
+     "run": "python3 -B tests/repro/p3/planet-table-range/checks.py",
+     "sec": 14,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/checks.json",
+     "bytes": 4817,
+     "sha256": "7b6a9f4c034c216ebe974767a01e4cdb12770ffc16e7e0983843463eb6856301",
+     "of": "checks.py"
+    },
+    {
+     "path": "p3/planet-table-range/extra.py",
+     "bytes": 1563,
+     "sha256": "43d32c2d1abfbe077df50bda395549af3a7c6eb257813131d644bb3b063e0345",
+     "run": "python3 -B tests/repro/p3/planet-table-range/extra.py > tests/repro/p3/planet-table-range/extra.txt",
+     "sec": 14,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/extra.txt",
+     "bytes": 2020,
+     "sha256": "200264cd4b59b4977b948e0097fbc99b24def0422ad6445a8ad71c77991ea1c7",
+     "of": "extra.py"
+    },
+    {
+     "path": "p3/planet-table-range/thirdcoef.py",
+     "bytes": 831,
+     "sha256": "406c3b56405468ec5d96f5723b72b714e7b2c8dbdf55c3e085938ba09f3bc0b2",
+     "run": "python3 -B tests/repro/p3/planet-table-range/thirdcoef.py > tests/repro/p3/planet-table-range/thirdcoef.txt",
+     "sec": 8,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/thirdcoef.txt",
+     "bytes": 319,
+     "sha256": "5a567dec9b2b784bfdcb702908da3b26fc88f8a89142bdc549c2ca99b412a334",
+     "of": "thirdcoef.py"
+    },
+    {
+     "path": "p3/planet-table-range/twobody_k.c",
+     "bytes": 3771,
+     "sha256": "a71d1951feecef7d03106e7ae47bf9fa10cf3f8a2ed9b6a2b2fcd384ad87a110",
+     "run": "D=$(mktemp -d) && gcc -O2 -o $D/tb tests/repro/p3/planet-table-range/twobody_k.c -lm && $D/tb > tests/repro/p3/planet-table-range/twobody_k.csv",
+     "sec": 3,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/twobody_k.csv",
+     "bytes": 6927,
+     "sha256": "ae92fe462fa38fe5f1fa423ab7f744566be240bfa6b460383b4e579a6f0a5f3f",
+     "of": "twobody_k.c"
+    },
+    {
+     "path": "p3/planet-table-range/second/fit.py",
+     "bytes": 7660,
+     "sha256": "4395512b9e949fc30da52cb31d61f1c379548bd633001d68173143513d8c7aaa",
+     "run": "python3 -B tests/repro/p3/planet-table-range/second/fit.py 0.5 1 tests/repro/p3/planet-table-range/second/fit_pert.json",
+     "sec": 202,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/second/fit_pert.json",
+     "bytes": 11248,
+     "sha256": "cbae3e4910df28301e1137c826f3b836b36bf6d0611f94d94bab7052fb33fa4d",
+     "of": "second/fit.py"
+    },
+    {
+     "path": "p3/planet-table-range/second/var.py",
+     "bytes": 1302,
+     "sha256": "ddab39759cf02cb78c3c8a32b074e297b7251c2220ed46d348b71641164fb6b1",
+     "run": "python3 -B tests/repro/p3/planet-table-range/second/var.py 0.5 0 - 77 > tests/repro/p3/planet-table-range/second/var_nopert.txt; python3 -B tests/repro/p3/planet-table-range/second/var.py 0.5 1 - 5 6 > tests/repro/p3/planet-table-range/second/var_pert.txt",
+     "sec": 327,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。var_pert.txt は記録と 1 字も違わない。var_nopert.txt は、前の記録に在った 2 行と 1 字も違わず、前の記録に無かった 3 行め(光も一緒)は、この走りの数"
+    },
+    {
+     "path": "p3/planet-table-range/second/var_nopert.txt",
+     "bytes": 1048,
+     "sha256": "c81f2a38fab94e6fa0a5f191e58ef9dd8406f1c579843ae604fc55f242be5bd9",
+     "of": "second/var.py"
+    },
+    {
+     "path": "p3/planet-table-range/second/var_pert.txt",
+     "bytes": 2386,
+     "sha256": "09d0356a8a5da8e4476dd93564e4a4c6614a603a4d5c74aa0bbf3c9e836ea202",
+     "of": "second/var.py"
+    },
+    {
+     "path": "p3/planet-table-range/second/hand.py",
+     "bytes": 3422,
+     "sha256": "ce80a4b047c7924de5bac89d50707a94afd1b0cccd9519731d8e43df6d4105eb",
+     "run": "python3 -B tests/repro/p3/planet-table-range/second/hand.py > tests/repro/p3/planet-table-range/second/hand.txt",
+     "sec": 8,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/second/hand.txt",
+     "bytes": 2022,
+     "sha256": "0dc0c57523c0278ecbf5f4c072263daa1593f386058e6b2b8837d999ddf5bf23",
+     "of": "second/hand.py"
+    },
+    {
+     "path": "p3/planet-table-range/second/per.py",
+     "bytes": 1297,
+     "sha256": "da157aa8c21a22a838c3ab9f7aa09203202d525a088b6cc20efc511f4bef6058",
+     "run": "python3 -B tests/repro/p3/planet-table-range/second/per.py > tests/repro/p3/planet-table-range/second/per.txt",
+     "sec": 4,
+     "runtime": "python 3.13.18・numpy 2.5.3・gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-23〜24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/planet-table-range/second/per.txt",
+     "bytes": 1455,
+     "sha256": "fcd8ead8b978c1be58ec523c84ac45bfec8a6fecd813425de1d39819c77a82f1",
+     "of": "second/per.py"
+    },
+    {
+     "path": "p3/planet-table-range/second/nb.c",
+     "bytes": 2633,
+     "sha256": "20941616774e41445009007d2dc052f3da4e336343b222b702a65bb85c619f47",
+     "run": "second/fit.py と second/var.py が、一時の階で作って走らせる",
+     "sec": 0,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(second/fit.py の中)"
+    },
+    {
+     "path": "p3/planet-table-range/second/per.c",
+     "bytes": 1644,
+     "sha256": "e130d252e210862bd9cfd08cdc881bf5243e4fd39e6bc172d02a0fe302e99475",
+     "run": "second/per.py が、一時の階で作って走らせる",
+     "sec": 0,
+     "runtime": "gcc 13.3.0",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(second/per.py の中)"
+    }
+   ]
+  },
+  {
+   "topic": "p3/precession",
+   "title": "自転の軸の歳差・金星に掛かるトルク・自転 0 の受け手・人工衛星の交点・土星の環の粒",
+   "part": {
+    "path": "p3/precession/part.json",
+    "bytes": 11505,
+    "sha256": "dd65ef567e091561ecef7355a3927348f84ff08fb8c0f1a992b28eb9f0c778ba"
+   },
+   "files": [
+    {
+     "path": "p3/precession/omega_app.mjs",
+     "bytes": 2893,
+     "sha256": "46179c3d62eb5281a15492c0d3a7bb99a6c10128b7fee8e2aee45db01882f710",
+     "run": "node tests/repro/p3/precession/omega_app.mjs",
+     "sec": 2,
+     "runtime": "Node v22.23.5",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+    },
+    {
+     "path": "p3/precession/omega_app.json",
+     "bytes": 25838,
+     "sha256": "018f7ab213cf6e31b3d0eb3f69f1e5428233c55c808a063f67745722b2b49dd5",
+     "of": "omega_app.mjs"
+    },
+    {
+     "path": "p3/precession/prec.py",
+     "bytes": 6056,
+     "sha256": "b2821da432a3796e914c4cb6b42b24ba4067cfd09e59888a907b1f540ef058e5",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/prec.py > tests/repro/p3/precession/prec.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/precession/prec.txt",
+     "bytes": 5163,
+     "sha256": "47154b342199fb510bc9fb901ff0d509c7985f8ce50d6c58ca6331a122d14fd7",
+     "of": "prec.py"
+    },
+    {
+     "path": "p3/precession/prec.json",
+     "bytes": 22411,
+     "sha256": "1045d79d3bda5fa840bae460449fbe13355162be8cc4dae1a844ac2148d78723",
+     "of": "prec.py"
+    },
+    {
+     "path": "p3/precession/prec_uranus.txt",
+     "bytes": 5163,
+     "sha256": "4e6fcc6cf373a7009de6a03112040a12eae202626b89d69b8e756a63afa8e74d",
+     "of": "prec.py"
+    },
+    {
+     "path": "p3/precession/prec_uranus.json",
+     "bytes": 22411,
+     "sha256": "4d89811543b51910e3f640797407dca4c4907af32d849a4d520fc3de479d30fb",
+     "of": "prec.py"
+    },
+    {
+     "path": "p3/precession/avg.py",
+     "bytes": 2306,
+     "sha256": "c1ac0240365809dae3c9c7bbf79a193a9a6017b94b0bdcc493963cfd08e8f400",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/avg.py > tests/repro/p3/precession/avg.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/precession/avg.txt",
+     "bytes": 2672,
+     "sha256": "b21a433f1185ac3d3f1a9f3cf6e700ec1f3150ea5d68ff2f7d7d251904fa1cab",
+     "of": "avg.py"
+    },
+    {
+     "path": "p3/precession/avg.json",
+     "bytes": 4270,
+     "sha256": "de1f3aac9e5d89ff0904808756a9be9840c02035b5d957132c81bcc2fd19e9b1",
+     "of": "avg.py"
+    },
+    {
+     "path": "p3/precession/venus.mjs",
+     "bytes": 3155,
+     "sha256": "f819f55ddb58c0cd9a70a0acb78edeeb39cdc3f7f05e9d28e8ae740b1ad44400",
+     "run": "node tests/repro/p3/precession/venus.mjs > tests/repro/p3/precession/venus.txt",
+     "sec": 1,
+     "runtime": "Node v22.23.5",
+     "paperTag": "論文3 太陽系の天体との照合",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+    },
+    {
+     "path": "p3/precession/venus.txt",
+     "bytes": 1565,
+     "sha256": "7b831ac5145d9808a429e0f9adaf146ab4ea798dc3707505d5ea5e72bb032f96",
+     "of": "venus.mjs"
+    },
+    {
+     "path": "p3/precession/venus.json",
+     "bytes": 6380,
+     "sha256": "d4eba32a85a1589aeb59675c072aafe2c530437dd03f94d91e38610891693298",
+     "of": "venus.mjs"
+    },
+    {
+     "path": "p3/precession/lt.py",
+     "bytes": 3583,
+     "sha256": "c1b9d8fccc296e05dfdd91eee4149b3d1481dc6da26d79e89d2b67dc779a0d90",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/lt.py > tests/repro/p3/precession/lt.txt",
+     "sec": 9,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/precession/lt.txt",
+     "bytes": 1518,
+     "sha256": "78ca632cc93d1c58a2b95b88da9f1f01e38b149ce760eedf09575d48b6b0377f",
+     "of": "lt.py"
+    },
+    {
+     "path": "p3/precession/lt.json",
+     "bytes": 2289,
+     "sha256": "ec6a7241c1b0884149e853a1caa6a551df1f589e6863e4285c81f70059f6cf89",
+     "of": "lt.py"
+    },
+    {
+     "path": "p3/precession/spin0_app.mjs",
+     "bytes": 3556,
+     "sha256": "64bf5f21137452a6a4180d601ce734683aca6d6cedf2be1b81ffc9e7e7557df8",
+     "run": "node tests/repro/p3/precession/spin0_app.mjs",
+     "sec": 96,
+     "runtime": "Node v22.23.5",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+    },
+    {
+     "path": "p3/precession/spin0_app.json",
+     "bytes": 15998,
+     "sha256": "c250c34764952a99e3544dc54954598b3e882c10b8e53ecaaac00599713cc9a5",
+     "of": "spin0_app.mjs"
+    },
+    {
+     "path": "p3/precession/sat_run.mjs",
+     "bytes": 3160,
+     "sha256": "10f4cc3cce4c2bbf647bd52366c0e5aad5d6318e4a0ab74f5e2dc1fbb8c0d004",
+     "run": "sat_scan.py が、条件を環境変数で渡して呼ぶ",
+     "sec": 0,
+     "runtime": "Node v22.23.5",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(sat_scan.py の中)"
+    },
+    {
+     "path": "p3/precession/sat_scan.py",
+     "bytes": 2749,
+     "sha256": "7dd9baad5a0f5b227980ddeb4ffddf77b75aacb1c5f0485cd5bcb86d96054f39",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/sat_scan.py > tests/repro/p3/precession/sat_scan.txt",
+     "sec": 121,
+     "runtime": "Node v22.23.5・python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+    },
+    {
+     "path": "p3/precession/sat_scan.txt",
+     "bytes": 4965,
+     "sha256": "011040869097287608240d9650783cadee43d539b1847786f2b06276639a74f8",
+     "of": "sat_scan.py"
+    },
+    {
+     "path": "p3/precession/sat_scan.json",
+     "bytes": 10176,
+     "sha256": "15ea1d9bbc2f1bc66da98d53624ec6ac5170a3485e68d0d4eeccc0184b317bf4",
+     "of": "sat_scan.py"
+    },
+    {
+     "path": "p3/precession/second/ring_own.mjs",
+     "bytes": 2674,
+     "sha256": "153166ad2887826d76a7c990408e02a9ffd91ddf3e775ad93ef19331413ec8fb",
+     "run": "node tests/repro/p3/precession/second/ring_own.mjs > tests/repro/p3/precession/second/ring_own.txt",
+     "sec": 145,
+     "runtime": "Node v22.23.5",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+    },
+    {
+     "path": "p3/precession/second/ring_own.txt",
+     "bytes": 1658,
+     "sha256": "aaadbb733037b5d62a748102f842ee4ded949c2b877bf868ac72dd7b5f07a958",
+     "of": "second/ring_own.mjs"
+    },
+    {
+     "path": "p3/precession/second/ring_own.json",
+     "bytes": 2388,
+     "sha256": "19d367acafb8903631386258683221fc0d7d0621ddda7fca730b3b39dc84342f",
+     "of": "second/ring_own.mjs"
+    },
+    {
+     "path": "p3/precession/second/ring_formula.py",
+     "bytes": 665,
+     "sha256": "eeb3c13f7cab70c3c073f0baa33c66a32212e3c6965f6850a6c25cb245f52773",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/second/ring_formula.py > tests/repro/p3/precession/second/ring_formula.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/precession/second/ring_formula.txt",
+     "bytes": 263,
+     "sha256": "c92a47e11fa5a7a1c75b1c7644ca2cab497b1a9faf219c1a3d738053f6a6376b",
+     "of": "second/ring_formula.py"
+    }
+   ]
+  },
+  {
+   "topic": "p3/two-body",
+   "title": "天体が 2 つの系 —— 局所重力の置き方・自転のずれ・二重パルサー・速い物質",
+   "part": {
+    "path": "p3/two-body/part.json",
+    "bytes": 7665,
+    "sha256": "0a4acfb51eb3045a8bb4f5c517b532357ea6c3a78e461e02d57f4707f49c065f"
+   },
+   "files": [
+    {
+     "path": "p3/two-body/sync_offset.mjs",
+     "bytes": 3495,
+     "sha256": "fb95121d57c56dc96e4492e90383fb1730accc81b89f26da4cbf50eee351b1c6",
+     "run": "node tests/repro/p3/two-body/sync_offset.mjs",
+     "sec": 0.6,
+     "runtime": "Node v22.23.5(Node v24.22.3 でも記録と 1 字も違わない)",
+     "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+     "prior": "もう見ていた数",
+     "check": "OK",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/two-body/sync_offset.json",
+     "bytes": 6200,
+     "sha256": "7c4d853ba8dee16440fa208b8f5c630327dda9893668b5072c5408401e7ed95a",
+     "of": "sync_offset.mjs"
+    },
+    {
+     "path": "p3/two-body/fastmatter.mjs",
+     "bytes": 4996,
+     "sha256": "c8cf13a1f99ed0c0879363eda707b3aa2d4b389ed35d10af3f7c17b5aaa79596",
+     "run": "node tests/repro/p3/two-body/fastmatter.mjs",
+     "sec": 0.2,
+     "runtime": "Node v22.23.5(Node v24.22.3 の --check でも記録と 1 字も違わない)",
+     "paperTag": "論文3 速い物質の曲がりと遅れ(構成案に行は無い)",
+     "prior": "もう見ていた数",
+     "check": "OK",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/two-body/fastmatter.json",
+     "bytes": 9901,
+     "sha256": "acda34f1d48a25a1b9d9216cebe385a90c3ea8a494aa940267da81eb0a454b66",
+     "of": "fastmatter.mjs"
+    },
+    {
+     "path": "p3/two-body/engine_binary_types.mjs",
+     "bytes": 3774,
+     "sha256": "57be40f15b82d467dd715d1bc22982c8cd7981e002680082a392d9d36debff4b",
+     "run": "node tests/repro/p3/two-body/engine_binary_types.mjs",
+     "sec": 29,
+     "runtime": "Node v22.23.5",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・検証版 v1.50-b373 の核)。v1.50-b372 で作った記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/two-body/engine_binary_types.json",
+     "bytes": 2891,
+     "sha256": "c8a61bc5d0f3375887c116ff5daced61e9653c8a2d1534eaf9f84af5decc6660",
+     "of": "engine_binary_types.mjs"
+    },
+    {
+     "path": "p3/two-body/pulsar_masses.py",
+     "bytes": 6812,
+     "sha256": "1be12ba30c4482578849c5381e6ed79097453f21925408a5f9015a94119b8d8b",
+     "run": "python3 -B tests/repro/p3/two-body/pulsar_masses.py",
+     "sec": 4,
+     "runtime": "python 3.13.18(標準の道具だけ)",
+     "paperTag": "論文4 パルサーの連星",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/two-body/pulsar_masses.json",
+     "bytes": 9640,
+     "sha256": "575c3b3fce6b9b906567fc17a660bbed034fc9d349b5bd99befd51476be2abbc",
+     "of": "pulsar_masses.py"
+    },
+    {
+     "path": "p3/two-body/second/quadrature.py",
+     "bytes": 9468,
+     "sha256": "b940a357903ca0b731bafb5050976e6651d141e4c6593702efefae33f5697c7a",
+     "run": "python3 -B tests/repro/p3/two-body/second/quadrature.py",
+     "sec": 1,
+     "runtime": "python 3.13.18(標準の道具だけ)",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。数は記録と 1 字も違わない。自転のずれの行の鍵の名の、初めの自転の字を、台本の入力(0.99・1.03)に合わせて書き直した"
+    },
+    {
+     "path": "p3/two-body/second/quadrature.json",
+     "bytes": 5552,
+     "sha256": "9bcead7159847c27f3910ff2196f9778ac8a06ba18cdc8b06a920dd2794064d7",
+     "of": "second/quadrature.py"
+    },
+    {
+     "path": "p3/two-body/second/fourth_coef.py",
+     "bytes": 2503,
+     "sha256": "e8b8dbab755cd41ce8056e81d0eeb1efac4bbfe18a5df351d878ea8bc5abda69",
+     "run": "python3 -B tests/repro/p3/two-body/second/fourth_coef.py",
+     "sec": 1,
+     "runtime": "python 3.13.18(標準の道具だけ)",
+     "paperTag": "論文3 天体が 2 つの系(連星の検証の物差し)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p3/two-body/second/fourth_coef.json",
+     "bytes": 2796,
+     "sha256": "96dda260bee1344b875ed62a9b5b896f608c7868b3bc9b87ff596dfccfc797a8",
+     "of": "second/fourth_coef.py"
+    }
+   ]
+  },
+  {
+   "topic": "p4/ring-inverse-chain",
+   "title": "NGC 3198 の回転曲線 —— 逆算と、円盤を環に分けた前向きの計算、観測との差の表",
+   "part": {
+    "path": "p4/ring-inverse-chain/part.json",
+    "bytes": 21223,
+    "sha256": "87407ee312bb422a7133b74aabb374c186dc8a2ae5c4aaf50b80aaa6042e4882"
+   },
+   "files": [
+    {
+     "path": "p4/ring-inverse-chain/common.py",
+     "bytes": 3297,
+     "sha256": "5f66679ef47d77b78c5d76bdcd81ffe02bbe994d6fba84d096d43cc705bb76ec",
+     "run": "ほかの台本が読む",
+     "sec": 0,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(読む側の台本の中)"
+    },
+    {
+     "path": "p4/ring-inverse-chain/ringlib.py",
+     "bytes": 3149,
+     "sha256": "f60ffdefb4de587eef4c74b17f38347918e5c3e9c032454e61848b2cf6d0b9d9",
+     "run": "ほかの台本が読む",
+     "sec": 0,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(読む側の台本の中)"
+    },
+    {
+     "path": "p4/ring-inverse-chain/scanlib.py",
+     "bytes": 2085,
+     "sha256": "9efaac036f6f9caca7b039f60943fd822d062ad94dd2da5f7c594df494614efd",
+     "run": "b_ring.py と e_chain.py が読む",
+     "sec": 0,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(読む側の台本の中)"
+    },
+    {
+     "path": "p4/ring-inverse-chain/ring_dump.mjs",
+     "bytes": 12978,
+     "sha256": "645476187f20908322ed5330d3a28ad1e86bb32e92ea2541ad7a4b1e1f0653a9",
+     "run": "node tests/repro/p4/ring-inverse-chain/ring_dump.mjs paper/data/cluster-galaxy-observations.csv > $RING_TABLE",
+     "sec": 17,
+     "runtime": "Node v22.23.5",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・同じ箱)。前の走りの表と 1 字も違わない。表は置いていない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/a_fields.py",
+     "bytes": 3171,
+     "sha256": "485b662ebf74814734a8e08428f16702b1b88446c8021c5530770a9b7e88bb66",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/a_fields.py",
+     "sec": 3,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/a_fields.json",
+     "bytes": 56496,
+     "sha256": "0c1bbf13705e1a48ffeb4b9257dc881d64c5bdf02817637498ece763ff1b290c",
+     "of": "a_fields.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/b_ring.py",
+     "bytes": 1599,
+     "sha256": "a01dfa8762f745c709b7f122d5041b236dbaf3152528b6326e0b37f47096eeed",
+     "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/b_ring.py > tests/repro/p4/ring-inverse-chain/b_ring.txt",
+     "sec": 7,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/b_ring.json",
+     "bytes": 33699,
+     "sha256": "ef74fb19d71f5d7fb63db8bf18fefdd6c31e85e40f24b5587e344d19914551cb",
+     "of": "b_ring.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/b_ring.txt",
+     "bytes": 15356,
+     "sha256": "f838f7a60ece00b4939da0c8230ea8ff377551843eb70d5135c3f8fa5dbdef64",
+     "of": "b_ring.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/c_inverse.py",
+     "bytes": 4908,
+     "sha256": "aaab71ab15db7ffa1acbc8bb6f36b6aa2ba21ca815a23fd1356b61bed9993ce9",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/c_inverse.py > tests/repro/p4/ring-inverse-chain/c_inverse.txt",
+     "sec": 8,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 差分(見えない質量の読み)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/c_inverse.json",
+     "bytes": 13029,
+     "sha256": "cb302f83a1110a091db19ff6e70547f80b0857704e9a57f4a853dc44adbbe36e",
+     "of": "c_inverse.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/c_inverse.txt",
+     "bytes": 6568,
+     "sha256": "d02933f61547d2aaa61f8b97c0dcfef6f7efd3363347f32cac0921ebd2b64408",
+     "of": "c_inverse.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/e_chain.py",
+     "bytes": 3041,
+     "sha256": "aa40ee21828094a553cb867b16dc621461af5b3baac46509670b16c663ded6f9",
+     "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/e_chain.py",
+     "sec": 6,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 検証の結果(標準の試験と対照)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/e_chain.json",
+     "bytes": 35265,
+     "sha256": "0ea0c280b8056d1f87eb678a87abcc57022e6183dd344bdc8ba4f32075992621",
+     "of": "e_chain.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/e_chain_fine.json",
+     "bytes": 35278,
+     "sha256": "bb82f9c741342077aca47f198bcdbb58e637898d823bb125994548c159e7b3fd",
+     "of": "e_chain.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/f_two.py",
+     "bytes": 3637,
+     "sha256": "fccdf19758ca407a6006fe9d9fc91d01cb98e862986ec9c67cf23ccda9e58d10",
+     "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/f_two.py > tests/repro/p4/ring-inverse-chain/f_two.txt",
+     "sec": 24,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/f_two.json",
+     "bytes": 45387,
+     "sha256": "aa00ee84547067bf86cade4cd2b058e205731944a8e5dd8d6e448d609c88f63b",
+     "of": "f_two.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/f_two.txt",
+     "bytes": 12042,
+     "sha256": "27a9804bfd256898471755846d0a07ad5dbd1be2e73a3f0a527a50fe1e7d6b30",
+     "of": "f_two.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/g_lambda.py",
+     "bytes": 4963,
+     "sha256": "582b2ac1bb517567cf0c0117405b10f3bbc62d354f6c50d023e01af2b9a3588e",
+     "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/g_lambda.py > tests/repro/p4/ring-inverse-chain/g_lambda.txt",
+     "sec": 4,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/g_lambda.json",
+     "bytes": 16375,
+     "sha256": "b92854ca1fcf69a04d83a259573af1bb85dea92d526d6ddd3668759c25a4de8f",
+     "of": "g_lambda.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/g_lambda.txt",
+     "bytes": 13896,
+     "sha256": "b8cfbefbfcd30b63e2b8e9421e85fa2ab63b168f24b2d984b1a74906fc5a5c4d",
+     "of": "g_lambda.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/h_diff.py",
+     "bytes": 4469,
+     "sha256": "9dbc38062b9d0e05121feb725e0a6faa9bf7156451a50fd5dd66da83d267fff3",
+     "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/h_diff.py",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 差分(見えない質量の読み)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/h_diff.json",
+     "bytes": 15946,
+     "sha256": "b488411b6937782d8fabdb861e04ee8652d4e40e9b1d4bb72f9086e64d75d6ba",
+     "of": "h_diff.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/i_fig.py",
+     "bytes": 1584,
+     "sha256": "b5bf8d73cb65f8952b140d24868f0556e190db355a6c6b5800492a118be5ccf4",
+     "run": "python3 -B tests/repro/p4/ring-inverse-chain/i_fig.py",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 差分(見えない質量の読み)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/figA_inverse.dat",
+     "bytes": 1740,
+     "sha256": "526f0330b4044f1505764c04649c32b72be41699286d99b8c1e2e98bde5f2e16",
+     "of": "i_fig.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/figB_columns.txt",
+     "bytes": 1494,
+     "sha256": "96d3405c624cc32460a218627c0a12e91eb493c64cbdac3c9aa1cd89f235d9d8",
+     "of": "i_fig.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/figB_curves.dat",
+     "bytes": 2155,
+     "sha256": "74a5c10f3bf6df354747b0f958fc2cff6a88f0ea37ac9f35b962d67eaaaf26f5",
+     "of": "i_fig.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/figC_diff.dat",
+     "bytes": 5357,
+     "sha256": "5f27ccd796baacee6fd30256580840b34c69186fa432210ea3d4328d1f3564a2",
+     "of": "i_fig.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/j_mw.py",
+     "bytes": 2344,
+     "sha256": "0c46da0943836ce9eb94aec107500992ab35da4c468346454c2960b4c8c64926",
+     "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/j_mw.py > tests/repro/p4/ring-inverse-chain/j_mw.txt",
+     "sec": 4,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 検証の結果(標準の試験と対照)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/j_mw.json",
+     "bytes": 4811,
+     "sha256": "7c9ea3bcf1d5d28d63dcfcc11e63ebb135aac3c7906e58ff988e91e960379b80",
+     "of": "j_mw.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/j_mw.txt",
+     "bytes": 4184,
+     "sha256": "1510fe9fc5ca9001719d24110c696f37026371acc9ec269157e43378bdbb9b59",
+     "of": "j_mw.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/k_hold.py",
+     "bytes": 1466,
+     "sha256": "e6afffc46070ec00b9913ed53b06468ca8a11cd96c5fe33416153879d9e16f18",
+     "run": "OPENBLAS_NUM_THREADS=1 RING_TABLE=$RING_TABLE python3 -B tests/repro/p4/ring-inverse-chain/k_hold.py",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/k_hold.json",
+     "bytes": 847,
+     "sha256": "e8c36656f22827a1ba31a86c25af1b1f896b54f59d52f2cd612d18aed962beaf",
+     "of": "k_hold.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/ringk.py",
+     "bytes": 3954,
+     "sha256": "183ca9a3d2ea3512a47b983d639e5cceb81af990113171a190c649080067cad1",
+     "run": "second の台本が読む",
+     "sec": 0,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(読む側の台本の中)"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r1_forward.py",
+     "bytes": 3013,
+     "sha256": "08b9136ec3beb3415c09f0c8289e4f3b39cdc54b16ad3f631b1273ed163f1c06",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r1_forward.py 0.0001",
+     "sec": 15,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 DFM 版の銀河(円盤の形成・回転曲線・腕)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r1_h0.0001.json",
+     "bytes": 9707,
+     "sha256": "36c35b6519a1eaca3788d05826e0b22225f7d45afbc3c8b5e5964df5aab6457a",
+     "of": "second/r1_forward.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r1_h0.3.json",
+     "bytes": 9659,
+     "sha256": "eb19feedf78084195fdc958d68f63b389178eeb641c812dac74a78e2f8c37735",
+     "of": "second/r1_forward.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r2_inv.py",
+     "bytes": 3911,
+     "sha256": "2509d917f6c571b57f2312335f8d5b32f8c0bcc1bd3e469d3656b1135114e7ee",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r2_inv.py > tests/repro/p4/ring-inverse-chain/second/r2_inv.txt",
+     "sec": 5,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 差分(見えない質量の読み)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない。曲線の節がもっと粗い時の前の記録は、今の台本では出し直せないので置いていない —— 29 行めまでは同じ字、要る留めの 16 行は、値で最大 0.025、冪で最大 0.01 違う"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r2_inv.txt",
+     "bytes": 3330,
+     "sha256": "6a89ea1d30040b7dc89cc54f53e604118613860f6c8ac9046cccb3b23aa8aacb",
+     "of": "second/r2_inv.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r3.py",
+     "bytes": 4050,
+     "sha256": "a4f038e0b2c8d0d2306ba8bde0ddd3a6eb14a2994f8499715c950ef65b0a7878",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r3.py > tests/repro/p4/ring-inverse-chain/second/r3.txt",
+     "sec": 16,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 検証の結果(標準の試験と対照)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r3.txt",
+     "bytes": 9902,
+     "sha256": "03801190d61631b6c35211560e95c348f4dbecda335d51507a3b5886551d740f",
+     "of": "second/r3.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r4.py",
+     "bytes": 2430,
+     "sha256": "b747b9996eb3dbfe60d08c7881e34854551b6169a1eca9d9a7df06857cd11c66",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r4.py > tests/repro/p4/ring-inverse-chain/second/r4.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 検証の結果(標準の試験と対照)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r4.txt",
+     "bytes": 1361,
+     "sha256": "dcbcdf1c81eb5bc9ef051d9e50ed2c40279d083f511989952e50c45b67360f20",
+     "of": "second/r4.py"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r5_const.py",
+     "bytes": 554,
+     "sha256": "f4fb776d4497714d970a32ceb04293ef11ccc76aa049288f93a377d090839817",
+     "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p4/ring-inverse-chain/second/r5_const.py > tests/repro/p4/ring-inverse-chain/second/r5_const.txt",
+     "sec": 1,
+     "runtime": "python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文4 検証の結果(標準の試験と対照)",
+     "prior": "合わせた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+    },
+    {
+     "path": "p4/ring-inverse-chain/second/r5_const.txt",
+     "bytes": 380,
+     "sha256": "a9d4f4e561b19a02cca996d5d186e91ed385f6a590239b41f3b8493c1ecf0957",
+     "of": "second/r5_const.py"
+    }
+   ]
+  },
+  {
+   "topic": "p5/adiabatic",
+   "title": "断熱で体積を半分に —— 力を数える範囲の決め方と、熱の 2 つの読み",
+   "part": {
+    "path": "p5/adiabatic/part.json",
+    "bytes": 7990,
+    "sha256": "dc2ce8e599dadc7a3cc09c58852b2edbd847b3d514e9cd0bcd3dde0be98bc961"
+   },
+   "files": [
+    {
+     "path": "p5/adiabatic/adiabatic_box.c",
+     "bytes": 5484,
+     "sha256": "30289bf031b6b7f27fc53f8c58367b35d09eb1915c720cec607435fdaeed279b",
+     "run": "python3 tests/repro/p5/adiabatic/rerun.py --names a_g0.1_s1",
+     "sec": 22,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、標準出力の全部が記録と 1 字も違わない。"
+    },
+    {
+     "path": "p5/adiabatic/runs.jsonl",
+     "bytes": 19610,
+     "sha256": "d1d4026fa7dac9caffeb89c5ffacef7c7d81b200063ea352bf0218686cf1c291",
+     "run": "python3 tests/repro/p5/adiabatic/rerun.py --names all",
+     "sec": 1900,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "40 本のうち 3 本を走らせ直した(選びは走らせる前)。残りの 37 本は記録だけ —— 全部で約 30 分の見込みなので。元の時系列(1 本 480 行)は置いていない。"
+    },
+    {
+     "path": "p5/adiabatic/rerun.py",
+     "bytes": 3146,
+     "sha256": "408fc2b40b2e014a384062960d6080481ad40456a3bd0669b653ddd3b07a1a2f",
+     "run": "python3 tests/repro/p5/adiabatic/rerun.py",
+     "sec": 90,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、標準出力の全部が記録と 1 字も違わない。"
+    },
+    {
+     "path": "p5/adiabatic/summary.py",
+     "bytes": 2752,
+     "sha256": "c627ef5d13ea1afc0ac693a1400372925eb12ce3bed7b7a3beb9ed6176e1474a",
+     "run": "python3 tests/repro/p5/adiabatic/summary.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。summary.json と 1 字も違わない。runs.jsonl の値も、元の時系列 40 本から読み直して同じ。"
+    },
+    {
+     "path": "p5/adiabatic/summary.json",
+     "bytes": 12564,
+     "sha256": "5ad368f9865daf4109b737bcdc86cb8f953c87fbfe5666efefb91ce91d906e4e",
+     "run": "python3 tests/repro/p5/adiabatic/summary.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。1 字も違わない。"
+    }
+   ]
+  },
+  {
+   "topic": "p5/gas-box",
+   "title": "3 次元の気体の箱 —— 密度・体積・加熱・壁",
+   "part": {
+    "path": "p5/gas-box/part.json",
+    "bytes": 8620,
+    "sha256": "1eba534d90fa9e1db66f17ce45c31044bf8361de50ea191a208d29e87108d3c5"
+   },
+   "files": [
+    {
+     "path": "p5/gas-box/gas_box.c",
+     "bytes": 10228,
+     "sha256": "8453b7c69b2adcafe095d81385fbf22f21fd81f78557085c4932dc9fa5d49f9f",
+     "run": "python3 tests/repro/p5/gas-box/rerun.py --rows 10",
+     "sec": 8,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、記録の全部の数と差 0。"
+    },
+    {
+     "path": "p5/gas-box/runs.jsonl",
+     "bytes": 33281,
+     "sha256": "56db8e444da332f0cc771035c2c738340d8cc4c0ab8bb348b77a269b096fe4a8",
+     "run": "python3 tests/repro/p5/gas-box/rerun.py --rows all",
+     "sec": 2309,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "69 本のうち 3 本を走らせ直した(行 10・16・62。選びは走らせる前)。残りの 66 本は記録だけ —— 全部で約 40 分かかるので。"
+    },
+    {
+     "path": "p5/gas-box/rerun.py",
+     "bytes": 2817,
+     "sha256": "d8194067506a230f146aaa30a06af5ff58df50ded4b4e88a90172fa6b0908e08",
+     "run": "python3 tests/repro/p5/gas-box/rerun.py",
+     "sec": 30,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、記録の全部の数と差 0。"
+    },
+    {
+     "path": "p5/gas-box/summary.py",
+     "bytes": 3821,
+     "sha256": "bbd4bfe2959c61b75acc6efb30e256984416352bbb1192120fc78b8e7dd0ffe2",
+     "run": "python3 tests/repro/p5/gas-box/summary.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。summary.json と 1 字も違わない。"
+    },
+    {
+     "path": "p5/gas-box/summary.json",
+     "bytes": 28136,
+     "sha256": "f2ea363a5fdf585e4ae33b2f6bccdc10fc81a2623fc5b551266d0f675fe13f13",
+     "run": "python3 tests/repro/p5/gas-box/summary.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。1 字も違わない。"
+    }
+   ]
+  },
+  {
+   "topic": "p5/thin-limit",
+   "title": "薄い極限の気体 —— 断熱の指数・粘り・波の速さ",
+   "part": {
+    "path": "p5/thin-limit/part.json",
+    "bytes": 14282,
+    "sha256": "1bedf29be484cb9734b4c23844c8ee2a1734d31cc8d74250a2f7ad67336cf484"
+   },
+   "files": [
+    {
+     "path": "p5/thin-limit/thin_limit.cpp",
+     "bytes": 5625,
+     "sha256": "c1b2c9ce4f1f5046608529003aaa18237b2b479dcdc8733bfd742c19fc4262b4",
+     "run": "python3 tests/repro/p5/thin-limit/rerun.py --names E_g.3_ainf_c2.8_s1",
+     "sec": 15,
+     "runtime": "gcc 13.3.0(g++・Ubuntu 24.04・x86_64)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、標準出力の全部が記録と 1 字も違わない。"
+    },
+    {
+     "path": "p5/thin-limit/jobs.txt",
+     "bytes": 11937,
+     "sha256": "187245289cb5ca251f682bf60bddd7dd0be7375152d77d09b3ade8a7644d15c6",
+     "run": "python3 tests/repro/p5/thin-limit/rerun.py --names all --keep <出力の階>",
+     "sec": 2100,
+     "runtime": "gcc 13.3.0(g++・Ubuntu 24.04・x86_64)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走りの一覧(組・名・引数)。sec は、走らせ直した 3 本の平均からの見込み。"
+    },
+    {
+     "path": "p5/thin-limit/runs.jsonl",
+     "bytes": 56849,
+     "sha256": "bd00ac0414692461d6b9c25a17dd20c14dc9e78d82bade1eb05589d973ab913c",
+     "run": "python3 tests/repro/p5/thin-limit/rerun.py --names all",
+     "sec": 2100,
+     "runtime": "gcc 13.3.0(g++・Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "157 本のうち 3 本を走らせ直した(選びは走らせる前)。残りの 154 本は記録だけ —— 全部で約 35 分の見込みなので。"
+    },
+    {
+     "path": "p5/thin-limit/rerun.py",
+     "bytes": 3135,
+     "sha256": "644f40c1ed8d2f76ca1d01989b15ab73f9314b50c26719faf24d0f73e1399f40",
+     "run": "python3 tests/repro/p5/thin-limit/rerun.py",
+     "sec": 41,
+     "runtime": "gcc 13.3.0(g++・Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、標準出力の全部が記録と 1 字も違わない。"
+    },
+    {
+     "path": "p5/thin-limit/analyze.py",
+     "bytes": 5509,
+     "sha256": "0a02e8a59a1c2ecd69ddaac62769a3049f92551cba40f829c5ea2d186c92d237",
+     "run": "python3 tests/repro/p5/thin-limit/analyze.py <出力の階>/fixed <書き出す JSON>",
+     "sec": 2,
+     "runtime": "Python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "要約だけ、元の出力から作り直した(1 字も違わない)。元の時系列は置いていない(約 2 MB)。rerun.py --names all --keep で作り直せる。"
+    },
+    {
+     "path": "p5/thin-limit/summary_fixed.json",
+     "bytes": 11923,
+     "sha256": "610e1923e95709ceef6fb9b5aebe60958b25b7623562bb0a305efa6f2f4204f6",
+     "run": "python3 tests/repro/p5/thin-limit/analyze.py <出力の階>/fixed <書き出す JSON>",
+     "sec": 2,
+     "runtime": "Python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "走らせる前に宣言した幅が在る",
+     "check": "OK-R",
+     "rerun": "要約だけ、元の出力から作り直した(1 字も違わない)。元の時系列は置いていない(約 2 MB)。rerun.py --names all --keep で作り直せる。"
+    },
+    {
+     "path": "p5/thin-limit/summary_recalibrated.json",
+     "bytes": 3000,
+     "sha256": "009a227a056f22be7cc62e1bf5d9fbacd3f6e6195b7665ddc8bb21960276016b",
+     "run": "python3 tests/repro/p5/thin-limit/analyze.py <出力の階>/recal <書き出す JSON>",
+     "sec": 1,
+     "runtime": "Python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "要約だけ、元の出力から作り直した(1 字も違わない)。元の時系列は置いていない(約 2 MB)。rerun.py --names all --keep で作り直せる。"
+    },
+    {
+     "path": "p5/thin-limit/forms.py",
+     "bytes": 2022,
+     "sha256": "c2aa4b61ae9b26f5361051dd51d0b878ab4909ec9690eab009e5a620119150f5",
+     "run": "python3 tests/repro/p5/thin-limit/forms.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。forms.json と 1 字も違わない。"
+    },
+    {
+     "path": "p5/thin-limit/forms.json",
+     "bytes": 902,
+     "sha256": "f2663dd39504b57d2bfaf2fd45561cc7140f6e153bf3d89101f87c98a607e0f8",
+     "run": "python3 tests/repro/p5/thin-limit/forms.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。1 字も違わない。文献の値・原典は未照合の入力(粘り・第 2 ビリアル係数・半径・原子量)を含む。"
+    },
+    {
+     "path": "p5/thin-limit/packing.py",
+     "bytes": 1602,
+     "sha256": "ccd425ca41e7aee47011754186ea14b36c7e905381bdb53c205b7b698bf25e91",
+     "run": "python3 tests/repro/p5/thin-limit/packing.py",
+     "sec": 1,
+     "runtime": "Python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。packing.json との差 0。"
+    },
+    {
+     "path": "p5/thin-limit/packing.json",
+     "bytes": 950,
+     "sha256": "5690bba1aaee2393987f64d50591446cbc8b7fd263ef996a953b7499e6f4923e",
+     "run": "python3 tests/repro/p5/thin-limit/packing.py",
+     "sec": 1,
+     "runtime": "Python 3.13.18・numpy 2.5.3",
+     "paperTag": "論文5 —— 状態方程式の量(圧力 = 壁の力積・体積・温度 = 内部の回転と並進・粒の数)の定義と測り",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。差 0。"
+    }
+   ]
+  },
+  {
+   "topic": "p5/two-boxes",
+   "title": "触れ合う 2 つの箱 —— 熱がどこで止まるか",
+   "part": {
+    "path": "p5/two-boxes/part.json",
+    "bytes": 9213,
+    "sha256": "40e3b1596971afb0d47de852ae23c0cf7789c6ea170d89eacaede5c442aab626"
+   },
+   "files": [
+    {
+     "path": "p5/two-boxes/two_boxes.c",
+     "bytes": 9134,
+     "sha256": "f4d29f7889f84022674dbdbadb7639171ad4883d8bbfa01197c348410cc0d0cd",
+     "run": "python3 tests/repro/p5/two-boxes/rerun.py --names D6.1",
+     "sec": 9,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)",
+     "paperTag": "論文5 —— 状態方程式への近さの量の定義(温度の読み・圧力の測り方)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、標準出力の全部が記録と 1 字も違わない。"
+    },
+    {
+     "path": "p5/two-boxes/runs.jsonl",
+     "bytes": 47750,
+     "sha256": "8a4539af2684c097ebc53bc258483ea4fe761f9d1161930971d47644721adf7a",
+     "run": "python3 tests/repro/p5/two-boxes/rerun.py --names all",
+     "sec": 1600,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式への近さの量の定義(温度の読み・圧力の測り方)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "65 本のうち 3 本を走らせ直した(選びは走らせる前)。残りの 62 本は記録だけ —— 全部で 30 分ほどの見込みなので。元の時系列は置いていない。"
+    },
+    {
+     "path": "p5/two-boxes/rerun.py",
+     "bytes": 2955,
+     "sha256": "022de0196aab58e21c2987d1609914c2db20b6aca41b22bf2c931319c914dc29",
+     "run": "python3 tests/repro/p5/two-boxes/rerun.py",
+     "sec": 66,
+     "runtime": "gcc 13.3.0(Ubuntu 24.04・x86_64)・Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式への近さの量の定義(温度の読み・圧力の測り方)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した(3 点)。同じ箱・同じ組み方で、標準出力の全部が記録と 1 字も違わない。"
+    },
+    {
+     "path": "p5/two-boxes/summary.py",
+     "bytes": 2120,
+     "sha256": "756cc669c24fe21f61c75d919b0cb1e1e75d5325d3fa6e14edd144924834d0b1",
+     "run": "python3 tests/repro/p5/two-boxes/summary.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式への近さの量の定義(温度の読み・圧力の測り方)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。summary.json と 1 字も違わない。"
+    },
+    {
+     "path": "p5/two-boxes/summary.json",
+     "bytes": 19009,
+     "sha256": "24bc5ab345e0a7ad88baf071ec0df3664cf28a04f2a905433604788bcf628ee6",
+     "run": "python3 tests/repro/p5/two-boxes/summary.py",
+     "sec": 0.1,
+     "runtime": "Python 3.13.18(標準の書き方だけ)",
+     "paperTag": "論文5 —— 状態方程式への近さの量の定義(温度の読み・圧力の測り方)",
+     "prior": "もう見ていた数",
+     "check": "OK-R",
+     "rerun": "走らせ直した。1 字も違わない。"
+    }
+   ]
+  }
+ ],
+ "tally": {
+  "topics": 16,
+  "files": 279,
+  "bytes": 1804571,
+  "check": {
+   "OK": 3,
+   "OK-R": 130
+  },
+  "prior": {
+   "走らせる前に宣言した幅が在る": 23,
+   "合わせた数": 12,
+   "もう見ていた数": 96
+  }
+ }
+}

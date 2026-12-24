@@ -1,0 +1,75 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p2/redshift-rate",
+ "title": "距離の率からの箱の分け前の上限と、赤方偏移の 4 つの読み",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "観測の値は、文献の値・原典は未照合。",
+  "python と C は、CI では走らせていない。",
+  "宣言した幅に入らない読みも、そのまま残している。",
+  "2 つの重い天体が回り合う走り(束縛された対)の指数は、ここに置いていない。台本ごとに数が割れていて、条件の整理が済んでいない。"
+ ],
+ "parts": [
+  {
+   "file": "scan.py",
+   "records": [
+    "scan.json",
+    "scan.txt"
+   ],
+   "run": "python3 -B tests/repro/p2/redshift-rate/scan.py <出力の階>",
+   "sec": 1.9,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)/論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の幅: 1 天文単位の率 15 ± 4 m/世紀の 3 倍(12 m/世紀)を超える指数 n は〈立っていない〉・観測の率そのまま(27)も並べる/器と式の差 5 %/b 1.003 ± 0.0112・p 0.994 ± 0.013・比 0.923 ± 0.015(別の組 0.958 ± 0.027)が、3 つとも 3 倍の幅の内なら〈入る〉。b・p・比が 1 つの数 x で決まる事は、走らせる前に知っていた",
+   "conditions": "箱の決定力は K a^−d。軽い粒 1 つと止めた源(RK4)。赤方偏移の読み 4 つ(R1〜R4)",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "extra.py",
+   "records": [
+    "extra.txt"
+   ],
+   "run": "python3 -B tests/repro/p2/redshift-rate/extra.py",
+   "sec": 0.3,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)/論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+   "prior": "もう見ていた数",
+   "priorNote": "scan.py の数を見た後の続き。b・比の幅は上と同じ",
+   "conditions": "2 つの合図を箱の中で運び、受け手の時計で読む。5 区間・特異速度の冪",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "second/redshift.py",
+   "records": [
+    "second/redshift.txt"
+   ],
+   "run": "python3 -B tests/repro/p2/redshift-rate/second/redshift.py",
+   "sec": 2,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)/論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+   "prior": "もう見ていた数",
+   "priorNote": "上の数を読んだ後の出し直し。一致は独立の裏付けではない",
+   "conditions": "光を短い合図 2 つとして座標で運ぶ。箱の係数 K の桁は、近くの重みの置き方で動く",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "second/light_particle.mjs",
+   "records": [
+    "second/light_particle.txt"
+   ],
+   "run": "node tests/repro/p2/redshift-rate/second/light_particle.mjs beta/index.html",
+   "sec": 1.4,
+   "runtime": "Node 22",
+   "paperTag": "論文2 第 4 章 膨張の 3 つの層(規定された運動学・波長の意味論・解かれる動力学)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の幅: n = 2φ と 5 % の内",
+   "conditions": "検証版の頁の makeSim。止めた重い源 1 つと軽い粒 1 つだけ・箱の分け前 φ 4 通り・源の両側",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  }
+ ]
+}

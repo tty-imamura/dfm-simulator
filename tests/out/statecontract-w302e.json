@@ -2,9 +2,9 @@
  "version": "w302e-statecontract-1",
  "generator": "tests/exp-w302e-statecontract.mjs",
  "target": "beta/index.html",
- "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+ "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
  "ruling": "DECISIONS v60 AN305 ②⑧(新しい状態の鍵の登録の lint・前の本の持ち越しの検出)・統括の検証項目 R189",
- "books": 127,
+ "books": 130,
  "steps": 3,
  "registry": {
   "names": 701,
@@ -63,13 +63,13 @@
   {
    "key": "railIdx",
    "kind": "cache",
-   "changed": 93,
+   "changed": 94,
    "seen": true
   },
   {
    "key": "boxA",
    "kind": "cache",
-   "changed": 7,
+   "changed": 8,
    "seen": true
   },
   {
@@ -93,7 +93,7 @@
   {
    "key": "sumWu",
    "kind": "work",
-   "changed": 17,
+   "changed": 18,
    "seen": true
   },
   {
@@ -129,7 +129,7 @@
   {
    "key": "_rdRadArr",
    "kind": "cache",
-   "changed": 17,
+   "changed": 19,
    "seen": true
   },
   {
@@ -164,19 +164,19 @@
   "carried0": true
  },
  "ok": true,
- "elapsedS": 9.473,
+ "elapsedS": 8.435,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第302便e",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-22T04:07:55.618Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:43:20.421Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    }
   ],
   "code": [
@@ -184,31 +184,31 @@
     "file": "tests/exp-w302e-statecontract.mjs",
     "bytes": 10934,
     "sha256": "3f16f42ab95eeee7e6ea2d7e31c0840d42c9f7e530f0c4c8d907efc2d46e57b9",
-    "mtime": "2026-12-21T14:19:39.783Z"
+    "mtime": "2026-12-23T23:38:29.630Z"
    },
    {
     "file": "tests/exp-w301f-clone.mjs",
     "bytes": 14261,
     "sha256": "dd93a97db2faa86033b05def8546aa4484c0d6278b6482f2860ecb72df138f0b",
-    "mtime": "2026-12-21T14:19:39.783Z"
+    "mtime": "2026-12-23T23:38:29.630Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.674Z"
    }
   ],
   "codeSha256": "8c7076032047a13beed3b04e70cffaab852fdc65559a0a7038415da3c6d867be",
@@ -252,9 +252,9 @@
    ],
    "names": 1342,
    "segments": 1173,
-   "closureShare": 0.2798
+   "closureShare": 0.279
   },
-  "scopeSha256": "15bd4ad471c795b43f8847b7d1ddf9baf9592e1816541bd916a063f484a6ff84",
+  "scopeSha256": "97c34a6839eae0ad0e57de523862277eda7618c04d7e387a9b46f07c3d334b72",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

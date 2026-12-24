@@ -2,7 +2,7 @@
  "version": "w314d-pn1x3d-1",
  "generator": "tests/exp-w314d-pn1x3d.mjs",
  "target": "beta/index.html",
- "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
+ "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
  "ruling": "原仮定者の裁定(第116報)の補足 —— 太陽と全惑星とトリトン以上の 7 大衛星を 1 つにまとめた三次元サンプルの対照に geoPN=1 と geoPN=3 の両方・統括の検証項目 R241",
  "coord3dPn1Version": "w314d-pn1-3d-1",
  "pn1EihVersion": "w291b-eih-2",
@@ -503,7 +503,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.164
+    "wallSec": 0.136
    },
    {
     "variant": "pinned",
@@ -537,7 +537,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.138
+    "wallSec": 0.11699999999999999
    },
    {
     "variant": "free",
@@ -571,7 +571,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.053000000000000005
+    "wallSec": 0.045
    },
    {
     "variant": "free",
@@ -605,7 +605,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.084
+    "wallSec": 0.060000000000000005
    },
    {
     "variant": "freeLeapfrog",
@@ -639,7 +639,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.108
+    "wallSec": 0.10099999999999999
    }
   ],
   "deltaRows": [
@@ -703,7 +703,7 @@
     "absRate": 1.1559763563040448e-15,
     "planeDrift": 5.158807480286034e-16,
     "zEnd": 5.56178033683275e-16,
-    "wallSec": 0.022
+    "wallSec": 0.017
    },
    {
     "rot": [
@@ -720,7 +720,7 @@
     "absRate": 1.0325941490751944e-15,
     "planeDrift": 1.128084379585066e-15,
     "zEnd": 6.257002878936875e-16,
-    "wallSec": 0.028
+    "wallSec": 0.013000000000000001
    },
    {
     "rot": [
@@ -785,7 +785,7 @@
     "dP1PN1": 1.251329749593879e-10,
     "dPNewton0": 2.350705041291402e-16,
     "dP1PN0": 1.2010388781322307e-9,
-    "wallSec": 0.049999999999999996
+    "wallSec": 0.052
    },
    {
     "conf": "3dFlat",
@@ -817,7 +817,7 @@
     "dP1PN1": 1.2407094393283631e-10,
     "dPNewton0": 2.5549813317505944e-16,
     "dP1PN0": 1.2199301375669954e-9,
-    "wallSec": 0.024
+    "wallSec": 0.017
    }
   ],
   "flatBits": {
@@ -838,42 +838,42 @@
     "hDiv": 1,
     "steps": 2000,
     "dP1PN": 1.2407094393283631e-10,
-    "wallSec": 0.021
+    "wallSec": 0.012
    },
    {
     "integrator": "leapfrog",
     "hDiv": 2,
     "steps": 4000,
     "dP1PN": 6.205482279704377e-11,
-    "wallSec": 0.028
+    "wallSec": 0.021
    },
    {
     "integrator": "leapfrog",
     "hDiv": 4,
     "steps": 8000,
     "dP1PN": 3.103087936039365e-11,
-    "wallSec": 0.063
+    "wallSec": 0.042
    },
    {
     "integrator": "semi",
     "hDiv": 1,
     "steps": 2000,
     "dP1PN": 2.4686594446597114e-10,
-    "wallSec": 0.015
+    "wallSec": 0.008
    },
    {
     "integrator": "semi",
     "hDiv": 2,
     "steps": 4000,
     "dP1PN": 1.236796257120483e-10,
-    "wallSec": 0.019
+    "wallSec": 0.014
    },
    {
     "integrator": "semi",
     "hDiv": 4,
     "steps": 8000,
     "dP1PN": 6.189856618130918e-11,
-    "wallSec": 0.034
+    "wallSec": 0.027
    }
   ],
   "hOrder": {
@@ -920,15 +920,15 @@
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 0.016
+     "wallSec": 0.021
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 200,
-     "wallSec": 0.034,
-     "rateStepsPerSec": 5882.35294117647
+     "wallSec": 0.024,
+     "rateStepsPerSec": 8333.333333333334
     },
     "pn1": {
      "version": "w314d-pn1-3d-1",
@@ -962,8 +962,8 @@
     "t": 0.08437255986700003,
     "cost": {
      "steps": 200,
-     "wallSec": 0.009,
-     "rateStepsPerSec": 22222.222222222223
+     "wallSec": 0.007,
+     "rateStepsPerSec": 28571.428571428572
     }
    },
    "g3": {
@@ -972,21 +972,21 @@
     "warnings": 0,
     "deny": [],
     "build": {
-     "wallSec": 0.608
+     "wallSec": 0.436
     },
     "h": 0.00421862799335,
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 2.303
+     "wallSec": 1.703
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 20,
-     "wallSec": 2.303,
-     "rateStepsPerSec": 8.684324793747287
+     "wallSec": 1.703,
+     "rateStepsPerSec": 11.743981209630064
     }
    }
   },
@@ -1062,34 +1062,34 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.071
+   "wallSec": 0.055
   },
   "P": {
-   "wallSec": 0.576
+   "wallSec": 0.475
   },
   "R": {
-   "wallSec": 0.104
+   "wallSec": 0.074
   },
   "N": {
-   "wallSec": 0.282
+   "wallSec": 0.219
   },
   "X": {
-   "wallSec": 3.04
+   "wallSec": 2.229
   }
  },
- "elapsedS": 5.821,
+ "elapsedS": 4.366,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第314便d",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-22T04:39:28.253Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:43:31.392Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    }
   ],
   "code": [
@@ -1097,43 +1097,43 @@
     "file": "tests/exp-w314d-pn1x3d.mjs",
     "bytes": 49067,
     "sha256": "4639797d44d224074a4282a862acb6b28e3ea2fcbdc9c80479f6528acb587491",
-    "mtime": "2026-12-21T14:19:39.791Z"
+    "mtime": "2026-12-23T23:38:29.638Z"
    },
    {
     "file": "tests/lib-w300c-solar16.mjs",
     "bytes": 35537,
     "sha256": "7ed0c2f1b34e66c13a8ed51be562b73623224a6ba092af5c341262e422214eae",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.678Z"
    },
    {
     "file": "tests/lib-w302a-wbg.mjs",
     "bytes": 9488,
     "sha256": "a3d9ab55b53fe0204c3cf219250eae184d812f3138b1831d94c5da2b5486f887",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.678Z"
    },
    {
     "file": "tests/lib-w311c-h4carry.mjs",
     "bytes": 25956,
     "sha256": "fdfd657710b8e568d2affb33481bdaa5a292702d935ee5ff7f1430bbbde6e885",
-    "mtime": "2026-12-21T14:19:39.835Z"
+    "mtime": "2026-12-23T23:38:29.682Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-21T14:19:39.831Z"
+    "mtime": "2026-12-23T23:38:29.674Z"
    }
   ],
   "codeSha256": "a29a6fd69c070d7c65d6b0965e3b43053d48511e7f9f9a22aeedd94c8ed8dc48",
@@ -1174,9 +1174,9 @@
    ],
    "names": 1354,
    "segments": 1185,
-   "closureShare": 0.2815
+   "closureShare": 0.2807
   },
-  "scopeSha256": "6065ffb52ceb6599b2892b20503ff614bcc0a0e526e35b4470bb693a61b9de79",
+  "scopeSha256": "761bf384f1cbd4251f55385a1bc02bdb933fa9df86bc37077e8f62da977bd8e5",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
