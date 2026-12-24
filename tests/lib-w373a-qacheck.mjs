@@ -49,6 +49,6 @@ export function docsCheck(F, J, { NOT_SAY, NG }) {
   if (!pm.includes('docs.records373a')) bad.push('② post-merge docs.records373a');
   cases.push('② 段の行・.gitignore の例外・post-merge・終了コードの一覧(5 本ずつ)');
   const tx = sec.replace(/「[^」]*」/g, ''); for (const w of NOT_SAY.concat(NG)) if (tx.includes(w)) bad.push('③ 節に書かない語(' + w.length + ' 字)');
-  if (/第\d+\u5831|\bAN\d+|\bBL-\d+|\u88c1\u5b9a ?\d+|\bKC-\d+|\/(?:home|tmp)\//.test(tx)) bad.push('③ 節に内側の番号か道');
+  if (new RegExp('第\\d+' + String.fromCharCode(0x5831) + '|\\bAN\\d+|\\bBL-\\d+|' + String.fromCharCode(0x88c1, 0x5b9a) + ' ?\\d+|\\bKC-\\d+|/(?:home|tmp)/').test(tx)) bad.push('③ 節に内側の番号か道');
   cases.push('③ 書かない語・内側の番号と道'); return { bad, cases, sec };
 }
