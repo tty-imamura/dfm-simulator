@@ -3993,6 +3993,15 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/keplerdesk-w370f.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイルは 0 本(/meta/inputs/*/mtime は当たる所が無い)
     note: '第370便f: 門 10(Δk = −11 ちょうど 15 点・水星の k と内訳・円の極限・長半径の差・測距の 3 例と比べる列・零試験・否定の対照・在位の字の印字の桁)—— 状態の札は変えない' }),
   // ==== 第370便f の塊(ここまで)====
+  // ==== 第373便a の塊(ここから)====
+  // ---- 第373便a(検証項目 R593): **論文の結びの数の、標準の形の記録 5 本**(どれも **html を読まない**・1 プロセス・乱数は決まった種だけ)。前の記録の数(tests/lib-w373a-<名>prev.mjs)と、
+  //   走らせる前に置いた幅(tests/lib-w373a-records.mjs の DECL)で比べる。wholerot の after は import する tests/lib-w335b-carryledger.mjs を使う段 carryforms-370a の after を写す(順序だけ)。
+  //   planetk は段 solar16table-368b の正本の長半径と離心率を読む。/node・/vsPrev・/residues は、走らせた Node の版で末尾が変わる欄。所要は第373便a の木の実測
+  S('wholerot-373a', 'node tests/exp-w373a-wholerot.mjs', ['tests/out/wholerot-w373a.json'], 10, { secSource: 'w373a-branch', node: true, after: ['obscompare', 'samplestatus', 'inposk1-315c', 'k1confirm-313d', 'k1outer-314c', 'k1em-314c', 'satk1-315d', 'binbooks-322b', 'rdexcess-314a', 'axialheat-326d', 'axialfield-333b', 'ledger-334b', 'binarylaw-334d'],
+    quickVerify: false, quickVerifyWhy: '純関数(公開の運ぶ速度の lib を呼ぶ) —— 全部を走らせて 1 分の桁までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/wholerot-w373a.json': ['/meta/generatedAt', '/meta/code/*/mtime'].concat(['/node', '/vsPrev', '/residues', '/elapsedS']) },
+    note: '第373便a: 4000 配置 × 6 の相対の量・天体 2 つの枠の取り替え・入れ替え 12・時間発展の比べる列・否定の対照と変異' }),
+  // ==== 第373便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv

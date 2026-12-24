@@ -19,7 +19,7 @@ export const DECL = Object.freeze({
 });
 
 /** 前の記録 prev の数の葉を、now と比べる。zero(path, prev) が数を返す葉は絶対の幅・null を返す葉は記録だけ・undefined は相対。戻り値 { n, nRel, nAbs, nRecord, worst, worstAt, absWorst, over } */
-export function compare(prev, now, { rel = DECL.rel, zero = () => undefined } = {}) {
+export function compare(prev, now, { rel = DECL.rel, zero = () => undefined, keep = 12 } = {}) {
   const o = { n: 0, nRel: 0, nAbs: 0, nRecord: 0, nExact: 0, relWorst: 0, relWorstAt: null, absWorst: 0, absWorstAt: null, over: [] };
   const w = (a, b, p) => {
     if (typeof a === 'number') {
@@ -35,7 +35,7 @@ export function compare(prev, now, { rel = DECL.rel, zero = () => undefined } = 
     if (a && typeof a === 'object') { for (const k of Object.keys(a)) w(a[k], b && typeof b === 'object' ? b[k] : undefined, p + '/' + k); return; }
     if (a !== b) o.over.push([p, a, b === undefined ? null : b]);
   };
-  w(prev, now, ''); o.nOver = o.over.length; o.over = o.over.slice(0, 12); return o;
+  w(prev, now, ''); o.nOver = o.over.length; o.over = o.over.slice(0, keep); return o;
 }
 /** 補正つきの和(Neumaier)*/
 export function fsum(a) { let s = 0, c = 0; for (const x of a) { const t = s + x; if (Math.abs(s) >= Math.abs(x)) c += (s - t) + x; else c += (x - t) + s; s = t; } return s + c; }
@@ -61,5 +61,5 @@ export function lsq(cols, y) {
   }
   const x = new Array(n).fill(0); for (let j = n - 1; j >= 0; j--) { let s = b[j]; for (let k = j + 1; k < n; k++) s -= A[k][j] * x[k]; x[j] = s / A[j][j]; } return x;
 }
-/** 点 x の並び(一様でない)での台形の和 */
-export function trapz(f, x) { let s = 0; for (let i = 1; i < x.length; i++) s += (x[i] - x[i - 1]) * (f[i] + f[i - 1]) / 2; return s; }
+/** 点 x の並び(一様でない)での台形の和(補正つき)*/
+export function trapz(f, x) { let s = 0, c = 0; for (let i = 1; i < x.length; i++) { const v = (x[i] - x[i - 1]) * (f[i] + f[i - 1]) / 2, t = s + v; if (Math.abs(s) >= Math.abs(v)) c += (s - t) + v; else c += (v - t) + s; s = t; } return s + c; }
