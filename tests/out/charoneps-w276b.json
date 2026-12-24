@@ -4,7 +4,7 @@
   "wave": "第276便b",
   "target": "beta/index.html",
   "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:25:51.428Z",
+  "generatedAt": "2026-12-24T07:58:59.644Z",
   "inputs": [
    {
     "file": "beta/index.html",
@@ -112,9 +112,9 @@
   "canonicalRun": true,
   "canonicalRunWhy": "",
   "pilot": false,
-  "stage": "h2",
-  "dt": 0.008,
-  "stepsRequested": 41400000,
+  "stage": "h4",
+  "dt": 0.004,
+  "stepsRequested": 82800000,
   "contract": {
    "stepH": 20700000,
    "orbMax": 60,
@@ -1022,7 +1022,7 @@
   },
   "carriedStages": [
    "h",
-   "h4"
+   "h2"
   ]
  },
  "declaredSystems": [
@@ -2049,7 +2049,13 @@
     "oscA": 19.59599965284415,
     "oscE": 0.000013705498471678544,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_base_e0.05",
@@ -2065,7 +2071,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 55.537,
+    "wallSec": 49.144,
     "revSec": [
      551863.6612431348,
      551864.0612407206,
@@ -2134,14 +2140,8 @@
     ],
     "oscA": 19.595999652241925,
     "oscE": 0.000012752871433028034,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_base_e0.025": {
@@ -2321,7 +2321,13 @@
     "oscA": 19.59599964933326,
     "oscE": 0.000006572167877669111,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_base_e0.025",
@@ -2337,7 +2343,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 57.47,
+    "wallSec": 51.085,
     "revSec": [
      551855.5776778272,
      551855.9776764469,
@@ -2406,14 +2412,8 @@
     ],
     "oscA": 19.59599964872501,
     "oscE": 0.000004241314118398945,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_base_e0.0125": {
@@ -2593,7 +2593,13 @@
     "oscA": 19.595999649131695,
     "oscE": 0.000005847436170998395,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_base_e0.0125",
@@ -2609,7 +2615,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 58.519,
+    "wallSec": 50.478,
     "revSec": [
      551853.5567569644,
      551853.9567562131,
@@ -2678,14 +2684,8 @@
     ],
     "oscA": 19.59599964850936,
     "oscE": 0.000002997957564968352,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_base_e0.01": {
@@ -2865,7 +2865,13 @@
     "oscA": 19.595999649118955,
     "oscE": 0.0000058174322443944565,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_base_e0.01",
@@ -2881,7 +2887,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 62.324,
+    "wallSec": 50.13,
     "revSec": [
      551853.3142456155,
      551853.7142449414,
@@ -2950,14 +2956,8 @@
     ],
     "oscA": 19.595999648522874,
     "oscE": 0.000002939003431697051,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_base_e0.005": {
@@ -3139,7 +3139,13 @@
     "oscA": 19.595999649118955,
     "oscE": 0.0000058174322443944565,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_base_e0.005",
@@ -3155,7 +3161,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 63.026,
+    "wallSec": 50.317,
     "revSec": [
      551853.3142456155,
      551853.7142449414,
@@ -3225,14 +3231,8 @@
     ],
     "oscA": 19.595999648522874,
     "oscE": 0.000002939003431697051,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_diag_e0.5": {
@@ -3506,7 +3506,13 @@
     "oscA": 195.95999641413724,
     "oscE": 0.000013705164151316948,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_diag_e0.5",
@@ -3569,7 +3575,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 67.359,
+    "wallSec": 56.415,
     "revSec": [
      551863.6605996793,
      551864.0605973478,
@@ -3638,14 +3644,8 @@
     ],
     "oscA": 195.95999640806195,
     "oscE": 0.000012752512473656895,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_diag_e0.25": {
@@ -3919,7 +3919,13 @@
     "oscA": 195.95999637914048,
     "oscE": 0.0000065719944041307806,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_diag_e0.25",
@@ -3982,7 +3988,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 65.372,
+    "wallSec": 67.107,
     "revSec": [
      551855.5770343111,
      551855.9770329824,
@@ -4051,14 +4057,8 @@
     ],
     "oscA": 195.95999637308466,
     "oscE": 0.000004241047322105143,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_diag_e0.125": {
@@ -4332,7 +4332,13 @@
     "oscA": 195.95999637696946,
     "oscE": 0.000005847388273674264,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_diag_e0.125",
@@ -4395,7 +4401,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 60.815,
+    "wallSec": 87.928,
     "revSec": [
      551853.5561133929,
      551853.9561125417,
@@ -4464,14 +4470,8 @@
     ],
     "oscA": 195.9599963708571,
     "oscE": 0.0000029978646462565536,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_diag_e0.1": {
@@ -4745,7 +4745,13 @@
     "oscA": 195.9599963769493,
     "oscE": 0.000005817401560317989,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_diag_e0.1",
@@ -4808,7 +4814,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 62.865,
+    "wallSec": 87.526,
     "revSec": [
      551853.3136022063,
      551853.7136016472,
@@ -4877,14 +4883,8 @@
     ],
     "oscA": 195.959996370782,
     "oscE": 0.0000029389438208691118,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_diag_e0.05": {
@@ -5158,7 +5158,13 @@
     "oscA": 195.95999637691713,
     "oscE": 0.000005798202676804097,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_diag_e0.05",
@@ -5221,7 +5227,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 66.088,
+    "wallSec": 78.571,
     "revSec": [
      551852.990253595,
      551853.3902531485,
@@ -5290,14 +5296,8 @@
     ],
     "oscA": 195.95999637081312,
     "oscE": 0.0000029007545630316323,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_diag_e0.02": {
@@ -5571,7 +5571,13 @@
     "oscA": 195.95999637683872,
     "oscE": 0.000005797116260052393,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_diag_e0.02",
@@ -5634,7 +5640,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 60.73,
+    "wallSec": 78.749,
     "revSec": [
      551852.8997158168,
      551853.2997150631,
@@ -5703,14 +5709,8 @@
     ],
     "oscA": 195.9599963706733,
     "oscE": 0.0000028985825142191494,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   },
   "E_diag_e0.01": {
@@ -5984,7 +5984,13 @@
     "oscA": 195.95999637681692,
     "oscE": 0.00000579711448142162,
     "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
-    "canonicalRun": true
+    "canonicalRun": true,
+    "carried": {
+     "mark": "転記",
+     "fromGeneratedAt": "2026-12-24T07:25:51.428Z",
+     "fromTargetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
+    }
    },
    "h4": {
     "id": "E_diag_e0.01",
@@ -6047,7 +6053,7 @@
     "stage": "h4",
     "dt": 0.004,
     "stepsRequested": 82800000,
-    "wallSec": 61.08,
+    "wallSec": 59.29,
     "revSec": [
      551852.886781949,
      551853.2867813722,
@@ -6116,14 +6122,8 @@
     ],
     "oscA": 195.95999637080885,
     "oscE": 0.000002898579134849053,
-    "mergeKey": "81e045d11da0eb68dc806aa1284d568f8ce557e871cae2b9481c27266796780c",
-    "canonicalRun": true,
-    "carried": {
-     "mark": "転記",
-     "fromGeneratedAt": "2026-12-22T02:55:06.007Z",
-     "fromTargetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-     "fromScopeSha256": "35e55ea0a599c785e4126fb1874d1e12f3fbe786cca3ab359c1055af47d06b99"
-    }
+    "mergeKey": "db7fe5543f07d9469c115d465529b9bfa434614a4d1562c88eedf56c2c80a866",
+    "canonicalRun": true
    }
   }
  },
