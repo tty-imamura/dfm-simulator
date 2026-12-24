@@ -1,0 +1,90 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p2/whole-rotation",
+ "title": "宇宙全体を回した時に残る量と、箱の則の 2 つの膨張率",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "膨張率と時間の伸びの観測の値は、文献の値・原典は未照合。",
+  "python と C は、CI では走らせていない。",
+  "宇宙全体を回した時の恒等式・時計が 0 に切られる数・初めの速度に Ω×r を足した 2 体の時間発展は、記録 tests/out/wholerot-w373a.json(器 tests/exp-w373a-wholerot.mjs)を見る。",
+  "箱の係数 K の 3 つは、比に合わせて選んだ数。"
+ ],
+ "parts": [
+  {
+   "file": "box_laws.py",
+   "records": [
+    "box_laws.json"
+   ],
+   "run": "python3 -B tests/repro/p2/whole-rotation/box_laws.py <出力の階>",
+   "sec": 0.1,
+   "runtime": "Python 3.13(標準の道具だけ)",
+   "paperTag": "論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)",
+   "prior": "合わせた数",
+   "priorNote": "係数 K は、区間の比が 1 に成る・観測の比に成る、の様に選んだ数。走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "箱の則 7 つ(局所光速が膨張の倍率だけで決まる形)。瞬間の比と区間の比を分けて書く",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "box_light.mjs",
+   "records": [
+    "box_light.json"
+   ],
+   "run": "node tests/repro/p2/whole-rotation/box_light.mjs beta/index.html <出力の階>",
+   "sec": 7.5,
+   "runtime": "Node 22",
+   "paperTag": "論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "検証版の頁の受理器・build・歩み。空の箱の光(回転・並進)・全部の天体の初めの速度に Ω×r を足した走り(👥 と、箱に天体が 1 つの本)・2 つの合図の時間の伸び(K 4 通り)。箱を回した時の光のずれは、刻みに比例して消える側",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "second/box_forms.py",
+   "records": [
+    "second/box_forms.json"
+   ],
+   "run": "python3 -B tests/repro/p2/whole-rotation/second/box_forms.py <出力の階>",
+   "sec": 0.6,
+   "runtime": "Python 3.13(標準の道具だけ)",
+   "paperTag": "論文2 第 5 章 2 つの H 推定器(ハッブルテンション類似)/論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+   "prior": "もう見ていた数",
+   "priorNote": "上の数を読んだ後の出し直し。一致は独立の裏付けではない。走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "箱の則を、瞬間の比の積分で。相手が 1 つの時の時間発展は、慣性の速さの向きの読み 4 つを並べる。乱数の種は 1",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ",
+   "diff": "鍵の名 1 つだけを替えた(b_lnz_lnA_plus_dpsi)"
+  },
+  {
+   "file": "second/exact_fractions.py",
+   "records": [
+    "second/exact_fractions.json"
+   ],
+   "run": "python3 -B tests/repro/p2/whole-rotation/second/exact_fractions.py <出力の階>",
+   "sec": 1,
+   "runtime": "Python 3.13(標準の道具だけ)",
+   "paperTag": "論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "分数(丸めなし)300 組・4000 配置・引きずりの無い 2 体。乱数の種は 277",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "second/pair_rotated.mjs",
+   "records": [
+    "second/pair_rotated.json"
+   ],
+   "run": "node tests/repro/p2/whole-rotation/second/pair_rotated.mjs beta/index.html <出力の階>",
+   "sec": 3.4,
+   "runtime": "Node 22",
+   "paperTag": "論文2 第 3 章 天体が 1 つの宇宙(内部から検知できないもの —— 並進・回転・膨張する箱)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
+   "conditions": "アプリの本 👥。引きずり在り/無し × 刻み 1 倍/1/4 倍・自転だけ 10 倍の列",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  }
+ ]
+}
