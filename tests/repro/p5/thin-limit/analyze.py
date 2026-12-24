@@ -22,7 +22,9 @@ def lsq(f, t, y, p):                                     # 最小二乗(レー�
             if lam > 1e12: break
     return p
 def jackknife(L, fn):                                    # 種で平均した波に当てた値と、1 つ抜きの誤差
-    x = fn(L); j = np.array([fn(L[:i] + L[i + 1:]) for i in range(len(L))]); n = len(L)
+    x = fn(L)
+    if len(L) < 2: return {'value': float(x), 'jackknife_se': None, 'runs': len(L)}
+    j = np.array([fn(L[:i] + L[i + 1:]) for i in range(len(L))]); n = len(L)
     return {'value': float(x), 'jackknife_se': float(((n - 1) / n * ((j - j.mean()) ** 2).sum()) ** .5), 'runs': n}
 def average(L): n = min(map(len, L)); return np.mean([a[:n] for a in L], 0)
 def viscosity(L, wavelength):                            # 横の波の消え方から、動粘り ÷ (間隔 × 自転の速さ)
@@ -49,7 +51,7 @@ def main(D, out):
     J['viscosity_density_exponent'] = {}
     for g in ('.1', '.3'):                               # 30 倍と 300 倍の間隔から: 粘り(動粘り × 密度)の、密度に対する冪
         a, b = (J['viscosity'].get('B_g%s_a%s' % (g, s)) for s in ('30', '300'))
-        if a and b: J['viscosity_density_exponent']['g' + g] = {'value': float(2 / 3 - np.log(b['value'] / a['value']) / (3 * np.log(10))),
+        if a and b and a['jackknife_se'] and b['jackknife_se']: J['viscosity_density_exponent']['g' + g] = {'value': float(2 / 3 - np.log(b['value'] / a['value']) / (3 * np.log(10))),
             'se': float(np.hypot(b['jackknife_se'] / b['value'], a['jackknife_se'] / a['value']) / (3 * np.log(10)))}
     J['close_pairs'] = {}                                # 近い対の分布 ~ (距離)^p(0.2〜0.5 間隔で読む)と、いちばん近い対(間隔の倍)
     for f in sorted(glob.glob(D + '/E_*c2.2_s1.err')):
