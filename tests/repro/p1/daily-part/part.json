@@ -1,0 +1,78 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p1/daily-part",
+ "title": "環と共振器の、1 日で変わる分",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "入力の質量・距離・速さと観測の値は、文献の値・原典は未照合。",
+  "python と C は、CI では走らせていない。",
+  "宣言した線を超えた列(重み 1/r・1/r²)も、そのまま残している。",
+  "動く媒質と、運んだ時計の行は second/direct.txt に在る。"
+ ],
+ "parts": [
+  {
+   "file": "ring_daily.py",
+   "records": [
+    "ring_daily.json",
+    "ring_daily.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/daily-part/ring_daily.py <出力の階>",
+   "sec": 67,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の線: 揺れ ÷ 測りの日周の残り(傾いた環 5e-5・水平の環 4e-9・共振器 1.26e-16)が 10 倍を超えれば〈立っていない〉・1〜10 倍は〈開いている〉。傾きの式の桁(3.87 %・9.4e-14)は、走らせる前に知っていた数の出し直し",
+   "conditions": "空間の動きは、重み(質量 ÷ 距離^n)の平均。天体の移動・公転の分だけ。源は太陽・月・銀河の中心。1 年分を 30 分ごと。重み 1/r・1/r²・1/r³、環の向き 7 つ",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "resonator.py",
+   "records": [
+    "resonator.json",
+    "resonator.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/daily-part/resonator.py <出力の階>",
+   "sec": 17,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "走らせる前の線: 揺れ ÷ 測りの日周の残り(傾いた環 5e-5・水平の環 4e-9・共振器 1.26e-16)が 10 倍を超えれば〈立っていない〉・1〜10 倍は〈開いている〉。傾きの式の桁(3.87 %・9.4e-14)は、走らせる前に知っていた数の出し直し",
+   "conditions": "空間の動きは、重み(質量 ÷ 距離^n)の平均。天体の移動・公転の分だけ。重み 1/r²・1/r³、緯度 3 つ。腕の長さは縮まない",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  },
+  {
+   "file": "ellipsoid.py",
+   "records": [
+    "ellipsoid.json",
+    "ellipsoid.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/daily-part/ellipsoid.py <出力の階>",
+   "sec": 43,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+   "prior": "もう見ていた数",
+   "priorNote": "この行に、走らせる前に宣言した幅は無い",
+   "conditions": "一様な楕円体の地球を、要素ごとに足す。高さ 1 m と 30 m。重み 1/r²・1/r³",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ",
+   "diff": "元の台本に在った、使っていない関数(一周の線積分)を除いた"
+  },
+  {
+   "file": "second/direct.py",
+   "records": [
+    "second/direct.txt"
+   ],
+   "run": "python3 -B tests/repro/p1/daily-part/second/direct.py",
+   "sec": 17,
+   "runtime": "Python 3.13・numpy 2.5",
+   "paperTag": "論文 1(環と共振器の、1 日で変わる分)",
+   "prior": "もう見ていた数",
+   "priorNote": "上の数を読んだ後の出し直し。5 % の内なら〈合う〉と、走らせる前に置いた。一致は独立の裏付けではない",
+   "conditions": "源は太陽と地球だけ(月と銀河は入れない)。一周の線積分。乱数の種は 3",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+  }
+ ]
+}
