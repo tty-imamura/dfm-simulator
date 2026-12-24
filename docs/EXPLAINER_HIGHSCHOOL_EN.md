@@ -104,7 +104,7 @@ Set the knob — the spacetime coefficient X_k (the reciprocal of the older Kt) 
     coefficient Y_k is set by a rule (not tuned to the observed Mercury value, and not an independent
     prediction). The sample ☿ `mercury`, with the explicit E12 geodesic extension — promoting the clock's
     psi into the law of motion — is a separate sample that compares perihelion advance with and
-    without the geodesic 1PN term (the baseline-subtracted ratio 2.98 lies within the theoretical 3±0.6).
+    without the geodesic 1PN term (the baseline-subtracted ratio 3.01 (perihelion read at step points) lies within the theoretical 3±0.6).
     A model that states plainly where it is inside the window and where it is not
 
 ### 3-5. The basics of thermodynamics (🔥 equilibrium, 📏 conduction, 🌈 radiative cooling, ♨️ convection, 🧪 buoyancy)
