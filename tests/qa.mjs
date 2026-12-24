@@ -144872,6 +144872,138 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   }
 }
 // ==== 第372便h の塊(ここまで)====
+// ==== 第373便a の塊(ここから —— behavior.wholerot373a・behavior.pairk373a・behavior.planetk373a・behavior.ringhist373a・behavior.teleaberr373a・docs.records373a の 6 ブロック。root は SKIP)====
+// ---- 第373便a(検証項目 R593): **論文の結びの数の、標準の形の記録 5 本**(tests と文書だけ —— アプリ・計算の核・内蔵の本は変えない)。検査の本体は tests/lib-w373a-qacheck.mjs。
+// ----   どの鍵も: ① 版・入力・幅・元の幅の欄 ② 走らせ直して正本と同じ(第338便c の recheckRun)③ 門(前の記録との差が、走らせる前に置いた幅の内)④ 呼ぶだけ ⑤ 変異 ⑥ 別に書いた式。世代切替 = beta 対象 ∧ 器が在る
+{
+  await (async () => {   // heap
+  const kHarn = path.join(ROOT, 'tests', 'exp-w373a-wholerot.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kHarn))) {
+    console.log('SKIP behavior.wholerot373a(第373便a の記録 wholerot の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), imp = (f) => import('file://' + path.join(ROOT, 'tests', f));
+  let R = { bad: [], cases: [] }, QC = null;
+  try {
+    const X = await imp('exp-w373a-wholerot.mjs'), R338 = await imp('lib-w338c-recheck.mjs'), J = JSON.parse(rd('tests/out/wholerot-w373a.json')); QC = await imp('lib-w373a-qacheck.mjs');
+    R = QC.common({ name: 'wholerot', X, J, R338, src: rd('tests/exp-w373a-wholerot.mjs'), imps: ['lib-w335b-carryledger.mjs'], inputs: 0,
+      run: () => { const r = X.runAll(); return { m: r.m, mutation: r.mutation }; }, canon: { m: J.m, mutation: J.mutation }, mut: [['/m/swap/2/A_ifBspinLeft', 1e-6], ['/m/inst/p2 公転だけ回す/clock', 1e-6], ['/m/inst/p2 自転も回す/casesChanged', () => 1, 'identity4000'], ['/m/inst/p2 自転も回す/dist', () => 1e-11, 'identity4000']] });
+        // ⑥ 別に書いた式: 相手の自転を回し残した時の取り分 = w ÷ (w + 自分の重み)(12 組)
+        for (const r of J.m.swap) { const w = r.mB / (r.x * r.x + 0.25), s = r.mA / 0.25; if (!(Math.abs(r.A_ifBspinLeft - w / (w + s)) <= 1e-12)) R.bad.push('⑥ 入れ替えの取り分(x ' + r.x + '・質量 ' + r.mB + ')'); }
+        R.cases.push('⑥ 別に書いた式(取り分 = w ÷ (w + 自分の重み) —— 12 組)');
+  } catch (e) { R.bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.wholerot373a', R.bad.length === 0, QC ? QC.report('宇宙全体を回した時の恒等式(4000 配置 × 掛け方と重みの冪 6・天体 2 つの枠・入れ替え・時間発展の比べる列)', R) : R.bad.join(' , '));
+  })();
+}
+{
+  await (async () => {   // heap
+  const kHarn = path.join(ROOT, 'tests', 'exp-w373a-pairk.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kHarn))) {
+    console.log('SKIP behavior.pairk373a(第373便a の記録 pairk の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), imp = (f) => import('file://' + path.join(ROOT, 'tests', f));
+  let R = { bad: [], cases: [] }, QC = null;
+  try {
+    const X = await imp('exp-w373a-pairk.mjs'), R338 = await imp('lib-w338c-recheck.mjs'), J = JSON.parse(rd('tests/out/pairk-w373a.json')); QC = await imp('lib-w373a-qacheck.mjs');
+    R = QC.common({ name: 'pairk', X, J, R338, src: rd('tests/exp-w373a-pairk.mjs'), imps: [], inputs: 0,
+      run: () => ({ rows: X.rowsOf(['recv', 'sym4', 'EIH'], [0.2]) }), canon: { rows: J.m.rows.filter((r) => ['recv', 'sym4', 'EIH'].includes(r[0]) && r[2] === 0.2) }, mut: [['/m/rows/3/3', (v) => v + 1e-5, 'vsPrev'], ['/m/rows/3/4', (v) => v + 1e-4, 'vsPrev'], ['/mutation/falls', () => false, 'mutationFalls']] });
+        // ⑥ 別に書いた式: 受ける側 p = 1 + 4η/3・k = (6 + 8η) ÷ (1 − e²) − 20/対称・次数 4 p = 1
+        for (const r of J.m.rows.filter((q) => q[0] === 'recv' || q[0] === 'sym4')) { const eta = J.input.etas.find((q) => q[0] === r[1])[1], g = 1 - r[2] * r[2], p = r[0] === 'recv' ? 1 + 4 * eta / 3 : 1, k = r[0] === 'recv' ? (6 + 8 * eta) / g - 20 : 6 / g - 20; if (!(Math.abs(r[5] - p) <= 1e-12 && Math.abs(r[6] - k) <= 1e-11 && Math.abs(r[3] - p) <= J.decl.p && Math.abs(r[4] - k) <= J.decl.k)) R.bad.push('⑥ ' + r.slice(0, 3).join(' ')); }
+        if (!(Math.abs(J.table.pulsarShapeRecv - 1.3329) <= 5e-5 && J.table.equalSym4 === 1 && Math.abs(J.table.equalRecv - 4 / 3) <= 1e-12)) R.bad.push('⑥ 本の基準と同じ式の 3 つの数');
+        R.cases.push('⑥ 別に書いた式(受ける側と対称の 24 行・基準と同じ式の 3 つ)');
+  } catch (e) { R.bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.pairk373a', R.bad.length === 0, QC ? QC.report('2 体の係数 k と、置き方ごとの近点の比(置き方 8 × 質量比 6 × 離心率 2 —— 走らせ直しは、置き方 3 つ・離心率 0.2 の 18 行)', R) : R.bad.join(' , '));
+  })();
+}
+{
+  await (async () => {   // heap
+  const kHarn = path.join(ROOT, 'tests', 'exp-w373a-planetk.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kHarn))) {
+    console.log('SKIP behavior.planetk373a(第373便a の記録 planetk の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), imp = (f) => import('file://' + path.join(ROOT, 'tests', f));
+  let R = { bad: [], cases: [] }, QC = null;
+  try {
+    const X = await imp('exp-w373a-planetk.mjs'), R338 = await imp('lib-w338c-recheck.mjs'), J = JSON.parse(rd('tests/out/planetk-w373a.json')), IN = X.readInputs(ROOT); QC = await imp('lib-w373a-qacheck.mjs');
+    R = QC.common({ name: 'planetk', X, J, R338, src: rd('tests/exp-w373a-planetk.mjs'), imps: [], inputs: 2,
+      run: () => X.runTable(IN), canon: { table: J.table, mutation: J.mutation }, mut: [['/table/0/dk', 1e-6], ['/table/3/daKm', 1e-6], ['/runs/0/P/0', 1e-7, 'vsPrev']] });
+        // ⑥ 別に書いた式と、9 体の走りの 1 本(250 年・ニュートン)
+        for (const r of J.table) { const g = 1 - r.e * r.e, dk = -11 + r.eta * (8 / g - 1); if (!(Math.abs(r.dk - dk) <= 1e-12 * 100 && Math.abs(r.p - 1 - 4 * r.eta / 3) <= 1e-15 && Math.abs(r.ratio * 3 - r.dk) <= 1e-12 && Math.abs(r.rel * -2 / r.dk - 4 * Math.PI ** 2 * r.a ** 2 / (299792458 ** 2) / (r.dPs / r.rel) ** 2) <= 1e-9 * 1e-7)) R.bad.push('⑥ ' + r.name); }
+        { const q = X.runRow(IN.B, X.INPUT.runs[0]); if (!(q.P.length === 8 && q.P.every((p, i) => Math.abs(p - J.runs[0].P[i]) <= 1e-9 * p))) R.bad.push('⑥ 250 年の走りが正本と違う'); }
+        R.cases.push('⑥ 別に書いた式(Δk = −11 + η (8 ÷ (1 − e²) − 1)・周期の差は平均運動から)・250 年の走り 1 本');
+  } catch (e) { R.bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.planetk373a', R.bad.length === 0, QC ? QC.report('惑星の表・係数 k の差・平均の恒星周期(惑星 8 つの表と 9 体の走り 9 本 —— 走らせ直しは、表と、250 年の 1 本)', R) : R.bad.join(' , '));
+  })();
+}
+{
+  await (async () => {   // heap
+  const kHarn = path.join(ROOT, 'tests', 'exp-w373a-ringhist.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kHarn))) {
+    console.log('SKIP behavior.ringhist373a(第373便a の記録 ringhist の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), imp = (f) => import('file://' + path.join(ROOT, 'tests', f));
+  let R = { bad: [], cases: [] }, QC = null;
+  try {
+    const X = await imp('exp-w373a-ringhist.mjs'), R338 = await imp('lib-w338c-recheck.mjs'), J = JSON.parse(rd('tests/out/ringhist-w373a.json')); QC = await imp('lib-w373a-qacheck.mjs');
+    R = QC.common({ name: 'ringhist', X, J, R338, src: rd('tests/exp-w373a-ringhist.mjs'), imps: [], inputs: 0,
+      run: () => { const r = X.runAll(); return { m: r.m, mutation: r.mutation }; }, canon: { m: J.m, mutation: J.mutation }, mut: [['/m/MG1925/N_held', 1e-6], ['/m/closed/b0.1_q0/emit', 1e-6], ['/m/transrot/3/2', 1e-6], ['/m/closed/b0.1_q0/held', 1e-6, 'vsPrev']] });
+        // ⑥ 公開の読み口の正本(ring-372b)の 3 つの列と、別に書いた 1925 年の数
+        const RG = JSON.parse(rd('tests/out/ring-w372b.json')).m.plat, C1 = J.m.closed['b0.1_q0'], near = (a, b) => Math.abs(a - b) <= 1e-9 * Math.abs(b);
+        if (!(near(C1.emit, RG.dNEmitter) && near(C1.held, RG.dNHeld) && near(C1.proper, RG.dNProper))) R.bad.push('⑥ 公開の読み口 HP.dfmRingPhase の正本の 3 つの列');
+        { const w = 2 * 7.292115e-5 * Math.sin((41 + 46 / 60) * Math.PI / 180), n = 2 * (2010 * 0.3048) * (1113 * 0.3048) * w / 299792458 / 5.7e-7, G = J.m.MG1925; if (!(near(G.N_emit, n) && near(G.N_held, 2 * n) && near(G.q_grid['0'][2], (n - 0.23) / 0.005))) R.bad.push('⑥ 1925 年の 2 つの列'); }
+        R.cases.push('⑥ 公開の読み口の正本の 3 つの列(縁の速さ 0.1)・1925 年の 2 つの列を別に書いた式で');
+  } catch (e) { R.bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.ringhist373a', R.bad.length === 0, QC ? QC.report('1925 年の地上の環と、割る波長の 2 つの列(閉じた式・波の山の数え・並進と回転の表・楕円積分の 1 次の形)', R) : R.bad.join(' , '));
+  })();
+}
+{
+  await (async () => {   // heap
+  const kHarn = path.join(ROOT, 'tests', 'exp-w373a-teleaberr.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kHarn))) {
+    console.log('SKIP behavior.teleaberr373a(第373便a の記録 teleaberr の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), imp = (f) => import('file://' + path.join(ROOT, 'tests', f));
+  let R = { bad: [], cases: [] }, QC = null;
+  try {
+    const X = await imp('exp-w373a-teleaberr.mjs'), R338 = await imp('lib-w338c-recheck.mjs'), J = JSON.parse(rd('tests/out/teleaberr-w373a.json')); QC = await imp('lib-w373a-qacheck.mjs');
+    R = QC.common({ name: 'teleaberr', X, J, R338, src: rd('tests/exp-w373a-teleaberr.mjs'), imps: [], inputs: 0,
+      run: () => ({ first: X.first(false, ['irr|2', 'mean|3']), misc: X.misc() }), canon: { first: { 'irr|2': J.first['irr|2'], 'mean|3': J.first['mean|3'] }, misc: J.misc }, mut: [['/first/irr|2/image/K/0', 1e-6], ['/first/mean|3/image/K/0', 1e-6], ['/judge/irr|3/imageAnnual', () => false, 'imageIrr'], ['/second/img/1', 1e-6, 'vsSecond']] });
+        // ⑥ 別に書いた式: 公転の速さ ÷ 光の速さ(満額)・自転の速さの半分の 2 乗・条件の字・腕の行(置いていた幅を超える行は、超えたまま)
+        const V0 = 2 * Math.PI * 1.495978707e11 / (365.25636 * 86400), full = V0 / 299792458 * 648000 / Math.PI, v = 7.292115e-5 * 6.371e6 / 299792458;
+        if (!(['irr|2', 'irr|3'].every((k) => J.first[k].image.K.every((q) => Math.abs(q - full) <= 5e-5)) && Math.abs(J.first['irr|2'].arm_fixed - v * v / 2) <= 1e-21)) R.bad.push('⑥ 満額と腕の固定の差');
+        if (!(JSON.stringify(J.condition) === JSON.stringify(X.COND) && J.condition.length === 3 && JSON.stringify(X.judge(J.first)) === JSON.stringify(J.judge) && J.judge['irr|2'].arm === false && J.judge['irr|3'].arm === true)) R.bad.push('⑥ 条件の字・置いていた幅での読み');
+        { const S = X.second({ heavy: false }); if (!(['arm', 'gps'].every((k) => Object.entries(S[k]).every(([q, a]) => a.every((x, i) => Math.abs(x - J.second[k][q][i]) <= 1e-9 * Math.abs(x)))))) R.bad.push('⑥ 腕と測位の衛星の行が正本と違う'); }
+        R.cases.push('⑥ 別に書いた式(満額 20.4927 秒角・腕の固定の差)・条件の字・置いていた幅での読み・腕と測位の衛星の走らせ直し');
+  } catch (e) { R.bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.teleaberr373a', R.bad.length === 0, QC ? QC.report('望遠鏡の像の光行差(光線の向きと像の向き)(条件: 速さの一次の形・決める空間が 1 回で切り替わる置き方 —— 走らせ直しは、2 行と口径・惑星の行)', R) : R.bad.join(' , '));
+  })();
+}
+// ---- 第373便a: docs.records373a —— ① PHYSICS〔第373便a〕の位置と、正本の数の印字・必須の語 ② 段の行・.gitignore・post-merge・終了コードの一覧 ③ 書かない語 ④ 変異
+{
+  await (async () => {   // heap
+  const kLib = path.join(ROOT, 'tests', 'lib-w373a-qacheck.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(kLib))) {
+    console.log('SKIP docs.records373a(第373便a の記録の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'); let R = { bad: [], cases: [] };
+  try {
+    const QC = await import('file://' + kLib), DF = await import('file://' + path.join(ROOT, 'tests', 'lib-w359f-docfix.mjs'));
+    const F = { ph: rd('docs/PHYSICS.md'), rt: rd('tests/lib-w281a-regentable.mjs'), gi: rd('.gitignore'), pm: rd('tools/post-merge-qa.sh'), ul: rd('tests/lib-w361f-unstablefix.mjs') }, J = Object.fromEntries(QC.NAMES.map((n) => [n, JSON.parse(rd('tests/out/' + n + '-w373a.json'))]));
+    R = QC.docsCheck(F, J, DF);
+    const sc = []; for (const [nm, k, a, z] of [['.gitignore の例外を 1 本消す', 'gi', '!tests/out/pairk-w373a.json\n', ''], ['段の名を変える', 'rt', "S('ringhist-373a'", "S('ringhist-373x'"], ['終了コードの型を変える', 'ul', "'exp-w373a-teleaberr.mjs': 'one'", "'exp-w373a-teleaberr.mjs': 'two'"], ...(R.sec ? [['節の 1925 年の数の 1 字', 'ph', '0.2363', '0.2364']] : [])]) {
+      const hit = F[k].includes(a) && QC.docsCheck(Object.assign({}, F, { [k]: k === 'ph' ? F.ph.replace(R.sec, R.sec.split(a).join(z)) : F[k].replace(a, z) }), J, DF).bad.length > R.bad.length; if (!hit) R.bad.push('④ 変異「' + nm + '」で落ちない'); sc.push(nm + ' → ' + (hit ? '落ちる' : '落ちない'));
+    }
+    R.cases.push('④ 変異 ' + sc.join(' / '));
+  } catch (e) { R.bad.push('例外: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.records373a', R.bad.length === 0, `**PHYSICS〔第373便a〕(標準の形の記録 5 本)と、段の行・.gitignore・post-merge・終了コードの一覧**(第373便a・R593): ${R.cases.join(' / ')}` + (R.bad.length ? ` / **違反 ${R.bad.length} 件**: ${R.bad.slice(0, 10).join(' , ')}` : ''));
+  })();
+}
+// ==== 第373便a の塊(ここまで)====
 
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====

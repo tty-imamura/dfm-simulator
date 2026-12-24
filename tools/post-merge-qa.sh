@@ -2308,6 +2308,12 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.doppler372e behavior.doppler1d371e beha
 #   照らす名を替えた在位の鍵(lint.terms334f・lint.terms335g・docs.report142_342f・lint.diskDragName346b・docs.report145ans10_348a・behavior.keplerdesk370f)は、各便の塊が既に足している
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.renameResidue372"
 # ==== 第372便h の塊(ここまで)====
+# ==== 第373便a の塊(ここから)====
+# 第373便a(検証項目 R593 —— 論文の結びの数の、標準の形の記録 5 本。html を読まない・アプリは変えない): 新設 6 本
+#   (behavior.wholerot373a・behavior.pairk373a・behavior.planetk373a・behavior.ringhist373a・behavior.teleaberr373a —— 走らせ直して正本と同じ・別に書いた式・門・変異 /
+#   docs.records373a —— PHYSICS〔第373便a〕・段の行・.gitignore・終了コードの一覧・この塊)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.wholerot373a behavior.pairk373a behavior.planetk373a behavior.ringhist373a behavior.teleaberr373a docs.records373a"
+# ==== 第373便a の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、
