@@ -25691,6 +25691,7 @@ if (!FAST) {
           { const k368 = r.ids.indexOf('twoBodyGyro3d'); if (k368 >= 0 && psec297.indexOf('| twoBodyGyro3d |') < 0) r.ids.splice(k368, 1); }
           // 第368便b(R567): 後に入った geoPN=3 の本 📒 internalHeatBudget3d も、〔第297便a〕の表の行の照合の外に置く(同じ作法 —— 宣言の列挙の照合は、正本 refit-w297a を鎖で刻み直した後に 📒 を含めて見る)
           { const k368b = r.ids.indexOf('internalHeatBudget3d'); if (k368b >= 0 && psec297.indexOf('| internalHeatBudget3d |') < 0) r.ids.splice(k368b, 1); }
+          { const k373 = r.ids.indexOf('binarySymmetricEqualInertial3d'); if (k373 >= 0 && psec297.indexOf('| binarySymmetricEqualInertial3d |') < 0) r.ids.splice(k373, 1); }   // 第373便d: 後に入った geoPN=3 の本 👯 も同じ作法
           // ==== 第357便(統合の後の直し・2)の塊(ここまで)====
           for (const id of r.ids) if (psec297.indexOf('| ' + id + ' |') < 0) bad.push('〔第297便a〕の表に ' + id + ' の行が無い');
           const nq = psec297.replace(/「[^」]*」/g, '');
@@ -42696,6 +42697,7 @@ await w5bRun('framePull', true); async function W5B_framePull(page, add, fpRun, 
       if ((((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).inertia === 'coordinate') || (((HP.allPresets().find((q) => q.id === 'boxrot') || {}).universeBox || {}).carry === 'self')) MIG.push('boxrot');   // 第369便q(R571 —— 統括の統合): 🌀 は、回る背景の箱(連続背景 UniverseBox)+ 座標変換慣性の本に作り直した —— pull 世代の宣言(frameWeight "pull" を明示)。前の作り(質点リングの壁)は "share" 明示 —— 前の作りの頁(root)では、移行前の本として数える
       MIG.push('ringFogToy');   // 第372便b(R589 —— 統合): ➿ は frameWeight "pull" を宣言する本(🪞 と同じ扱い)
       MIG.push('boxmove');   // 第373便d: 🚃 は frameWeight "pull" を宣言する本(同じ扱い)
+      MIG.push('binarySymmetricEqualInertial3d');   // 第373便d: 👯 は frameWeight "pull" を宣言する本(同じ扱い)
       // ==== 第357便e の塊(ここまで)====
       const all = HP.allPresets(); let nShare = 0, nOther = 0; const wrong = [];
       for (const q of all) { const fw = q.physics && q.physics.frameWeight; if (MIG.indexOf(q.id) >= 0) { if (fw !== undefined && fw !== 'pull') wrong.push(q.id); } else if (fw === 'share') nShare++; else { nOther++; wrong.push(q.id); } }
@@ -74642,6 +74644,7 @@ await w5bRun('shapeToys', true); async function W5B_shapeToys(page, add, fpRun, 
       // 第357便e(R526): 後に入った公転の基準の本 👥 twoBodyOnly3d(timeRef basis "orbit")は、〔第297便c〕の移行表(当時の本の列 —— 過去の節の表は書き換えない)の照合の外に置く
       //   (正本の行と宣言の照合〔上の J.rows ⇔ decl〕は、正本 timestd-w297c を鎖で刻み直した後に 👥 を含めて見る —— ここより前で済んでいる)
       { const k357 = decl.findIndex((d) => d.id === 'twoBodyOnly3d'); if (k357 >= 0 && sec.indexOf('twoBodyOnly3d') < 0) decl.splice(k357, 1); }
+      { const k373 = decl.findIndex((d) => d.id === 'binarySymmetricEqualInertial3d'); if (k373 >= 0 && sec.indexOf('binarySymmetricEqualInertial3d') < 0) decl.splice(k373, 1); }   // 第373便d: 後に入った公転の基準の本 👯 も同じ作法
       // ==== 第357便(統合の後の直し・2)の塊(ここまで)====
       for (const d of decl) if (!d.retired && d.tr && d.tr.basis === 'orbit' && sec.indexOf(d.id) < 0) bad.push('PHYSICS の移行表に ' + d.id + ' が無い');
       for (const w of ['再現しない', '再現できない', '合わせられない', '諦める', '現実を再現した', '較正 合']) if (sec.indexOf(w) >= 0) bad.push('PHYSICS の節に書かない語「' + w + '」');
@@ -89359,6 +89362,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // ==== 第368便a の塊(ここまで)====
       // ==== 第372便b の塊(ここから)====
       NEW322B.push('ringFogToy');   // 第372便b(R589 —— 統合): 後半(🪞 の後)に足した本 ➿ も並びの照合の外(表示の欄の検査は同じ規則で見る —— 第368便a と同じ作法)
+      NEW322B.push('binarySymmetricEqualInertial3d');   // 第373便d: 👯(⚖️ の後ろの並び)も並びの照合の外(表示の欄の検査は同じ規則で見る)
       // ==== 第372便b の塊(ここまで)====
       const all = HP.allPresets(), ids = all.map((p) => p.id).filter((id) => !NEW322B.includes(id));
       const i0 = ids.indexOf('plutoCharonKF0Control');
@@ -91653,6 +91657,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
     { const k368 = ruleIds.indexOf('twoBodyGyro3d'); if (k368 >= 0) ruleIds.splice(k368, 1); }
     // 第368便b(R567): 後に入った 📒 internalHeatBudget3d も宣言の条件に当たる(🗺️ の写し —— invSq の rdRule "kappaM")。〔第322便b〕の表はその便の本の列のまま
     { const k368b = ruleIds.indexOf('internalHeatBudget3d'); if (k368b >= 0) ruleIds.splice(k368b, 1); }
+    { const k373 = ruleIds.indexOf('binarySymmetricEqualInertial3d'); if (k373 >= 0) ruleIds.splice(k373, 1); }   // 第373便d: 後に入った 👯 も宣言の条件に当たる(♊ の写し)—— 表はその便の本の列のまま
     // ==== 第357便(統合の後の直し)の塊(ここまで)====
     const nmRe = new RegExp('\\bLATER_' + 'BOOKS_[A-Za-z0-9_]+');
     const useRe = new RegExp('\\bisRuleBookW322\\(', 'g');
@@ -92453,6 +92458,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // 第357便e(R526): 👥 twoBodyOnly3d も K1 の規則の宣言で生まれた本(⚖️ の宣言の写し —— invSq の rdRule "kappaM"・移行の前の写しが無い)—— 第324便b と同じく、在れば期待の集合に足す(内蔵の並び)
       { const w357 = ['twoBodyOnly3d', 'twoBodyGyro3d'], keep = new Set(want320.concat(w357));   // 第368便a(R566): 🔄 も 👥 の写し(K1 の規則の宣言で生まれた本 —— 同じ作法)
         if ((hit || []).some((id) => w357.includes(id))) want320.splice(0, want320.length, ...(hit || []).filter((id) => keep.has(id))); }
+      { const w373 = ['binarySymmetricEqualInertial3d'], keep = new Set(want320.concat(w373)); if ((hit || []).some((id) => w373.includes(id))) want320.splice(0, want320.length, ...(hit || []).filter((id) => keep.has(id))); }   // 第373便d: 👯 も K1 の規則の宣言で生まれた本(♊ の写し —— 同じ作法)
       // ==== 第357便(統合の後の直し・3)の塊(ここまで)====
       // ==== 第368便b の塊(ここから)====
       // 第368便b(R567): 📒 internalHeatBudget3d も K1 の規則の宣言で生まれた本(🗺️ の宣言の写し —— 移行の前の写しが無い)—— 第324便b・第357便e と同じく、在れば期待の集合に足す(内蔵の並び)
@@ -96364,6 +96370,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
       // 第372便b(世代の注記 —— R589): 第325便f の棚卸しのデータに ➿ ringFogToy の 1 行(はじめから X_k = G_0/c_0² を満たす本 —— G_0 = 18・c_0 = 30)が足された —— 満たす本の数から外す(第368便と同じ作法)
       { const k372b = c56.indexOf('ringFogToy'); if (k372b >= 0) c56.splice(k372b, 1); }
       { const k373 = c56.indexOf('boxmove'); if (k373 >= 0) c56.splice(k373, 1); }   // 第373便d(世代の注記): 🚃 の 1 行(はじめから X_k = G_0/c_0² を満たす本)が足された —— 同じ作法で外す
+      { const k373 = c56.indexOf('binarySymmetricEqualInertial3d'); if (k373 >= 0) c56.splice(k373, 1); }   // 第373便d(世代の注記): 👯 の 1 行(はじめから X_k = G_0/c_0² を満たす本)が足された —— 同じ作法で外す
       // ==== 第372便b の塊(ここまで)====
       const added339 = c56.filter((id) => id === 'saturnRotVertExplore3d').length;
       if (!(c56.length - added339 === 56 && added339 <= 1 && c1.length === 59 && c2.length === 7 && cR.length === 3)) bad.push(`③ 数(満たす ${c56.length}・分類 1 ${c1.length}・分類 2 ${c2.length}・退役 ${cR.length})`);
@@ -144924,6 +144931,48 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
   add('behavior.boxmove373d', bad.length === 0,
     `**箱だけが移動する本 🚃 boxmove**(第373便d —— 止まって置いた粒は、自分の重みの分 1 − χ だけ箱から遅れる): ${cases.join(' / ')}`
+    + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  })();   // 第310便c(heap)
+}
+// ---- 第373便d: behavior.pairsym373d は別の最上位のブロック(等質量の 2 体で局所重力を対称に置いた本 👯 binarySymmetricEqualInertial3d —— 器 tests/exp-w373d-pairsym.mjs・lib tests/lib-w373d-pair.mjs・正本 tests/out/pairsym-w373d.json)。世代切替は 🚃 と同じ形
+// ----     ① 版・幅の宣言・自己試験・受理(警告 0)② 対象の html で h/4 の 3 本(本・OFF・1PN)を走らせ直して正本の行と同じ(相対 1e-9 か絶対 1e-12 の床)・比が幅の内 ③ 門が全部真・正本の数を壊すと偽・変異の写しの行 ④ 本の形
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wHarn = path.join(ROOT, 'tests', 'exp-w373d-pairsym.mjs'), wLib = path.join(ROOT, 'tests', 'lib-w373d-pair.mjs'), wOut = path.join(ROOT, 'tests', 'out', 'pairsym-w373d.json');
+  const htmlTx = (() => { try { return fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); } catch (e) { return ''; } })();
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wHarn) && fs.existsSync(wLib) && htmlTx.indexOf('{ id:"binarySymmetricEqualInertial3d",') >= 0)) {
+    console.log('SKIP behavior.pairsym373d(第373便d の本 👯 の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [], js = (x) => JSON.stringify(x), clone = (x) => JSON.parse(JSON.stringify(x));
+  try {
+    const X = await import('file://' + wHarn), L = await import('file://' + wLib), J = JSON.parse(fs.readFileSync(wOut, 'utf8')), D = X.DECL;
+    // ①
+    if (!(J.version === X.HARNESS_VERSION && /^w373d-pairsym-\d+$/.test(J.version) && J.libVersion === L.LIB_VERSION && /^w373d-pair-lib-\d+$/.test(J.libVersion) && X.BOOK_ID === 'binarySymmetricEqualInertial3d')) bad.push('① 版');
+    if (!(js(J.decl) === js(D) && D.pair === 'symmetric' && D.n === 4 && D.ratio === 1 && D.tol === 0.01 && D.orbits === 8 && D.div === 4)) bad.push('① 幅の宣言');
+    const ST = L.selfTest(); if (!(ST.ok && ST.cases === 6)) bad.push('① lib の自己試験: ' + ST.bad.slice(0, 3).join(' / '));
+    const H = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)), HP = H.HP, P = HP.allPresets(), k = P.findIndex((q) => q.id === X.BOOK_ID), b = clone(P[k]), v = HP.validatePreset(clone(b));
+    if (!(v.ok === true && (v.warnings || []).length === 0 && (v.errors || []).length === 0)) bad.push('① 受理・警告 0');
+    // ②
+    const R = L.pairRun(HP, b, [4])[0], K = J.rows.find((r) => r.div === 4), cmp = (a, c) => (a === c || Math.abs(a - c) <= 1e-12 || Math.abs(a - c) <= 1e-9 * Math.max(Math.abs(a), Math.abs(c)));
+    if (!(K && cmp(R.ratio, K.ratio) && ['self', 'off', 'g1'].every((z) => cmp(R[z].rate, K[z].rate) && cmp(R[z].P, K[z].P)))) bad.push('② 走らせ直した h/4 が正本と違う ' + R.ratio);
+    if (!L.inBand(R.ratio, D)) bad.push('② 比 ' + R.ratio + ' が幅の外');
+    cases.push(`② (本 − OFF) ÷ (1PN − OFF) = ${R.ratio.toFixed(5)}(h/4・8 公転・幅 ${D.ratio} ± ${D.tol})・正本の h・h/2 は ${J.ratios.slice(0, 2).map((r) => r.ratio.toFixed(5)).join('・')}`);
+    // ③
+    const Gt = L.gatesOf(J), mut = (f) => { const z = clone(J); f(z); return L.gatesOf(z); };
+    if (!(js(Gt) === js(J.gates) && Object.values(Gt).every((z) => z === true) && J.ok === true)) bad.push('③ 門: ' + Object.entries(Gt).filter(([, z]) => z !== true).map(([q]) => q).join(','));
+    const mk = [mut((z) => { z.rows.find((r) => r.div === 4).ratio += 2 * D.tol; }).ratio, mut((z) => { z.accept.warnings = 1; }).accept, mut((z) => { z.book.pair = 'x'; }).book, mut((z) => { z.mutants.find((m) => m.separable).rows[0].ratio = D.ratio; }).mutants, mut((z) => { z.rows[0].self.nan = true; }).runs];
+    if (!mk.every((z) => z === false)) bad.push('③ 変異: ' + js(mk));
+    cases.push(`③ 門 ${Object.values(Gt).filter(Boolean).length}/${Object.keys(Gt).length}・数を壊した ${mk.length} 例は偽・変異の写し ${J.mutants.map((m) => m.ja + ' ' + m.rows[0].ratio.toFixed(4)).join('・')}`);
+    // ④
+    const eq = P.find((q) => q.id === 'binaryCheckEqualInertial3d'), dif = [...new Set(Object.keys(b.physics).concat(Object.keys(eq.physics)))].filter((q) => js(b.physics[q]) !== js(eq.physics[q]));
+    if (!(P[k - 1].id === 'binaryCheckRatio3Inertial3d')) bad.push('④ 本の並び(⚖️ の直後)');
+    if (!(js(dif) === js(['gLoc']) && js(b.bodies) === js(eq.bodies) && b.emoji === '👯' && b.group === eq.group && b.abBody && b.abBody.physicsPatch.gLoc === null && !b.claims && !b.fitRecord)) bad.push('④ ♊ と違うのは G_loc の置き方だけ、ではない ' + js(dif));
+    if (!(/置き方の選びがこの差を作る/.test(b.descStruct.observe) && /どちらの置き方も仮定/.test(b.descStruct.observe) && (b.obsCard || []).length === 4)) bad.push('④ 説明の字');
+    cases.push('④ ♊ と違うのは gLoc の宣言だけ(初期状態・引きずり・刻みは同じ)・対照は両方 OFF');
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('behavior.pairsym373d', bad.length === 0,
+    `**等質量の 2 体で局所重力を対称に置いた本 👯 binarySymmetricEqualInertial3d**(第373便d): ${cases.join(' / ')}`
     + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
   })();   // 第310便c(heap)
 }

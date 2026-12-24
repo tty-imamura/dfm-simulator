@@ -2312,6 +2312,7 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.renameResidue372"
 # 第373便d(統括の検証項目 R595 —— 計算の核を変えない本): 本 1 冊ごとの behavior と、在る本だけを見る docs.books373d
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.books373d"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxmove373d"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pairsym373d"
 # ==== 第373便d の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====

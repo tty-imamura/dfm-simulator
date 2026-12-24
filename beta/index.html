@@ -24779,6 +24779,31 @@ const BUILTIN_PRESETS = [
   ],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
 // ==== 第322便b の本(ここまで —— 連星の検証サンプル)====
+// 第373便d: 👯binarySymmetricEqualInertial3d — ♊ の宣言の写しで、局所重力 G_loc の置き方だけを、受ける側(次数 2)から対称(次数 4)に替えた本(初期状態・引きずりの宣言・刻みは ♊ と同じ)。
+//   対称の置き方を宣言する内蔵の本は、これが初めて。計算の核は変えていない(宣言だけの本)。どちらの置き方が正しいかは、この本では言わない。
+//   門は behavior.pairsym373d(器 tests/exp-w373d-pairsym.mjs・正本 tests/out/pairsym-w373d.json)。
+{ id:"binarySymmetricEqualInertial3d",
+  name:"等質量の 2 体 — 局所重力を対称に置く(三次元)",
+  emoji:"👯",
+  group:"運動と時空",
+  scaleTier:"stellar",
+  sampleClass:"principle",
+  referenceKind:"theory-control",
+  fidelity:"toy",
+  notClaim:["cal", "binary_geo3"],
+  abBody:{label:{ja:"引きずりと G_loc を切る(両方 OFF —— 重力だけの二体の基線)", en:"drag and G_loc off (both off - the gravity-only two-body baseline)"}, physicsPatch:{relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM"}, enabled:false, pairs:"all", history:"positions"}, gLoc:null}},
+  obsCard:[{q:"何を替えたか", model:"♊ と同じ初期状態・同じ引きずり。G_loc だけを対称(次数 4)に", obs:"—(原理サンプル —— 観測を転写しない)"}, {q:"(この本 − OFF)/(geo1 − OFF)(8 公転・離心ベクトルの回帰)", model:"1.0014・1.0002・0.9998(h・h/2・h/4)", obs:"机の式 p = 1.000(どの質量比でも)—— 観測ではない"}, {q:"受ける側の置き方(♊)", model:"1.3341・1.3334・1.3331(h・h/2・h/4)", obs:"机の式 1 + (4/3)η = 1.3333(η = 0.25)"}, {q:"言わないこと", model:"連星の観測との照合ではない・対称の置き方が正しいとは言わない", obs:"—"}],
+  descStruct:{summary:"重力(E4)の等質量の二体を、♊ と同じ初めの置き方・同じ引きずりの宣言で置き、局所重力 G_loc の置き方だけを替えた本。♊ は、力を受ける側の場所の値で決める(次数 2)。この本は、二つの天体の場所の値を対称に掛ける(次数 4)。", observe:"OFF を差し引いた近点の移動を、同じ入力の 1PN(geo1)と比べた比は 0.9998(h/4・8 公転)。♊ は 1.3331。1PN の式と並ぶのは対称の置き方で、置き方の選びがこの差を作る。どちらの置き方も仮定で、この本は選びの根拠に成らない。画面の刻みでは積分の誤差のほうが大きく、近点は逆向きに回る —— 対照との差で見る。", control:"ワンタップの対照は両方 OFF(引きずりなし・G_loc なし —— 重力だけの二体)。並べる相手は ♊(受ける側の置き方)。", brief:"等質量の二体で局所重力を対称に置く。比 0.9998(h/4)・♊ は 1.3331。較正対象外。"},
+  en:{name:"Equal-mass pair — local gravity placed symmetrically (3D)", descStruct:{summary:"An equal-mass gravitating (E4) pair with the same initial state and drag declaration as ♊; only the placement of the local gravity G_loc differs. ♊ uses the value at the receiver (order 2). This book multiplies the values at both bodies symmetrically (order 4).", observe:"With OFF subtracted, the apsidal shift relative to 1PN (geo1) with the same input is 0.9998 (h/4, 8 orbits); ♊ gives 1.3331. The symmetric placement falls in line with the 1PN formula, and the choice of placement makes the difference. Both placements are assumptions, and this book is no ground for choosing. At the screen step the integration error is larger and the periapsis turns backwards — read the difference from the control.", control:"The one-tap control is both OFF (no drag, no G_loc — gravity only). Compare with ♊ (receiver placement).", brief:"Equal-mass pair with symmetric local gravity. Ratio 0.9998 (h/4); ♊ 1.3331. Not a calibration."}, obsCard:[{q:"What differs", model:"same state and drag as ♊; only G_loc is symmetric (order 4)", obs:"- (principle sample; nothing transcribed)"}, {q:"(this - OFF)/(geo1 - OFF), 8 orbits, e-vector", model:"1.0014, 1.0002, 0.9998 (h, h/2, h/4)", obs:"closed form p = 1.000 (any mass ratio) - not an observation"}, {q:"Receiver placement (♊)", model:"1.3341, 1.3334, 1.3331 (h, h/2, h/4)", obs:"closed form 1 + (4/3)eta = 1.3333"}, {q:"Not claimed", model:"no match to binary observations; not that the symmetric placement is right", obs:"-"}]},
+  activeParams:["geoPN"],
+  timeRef:{basis:"orbit", pRef:6283.185307179586, pair:[0, 1], def:"revolution", source:"玩具のケプラー周期 2π√(a³/(GM))", stepsPerOrbit:360},
+  camera:{scale:300}, world:{boundary:"none", size:0},
+  physics:{G:1, D0:0.006, kFrame:0, q:4.6111, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.0011111111111111111, cLight:30, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, massFloor:0.000001, geoPN:3, lambdaPN:0, pnAlpha:1.5, radiusScale:1, softening:0.05, timeScale:1, stepDt:17.453292519943293, stateCarry:"double", frameWeight:"pull", coord:"3d", relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM"}, pairs:"all", history:"positions", initMotion:"observed"}, gLoc:{law:"cLocPow", n:4, pair:"symmetric"}},
+  bodies:[
+    {type:"single", m:0.5, radius:1, x:-75, y:0, vx:0, vy:-0.02886751345948129, spin:0.05, pinned:false, pnSource:true, z:0, vz:0},
+    {type:"single", m:0.5, radius:1, x:75, y:0, vx:0, vy:0.02886751345948129, spin:0.05, pinned:false, pnSource:true, z:0, vz:0}
+  ],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
 
 // ===== 第252便a(第44報「箱宇宙と連星」): 🫂 boxBinaryToy — 等質量では何が消えて何が残るか =====
 // 原仮定者(第44報・全文は docs/PHYSICS.md 〔第252便a〕): 「もしも2つしかない天体が同じ質量だったら…
