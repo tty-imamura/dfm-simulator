@@ -6487,3 +6487,12 @@ SYSTEM_PROMPT の規則 13(逐語):
 - **止めた形**: 重みの平均で空間を 1 つに決め、共通の時刻で数える形(像 0.24 秒角以下)・横に滑って接するだけの繋ぎ(像 0)。
 - **QA**: 新しい鍵は無い。触った文書と本の説明は、在位の `desc.struct-sync`・`claims.sync`・`preset.statusLedger-sync`・`docs.sampleStatus-sync`・`docs.symbols315` ほかが見る。検査・幅・門は、緩めていない。
 - **言わないこと**: 観測が説明された、とは言わない。文献の値は、原典と当てていない。連星の作る空間の回り(2026-12-23 の文)は、この版の、どの本でも記録でも計算していない。
+
+## 474. 第373便 —— 統括: 論文 1〜5 の数の記録の引き方(標準の形の記録 5 本・`tests/repro/`)(統括の検証項目 R597・**文書だけ** —— **SYSTEM_PROMPT には載せない**)
+
+- **どこに在るか**: 結びの数の標準の形の記録 5 本は `tests/out/{wholerot,pairk,planetk,ringhist,teleaberr}-w373a.json`(PHYSICS〔第373便a〕)。残りの計算の台本と記録は `tests/repro/p1`〜`p5`(PHYSICS〔第373便b〕・`tests/repro/README.md`・目録 `tests/repro/MANIFEST.json`)。
+- **何の記録か**: 仮定の計算の記録で、観測との一致の主張ではない。走らせ直して同じ数が出る事は、写し違いが無い事だけで、独立の裏づけではない。
+- **数を引く時**: 題ごとの `part.json` の条件と、測っていない事を、数と一緒に答える。欄 `prior` が〈合わせた数〉〈もう見ていた数〉の行を、予言と答えない。`check` が `OK-R` の行は、公開の試験では走らせていない。
+- **幅を外れた数も答える**: 月までの距離の差 0.5〜0.7 m(置いた線 20 cm の外)・受ける側の置き方の二重パルサー 22.5 度/年(文献の値 16.899・未照合)・気体の粘りの冪(薄い実在の気体で知られる 0 と合わない)。
+- **置いていない物**: 2 つの重い天体が回り合う時の膨張の指数は、台本ごとに数が割れているので、置いていない(開いている問い)。答えの中で、数を 1 つに決めない。
+- **QA**: `behavior.wholerot373a`・`behavior.pairk373a`・`behavior.planetk373a`・`behavior.ringhist373a`・`behavior.teleaberr373a`・`docs.records373a`・`behavior.repro373`・`docs.repro373`。
