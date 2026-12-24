@@ -1,0 +1,174 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p3/precession",
+ "title": "自転の軸の歳差・金星に掛かるトルク・自転 0 の受け手・人工衛星の交点・土星の環の粒",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "背景(銀河の側)の大きさは、金星の、サンプルの初めの位置で、太陽の分と等しくなる様に〈置いた〉値で、計算の結果ではない。金星で 2 つが打ち消し合う事は、その置き方から出る。背景を 1.4 % 小さくすると、金星の向きは逆に成る。",
+  "出た数: 銀河の側だけの歳差の率は 2.69×10⁻¹² 秒角/世紀で、ふつうの力学の全歳差の 10⁻¹⁶〜10⁻¹¹ 倍。向きも大きさも、観測では見分けられない。",
+  "ふつうの力学の金星(+4462 秒角/世紀)が文献の値に近い事は、検証に数えない —— 入れた慣性の係数 0.337 は、その歳差の測りから出された値(文献の値・原典は未照合)。",
+  "自転 0 の受け手の余分な傾き(0.59 度)は、刻みを半分にするごとに半分に成る、刻みの誤差。",
+  "人工衛星の軌道の交点の回りは、一般相対性理論の式の 1.25 倍。傾きと離心率には依らない。文献の測り(0.994 ± 0.05・原典は未照合)とは、幅の 5 倍離れる —— 合わない。",
+  "土星の環の粒の公転のずれが、土星の自転の倍率に対して単調でない帯は、比べ用の設定(次数 3 ほか)でだけ出る。公開の本のままの設定では出ない。",
+  "図の 4 点と公転の平均を別に計算した台本 1 本は、この箱に無い道具(scipy)を使うので、走らせ直せず、置いていない。",
+  "走らせると、横の記録を書き直す。違いは git diff で見る。"
+ ],
+ "parts": [
+  {
+   "file": "omega_app.mjs",
+   "records": [
+    "omega_app.json"
+   ],
+   "run": "node tests/repro/p3/precession/omega_app.mjs",
+   "sec": 2,
+   "runtime": "Node v22.23.5",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "公開のアプリの計算の核(検証版の html)を呼ぶ。太陽系 16 体の写し・初めの 1 歩での、受け手ごとの軸引きずりの角速度。背景(銀河の側)の大きさは、金星の、サンプルの初めの位置で、太陽の分と等しくなる様に〈置いた〉値で、計算の結果ではない",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+  },
+  {
+   "file": "prec.py",
+   "records": [
+    "prec.txt",
+    "prec.json",
+    "prec_uranus.txt",
+    "prec_uranus.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/prec.py > tests/repro/p3/precession/prec.txt",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。文献の歳差の値は、計算の前に見ていた。",
+   "conditions": "天体の扁平率・慣性・自転・衛星の値は、文献の値・原典は未照合。天王星の扁平率だけを 3.3434×10⁻³ から 3.5093×10⁻³ に替えた列が prec_uranus。衛星は、惑星に固く付くと置く",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "avg.py",
+   "records": [
+    "avg.txt",
+    "avg.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/avg.py > tests/repro/p3/precession/avg.txt",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "omega_app.json の数を、公転の 1 周(楕円)で平均する。背景(銀河の側)の大きさは、金星の、サンプルの初めの位置で、太陽の分と等しくなる様に〈置いた〉値で、計算の結果ではない",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "venus.mjs",
+   "records": [
+    "venus.txt",
+    "venus.json"
+   ],
+   "run": "node tests/repro/p3/precession/venus.mjs > tests/repro/p3/precession/venus.txt",
+   "sec": 1,
+   "runtime": "Node v22.23.5",
+   "paperTag": "論文3 太陽系の天体との照合",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "公開のアプリの計算の核(検証版の html)を呼ぶ。公開の lib 2 本(tests/lib-w353zk-lockdef.mjs・tests/lib-w353zf-threecols.mjs)と omega_app.json を読む。潮汐の強さ k2/Q は 0.01 と置いた。背景(銀河の側)の大きさは、金星の、サンプルの初めの位置で、太陽の分と等しくなる様に〈置いた〉値で、計算の結果ではない",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+  },
+  {
+   "file": "lt.py",
+   "records": [
+    "lt.txt",
+    "lt.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/lt.py > tests/repro/p3/precession/lt.txt",
+   "sec": 9,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。1.25 倍は、先の計算で見ていた。",
+   "conditions": "遅い回りの一次の式・試験粒子。平均の式と、直に積んだ 10 周(離心率 0)。衛星の傾き・離心率・長半径・地球の角運動量は、文献の値・原典は未照合",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  },
+  {
+   "file": "spin0_app.mjs",
+   "records": [
+    "spin0_app.json"
+   ],
+   "run": "node tests/repro/p3/precession/spin0_app.mjs",
+   "sec": 96,
+   "runtime": "Node v22.23.5",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "公開のアプリの計算の核(検証版の html)を呼ぶ。`twoBodyGyro3d` の写しの受け手の自転を 0 と、±10⁻¹²〜10⁻² に替えた 8 周と 1 周。1 周 360〜5760 歩",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+  },
+  {
+   "file": "sat_run.mjs",
+   "records": [],
+   "run": "sat_scan.py が、条件を環境変数で渡して呼ぶ",
+   "sec": 0,
+   "runtime": "Node v22.23.5",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "公開のアプリの計算の核(検証版の html)を呼ぶ。条件は sat_scan.py の行",
+   "check": "OK-R",
+   "rerun": "走らせ直した(sat_scan.py の中)"
+  },
+  {
+   "file": "sat_scan.py",
+   "records": [
+    "sat_scan.txt",
+    "sat_scan.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/sat_scan.py > tests/repro/p3/precession/sat_scan.txt",
+   "sec": 121,
+   "runtime": "Node v22.23.5・python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。先の計算で、帯が出る事は見ていた。",
+   "conditions": "公開のアプリの計算の核(検証版の html)を呼ぶ。土星の環の本 2 冊の写し・120 粒・自転の倍率 0〜1 を 21 段・刻み 0.0625〜1・時間 312〜2496。次数・背景の重み・緩衝の長さを替えた列",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+  },
+  {
+   "file": "second/ring_own.mjs",
+   "records": [
+    "second/ring_own.txt",
+    "second/ring_own.json"
+   ],
+   "run": "node tests/repro/p3/precession/second/ring_own.mjs > tests/repro/p3/precession/second/ring_own.txt",
+   "sec": 145,
+   "runtime": "Node v22.23.5",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "公開のアプリの計算の核(検証版の html)を呼ぶ。土星の環の粒の、別の測り方(20 回りに掛かる時間)。自転の倍率 11 段・刻み 0.5",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない(v1.50-b372 で作った記録と、v1.50-b373 の作りかけの核で同じ)"
+  },
+  {
+   "file": "second/ring_formula.py",
+   "records": [
+    "second/ring_formula.txt"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p3/precession/second/ring_formula.py > tests/repro/p3/precession/second/ring_formula.txt",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文3 引きずりの 3 種(並進引きずり・軸引きずり・円盤引きずり)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅の記録は無い。",
+   "conditions": "源 1 つ・円運動の近似の式。土星の質量・半径・自転は、本の値",
+   "check": "OK-R",
+   "rerun": "走らせ直した(2026-12-24・記録を作ったのと同じ箱)。記録と 1 字も違わない"
+  }
+ ]
+}
