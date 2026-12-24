@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第275便a(R33 の処置 P1・対照の軸)",
   "target": "beta/index.html",
-  "targetSha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-  "generatedAt": "2026-12-22T04:39:55.962Z",
+  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+  "generatedAt": "2026-12-24T07:43:51.109Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7893421,
-    "sha256": "8944c6c29e8cae30c3cf77da08f76f82af7f1c17d767ba67ffe740b4920571b7",
-    "mtime": "2026-12-21T21:57:48.336Z"
+    "bytes": 7915396,
+    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+    "mtime": "2026-12-24T01:42:49.422Z"
    }
   ],
   "code": [
@@ -18,13 +18,13 @@
     "file": "tests/exp-w275a-presetaxes.mjs",
     "bytes": 7009,
     "sha256": "c135e99ed3293098ac52f18d38b8c17eeb9d10f7af00c65a45740896a710994a",
-    "mtime": "2026-12-21T14:19:39.767Z"
+    "mtime": "2026-12-23T23:38:29.614Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-21T14:19:39.823Z"
+    "mtime": "2026-12-23T23:38:29.670Z"
    }
   ],
   "codeSha256": "dbd5d6c145e45db1ef862869cdf4c1e7c1661678cf035454d9a67a90214d0c96",
@@ -58,12 +58,12 @@
    "abBody": false,
    "names": 1340,
    "segments": 1171,
-   "closureShare": 0.279
+   "closureShare": 0.2782
   },
-  "scopeSha256": "eb36585c47f9274118600786c533052eaf1fdddbf00d73de2fc5cae88790680f",
+  "scopeSha256": "287b854e8169c37e3b2141dbd29c509ed3121a6a44b30cb072e0b84224a70f22",
   "scopeComplete": true
  },
- "nPresets": 192,
+ "nPresets": 195,
  "kFrameValues": [
   0,
   1
@@ -291,6 +291,27 @@
    "nBodyDecl": 10,
    "presetSigHash": "ca2408d4",
    "bodiesSha256": "16a8b1c41affbc9aac12199b50bf2f7d09616053cbe88e539a101c034f9ea1bc"
+  },
+  {
+   "id": "boxmove",
+   "emoji": "🚃",
+   "name": "箱宇宙 — 箱だけが移動する(自分の重みで遅れる)",
+   "sampleClass": "principle",
+   "kFrame": 1,
+   "kFrameApprox": null,
+   "massFactor": 1,
+   "massCalibrationDeclared": false,
+   "D0": 0,
+   "D0pull": null,
+   "D0eff": 0,
+   "q": 2,
+   "frameWeight": "pull",
+   "frameWeightDeclared": true,
+   "softening": 4,
+   "geoPN": 0,
+   "nBodyDecl": 8,
+   "presetSigHash": "faafb13a",
+   "bodiesSha256": "cf9c227a2136f9ca23cbf54823ca4713dd4b0964189a2fe83eb4d605e01fe166"
   },
   {
    "id": "boxexpand",
@@ -3336,6 +3357,48 @@
    "nBodyDecl": 2,
    "presetSigHash": "b32173c",
    "bodiesSha256": "1bb6008ad95a571d8ad7625a7332ac502d308093cc313f56bb7c2bd7d9b80cae"
+  },
+  {
+   "id": "binarySymmetricEqualInertial3d",
+   "emoji": "👯",
+   "name": "等質量の 2 体 — 局所重力を対称に置く(三次元)",
+   "sampleClass": "principle",
+   "kFrame": 0,
+   "kFrameApprox": null,
+   "massFactor": 1,
+   "massCalibrationDeclared": false,
+   "D0": 0.006,
+   "D0pull": null,
+   "D0eff": 0.006,
+   "q": 4.6111,
+   "frameWeight": "pull",
+   "frameWeightDeclared": true,
+   "softening": 0.05,
+   "geoPN": 3,
+   "nBodyDecl": 2,
+   "presetSigHash": "6ecfb032",
+   "bodiesSha256": "9a0114e1ab2f87790c3d2345901698cc82468f248395616ad062665834440491"
+  },
+  {
+   "id": "binaryPulsarShapeInertial3d",
+   "emoji": "♎",
+   "name": "二重パルサーの質量比と離心率 — 局所重力を受け手の側に置く(三次元)",
+   "sampleClass": "principle",
+   "kFrame": 0,
+   "kFrameApprox": null,
+   "massFactor": 1,
+   "massCalibrationDeclared": false,
+   "D0": 0.006,
+   "D0pull": null,
+   "D0eff": 0.006,
+   "q": 4.6111,
+   "frameWeight": "pull",
+   "frameWeightDeclared": true,
+   "softening": 0.05,
+   "geoPN": 3,
+   "nBodyDecl": 2,
+   "presetSigHash": "88611b83",
+   "bodiesSha256": "2663da1fd1e7e4328fdf2f5c90464bc86cce85a3f5c0e5055a826e889680ecf3"
   },
   {
    "id": "boxBinaryToy",
