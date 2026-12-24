@@ -13967,6 +13967,40 @@ const BUILTIN_PRESETS = [
   ],
   overlays:{rotationCurve:true,tempHistogram:false,field:false,trail:true} },
 
+// 第373便d: 🚃boxmove — 箱だけが移動する本(🌀 と同じ箱の運び universeBox.carry:"self" —— 違うのは、箱の回転を 0 にして、箱を速さ 5 で x の向きに動かす事と、粒の置き方)。
+//   根の文: 「つまり、箱宇宙だけを移動回転させた場合、完全な引きずりにならないのが正解である」「箱宇宙だけが移動回転しても、引きずられる。」(2026-12-20)・「箱宇宙: 背景宇宙を箱に見立てる。」(2026-10-01)。
+//   粒は 2 列: 止まって置く列(質量 2000・200・20・2・0.05・1e-6)と、箱と同じ速さで動かして置く列(質量 200・1e-6)。G=0(重力なし)・粒どうしは運ばない。計算の核は変えていない(宣言だけの本)。
+//   箱の中心 cx・cy は、箱を動かしても動かない(画面の破線の円は、止まったまま —— 説明の欄に書いた)。A/B の片側だけに、箱の移動や回転を宣言する口は無い(A/B は kFrame の入り切り)。
+//   門は behavior.boxmove373d(器 tests/exp-w373d-boxmove.mjs・正本 tests/out/boxmove-w373d.json)。移動と回転を同時にした写しも、同じ器で走らせる(写しの宣言 —— 内蔵の本は移動だけ)。
+{ id:"boxmove", catalog:"extended", name:"箱宇宙 — 箱だけが移動する(自分の重みで遅れる)", emoji:"🚃", group:"箱宇宙の実験",
+  scaleTier:"cosmic",
+  sampleClass:"principle",
+  familyId:"boxinertia", familyRole:"variant",
+  descStruct:{
+    summary:"背景宇宙を箱(連続背景 UniverseBox)に見立て、箱だけを速さ V=5 で x の向きに移動させる。箱の中の粒は、止まって置いた 6 つ(質量 1e-6〜2000)と、箱と同じ速さで動かして置いた 2 つ(質量 1e-6・200)。重力は切ってある(G=0)。",
+    observe:"箱は中の粒を運ぶが、粒は自分の重み(質量 m ÷ ε²)を分母に持つので、運ばれる割合は χ = W_B ÷ (W_self + W_B)。止まって置いた粒は χ·V で動き、箱から 1 − χ だけ遅れる(質量 0 なら遅れない)。箱と共に動かして置いた粒は、遅れずに進む。破線の円は箱の名目の半径で、移動しない(表示だけ)。画面は動かない座標 —— 宇宙全体を移動する事は、画面の視点を動かす事と同じ(T10)。",
+    control:"kFrame=0 にすると箱の運びが切れて、止まって置いた粒は止まったまま、動かして置いた粒は初めの速さのまま進む(おすすめA/B)。箱だけを回す本は 🌀。"},
+  en:{name:"Box Universe — Only the Box Moves (Self-Weight Lag)", descStruct:{
+    summary:"The background universe, taken as a box (the continuous-background UniverseBox), is moved on its own along x at V=5. Inside are six particles placed at rest (masses 1e-6 to 2000) and two placed moving with the box (masses 1e-6 and 200). Gravity is off (G=0).",
+    observe:"The box carries the particles, but each keeps its own weight (mass m ÷ ε²) in the denominator, so the carried share is χ = W_B ÷ (W_self + W_B). A particle placed at rest moves at χ·V and lags the box by 1 − χ (mass 0 does not lag). Particles placed moving with the box do not lag. The dashed circle is the box's nominal radius and does not move (display only). The view uses coordinates at rest — moving the whole universe is the same as moving the view (T10).",
+    control:"Set kFrame to 0 and the carry switches off: particles placed at rest stay, and the moving ones keep their initial speed (suggested A/B). For a box that only rotates, see 🌀."}},
+  activeParams:["kFrame"],
+  camera:{scale:300}, world:{boundary:"none",size:0},
+  timeRef:{basis:"observe", tObs:3.84, note:"観察の基準 600 步 —— 1 公転を持たない・検査の窓は 3000 步(箱が 96 進む)"},
+  universeBox:{mode:"exp", H0:0, D:80, dPower:0, L:260, cx:0, cy:0, vx:5, vy:0, omega:0, amp:0, freq:0, phase:0, carry:"self"},
+  physics:{G:0, D0:0, kFrame:1, q:2, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0, cLight:30, contactK:1000, contactCap:200, bM:25, etaRad:0, pRad:4, gravityX:0, gravityY:0, geoPN:0, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:4, timeScale:2, stepDt:0.0064, frameWeight:"pull"},
+  bodies:[
+    {type:"single", m:2000, x:-150, y:-170, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:200, x:-150, y:-90, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:20, x:-150, y:-45, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:2, x:-150, y:-10, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:0.05, x:-150, y:20, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:0.000001, x:-150, y:45, vx:0, vy:0, spin:0, pinned:false},
+    {type:"single", m:200, x:-150, y:110, vx:5, vy:0, spin:0, pinned:false},
+    {type:"single", m:0.000001, x:-150, y:165, vx:5, vy:0, spin:0, pinned:false}
+  ],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
+
 { id:"boxexpand", name:"箱宇宙 — 膨張する箱(質点リング)", emoji:"📈", group:"箱宇宙の実験",
   scaleTier:"cosmic",   // 第74便: 5段階スケール(UI分類・表示換算専用 — 物理不変)
   sampleClass:"principle",   // 第67便 67B(P3 サンプル分類 — 一次案・原仮定者裁定で更新可)

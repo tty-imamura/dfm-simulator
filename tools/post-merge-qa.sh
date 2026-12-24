@@ -2308,6 +2308,11 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.doppler372e behavior.doppler1d371e beha
 #   照らす名を替えた在位の鍵(lint.terms334f・lint.terms335g・docs.report142_342f・lint.diskDragName346b・docs.report145ans10_348a・behavior.keplerdesk370f)は、各便の塊が既に足している
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.renameResidue372"
 # ==== 第372便h の塊(ここまで)====
+# ==== 第373便d の塊(ここから)====
+# 第373便d(統括の検証項目 R595 —— 計算の核を変えない本): 本 1 冊ごとの behavior と、在る本だけを見る docs.books373d
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.books373d"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxmove373d"
+# ==== 第373便d の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

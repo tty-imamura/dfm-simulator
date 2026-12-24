@@ -3993,6 +3993,14 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/keplerdesk-w370f.json': ['/meta/generatedAt', '/meta/code/*/mtime', '/elapsedS'] },   // 入力のファイルは 0 本(/meta/inputs/*/mtime は当たる所が無い)
     note: '第370便f: 門 10(Δk = −11 ちょうど 15 点・水星の k と内訳・円の極限・長半径の差・測距の 3 例と比べる列・零試験・否定の対照・在位の字の印字の桁)—— 状態の札は変えない' }),
   // ==== 第370便f の塊(ここまで)====
+  // ==== 第373便d の塊(ここから)====
+  // ---- 第373便d(統括の検証項目 R595): 計算の核を変えない本の器(1 冊 1 段 —— 本を外す時は、その段も一緒に外せる)
+  S('boxmove-373d', 'node tests/exp-w373d-boxmove.mjs', ['tests/out/boxmove-w373d.json'], 3, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/boxmove-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 箱だけが移動する本 🚃 の遅れと、移動と回転を同時にした写しの閉じた式(Node だけ・html を読む・計算の核は変えない)' }),
+  // ==== 第373便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
