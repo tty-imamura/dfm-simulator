@@ -24804,6 +24804,31 @@ const BUILTIN_PRESETS = [
     {type:"single", m:0.5, radius:1, x:75, y:0, vx:0, vy:0.02886751345948129, spin:0.05, pinned:false, pnSource:true, z:0, vz:0}
   ],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
+// 第373便d: ♎binaryPulsarShapeInertial3d — ♊ の宣言の写しで、二重パルサーの質量比と離心率だけを借りた本(大きさ・速さ・自転は写さない —— 本の単位 G = 1・M = 1・a = 100・c₀ = 30)。
+//   質量 2.660983e30・2.483370e30 kg と近点の移動 16.899323 度/年は、文献の値・未照合。局所重力は受ける側の置き方(♊ と同じ)で、近点の移動は観測と合わない(約 3 割大きい)。計算の核は変えていない。
+//   門は behavior.psrshape373d(器 tests/exp-w373d-psrshape.mjs・正本 tests/out/psrshape-w373d.json)。
+{ id:"binaryPulsarShapeInertial3d",
+  name:"二重パルサーの質量比と離心率 — 局所重力を受け手の側に置く(三次元)",
+  emoji:"♎",
+  group:"運動と時空",
+  scaleTier:"stellar",
+  sampleClass:"principle",
+  referenceKind:"theory-control",
+  fidelity:"toy",
+  notClaim:["cal", "binary_geo3"],
+  abBody:{label:{ja:"引きずりと G_loc を切る(両方 OFF —— 重力だけの二体の基線)", en:"drag and G_loc off (both off - the gravity-only two-body baseline)"}, physicsPatch:{relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM"}, enabled:false, pairs:"all", history:"positions"}, gLoc:null}},
+  obsCard:[{q:"何を借りたか", model:"質量比 0.5173 : 0.4827・離心率 0.0878 だけ。大きさ・速さ・自転は写さない", obs:"質量 2.660983e30・2.483370e30 kg(文献の値・未照合)"}, {q:"(この本 − OFF)/(geo1 − OFF)(8 公転・離心ベクトルの回帰)", model:"1.3335・1.3329・1.3328(h・h/2・h/4)", obs:"机の式 1 + (4/3)η = 1.3329(η = 0.24970)"}, {q:"近点の移動(度/年)", model:"1PN の式 16.900 ・ その 1.3329 倍 22.53", obs:"16.899323(文献の値・未照合)—— 受ける側の置き方は、観測と合わない"}, {q:"言わないこと", model:"パルサーの再現ではない・較正ではない・c₀ = 30 は本の単位の規約", obs:"—"}],
+  descStruct:{summary:"二重パルサー J0737−3039 の質量比と離心率(0.0878)だけを借り、重力(E4)の二体を本の単位(G = 1・M = 1・a = 100・c₀ = 30)で置いた本。局所重力 G_loc は、力を受ける側の場所の値で決める(次数 2)。", observe:"OFF を差し引いた近点の移動を、同じ入力の 1PN(geo1)と比べた比は 1.3328(h/4・8 公転)。近点の移動は、1PN の式で 16.90 度/年、その 1.3329 倍で 22.53 度/年。文献の値(未照合)は 16.90 度/年で、受ける側の置き方は、観測と合わない(約 3 割大きい)。画面の刻みでは積分の誤差のほうが大きい —— 対照との差で見る。", control:"ワンタップの対照は両方 OFF(引きずりなし・G_loc なし —— 重力だけの二体)。並べる相手は ♊(等質量)と 👯(対称の置き方)。実寸の本は 📟。受ける側の置き方は同じ。", brief:"二重パルサーの質量比と離心率・受ける側の置き方。比 1.3328(h/4)—— 22.53 度/年に当たり、文献の値 16.90 度/年と合わない。較正対象外。"},
+  en:{name:"Double-pulsar mass ratio and eccentricity — local gravity at the receiver (3D)", descStruct:{summary:"Borrows only the mass ratio and eccentricity (0.0878) of the double pulsar J0737-3039 and places a gravitating (E4) pair in book units (G = 1, M = 1, a = 100, c0 = 30). The local gravity G_loc uses the value at the receiver (order 2).", observe:"With OFF subtracted, the apsidal shift relative to 1PN (geo1) with the same input is 1.3328 (h/4, 8 orbits). The advance is 16.90 deg/yr by the 1PN formula and 22.53 deg/yr at 1.3329 times it. The literature value (not cross-checked) is 16.90 deg/yr, so the receiver placement does not agree with the observation (about a third too large). At the screen step the integration error is larger — read the difference from the control.", control:"The one-tap control is both OFF (gravity only). Compare with ♊ (equal masses) and 👯 (symmetric placement). The real-size book is 📟, with the same receiver placement.", brief:"Double-pulsar mass ratio and eccentricity, receiver placement. Ratio 1.3328 (h/4), i.e. 22.53 deg/yr against the literature 16.90 - disagrees with the observation. Not a calibration."}, obsCard:[{q:"What is borrowed", model:"mass ratio 0.5173:0.4827 and e 0.0878 only; not size, speed or spin", obs:"2.660983e30, 2.483370e30 kg (literature, not cross-checked)"}, {q:"(this - OFF)/(geo1 - OFF), 8 orbits, e-vector", model:"1.3335, 1.3329, 1.3328 (h, h/2, h/4)", obs:"closed form 1 + (4/3)eta = 1.3329"}, {q:"Apsidal advance (deg/yr)", model:"1PN formula 16.900; times 1.3329 = 22.53", obs:"16.899323 (literature) - the receiver placement disagrees"}, {q:"Not claimed", model:"not a pulsar reproduction, not a calibration; c0 = 30 is a book-unit convention", obs:"-"}]},
+  activeParams:["geoPN"],
+  timeRef:{basis:"orbit", pRef:6283.185307179586, pair:[0, 1], def:"revolution", source:"玩具のケプラー周期 2π√(a³/(GM))", stepsPerOrbit:360},
+  camera:{scale:300}, world:{boundary:"none", size:0},
+  physics:{G:1, D0:0.006, kFrame:0, q:4.6111, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.0011111111111111111, cLight:30, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, massFloor:0.000001, geoPN:3, lambdaPN:0, pnAlpha:1.5, radiusScale:1, softening:0.05, timeScale:1, stepDt:17.453292519943293, stateCarry:"double", frameWeight:"pull", coord:"3d", relativeDrag:{law:"inertial", invSq:{kernel:"k1", rdRule:"kappaM"}, pairs:"all", history:"positions", initMotion:"observed"}, gLoc:{law:"kappaC2"}},
+  bodies:[
+    {type:"single", m:0.5172628922804798, radius:1, x:-52.511034020235236, y:0, vx:0, vy:-0.04420702013436352, spin:0.05, pinned:false, pnSource:true, z:0, vz:0},
+    {type:"single", m:0.4827371077195201, radius:1, x:56.266669579764766, y:0, vx:0, vy:0.047368745282138656, spin:0.05, pinned:false, pnSource:true, z:0, vz:0}
+  ],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
 
 // ===== 第252便a(第44報「箱宇宙と連星」): 🫂 boxBinaryToy — 等質量では何が消えて何が残るか =====
 // 原仮定者(第44報・全文は docs/PHYSICS.md 〔第252便a〕): 「もしも2つしかない天体が同じ質量だったら…

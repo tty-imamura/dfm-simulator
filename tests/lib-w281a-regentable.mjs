@@ -4005,6 +4005,11 @@ export const REGEN_STEPS = [
     quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/pairsym-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
     note: '第373便d: 局所重力を対称に置いた等質量の 2 体 👯 の、近点の移動の比(h・h/2・h/4)と、受ける側の写し(Node だけ・html を読む・計算の核は変えない)' }),
+  S('psrshape-373d', 'node tests/exp-w373d-psrshape.mjs', ['tests/out/psrshape-w373d.json'], 33, { secSource: 'w373d-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/psrshape-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第373便d: 二重パルサーの質量比と離心率だけを借りた 2 体 ♎ の、近点の移動の比(h・h/2・h/4)と、変異の写し 3 つ(Node だけ・html を読む・計算の核は変えない)' }),
   // ==== 第373便d の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと

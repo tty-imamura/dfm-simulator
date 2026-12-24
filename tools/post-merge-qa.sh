@@ -2313,6 +2313,7 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS lint.renameResidue372"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS docs.books373d"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxmove373d"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pairsym373d"
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.psrshape373d"
 # ==== 第373便d の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
