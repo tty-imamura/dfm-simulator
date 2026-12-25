@@ -40,6 +40,7 @@ export const LIST = Object.freeze({
   'exp-w373d-boxmove.mjs': 'pass',   // 第373便d の器(渡す型)
   'exp-w373d-pairsym.mjs': 'pass',   // 第373便d の器(渡す型)
   'exp-w373d-psrshape.mjs': 'pass',   // 第373便d の器(渡す型)
+  'exp-w374a-main1pn.mjs': 'pass',   // 第374便a の器(渡す型)
 });
 export const FIXED_361F = Object.freeze(Object.keys(LIST).filter((n) => LIST[n] === 'two'));
 export const GATE_LINE = '  if (!out.ok) process.exitCode = 1;';
