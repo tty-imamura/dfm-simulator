@@ -36,7 +36,8 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
 import { fmtFloor } from './lib-w311c-h4carry.mjs';
 import * as S16 from './lib-w300c-solar16.mjs';
-import { genOfPage, wantIdsOf, sameIds } from './lib-w374a-ids.mjs';   // 第374便a: 三次元の geoPN=1 の在位の本の名の一覧
+import { wantIdsOf, sameIds } from './lib-w374a-ids.mjs';
+import { genOfPage } from './lib-w374a-pn1list.mjs';   // 第374便a: 三次元の geoPN=1 の在位の本の名の一覧
 // 第281便a の領域 hash の宣言(器と lib から deriveScope で引いた下限 —— 器の本は .find で引く)
 const REGEN_SCOPE = {"presets":"all","roots":["$","COORD3D_PN1_VERSION","COORD3D_VERSION","DT","HP.allPresets","HP.coord3d","HP.validatePreset","PN1_EIH_VERSION","RAY_ALPHA_MIN","T","MAIN1PN_BOOKS_VERSION","coordSwitchPlanOf","ctx","dfmPN1Delta"],"core":true,"consts":[],"complete":true,"abBody":false,"keepProse":["familyRole"]};
 
@@ -541,7 +542,7 @@ export async function main() {
     coord3dPn1Version: E(H, 'COORD3D_PN1_VERSION'), pn1EihVersion: E(H, 'PN1_EIH_VERSION'), coord3dVersion: E(H, 'COORD3D_VERSION'),
     rots: ROTS, tol: TOL, k1Drag: K1_DRAG, versionReaders: VERSION_READERS, notClaim: NOT_CLAIM, ...R };
   out.elapsedS = (Date.now() - t0) / 1000;
-  const CODE = ['tests/exp-w314d-pn1x3d.mjs', 'tests/lib-w300c-solar16.mjs', 'tests/lib-w302a-wbg.mjs', 'tests/lib-w311c-h4carry.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w374a-ids.mjs'];
+  const CODE = ['tests/exp-w314d-pn1x3d.mjs', 'tests/lib-w300c-solar16.mjs', 'tests/lib-w302a-wbg.mjs', 'tests/lib-w311c-h4carry.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w374a-ids.mjs', 'tests/lib-w374a-pn1list.mjs'];
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第314便d', target: TARGET, code: CODE, inputs: [TARGET] }), {
     harnessVersion: HARNESS_VERSION,
     engine: 'Node の headless(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文をそのまま実行・1 プロセス)',

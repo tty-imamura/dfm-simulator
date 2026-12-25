@@ -59,7 +59,7 @@ export const inTerm = (x, d = DECL) => Number.isFinite(x) && Math.abs(x - d.term
 export const inScreen = (x, d = DECL) => Number.isFinite(x) && x >= d.screen[0] && x <= d.screen[1];
 /** 本の形(宣言)の事実 */
 export function shapeOf(HP, id) {
-  const all = HP.allPresets(), b = all.find((q) => q.id === id), s = all.find((q) => q.id === DECL.source[id]); if (!b || !s) return { id, found: false };
+  const b = HP.allPresets().find((q) => q.id === id), s = HP.allPresets().find((q) => q.id === DECL.source[id]); if (!b || !s) return { id, found: false };
   const v = HP.validatePreset(clone(b)), ph = v.ok ? v.preset.physics : {}, tr = (v.ok && v.preset.timeRef) || {};
   return { id, found: true, accepted: v.ok === true, warnings: (v.warnings || []).length, errors: (v.errors || []).length, geoPN: ph.geoPN, lambdaPN: ph.lambdaPN, coord: ph.coord, kFrame: ph.kFrame,
     hasDrag: ph.relativeDrag !== undefined, hasGLoc: ph.gLoc !== undefined, softening: ph.softening, timeScale: ph.timeScale, stepsPerOrbit: tr.stepsPerOrbit, realSteps: tr.pRef / ph.stepDt,
@@ -84,7 +84,11 @@ export function gatesOf(J) {
     settle: J.settleUnstable === 0,
   };
 }
-export function finish(J, unstable = 0) { J.settleUnstable = unstable; J.gates = gatesOf(J); J.ok = Object.values(J.gates).every(Boolean); return J; }
+export function finish(J, unstable = 0) {
+  J.settleUnstable = unstable;
+  J.gates = gatesOf(J); J.ok = Object.values(J.gates).every(Boolean);
+  return J;
+}
 export function selfTest() {
   const bad = []; let cases = 0; const chk = (nm, c) => { cases++; if (!c) bad.push(nm); };
   chk('1PN の分の幅: 1.0009 は内・1.0011 と 0.9989 は外', inTerm(1.0009) && !inTerm(1.0011) && !inTerm(0.9989));

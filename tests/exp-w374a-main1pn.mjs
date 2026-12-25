@@ -24,7 +24,7 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
 import * as L from './lib-w374a-main1pn.mjs';
 // 領域 hash の宣言(走らせる本 2 冊と、初めの置き方を写した元の本 2 冊)
-const REGEN_SCOPE = {"presets":["binarySymmetricEqualInertial3d","binaryPulsarShapeInertial3d","mainEqual1pn3d","mainPulsarShape1pn3d"],"roots":["$","HP.allPresets","HP.coord3d","HP.validatePreset","T","ctx"],"core":true,"consts":[],"complete":true,"keepProse":["familyRole"]};
+const REGEN_SCOPE = {"presets":["binarySymmetricEqualInertial3d","binaryPulsarShapeInertial3d","mainEqual1pn3d","mainPulsarShape1pn3d"],"roots":["$","HP.allPresets","HP.coord3d","HP.validatePreset","MAIN1PN_BOOKS_VERSION","T","ctx"],"core":true,"consts":[],"complete":true,"keepProse":["familyRole"]};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const HARNESS_VERSION = 'w374a-main1pn-1';

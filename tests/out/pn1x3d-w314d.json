@@ -507,7 +507,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.29900000000000004
+    "wallSec": 0.17200000000000001
    },
    {
     "variant": "pinned",
@@ -541,7 +541,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.305
+    "wallSec": 0.15
    },
    {
     "variant": "free",
@@ -575,7 +575,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.117
+    "wallSec": 0.052
    },
    {
     "variant": "free",
@@ -609,7 +609,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.182
+    "wallSec": 0.064
    },
    {
     "variant": "freeLeapfrog",
@@ -643,7 +643,7 @@
      "maxRel": 0
     },
     "rateSame": true,
-    "wallSec": 0.19899999999999998
+    "wallSec": 0.109
    }
   ],
   "deltaRows": [
@@ -707,7 +707,7 @@
     "absRate": 1.1559763563040448e-15,
     "planeDrift": 5.158807480286034e-16,
     "zEnd": 5.56178033683275e-16,
-    "wallSec": 0.06
+    "wallSec": 0.02
    },
    {
     "rot": [
@@ -724,7 +724,7 @@
     "absRate": 1.0325941490751944e-15,
     "planeDrift": 1.128084379585066e-15,
     "zEnd": 6.257002878936875e-16,
-    "wallSec": 0.038000000000000006
+    "wallSec": 0.015
    },
    {
     "rot": [
@@ -741,7 +741,7 @@
     "absRate": 5.526178473158616e-16,
     "planeDrift": 1.6709682002982022e-15,
     "zEnd": 1.6685341010498433e-15,
-    "wallSec": 0.038
+    "wallSec": 0.013999999999999999
    }
   ],
   "worst": {
@@ -789,7 +789,7 @@
     "dP1PN1": 1.251329749593879e-10,
     "dPNewton0": 2.350705041291402e-16,
     "dP1PN0": 1.2010388781322307e-9,
-    "wallSec": 0.133
+    "wallSec": 0.048
    },
    {
     "conf": "3dFlat",
@@ -805,7 +805,7 @@
     "dP1PN1": 1.251329749593879e-10,
     "dPNewton0": 2.350705041291402e-16,
     "dP1PN0": 1.2010388781322307e-9,
-    "wallSec": 0.063
+    "wallSec": 0.026000000000000002
    },
    {
     "conf": "3dTilt",
@@ -821,7 +821,7 @@
     "dP1PN1": 1.2407094393283631e-10,
     "dPNewton0": 2.5549813317505944e-16,
     "dP1PN0": 1.2199301375669954e-9,
-    "wallSec": 0.062
+    "wallSec": 0.023
    }
   ],
   "flatBits": {
@@ -842,42 +842,42 @@
     "hDiv": 1,
     "steps": 2000,
     "dP1PN": 1.2407094393283631e-10,
-    "wallSec": 0.033
+    "wallSec": 0.012
    },
    {
     "integrator": "leapfrog",
     "hDiv": 2,
     "steps": 4000,
     "dP1PN": 6.205482279704377e-11,
-    "wallSec": 0.058
+    "wallSec": 0.023
    },
    {
     "integrator": "leapfrog",
     "hDiv": 4,
     "steps": 8000,
     "dP1PN": 3.103087936039365e-11,
-    "wallSec": 0.061
+    "wallSec": 0.048
    },
    {
     "integrator": "semi",
     "hDiv": 1,
     "steps": 2000,
     "dP1PN": 2.4686594446597114e-10,
-    "wallSec": 0.011
+    "wallSec": 0.009
    },
    {
     "integrator": "semi",
     "hDiv": 2,
     "steps": 4000,
     "dP1PN": 1.236796257120483e-10,
-    "wallSec": 0.02
+    "wallSec": 0.017
    },
    {
     "integrator": "semi",
     "hDiv": 4,
     "steps": 8000,
     "dP1PN": 6.189856618130918e-11,
-    "wallSec": 0.048
+    "wallSec": 0.046
    }
   ],
   "hOrder": {
@@ -924,15 +924,15 @@
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 0.029
+     "wallSec": 0.02
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 200,
-     "wallSec": 0.048,
-     "rateStepsPerSec": 4166.666666666667
+     "wallSec": 0.039,
+     "rateStepsPerSec": 5128.205128205128
     },
     "pn1": {
      "version": "w314d-pn1-3d-1",
@@ -959,15 +959,15 @@
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 0.002
+     "wallSec": 0.001
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 200,
-     "wallSec": 0.015,
-     "rateStepsPerSec": 13333.333333333334
+     "wallSec": 0.008,
+     "rateStepsPerSec": 25000
     }
    },
    "g3": {
@@ -976,21 +976,21 @@
     "warnings": 0,
     "deny": [],
     "build": {
-     "wallSec": 0.832
+     "wallSec": 0.74
     },
     "h": 0.00421862799335,
     "n": 16,
     "integrator": "leapfrog",
     "run20": {
-     "wallSec": 3.969
+     "wallSec": 2.548
     },
     "finite": true,
     "halt": null,
     "t": 0.08437255986700003,
     "cost": {
      "steps": 20,
-     "wallSec": 3.969,
-     "rateStepsPerSec": 5.039052658100277
+     "wallSec": 2.548,
+     "rateStepsPerSec": 7.849293563579278
     }
    }
   },
@@ -1066,28 +1066,28 @@
  "ok": true,
  "timing": {
   "A": {
-   "wallSec": 0.073
+   "wallSec": 0.065
   },
   "P": {
-   "wallSec": 1.159
+   "wallSec": 0.573
   },
   "R": {
-   "wallSec": 0.206
+   "wallSec": 0.092
   },
   "N": {
-   "wallSec": 0.489
+   "wallSec": 0.254
   },
   "X": {
-   "wallSec": 4.97
+   "wallSec": 3.422
   }
  },
- "elapsedS": 8.999,
+ "elapsedS": 6.024,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第314便d",
   "target": "beta/index.html",
   "targetSha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
-  "generatedAt": "2026-12-25T09:01:24.070Z",
+  "generatedAt": "2026-12-25T09:25:15.096Z",
   "inputs": [
    {
     "file": "beta/index.html",
@@ -1099,9 +1099,9 @@
   "code": [
    {
     "file": "tests/exp-w314d-pn1x3d.mjs",
-    "bytes": 50065,
-    "sha256": "2cdb74486a29acde109f51214706204b6505c108719b089746770e33ab1d4241",
-    "mtime": "2026-12-25T08:49:10.505Z"
+    "bytes": 50138,
+    "sha256": "dadce7e32870a3521ad015ad79034dd6e0f2d52e47c16502d19fd5a8dae0fe1c",
+    "mtime": "2026-12-25T09:24:49.727Z"
    },
    {
     "file": "tests/lib-w300c-solar16.mjs",
@@ -1141,12 +1141,18 @@
    },
    {
     "file": "tests/lib-w374a-ids.mjs",
-    "bytes": 2643,
-    "sha256": "36f82e1b24f2501e9d76f03361f98aba720636a57ad6b53f6a3275cca150ee52",
-    "mtime": "2026-12-25T08:49:10.465Z"
+    "bytes": 1269,
+    "sha256": "dfb589914994b95f38af629741b6ff855dbcb53969fd02547d008e42e7164e04",
+    "mtime": "2026-12-25T09:24:49.727Z"
+   },
+   {
+    "file": "tests/lib-w374a-pn1list.mjs",
+    "bytes": 1643,
+    "sha256": "c34f16971a749f55c4a2e4edee0b562b567535d8f3cd409373a3fd90f70a7012",
+    "mtime": "2026-12-25T09:24:49.727Z"
    }
   ],
-  "codeSha256": "58b56a48b42ca08d07c8e8e57bf9c164e613d5acedabeec85c8044aa84ba0388",
+  "codeSha256": "5abfb26aeff0a6b3eed434dd0200ade6e01ba62801899cd2af1b82d547908105",
   "harnessVersion": "w314d-pn1x3d-2",
   "engine": "Node の headless(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文をそのまま実行・1 プロセス)",
   "notClaim": [

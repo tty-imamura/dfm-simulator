@@ -75059,7 +75059,7 @@ await w5bRun('shapeToys', true); async function W5B_shapeToys(page, add, fpRun, 
         // 第322便a(R270): 三次元の geoPN=2(v−u 則)の本(🫓 galaxyGeo2Flat3d —— behavior.geo2flat322a・docs.geo2flat322a が照合する)は宣言から除く
         // 第339便a(R355): 回転引きずりの鉛直の型の探索用の本(🛟 saturnRotVertExplore3d —— physics.rotDragVert を宣言した三次元の本・behavior.rotvert339a・docs.rotvert339a が照合する)は宣言から除く
         // 第374便a: 主の式の本 2 冊(引きずりを宣言しない・三次元の geoPN=1)は、**名で**除く(tests/lib-w374a-ids.mjs —— 宣言 geoPN=1 では除かない)。ここで 🌐🎲 に見ている事(受理・Z の宣言・区分・時間の標準と刻み・状況の表の原稿の行と根拠)は、behavior.main1pn374a が 2 冊とも見る
-        const ID374 = await import('file://' + path.join(ROOT, 'tests', 'lib-w374a-ids.mjs')), ex374 = ID374.wantIdsOf(ID374.genOfText(html298a));
+        const ID374 = Object.assign({}, await import('file://' + path.join(ROOT, 'tests', 'lib-w374a-ids.mjs')), await import('file://' + path.join(ROOT, 'tests', 'lib-w374a-pn1list.mjs'))), ex374 = ID374.wantIdsOf(ID374.genOfText(html298a));
         const b3Of = (list) => list.filter((p) => (p.physics || {}).coord === '3d' && !(has298cP && (p.physics || {}).relativeDrag) && W299E_IDS.indexOf(p.id) < 0 && (p.physics || {}).geoPN !== 2 && !(p.physics || {}).rotDragVert && ex374.indexOf(p.id) < 0).map((p) => p.id);
         const b3 = b3Of(all);
         if (ex374.length) { const tmp374 = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'w374a-c3d-'));   // 変異: 名の無い 3 冊めを足した写しの頁では、この一覧が正本と違う
@@ -88008,7 +88008,7 @@ if (fpPromise && fpDigests === null) fpDigests = await fpPromise;
         if (!(st1.pn1 && st1.pn1.version === 'w314d-pn1-3d-1' && st1.pn1.on === true && st1.pn1.sources === 2 && st1.pn1.law === 'eih-kf0')) bad.push('④ 読み口 pn1 ' + JSON.stringify(st1.pn1));
         if ('pn1' in st0) bad.push('④ geoPN=0 の三次元の本の読み口に pn1');
         // 第374便a(2026-12-25): 〈0 本〉を〈名の一覧(tests/lib-w374a-ids.mjs)と字のとおり同じ〉へ置き直した —— 主の式の本 2 冊が、三次元で geoPN=1 を宣言する初めての在位の本(増えても減っても落ちる。印の無い世代では 0 本)
-        const ID374 = await import('file://' + path.join(ROOT, 'tests', 'lib-w374a-ids.mjs')), ids3 = ID374.builtin3dPn1Of(HP), want3 = ID374.wantIdsOf(ID374.genOfPage(H)), n3 = ids3.length;
+        const ID374 = Object.assign({}, await import('file://' + path.join(ROOT, 'tests', 'lib-w374a-ids.mjs')), await import('file://' + path.join(ROOT, 'tests', 'lib-w374a-pn1list.mjs'))), ids3 = ID374.builtin3dPn1Of(HP), want3 = ID374.wantIdsOf(ID374.genOfPage(H)), n3 = ids3.length;
         if (!ID374.sameIds(ids3, want3)) bad.push('④ 内蔵の三次元の本で geoPN=1 が ' + n3 + ' 本 [' + ids3.join(',') + '] ≠ 名の一覧 [' + want3.join(',') + ']');
         // 変異(写しの頁を一時の置き場で読む): 名の無い 3 冊めを足す・1 冊を抜く・2 冊とも抜く → ④ の一覧と、器の門 builtin3dPN1Listed が、どちらも偽
         if (want3.length) { const tmp374 = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'w374a-pn1-')), mt = [];
@@ -145377,7 +145377,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   }
   const bad = [], cases = [], js = (x) => JSON.stringify(x), clone = (x) => JSON.parse(JSON.stringify(x)); let tmp = null;
   try {
-    const X = await import('file://' + wHarn), L = await import('file://' + wLib), ID = await import('file://' + wIds), J = JSON.parse(fs.readFileSync(wOut, 'utf8')), D = L.DECL;
+    const X = await import('file://' + wHarn), L = await import('file://' + wLib), ID = Object.assign({}, await import('file://' + wIds), await import('file://' + path.join(ROOT, 'tests', 'lib-w374a-pn1list.mjs'))), J = JSON.parse(fs.readFileSync(wOut, 'utf8')), D = L.DECL;
     const { loadHtmlHeadless } = await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs')), htmlTx = fs.readFileSync(path.join(ROOT, TARGET), 'utf8');
     const H = loadHtmlHeadless(path.join(ROOT, TARGET)), HP = H.HP;
     // ①

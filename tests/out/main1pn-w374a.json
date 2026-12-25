@@ -298,15 +298,15 @@
  "ok": true,
  "pageErrors": [],
  "timing": {
-  "wallSec": 3.645
+  "wallSec": 4.24
  },
- "elapsedS": 5.606,
+ "elapsedS": 6.251,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第374便a",
   "target": "beta/index.html",
   "targetSha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
-  "generatedAt": "2026-12-25T09:01:14.830Z",
+  "generatedAt": "2026-12-25T09:25:08.974Z",
   "inputs": [
    {
     "file": "beta/index.html",
@@ -318,21 +318,21 @@
   "code": [
    {
     "file": "tests/exp-w374a-main1pn.mjs",
-    "bytes": 6697,
-    "sha256": "1c675afc40480cf8fff7629d5a6f146387dcfc746d57e3b0aad4a0c60d16ab9d",
-    "mtime": "2026-12-25T08:46:36.879Z"
+    "bytes": 6721,
+    "sha256": "570f888d903d8346e17ad2ddf4c285fee653d1828db22ad0fec25bc654ec7efd",
+    "mtime": "2026-12-25T09:25:02.637Z"
    },
    {
     "file": "tests/lib-w374a-main1pn.mjs",
-    "bytes": 8512,
-    "sha256": "03e4077a716a54386c845b210a38adc247aef3b6014b03091b2b9b61a848744c",
-    "mtime": "2026-12-25T08:46:36.878Z"
+    "bytes": 8519,
+    "sha256": "9e53395fadff4371f72f1bc2182a22ac4b91c15f12fe267cbb09145036b971d4",
+    "mtime": "2026-12-25T09:25:02.636Z"
    },
    {
     "file": "tests/lib-w374a-ids.mjs",
-    "bytes": 2643,
-    "sha256": "36f82e1b24f2501e9d76f03361f98aba720636a57ad6b53f6a3275cca150ee52",
-    "mtime": "2026-12-25T08:49:10.465Z"
+    "bytes": 1269,
+    "sha256": "dfb589914994b95f38af629741b6ff855dbcb53969fd02547d008e42e7164e04",
+    "mtime": "2026-12-25T09:24:49.727Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
@@ -359,7 +359,7 @@
     "mtime": "2026-12-25T08:08:44.161Z"
    }
   ],
-  "codeSha256": "afc41d3d5bd8c23514a59ab0dd9051bc06ddc6a4d3ce22864aefed95b8256087",
+  "codeSha256": "8f94355ea5c9f1a33cc897aa8fac46c5c2bcd3b7075c5225c8be619bdf84f540",
   "harnessVersion": "w374a-main1pn-1",
   "stage": "main1pn-374a",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・歩をそのまま実行)",
@@ -424,6 +424,7 @@
     "HP.allPresets",
     "HP.coord3d",
     "HP.validatePreset",
+    "MAIN1PN_BOOKS_VERSION",
     "T",
     "ctx"
    ],
@@ -433,11 +434,11 @@
    "keepProse": [
     "familyRole"
    ],
-   "names": 1354,
-   "segments": 1185,
+   "names": 1355,
+   "segments": 1186,
    "closureShare": 0.2802
   },
-  "scopeSha256": "3d3e9f0573ad34779366fa310ecfc41919a64182e5315ebe3757650ee324d39d",
+  "scopeSha256": "4ec385595a6a72d17e58fc59503105efde6f5d10935f39e94ef2da8e80967958",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
