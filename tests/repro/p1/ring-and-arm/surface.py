@@ -37,17 +37,18 @@ phi=radians(41+mpf(46)/60);lam=mpf('5700e-10');A,B=2010*ft,1113*ft
 out['MG_cols']=['c/f1','lam0 recomputed at each mirror','lam0 fixed once at emission']
 for O,name in((Om,'q0'),(Om/2,'q0.5')):
     for s in range(4): out[f'MG_{name}_corner{s}']=[float(x) for x in loop(rect(A,B,phi,s),lam,O)]
-# 直交する腕(往復の相対差 = 東西 − 南北)
+# 直交する腕(往復の相対差 = 東西 − 南北)。rel_lam0 は、時計の因子が、光が進む方向の成分(前の数え方)・rel_lam0_full は、場に対する全速さ
 def arms(v,contr=False):
     b=mpf(v)/C;g=sqrt(1-b*b);k=g if contr else 1
     ep=k*(1/(1-b)+1/(1+b))/2; pp=1/g
     hp=k*g*(1/(1-b)**2+1/(1+b)**2)/2; hq=(1/g)*sqrt(1-b**4)/(1-b*b)
-    return [float((ep-pp)/pp),float((hp-hq)/hq)]
+    hf=1/(1-b*b)   # 南北の腕の λ0 の列(時計の因子は、場に対する全速さ)。hq は、時計の因子が成分(前の数え方)
+    return [float((ep-pp)/pp),float((hp-hq)/hq),float((hp-hf)/hf)]
 eq=Om*mpf('6.378137e6')
 out['v_equator']=float(eq)
 lat={'equator':0,'Cleveland41.5':41.5,'Berlin52.5':52.5,'Dusseldorf51.2':51.2}
 L=mpf(11);l1887=mpf('5.5e-7')
-out['arms']={k:dict(v=float(eq*cos(radians(p))),rel_cf1=arms(eq*cos(radians(p)))[0],rel_lam0=arms(eq*cos(radians(p)))[1],rel_cf1_contr=arms(eq*cos(radians(p)),True)[0],rel_lam0_contr=arms(eq*cos(radians(p)),True)[1],fringe1887_rot90=float(2*(2*L/l1887))*arms(eq*cos(radians(p)))[0]) for k,p in lat.items()}
+out['arms']={k:dict(v=float(eq*cos(radians(p))),rel_cf1=arms(eq*cos(radians(p)))[0],rel_lam0=arms(eq*cos(radians(p)))[1],rel_lam0_full=arms(eq*cos(radians(p)))[2],rel_cf1_contr=arms(eq*cos(radians(p)),True)[0],rel_lam0_contr=arms(eq*cos(radians(p)),True)[1],fringe1887_rot90=float(2*(2*L/l1887))*arms(eq*cos(radians(p)))[0]) for k,p in lat.items()}
 out['arms_beta0.5_check_12f']=[float(12/(1-mpf('.25'))),float(12/sqrt(mpf('.75')))]
 out['1-q_needed']={f'{lim}_{k}':float(sqrt(2*mpf(lim))*C/(eq*cos(radians(p)))) for lim in('1e-17','1e-18') for k,p in lat.items()}
 out['v_limit_m/s']={lim:float(sqrt(2*mpf(lim))*C) for lim in('1e-17','1e-18')}

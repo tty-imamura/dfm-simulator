@@ -1,12 +1,13 @@
 {
- "version": "w372b-ring-2",
- "libVersion": "w372b-ring-lib-2",
+ "version": "w372b-ring-3",
+ "libVersion": "w372b-ring-lib-3",
  "generator": "tests/exp-w372b-ring.mjs",
  "target": "beta/index.html",
- "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+ "targetSha256": "62ff0b401e408cefdd577160cdfb1dedb18eb751980da2a6ea54d5f3e8fea468",
  "decl": {
   "declaredAt": "2026-12-21T14:36Z",
   "declaredAt2": "2026-12-21T19:27Z",
+  "declaredAt3": "2026-12-25T08:47Z",
   "base": {
    "R": 1,
    "c": 1,
@@ -99,6 +100,15 @@
      "dNEmitter": 0,
      "NEmitterEach": 156.529302,
      "dNHeld": 0
+    },
+    "deskFull": {
+     "dNEmitter": 0,
+     "dNHeld": 0,
+     "dNHeldLocal": 0,
+     "f2": [
+      20,
+      20
+     ]
     }
    },
    {
@@ -114,6 +124,15 @@
     "desk": {
      "dNEmitter": 0,
      "dNHeld": -152.578732
+    },
+    "deskFull": {
+     "dNEmitter": 0,
+     "dNHeld": -157.964682,
+     "dNHeldLocal": 0,
+     "f2": [
+      20,
+      20
+     ]
     }
    },
    {
@@ -133,6 +152,15 @@
      "f2": [
       33.31443,
       16.372897
+     ]
+    },
+    "deskFull": {
+     "dNEmitter": 35.188753,
+     "dNHeld": 82.485871,
+     "dNHeldLocal": 92.377019,
+     "f2": [
+      33.265628,
+      14.922846
      ]
     }
    },
@@ -155,9 +183,38 @@
       14.141674,
       20.594284
      ]
+    },
+    "deskFull": {
+     "dNEmitter": 37.255784,
+     "dNHeld": -90.127632,
+     "dNHeldLocal": 98.96343,
+     "f2": [
+      15.699652,
+      21.091551
+     ]
     }
    }
   ],
+  "clockMain": "full",
+  "clockOld": "component",
+  "recTol": 0.00001,
+  "still": [
+   {
+    "omega": 0.1,
+    "theta0": 1
+   },
+   {
+    "omegaPlat": 0.1,
+    "kR": 0.5,
+    "turns": 3
+   },
+   {
+    "omega": -0.7,
+    "theta0": 2.3,
+    "dL": 0.01
+   }
+  ],
+  "stillN": 4000,
   "recordDesk": {
    "rotHeld": 51.029001,
    "rotProper": 25.259355,
@@ -505,6 +562,116 @@
     "dN1219": 0,
     "dNProper": null,
     "f2": [
+     19.999999999999996,
+     19.999999999999996
+    ],
+    "f2T": [
+     156.52930231176265,
+     156.52930231176265
+    ],
+    "NEmitterEach": [
+     156.52930231176265,
+     156.52930231176265
+    ]
+   },
+   {
+    "name": "transRel-theta1",
+    "dN": -8.433744369540364e-9,
+    "dt": -4.2168846192680576e-10,
+    "Nccw": 156.52930231575561,
+    "Ncw": 156.52930232418936,
+    "source": "integral",
+    "dNEmitter": -8.433744369540364e-9,
+    "dNHeld": -157.96468171130886,
+    "integDt": -4.2168846192680576e-10,
+    "integDN": -8.433744369540364e-9,
+    "dNHeldLocal": -7.879521035647485e-9,
+    "dN1219": 9.310184623245732e-9,
+    "dNProper": null,
+    "f2": [
+     20.000000000000004,
+     20
+    ],
+    "f2T": [
+     156.52930231575561,
+     156.52930232418936
+    ],
+    "NEmitterEach": [
+     156.52930231575561,
+     156.52930232418936
+    ]
+   },
+   {
+    "name": "transRelRot-theta0",
+    "dN": 35.18875253575396,
+    "dt": 1.7594376267876974,
+    "Nccw": 172.47555868660217,
+    "Ncw": 137.2868061508482,
+    "source": "integral",
+    "dNEmitter": 35.18875253575396,
+    "dNHeld": 82.48587129383387,
+    "integDt": 1.7594376267876974,
+    "integDN": 35.18875253575396,
+    "dNHeldLocal": 92.37701883453423,
+    "dN1219": -1.4164661011269857,
+    "dNProper": null,
+    "f2": [
+     33.26562848299341,
+     14.922846114733751
+    ],
+    "f2T": [
+     286.8753928832617,
+     102.43549408861956
+    ],
+    "NEmitterEach": [
+     172.47555868660217,
+     137.2868061508482
+    ]
+   },
+   {
+    "name": "transRelRot-thetaHalfPi",
+    "dN": 37.25578436811557,
+    "dt": 1.86278921840578,
+    "Nccw": 168.4517964893448,
+    "Ncw": 131.19601212122922,
+    "source": "integral",
+    "dNEmitter": 37.25578436811557,
+    "dNHeld": -90.12763189818959,
+    "integDt": 1.86278921840578,
+    "integDN": 37.25578436811557,
+    "dNHeldLocal": 98.96343003562637,
+    "dN1219": 1.3150484973961625,
+    "dNProper": null,
+    "f2": [
+     15.699652323859283,
+     21.091551141974417
+    ],
+    "f2T": [
+     132.23173191061068,
+     138.35636996390008
+    ],
+    "NEmitterEach": [
+     168.4517964893448,
+     131.19601212122922
+    ]
+   }
+  ],
+  "recordsComponent": [
+   {
+    "name": "transRel-theta0",
+    "dN": 0,
+    "dt": 0,
+    "Nccw": 156.52930231176265,
+    "Ncw": 156.52930231176265,
+    "source": "integral",
+    "dNEmitter": 0,
+    "dNHeld": 0,
+    "integDt": 0,
+    "integDN": 0,
+    "dNHeldLocal": 0,
+    "dN1219": 0,
+    "dNProper": null,
+    "f2": [
      19.999999999999993,
      19.999999999999993
     ],
@@ -599,6 +766,15 @@
     ]
    }
   ],
+  "clock": {
+   "main": "full",
+   "bad": true,
+   "stillSame": [
+    true,
+    true,
+    true
+   ]
+  },
   "book": {
    "found": true,
    "warn": 0,
@@ -680,6 +856,8 @@
   "g8_cmp": true,
   "g9_det": true,
   "g10_book": true,
+  "g11_stillBits": true,
+  "g12_clockRecords": true,
   "settle": true
  },
  "ok": true,
@@ -704,6 +882,48 @@
   "rotProper": 25.25935533598621,
   "rot1219": 0,
   "records": [
+   {
+    "name": "transRel-theta0",
+    "dNEmitter": 0,
+    "dNHeld": 0,
+    "dNHeldLocal": 0,
+    "f2": [
+     19.999999999999996,
+     19.999999999999996
+    ]
+   },
+   {
+    "name": "transRel-theta1",
+    "dNEmitter": -8.433744369540364e-9,
+    "dNHeld": -157.96468171130886,
+    "dNHeldLocal": -7.879521035647485e-9,
+    "f2": [
+     20.000000000000004,
+     20
+    ]
+   },
+   {
+    "name": "transRelRot-theta0",
+    "dNEmitter": 35.18875253575396,
+    "dNHeld": 82.48587129383387,
+    "dNHeldLocal": 92.37701883453423,
+    "f2": [
+     33.26562848299341,
+     14.922846114733751
+    ]
+   },
+   {
+    "name": "transRelRot-thetaHalfPi",
+    "dNEmitter": 37.25578436811557,
+    "dNHeld": -90.12763189818959,
+    "dNHeldLocal": 98.96343003562637,
+    "f2": [
+     15.699652323859283,
+     21.091551141974417
+    ]
+   }
+  ],
+  "recordsComponent": [
    {
     "name": "transRel-theta0",
     "dNEmitter": 0,
@@ -747,61 +967,61 @@
   ]
  },
  "pageErrors": [],
- "elapsedS": 20.795,
+ "elapsedS": 47.384,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第372便b",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:17:08.005Z",
+  "targetSha256": "62ff0b401e408cefdd577160cdfb1dedb18eb751980da2a6ea54d5f3e8fea468",
+  "generatedAt": "2026-12-25T08:49:35.099Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7918950,
+    "sha256": "62ff0b401e408cefdd577160cdfb1dedb18eb751980da2a6ea54d5f3e8fea468",
+    "mtime": "2026-12-25T08:48:37.797Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w372b-ring.mjs",
-    "bytes": 9332,
-    "sha256": "8654ab762a313d3c031e40c8c59ddf97eaf8327f2f5c33d18f803b9735804b2b",
-    "mtime": "2026-12-23T23:38:29.658Z"
+    "bytes": 10152,
+    "sha256": "0681b5b0471048cbd57731d42cef76f11fde2e238d68a4cd0a3970decf89a876",
+    "mtime": "2026-12-25T08:47:26.377Z"
    },
    {
     "file": "tests/lib-w372b-ring.mjs",
-    "bytes": 8968,
-    "sha256": "68503cc202785de6218aa062302650531051f704c54e0f09418eb2ed74b2f51f",
-    "mtime": "2026-12-23T23:38:29.734Z"
+    "bytes": 11466,
+    "sha256": "ef6bde1957fceb2f88e3a8e214c416e1d2c5c67d370fce91835d3643cb84044d",
+    "mtime": "2026-12-25T08:47:26.393Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:45.241Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:45.237Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:45.249Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-23T23:38:29.698Z"
+    "mtime": "2026-12-25T08:08:45.273Z"
    }
   ],
-  "codeSha256": "f58d38124c2c0308d0e738436c035f33730a668c8e9eabb9375b8607930ca092",
-  "harnessVersion": "w372b-ring-2",
+  "codeSha256": "b80f2195b373e7cb84d08ce86896f43005ad74b2f2d6296e1e8554009535b9a1",
+  "harnessVersion": "w372b-ring-3",
   "stage": "ring-372b",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build と読み口をそのまま実行)・1 プロセス",
   "recheck": {
@@ -840,7 +1060,7 @@
     "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
    },
    "zeroed": 0,
-   "kept": 247,
+   "kept": 303,
    "zeroPathsHead": [],
    "unstable": 0,
    "unstableHead": []
@@ -861,11 +1081,11 @@
    "core": true,
    "consts": [],
    "complete": true,
-   "names": 1343,
-   "segments": 1174,
+   "names": 1345,
+   "segments": 1176,
    "closureShare": 0.279
   },
-  "scopeSha256": "841c2561fc8d789a3b1a3513fa42cb2a9fcbab84e5a34f4c016a93aaa4c7649c",
+  "scopeSha256": "7338b769af566796e6036972284e65a5cc52ea4859f3b40467020d6daaa941d4",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

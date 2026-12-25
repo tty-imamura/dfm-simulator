@@ -143491,6 +143491,8 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
 // ----   behavior.mmDrag372b: 干渉計の主の規約 fieldDistance(既定・割る波長 c/f₁)—— 場と共に運ばれる装置は 12・12・0(ビット)・比べる列 16・13.856406・2.143594・
 // ----     取り下げた定義(2026-12-21)の列(stretch 12・12・0・2026-12-19 の列 12・10.392305)・記録の列(λ₀ で割る数・当事者時間の列)を QA の中で別に書いた式と照らす・
 // ----     正本 mmphasedef-w369m の field の欄と同じ・🪞 の観測カードと説明の字(2026-12-21 の文・2026-12-11 の定義の文を並べる・比べる列の印)
+// ----   第374便b(検証項目 R599): λ₀ の式の時計の因子を、光が進む方向の成分から、決定力場に対する全速さへ —— behavior.ring372b の門を 15 → 17(並進の無い行は 2 つの数え方でビット同一・並進の在る行の宣言の値 2 組)、
+// ----     behavior.mmDrag372b の ⑤ を全速さの式へ(前の数え方は引数で照らす)・⑧ 変異 2 つ(時計の因子を成分へ戻す・移動の因子まで全速さにする)・⑨ 走らせ直さない記録 tests/repro/p1/ring-and-arm/ringphase_app*.json との照らしを足した
 // ----   docs.ring372b: PHYSICS〔第372便b — 〕の見出しの型の節(「## 7.」の前 —— 見出しの字・原文の字・正本の数・開いている問い・書かない語)・AI_SPEC の項に器と鍵の名・post-merge の塊
 {
   await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
@@ -143517,7 +143519,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       const g2 = Lr.gatesOf(Object.assign({}, J, { m: m2 }));
       if (!(J.version === X.HARNESS_VERSION && /^w372b-ring-\d+$/.test(J.version) && J.libVersion === Lr.LIB_VERSION && /^w372b-ring-lib-\d+$/.test(J.libVersion))) bad.push('① 正本の版');
       if (js(m2) !== js(J.m)) bad.push('① 器を作り直した測りが正本と違う');
-      if (!(js(g2) === js(J.gates) && js(Lr.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 15 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 門(15 全部真・作り直しと同じ)');
+      if (!(js(g2) === js(J.gates) && js(Lr.gatesOf(J)) === js(J.gates) && Object.keys(J.gates).length === 17 && Object.values(J.gates).every((v) => v === true) && J.ok === true)) bad.push('① 門(17 全部真・作り直しと同じ —— 第374便b の版 3 で 15 → 17)');
       if (js(J.decl) !== js(Lr.DECL)) bad.push('① 正本の宣言が lib と違う');
       cases.push(`① 正本 ${J.version}・門 ${Object.values(J.gates).filter(Boolean).length}/${Object.keys(J.gates).length}・作り直しと同じ=${js(m2) === js(J.m)}`);
       // ② QA の中で別に書いた閉じた式(R 1・c 1・f₁ 20・Ω 0.1 —— u = 0.1)
@@ -143532,9 +143534,13 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       // ③ 名の付いた定数と、計算の物理に繋がない事
       const nDiv = htmlTx372b.split('\nconst DFM_PHASE_DIVISOR="emitter";').length - 1, nKR = htmlTx372b.split('\nconst DFM_RING_KR_MAIN=0;').length - 1;
       const i0 = htmlTx372b.indexOf('\nfunction dfmRingPhase('), i1 = htmlTx372b.indexOf('\n}\n', i0), body = htmlTx372b.slice(i0, i1 + 2);
+      const nClk = htmlTx372b.split('\nconst DFM_CLOCK_SPEED="full";').length - 1;   // 第374便b: 時計の因子に入れる速さの既定
+      if (!(nClk === 1 && J.m.clock.main === 'full')) bad.push(`③ 時計の因子に入れる速さの定数(${nClk} —— 1 つ・既定 full)`);
       if (!(nDiv === 1 && nKR === 1)) bad.push(`③ 名の付いた定数(割る波長 ${nDiv}・kR ${nKR} —— 1 つずつ)`);
       if (/\bsim\.|\bS\.step|photon|\bstep\(/.test(body)) bad.push('③ 読み口の本文に計算の物理の字');
       if (!(J.m.divisor === 'emitter' && J.m.kRDefault === 0 && J.m.kTDefault === 1)) bad.push('③ 主の割る波長と kR・kT');
+      const rowFmt = (i, k) => `${J.m.recordsComponent[i][k].toFixed(6)} → ${J.m.records[i][k].toFixed(6)}`;
+      cases.push(`時計の因子は場に対する全速さ(第374便b): 並進の無い ${J.m.clock.stillSame.length} 行は前の数え方とビット同一・並進 0.5 + 回転 0.1 の λ₀ の差(発光の角 0)${rowFmt(2, 'dNHeld')}(前の数え方 → 全速さ)・c/f₁ の差は不変 ${J.m.records[2].dNEmitter.toFixed(6)}`);
       cases.push(`③ 定数 DFM_PHASE_DIVISOR="emitter"・DFM_RING_KR_MAIN=0(各 1 つ —— 地表付近の決定力場についての 2026-12-21 の答えで 1 → 0)・読み口は計算の物理に繋がない`);
       // ④ 本の形と字
       const pd = H.HP.allPresets().find((q) => q.id === 'ringFogToy');
@@ -143586,25 +143592,52 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       if (!(E(z.NHeld, z.N) && E(z.NperpHeld, z.Nperp))) bad.push('② 場と共に運ばれる装置で λ₀ の列が c/f₁ の列と同じでない(v₁ 0 で λ₀ = c/f₁)');
       if (!(E(m.N, 16) && Math.abs(m.Nperp - 13.856406) <= 5e-7 && Math.abs(m.dN - 2.143594) <= 5e-7)) bad.push('③ 比べる列 16・13.856406・2.143594');
       if (!(E(st.N, 12) && E(st.Nperp, 12) && E(st.dN, 0) && st.perpMatchesN === true && Math.abs(m.N1219 - 12) <= 5e-7 && Math.abs(m.Nperp1219 - 10.392305) <= 5e-7)) bad.push('④ 取り下げた定義(2026-12-21)の列');
-      // ⑤ 記録の列を QA の中で別に書いた式と照らす(λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v₁/c)²)・v₁ は光の向きの成分 —— 沿った腕 ±3・直交する腕 β·v = 1.5)
-      const lamH = (v1) => 1 * ((6 - v1) / 6) / Math.sqrt(1 - (v1 / 6) * (v1 / 6));
-      const nH = 12 / lamH(3) + 4 / lamH(-3), nHp = 2 * (6 / Math.sqrt(0.75)) / lamH(1.5);
+      // ⑤ 記録の列を QA の中で別に書いた式と照らす(λ₀ = (c/f₁)·((c−v₁)/c)/√(1−(v/c)²)・v₁ は光の向きの成分 —— 沿った腕 ±3・直交する腕 β·v = 1.5・v は全速さ 3。第374便b の前は、√ の中も v₁)
+      const lamH = (v1, vk) => 1 * ((6 - v1) / 6) / Math.sqrt(1 - (vk / 6) * (vk / 6));
+      const nH = 12 / lamH(3, 3) + 4 / lamH(-3, 3), nHp = 2 * (6 / Math.sqrt(0.75)) / lamH(1.5, 3), nHpOld = 2 * (6 / Math.sqrt(0.75)) / lamH(1.5, 1.5);
+      // λ₀ で割る列の判(走っている頁の読み口と、変異の写しに、同じ物を当てる)
+      const heldBad = (F) => { const q = F(Object.assign({}, F6, { beta: 0.5 })), o = F(Object.assign({}, F6, { beta: 0.5, clockSpeed: 'component' })), w = [], n6 = (x, y) => Math.abs(x - y) <= 5e-7;
+        if (!(q && n6(q.NHeld, 23.094011) && n6(q.NperpHeld, 16) && n6(q.dNHeld, 7.094011) && Math.abs(q.NperpHeld / nHp - 1) <= 1e-12)) w.push('λ₀ の列が 23.094011・16.000000・7.094011 でない');
+        if (!(o && E(o.NHeld, q.NHeld) && n6(o.NperpHeld, 17.888544) && n6(o.dNHeld, 5.205467) && Math.abs(o.NperpHeld / nHpOld - 1) <= 1e-12)) w.push('前の数え方の λ₀ の列が 23.094011・17.888544・5.205467 でない');
+        if (!(o && ['N', 'Nperp', 'dN', 'NEmitter', 'NProper', 'NperpProper', 'N1219', 'Nperp1219', 'T', 'Tperp'].every((k) => E(o[k], q[k])))) w.push('λ₀ で割る列の外の欄が、2 つの数え方で違う');
+        return w; };
+      { const w = heldBad(P); if (w.length) bad.push('⑤ ' + w.join('・')); if (P(Object.assign({}, F6, { beta: 0.5, clockSpeed: 'x' })) !== null) bad.push('⑤ 知らない clockSpeed を受けている'); }
       const rel = (a, b) => Math.abs(a / b - 1);
       if (!(rel(m.NHeld, nH) <= 1e-12 && rel(m.NperpHeld, nHp) <= 1e-12 && rel(m.NProper, 16 * Math.sqrt(0.75)) <= 1e-12 && rel(m.NperpProper, 12) <= 1e-12)) bad.push('⑤ 記録の列(λ₀ で割る数・当事者時間の列)が別に書いた式と違う');
-      cases.push(`主 fieldDistance(割る波長 ${m.divisor})/場と共に運ばれる ${z.N}・${z.Nperp}・${z.dN}/比べる列 ${m.N}・${m.Nperp.toFixed(6)}・${m.dN.toFixed(6)}/取り下げた列 stretch ${st.N}・${st.Nperp}・${st.dN}・2026-12-19 ${m.N1219.toFixed(6)}・${m.Nperp1219.toFixed(6)}/記録 λ₀ ${m.NHeld.toFixed(6)}・${m.NperpHeld.toFixed(6)}・当事者時間 ${m.NProper.toFixed(6)}・${m.NperpProper.toFixed(6)}`);
+      cases.push(`主 fieldDistance(割る波長 ${m.divisor})/場と共に運ばれる ${z.N}・${z.Nperp}・${z.dN}/比べる列 ${m.N}・${m.Nperp.toFixed(6)}・${m.dN.toFixed(6)}/取り下げた列 stretch ${st.N}・${st.Nperp}・${st.dN}・2026-12-19 ${m.N1219.toFixed(6)}・${m.Nperp1219.toFixed(6)}/記録 λ₀ ${m.NHeld.toFixed(6)}・${m.NperpHeld.toFixed(6)}・当事者時間 ${m.NProper.toFixed(6)}・${m.NperpProper.toFixed(6)}・前の数え方の λ₀ の直交する腕 ${nHpOld.toFixed(6)}`);
       // ⑥ 正本 mmphasedef-w369m の field の欄と同じ
       try {
         const K = JSON.parse(rd372b('tests/out/mmphasedef-w369m.json'));
         if (!(K.table && JSON.stringify(K.table.fieldMain) === JSON.stringify([z.N, z.Nperp, z.dN]) && JSON.stringify(K.table.fieldCmp) === JSON.stringify([m.N, m.Nperp, m.dN])
-          && JSON.stringify(K.table.held) === JSON.stringify([m.NHeld, m.NperpHeld, m.dNHeld]) && K.gates && K.gates.g5a_fieldMain === true && K.gates.g5d_main === true)) bad.push('⑥ 正本 mmphasedef-w369m の field の欄と違う');
+          && JSON.stringify(K.table.held) === JSON.stringify([m.NHeld, m.NperpHeld, m.dNHeld]) && K.gates.g5b_fieldCompare === true && K.gates && K.gates.g5a_fieldMain === true && K.gates.g5d_main === true)) bad.push('⑥ 正本 mmphasedef-w369m の field の欄と違う');
       } catch (e) { bad.push('⑥ 正本 mmphasedef-w369m が読めない'); }
+      // ⑧ 変異(頁の関数を字のまま切り出した写し): 切り出しそのままは通り、時計の因子を成分へ戻した写しと、移動の因子まで全速さにした写しは落ちる
+      try {
+        const vm = await import('node:vm');
+        const cut = (n) => { const i = htmlTx372b.indexOf('\nfunction ' + n + '('), j = htmlTx372b.indexOf('\n}\n', i), k = htmlTx372b.indexOf('}\n', i); return htmlTx372b.slice(i, (n === 'dfmClockSpeedOf' ? k : j + 1) + 2); };
+        const src = 'const DFM_PHASE_DIVISOR="emitter", DFM_CLOCK_SPEED="full";' + ['dfmClockSpeedOf', 'dfmPhaseDivisorOf', 'dfmMMPhaseCount'].map(cut).join('');
+        const load = (s) => { const cx = vm.createContext({}); vm.runInContext(s + '\nthis.F = dfmMMPhaseCount;', cx); return cx.F; };
+        const MUT = [['時計の因子を成分へ戻す', 'Math.sqrt(1-(vk/c)*(vk/c))', 'Math.sqrt(1-(v1/c)*(v1/c))'], ['移動の因子まで全速さにする', 'lamEmit*((c-v1)/c)', 'lamEmit*((c-Math.abs(vk)*Math.sign(v1))/c)']];
+        const w0 = heldBad(load(src)); if (w0.length) bad.push('⑧ 切り出した写しが通らない: ' + w0.join('・'));
+        const sc = MUT.map(([nm, a, z]) => { const one = src.split(a).length === 2, w = one ? heldBad(load(src.replace(a, z))) : []; if (!w.length) bad.push('⑧ 変異「' + nm + '」で落ちない'); return nm + ' → ' + (w.length ? '落ちる(' + w[0] + ')' : '落ちない'); });
+        cases.push('変異 ' + sc.join('/'));
+      } catch (e) { bad.push('⑧ 変異が走らない: ' + String(e && e.message || e).slice(0, 120)); }
+      // ⑨ 走らせ直さない記録(頁の関数を切り出して走らせた記録 2 本)が、今の頁の数と同じ(腕の 4 数)・円周の 3 行が正本 ring-w372b と同じ
+      try {
+        const RD = 'tests/repro/p1/ring-and-arm/', A = JSON.parse(rd372b(RD + 'ringphase_app.json')), B = JSON.parse(rd372b(RD + 'ringphase_app_component.json')), G = J.m;
+        const arm = (clk) => { const q = P(Object.assign({ L: 6, c: 1, lambda0: 1, beta: 0.5 }, clk ? { clockSpeed: clk } : {})); return [q.NEmitter, q.NperpEmitter, q.NHeld, q.NperpHeld]; };
+        const nr = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) <= 1e-12 * Math.max(1, Math.abs(b[i])));
+        const rows = (Z, rec) => nr(Z.ring[0].slice(1), [rec[2].dNEmitter, rec[2].dNHeld, rec[2].dNHeldLocal]) && nr(Z.ring[2].slice(1), [rec[3].dNEmitter, rec[3].dNHeld, rec[3].dNHeldLocal]) && nr(Z.ring[8].slice(2, 4), [G.plat.dNEmitter, G.plat.dNHeld]);
+        if (!(nr(A.mm, arm()) && nr(B.mm, arm('component')) && rows(A, G.records) && rows(B, G.recordsComponent))) bad.push('⑨ 記録 ringphase_app*.json が今の頁の数と違う(走らせ直しが要る)');
+        cases.push('記録 ringphase_app 2 本(全速さ・前の数え方)が今の頁と同じ');
+      } catch (e) { bad.push('⑨ 記録 ringphase_app*.json が読めない: ' + String(e && e.message || e).slice(0, 100)); }
       // ⑦ 🪞 の字
       const pd = H.HP.allPresets().find((q) => q.id === 'mmPhaseToy');
       const oc = (pd && pd.obsCard) || [];
       const ds = (pd && pd.descStruct) || {}, en = (pd && pd.en && pd.en.descStruct) || {};
       const all = [].concat(oc.map((r) => r.q + ' ' + r.model), [ds.summary, ds.observe, en.summary, en.observe].map(String)).join('\n');
       const NEED = ['「位相は決定力場に対して光が進んだ距離で数える」「移動速度は、光が進む方向の成分」', '地表付近の決定力場に対する地表自体の移動は検出限界以下だが、地表に対する移動や回転は、サニャック効果として検出できる」',
-        '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。', '光が保持する波長 λ₀ で割る列を並べる', '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '23.094011', '地表の装置は、この置き方に当たらない', '13.856406', '2.143594', '10.392305', '取り下げた定義(2026-12-21)'];
+        '「マイケルソン・モーリーの実験: DFMでは「発光した瞬間の光の波長は、発光体の移動に対して相対で決まる」と定義する。', '光が保持する波長 λ₀ で割る列を並べる', '「(a)と(b)を、両方調べる。理由は、どちらが観測に近いかわからない為」', '23.094011', '直交する腕 16.000000・差 7.094011', '直交する腕は 17.888544・差 5.205467', '23.094011 and 16.000000, difference 7.094011', '「真横の運動: 「全速さなら、同じ論文の時計の式と揃う」を採用」', '地表の装置は、この置き方に当たらない', '13.856406', '2.143594', '10.392305', '取り下げた定義(2026-12-21)'];
       const miss = NEED.filter((w) => all.indexOf(w) < 0);
       if (miss.length) bad.push('⑦ 🪞 の字に無い: ' + miss.map((w) => w.slice(0, 24)).join(' / '));
       const FORBID = ['1560:', '1561:', '1562:', '伺っている', '取り下げた定義(2026-12-11)', '2026-12-11 の定義を取り下げ', '割る波長は文に無い', '割る波長は、文に無い', 'NOT IN THE TEXT', '決まった', 'originator', '回転は引きずらない'];

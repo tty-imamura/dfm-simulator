@@ -24,7 +24,7 @@ import * as L from './lib-w369m-mmphasedef.mjs';
 const REGEN_SCOPE = {"presets":["mmPhaseToy"],"roots":["HP.allPresets","HP.dfmMMPhase","HP.dfmMMPhaseCount","HP.dfmMMPhaseDef","HP.sim","HP.validatePreset","ctx"],"core":true,"consts":[],"complete":true,"abBody":false};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w369m-mmphasedef-2';   // 第372便b: 版 2 —— 主の規約 fieldDistance の測り(field の欄)を足した(前の測りは変えていない)
+export const HARNESS_VERSION = 'w369m-mmphasedef-3';   // 第374便b: 版 3 —— λ₀ で割る列の前の数え方(clockSpeed:"component")の測り(field.cmpComponent)を足した。第372便b: 版 2 —— 主の規約 fieldDistance の測り(field の欄)を足した(前の測りは変えていない)
 export const OUT_MAIN = 'tests/out/mmphasedef-w369m.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 export const NOT_CLAIM = Object.freeze([
@@ -53,7 +53,9 @@ export function measure(HP) {
   // 第372便b: 主の規約 fieldDistance(決定力場に対して光が進んだ距離 ÷ 割る波長)—— 装置が場に対して止まる主の置き方と、動くと置いた比べる列
   const F = L.DECL.field, fz = HP.dfmMMPhaseCount(Object.assign({}, F, { beta: 0 })), fc = HP.dfmMMPhaseCount(Object.assign({}, F));
   const s6 = HP.dfmMMPhaseCount(Object.assign({}, F, { rule: 'stretch' })), fdef = HP.dfmMMPhaseCount({ L: F.L, lambda0: F.lambda0, c: F.c, beta: F.beta });
-  out.field = { defaultRule: fdef.ruleName, divisor: fc.divisor,
+  const fk = HP.dfmMMPhaseCount(Object.assign({}, F, { clockSpeed: 'component' }));   // 第374便b: 前の数え方(時計の因子に、光が進む方向の成分)
+  out.field = { defaultRule: fdef.ruleName, divisor: fc.divisor, clockSpeed: fc.clockSpeed,
+    cmpComponent: { clockSpeed: fk.clockSpeed, N: fk.N, Np: fk.Nperp, dN: fk.dN, NHeld: fk.NHeld, NpHeld: fk.NperpHeld, dNHeld: fk.dNHeld },
     main: { N: fz.N, Np: fz.Nperp, dN: fz.dN },
     cmp: { N: fc.N, Np: fc.Nperp, dN: fc.dN, NEmitter: fc.NEmitter, N1219: fc.N1219, Np1219: fc.Nperp1219,
       NHeld: fc.NHeld, NpHeld: fc.NperpHeld, dNHeld: fc.dNHeld, NProper: fc.NProper, NpProper: fc.NperpProper, dNProper: fc.dNProper },
