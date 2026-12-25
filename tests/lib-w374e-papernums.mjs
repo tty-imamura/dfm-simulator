@@ -2,11 +2,13 @@
 // 計算の核は変えない・新しい式は無い。一覧は tests/data-w374e-papernums.json。
 //   歳差: 太陽系 16 体の写しで、太陽の自転だけの軸引きずりを、惑星の道の 24 点(真近点角で等分)で核から読み、公転で時間平均する(prec24)。
 //         もう 1 つは、初めの位置の核の値から係数を当てて、sinθ の因子を持つ式を公転で平均した値(precForm)。背景(銀河の側)は〈置いた〉値で、記録 omega_app.json から読む。
+//         核の Ω は、位置の末の桁(1e-15)が違うだけで、1 点で 1e-5〜5e-4・24 点の平均で 2e-6 ほど動く(丸めの敏感さ。訳は分けていない)。記録と 1e-6 で照らす為に、
+//         点の作り方の算術は、記録の台本 tests/repro/p3/precession/orbit_points.mjs と同じ順にしてある。
 //   近点: 本 2 冊は tests/lib-w374a-main1pn.mjs の走り。水星の 2 体は、引きずりと局所重力を外して 1PN の式を置いた写しの、刻み 1/16。
 //   光  : 頁の HP.dfmMMPhaseCount・HP.dfmRingPhase。
 export const LIB_VERSION = 'w374e-papernums-lib-1';
 const cl = (x) => JSON.parse(JSON.stringify(x));
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = (a) => Math.sqrt(dot(a, a)), mul = (a, k) => a.map((q) => q * k), add = (a, b) => a.map((q, i) => q + b[i]);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = (a) => Math.hypot(...a), mul = (a, k) => a.map((q) => q * k), add = (a, b) => a.map((q, i) => q + b[i]);
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => mul(a, 1 / len(a));
 const G = 6.674, N = 24;
 export const FAMILY = Object.freeze({ 水星: [1], 金星: [2], 地球: [3, 4], 火星: [5], 木星: [6, 7, 8, 9, 10], 土星: [11, 12], 天王星: [13], 海王星: [14, 15] });
