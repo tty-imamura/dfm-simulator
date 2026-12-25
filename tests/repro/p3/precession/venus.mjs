@@ -1,5 +1,5 @@
 // 走らせ方(公開の木の根から): node tests/repro/p3/precession/venus.mjs > tests/repro/p3/precession/venus.txt(横の venus.json も書き直す)
-// 金星の自転に掛かるトルクの比べを、背景の置き方(大きさは、金星の初めの位置で太陽の項と等しいと〈置いた〉値。向きは +L̂)で数える。
+// 金星の自転に掛かるトルクの比べを、背景の置き方(大きさは、内部の熱の収支の計算を走らせた終わりの位置で、金星の太陽の項と等しいと〈置いた〉値。初めの位置では太陽の項が 1.0007 倍。向きは +L̂)で数える。
 // 潮汐・(E-g) は公開の libの口をそのまま呼ぶ(比べる列 —— DFM の式ではない)。軸引きずりは C M R² × 自転の率 × |Ω × ŝ|、Ω は omega_app.json(計算の核の数)。
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const T = fileURLToPath(new URL('../../../../', import.meta.url)); const Z = await import(pathToFileURL(T + '/tests/lib-w353zk-lockdef.mjs')), ZF = await import(pathToFileURL(T + '/tests/lib-w353zf-threecols.mjs'));
