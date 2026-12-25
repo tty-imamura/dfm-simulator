@@ -51,6 +51,7 @@ python と C は、CI では走らせていない。
 
 どれも、公開の木の根から走らせる。1 本ごとの命令は `part.json` の `run` に在る。
 
+- **いちばん短い走らせ方**(1 秒ほど・足す物は無い): `node tests/repro/p3/two-body/sync_offset.mjs` → `git diff --stat tests/repro`。字が 1 つも動かなければ、記録と同じ。
 - Node: `node <台本>`。検証版の頁を読む台本には `beta/index.html` を渡す。
 - python: `OPENBLAS_NUM_THREADS=1 python3 -B <台本>`。`-B` は、木の中に写しの階を作らせない為。numpy を使う台本が在る(版は `runtime`)。
 - C と C++: 組み方は台本の頭に在る。`p5/` は、題ごとの `rerun.py` が組んで、代表の 3 点を記録と比べる。
@@ -84,7 +85,7 @@ python と C は、CI では走らせていない。
 |---|---|
 | python の台本の全部 | 公開の試験の側に、python と numpy の版を決めて置いていない。長い物は 1 本で数分 |
 | C と C++ の台本の全部 | 組む道具の版と CPU で、出る字が変わる。`p5/` は、全部を走らせると、1 題で 30 分ほどか、それより長い |
-| `p1/`・`p2/`・`p3/precession/`・`p3/two-body/` の、ほかの Node の台本 | 検証版の頁を立てて走らせる。多くは数秒〜数分掛かる |
+| `p1/`・`p2/`・`p3/main-set/`・`p3/precession/`・`p3/two-body/` の、ほかの Node の台本 | 検証版の頁を立てて走らせる。多くは数秒〜数分掛かる |
 | `p4/ring-inverse-chain/ring_dump.mjs` | 出る表が約 6.8 MB。表は置かず、作る台本だけを置いた |
 | `p5/` の走りの並び(`runs.jsonl`) | 代表の 3 点だけを走らせ直した。残りは、走った時の記録のまま。元の時系列は置いていない |
 
