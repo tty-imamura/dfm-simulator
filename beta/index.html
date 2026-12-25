@@ -49121,14 +49121,14 @@ function buildAstroFromRecords(input, opts){
       ? "Built deterministically from SOURCED OBSERVATION RECORDS (observation-transcription path). No number here was invented by an AI: every value is transcribed from the source table below, and the unit conversion, the scale exponents, the placement, the initial speeds and the physics declaration are all computed by the app's deterministic functions.\n"
         +"Units: "+M.unitEn+(relFam? " (the relativistic-binary family L−T=5, c₀=3×10³)" : "")+". Centre: "+rec.center.name+"; satellites: "+satNames+". Placement: "+gPlaceEn+".\n"
         +"Physics: built in the SAME RULE FORM AS THE IN-PLACE PLANET BOOKS - geoPN=3, kFrame=0, λ_PN=0; inertial drag relativeDrag {law \"inertial\", invSq {kernel \"k1\", rdRule \"kappaM\"}, pairs \"all\", history \"positions\", initMotion \"observed\"} (translation only); local gravity gLoc {law \"kappaC2\"} (n = 2); coord \"3d\" with a planar initial state. Every body's drag radius is set by the rule R_d = Y_k m (Y_k = 10G_0/(C_1c_0²)) - NO value is matched in this system (no q_exact, no shared correction D₀). camera.scale="+M.camScale+", timeScale="+M.timeScale+", dispMag="+M.dispMag+" (display only).\n"
-        +"Choice of form: every body has a rotation row (rotation_period) - built in the geoPN=3 form (geoPN=1 when a body has no rotation row).\n"
+        +"Choice of form: every body has a rotation row (rotation_period) - built in the geoPN=3 form (geoPN=1 when a body has no rotation row). This route builds the book in the earlier set (coefficient 10, local gravity).\n"
         +"Declared idealizations: "+gIdealEn.join("; ")+".\n"
         +"Self-check (a short "+OBS_DIAG_STEPS+"-step trial run on a duplicate state): each satellite's estimated period is compared against the transcribed observed period; the system is NOT adopted unless every one lands within ±1%. Nothing is fitted to make it land. The self-check looks at the periods only - it is not an observational 3-sigma, and this book is outside the calibration population.\n"
         +"SOURCE TABLE\n"+rows.join("\n")
       : "**出典つき観測レコード**から決定的に生成(観測採取経路)。ここに AI が作った数値は1つも無い — 各値は下の出典表からの転写で、単位換算・スケール指数・配置・初速・物理の宣言はすべてアプリの決定的関数が決めた。\n"
         +"単位規約: "+M.unitJa+(relFam? "(相対論的連星族 L−T=5・c₀=3×10³)" : "")+"。中心: "+rec.center.name+"、衛星: "+satNames+"。配置は"+gPlaceJa+"。\n"
         +"物理: **在位の惑星の本と同じ規則の形**で組み立てた —— geoPN=3・kFrame=0・λ_PN=0・慣性引きずり relativeDrag {law \"inertial\", invSq {kernel \"k1\", rdRule \"kappaM\"}, pairs \"all\", history \"positions\", initMotion \"observed\"}(並進だけ)・局所重力 gLoc {law \"kappaC2\"}(n = 2)・coord \"3d\"(初期状態は平面)。全天体の引きずりの半径は規則 R_d = Y_k m(Y_k = 10G_0/(C_1c_0²))で、**この系で合わせた値は無い**(q_exact も共有補正 D₀ も使わない)。camera.scale="+M.camScale+"、timeScale="+M.timeScale+"、dispMag="+M.dispMag+"(表示専用)。\n"
-        +"形の選び方: 全部の天体に自転の行(rotation_period)が在る —— geoPN=3 の形で組み立てた(自転の行が無い天体が在れば geoPN=1 の形)。\n"
+        +"形の選び方: 全部の天体に自転の行(rotation_period)が在る —— geoPN=3 の形で組み立てた(自転の行が無い天体が在れば geoPN=1 の形)。この道は、前の置き方(係数 10・局所重力)で本を作る。\n"
         +"宣言する理想化: "+gIdealJa.join("・")+"。\n"
         +"自己診断(複製状態で "+OBS_DIAG_STEPS+" 步の試走): 各衛星の推定周期を転写した観測周期と照合し、**全衛星が ±1% に入らなければ採用しない**。合わせ込みのフィットは一切しない。自己診断が見るのは周期だけで、観測の 3σ ではない(この本は較正母集団の外)。\n"
         +"出典表\n"+rows.join("\n"));
