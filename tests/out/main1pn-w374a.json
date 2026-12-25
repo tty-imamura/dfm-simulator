@@ -3,7 +3,7 @@
  "libVersion": "w374a-main1pn-lib-1",
  "generator": "tests/exp-w374a-main1pn.mjs",
  "target": "beta/index.html",
- "targetSha256": "93e01667082379b201401a9385d38d3122c77a32a36dd3aa0b21776ecdb1a545",
+ "targetSha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
  "notClaim": [
   "1PN の式を置いた本 —— 値が 1PN に並ぶのは作りの帰結で、確かめに数えない",
   "二重パルサーの再現ではない(質量比と離心率だけを借りた —— 大きさ・速さ・自転は写していない)・較正ではない",
@@ -298,21 +298,21 @@
  "ok": true,
  "pageErrors": [],
  "timing": {
-  "wallSec": 4.13
+  "wallSec": 3.645
  },
- "elapsedS": 6.189,
+ "elapsedS": 5.606,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第374便a",
   "target": "beta/index.html",
-  "targetSha256": "93e01667082379b201401a9385d38d3122c77a32a36dd3aa0b21776ecdb1a545",
-  "generatedAt": "2026-12-25T08:48:17.436Z",
+  "targetSha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
+  "generatedAt": "2026-12-25T09:01:14.830Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7927417,
-    "sha256": "93e01667082379b201401a9385d38d3122c77a32a36dd3aa0b21776ecdb1a545",
-    "mtime": "2026-12-25T08:48:11.069Z"
+    "bytes": 7930563,
+    "sha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
+    "mtime": "2026-12-25T08:51:43.708Z"
    }
   ],
   "code": [
@@ -330,9 +330,9 @@
    },
    {
     "file": "tests/lib-w374a-ids.mjs",
-    "bytes": 1269,
-    "sha256": "dfb589914994b95f38af629741b6ff855dbcb53969fd02547d008e42e7164e04",
-    "mtime": "2026-12-25T08:46:36.876Z"
+    "bytes": 2643,
+    "sha256": "36f82e1b24f2501e9d76f03361f98aba720636a57ad6b53f6a3275cca150ee52",
+    "mtime": "2026-12-25T08:49:10.465Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
@@ -359,7 +359,7 @@
     "mtime": "2026-12-25T08:08:44.161Z"
    }
   ],
-  "codeSha256": "bc4e9b76157617421d3431302c87ac2a9db8e04e3523101e46e511c79cdde1ea",
+  "codeSha256": "afc41d3d5bd8c23514a59ab0dd9051bc06ddc6a4d3ce22864aefed95b8256087",
   "harnessVersion": "w374a-main1pn-1",
   "stage": "main1pn-374a",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・歩をそのまま実行)",
@@ -435,7 +435,7 @@
    ],
    "names": 1354,
    "segments": 1185,
-   "closureShare": 0.2803
+   "closureShare": 0.2802
   },
   "scopeSha256": "3d3e9f0573ad34779366fa310ecfc41919a64182e5315ebe3757650ee324d39d",
   "scopeComplete": true,

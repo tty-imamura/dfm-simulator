@@ -24,6 +24,9 @@
 //   node tests/exp-w314d-pn1x3d.mjs   → 正本 tests/out/pn1x3d-w314d.json(段 pn1x3d-314d)
 //   W314D_OUT=<json> で出力先を変える(試走は正本を書かない)・W314D_TARGET=<html>(既定 beta/index.html)・W314D_QUICK=1(公転 2・N 体 1/4・16 体の所要 20 步 —— 煙試験の窓)・
 //   W314D_STAGES=A,P,R,N,X(走らせる段 —— 既定は全部)。
+// ■ 追補(第374便a・2026-12-25): 上の「三次元で geoPN=1 を宣言する在位の本は作らない」は、第314便d の範囲の字(そのまま残す)。第374便a で、主の式の本 2 冊
+//   (mainEqual1pn3d・mainPulsarShape1pn3d)が、三次元で geoPN=1 を宣言する初めての在位の本に成った。門は〈0 本〉から〈この 2 冊だけ(名の一覧 tests/lib-w374a-ids.mjs と字のとおり同じ)〉へ
+//   置き直した(門の名も替えた: builtin3dPN1Listed)。世代の印 MAIN1PN_BOOKS_VERSION の無い html では、今までどおり 0 本。
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -33,11 +36,12 @@ import { provenanceMeta } from './lib-w272e-provenance.mjs';
 import { scopeStamp as w281aScopeStamp, stableInputs as w281aStableInputs } from './lib-w281a-scope.mjs';
 import { fmtFloor } from './lib-w311c-h4carry.mjs';
 import * as S16 from './lib-w300c-solar16.mjs';
+import { genOfPage, wantIdsOf, sameIds } from './lib-w374a-ids.mjs';   // 第374便a: 三次元の geoPN=1 の在位の本の名の一覧
 // 第281便a の領域 hash の宣言(器と lib から deriveScope で引いた下限 —— 器の本は .find で引く)
-const REGEN_SCOPE = {"presets":"all","roots":["$","COORD3D_PN1_VERSION","COORD3D_VERSION","DT","HP.allPresets","HP.coord3d","HP.validatePreset","PN1_EIH_VERSION","RAY_ALPHA_MIN","T","coordSwitchPlanOf","ctx","dfmPN1Delta"],"core":true,"consts":[],"complete":true,"abBody":false,"keepProse":["familyRole"]};
+const REGEN_SCOPE = {"presets":"all","roots":["$","COORD3D_PN1_VERSION","COORD3D_VERSION","DT","HP.allPresets","HP.coord3d","HP.validatePreset","PN1_EIH_VERSION","RAY_ALPHA_MIN","T","MAIN1PN_BOOKS_VERSION","coordSwitchPlanOf","ctx","dfmPN1Delta"],"core":true,"consts":[],"complete":true,"abBody":false,"keepProse":["familyRole"]};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w314d-pn1x3d-1';
+export const HARNESS_VERSION = 'w314d-pn1x3d-2';   // 第374便a: 門 builtin3dPN1Listed(名の一覧)と、欄 A.builtin3dPN1Gen
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const E = (H, name) => H.evalExpr(name);
@@ -185,7 +189,7 @@ export function partA(H) {
   const switchable = g1.filter((p) => plan(p, '3d').ok).map((p) => p.id), still = g1.filter((p) => !plan(p, '3d').ok).map((p) => ({ id: p.id, keys: [...new Set(plan(p, '3d').reasons.map((z) => z.key))] }));
   const builtin3dPN1 = ps.filter((p) => HP.coord3d.coordOf(p.physics) === '3d' && (p.physics || {}).geoPN === 1).map((p) => p.id);
   return { rows, nPass: rows.filter((r) => r.pass).length, nCases: rows.length, runtime: rt, runtimeOk, approxManyRuntime: amHalt,
-    approxManyHalted: !amHalt.advanced && /approxMany/.test(amHalt.halt || ''), switch2dGeoPN1: { n2dGeoPN1: g1.length, switchable, still }, builtin3dPN1,
+    approxManyHalted: !amHalt.advanced && /approxMany/.test(amHalt.halt || ''), switch2dGeoPN1: { n2dGeoPN1: g1.length, switchable, still }, builtin3dPN1, builtin3dPN1Gen: genOfPage(H),
     supportedHasPn1: HP.coord3d.supported.some((z) => z.key === 'pn1'), rejectedHasGeoPN12: HP.coord3d.rejected.indexOf('geoPN12') >= 0 };
 }
 
@@ -419,7 +423,7 @@ export function gatesOf(J) {
     g.acceptance = J.A.nPass === J.A.nCases;
     g.runtimeGate = J.A.runtimeOk === true && J.A.approxManyHalted === true;
     g.supportedPn1 = J.A.supportedHasPn1 === true && J.A.rejectedHasGeoPN12 === true;
-    g.noBuiltin3dPN1 = Array.isArray(J.A.builtin3dPN1) && J.A.builtin3dPN1.length === 0;
+    g.builtin3dPN1Listed = sameIds(J.A.builtin3dPN1, wantIdsOf(J.A.builtin3dPN1Gen));   // 第374便a: 印の無い世代は 0 本・在る世代は名の一覧と字のとおり同じ
   }
   if (J.P) {
     g.planarBitSame = J.P.rows.every((r) => r.bits1.nd === 0 && r.bits0.nd === 0 && r.rateSame === true);
@@ -537,7 +541,7 @@ export async function main() {
     coord3dPn1Version: E(H, 'COORD3D_PN1_VERSION'), pn1EihVersion: E(H, 'PN1_EIH_VERSION'), coord3dVersion: E(H, 'COORD3D_VERSION'),
     rots: ROTS, tol: TOL, k1Drag: K1_DRAG, versionReaders: VERSION_READERS, notClaim: NOT_CLAIM, ...R };
   out.elapsedS = (Date.now() - t0) / 1000;
-  const CODE = ['tests/exp-w314d-pn1x3d.mjs', 'tests/lib-w300c-solar16.mjs', 'tests/lib-w302a-wbg.mjs', 'tests/lib-w311c-h4carry.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs'];
+  const CODE = ['tests/exp-w314d-pn1x3d.mjs', 'tests/lib-w300c-solar16.mjs', 'tests/lib-w302a-wbg.mjs', 'tests/lib-w311c-h4carry.mjs', 'tests/lib-w279b-headless.mjs', 'tests/lib-w272e-provenance.mjs', 'tests/lib-w281a-scope.mjs', 'tests/lib-w374a-ids.mjs'];
   out.meta = Object.assign(provenanceMeta({ root: ROOT, wave: '第314便d', target: TARGET, code: CODE, inputs: [TARGET] }), {
     harnessVersion: HARNESS_VERSION,
     engine: 'Node の headless(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文をそのまま実行・1 プロセス)',
