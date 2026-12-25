@@ -1,7 +1,7 @@
 # 走らせ方(公開の木の根から): python3 -B tests/repro/p1/ring-band/band.py > tests/repro/p1/ring-band/band.txt
 # 1925 年の地表の環: 2 つの数え方の線 ΔN(q) = (1 − q) ΔN(0) と、観測の帯、合う q。別の 2 つの測り(電波で地球を一周・東西へ運んだ時計)が読む q と、その幅。
 #   ΔN(0) = 4 S Ω sinφ ÷ (λ c)。(a) = c/f1 で割る・(b) = 発光体の波長 λ0 で割る(2 倍)。横の band.json を書き直す。
-# 寸法・緯度・波長・自転・観測は、文献の値・原典は未照合。± の種類は、書かれていない様である。
+# 寸法・緯度・波長・自転・観測は、文献の値・原典は未照合。± が標準偏差か確率誤差かは、照らしていない。
 import json, os
 from math import sin, radians, hypot, pi
 HERE = os.path.dirname(os.path.abspath(__file__))

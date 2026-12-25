@@ -1,6 +1,6 @@
 # 走らせ方(公開の木の根から): OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p1/local-spaces/second/steps.py > tests/repro/p1/local-spaces/second/steps.txt
 # 空間の境を 1 回で跳ぶ代わりに、同じ一次の決まり(時刻のずれだけ。長さの縮みは足さない)を、小さい速度差に割って N 段で重ねる。二次の余りが、段の数でどう減るか。
-# 段を限り無く細かくした先は、特殊相対論の一次変換と同じ形に成る。だから、少しずつ変わる形は、二次の往復・光行差・時計では試されない。横の steps.json を書き直す。
+# 段を限り無く細かくした先は、特殊相対論の変換(ローレンツ変換)と同じ形に成る。だから、少しずつ変わる形は、二次の往復・光行差・時計では試されない。横の steps.json を書き直す。
 import json, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

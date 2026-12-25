@@ -31,7 +31,7 @@ for lat in (0, 30, 60):
 OUT['beta2_over_4_mas'] = B * B / 4 * UAS; print('  β²/4 = %.3f ミリ秒角(6000 km 離れた 2 つの口径で %.0f ps)' % (B * B / 4 * UAS, B * B / 4 * 6e6 / C * 1e12))
 b = np.array([0., 1e-3, 0]); BB = 1e-3
 def phase(X, T, n, contracted):
-    """外の位相 t − n·x を、空間の座標 (X, T) で書く。contracted = 長さの縮みと時計の遅れも入れる(一次変換)。"""
+    """外の位相 t − n·x を、空間の座標 (X, T) で書く。contracted = 長さの縮みと時計の遅れも入れる(ローレンツ変換)。"""
     if contracted: g = 1 / np.sqrt(1 - BB * BB); u = b / BB; t = g * (T + b @ X); x = X + (g - 1) * (X @ u) * u + g * b * T
     else: t = T + b @ X; x = X + b * t
     return t - n @ x
