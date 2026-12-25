@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第277便d",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:36:02.014Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T15:18:34.142Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    },
    {
     "file": "tests/lib-w277d-selfinertia.mjs",
     "bytes": 18552,
     "sha256": "e3fb8860656c5422179fb888b4dd01a7bfd3fe53997afd46c67781fcf0709c48",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.473Z"
    }
   ],
   "code": [
@@ -24,25 +24,25 @@
     "file": "tests/exp-w277d-selfinertia.mjs",
     "bytes": 16288,
     "sha256": "9a43462ec9f101d9904e09db9d019e1e6a18f75559ac7f1acb5b2c6e45d774ca",
-    "mtime": "2026-12-23T23:38:29.618Z"
+    "mtime": "2026-12-25T08:08:48.421Z"
    },
    {
     "file": "tests/lib-w277d-selfinertia.mjs",
     "bytes": 18552,
     "sha256": "e3fb8860656c5422179fb888b4dd01a7bfd3fe53997afd46c67781fcf0709c48",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.473Z"
    },
    {
     "file": "tests/lib-w275b-meshfield.mjs",
     "bytes": 22488,
     "sha256": "1fc47d3dfd8ed8eaac7656a8c95a7ecd48486a8e1ac9ef8466cc9fd3bb9e6534",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    }
   ],
   "codeSha256": "d29417d743739087ce2ba809ea785c0375689f97cf82bb3c08d6e9eb63314156",
@@ -485,19 +485,19 @@
     "what": "`S._core` の対ループ(j=i+1 —— **自己は対に現れない**)",
     "hits": [
      {
-      "line": 31354,
+      "line": 31406,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      },
      {
-      "line": 31408,
+      "line": 31460,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      },
      {
-      "line": 35601,
+      "line": 35653,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      },
      {
-      "line": 61041,
+      "line": 61108,
       "text": "for(let j=i+1;j<n;j++,pk++){"
      }
     ],
@@ -508,15 +508,15 @@
     "what": "重み和 W(i には相手の w_j だけ・j には w_i だけ を積む)",
     "hits": [
      {
-      "line": 31367,
+      "line": 31419,
       "text": "sumW[i]+=wj; sumW[j]+=wi;"
      },
      {
-      "line": 31421,
+      "line": 31473,
       "text": "sumW[i]+=wj; sumW[j]+=wi;"
      },
      {
-      "line": 35615,
+      "line": 35667,
       "text": "sumW[i]+=wj; sumW[j]+=wi;"
      }
     ],
@@ -527,15 +527,15 @@
     "what": "フレーム分子 A(同上 —— **自己速度は積まれない**)",
     "hits": [
      {
-      "line": 31373,
+      "line": 31425,
       "text": "uAx[i]+=wj*(vx[j]+omj*(-dy)); uAy[i]+=wj*(vy[j]+omj*(dx));"
      },
      {
-      "line": 31467,
+      "line": 31519,
       "text": "uAx[i]+=wj*(vx[j]+omj*(-dy)); uAy[i]+=wj*(vy[j]+omj*(dx));"
      },
      {
-      "line": 35691,
+      "line": 35743,
       "text": "uAx[i]+=wj*(vx[j]+omj*(-dy)); uAy[i]+=wj*(vy[j]+omj*(dx));"
      }
     ],
@@ -546,7 +546,7 @@
     "what": "E6′ 輸送項の宣言コメント(「自分自身は除外して評価」)",
     "hits": [
      {
-      "line": 36212,
+      "line": 36264,
       "text": "// E6′ 輸送項(自分自身は除外して評価。1サブステップの引きずり量は0.8に制限)"
      }
     ],
@@ -557,19 +557,19 @@
     "what": "時計 ψ の宣言コメント(「外部の決定力のみ=自己場除外」)",
     "hits": [
      {
-      "line": 36070,
+      "line": 36122,
       "text": "//     自星の光を外へ出さない(=掻き出す)状態になる。W_ext は E7R の時計と同じ自己場除外の"
      },
      {
-      "line": 36683,
+      "line": 36735,
       "text": "// ψ = W_ext·κ(外部の決定力のみ=自己場除外。第128便: κ 正準)。u は E3 と同じ自己除外フレーム。"
      },
      {
-      "line": 52449,
+      "line": 52502,
       "text": "const cLoc=(a)=>c0*Math.exp(-2*(D/a)/Kt);   // 単独粒子なので ψ=W_B/Kt(自己場除外で sumW=0)"
      },
      {
-      "line": 52481,
+      "line": 52534,
       "text": "const cLoc=(a)=>c0*Math.exp(-2*(D/a)/Kt);   // V28 と同じ(単独粒子・自己場除外で ψ=W_B/Kt)"
      }
     ],
@@ -580,11 +580,11 @@
     "what": "`dfmField` の `excludeBodyId` フィルタ(源集合から自己を外す)",
     "hits": [
      {
-      "line": 56804,
+      "line": 56871,
       "text": "if(exId!==null && (hasId? (id===exId) : (i===exId))) continue;"
      },
      {
-      "line": 57156,
+      "line": 57223,
       "text": "if(exId!==null && (hasId? (id===exId) : (i===exId))) continue;"
      }
     ],
@@ -595,19 +595,19 @@
     "what": "`dfmGeoToyStep` の 2 巡(`excludeBodyId:i`)",
     "hits": [
      {
-      "line": 57792,
+      "line": 57859,
       "text": "const f=dfmField(BD,x[i],y[i],{excludeBodyId:i, need:\"gravity\", G, eps, p:pw, D0:D0p,"
      },
      {
-      "line": 57864,
+      "line": 57931,
       "text": "const f=dfmField(BD,px,py,{excludeBodyId:i, lawVersion:law, p:pw, eps, D0:D0p, G, need:\"mesh\","
      },
      {
-      "line": 57945,
+      "line": 58012,
       "text": "const f=dfmField(BD,x[i],y[i],{excludeBodyId:i, need:\"gravity\", G, eps, p:pw, D0:0,"
      },
      {
-      "line": 58550,
+      "line": 58617,
       "text": "const f=dfmField(BD,x[i],y[i],{excludeBodyId:i, need:\"gravity\", G, eps, p:pw, D0:D0p,"
      }
     ],
@@ -618,7 +618,7 @@
     "what": "空間メッシュ T2 の源集合(頂点 a には b だけ・b には a だけ)",
     "hits": [
      {
-      "line": 34105,
+      "line": 34157,
       "text": "SRC=[SA,SB]; SRCa=[SB]; SRCb=[SA];"
      }
     ],
@@ -629,11 +629,11 @@
     "what": "`dfmMeshScalarField` の `OPT.exclude=i` と ∂ₜW の `j===i` 飛ばし",
     "hits": [
      {
-      "line": 33567,
+      "line": 33619,
       "text": "OPT.exclude=i;"
      },
      {
-      "line": 34130,
+      "line": 34182,
       "text": "OPT.exclude=i;"
      },
      {
@@ -645,143 +645,143 @@
       "text": "if(j===i) continue;"
      },
      {
-      "line": 30921,
+      "line": 30973,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 32063,
+      "line": 32115,
       "text": "for(let j=0;j<P.length;j++){ if(j===i) continue; const dx=P[j].x-o.x, dy=P[j].y-o.y, d2=dx*dx+dy*dy;"
      },
      {
-      "line": 32077,
+      "line": 32129,
       "text": "for(const i of R.idx){ const o=P[i]; for(let j=0;j<P.length;j++){ if(j===i) continue;"
      },
      {
-      "line": 32081,
+      "line": 32133,
       "text": "let Win=0; for(const i of R.idx){ const o=P[i]; for(const j of R.idx){ if(j===i) continue;"
      },
      {
-      "line": 33275,
+      "line": 33327,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 33573,
+      "line": 33625,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 33597,
+      "line": 33649,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 34134,
+      "line": 34186,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 57842,
+      "line": 57909,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 58448,
+      "line": 58515,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 60290,
+      "line": 60357,
       "text": "if(S.coord3d===true && S.z){ for(let j=0;j<N;j++){ if(j===i) continue; const z=Math.hypot(S.x[j]-S.x[i], S.y[j]-S.y[i], S.z[j]-S.z[i]); if(z>far) far="
      },
      {
-      "line": 60291,
+      "line": 60358,
       "text": "else for(let j=0;j<N;j++){ if(j===i) continue; const z=Math.hypot(S.x[j]-S.x[i], S.y[j]-S.y[i]); if(z>far) far=z; }"
      },
      {
-      "line": 60418,
+      "line": 60485,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 60523,
+      "line": 60590,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ rx+=a*UX[j]; ry+=a*UY[j]; } }"
      },
      {
-      "line": 60547,
+      "line": 60614,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ qx-=a*PX[j]; qy-=a*PY[j]; } }"
      },
      {
-      "line": 60618,
+      "line": 60685,
       "text": "if(j===i) continue;                                   // 自己項を計算しない"
      },
      {
-      "line": 60723,
+      "line": 60790,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ sx+=a*UX[j]; sy+=a*UY[j]; } }"
      },
      {
-      "line": 60735,
+      "line": 60802,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ rx-=a*UX[j]; ry-=a*UY[j]; } }"
      },
      {
-      "line": 60788,
+      "line": 60855,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 60807,
+      "line": 60874,
       "text": "if(j===i) continue;                                   // (iv) 自己項を計算しない"
      },
      {
-      "line": 61458,
+      "line": 61525,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 61553,
+      "line": 61620,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 61637,
+      "line": 61704,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ sx+=a*UX[j]; sy+=a*UY[j]; sz+=a*UZ[j]; } }"
      },
      {
-      "line": 61648,
+      "line": 61715,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ rx-=a*UX[j]; ry-=a*UY[j]; rz-=a*UZ[j]; } }"
      },
      {
-      "line": 61811,
+      "line": 61878,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 61929,
+      "line": 61996,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 62958,
+      "line": 63025,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 63161,
+      "line": 63228,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 63553,
+      "line": 63620,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a!==0){ sx-=a*WX[j]; sy-=a*WY[j]; } }"
      },
      {
-      "line": 63681,
+      "line": 63748,
       "text": "for(let j=0;j<n;j++){ if(j===i) continue; const a=A[row+j]; if(a===0) continue; sA+=a; nx+=a*(V[0][j]-V[0][i]); ny+=a*(V[1][j]-V[1][i]); nz+=a*(V[2][j"
      },
      {
-      "line": 64513,
+      "line": 64580,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 64576,
+      "line": 64643,
       "text": "if(j===i) continue;"
      },
      {
-      "line": 65016,
+      "line": 65083,
       "text": "for(let k=0;k<ns;k++){ const j=src[k]; if(j===i) continue;"
      },
      {
-      "line": 65141,
+      "line": 65208,
       "text": "for(let k=0;k<ns;k++){ const j=src[k]; if(j===i) continue;"
      },
      {
-      "line": 65427,
+      "line": 65494,
       "text": "if(j===i) continue;"
      }
     ],
@@ -792,7 +792,7 @@
     "what": "`dfmLocalMeshField` は **自己の概念を持たない**(渡された源をすべて足す)—— 除外は呼び出し側(`dfmField`)の責務である",
     "hits": [
      {
-      "line": 56565,
+      "line": 56632,
       "text": "function dfmLocalMeshField(sources,px,py,opts){"
      }
     ],
@@ -803,7 +803,7 @@
     "what": "`dfmFrameAt(px,py,S)` は **任意の点で評価する読み取り専用の診断器**で、自己除外を持たない(粒子位置で呼べば自己が入る)。**力学はこの関数を通らない**(呼び出しは表示・診断のみ)",
     "hits": [
      {
-      "line": 53990,
+      "line": 54057,
       "text": "function dfmFrameAt(px,py,S){"
      }
     ],
