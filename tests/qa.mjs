@@ -145511,6 +145511,100 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
   })();   // 第310便c(heap)
 }
 // ==== 第374便a の塊(ここまで)====
+// ==== 第374便e の塊(ここから)====
+// 第374便e(検証項目 R601): 論文に印字した数を、計算の核を走らせた値と、公開の記録の欄に当てる検査と、検証の経過の文書
+// ---- behavior.papernums374e —— 世代切替 = beta 対象 ∧ 部品が在る。一覧 tests/data-w374e-papernums.json・部品 tests/lib-w374e-papernums.mjs。幅は印字の最後の桁の半分(走らせる前に置いた。一覧の字と、ここの字の両方で持つ)
+// ----     ① 版・幅・一覧の形・部品の自己試験 ② 歳差の表(8 惑星・道の 24 点を核で走らせて時間平均)・主の近点(本 2 冊と水星の 2 体)・🪞 と ➿ の値を、印字と記録の両方に照らして外れ 0
+// ----     ③ 変異 3 つで落ちる: 公転の平均から sinθ を外す/引きずり半径の係数を 10 から 4 へ替えた写しの頁/時計の因子を前の数え方(component)へ戻した写しの頁(λ₀ の列の直交する腕 17.888544)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  const wLib = path.join(ROOT, 'tests', 'lib-w374e-papernums.mjs'), wDat = path.join(ROOT, 'tests', 'data-w374e-papernums.json'), wPair = path.join(ROOT, 'tests', 'lib-w374a-main1pn.mjs');
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(wLib) && fs.existsSync(wDat) && fs.existsSync(wPair))) {
+    console.log('SKIP behavior.papernums374e(第374便e の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [], js = (x) => JSON.stringify(x), clone = (x) => JSON.parse(JSON.stringify(x)); let tmp = null;
+  try {
+    const L = await import('file://' + wLib), M = await import('file://' + wPair), { loadHtmlHeadless } = await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'));
+    const rd = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), D = rd('tests/data-w374e-papernums.json');
+    // ①
+    if (!(/^w374e-papernums-lib-\d+$/.test(L.LIB_VERSION) && /^w374e-papernums-\d+$/.test(D.version))) bad.push('① 版');
+    if (!(D.width.rule === '印字の最後の桁の半分' && D.width.recordRel === 1e-9 && D.width.recordRelPrec === 1e-6 && js(D.mutants) === js(['no-sin', 'coef4', 'clock-component']))) bad.push('① 幅と変異の宣言');
+    const per = (t) => D.rows.filter((r) => r.topic === t).length;
+    if (!(D.rows.length === 30 && per('prec') === 16 && per('peri') === 5 && per('light') === 9 && D.rows.filter((r) => !r.core.length).length === 1)) bad.push('① 一覧の行の数 ' + D.rows.length + '(16・5・9・核の値の無い行は 1 つ)');
+    const ST = L.selfTest(); if (!(ST.ok && ST.cases === 4)) bad.push('① 部品の自己試験: ' + ST.bad.join(','));
+    // ②
+    const HP = loadHtmlHeadless(path.join(ROOT, TARGET)).HP, bg = L.background(rd('tests/repro/p3/precession/omega_app.json')), cp = L.corePoints(HP);
+    const V = { prec24: L.precCore(cp, bg), precForm: L.precForm(cp, bg), peri: {}, light: L.light(HP) };
+    for (const id of M.BOOK_IDS) V.peri[id] = M.pairRow(HP, clone(HP.allPresets().find((q) => q.id === id))).termRatio;
+    { const m = L.mercury(HP); V.peri.mercury2 = m.ratio; V.peri.mercuryArcsec = m.arcsec; }
+    const J = L.judge(D, V, rd), f5 = (x) => Number(x).toFixed(5);
+    for (const z of J.bad) bad.push(`② ${z.id} ${z.why} ${z.core || ''} ${z.v} 対 ${z.printed || ''}`);
+    if (J.n < 142) bad.push('② 照らした組の数 ' + J.n + '(142 以上)');
+    cases.push(`② 照らした組 ${J.n}・外れ ${J.bad.length}: 24 点の平均 水星 ${f5(V.prec24['水星'].avgLoc)}/${f5(V.prec24['水星'].avgComp)}・金星 ${f5(V.prec24['金星'].avgLoc)}/${f5(V.prec24['金星'].avgComp)}・近点 ${Object.values(V.peri).map(f5).join('・')}(式を置いた作りの帰結)・腕 ${V.light.armParA}・${f5(V.light.armPerpA)}・${f5(V.light.armParB)}・${f5(V.light.armPerpB)}・環 ${f5(V.light.ringA)}・${f5(V.light.ringB)}`);
+    // ③
+    const ids = (W, topic) => { const q = L.judge(D, W, rd); if (q.bad.some((z) => (D.rows.find((r) => r.id === z.id) || {}).topic !== topic)) bad.push('③ 変異で、ほかの題の行も動いた ' + topic); return [...new Set(q.bad.filter((z) => z.why === '核と印字').map((z) => z.id))]; }, tx3 = [];
+    const htmlTx = fs.readFileSync(path.join(ROOT, TARGET), 'utf8'); tmp = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'w374e-'));
+    const page = (k) => { const f = path.join(tmp, k + '.html'); fs.writeFileSync(f, L.mutantText(htmlTx, k)); return loadHtmlHeadless(f).HP; };
+    const hit = (nm, got, need) => { if (!(got.length && need.every((n) => got.some((g) => g.indexOf(n) >= 0)))) bad.push('③ 変異〈' + nm + '〉が、この訳で落ちない: ' + js(got).slice(0, 160)); else tx3.push(nm + ' → ' + got.length + ' 行'); };
+    hit('sinθ を外す', ids({ ...V, precForm: L.precForm(cp, bg, 0) }, 'prec'), ['金星', '地球', '火星']);
+    { const c = L.corePoints(page('coef4')); hit('係数 10 → 4', ids({ ...V, prec24: L.precCore(c, bg), precForm: L.precForm(c, bg) }, 'prec'), ['水星', '金星', '地球']); }
+    { const W = L.light(page('clock-component')), got = ids({ ...V, light: W }, 'light'); if (Math.abs(W.armPerpB - 17.888544) > 5e-7) bad.push('③ 前の数え方の直交する腕 ' + W.armPerpB); hit('時計の因子を前の数え方へ', got, []); }
+    cases.push(`③ 変異: ${tx3.join('／')}`);
+  } catch (e) { bad.push('作り直せない: ' + String(e && e.stack || e).slice(0, 200)); }
+  finally { if (tmp) { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) { /* 一時の置き場 */ } } }
+  add('behavior.papernums374e', bad.length === 0,
+    `**論文の印字 ・ 計算の核の値 ・ 公開の記録の 3 つの照らし**(第374便e —— 幅は印字の最後の桁の半分。同じ数である事は、写し違いが無い事で、観測との一致ではない): ${cases.join(' / ')}`
+    + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  })();   // 第310便c(heap)
+}
+// ---- docs.papernums374e —— ① PHYSICS〔第374便a〜e〕の在り処と順・必須の語 ② 〈6.6 %〉の条件の追補 ③ AI_SPEC §475 ④ CHANGELOG の行・post-merge の塊 ⑤ 箱の 7 冊の 1 句(日英)と ♎ の字・状況の表の原稿 ⑥ 書かない語・原稿の番号 ⑦ 変異(節を抜く・1 句を 1 冊から外す・書かない語を足す)
+{
+  await (async () => {   // 第310便c(heap): 本文を関数で包む —— 抜けたら headless の写しを手放す(本文は不変)
+  if (!(TARGET.startsWith('beta/') && fs.existsSync(path.join(ROOT, 'tests', 'lib-w374e-papernums.mjs')))) {
+    console.log('SKIP docs.papernums374e(第374便e の前の世代か beta 対象でない — ' + TARGET + ')');
+    return;
+  }
+  const bad = [], cases = [], js = (x) => JSON.stringify(x), clone = (x) => JSON.parse(JSON.stringify(x)), rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+  try {
+    const PH = rd('docs/PHYSICS.md'), AS = rd('docs/AI_SPEC.md'), CH = rd('CHANGELOG.md'), PM = rd('tools/post-merge-qa.sh'), DT = rd('tests/data-w374e-papernums.json'), SRC = JSON.parse(rd('tests/data-w279a-samplestatus-src.json'));
+    const SEC = { a: ['mainEqual1pn3d', 'mainPulsarShape1pn3d', '作りの帰結で、確かめに数えない', '倍率 N: '], b: ['clockSpeed:"component"', '17.888544 → 16.000000', '開いている問い'], c: ['0.989859', '1.014366', '幅の外', 'sinθ'], d: ['p5/soave-form/', 'p4/disk-height/', '未照合'],
+      e: ['`behavior.papernums374e`', '`docs.papernums374e`', '印字の最後の桁の半分', 'まだ逆向き', '−0.0050', '「ちょうど半分なので、観測に合わせるなら2倍する。まず、影響範囲を調べる」(2026-12-25', 'clockSpeed:"component"', 'この版に入れなかった物', '写し違いが無い事', '自分の重みは、まだ入れていない', '変異の試験は 2 つ'] };
+    const secOf = (tx, k) => { const i = tx.indexOf('\n〔第374便' + k + ' — '); return i < 0 ? null : { i, s: secUntilNext329c(tx, i + 1, /\n〔第\d+便[a-z0-9]* — |\n## /) }; };
+    const phBad = (tx) => { const r = []; let p = tx.indexOf('\n〔第373便 — 統括'); const end = tx.indexOf('\n## 7. 論文 ↔ シミュレータ 対応表'); if (p < 0 || end < 0) r.push('前の節か 7 節が無い');
+      for (const k of 'abcde') { const q = secOf(tx, k); if (!q) { r.push('節が無い ' + k); continue; } if (!(q.i > p && q.i < end)) r.push('節の順 ' + k); p = q.i; for (const w of SEC[k]) if (q.s.indexOf(w) < 0) r.push('節 ' + k + ' に無い ' + w.slice(0, 24)); }
+      return r; };
+    for (const z of phBad(PH)) bad.push('① ' + z);
+    { const a = PH.indexOf('第374便e の追補 —— 表の〈6.6 % 欠ける〉の条件'), s = a < 0 ? '' : PH.slice(a, PH.indexOf('\n', a)); if (!(s && ['太陽と月までで止めた時', '0.12〜0.18 %', '1.7〜2.6 倍', '未照合'].every((w) => s.indexOf(w) >= 0) && a > PH.indexOf('\n〔第373便 — 統括') && a < PH.indexOf('\n〔第374便a — '))) bad.push('② 〈6.6 %〉の条件の追補'); }
+    const ia = AS.indexOf('\n## 475. 第374便e'), as = ia < 0 ? '' : secUntilNext329c(AS, ia + 1, /\n## /);
+    if (!(ia > AS.indexOf('\n## 474. ') && ['SYSTEM_PROMPT には載せない', 'mainEqual1pn3d', 'mainPulsarShape1pn3d', '後ろへ回る', 'clockSpeed:"component"', '0.989859', 'behavior.papernums374e', '取り違えない'].every((w) => as.indexOf(w) >= 0))) bad.push('③ AI_SPEC §475');
+    if (!['a', 'b', 'c', 'd', 'e'].every((k) => CH.indexOf('\n- **第374便' + k + '**(R') >= 0)) bad.push('④ CHANGELOG の 5 行');
+    if (!(PM.indexOf('# ==== 第374便e の塊(ここから)====') > PM.indexOf('# ==== 第374便a の塊(ここまで)====') && PM.indexOf('behavior.papernums374e') >= 0 && PM.indexOf('docs.papernums374e') >= 0)) bad.push('④ post-merge の塊');
+    // ⑤
+    const P = (await import('file://' + path.join(ROOT, 'tests', 'lib-w279b-headless.mjs'))).loadHtmlHeadless(path.join(ROOT, TARGET)).HP.allPresets(), BOX = ['boxone', 'boxtrans', 'boxexpand', 'boxcomoving', 'boxbound', 'boxbreath', 'boxredshift'];
+    const boxBad = (list) => BOX.filter((id) => { const p = list.find((q) => q.id === id); return !(p && p.descStruct.summary.split('自分の重みは、まだ入れていない。').length === 2 && p.en.descStruct.summary.split('Own weight not included yet. ').length === 2); });
+    { const b = boxBad(P); if (b.length) bad.push('⑤ 箱の本の 1 句 ' + b.join(',')); }
+    { const t = rd(TARGET), r = SRC.rows.binaryPulsarShapeInertial3d; if (!(t.indexOf('受ける側の置き方。式の 1.3329 倍で 22.53 度/年') >= 0 && t.indexOf('receiver placement. 1.3329 times the formula gives 22.53 deg/yr') >= 0 && t.indexOf('比 1.3328(h/4)—— 22.53') < 0 && r.state.indexOf('1.3329 倍で 22.53') >= 0 && r.en.state.indexOf('1.3329 = 22.53') >= 0)) bad.push('⑤ ♎ の 22.53 の字'); }
+    if (!['mainEqual1pn3d', 'mainPulsarShape1pn3d'].every((id) => SRC.rows[id] && SRC.rows[id].objective === 'partial' && /作りの帰結\(確かめに数えない\)/.test(SRC.rows[id].state)) || SRC.rows.mmPhaseToy.state.indexOf('23.094011 と 16') < 0) bad.push('⑤ 状況の表の原稿の行');
+    cases.push('⑤ 箱の 7 冊の 1 句(日英)・♎ の字・原稿の行 3 つ');
+    // ⑥
+    const rvC = (t) => t.split('').reverse().join(''), W = ['ためか確', 'たし認確', 'たし示', 'たし現再', 'たし決解', 'たい導', 'たし直', 'みず合照'].map(rvC);   // 書かない語(逆さの字で持つ)
+    const NUM = /(?:草|素)案\s*\d|\b(?:rev|draft)\s*\.?\d/i, wordBad = (s) => W.filter((w) => s.indexOf(w) >= 0).concat(NUM.test(s) ? ['原稿の番号'] : []);
+    const mine = ['a', 'b', 'c', 'd', 'e'].map((k) => (secOf(PH, k) || { s: '' }).s).concat([as, DT]);
+    mine.forEach((s, i) => { const h = wordBad(s); if (h.length) bad.push('⑥ 書かない語 ' + i + '(' + h.map((x) => x.length + ' 字').join('・') + ')'); });
+    if (DT.indexOf('公開した版の論文(paper/)の字ではない') < 0) bad.push('⑥ 一覧の断りの字');
+    // ⑦
+    const m1 = phBad(PH.split('\n〔第374便b — ').join('\n〔第374便z — ')), m2 = clone(P), k2 = m2.findIndex((q) => q.id === 'boxtrans'); m2[k2].en.descStruct.summary = m2[k2].en.descStruct.summary.replace('Own weight not included yet. ', '');
+    const m3 = phBad(PH.split('まだ逆向き').join('前向き'));
+    if (!(m1.length && m1.some((z) => z === '節が無い b') && js(boxBad(m2)) === js(['boxtrans']) && m3.length === 1 && wordBad(mine[4] + W[0]).length === 1 && wordBad(mine[4] + '草案 3').length === 1)) bad.push('⑦ 変異が見つからない ' + js([m1.length, boxBad(m2), m3]));
+    cases.push('⑥ 書かない語・原稿の番号 0 ⑦ 変異 5 例は見つかる');
+  } catch (e) { bad.push('読めない: ' + String(e && e.stack || e).slice(0, 200)); }
+  add('docs.papernums374e', bad.length === 0,
+    `**検証の経過の文書**(第374便e): ① PHYSICS〔第374便a〜e〕の順と必須の語 ② 〈6.6 %〉の条件 ③ AI_SPEC §475 ④ CHANGELOG・post-merge / ${cases.join(' / ')}`
+    + (bad.length ? ((await import('file://' + path.join(ROOT, 'tests', 'lib-w320d-lintkinds.mjs')).catch(() => null))?.violationText(bad, { otherMax: 6, stampMax: 6 }) ?? ` / **違反 ${bad.length} 件**: ${bad.slice(0, 6).join(' , ')}`) : ''));
+  })();   // 第310便c(heap)
+}
+// ==== 第374便e の塊(ここまで)====
 
 
 // ==== 第352便y の塊(ここから —— behavior.bgwindow352y・docs.bgwindow352y の 2 ブロック。root は SKIP)====
