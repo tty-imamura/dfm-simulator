@@ -14,7 +14,7 @@
   "provenanceVersion": "w272e-1",
   "target": "beta/index.html",
   "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
-  "generatedAt": "2026-12-25T11:01:39.110Z",
+  "generatedAt": "2026-12-25T15:02:00.003Z",
   "inputs": [
    {
     "file": "tests/data-w279a-samplestatus-src.json",
@@ -24,9 +24,9 @@
    },
    {
     "file": "tests/out/calaudit-w249.json",
-    "bytes": 1734314,
-    "sha256": "9086a16c1ff5443ee4b994c6afcd599cf85a6e09235d0a058a94534ba90e4b39",
-    "mtime": "2026-12-25T08:08:48.573Z"
+    "bytes": 1734333,
+    "sha256": "e11395fc185d36c4c4a093efa3eefb3721c5c448455a2f72c938dd4cf6c43374",
+    "mtime": "2026-12-25T14:56:51.124Z"
    },
    {
     "file": "tests/out/charonwin-w278b.json",
@@ -36,9 +36,9 @@
    },
    {
     "file": "docs/SAMPLE_STATUS.md",
-    "bytes": 130192,
-    "sha256": "5f62d5f0cb7afba27c014d1f4fa5e898fc72b4bcfc3670e5942af2be014cbf26",
-    "mtime": "2026-12-25T11:01:39.089Z"
+    "bytes": 130185,
+    "sha256": "e966639767814adbe1579d8c478c947dcfd01e09097292987d31c65a9fa92a06",
+    "mtime": "2026-12-25T15:01:59.984Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
@@ -26156,17 +26156,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 73.473,
+     "wallSec": 213.055,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 24.491,
+       "wallSec": 71.051,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 48.982,
+       "wallSec": 142.004,
        "reused": false,
        "reusedBy": null
       }
@@ -28392,17 +28392,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 2.285,
+     "wallSec": 4.2059999999999995,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 0.778,
+       "wallSec": 1.922,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 1.507,
+       "wallSec": 2.284,
        "reused": false,
        "reusedBy": null
       }
@@ -32268,17 +32268,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 5.0009999999999994,
+     "wallSec": 12.568999999999999,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 1.666,
+       "wallSec": 4.065,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 3.335,
+       "wallSec": 8.504,
        "reused": false,
        "reusedBy": null
       }
@@ -40445,17 +40445,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 28.290999999999997,
+     "wallSec": 95.94,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 9.588,
+       "wallSec": 22.642,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 18.703,
+       "wallSec": 73.298,
        "reused": false,
        "reusedBy": null
       }
@@ -41089,17 +41089,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 13.534,
+     "wallSec": 55.632000000000005,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 4.48,
+       "wallSec": 26.986,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 9.054,
+       "wallSec": 28.646,
        "reused": false,
        "reusedBy": null
       }
@@ -41637,17 +41637,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 10.4,
+     "wallSec": 21.256,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 3.428,
+       "wallSec": 5.997,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 6.972,
+       "wallSec": 15.259,
        "reused": false,
        "reusedBy": null
       }
@@ -43309,17 +43309,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 129.244,
+     "wallSec": 292.615,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 43.279,
+       "wallSec": 78.445,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 85.965,
+       "wallSec": 214.17,
        "reused": false,
        "reusedBy": null
       }
@@ -45319,11 +45319,11 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 34.111,
+     "wallSec": 109.008,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 34.111,
+       "wallSec": 109.008,
        "reused": false,
        "reusedBy": null
       }
@@ -45813,17 +45813,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 3.782,
+     "wallSec": 8.733,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 1.283,
+       "wallSec": 3.252,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 2.499,
+       "wallSec": 5.481,
        "reused": false,
        "reusedBy": null
       }
@@ -46359,17 +46359,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 6.33,
+     "wallSec": 10.477,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 6.33,
+       "wallSec": 10.477,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 12.427,
+       "wallSec": 22.061,
        "reused": true,
        "reusedBy": "reuse-dt2"
       },
@@ -46380,8 +46380,8 @@
        "reusedBy": "reuse"
       }
      ],
-     "reusedSec": 43.254999999999995,
-     "reusedH2Sec": 12.427,
+     "reusedSec": 52.888999999999996,
+     "reusedH2Sec": 22.061,
      "reusedH4Sec": 30.827999999999996
     },
     "regenSteps": [
@@ -47179,17 +47179,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 3.872,
+     "wallSec": 6.795,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 3.872,
+       "wallSec": 6.795,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 7.306,
+       "wallSec": 14.666,
        "reused": true,
        "reusedBy": "reuse-dt2"
       },
@@ -47200,9 +47200,9 @@
        "reusedBy": "reuse"
       }
      ],
-     "reusedSec": 25.761,
-     "reusedH2Sec": 7.306,
-     "reusedH4Sec": 18.455
+     "reusedSec": 33.120999999999995,
+     "reusedH2Sec": 14.666,
+     "reusedH4Sec": 18.454999999999995
     },
     "regenSteps": [
      {
@@ -49460,17 +49460,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 6.365,
+     "wallSec": 9.587,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 2.067,
+       "wallSec": 3.409,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 4.298,
+       "wallSec": 6.178,
        "reused": false,
        "reusedBy": null
       }
@@ -50969,17 +50969,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 4.321,
+     "wallSec": 6.0969999999999995,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 1.467,
+       "wallSec": 2.162,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 2.854,
+       "wallSec": 3.935,
        "reused": false,
        "reusedBy": null
       }
@@ -51440,17 +51440,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 2.034,
+     "wallSec": 4.192,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 0.769,
+       "wallSec": 1.582,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 1.265,
+       "wallSec": 2.61,
        "reused": false,
        "reusedBy": null
       }
@@ -53987,17 +53987,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 29.151999999999997,
+     "wallSec": 71.803,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 9.697,
+       "wallSec": 26.498,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 19.455,
+       "wallSec": 45.305,
        "reused": false,
        "reusedBy": null
       }
@@ -62013,17 +62013,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 1.107,
+     "wallSec": 1.5259999999999998,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 0.374,
+       "wallSec": 0.509,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 0.733,
+       "wallSec": 1.017,
        "reused": false,
        "reusedBy": null
       }
@@ -62787,17 +62787,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 0.111,
+     "wallSec": 0.319,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 0.053,
+       "wallSec": 0.138,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 0.058,
+       "wallSec": 0.181,
        "reused": false,
        "reusedBy": null
       }
@@ -66813,17 +66813,17 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 3.936,
+     "wallSec": 7.129,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 3.936,
+       "wallSec": 7.129,
        "reused": false,
        "reusedBy": null
       },
       {
        "tag": "dt/2",
-       "wallSec": 7.898,
+       "wallSec": 12.365,
        "reused": true,
        "reusedBy": "reuse-dt2"
       },
@@ -66834,9 +66834,9 @@
        "reusedBy": "reuse"
       }
      ],
-     "reusedSec": 23.583,
-     "reusedH2Sec": 7.898,
-     "reusedH4Sec": 15.684999999999999
+     "reusedSec": 28.05,
+     "reusedH2Sec": 12.365,
+     "reusedH4Sec": 15.685
     },
     "regenSteps": [
      {
@@ -67873,11 +67873,11 @@
    },
    "timing": {
     "calaudit": {
-     "wallSec": 78.794,
+     "wallSec": 125.847,
      "stages": [
       {
        "tag": "dt",
-       "wallSec": 78.794,
+       "wallSec": 125.847,
        "reused": false,
        "reusedBy": null
       }
@@ -74766,7 +74766,7 @@
    "since": "第284便c",
    "h2": {
     "n": 3,
-    "sec": 27.631
+    "sec": 49.092000000000006
    },
    "h4": {
     "n": 3,

@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第289便a",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:31:50.766Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T14:54:19.439Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -18,37 +18,37 @@
     "file": "tests/exp-w289a-weakfield.mjs",
     "bytes": 14549,
     "sha256": "40b326bc003ee6170017d4c2c96c50a8fa03d3657eac8b93464d06584503f5bc",
-    "mtime": "2026-12-23T23:38:29.622Z"
+    "mtime": "2026-12-25T08:08:48.427Z"
    },
    {
     "file": "tests/lib-w289a-weakfield.mjs",
     "bytes": 15203,
     "sha256": "69319a54cf4a183062339d571aa0e7bcaa51182295e8fcca891bb0984c3a5f47",
-    "mtime": "2026-12-23T23:38:29.678Z"
+    "mtime": "2026-12-25T08:08:48.480Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    }
   ],
   "codeSha256": "838874de94dd6add7e403cf065d06efc0283ef770089fcb71a1fa20a2876a75d",
@@ -98,9 +98,9 @@
    ],
    "names": 1341,
    "segments": 1172,
-   "closureShare": 0.2783
+   "closureShare": 0.2776
   },
-  "scopeSha256": "002598b3b2262346b31e483c460e38dba767eb28791976cf86b28c09c416f771",
+  "scopeSha256": "4fb62d6754f3f38613113619258fd3bbf2820449d2dc6dec5d0be383b7a6afea",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -423,7 +423,7 @@
     "end": "maxSteps",
     "steps": 200000,
     "secondOrderRef": 0.00002945243112740431,
-    "wallSec": 0.031
+    "wallSec": 0.038
    },
    {
     "b": 20000,
@@ -435,7 +435,7 @@
     "end": "maxSteps",
     "steps": 200000,
     "secondOrderRef": 0.000014726215563702155,
-    "wallSec": 0.024
+    "wallSec": 0.028
    }
   ],
   "clocksOk": true,
@@ -491,10 +491,10 @@
   "frameDefault": "pull"
  },
  "census": {
-  "n": 195,
+  "n": 197,
   "tally": {
    "active:default(pull)": 4,
-   "active:pull": 25,
+   "active:pull": 27,
    "active:share": 101,
    "retired:default(pull)": 2,
    "retired:pull": 16,
@@ -595,5 +595,5 @@
   "shapiroMicros": 281.01037643046584
  },
  "recordNote": "HP.grSI() の式レベル出力の引用(🛰 grcal —— 再測ではない)",
- "elapsedS": 0.931
+ "elapsedS": 1.089
 }

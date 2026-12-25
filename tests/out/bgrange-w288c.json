@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第288便c",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:31:06.119Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T14:53:48.230Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -18,25 +18,25 @@
     "file": "tests/exp-w288c-bgrange.mjs",
     "bytes": 18416,
     "sha256": "4d507e3c64f6ac3fa9521017b10f8714cea9d3cf6b54eaa8059743dcc13720a0",
-    "mtime": "2026-12-23T23:38:29.622Z"
+    "mtime": "2026-12-25T08:08:48.427Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    }
   ],
   "codeSha256": "16a25462df0c7b764dcd5c9fe3e8c886635f98e7be8469ad739c0bdc655b8ff4",
@@ -75,9 +75,9 @@
    "abBody": false,
    "names": 1339,
    "segments": 1170,
-   "closureShare": 0.2779
+   "closureShare": 0.2772
   },
-  "scopeSha256": "0feebb5629da41814a17ce95e22745edb197850e109f8c9fd6bec7b3864a59a6",
+  "scopeSha256": "9c2e367770dd2ce6713b4eddf5c58f47cbe24fb00823f5b8fd483b2dcdc87275",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -274,7 +274,7 @@
   "ok": true
  },
  "census": {
-  "nPresets": 195,
+  "nPresets": 197,
   "timeContract": [
    "charonGeoToy3"
   ],
@@ -329,7 +329,7 @@
   "declHist": true,
   "charonBitSameNow": false
  },
- "elapsedS": 5.133,
+ "elapsedS": 7.837,
  "fingerprintHist": {
   "restored": {
    "lambdaPN": 1,
