@@ -3,7 +3,7 @@
  "libVersion": "w309a-invsq-lib-1",
  "generator": "tests/exp-w309a-invsq.mjs",
  "target": "beta/index.html",
- "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+ "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
  "ruling": "原仮定者の裁定(第103報)正確な引きずり(修正版)①球体による引きずり ②各引きずりは慣性決定力(質量に比例・距離の二乗に反比例)に比例しトータルの慣性決定力(背景・自分自身の体積平均を含む)で割る ③球の半径は dragCore の半径 ⑤回転は引きずる側の球の近い側と遠い側の移動の差分 ⑥軸は引きずられる側の球の近い側と遠い側の回転引きずりの差分 ⑦鏡映の向き ⑧軸方向で弱い・第104報 AN363(dragCore の既定)・決断事項 AN359・AN363・統括の検証項目 R218",
  "invSqVersion": "w310a-invsq-wbg0-1",
  "invSqLaw": "invsq-ball-total-ratio",
@@ -2406,55 +2406,55 @@
  "ok": true,
  "timing": {
   "Q": {
-   "wallSec": 0.691
+   "wallSec": 1.675
   },
   "P": {
-   "wallSec": 0.006
+   "wallSec": 0.01
   },
   "A": {
-   "wallSec": 0.229
+   "wallSec": 0.328
   },
   "E": {
-   "wallSec": 0.286
+   "wallSec": 0.463
   },
   "T": {
-   "wallSec": 0.036
+   "wallSec": 0.028
   },
   "B": {
-   "wallSec": 0.096
+   "wallSec": 0.163
   },
   "D": {
-   "wallSec": 0.136
+   "wallSec": 0.208
   },
   "G": {
-   "wallSec": 0.045
+   "wallSec": 0.047
   }
  },
- "elapsedS": 2.857,
+ "elapsedS": 4.688,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第309便a",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:43:40.181Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T15:28:40.601Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    },
    {
     "file": "tests/data-w315c-legacy7.json",
     "bytes": 194518,
     "sha256": "e724f91935066ce8205f01ad755e0e9c8eef957202c25ffbe72bdf82d19f060a",
-    "mtime": "2026-12-23T23:38:29.589Z"
+    "mtime": "2026-12-25T08:08:48.385Z"
    },
    {
     "file": "tests/out/bevel-w308a.json",
     "bytes": 87046,
     "sha256": "3b34b36341d17e5387780c8431345f1d90dbac574bfa4f08c3e486e9cba050ae",
-    "mtime": "2026-12-23T23:38:29.746Z"
+    "mtime": "2026-12-25T08:08:48.553Z"
    }
   ],
   "code": [
@@ -2462,61 +2462,61 @@
     "file": "tests/exp-w309a-invsq.mjs",
     "bytes": 42107,
     "sha256": "f9d577f67f470cf213372c4c5994273d016641c7f6aa5148da3e1f1b3e4dd3cb",
-    "mtime": "2026-12-23T23:38:29.634Z"
+    "mtime": "2026-12-25T08:08:48.435Z"
    },
    {
     "file": "tests/lib-w315c-legacy7.mjs",
     "bytes": 6556,
     "sha256": "a375d959d4f13ff833938bb0b3c63b1c059428f616b69d95bfb1a6f0140072fe",
-    "mtime": "2026-12-23T23:38:29.682Z"
+    "mtime": "2026-12-25T08:08:48.481Z"
    },
    {
     "file": "tests/lib-w320d-rulebooks.mjs",
     "bytes": 1726,
     "sha256": "c7cb484c8a577d4cf241b0a8e297bf6abe09a52747ec4bc95e78651698f8b201",
-    "mtime": "2026-12-23T23:38:29.682Z"
+    "mtime": "2026-12-25T08:08:48.486Z"
    },
    {
     "file": "tests/lib-w309a-invsq.mjs",
     "bytes": 12684,
     "sha256": "729de95a0832192ce777f8546c97b430727c4c0df9a20ace3dfc7158637f0bf9",
-    "mtime": "2026-12-23T23:38:29.682Z"
+    "mtime": "2026-12-25T08:08:48.481Z"
    },
    {
     "file": "tests/lib-w307a-sphereaxial.mjs",
     "bytes": 9620,
     "sha256": "b536fac7acc6c391b3841b0a8c8fdba86a89a56e07a5d834225bbc0e1d14e7c5",
-    "mtime": "2026-12-23T23:38:29.678Z"
+    "mtime": "2026-12-25T08:08:48.481Z"
    },
    {
     "file": "tests/exp-w307c-spindecomp.mjs",
     "bytes": 38232,
     "sha256": "e84b16a251259c233f7abd9cb9dbb106a1e234f471ef37d48deb3b0e3dd02919",
-    "mtime": "2026-12-23T23:38:29.634Z"
+    "mtime": "2026-12-25T08:08:48.435Z"
    },
    {
     "file": "tests/lib-w307c-spindecomp.mjs",
     "bytes": 21642,
     "sha256": "b85c637036e8b56c65db0c2e898aa7d807e2edb590fea4468b8a998b7b72ac7c",
-    "mtime": "2026-12-23T23:38:29.678Z"
+    "mtime": "2026-12-25T08:08:48.481Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    }
   ],
   "codeSha256": "fc74be28f15e9015b7eb82e67809451d85a2c4c3a11b9c0728f7bf30b8729098",
@@ -2569,9 +2569,9 @@
    "abBody": false,
    "names": 1368,
    "segments": 1199,
-   "closureShare": 0.2849
+   "closureShare": 0.2841
   },
-  "scopeSha256": "169e277fec4a859da8f38eb9e382c6a8141139246a6cddfd8108ffec54240647",
+  "scopeSha256": "ad9cd443ed50046e09e4c6d102d8860c8ad5f6f60cd0098300c906a216373b0e",
   "scopeComplete": true,
   "inputsStable": [
    {

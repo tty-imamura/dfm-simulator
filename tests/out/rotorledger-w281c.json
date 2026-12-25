@@ -3,20 +3,20 @@
   "provenanceVersion": "w272e-1",
   "wave": "第281便c",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:43:54.293Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T15:29:02.780Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    },
    {
     "file": "tests/fixtures/retired-w283b.json",
     "bytes": 140346,
     "sha256": "fb3f123dd3f5e3587976f83bfc14892b1119f29cc20494f063ecfccd52ae8712",
-    "mtime": "2026-12-23T23:38:29.665Z"
+    "mtime": "2026-12-25T08:08:48.463Z"
    }
   ],
   "code": [
@@ -24,25 +24,25 @@
     "file": "tests/exp-w281c-rotorledger.mjs",
     "bytes": 11406,
     "sha256": "b798e540d1d48601cdf31f6dd48fa858dd4f2799eb705bbf22aab16a4aacd6f5",
-    "mtime": "2026-12-23T23:38:29.618Z"
+    "mtime": "2026-12-25T08:08:48.421Z"
    },
    {
     "file": "tests/lib-w281c-rotorledger.mjs",
     "bytes": 12812,
     "sha256": "b9e66190d5afb7a69dbf576a1bfde5b19fc369147873da4640e70c2e71fec968",
-    "mtime": "2026-12-23T23:38:29.678Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    }
   ],
   "codeSha256": "e1af05a1ae20a09aa021bff24b5ec0255881edd286bdc5d618a147fa4aec7b94",
@@ -65,9 +65,9 @@
    "abBody": false,
    "names": 1340,
    "segments": 1171,
-   "closureShare": 0.2782
+   "closureShare": 0.2775
   },
-  "scopeSha256": "3636895f3372e84bd80c061e9b7cf287259a60d8042a2d05750eeba4a3eaf927",
+  "scopeSha256": "7a7b88a69573a3490a41aa352256a81a51c01fdfd0b5b6a1c45b6ef5ee10f65b",
   "scopeComplete": true
  },
  "note": "条件付き台帳(仮定の 3 シナリオ)と η 対照(仮説)。観測との一致や検出を主張しない。較正母集団に入れない。🛞 の既定は追加 0(現状)。",
@@ -314,6 +314,6 @@
   "ratio2x": 2.0067164757942177,
   "ratio4x": 4.040636351480498
  },
- "headlessMs": 130,
+ "headlessMs": 170,
  "headlessErrors": 0
 }

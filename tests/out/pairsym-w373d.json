@@ -3,7 +3,7 @@
  "libVersion": "w373d-pair-lib-1",
  "generator": "tests/exp-w373d-pairsym.mjs",
  "target": "beta/index.html",
- "targetSha256": "7ce8280e130b66a57507cb5f59cd167e299a30ba643cb5a1518bd59fbf73ccf8",
+ "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
  "notClaim": [
   "連星の観測との照合ではない",
   "対称の置き方が正しい、とは言わない(置き方の選びは仮定)",
@@ -230,21 +230,21 @@
  "ok": true,
  "pageErrors": [],
  "timing": {
-  "wallSec": 20.129
+  "wallSec": 24.986
  },
- "elapsedS": 21.253,
+ "elapsedS": 26.617,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第373便d",
   "target": "beta/index.html",
-  "targetSha256": "7ce8280e130b66a57507cb5f59cd167e299a30ba643cb5a1518bd59fbf73ccf8",
-  "generatedAt": "2026-12-24T00:20:38.201Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T15:28:07.990Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7904145,
-    "sha256": "7ce8280e130b66a57507cb5f59cd167e299a30ba643cb5a1518bd59fbf73ccf8",
-    "mtime": "2026-12-24T00:20:16.166Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -252,61 +252,61 @@
     "file": "tests/exp-w373d-pairsym.mjs",
     "bytes": 7720,
     "sha256": "7a2dc5195e8c51467eee09e9205d52b800fff17be41a37981a3020b23bdb817b",
-    "mtime": "2026-12-24T00:20:16.182Z"
+    "mtime": "2026-12-25T08:08:48.461Z"
    },
    {
     "file": "tests/lib-w373d-pair.mjs",
     "bytes": 5264,
     "sha256": "0719abcdc4f540e3866c8a2b466909ebc69d2fdc28ddbdc8be9bc9ce198e5af1",
-    "mtime": "2026-12-24T00:20:16.182Z"
+    "mtime": "2026-12-25T08:08:48.537Z"
    },
    {
     "file": "tests/exp-w321b-geo3bin.mjs",
     "bytes": 39757,
     "sha256": "9d0506661ab1a375af509e4b5bb7f8946f2aca84488856c190f23d2d5c79bde3",
-    "mtime": "2026-12-23T23:38:27.518Z"
+    "mtime": "2026-12-25T08:08:48.442Z"
    },
    {
     "file": "tests/lib-w321b-geo3bin.mjs",
     "bytes": 18517,
     "sha256": "ddc1e49f5929b4bb1115ee83e19705d7ac476ca494c3b33444a24b3442733278",
-    "mtime": "2026-12-23T23:38:27.558Z"
+    "mtime": "2026-12-25T08:08:48.486Z"
    },
    {
     "file": "tests/lib-w322b-binbooks.mjs",
     "bytes": 12239,
     "sha256": "08d0e68a4afe1f9f669e3dbb21aff5363d7268bec5c6797943d38c73b744aaec",
-    "mtime": "2026-12-23T23:38:27.558Z"
+    "mtime": "2026-12-25T08:08:48.487Z"
    },
    {
     "file": "tests/lib-w304e-apsis.mjs",
     "bytes": 13145,
     "sha256": "10a7133bcd289d70ecdd85fbcc10543b7291119ca83a5d51972d94ca216d43f8",
-    "mtime": "2026-12-23T23:38:27.554Z"
+    "mtime": "2026-12-25T08:08:48.481Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:27.546Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:27.542Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:27.550Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-23T23:38:27.574Z"
+    "mtime": "2026-12-25T08:08:48.494Z"
    }
   ],
   "codeSha256": "410573962ee15d8e1e35343365a25fe2c93b1ecba894bdb21165f566f860f278",
@@ -414,7 +414,7 @@
    ],
    "names": 1362,
    "segments": 1193,
-   "closureShare": 0.2828
+   "closureShare": 0.2816
   },
   "scopeSha256": "254bcf2ad5bdd0fb03316cfb87fa0a44aca683ac61a7f1adbd4907e45f3312df",
   "scopeComplete": true,

@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第276便a",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:43:52.468Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T15:28:59.855Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -18,13 +18,13 @@
     "file": "tests/exp-w276a-d0audit2.mjs",
     "bytes": 32888,
     "sha256": "36d8efe95cf779132279d5632e9cabf30e194569a085ca70badbe9d753360298",
-    "mtime": "2026-12-23T23:38:29.618Z"
+    "mtime": "2026-12-25T08:08:48.420Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    }
   ],
   "codeSha256": "4dada9df8e6273aac07dde09603c052f2fd2db1aabc77d1252dd67f071a96c3b",
@@ -58,7 +58,7 @@
   "ok": true
  },
  "sites": {
-  "total": 642,
+  "total": 644,
   "groups": 79,
   "byReplaceable": {
    "n/a": 18,
@@ -79,9 +79,9 @@
     "key": "(top-level) :: -",
     "topFn": "(top-level)",
     "innerDef": null,
-    "n": 287,
+    "n": 289,
     "tokens": {
-     "D0": 248,
+     "D0": 250,
      "D0pull": 38,
      "frameWeightPow": 1
     },
@@ -280,86 +280,88 @@
      24778,
      24804,
      24829,
-     24909,
-     24913,
-     24917,
-     25013,
-     25017,
-     25164,
-     25167,
-     25312,
-     25315,
-     25422,
-     25425,
-     25515,
-     25518,
-     25566,
-     25611,
-     25657,
-     25724,
+     24855,
+     24878,
+     24959,
+     24963,
+     24967,
+     25063,
+     25067,
+     25214,
+     25217,
+     25362,
+     25365,
+     25472,
+     25475,
+     25565,
+     25568,
+     25616,
+     25661,
+     25707,
      25774,
-     25814,
-     25853,
-     25901,
-     25957,
-     26084,
-     26160,
+     25824,
+     25864,
+     25903,
+     25951,
+     26007,
+     26134,
      26210,
-     26304,
-     26433,
+     26260,
+     26354,
      26483,
-     26508,
      26533,
-     26600,
-     26631,
-     26677,
-     26732,
-     26780,
-     26824,
-     26867,
-     26927,
-     26982,
-     27029,
-     27093,
-     27141,
+     26558,
+     26583,
+     26650,
+     26681,
+     26727,
+     26782,
+     26830,
+     26874,
+     26917,
+     26977,
+     27032,
+     27079,
+     27143,
      27191,
-     27243,
-     48116,
-     48132,
-     48134,
-     48150,
-     48152,
-     48173,
-     48175,
-     48216,
-     48219,
-     48247,
-     51890,
-     51932,
-     51968,
+     27241,
+     27293,
+     48169,
+     48185,
+     48187,
+     48203,
+     48205,
+     48226,
+     48228,
+     48269,
+     48272,
+     48300,
+     51943,
      51985,
-     52013,
-     52064,
-     52101,
-     52130,
-     52152,
-     52155,
-     52165,
-     52175,
-     52178,
-     52189,
-     52213,
-     52279,
-     52319,
-     52348,
-     52374,
-     52421,
-     52446,
-     52478,
-     52525,
-     52590,
-     52628,
-     67267
+     52021,
+     52038,
+     52066,
+     52117,
+     52154,
+     52183,
+     52205,
+     52208,
+     52218,
+     52228,
+     52231,
+     52242,
+     52266,
+     52332,
+     52372,
+     52401,
+     52427,
+     52474,
+     52499,
+     52531,
+     52578,
+     52643,
+     52681,
+     67334
     ],
     "evidence": [
      "params:{D0:\"背景決定力 D₀\", q:\"引きずり減衰 q\", kRep:\"スピン斥力 kRep\", muF:\"摩擦→スピン変換 muF\", gammaN:\"衝突減衰 γn\", kappaS:\"スピン拡散 S_k\", kappaT:\"時空係数 X_k\", cLight:\"基準光速 c_0\", G:\"基準重力 G_0\", bM:\"ウィーン定数 b_m\", etaRad:\"放射冷却 η_ra",
@@ -385,13 +387,13 @@
      "frameWeightPow": 1
     },
     "lines": [
-     54069,
-     54070,
-     54071,
-     54072,
-     54084,
-     54093,
-     54168
+     54136,
+     54137,
+     54138,
+     54139,
+     54151,
+     54160,
+     54235
     ],
     "evidence": [
      "let D0=o.D0;",
@@ -418,12 +420,12 @@
      "D0": 6
     },
     "lines": [
-     58511,
-     58513,
-     58529,
-     58530,
-     58534,
-     58550
+     58578,
+     58580,
+     58596,
+     58597,
+     58601,
+     58617
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -449,11 +451,11 @@
      "D0pull": 2
     },
     "lines": [
-     33525,
-     33530,
-     33533,
-     33534,
-     33583
+     33577,
+     33582,
+     33585,
+     33586,
+     33635
     ],
     "evidence": [
      "const pw=frameWeightPow(p), pull=frameWeightIsPull(p);   // 第262便d: share は p=1 をそのまま返す(番兵 0 は廃止)",
@@ -479,12 +481,12 @@
      "D0": 7
     },
     "lines": [
-     34057,
-     34063,
-     34079,
-     34120,
-     34121,
-     34144
+     34109,
+     34115,
+     34131,
+     34172,
+     34173,
+     34196
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -510,11 +512,11 @@
      "D0pull": 2
     },
     "lines": [
-     54312,
-     54316,
-     54317,
-     54318,
-     54319
+     54379,
+     54383,
+     54384,
+     54385,
+     54386
     ],
     "evidence": [
      "const p=(o.p===undefined)? (p0? (frameWeightIsPull(p0)? frameWeightPow(p0) : GALMESH_P_DEFAULT) : GALMESH_P_DEFAULT) : Number(o.p);",
@@ -540,11 +542,11 @@
      "D0pull": 2
     },
     "lines": [
-     54907,
-     54911,
-     54912,
-     54913,
-     54914
+     54974,
+     54978,
+     54979,
+     54980,
+     54981
     ],
     "evidence": [
      "const p=(o.p===undefined)? (p0? (frameWeightIsPull(p0)? frameWeightPow(p0) : GALMESH_P_DEFAULT) : GALMESH_P_DEFAULT) : Number(o.p);",
@@ -596,11 +598,11 @@
      "D0": 10
     },
     "lines": [
-     54433,
-     54434,
-     54435,
-     54484,
-     54485
+     54500,
+     54501,
+     54502,
+     54551,
+     54552
     ],
     "evidence": [
      "const chi=(D0===Infinity)? 0 : ((W+D0>0)? W/(W+D0) : 0);",
@@ -624,11 +626,11 @@
      "D0": 10
     },
     "lines": [
-     56599,
-     56600,
-     56601,
-     56640,
-     56649
+     56666,
+     56667,
+     56668,
+     56707,
+     56716
     ],
     "evidence": [
      "let Nx=D0*ubg[0], Ny=D0*ubg[1];",
@@ -654,11 +656,11 @@
      "frameWeightPow": 2
     },
     "lines": [
-     57269,
-     57270,
-     57274,
-     57283,
-     57284
+     57336,
+     57337,
+     57341,
+     57350,
+     57351
     ],
     "evidence": [
      "const D0u=pull? ((p.D0pull!==undefined)? p.D0pull : p.D0) : p.D0;",
@@ -685,10 +687,10 @@
      "D0": 4
     },
     "lines": [
-     64737,
-     64738,
-     64743,
-     64745
+     64804,
+     64805,
+     64810,
+     64812
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -714,9 +716,9 @@
      "D0pull": 2
     },
     "lines": [
-     40955,
-     40956,
-     40967
+     41007,
+     41008,
+     41019
     ],
     "evidence": [
      "const p=S.params, pw=frameWeightPow(p), eps=p.softening, eps2=eps*eps;",
@@ -743,10 +745,10 @@
      "D0": 2
     },
     "lines": [
-     57544,
-     57545,
-     57549,
-     57647
+     57611,
+     57612,
+     57616,
+     57714
     ],
     "evidence": [
      "const pw=frameWeightPow(p), eps=p.softening, G=p.G;",
@@ -773,9 +775,9 @@
      "D0": 3
     },
     "lines": [
-     57756,
-     57758,
-     57792
+     57823,
+     57825,
+     57859
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -800,9 +802,9 @@
      "D0pull": 2
     },
     "lines": [
-     38141,
-     38142,
-     38179
+     38193,
+     38194,
+     38231
     ],
     "evidence": [
      "const p=S.params, kU=2*p.kappaT, eps=p.softening, eps2=eps*eps, q=p.q, c0=p.cLight, D0=p.D0, kF=p.kFrame;",
@@ -829,9 +831,9 @@
      "D0": 2
     },
     "lines": [
-     40282,
-     40283,
-     40288
+     40334,
+     40335,
+     40340
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -856,9 +858,9 @@
      "D0pull": 2
     },
     "lines": [
-     53993,
-     53994,
-     53999
+     54060,
+     54061,
+     54066
     ],
     "evidence": [
      "const p=T.params, kU=2*p.kappaT, eps=p.softening, eps2=eps*eps, q=p.q, c0=p.cLight, D0=p.D0, kF=p.kFrame;",
@@ -882,11 +884,11 @@
      "D0": 7
     },
     "lines": [
-     56781,
-     56784,
-     56786,
-     56843,
-     56866
+     56848,
+     56851,
+     56853,
+     56910,
+     56933
     ],
     "evidence": [
      "const D0=(o.D0===undefined)? 0 : Number(o.D0);",
@@ -912,9 +914,9 @@
      "D0pull": 2
     },
     "lines": [
-     57051,
-     57052,
-     57053
+     57118,
+     57119,
+     57120
     ],
     "evidence": [
      "const pw=frameWeightPow(p);",
@@ -941,9 +943,9 @@
      "D0": 2
     },
     "lines": [
-     58621,
-     58622,
-     58676
+     58688,
+     58689,
+     58743
     ],
     "evidence": [
      "const pw=frameWeightPow(p), eps=p.softening, eps2=eps*eps;",
@@ -995,8 +997,8 @@
      "D0": 4
     },
     "lines": [
-     38051,
-     38052
+     38103,
+     38104
     ],
     "evidence": [
      "D0u:frameWeightIsPull(pp)? ((pp.D0pull!==undefined)? pp.D0pull : pp.D0) : pp.D0,   // 第241便(第242便: 既定 pull・一般指数。第252便a: D0pull の意味統一 — 未宣言=D₀ へフォールバック/明示値はその値〔0 を含む〕)",
@@ -1019,11 +1021,11 @@
      "D0": 6
     },
     "lines": [
-     54231,
-     54232,
-     54233,
-     54235,
-     54237
+     54298,
+     54299,
+     54300,
+     54302,
+     54304
     ],
     "evidence": [
      "const A=Number(o.A), D0=Number(o.D0), p=Number(o.p), s=Number(o.s);",
@@ -1047,8 +1049,8 @@
      "D0": 6
     },
     "lines": [
-     57314,
-     57315
+     57381,
+     57382
     ],
     "evidence": [
      "const D0=(o.D0===undefined || o.D0===null)? 0 : Number(o.D0);",
@@ -1071,8 +1073,8 @@
      "D0": 6
     },
     "lines": [
-     67169,
-     67180
+     67236,
+     67247
     ],
     "evidence": [
      "const m0=dfmSpaceMeshState(anchor,T,(o.D0!==undefined)? {D0:o.D0} : undefined);",
@@ -1098,7 +1100,7 @@
      "D0": 1
     },
     "lines": [
-     33408
+     33460
     ],
     "evidence": [
      "const pw=frameWeightPow(p), D0p=(p.D0pull!==undefined)? p.D0pull : p.D0;"
@@ -1121,8 +1123,8 @@
      "D0p": 1
     },
     "lines": [
-     33667,
-     33672
+     33719,
+     33724
     ],
     "evidence": [
      "const M=dfmSpaceMeshState(A,S,(cf.D0!==undefined)? {D0:cf.D0} : undefined);",
@@ -1146,8 +1148,8 @@
      "D0p": 1
     },
     "lines": [
-     33821,
-     33825
+     33873,
+     33877
     ],
     "evidence": [
      "const M=dfmSpaceMeshState(A,S,(cf.D0!==undefined)? {D0:cf.D0} : undefined);",
@@ -1172,8 +1174,8 @@
      "D0": 1
     },
     "lines": [
-     37747,
-     37750
+     37799,
+     37802
     ],
     "evidence": [
      "const pull=(fw===undefined)||(fw===\"pull\")||(fw===\"pull3\")||(fw===\"pull4\"), D0p=(p.D0pull!==undefined)? p.D0pull : p.D0;   // 第252便a: 意味統一(未宣言=D₀ / 明示値はその値。0 も真の 0)",
@@ -1196,8 +1198,8 @@
      "D0": 5
     },
     "lines": [
-     52876,
-     52885
+     52929,
+     52938
     ],
     "evidence": [
      "function dfmBinaryChi(mA,mB,a,D0,eps,p){",
@@ -1220,9 +1222,9 @@
      "D0": 5
     },
     "lines": [
-     56568,
-     56581,
-     56582
+     56635,
+     56648,
+     56649
     ],
     "evidence": [
      "const D0=(o.D0===undefined)? 0 : Number(o.D0);",
@@ -1247,9 +1249,9 @@
      "D0p": 1
     },
     "lines": [
-     35425,
-     35526,
-     35527
+     35477,
+     35578,
+     35579
     ],
     "evidence": [
      "muF=p.muF, gammaN=p.gammaN, kappaS=p.kappaS, D0=p.D0, kFrame=p.kFrame,",
@@ -1273,8 +1275,8 @@
      "D0": 4
     },
     "lines": [
-     52863,
-     52864
+     52916,
+     52917
     ],
     "evidence": [
      "const D0=(o.D0>=0)? +o.D0 : 2, C=(o.shell===\"gas\")? ((o.gasCoh!==undefined)? +o.gasCoh : 1) : 1;",
@@ -1297,8 +1299,8 @@
      "D0": 4
     },
     "lines": [
-     52894,
-     52898
+     52947,
+     52951
     ],
     "evidence": [
      "const M=Number(o.M), h=Math.max(0,Number(o.h)), eps=(o.eps>0)? Number(o.eps) : 0, D0=(o.D0>=0)? Number(o.D0) : 0;",
@@ -1321,8 +1323,8 @@
      "D0": 4
     },
     "lines": [
-     52928,
-     52932
+     52981,
+     52985
     ],
     "evidence": [
      "const M=Number(o.M), D0=(o.D0>=0)? Number(o.D0) : 0, v=Number(o.v), bound=Number(o.bound);",
@@ -1345,8 +1347,8 @@
      "D0": 4
     },
     "lines": [
-     54985,
-     55003
+     55052,
+     55070
     ],
     "evidence": [
      "nd.chi=(D0===Infinity)? 0 : ((W+D0>0)? W/(W+D0) : 0);",
@@ -1369,8 +1371,8 @@
      "D0": 4
     },
     "lines": [
-     55440,
-     55441
+     55507,
+     55508
     ],
     "evidence": [
      "const D0=Number((o.D0===undefined)? 0 : o.D0);",
@@ -1393,8 +1395,8 @@
      "D0": 4
     },
     "lines": [
-     55527,
-     55542
+     55594,
+     55609
     ],
     "evidence": [
      "const p=ch.decl.p, D0=ch.decl.D0, eps2=ch.decl.eps*ch.decl.eps, hp=p/2, tauD=ch.decl.tauDrag;",
@@ -1417,9 +1419,9 @@
      "D0": 4
     },
     "lines": [
-     61024,
-     61104,
-     61132
+     61091,
+     61171,
+     61199
     ],
     "evidence": [
      "const eps=p.softening, eps2=eps*eps, G=p.G, q=p.q, kFrame=p.kFrame, D0=p.D0;",
@@ -1443,8 +1445,8 @@
      "D0": 4
     },
     "lines": [
-     64591,
-     64622
+     64658,
+     64689
     ],
     "evidence": [
      "p:(qo.p===undefined)?1:Number(qo.p), D0:(qo.D0===undefined)?0:Number(qo.D0),",
@@ -1468,8 +1470,8 @@
      "D0p": 1
     },
     "lines": [
-     64855,
-     64861
+     64922,
+     64928
     ],
     "evidence": [
      "const eps=p.softening, eps2=eps*eps, G=p.G, q=p.q, kFrame=p.kFrame, D0=p.D0;",
@@ -1493,8 +1495,8 @@
      "D0p": 1
     },
     "lines": [
-     36694,
-     36699
+     36746,
+     36751
     ],
     "evidence": [
      "const denom=S.params.D0+WB+S.sumW[i];",
@@ -1518,8 +1520,8 @@
      "D0pull": 1
     },
     "lines": [
-     48724,
-     48739
+     48777,
+     48792
     ],
     "evidence": [
      "const phO={G:G, D0:0.006, D0pull:3.24204e8/Math.pow(10, sc.M-2*sc.L), kFrame:1, q:q, softening:0.05, timeScale:timeScale, stepDt:stepDt, dispMag:dispMag};   // 第242便: pull 既定の背景 D0pull=3.24204×10⁸ kg/",
@@ -1543,7 +1545,7 @@
      "D0p": 3
     },
     "lines": [
-     52906
+     52959
     ],
     "evidence": [
      "const M=Number(o.M), d=Number(o.d), D0p=(o.D0p>=0)? Number(o.D0p) : 0, eps=(o.eps>0)? Number(o.eps) : 0, p=(o.p>0)? Number(o.p) : 2;"
@@ -1566,8 +1568,8 @@
      "D0": 1
     },
     "lines": [
-     57849,
-     57864
+     57916,
+     57931
     ],
     "evidence": [
      "const den=D0p+WB+fl.Wpull;",
@@ -1590,8 +1592,8 @@
      "D0p": 3
     },
     "lines": [
-     58390,
-     58393
+     58457,
+     58460
     ],
     "evidence": [
      "function dfmSpinPairFuse(S, BD, pin, x, y, m, pw, eps, G, D0p, C){",
@@ -1614,8 +1616,8 @@
      "D0": 3
     },
     "lines": [
-     64508,
-     64518
+     64575,
+     64585
     ],
     "evidence": [
      "const n=mm.length, eps2=o.eps*o.eps, pw=o.p, D0=o.D0, eta=o.eta;",
@@ -1638,7 +1640,7 @@
      "D0": 3
     },
     "lines": [
-     67198
+     67265
     ],
     "evidence": [
      "const m1=dfmSpaceMeshState(a,T,(tr.D0!==null)? {D0:tr.D0} : undefined);"
@@ -1660,7 +1662,7 @@
      "D0p": 2
     },
     "lines": [
-     33433
+     33485
     ],
     "evidence": [
      "const di=D0p+Wt[i], dj=D0p+Wt[j];"
@@ -1682,8 +1684,8 @@
      "D0": 2
     },
     "lines": [
-     37663,
-     37673
+     37715,
+     37725
     ],
     "evidence": [
      "const key=camX+\",\"+camY+\",\"+camScale+\",\"+cw+\",\"+hgt+\",\"+S.params.D0+\",\"+S.params.softening+",
@@ -1706,7 +1708,7 @@
      "D0": 2
     },
     "lines": [
-     46253
+     46306
     ],
     "evidence": [
      "(paramRowSync.D0||(paramRowSync.D0=[])).push(wbgRowSync);   // D₀ 行の同期・換算表示の総なめでも引き直す"
@@ -1728,8 +1730,8 @@
      "D0": 2
     },
     "lines": [
-     52939,
-     52943
+     52992,
+     52996
     ],
     "evidence": [
      "function dfmBinaryMassFactor(mAobs,mBobs,a,D0,eps,kFrame,p){",
@@ -1752,8 +1754,8 @@
      "D0": 2
     },
     "lines": [
-     52959,
-     52963
+     53012,
+     53016
     ],
     "evidence": [
      "function dfmBinaryMassFactorLinear(mAobs,mBobs,a,D0,eps,kFrame,p){",
@@ -1776,8 +1778,8 @@
      "D0": 2
     },
     "lines": [
-     57340,
-     57365
+     57407,
+     57432
     ],
     "evidence": [
      "const den=D0+W;",
@@ -1801,8 +1803,8 @@
      "D0": 1
     },
     "lines": [
-     57929,
-     57945
+     57996,
+     58012
     ],
     "evidence": [
      "const pw=frameWeightPow(p), eps=p.softening, eps2=eps*eps, G=p.G;",
@@ -1891,7 +1893,7 @@
      "D0": 1
     },
     "lines": [
-     33753
+     33805
     ],
     "evidence": [
      "const bgW=p.D0+WB, sumW=S.sumW, eps=p.softening, eps2=eps*eps;"
@@ -1913,7 +1915,7 @@
      "D0": 1
     },
     "lines": [
-     36772
+     36824
     ],
     "evidence": [
      "let w=S.params.D0; const eps=S.params.softening;"
@@ -1935,7 +1937,7 @@
      "D0": 1
     },
     "lines": [
-     37615
+     37667
     ],
     "evidence": [
      "return camX+\",\"+camY+\",\"+camScale+\",\"+cw+\",\"+ch+\",\"+sim.params.D0+\",\"+sim.params.softening+"
@@ -1957,7 +1959,7 @@
      "D0": 1
     },
     "lines": [
-     37693
+     37745
     ],
     "evidence": [
      "let wmax=sim.params.D0+0.001;"
@@ -1979,7 +1981,7 @@
      "frameWeightPow": 1
     },
     "lines": [
-     38024
+     38076
     ],
     "evidence": [
      "const p=S.params, pw=frameWeightPow(p), e2=p.softening*p.softening;"
@@ -2001,7 +2003,7 @@
      "frameWeightPow": 1
     },
     "lines": [
-     38078
+     38130
     ],
     "evidence": [
      "const rPl=frameWeightIsPull(pp), rPw=frameWeightPow(pp);   // 第241便(第242便: 既定 pull・一般指数)/第262便d: pull 判定は isPull・指数は pow(share も 1)"
@@ -2023,7 +2025,7 @@
      "D0": 1
     },
     "lines": [
-     38113
+     38165
     ],
     "evidence": [
      "const Wtot=O.D0+O.WB+_RF.w, Wu=O.D0u+O.WB+_RF.wu;   // 第240便: 随伴の分母は W′(既定は W と同値)/第241便: pull は D0pull"
@@ -2045,7 +2047,7 @@
      "D0": 1
     },
     "lines": [
-     38211
+     38263
     ],
     "evidence": [
      "sim.params.kappaT+\",\"+sim.params.cLight+\",\"+sim.params.D0+\",\"+sim.params.q+\",\"+"
@@ -2067,7 +2069,7 @@
      "D0pull": 1
     },
     "lines": [
-     44425
+     44478
     ],
     "evidence": [
      "if(!(s.physics.D0pull>0) && /DFM$|RealKF1$/.test(String(s.presetId||\"\"))) setTimeout(()=>notify(T(\"fwNoD0pull\"),8000),1200);"
@@ -2089,7 +2091,7 @@
      "frameWeightPow": 1
     },
     "lines": [
-     46220
+     46273
     ],
     "evidence": [
      "return {Wbg:w.Wbg, from:w.from, toy:t.toy, spinRead:t.spinRead, p:frameWeightPow(ph)};   // 第289便f: p = 採用した核の冪(単位 M/L^p)"
@@ -2111,7 +2113,7 @@
      "D0": 1
     },
     "lines": [
-     49137
+     49190
     ],
     "evidence": [
      "const ph1={G:k1.G, D0:0.1, kFrame:0, q:3, geoPN:1, lambdaPN:1, softening:0.05, timeScale:k1.timeScale, stepDt:k1.stepDt, dispMag:k1.dispMag, frameWeight:\"share\"};"
@@ -2133,7 +2135,7 @@
      "D0": 1
     },
     "lines": [
-     51512
+     51565
     ],
     "evidence": [
      "const bgW=p.D0+((S.box && S.boxA)? S.boxA.W : 0);   // tauUpdate と同じ「箱の決定力を足す」書き方"
@@ -2155,7 +2157,7 @@
      "D0": 1
     },
     "lines": [
-     52843
+     52896
     ],
     "evidence": [
      "function chiMassFactors(mA, mB, sep, D0, eps, C){"
@@ -2177,7 +2179,7 @@
      "D0": 1
     },
     "lines": [
-     52845
+     52898
     ],
     "evidence": [
      "const chi=(w)=>w/((D0||0)+w);"
@@ -2199,7 +2201,7 @@
      "D0p": 1
     },
     "lines": [
-     52910
+     52963
     ],
     "evidence": [
      "const w=M*wf(d), chi=w/(D0p+W+w), v=(o.v!==undefined)? Number(o.v) : 0, c=(o.c>0)? Number(o.c) : 0, res=(1-chi)*v;"
@@ -2221,7 +2223,7 @@
      "D0": 1
     },
     "lines": [
-     55485
+     55552
     ],
     "evidence": [
      "bond, kScale:kSc, gammaScale:gSc, D0, p, eps, drive:drv },"
@@ -2243,7 +2245,7 @@
      "D0": 1
     },
     "lines": [
-     56297
+     56364
     ],
     "evidence": [
      "function dfmMeshBlend(node,background,W,gradW,D0,Wdot){"
@@ -2265,7 +2267,7 @@
      "D0": 1
     },
     "lines": [
-     56311
+     56378
     ],
     "evidence": [
      "const Wv=Number(W), D=Number(D0), Wd=(Wdot===undefined || Wdot===null)? 0 : Number(Wdot);"
@@ -2287,7 +2289,7 @@
      "D0": 1
     },
     "lines": [
-     57171
+     57238
     ],
     "evidence": [
      "const g=dfmGalaxyMeshField(list,px,py,{p:pw, eps, D0:Wbg, unSource:srcM, unFit:\"affine\", bg:\"static\","
@@ -2309,7 +2311,7 @@
      "D0": 1
     },
     "lines": [
-     64384
+     64451
     ],
     "evidence": [
      "const bg=(Number(pp.D0)||0)+WB;"
