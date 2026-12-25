@@ -5,7 +5,10 @@
 //   読み口 dfmMMPhaseCount の主の規約 fieldDistance(決定力場に対して光が進んだ距離 ÷ 割る波長 —— 主は発光体の c/f₁)の門 4 つを足した(5a〜5d)。
 //   前の門(1a〜4)と、その床・幅は、1 つも変えていない。stretch(取り下げた定義(2026-12-21)の列)の 6・6・0 は、門 3 で見続ける。
 //   宣言の値(下の field の欄)は、走らせる前に置いた(declaredAt372b)。
-export const LIB_VERSION = 'w369m-mmphasedef-lib-2';
+// 第374便b(版 3 —— λ₀ の式の時計の因子に入れる速さを、光が進む方向の成分から、決定力場に対する全速さへ): λ₀ で割る列の、直交する腕だけが動く。
+//   門 5b に、λ₀ で割る列の宣言の値 2 組(主 = 全速さ・前の数え方 = 引数 clockSpeed:"component")を足した。c/f₁ で割る列と、ほかの門・床・幅は変えていない。
+//   宣言の値(recordHeld・recordHeldComponent)は、変えた頁の器を走らせる前に置いた(declaredAt374b)。
+export const LIB_VERSION = 'w369m-mmphasedef-lib-3';
 const U32 = Math.pow(2, -20);   // ulp_f32 の [8, 16) —— 腕 10 の座標の刻み
 export const DECL = Object.freeze({
   declaredAt: '2026-12-11T23:17Z',
@@ -25,7 +28,9 @@ export const DECL = Object.freeze({
   fieldMainN: 12,                                   // 5a: 装置が場に対して止まっている(ほぼ完全に引きずられている)—— 沿った腕も直交する腕も 12・差 0(ビット)
   fieldCmpN: 16, fieldCmpNp: 13.856406, fieldCmpDN: 2.143594, sixTol: 5e-7,   // 5b: 装置が場に対して動く、と置いた比べる列(印字の 6 桁)
   withdrawnN1219: 12, withdrawnNp1219: 10.392305,   // 5c: 取り下げた定義(2026-12-21)の 2026-12-19 の列(印字の 6 桁)
-  recordHeld: Object.freeze([23.094011, 17.888544, 5.205467]),     // 記録だけ: 光が保持する波長 λ₀ で割る数(沿った・直交・差)
+  declaredAt374b: '2026-12-25T08:47Z',
+  recordHeld: Object.freeze([23.094011, 16.000000, 7.094011]),     // 5b: 光が保持する波長 λ₀ で割る数(沿った・直交・差)—— 時計の因子は全速さ
+  recordHeldComponent: Object.freeze([23.094011, 17.888544, 5.205467]),   // 5b: 前の数え方(時計の因子に、光が進む方向の成分)
   recordProper: Object.freeze([13.856406, 12.000000, 1.856406]),   // 記録だけ: 発光体の時計(当事者時間)で数えた列
 });
 export const relOf = (a, b) => Math.abs(a / b - 1);
@@ -49,7 +54,10 @@ export function gatesOf(J) {
     g3p_classicalMedium: M.cm.same === true && M.cm.name === 'classicalMedium' && M.cm.nameOld === 'classicalMedium' && Math.abs(M.cm.dN - D.cmDN) < D.cmTol,
     g4_arrival: relOf(M.dt.dtExact, D.dtWant) <= D.dtRelTol,
     g5a_fieldMain: Object.is(M.field.main.N, D.fieldMainN) && Object.is(M.field.main.Np, D.fieldMainN) && Object.is(M.field.main.dN, 0),
-    g5b_fieldCompare: Object.is(M.field.cmp.N, D.fieldCmpN) && Math.abs(M.field.cmp.Np - D.fieldCmpNp) <= D.sixTol && Math.abs(M.field.cmp.dN - D.fieldCmpDN) <= D.sixTol,
+    g5b_fieldCompare: Object.is(M.field.cmp.N, D.fieldCmpN) && Math.abs(M.field.cmp.Np - D.fieldCmpNp) <= D.sixTol && Math.abs(M.field.cmp.dN - D.fieldCmpDN) <= D.sixTol
+      && M.field.clockSpeed === 'full' && M.field.cmpComponent.clockSpeed === 'component'
+      && ['NHeld', 'NpHeld', 'dNHeld'].every((k, i) => Math.abs(M.field.cmp[k] - D.recordHeld[i]) <= D.sixTol && Math.abs(M.field.cmpComponent[k] - D.recordHeldComponent[i]) <= D.sixTol)
+      && Object.is(M.field.cmp.NHeld, M.field.cmpComponent.NHeld) && ['N', 'Np', 'dN'].every((k) => Object.is(M.field.cmp[k], M.field.cmpComponent[k])),
     g5c_withdrawn: Object.is(M.field.st6.N, 12) && Object.is(M.field.st6.Np, 12) && Object.is(M.field.st6.dN, 0) && M.field.st6.match === true
       && Math.abs(M.field.cmp.N1219 - D.withdrawnN1219) <= D.sixTol && Math.abs(M.field.cmp.Np1219 - D.withdrawnNp1219) <= D.sixTol,
     g5d_main: M.field.defaultRule === 'fieldDistance' && M.field.divisor === 'emitter' && Object.is(M.field.cmp.N, M.field.cmp.NEmitter),
@@ -70,6 +78,7 @@ export function tableOf(J) {
     stretch: [M.stretch.N, M.stretch.Np, M.stretch.dN], cm: [M.cm.N, M.cm.Np, M.cm.dN], dtExact: M.dt.dtExact, N: M.eq.N1,
     fieldMain: [M.field.main.N, M.field.main.Np, M.field.main.dN], fieldCmp: [M.field.cmp.N, M.field.cmp.Np, M.field.cmp.dN],
     withdrawn1219: [M.field.cmp.N1219, M.field.cmp.Np1219], held: [M.field.cmp.NHeld, M.field.cmp.NpHeld, M.field.cmp.dNHeld],
+    heldComponent: [M.field.cmpComponent.NHeld, M.field.cmpComponent.NpHeld, M.field.cmpComponent.dNHeld],
     proper: [M.field.cmp.NProper, M.field.cmp.NpProper, M.field.cmp.dNProper],
   };
 }

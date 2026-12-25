@@ -29,7 +29,7 @@ import * as L from './lib-w372b-ring.mjs';
 const REGEN_SCOPE = {"presets":["ringFogToy"],"roots":["HP.allPresets","HP.dfmRingPhase","HP.sim","HP.validatePreset","ctx"],"core":true,"consts":[],"complete":true};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HARNESS_VERSION = 'w372b-ring-2';
+export const HARNESS_VERSION = 'w372b-ring-3';   // 第374便b: 版 3 —— 時計の因子は全速さ。前の数え方(clockSpeed:"component")の行と、並進の無い行のビットの比べを足した
 export const OUT_MAIN = 'tests/out/ring-w372b.json';
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 export const NOT_CLAIM = Object.freeze([
@@ -56,6 +56,10 @@ export function measure(HP) {
   const a = JSON.stringify(run(D.detIn)), b = JSON.stringify(run(D.detIn));
   out.det = a === b;
   out.records = D.records.map((z) => Object.assign({ name: z.name }, pick(run(z.cfg))));
+  // 第374便b: 前の数え方(時計の因子に、光が進む方向の成分)の同じ行と、並進の無い行のビットの比べ(時計の因子の名の欄だけを外して、返値の全部)
+  out.recordsComponent = D.records.map((z) => Object.assign({ name: z.name }, pick(run(Object.assign({}, z.cfg, { clockSpeed: D.clockOld })))));
+  const bits = (o, clk) => { const r = run(Object.assign({}, o, { n: D.stillN }, clk ? { clockSpeed: clk } : {})); delete r.clockSpeed; return JSON.stringify(r); };
+  out.clock = { main: r0.clockSpeed, bad: RP({ clockSpeed: 'x' }) === null, stillSame: D.still.map((o) => bits(o) === bits(o, D.clockOld)) };
   const pd = JSON.parse(JSON.stringify(HP.allPresets().find((q) => q.id === L.BOOK_ID) || null));
   if (pd) {
     const v = HP.validatePreset(JSON.parse(JSON.stringify(pd))); const S = HP.sim; S.build(v.preset);
