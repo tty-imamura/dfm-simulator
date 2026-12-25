@@ -24832,6 +24832,56 @@ const BUILTIN_PRESETS = [
     {type:"single", m:0.4827371077195201, radius:1, x:56.266669579764766, y:0, vx:0, vy:0.047368745282138656, spin:0.05, pinned:false, pnSource:true, z:0, vz:0}
   ],
   overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
+// ==== 第374便a の本(ここから —— 主の式の本 2 冊)====
+// 第374便a: 💞mainEqual1pn3d — 👯 の初めの置き方の写しで、引きずりと局所重力を外し、1PN の式(geoPN:1・lambdaPN:1)を入れた本。刻み 1/16・倍率 16(timeRef.note に理由)・軟化 0.01。
+//   三次元で geoPN:1 を宣言する在位の本は、この 2 冊が初めて。値が 1PN に並ぶのは作りの帰結。計算の核は変えていない(宣言だけの本)。
+//   門は behavior.main1pn374a(器 tests/exp-w374a-main1pn.mjs・正本 tests/out/main1pn-w374a.json)。
+{ id:"mainEqual1pn3d",
+  name:"主の式 — 等質量の 2 体(三次元)",
+  emoji:"💞",
+  group:"運動と時空",
+  scaleTier:"stellar",
+  sampleClass:"principle",
+  referenceKind:"theory-control",
+  fidelity:"toy",
+  notClaim:["cal"],
+  abBody:{label:{ja:"1PN の項を切る(重力だけの二体の基線)", en:"1PN term off (the gravity-only two-body baseline)"}, physicsPatch:{lambdaPN:0}},
+  obsCard:[{q:"何を置いたか", model:"等質量・離心率 0.5の二体(G = 1・M = 1・a = 100・c₀ = 30)と 1PN の項。引きずりと局所重力は無し", obs:"—(原理サンプル —— 観測を転写しない)"}, {q:"画面の近点の進み ÷ 1PN の式(8 公転)", model:"0.9826(軟化 0.01)・0.9682(軟化 0.05 の写し)・0.9952(刻み 1/2 の写し)", obs:"—(式を置いた本 —— 作りの帰結)"}, {q:"(1PN の項を入れた時 − 切った時)÷ 1PN の式", model:"1.00001", obs:"—(作りの帰結)"}, {q:"言わないこと", model:"1PN の式が正しい事の確かめではない・観測との照合でも較正でもない", obs:"—"}],
+  descStruct:{summary:"1PN の式を置いた本。値が 1PN に並ぶのは、作りの帰結で、確かめに数えない。重力(E4)の等質量の二体(離心率 0.5)に、一般相対論の 1 次の項(geoPN = 1・λ_PN = 1)だけを足した。引きずりと局所重力は入れていない。初めの置き方は 👯 と同じ。", observe:"近点が前へ回る。1 公転あたりの進みは、画面の刻みで 1PN の式の 0.9826 倍(軟化 0.01・8 公転の平均)。1PN の項を入れた時と切った時の差は、式の 1.00001 倍。残りの差は、刻みと軟化から出る逆向きの分で、項を切った対照にも同じだけ出る(式の −0.0175 倍)。進みは 1 公転に約 0.0160° なので、軌跡の楕円が回って見えるまでには、多くの公転が要る。", control:"ワンタップの対照は、1PN の項を切った本(重力だけの二体)。並べる相手は、前の置き方の 👯。刻みを 1/16 に細かくし、時間経過倍率を 16 にしてある —— 画面の 1 公転の長さは、ほかの公転の本と同じ。", brief:"等質量の 2 体・1PN の式を置いた主の本。進みは式の 0.9826 倍(作りの帰結)。較正対象外。"},
+  en:{name:"Main set, 1PN form — equal-mass pair (3D)", descStruct:{summary:"This book puts the 1PN formula in. That its value falls in line with 1PN follows from the construction and is not counted as a check. An equal-mass gravitating (E4) pair (eccentricity 0.5) with only the first-order general-relativistic term added (geoPN = 1, lambda_PN = 1). No drag and no local gravity. The initial state is the same as 👯.", observe:"The periapsis turns forward. Per orbit, at the screen step, the advance is 0.9826 times the 1PN formula (softening 0.01, mean of 8 orbits). The difference between the 1PN term on and off is 1.00001 times the formula. The rest is a backward part from the step and the softening, which the control shows equally (−0.0175 times the formula). The advance is about 0.0160 deg per orbit, so it takes many orbits before the ellipse visibly turns.", control:"The one-tap control turns the 1PN term off (gravity only). Compare with 👯, the earlier set. The step is 1/16 of the usual and the time scale is 16, so one orbit on screen takes as long as in the other orbit books.", brief:"Equal-mass pair; main set with the 1PN formula put in. Advance 0.9826 times the formula (by construction). Not a calibration."}, obsCard:[{q:"What is placed", model:"equal masses, e 0.5 (G = 1, M = 1, a = 100, c0 = 30) with the 1PN term; no drag, no local gravity", obs:"- (principle sample; nothing transcribed)"}, {q:"Screen apsidal advance / 1PN formula, 8 orbits", model:"0.9826 (softening 0.01), 0.9682 (copy with 0.05), 0.9952 (copy with half the step)", obs:"- (formula put in; by construction)"}, {q:"(1PN on - off) / 1PN formula", model:"1.00001", obs:"- (by construction)"}, {q:"Not claimed", model:"no check that the 1PN formula is right; no observation, no calibration", obs:"-"}]},
+  activeParams:["geoPN", "lambdaPN"],
+  timeRef:{basis:"orbit", pRef:6283.185307179586, pair:[0, 1], def:"revolution", source:"玩具のケプラー周期 2π√(a³/(GM))", stepsPerOrbit:5760, note:"倍率 16: 近点が前へ回る動きを画面の刻みで見る為に、刻みを 1/16(1 公転 5760 歩)に細かくして、時間経過倍率を 16 に上げた。画面の 1 公転の長さは標準(360 歩)のまま"},
+  camera:{scale:300}, world:{boundary:"none", size:0},
+  physics:{G:1, D0:0.006, kFrame:0, q:4.6111, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.0011111111111111111, cLight:30, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, massFloor:0.000001, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:0.01, timeScale:16, stepDt:1.0908307824964558, stateCarry:"double", frameWeight:"pull", coord:"3d"},
+  bodies:[
+    {type:"single", m:0.5, radius:1, x:-75, y:0, vx:0, vy:-0.02886751345948129, spin:0.05, pinned:false, pnSource:true, z:0, vz:0},
+    {type:"single", m:0.5, radius:1, x:75, y:0, vx:0, vy:0.02886751345948129, spin:0.05, pinned:false, pnSource:true, z:0, vz:0}
+  ],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
+// 第374便a: ♋mainPulsarShape1pn3d — ♎ の初めの置き方の写し(二重パルサーの質量比と離心率だけを借りた 2 体)で、💞 と同じ宣言の本。門と正本は 💞 と同じ。
+{ id:"mainPulsarShape1pn3d",
+  name:"主の式 — パルサー形の 2 体(三次元)",
+  emoji:"♋",
+  group:"運動と時空",
+  scaleTier:"stellar",
+  sampleClass:"principle",
+  referenceKind:"theory-control",
+  fidelity:"toy",
+  notClaim:["cal"],
+  abBody:{label:{ja:"1PN の項を切る(重力だけの二体の基線)", en:"1PN term off (the gravity-only two-body baseline)"}, physicsPatch:{lambdaPN:0}},
+  obsCard:[{q:"何を置いたか", model:"質量比 0.5173 : 0.4827・離心率 0.0878の二体(G = 1・M = 1・a = 100・c₀ = 30)と 1PN の項。引きずりと局所重力は無し", obs:"—(原理サンプル —— 観測を転写しない)"}, {q:"画面の近点の進み ÷ 1PN の式(8 公転)", model:"0.9904(軟化 0.01)・0.9796(軟化 0.05 の写し)・0.9973(刻み 1/2 の写し)", obs:"—(式を置いた本 —— 作りの帰結)"}, {q:"(1PN の項を入れた時 − 切った時)÷ 1PN の式", model:"0.99998", obs:"—(作りの帰結)"}, {q:"言わないこと", model:"パルサーの再現ではない・1PN の式が正しい事の確かめではない・観測との照合でも較正でもない", obs:"—"}],
+  descStruct:{summary:"1PN の式を置いた本。値が 1PN に並ぶのは、作りの帰結で、確かめに数えない。二重パルサーの質量比と離心率(0.088)だけを借りた、重力(E4)の二体に、一般相対論の 1 次の項(geoPN = 1・λ_PN = 1)だけを足した。引きずりと局所重力は入れていない。初めの置き方は ♎ と同じ。", observe:"近点が前へ回る。1 公転あたりの進みは、画面の刻みで 1PN の式の 0.9904 倍(軟化 0.01・8 公転の平均)。1PN の項を入れた時と切った時の差は、式の 0.99998 倍。残りの差は、刻みと軟化から出る逆向きの分で、項を切った対照にも同じだけ出る(式の −0.0095 倍)。進みは 1 公転に約 0.0121° なので、軌跡の楕円が回って見えるまでには、多くの公転が要る。", control:"ワンタップの対照は、1PN の項を切った本(重力だけの二体)。並べる相手は、前の置き方の ♎。刻みを 1/16 に細かくし、時間経過倍率を 16 にしてある —— 画面の 1 公転の長さは、ほかの公転の本と同じ。", brief:"パルサー形の 2 体・1PN の式を置いた主の本。進みは式の 0.9904 倍(作りの帰結)。較正対象外。"},
+  en:{name:"Main set, 1PN form — pulsar-shaped pair (3D)", descStruct:{summary:"This book puts the 1PN formula in. That its value falls in line with 1PN follows from the construction and is not counted as a check. A gravitating (E4) pair that borrows only the mass ratio and eccentricity (0.088) of the double pulsar with only the first-order general-relativistic term added (geoPN = 1, lambda_PN = 1). No drag and no local gravity. The initial state is the same as ♎.", observe:"The periapsis turns forward. Per orbit, at the screen step, the advance is 0.9904 times the 1PN formula (softening 0.01, mean of 8 orbits). The difference between the 1PN term on and off is 0.99998 times the formula. The rest is a backward part from the step and the softening, which the control shows equally (−0.0095 times the formula). The advance is about 0.0121 deg per orbit, so it takes many orbits before the ellipse visibly turns.", control:"The one-tap control turns the 1PN term off (gravity only). Compare with ♎, the earlier set. The step is 1/16 of the usual and the time scale is 16, so one orbit on screen takes as long as in the other orbit books.", brief:"Pulsar-shaped pair; main set with the 1PN formula put in. Advance 0.9904 times the formula (by construction). Not a calibration."}, obsCard:[{q:"What is placed", model:"masses 0.5173:0.4827, e 0.0878 (G = 1, M = 1, a = 100, c0 = 30) with the 1PN term; no drag, no local gravity", obs:"- (principle sample; nothing transcribed)"}, {q:"Screen apsidal advance / 1PN formula, 8 orbits", model:"0.9904 (softening 0.01), 0.9796 (copy with 0.05), 0.9973 (copy with half the step)", obs:"- (formula put in; by construction)"}, {q:"(1PN on - off) / 1PN formula", model:"0.99998", obs:"- (by construction)"}, {q:"Not claimed", model:"not a pulsar reproduction; no check that the 1PN formula is right; no observation, no calibration", obs:"-"}]},
+  activeParams:["geoPN", "lambdaPN"],
+  timeRef:{basis:"orbit", pRef:6283.185307179586, pair:[0, 1], def:"revolution", source:"玩具のケプラー周期 2π√(a³/(GM))", stepsPerOrbit:5760, note:"倍率 16: 近点が前へ回る動きを画面の刻みで見る為に、刻みを 1/16(1 公転 5760 歩)に細かくして、時間経過倍率を 16 に上げた。画面の 1 公転の長さは標準(360 歩)のまま"},
+  camera:{scale:300}, world:{boundary:"none", size:0},
+  physics:{G:1, D0:0.006, kFrame:0, q:4.6111, kRep:0, muF:0, gammaN:0, kappaS:0, kappaT:0.0011111111111111111, cLight:30, bM:1, etaRad:0, pRad:4, gravityX:0, gravityY:0, massFloor:0.000001, geoPN:1, lambdaPN:1, pnAlpha:1.5, radiusScale:1, softening:0.01, timeScale:16, stepDt:1.0908307824964558, stateCarry:"double", frameWeight:"pull", coord:"3d"},
+  bodies:[
+    {type:"single", m:0.5172628922804798, radius:1, x:-52.511034020235236, y:0, vx:0, vy:-0.04420702013436352, spin:0.05, pinned:false, pnSource:true, z:0, vz:0},
+    {type:"single", m:0.4827371077195201, radius:1, x:56.266669579764766, y:0, vx:0, vy:0.047368745282138656, spin:0.05, pinned:false, pnSource:true, z:0, vz:0}
+  ],
+  overlays:{rotationCurve:false,tempHistogram:false,field:false,trail:true} },
+// ==== 第374便a の本(ここまで)====
 
 // ===== 第252便a(第44報「箱宇宙と連星」): 🫂 boxBinaryToy — 等質量では何が消えて何が残るか =====
 // 原仮定者(第44報・全文は docs/PHYSICS.md 〔第252便a〕): 「もしも2つしかない天体が同じ質量だったら…
@@ -42900,6 +42950,7 @@ const RETIRED_PRESETS={
 // 版 MISC_TEXT_CLEAN_VERSION(c のその他の画面の文)・PRESET_TEXT_CLEAN_B_VERSION(c の範囲の後半 71 本の表示の欄)は世代切替の目印(HP に出す)。
 const PRESET_TEXT_CLEAN_B_VERSION="w316c-preset-text-1";
 const MISC_TEXT_CLEAN_VERSION="w316c-misc-text-1";
+const MAIN1PN_BOOKS_VERSION="w374a-main1pn-1";   // 第374便a: 主の式の本 2 冊(三次元の geoPN=1 —— mainEqual1pn3d・mainPulsarShape1pn3d)が在る世代の目印(検査だけが読む。表示にも計算にも効かない)
 const PROV_TEXT_CLEAN=(()=>{
   const CIRC = '[①-⑳]';
   const WAVE_JA = String.raw`第\s*\d+(?:\s*[/〜~–\-]\s*(?:第\s*)?\d+)*\s*便(?:\s*[a-h](?![a-zA-Z]))?[′']?(?:前|後)?(?:\s*${CIRC}+\d*)?`;
