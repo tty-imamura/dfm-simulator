@@ -145575,7 +145575,7 @@ function view345aOf348g(eq) { return view347fOf348g(eq); }
       for (const k of 'abcde') { const q = secOf(tx, k); if (!q) { r.push('節が無い ' + k); continue; } if (!(q.i > p && q.i < end)) r.push('節の順 ' + k); p = q.i; for (const w of SEC[k]) if (q.s.indexOf(w) < 0) r.push('節 ' + k + ' に無い ' + w.slice(0, 24)); }
       return r; };
     for (const z of phBad(PH)) bad.push('① ' + z);
-    { const a = PH.indexOf('第374便e の追補 —— 表の〈6.6 % 欠ける〉の条件'), s = a < 0 ? '' : PH.slice(a, PH.indexOf('\n', a)); if (!(s && ['太陽までで止めた時', '0.12〜0.18 %', '1.7〜2.6 倍', '未照合'].every((w) => s.indexOf(w) >= 0) && a > PH.indexOf('\n〔第373便 — 統括') && a < PH.indexOf('\n〔第374便a — '))) bad.push('② 〈6.6 %〉の条件の追補'); }
+    { const a = PH.indexOf('第374便e の追補 —— 表の〈6.6 % 欠ける〉の条件'), s = a < 0 ? '' : PH.slice(a, PH.indexOf('\n', a)); if (!(s && ['太陽と月までで止めた時', '0.12〜0.18 %', '1.7〜2.6 倍', '未照合'].every((w) => s.indexOf(w) >= 0) && a > PH.indexOf('\n〔第373便 — 統括') && a < PH.indexOf('\n〔第374便a — '))) bad.push('② 〈6.6 %〉の条件の追補'); }
     const ia = AS.indexOf('\n## 475. 第374便e'), as = ia < 0 ? '' : secUntilNext329c(AS, ia + 1, /\n## /);
     if (!(ia > AS.indexOf('\n## 474. ') && ['SYSTEM_PROMPT には載せない', 'mainEqual1pn3d', 'mainPulsarShape1pn3d', '後ろへ回る', 'clockSpeed:"component"', '0.989859', 'behavior.papernums374e', '取り違えない'].every((w) => as.indexOf(w) >= 0))) bad.push('③ AI_SPEC §475');
     if (!['a', 'b', 'c', 'd', 'e'].every((k) => CH.indexOf('\n- **第374便' + k + '**(R') >= 0)) bad.push('④ CHANGELOG の 5 行');
