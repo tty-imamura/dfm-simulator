@@ -3,26 +3,26 @@
   "provenanceVersion": "w272e-1",
   "wave": "第284便a",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T08:19:49.677Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T16:00:44.579Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    },
    {
     "file": "tests/out/cluster-w283f.json",
-    "bytes": 148683,
-    "sha256": "6877276f95f48def3bd2fe8c1051edd01ac597457e2df75af947249d4051ddba",
-    "mtime": "2026-12-24T07:39:26.559Z"
+    "bytes": 149094,
+    "sha256": "fd9010c03c8a1881a03132df45dbdddc279d09896bcb9f201b4f629e4b88a1cf",
+    "mtime": "2026-12-25T15:23:46.064Z"
    },
    {
     "file": "tests/fixtures/cluster-w284a-preset.json",
     "bytes": 23431,
     "sha256": "090b21644f227918eada095d09812609524ec6b1a8481562d557eca28c2c4a72",
-    "mtime": "2026-12-23T23:38:29.665Z"
+    "mtime": "2026-12-25T08:08:48.463Z"
    }
   ],
   "code": [
@@ -30,43 +30,43 @@
     "file": "tests/exp-w284a-cluster.mjs",
     "bytes": 31877,
     "sha256": "0c1b1e09276cca3f5ab041ab290fa85417d1195fbac9f16ad04334082b38a673",
-    "mtime": "2026-12-23T23:38:29.622Z"
+    "mtime": "2026-12-25T08:08:48.421Z"
    },
    {
     "file": "tests/exp-w283f-cluster.mjs",
     "bytes": 32819,
     "sha256": "f2486e54c636e479f0328968b3e4f17eef3cf621e3845d9a3b8c7a68f61ab5df",
-    "mtime": "2026-12-23T23:38:29.622Z"
+    "mtime": "2026-12-25T08:08:48.421Z"
    },
    {
     "file": "tests/lib-w281c-rotorledger.mjs",
     "bytes": 12812,
     "sha256": "b9e66190d5afb7a69dbf576a1bfde5b19fc369147873da4640e70c2e71fec968",
-    "mtime": "2026-12-23T23:38:29.678Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    }
   ],
   "codeSha256": "4056c70d79ddb47ea149606a210bb0ab08aadb837b6c9bbf40c933ea90a5a194",
@@ -131,14 +131,14 @@
    "abBody": false,
    "names": 1341,
    "segments": 1172,
-   "closureShare": 0.2792
+   "closureShare": 0.2784
   },
   "scopeSha256": "250d2210a4914eff710dd947e3d2434f424b627afd7376d718399fdcbb361815",
   "scopeComplete": true,
   "inputsStable": [
    {
     "file": "tests/out/cluster-w283f.json",
-    "stableSha256": "084fabcfbdd06332a8b45fae52e09e72e32d14912439e59d63d4f394ce5b93fb",
+    "stableSha256": "9e74caf16720e4e5521fe1ec3242f37f10c54287f68d1bd771110d9a94a3a3b9",
     "stableVersion": "w282e-stable-1",
     "volatilePaths": [
      "/elapsedS",
@@ -1288,8 +1288,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.487,
-   "rateStepsPerSec": 521.0259708933023
+   "wallSec": 21.531,
+   "rateStepsPerSec": 301.87272896673807
   },
   {
    "key": "n40-r20-s1",
@@ -2265,8 +2265,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.661,
-   "rateStepsPerSec": 513.5927716572877
+   "wallSec": 22.12,
+   "rateStepsPerSec": 293.7443336355395
   },
   {
    "key": "n40-r20-s2",
@@ -3243,8 +3243,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.472,
-   "rateStepsPerSec": 521.6131369234485
+   "wallSec": 21.399,
+   "rateStepsPerSec": 304.11113196921343
   },
   {
    "key": "n40-r10-s0",
@@ -4220,8 +4220,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.327,
-   "rateStepsPerSec": 527.6013678553982
+   "wallSec": 26.017,
+   "rateStepsPerSec": 249.7302296901495
   },
   {
    "key": "n40-r10-s1",
@@ -5197,8 +5197,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.375,
-   "rateStepsPerSec": 525.8033106134372
+   "wallSec": 26.529,
+   "rateStepsPerSec": 244.82393834063774
   },
   {
    "key": "n40-r10-s2",
@@ -6175,8 +6175,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.361,
-   "rateStepsPerSec": 526.5296172909726
+   "wallSec": 27.204,
+   "rateStepsPerSec": 238.77077268875053
   },
   {
    "key": "n80-r20-s0",
@@ -7151,8 +7151,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 17.296,
-   "rateStepsPerSec": 375.78288100208766
+   "wallSec": 40.463,
+   "rateStepsPerSec": 160.61469822778537
   },
   {
    "key": "n80-r20-s1",
@@ -8127,8 +8127,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 17.277,
-   "rateStepsPerSec": 376.3284743597189
+   "wallSec": 39.489,
+   "rateStepsPerSec": 164.42527277340778
   },
   {
    "key": "n80-r20-s2",
@@ -9103,8 +9103,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 17.167,
-   "rateStepsPerSec": 378.7258912916423
+   "wallSec": 44.383,
+   "rateStepsPerSec": 146.51683360842924
   },
   {
    "key": "n80-r10-s0",
@@ -10079,8 +10079,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 17.214,
-   "rateStepsPerSec": 377.68840706417205
+   "wallSec": 47.833,
+   "rateStepsPerSec": 135.8889401501489
   },
   {
    "key": "n80-r10-s1",
@@ -11055,8 +11055,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 17.139,
-   "rateStepsPerSec": 379.3911007025761
+   "wallSec": 46.478,
+   "rateStepsPerSec": 139.8661774228362
   },
   {
    "key": "n80-r10-s2",
@@ -12031,8 +12031,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 17.239,
-   "rateStepsPerSec": 377.07302880418973
+   "wallSec": 43.817,
+   "rateStepsPerSec": 148.58636582513586
   },
   {
    "key": "n160-r20-s0",
@@ -13007,8 +13007,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 32.376,
-   "rateStepsPerSec": 200.65025545750115
+   "wallSec": 70.655,
+   "rateStepsPerSec": 91.84063948297121
   },
   {
    "key": "n160-r20-s1",
@@ -13983,8 +13983,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 32.629,
-   "rateStepsPerSec": 199.20073778051028
+   "wallSec": 69.729,
+   "rateStepsPerSec": 93.20924612706952
   },
   {
    "key": "n160-r20-s2",
@@ -14959,8 +14959,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 31.876,
-   "rateStepsPerSec": 203.71592945392814
+   "wallSec": 69.799,
+   "rateStepsPerSec": 93.07269149562644
   },
   {
    "key": "n160-r10-s0",
@@ -15935,8 +15935,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 32.433,
-   "rateStepsPerSec": 200.2100970153865
+   "wallSec": 63.92,
+   "rateStepsPerSec": 101.52443323358453
   },
   {
    "key": "n160-r10-s1",
@@ -16910,8 +16910,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 32.472,
-   "rateStepsPerSec": 199.98765508301955
+   "wallSec": 67.174,
+   "rateStepsPerSec": 96.66880491698119
   },
   {
    "key": "n160-r10-s2",
@@ -17886,8 +17886,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 32.751,
-   "rateStepsPerSec": 198.2803463786298
+   "wallSec": 66.373,
+   "rateStepsPerSec": 97.86597798015497
   },
   {
    "key": "spin0-s0",
@@ -18863,8 +18863,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 11.858,
-   "rateStepsPerSec": 548.5946495089739
+   "wallSec": 19.869,
+   "rateStepsPerSec": 327.3553927759535
   },
   {
    "key": "spin0-s1",
@@ -19840,8 +19840,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 11.914,
-   "rateStepsPerSec": 546.2822458270106
+   "wallSec": 19.433,
+   "rateStepsPerSec": 335.31694695989654
   },
   {
    "key": "spin0-s2",
@@ -20817,8 +20817,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 11.856,
-   "rateStepsPerSec": 548.734016428148
+   "wallSec": 18.825,
+   "rateStepsPerSec": 345.5447128459447
   },
   {
    "key": "virial",
@@ -21777,8 +21777,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.478,
-   "rateStepsPerSec": 520.816588972834
+   "wallSec": 20.192,
+   "rateStepsPerSec": 322.0355829440413
   },
   {
    "key": "contactOn",
@@ -22755,8 +22755,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.341,
-   "rateStepsPerSec": 527.21503539175
+   "wallSec": 21.193,
+   "rateStepsPerSec": 306.6294421047651
   },
   {
    "key": "eqPinned",
@@ -23732,8 +23732,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.491,
-   "rateStepsPerSec": 520.4401252911413
+   "wallSec": 23.005,
+   "rateStepsPerSec": 282.3283373997908
   },
   {
    "key": "centerFree",
@@ -24709,8 +24709,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.625,
-   "rateStepsPerSec": 515.226206567544
+   "wallSec": 27.106,
+   "rateStepsPerSec": 240.09781762940457
   },
   {
    "key": "toyOff",
@@ -25684,8 +25684,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 2.821,
-   "rateStepsPerSec": 2337.662337662338
+   "wallSec": 6.94,
+   "rateStepsPerSec": 944.0559440559441
   },
   {
    "key": "cut08",
@@ -26660,8 +26660,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.533,
-   "rateStepsPerSec": 519.1891675346527
+   "wallSec": 25.089,
+   "rateStepsPerSec": 259.56338874424193
   },
   {
    "key": "eps8",
@@ -27636,8 +27636,8 @@
     ],
     "verdict": "未達"
    },
-   "wallSec": 12.429,
-   "rateStepsPerSec": 523.3403327410757
+   "wallSec": 22.734,
+   "rateStepsPerSec": 286.5101472343812
   }
  ],
  "summary": [
@@ -27765,5 +27765,5 @@
   "E0": -117053.79305150372,
   "E1": 1272952.8601665813
  },
- "elapsedS": 168.483
+ "elapsedS": 350.942
 }

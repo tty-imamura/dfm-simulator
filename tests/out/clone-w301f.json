@@ -2,7 +2,7 @@
  "version": "w301f-clone-1",
  "generator": "tests/exp-w301f-clone.mjs",
  "target": "beta/index.html",
- "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+ "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
  "ruling": "DECISIONS v58 の AN288 ③④(二次元の本の複製の漏れを原因から・前の本の鍵の持ち越しは build で機能ごとに初期化)・統括の検証項目 R184",
  "steps": {
   "N": 20,
@@ -69,14 +69,14 @@
   "_mcSnap"
  ],
  "summary": {
-  "books": 130,
+  "books": 132,
   "d2": 94,
-  "d3": 36,
-  "cloneOk": 130,
-  "ckOk": 130,
-  "freshOk": 130,
-  "scratchOk": 130,
-  "allOk": 130,
+  "d3": 38,
+  "cloneOk": 132,
+  "ckOk": 132,
+  "freshOk": 132,
+  "scratchOk": 132,
+  "allOk": 132,
   "openCarried": 0,
   "nan": 0,
   "reverseOpenNg": 0
@@ -134,7 +134,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.023
+   "wallSec": 0.031
   },
   {
    "id": "grcal",
@@ -188,7 +188,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.019
+   "wallSec": 0.016
   },
   {
    "id": "grcalGps",
@@ -242,7 +242,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.022
+   "wallSec": 0.023
   },
   {
    "id": "grcalLight",
@@ -350,7 +350,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.022
+   "wallSec": 0.015
   },
   {
    "id": "projectile",
@@ -404,7 +404,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.012
+   "wallSec": 0.016
   },
   {
    "id": "echo",
@@ -458,7 +458,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.063
+   "wallSec": 0.059
   },
   {
    "id": "boxone",
@@ -512,7 +512,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.243
+   "wallSec": 0.282
   },
   {
    "id": "boxtrans",
@@ -566,7 +566,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.277
+   "wallSec": 0.314
   },
   {
    "id": "boxrot",
@@ -620,7 +620,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.034
+   "wallSec": 0.033
   },
   {
    "id": "boxmove",
@@ -674,7 +674,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.027
+   "wallSec": 0.023
   },
   {
    "id": "boxexpand",
@@ -728,7 +728,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.267
+   "wallSec": 0.365
   },
   {
    "id": "boxcomoving",
@@ -782,7 +782,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.132
+   "wallSec": 0.157
   },
   {
    "id": "boxbound",
@@ -836,7 +836,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.059
+   "wallSec": 0.097
   },
   {
    "id": "boxbreath",
@@ -890,7 +890,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.102
+   "wallSec": 0.121
   },
   {
    "id": "boxredshift",
@@ -944,7 +944,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.017
+   "wallSec": 0.024
   },
   {
    "id": "probeH",
@@ -998,7 +998,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.051
+   "wallSec": 0.053
   },
   {
    "id": "freebox",
@@ -1052,7 +1052,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.368
+   "wallSec": 0.497
   },
   {
    "id": "cosmicweb",
@@ -1109,7 +1109,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 8.815
+   "wallSec": 11.049
   },
   {
    "id": "galaxy",
@@ -1163,7 +1163,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 5.543
+   "wallSec": 6.69
   },
   {
    "id": "galaxyStd",
@@ -1217,7 +1217,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 4.833
+   "wallSec": 5.674
   },
   {
    "id": "galaxyGeo2",
@@ -1271,7 +1271,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 5.009
+   "wallSec": 6.039
   },
   {
    "id": "galaxyGeo2Flat3d",
@@ -1326,7 +1326,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 4.887
+   "wallSec": 6.088
   },
   {
    "id": "galaxyGeo2Thick3d",
@@ -1381,7 +1381,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 4.948
+   "wallSec": 6.164
   },
   {
    "id": "galaxyGeo2ThickTilt3d",
@@ -1436,7 +1436,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 4.799
+   "wallSec": 6.002
   },
   {
    "id": "galaxyDB",
@@ -1490,7 +1490,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 4.526
+   "wallSec": 5.588
   },
   {
    "id": "collapse",
@@ -1544,7 +1544,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 2.821
+   "wallSec": 3.603
   },
   {
    "id": "axisBarStill",
@@ -1598,7 +1598,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 5.24
+   "wallSec": 6.515
   },
   {
    "id": "axisBarArms",
@@ -1652,7 +1652,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 4.867
+   "wallSec": 6.126
   },
   {
    "id": "axisBarReach",
@@ -1706,7 +1706,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 5.011
+   "wallSec": 6.23
   },
   {
    "id": "galaxyMeshSpiral",
@@ -1760,7 +1760,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 3.96
+   "wallSec": 4.757
   },
   {
    "id": "shapeToyCluster",
@@ -1815,7 +1815,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.725
+   "wallSec": 0.815
   },
   {
    "id": "shapeToyDisk",
@@ -1870,7 +1870,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.086
+   "wallSec": 1.351
   },
   {
    "id": "shapeToyArm",
@@ -1925,7 +1925,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.436
+   "wallSec": 0.51
   },
   {
    "id": "shapeToySpiral",
@@ -1980,7 +1980,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 2.179
+   "wallSec": 2.704
   },
   {
    "id": "shapeToyClusterCore",
@@ -2035,7 +2035,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.701
+   "wallSec": 0.854
   },
   {
    "id": "shapeToyDiskCore",
@@ -2090,7 +2090,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.996
+   "wallSec": 1.24
   },
   {
    "id": "shapeToyArmCore",
@@ -2145,7 +2145,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.402
+   "wallSec": 0.492
   },
   {
    "id": "shapeToySpiralCore",
@@ -2200,7 +2200,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 2.216
+   "wallSec": 2.679
   },
   {
    "id": "lensing",
@@ -2254,7 +2254,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.016
+   "wallSec": 0.012
   },
   {
    "id": "spinlens",
@@ -2308,7 +2308,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.009
+   "wallSec": 0.012
   },
   {
    "id": "blens",
@@ -2362,7 +2362,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.012
+   "wallSec": 0.011
   },
   {
    "id": "reddening",
@@ -2416,7 +2416,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.281
+   "wallSec": 0.352
   },
   {
    "id": "gas",
@@ -2473,7 +2473,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 3.872
+   "wallSec": 4.694
   },
   {
    "id": "pressure",
@@ -2530,7 +2530,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 3.878
+   "wallSec": 4.597
   },
   {
    "id": "conduction",
@@ -2587,7 +2587,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.078
+   "wallSec": 0.049
   },
   {
    "id": "frictionHeat",
@@ -2641,7 +2641,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.038
+   "wallSec": 1.06
   },
   {
    "id": "coolrace",
@@ -2698,7 +2698,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.013
+   "wallSec": 0.012
   },
   {
    "id": "convection",
@@ -2755,7 +2755,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 3.037
+   "wallSec": 3.643
   },
   {
    "id": "buoyancy",
@@ -2812,7 +2812,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 4.686
+   "wallSec": 5.386
   },
   {
    "id": "cooling",
@@ -2869,7 +2869,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 3.743
+   "wallSec": 3.997
   },
   {
    "id": "emergent",
@@ -2926,7 +2926,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.457
+   "wallSec": 1.556
   },
   {
    "id": "emergent2",
@@ -2985,7 +2985,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.338
+   "wallSec": 1.528
   },
   {
    "id": "chain2",
@@ -3044,7 +3044,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.139
+   "wallSec": 1.241
   },
   {
    "id": "chaincycle",
@@ -3103,7 +3103,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.901
+   "wallSec": 1.528
   },
   {
    "id": "earthMoonReal",
@@ -3157,7 +3157,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.018
+   "wallSec": 0.013
   },
   {
    "id": "earthMoonRealKF1",
@@ -3211,7 +3211,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.05
+   "wallSec": 0.062
   },
   {
    "id": "emAuditSolar",
@@ -3320,7 +3320,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.205
+   "wallSec": 0.194
   },
   {
    "id": "earthMoonOnly3d",
@@ -3375,7 +3375,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.184
+   "wallSec": 0.202
   },
   {
    "id": "qLockRadialAudit",
@@ -3429,7 +3429,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.037
+   "wallSec": 0.028
   },
   {
    "id": "qLockRadialAuditQ3",
@@ -3483,7 +3483,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.032
+   "wallSec": 0.02
   },
   {
    "id": "mercury",
@@ -3537,7 +3537,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.029
+   "wallSec": 0.01
   },
   {
    "id": "mercuryReal",
@@ -3591,7 +3591,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.032
+   "wallSec": 0.018
   },
   {
    "id": "mercurySunInertialFit",
@@ -3645,7 +3645,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.038
+   "wallSec": 0.035
   },
   {
    "id": "mercurySunInertial3d",
@@ -3700,7 +3700,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.253
+   "wallSec": 0.154
   },
   {
    "id": "venusSunInertial3d",
@@ -3755,7 +3755,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.117
+   "wallSec": 0.132
   },
   {
    "id": "marsSunInertial3d",
@@ -3810,7 +3810,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.148
+   "wallSec": 0.129
   },
   {
    "id": "jupiterSunInertial3d",
@@ -3865,7 +3865,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.131
+   "wallSec": 0.129
   },
   {
    "id": "saturnSunInertial3d",
@@ -3920,7 +3920,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.116
+   "wallSec": 0.128
   },
   {
    "id": "saturnRingInertial3d",
@@ -3975,7 +3975,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.473
+   "wallSec": 0.41
   },
   {
    "id": "uranusSunInertial3d",
@@ -4030,7 +4030,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.122
+   "wallSec": 0.135
   },
   {
    "id": "neptuneSunInertial3d",
@@ -4085,7 +4085,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.106
+   "wallSec": 0.129
   },
   {
    "id": "solarSystem16Inertial3d",
@@ -4140,7 +4140,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 5.891
+   "wallSec": 6.528
   },
   {
    "id": "internalHeatBudget3d",
@@ -4211,7 +4211,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.216
+   "wallSec": 1.494
   },
   {
    "id": "jupiterGalilean",
@@ -4265,7 +4265,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.02
+   "wallSec": 0.021
   },
   {
    "id": "venusReal",
@@ -4319,7 +4319,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.012
+   "wallSec": 0.013
   },
   {
    "id": "marsMoonsReal",
@@ -4373,7 +4373,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.01
+   "wallSec": 0.014
   },
   {
    "id": "plutoCharonDiagInput",
@@ -4427,7 +4427,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.014
+   "wallSec": 0.017
   },
   {
    "id": "plutoCharonInertialFit",
@@ -4481,7 +4481,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.276
+   "wallSec": 1.622
   },
   {
    "id": "uranusReal",
@@ -4535,7 +4535,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.109
+   "wallSec": 0.097
   },
   {
    "id": "neptuneReal",
@@ -4589,7 +4589,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.01
+   "wallSec": 0.014
   },
   {
    "id": "alphaCenAB",
@@ -4643,7 +4643,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.014
+   "wallSec": 0.017
   },
   {
    "id": "siriusAB",
@@ -4697,7 +4697,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.015
+   "wallSec": 0.02
   },
   {
    "id": "siriusABInertial3d",
@@ -4752,7 +4752,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.111
+   "wallSec": 0.136
   },
   {
    "id": "alphaCenABInertial3d",
@@ -4807,7 +4807,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.103
+   "wallSec": 0.131
   },
   {
    "id": "alphaCenABInertial3dJ",
@@ -4862,7 +4862,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.142
+   "wallSec": 0.166
   },
   {
    "id": "psrDoubleABInertial3d",
@@ -4917,7 +4917,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.15
+   "wallSec": 0.156
   },
   {
    "id": "psrDoubleAB",
@@ -4971,7 +4971,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.015
+   "wallSec": 0.019
   },
   {
    "id": "psrJ1757DFM",
@@ -5025,7 +5025,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.015
+   "wallSec": 0.017
   },
   {
    "id": "psrJ1946DFM",
@@ -5133,7 +5133,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.016
+   "wallSec": 0.015
   },
   {
    "id": "compactForceToy",
@@ -5187,7 +5187,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.012
+   "wallSec": 0.015
   },
   {
    "id": "inertialDragPair",
@@ -5241,7 +5241,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.029
+   "wallSec": 0.032
   },
   {
    "id": "coord3dKeplerTilt",
@@ -5296,7 +5296,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.01
+   "wallSec": 0.013
   },
   {
    "id": "coord3dSpinPrecess",
@@ -5351,7 +5351,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.016
+   "wallSec": 0.019
   },
   {
    "id": "twoBodyGyro3d",
@@ -5406,7 +5406,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.23
+   "wallSec": 0.25
   },
   {
    "id": "twoBodyOnly3d",
@@ -5461,7 +5461,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.114
+   "wallSec": 0.132
   },
   {
    "id": "binaryCheckEqualInertial3d",
@@ -5516,7 +5516,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.11
+   "wallSec": 0.134
   },
   {
    "id": "binaryCheckRatio3Inertial3d",
@@ -5571,7 +5571,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.104
+   "wallSec": 0.131
   },
   {
    "id": "binarySymmetricEqualInertial3d",
@@ -5626,7 +5626,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.117
+   "wallSec": 0.135
   },
   {
    "id": "binaryPulsarShapeInertial3d",
@@ -5681,7 +5681,117 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.109
+   "wallSec": 0.135
+  },
+  {
+   "id": "mainEqual1pn3d",
+   "emoji": "💞",
+   "coord": "3d",
+   "n": 2,
+   "thermal": "spin",
+   "dt": 1.0908307824964558,
+   "open": {
+    "carried": [],
+    "missing": [],
+    "val": []
+   },
+   "clone": {
+    "ok": true,
+    "val": [],
+    "onlyG": [],
+    "onlyC": [],
+    "max": {}
+   },
+   "scratch": {
+    "ok": true,
+    "painted": [
+     "ax",
+     "ay",
+     "az3",
+     "sumW",
+     "uAx",
+     "uAy",
+     "ds",
+     "dpx",
+     "dpy",
+     "pairD",
+     "coreOmV"
+    ],
+    "val": [],
+    "onlyC2": []
+   },
+   "fresh": {
+    "ok": true,
+    "val": [],
+    "onlyG": [],
+    "onlyF": [],
+    "max": {}
+   },
+   "ck": {
+    "ok": true,
+    "val": [],
+    "onlyBefore": [],
+    "onlyAfter": [],
+    "tSame": true
+   },
+   "nan": false,
+   "ok": true,
+   "wallSec": 0.017
+  },
+  {
+   "id": "mainPulsarShape1pn3d",
+   "emoji": "♋",
+   "coord": "3d",
+   "n": 2,
+   "thermal": "spin",
+   "dt": 1.0908307824964558,
+   "open": {
+    "carried": [],
+    "missing": [],
+    "val": []
+   },
+   "clone": {
+    "ok": true,
+    "val": [],
+    "onlyG": [],
+    "onlyC": [],
+    "max": {}
+   },
+   "scratch": {
+    "ok": true,
+    "painted": [
+     "ax",
+     "ay",
+     "az3",
+     "sumW",
+     "uAx",
+     "uAy",
+     "ds",
+     "dpx",
+     "dpy",
+     "pairD",
+     "coreOmV"
+    ],
+    "val": [],
+    "onlyC2": []
+   },
+   "fresh": {
+    "ok": true,
+    "val": [],
+    "onlyG": [],
+    "onlyF": [],
+    "max": {}
+   },
+   "ck": {
+    "ok": true,
+    "val": [],
+    "onlyBefore": [],
+    "onlyAfter": [],
+    "tSame": true
+   },
+   "nan": false,
+   "ok": true,
+   "wallSec": 0.012
   },
   {
    "id": "boxBinaryToy",
@@ -5735,7 +5845,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.019
+   "wallSec": 0.017
   },
   {
    "id": "gw150914",
@@ -5789,7 +5899,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.011
+   "wallSec": 0.014
   },
   {
    "id": "gw150914Merge4s",
@@ -5846,7 +5956,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.011
+   "wallSec": 0.014
   },
   {
    "id": "gw150914SpinDipole",
@@ -5900,7 +6010,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.011
+   "wallSec": 0.017
   },
   {
    "id": "tuc47",
@@ -5954,7 +6064,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.849
+   "wallSec": 0.805
   },
   {
    "id": "ngc3198",
@@ -6008,7 +6118,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.114
+   "wallSec": 1.263
   },
   {
    "id": "supernovaProg",
@@ -6062,7 +6172,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.01
+   "wallSec": 0.012
   },
   {
    "id": "crabRemnant",
@@ -6116,7 +6226,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.3
+   "wallSec": 0.284
   },
   {
    "id": "saturnZonalD68",
@@ -6170,7 +6280,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.029
+   "wallSec": 0.037
   },
   {
    "id": "saturnD68Consistent",
@@ -6224,7 +6334,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.01
+   "wallSec": 0.013
   },
   {
    "id": "saturnD68ObsOrbit",
@@ -6278,7 +6388,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.014
+   "wallSec": 0.012
   },
   {
    "id": "saturnRingReal",
@@ -6332,7 +6442,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.086
+   "wallSec": 0.1
   },
   {
    "id": "binary",
@@ -6386,7 +6496,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 1.434
+   "wallSec": 1.59
   },
   {
    "id": "fig8",
@@ -6440,7 +6550,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.009
+   "wallSec": 0.011
   },
   {
    "id": "counterring",
@@ -6494,7 +6604,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.515
+   "wallSec": 0.649
   },
   {
    "id": "spinup",
@@ -6551,7 +6661,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.977
+   "wallSec": 1.174
   },
   {
    "id": "pulsarSolo",
@@ -6605,7 +6715,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.008
+   "wallSec": 0.013
   },
   {
    "id": "supernovaCore",
@@ -6662,7 +6772,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.027
+   "wallSec": 0.024
   },
   {
    "id": "whiteDwarfDFM",
@@ -6719,7 +6829,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.032
+   "wallSec": 0.022
   },
   {
    "id": "whiteDwarfBareDFM",
@@ -6776,7 +6886,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.019
+   "wallSec": 0.025
   },
   {
    "id": "envelopeShedDFM",
@@ -6833,7 +6943,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.02
+   "wallSec": 0.023
   },
   {
    "id": "lfbotTrap",
@@ -6890,7 +7000,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.055
+   "wallSec": 0.052
   },
   {
    "id": "layeredCoreDFM",
@@ -6944,7 +7054,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.026
+   "wallSec": 0.014
   },
   {
    "id": "spinDipoleBinary",
@@ -6998,7 +7108,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.031
+   "wallSec": 0.01
   },
   {
    "id": "gasCohSurface",
@@ -7052,7 +7162,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.037
+   "wallSec": 0.023
   },
   {
    "id": "mmPhaseToy",
@@ -7106,7 +7216,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.022
+   "wallSec": 0.012
   },
   {
    "id": "ringFogToy",
@@ -7160,7 +7270,7 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.038
+   "wallSec": 0.021
   },
   {
    "id": "saturnRotVertExplore3d",
@@ -7215,23 +7325,23 @@
    },
    "nan": false,
    "ok": true,
-   "wallSec": 0.23
+   "wallSec": 0.264
   }
  ],
  "reverse": [],
- "elapsedS": 125.153,
+ "elapsedS": 148.955,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第301便f",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:41:33.129Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T16:03:15.609Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -7239,25 +7349,25 @@
     "file": "tests/exp-w301f-clone.mjs",
     "bytes": 14261,
     "sha256": "dd93a97db2faa86033b05def8546aa4484c0d6278b6482f2860ecb72df138f0b",
-    "mtime": "2026-12-23T23:38:29.630Z"
+    "mtime": "2026-12-25T08:08:48.433Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    }
   ],
   "codeSha256": "bbc2a23ccd5e2d6cc9dad538d0ddb146838eb5e9e5da889ad6e5866e8332889d",
@@ -7295,9 +7405,9 @@
    ],
    "names": 1341,
    "segments": 1172,
-   "closureShare": 0.2787
+   "closureShare": 0.278
   },
-  "scopeSha256": "0ef19809200ccc70088128ffd090def6673feaf44b40c7b513ac09b39082269a",
+  "scopeSha256": "d91ff66fd6afebdccbc944db51c411ce3c134192048907a1787652b701d267ae",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
