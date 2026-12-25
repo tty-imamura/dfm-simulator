@@ -1,0 +1,43 @@
+{
+ "book": "solarSystem16Inertial3d",
+ "stepDivisor": 4,
+ "steps": {
+  "on": 1359208,
+  "off": 1359207
+ },
+ "rows": [
+  {
+   "name": "水星",
+   "e": 0.20563029337055672,
+   "stepsPerRev": 286046.75301649707,
+   "passes": 5,
+   "formula": 5.018662839516392e-7,
+   "advanceOn": 0.000024010842713195757,
+   "advanceOff": 0.000023509018765466294,
+   "diffOverFormula": 0.9999156424260203,
+   "screenOverFormula": 47.84310777790661
+  },
+  {
+   "name": "金星",
+   "e": 0.006755786251900893,
+   "stepsPerRev": 730645.5239018587,
+   "passes": 2,
+   "formula": 2.572362627690889e-7,
+   "advanceOn": -0.0022525629404430703,
+   "advanceOff": -0.0022528175679790152,
+   "diffOverFormula": 0.9898586350305193,
+   "screenOverFormula": -8756.786139694112
+  },
+  {
+   "name": "地球と月の重心",
+   "e": 0.01670236222427906,
+   "stepsPerRev": 1187687.8739493722,
+   "passes": 2,
+   "formula": 1.8611011734843708e-7,
+   "advanceOn": -0.0014534983102816312,
+   "advanceOff": -0.0014536870941297408,
+   "diffOverFormula": 1.014366391248711,
+   "screenOverFormula": -7809.88336899696
+  }
+ ]
+}
