@@ -1,0 +1,576 @@
+{
+ "about": "300 K・1 気圧から、温度を保って体積を 1/4 に縮めた圧力 ÷ 4。理想気体は 1。採った式の値で、測った圧力ではない。文献の値は、原典とは照らしていない",
+ "input": {
+  "He": {
+   "Tc_K": 5.195,
+   "Pc_MPa": 0.2283,
+   "omega": -0.3835
+  },
+  "Ne": {
+   "Tc_K": 44.4,
+   "Pc_MPa": 2.6616,
+   "omega": -0.0355
+  },
+  "H2": {
+   "Tc_K": 33.144,
+   "Pc_MPa": 1.2964,
+   "omega": -0.219
+  },
+  "N2": {
+   "Tc_K": 126.192,
+   "Pc_MPa": 3.3958,
+   "omega": 0.0372
+  },
+  "Ar": {
+   "Tc_K": 150.687,
+   "Pc_MPa": 4.863,
+   "omega": -0.0022
+  }
+ },
+ "line": 0.2,
+ "ratio_from_literature_B": {
+  "He": 1.0014366414241758,
+  "Ne": 1.0014123144850826,
+  "H2": 1.0017564672643196,
+  "N2": 0.9994550612237891,
+  "Ar": 0.9981453463155756
+ },
+ "ratio": {
+  "ソアベの形(主)": {
+   "He": {
+    "ratio": 1.0013317132245048,
+    "deviation_over_literature": 0.926962846883518,
+    "miss_over_literature": 0.07303715311648191,
+    "inside_line": true
+   },
+   "Ne": {
+    "ratio": 1.001356184533239,
+    "deviation_over_literature": 0.9602567611984231,
+    "miss_over_literature": 0.039743238801576874,
+    "inside_line": true
+   },
+   "H2": {
+    "ratio": 1.0015742895832378,
+    "deviation_over_literature": 0.8962817669406852,
+    "miss_over_literature": 0.10371823305931478,
+    "inside_line": true
+   },
+   "N2": {
+    "ratio": 0.9999016093995582,
+    "deviation_over_literature": 0.18055349469889467,
+    "miss_over_literature": 0.8194465053011053,
+    "inside_line": false
+   },
+   "Ar": {
+    "ratio": 0.9983911101372104,
+    "deviation_over_literature": 0.8674880255549998,
+    "miss_over_literature": 0.13251197444500018,
+    "inside_line": true
+   }
+  },
+  "主から、引き合いの項を外した計算": {
+   "He": {
+    "ratio": 1.0020016268732443,
+    "deviation_over_literature": 1.3932682432519463,
+    "miss_over_literature": 0.39326824325194637,
+    "inside_line": false
+   },
+   "Ne": {
+    "ratio": 1.0014666000923373,
+    "deviation_over_literature": 1.0384373366046433,
+    "miss_over_literature": 0.03843733660464327,
+    "inside_line": true
+   },
+   "H2": {
+    "ratio": 1.0022494522649072,
+    "deviation_over_literature": 1.280668481902325,
+    "miss_over_literature": 0.28066848190232496,
+    "inside_line": false
+   },
+   "N2": {
+    "ratio": 1.0032729840834507,
+    "deviation_over_literature": -6.006150096729699,
+    "miss_over_literature": 7.006150096729699,
+    "inside_line": false
+   },
+   "Ar": {
+    "ratio": 1.0027276558003375,
+    "deviation_over_literature": -1.4707089648297702,
+    "miss_over_literature": 2.4707089648297704,
+    "inside_line": false
+   }
+  },
+  "ファンデルワールスの式": {
+   "He": {
+    "ratio": 1.0027226011127257,
+    "deviation_over_literature": 1.8951152785307765,
+    "miss_over_literature": 0.8951152785307764,
+    "inside_line": false
+   },
+   "Ne": {
+    "ratio": 1.0010641853350626,
+    "deviation_over_literature": 0.7535045107183309,
+    "miss_over_literature": 0.24649548928166914,
+    "inside_line": false
+   },
+   "H2": {
+    "ratio": 1.002045490508287,
+    "deviation_over_literature": 1.1645480390318392,
+    "miss_over_literature": 0.16454803903183923,
+    "inside_line": true
+   },
+   "N2": {
+    "ratio": 0.9980594315424738,
+    "deviation_over_literature": 3.561076110273528,
+    "miss_over_literature": 2.561076110273528,
+    "inside_line": false
+   },
+   "Ar": {
+    "ratio": 0.9972924064712301,
+    "deviation_over_literature": 1.4598917045854052,
+    "miss_over_literature": 0.45989170458540524,
+    "inside_line": false
+   }
+  },
+  "レドリッヒ–クウォンの式": {
+   "He": {
+    "ratio": 1.0019793008480833,
+    "deviation_over_literature": 1.3777278134791757,
+    "miss_over_literature": 0.3777278134791756,
+    "inside_line": false
+   },
+   "Ne": {
+    "ratio": 1.0010568911759907,
+    "deviation_over_literature": 0.7483398259764399,
+    "miss_over_literature": 0.25166017402356017,
+    "inside_line": false
+   },
+   "H2": {
+    "ratio": 1.0018454203801073,
+    "deviation_over_literature": 1.0506431959164213,
+    "miss_over_literature": 0.05064319591642127,
+    "inside_line": true
+   },
+   "N2": {
+    "ratio": 0.9989118473835834,
+    "deviation_over_literature": 1.9968346242175368,
+    "miss_over_literature": 0.9968346242175368,
+    "inside_line": false
+   },
+   "Ar": {
+    "ratio": 0.9979735615827968,
+    "deviation_over_literature": 1.0926236171321144,
+    "miss_over_literature": 0.09262361713211452,
+    "inside_line": true
+   }
+  },
+  "粒の体積だけを引く(130 pm)": {
+   "He": {
+    "ratio": 1.0027088617475257,
+    "deviation_over_literature": 1.8855517472495615,
+    "miss_over_literature": 0.8855517472495616,
+    "inside_line": false
+   },
+   "Ne": {
+    "ratio": 1.0027088617475257,
+    "deviation_over_literature": 1.918030138568794,
+    "miss_over_literature": 0.9180301385687939,
+    "inside_line": false
+   },
+   "H2": {
+    "ratio": 1.0027088617475257,
+    "deviation_over_literature": 1.5422215959004049,
+    "miss_over_literature": 0.542221595900405,
+    "inside_line": false
+   },
+   "N2": {
+    "ratio": 1.0027088617475257,
+    "deviation_over_literature": -4.970946949969845,
+    "miss_over_literature": 5.970946949969845,
+    "inside_line": false
+   },
+   "Ar": {
+    "ratio": 1.0027088617475257,
+    "deviation_over_literature": -1.460575508125894,
+    "miss_over_literature": 2.460575508125894,
+    "inside_line": false
+   }
+  },
+  "ソアベの形で、偏心因子を 0 と置く": {
+   "He": {
+    "ratio": 1.0012040572519874,
+    "deviation_over_literature": 0.8381056203207776,
+    "miss_over_literature": 0.1618943796792224,
+    "inside_line": true
+   },
+   "Ne": {
+    "ratio": 1.001409143654096,
+    "deviation_over_literature": 0.997754869032247,
+    "miss_over_literature": 0.0022451309677530354,
+    "inside_line": true
+   },
+   "H2": {
+    "ratio": 1.002247886689101,
+    "deviation_over_literature": 1.2797771611028255,
+    "miss_over_literature": 0.27977716110282536,
+    "inside_line": false
+   },
+   "N2": {
+    "ratio": 0.999593373261425,
+    "deviation_over_literature": 0.7461879321608565,
+    "miss_over_literature": 0.25381206783914345,
+    "inside_line": false
+   },
+   "Ar": {
+    "ratio": 0.9984064940543191,
+    "deviation_over_literature": 0.8591932602098824,
+    "miss_over_literature": 0.14080673979011757,
+    "inside_line": true
+   }
+  }
+ },
+ "coefficients": {
+  "He": {
+   "b_cm3_per_mol": 16.392012217066082,
+   "m": -0.1495137160000001,
+   "factor_100_300_1000K": [
+    2.2694300208129583,
+    3.9468610813160336,
+    8.554841187483511
+   ],
+   "attraction_part_of_B_100_300_1000K_cm3_per_mol": [
+    9.535247574999362,
+    5.52771653518485,
+    3.5944059935470394
+   ],
+   "B300_cm3_per_mol": 10.86429568188123,
+   "B300_literature": 11.8,
+   "B_zero_K": 41.562860424541725,
+   "B_zero_K_vdw": 17.533125000000002,
+   "B_zero_K_literature": 23.6,
+   "C300_cm6_per_mol2": 359.3084615016719,
+   "C300_over_literature": 3.358023004688522,
+   "C300_over_literature_vdw": 5.227137197547428,
+   "C300_literature": 107,
+   "Tc_where_300K_changes_sign_K": 37.49741918820747
+  },
+  "Ne": {
+   "b_cm3_per_mol": 12.016910065496049,
+   "m": 0.423901196,
+   "factor_100_300_1000K": [
+    0.6205205024697895,
+    0.10369849408663363,
+    0.34556156997850357
+   ],
+   "attraction_part_of_B_100_300_1000K_cm3_per_mol": [
+    16.335381202779118,
+    0.9099642554473952,
+    0.9097007999190991
+   ],
+   "B300_cm3_per_mol": 11.106945810048655,
+   "B300_literature": 11.6,
+   "B_zero_K": 117.82122814933702,
+   "B_zero_K_vdw": 149.85,
+   "B_zero_K_literature": 119.3,
+   "C300_cm6_per_mol2": 155.34108614274766,
+   "C300_over_literature": 0.7614759124644493,
+   "C300_over_literature_vdw": 1.4734608232532949,
+   "C300_literature": 204,
+   "Tc_where_300K_changes_sign_K": 113.0526324434257
+  },
+  "H2": {
+   "b_cm3_per_mol": 18.416984670095914,
+   "m": 0.12685286399999998,
+   "factor_100_300_1000K": [
+    0.8217614593809016,
+    0.555336244347051,
+    0.18495971469043562
+   ],
+   "attraction_part_of_B_100_300_1000K_cm3_per_mol": [
+    24.749508173637313,
+    5.575137310908959,
+    0.5570548385139988
+   ],
+   "B300_cm3_per_mol": 12.841847359186954,
+   "B300_literature": 14.43,
+   "B_zero_K": 126.39056337269727,
+   "B_zero_K_vdw": 111.86099999999999,
+   "B_zero_K_literature": 106.7,
+   "C300_cm6_per_mol2": 441.8625427272379,
+   "C300_over_literature": 1.5894336069325103,
+   "C300_over_literature_vdw": 2.5396589313011284,
+   "C300_literature": 278,
+   "Tc_where_300K_changes_sign_K": 78.67043024944627
+  },
+  "N2": {
+   "b_cm3_per_mol": 26.769628741998474,
+   "m": 0.5383092441599999,
+   "factor_100_300_1000K": [
+    1.1217144555118626,
+    0.5017061517796478,
+    0.0005266506988971621
+   ],
+   "attraction_part_of_B_100_300_1000K_cm3_per_mol": [
+    186.96221532727336,
+    27.874025966570134,
+    0.008777972048558388
+   ],
+   "B300_cm3_per_mol": -1.1043972245716576,
+   "B300_literature": -4.47,
+   "B_zero_K": 305.60570036361605,
+   "B_zero_K_vdw": 425.89799999999997,
+   "B_zero_K_literature": 326.3,
+   "C300_cm6_per_mol2": 1462.7903496543383,
+   "C300_over_literature": 1.037439964293857,
+   "C300_over_literature_vdw": 1.057910000205399,
+   "C300_literature": 1410,
+   "Tc_where_300K_changes_sign_K": 123.87727046634352
+  },
+  "Ar": {
+   "b_cm3_per_mol": 22.32153957780147,
+   "m": 0.47653634816,
+   "factor_100_300_1000K": [
+    1.1844709325079246,
+    0.6466575231448213,
+    0.061967533256464584
+   ],
+   "attraction_part_of_B_100_300_1000K_cm3_per_mol": [
+    196.57201836815534,
+    35.77258870855383,
+    1.028398650503611
+   ],
+   "B300_cm3_per_mol": -13.451049130752361,
+   "B300_literature": -15.2,
+   "B_zero_K": 382.5213926447588,
+   "B_zero_K_vdw": 508.56862500000005,
+   "B_zero_K_literature": 408.5,
+   "C300_cm6_per_mol2": 1296.750383781756,
+   "C300_over_literature": 1.2279833179751478,
+   "C300_over_literature_vdw": 0.9821266870051751,
+   "C300_literature": 1056,
+   "Tc_where_300K_changes_sign_K": 118.17927276548987
+  }
+ },
+ "from_13nm_spacing": {
+  "He": {
+   "ratio": 1.0000246372700528,
+   "from_literature_B": 1.0000267558300933
+  },
+  "Ne": {
+   "ratio": 1.0000251857134008,
+   "from_literature_B": 1.0000263023454234
+  },
+  "H2": {
+   "ratio": 1.000029121923291,
+   "from_literature_B": 1.0000327191407445
+  },
+  "N2": {
+   "ratio": 0.9999975083521863,
+   "from_literature_B": 0.9999898644041314
+  },
+  "Ar": {
+   "ratio": 0.9999695110394256,
+   "from_literature_B": 0.999965534159587
+  }
+ },
+ "power_of_density": {
+  "He": 1.0015419434076656,
+  "Ne": 1.0005885771445096,
+  "H2": 1.0015889864599403,
+  "N2": 0.9226209749556621,
+  "Ar": 0.9952645891988813
+ },
+ "energy_kept": {
+  "He": {
+   "ソアベの形(主)": {
+    "ratio": 1.0015239075348836,
+    "dT_K": 0.05755958563122476
+   },
+   "ファンデルワールスの式": {
+    "ratio": 1.0028351233250765,
+    "dT_K": 0.03365748245778377
+   }
+  },
+  "Ne": {
+   "ソアベの形(主)": {
+    "ratio": 1.00168294669051,
+    "dT_K": 0.09783220676604287
+   },
+   "ファンデルワールスの式": {
+    "ratio": 1.0017692506581628,
+    "dT_K": 0.21099835821758006
+   }
+  },
+  "H2": {
+   "ソアベの形(主)": {
+    "ratio": 1.0019903969620363,
+    "dT_K": 0.12446646459522981
+   },
+   "ファンデルワールスの式": {
+    "ratio": 1.00253576860433,
+    "dT_K": 0.14654806335613557
+   }
+  },
+  "N2": {
+   "ソアベの形(主)": {
+    "ratio": 1.0028663776771936,
+    "dT_K": 0.8808964402279571
+   },
+   "ファンデルワールスの式": {
+    "ratio": 1.0007526205312112,
+    "dT_K": 0.8023559685137798
+   }
+  },
+  "Ar": {
+   "ソアベの形(主)": {
+    "ratio": 1.0037505177422101,
+    "dT_K": 1.5934412744011297
+   },
+   "ファンデルワールスの式": {
+    "ratio": 1.0017592979213839,
+    "dT_K": 1.331837481361731
+   }
+  }
+ },
+ "sensitivity": {
+  "He": {
+   "omega-0.01": {
+    "ratio": 1.001253372811969,
+    "deviation_over_literature": 0.872432599309261
+   },
+   "omega+0.01": {
+    "ratio": 1.0014055694634632,
+    "deviation_over_literature": 0.9783718051075683
+   },
+   "Tc-1%": {
+    "ratio": 1.0013211642953237,
+    "deviation_over_literature": 0.9196200757483222
+   },
+   "Tc+1%": {
+    "ratio": 1.0013422148020468,
+    "deviation_over_literature": 0.9342726580620697
+   },
+   "Pc-1%": {
+    "ratio": 1.0013452436991852,
+    "deviation_over_literature": 0.9363809761764335
+   },
+   "Pc+1%": {
+    "ratio": 1.001318452210097,
+    "deviation_over_literature": 0.9177322802407025
+   }
+  },
+  "Ne": {
+   "omega-0.01": {
+    "ratio": 1.0013380760304684,
+    "deviation_over_literature": 0.947434898248005
+   },
+   "omega+0.01": {
+    "ratio": 1.0013728828249948,
+    "deviation_over_literature": 0.9720801135269175
+   },
+   "Tc-1%": {
+    "ratio": 1.001347389126396,
+    "deviation_over_literature": 0.9540291065676978
+   },
+   "Tc+1%": {
+    "ratio": 1.001364799661785,
+    "deviation_over_literature": 0.9663567684113222
+   },
+   "Pc-1%": {
+    "ratio": 1.0013699101822129,
+    "deviation_over_literature": 0.9699753112230914
+   },
+   "Pc+1%": {
+    "ratio": 1.001342731200222,
+    "deviation_over_literature": 0.9507310265557192
+   }
+  },
+  "H2": {
+   "omega-0.01": {
+    "ratio": 1.0015127636034828,
+    "deviation_over_literature": 0.8612535139212443
+   },
+   "omega+0.01": {
+    "ratio": 1.0016330071745565,
+    "deviation_over_literature": 0.9297111353732641
+   },
+   "Tc-1%": {
+    "ratio": 1.0015685538640218,
+    "deviation_over_literature": 0.893016280966343
+   },
+   "Tc+1%": {
+    "ratio": 1.0015797977853154,
+    "deviation_over_literature": 0.8994177218141158
+   },
+   "Pc-1%": {
+    "ratio": 1.0015902864554753,
+    "deviation_over_literature": 0.9053891796220822
+   },
+   "Pc+1%": {
+    "ratio": 1.0015586113241173,
+    "deviation_over_literature": 0.8873557485405669
+   }
+  },
+  "N2": {
+   "omega-0.01": {
+    "ratio": 0.9998203348156106,
+    "deviation_over_literature": 0.32969792613889043
+   },
+   "omega+0.01": {
+    "ratio": 0.9999817297172907,
+    "deviation_over_literature": 0.033527220867500714
+   },
+   "Tc-1%": {
+    "ratio": 0.9999746719980075,
+    "deviation_over_literature": 0.04647861943064873
+   },
+   "Tc+1%": {
+    "ratio": 0.9998266570171773,
+    "deviation_over_literature": 0.31809625299191585
+   },
+   "Pc-1%": {
+    "ratio": 0.9999009849151653,
+    "deviation_over_literature": 0.18169946635685966
+   },
+   "Pc+1%": {
+    "ratio": 0.9999022286878526,
+    "deviation_over_literature": 0.179417058237666
+   }
+  },
+  "Ar": {
+   "omega-0.01": {
+    "ratio": 0.9983207394658743,
+    "deviation_over_literature": 0.9054307810823878
+   },
+   "omega+0.01": {
+    "ratio": 0.9984607543428641,
+    "deviation_over_literature": 0.829936968859846
+   },
+   "Tc-1%": {
+    "ratio": 0.9984857877343505,
+    "deviation_over_literature": 0.8164393592000805
+   },
+   "Tc+1%": {
+    "ratio": 0.9982945029637856,
+    "deviation_over_literature": 0.91957708899367
+   },
+   "Pc-1%": {
+    "ratio": 0.998375168539315,
+    "deviation_over_literature": 0.8760834835800202
+   },
+   "Pc+1%": {
+    "ratio": 0.9984067420791947,
+    "deviation_over_literature": 0.8590595291108587
+   }
+  }
+ },
+ "nitrogen": {
+  "omega_where_300K_changes_sign": 0.05398987079214994,
+  "Tc_edge_K": 123.87727046634352,
+  "Tc_over_edge": 1.0186856678787202,
+  "excluded_volume_part_cm3_per_mol": 26.769628741998474,
+  "attraction_part_cm3_per_mol": -27.874025966570134,
+  "PV_over_RT_minus_1_at_100atm_percent": 1.9058393998215406,
+  "same_from_literature_percent": 0.56
+ }
+}
