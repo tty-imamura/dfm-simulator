@@ -1,9 +1,9 @@
 {
- "version": "w369m-mmphasedef-2",
- "libVersion": "w369m-mmphasedef-lib-2",
+ "version": "w369m-mmphasedef-3",
+ "libVersion": "w369m-mmphasedef-lib-3",
  "generator": "tests/exp-w369m-mmphasedef.mjs",
  "target": "beta/index.html",
- "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
+ "targetSha256": "62ff0b401e408cefdd577160cdfb1dedb18eb751980da2a6ea54d5f3e8fea468",
  "decl": {
   "declaredAt": "2026-12-11T23:17Z",
   "si": {
@@ -48,7 +48,13 @@
   "sixTol": 5e-7,
   "withdrawnN1219": 12,
   "withdrawnNp1219": 10.392305,
+  "declaredAt374b": "2026-12-25T08:47Z",
   "recordHeld": [
+   23.094011,
+   16,
+   7.094011
+  ],
+  "recordHeldComponent": [
    23.094011,
    17.888544,
    5.205467
@@ -101,6 +107,16 @@
   "field": {
    "defaultRule": "fieldDistance",
    "divisor": "emitter",
+   "clockSpeed": "full",
+   "cmpComponent": {
+    "clockSpeed": "component",
+    "N": 16,
+    "Np": 13.85640646055102,
+    "dN": 2.1435935394489807,
+    "NHeld": 23.094010767585026,
+    "NpHeld": 17.88854381999832,
+    "dNHeld": 5.205466947586707
+   },
    "main": {
     "N": 12,
     "Np": 12,
@@ -114,8 +130,8 @@
     "N1219": 12,
     "Np1219": 10.392304845413266,
     "NHeld": 23.094010767585026,
-    "NpHeld": 17.88854381999832,
-    "dNHeld": 5.205466947586707,
+    "NpHeld": 16,
+    "dNHeld": 7.094010767585026,
     "NProper": 13.856406460551018,
     "NpProper": 12,
     "dNProper": 1.8564064605510175
@@ -309,6 +325,11 @@
   ],
   "held": [
    23.094010767585026,
+   16,
+   7.094010767585026
+  ],
+  "heldComponent": [
+   23.094010767585026,
    17.88854381999832,
    5.205466947586707
   ],
@@ -319,61 +340,61 @@
   ]
  },
  "pageErrors": [],
- "elapsedS": 1.393,
+ "elapsedS": 1.737,
  "meta": {
   "provenanceVersion": "w272e-1",
   "wave": "第369便m",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:31:53.068Z",
+  "targetSha256": "62ff0b401e408cefdd577160cdfb1dedb18eb751980da2a6ea54d5f3e8fea468",
+  "generatedAt": "2026-12-25T08:48:44.564Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7918950,
+    "sha256": "62ff0b401e408cefdd577160cdfb1dedb18eb751980da2a6ea54d5f3e8fea468",
+    "mtime": "2026-12-25T08:48:37.797Z"
    }
   ],
   "code": [
    {
     "file": "tests/exp-w369m-mmphasedef.mjs",
-    "bytes": 10298,
-    "sha256": "cd770dfae10dbff5edf0d2ad6f03a78b7b87a1567267cd2b05a8282c47b28d14",
-    "mtime": "2026-12-23T23:38:29.658Z"
+    "bytes": 10762,
+    "sha256": "ad7304f5af961a6afe86e508ce31a2d2662e565777d3c80eb1a8f3fb83e605ed",
+    "mtime": "2026-12-25T08:47:26.377Z"
    },
    {
     "file": "tests/lib-w369m-mmphasedef.mjs",
-    "bytes": 6474,
-    "sha256": "68afde42b1d4f657bfb5651f90f7a6566dc416811eb2b5ed640fd3335c726353",
-    "mtime": "2026-12-23T23:38:29.734Z"
+    "bytes": 7772,
+    "sha256": "7fc9b59cebb4c412f81c5cd2ef8fe8d066ffcfe9ee39a0586d364f5c8a400f01",
+    "mtime": "2026-12-25T08:47:26.390Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:45.241Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:45.237Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:45.249Z"
    },
    {
     "file": "tests/lib-w338c-recheck.mjs",
     "bytes": 13023,
     "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
-    "mtime": "2026-12-23T23:38:29.698Z"
+    "mtime": "2026-12-25T08:08:45.273Z"
    }
   ],
-  "codeSha256": "a1b2922e4116bcc2a0fef6bcb873909c15f828764dc811f4a0bdc8a7cd34e144",
-  "harnessVersion": "w369m-mmphasedef-2",
+  "codeSha256": "546acd448a5137d1f64e7f687fbb8d32cba5d3ea4d6d3f8ed048f1a7d2fad3b2",
+  "harnessVersion": "w369m-mmphasedef-3",
   "stage": "mmphasedef-369m",
   "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・步をそのまま実行)・1 プロセス",
   "recheck": {
@@ -412,7 +433,7 @@
     "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
    },
    "zeroed": 0,
-   "kept": 103,
+   "kept": 109,
    "zeroPathsHead": [],
    "unstable": 0,
    "unstableHead": []
@@ -436,11 +457,11 @@
    "consts": [],
    "complete": true,
    "abBody": false,
-   "names": 1343,
-   "segments": 1174,
+   "names": 1345,
+   "segments": 1176,
    "closureShare": 0.2803
   },
-  "scopeSha256": "a80ae2270c2cbca66668af3a68851f9c73e44bbc9ee3777a53f3a5a6f777b2f0",
+  "scopeSha256": "0fbfc9749413ee3ee63809ac8c93ce009f8728bdd5b40d879ba47789a3844df0",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"

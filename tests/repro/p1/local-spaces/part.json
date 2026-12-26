@@ -1,0 +1,84 @@
+{
+ "schema": "repro-part-1",
+ "topic": "p1/local-spaces",
+ "title": "場所ごとに空間が在ると置く形: 継ぎ目で波面を傾ける時の、環・光行差・時計と、二次の余り",
+ "notes": [
+  "仮定の計算の記録で、観測との一致の主張ではない。",
+  "候補の記録で、採った形ではない。その場所の地面の速さで空間が動く、と置くのは前提で、重みの平均からは出ない(要素ごとの 質量 ÷ 距離² では、地面の速さの 4〜5 割まで)。腕の 0 も、この前提から来る。",
+  "継ぎ目で波面を速度差の分だけ傾けると、環は満額・像は 20.49 秒角に成る。空間の速さが何でもそう成る、式の作りから出る事で、確かめには数えない。継ぎ目なしでは、像は 0、環は区画の置き方で決まらない。",
+  "速いイオンと、流れる水の行も、継ぎ目の決まりから出る値で、独立の裏付けではない。水が自分の空間を持つ、は置いた事。",
+  "second_order.py の数は、空間が 1 回で切り替わる時だけの物。月の 238 mm・光行差の 0.509 ミリ秒角は、段に分けると、段の数に反比例して減る(second/steps.py)。",
+  "段を限り無く細かくした先の光の式は、特殊相対論の変換(ローレンツ変換)と同じ形。だから、少しずつ変わる形は、二次の往復・光行差・時計では試されない。",
+  "赤道と極の地面の時計の 104 ns/日 は、時刻を区画の中心で毎回合わせ直すと残り、動きの変わりも段で数えると 0 へ近づく。どちらを採るかは、開いている。",
+  "〈粗い線〉は、比べる為に自分で置いた線。月と惑星の軌道の当てはめは入れていない。",
+  "weighted.py は、隣の題の台本 p1/daily-part/ring_daily.py を読む(環の 1 日の揺れの行)。",
+  "weighted.py の、二次の分の揺れ(2〜28 マイクロ秒角)も、場所ごとに外から 1 回で移ると数えた、粗い見積もり。",
+  "走らせると、横の記録を書き直す。違いは git diff で見る。"
+ ],
+ "parts": [
+  {
+   "file": "seam.py",
+   "records": [
+    "seam.txt",
+    "seam.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p1/local-spaces/seam.py > tests/repro/p1/local-spaces/seam.txt",
+   "sec": 3,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "最初に数えた時は、走らせる前に幅を宣言したと、台本を書いた側の申し立てが在る(置いた時刻の証しは無い)。比べる測りの値は、どれも先に見ていた。ここの台本は、その後で書き直した物。",
+   "conditions": "質量・距離・密度・限界は、文献の値・原典は未照合。一次の式。接平面の長方形の環・区画の大きさ 0.3 m〜1000 km・置き方 20 通り、境の傾き 60 度まで 200 通り。乱数の種は 5",
+   "check": "OK-R",
+   "rerun": "2 回走らせて、1 字も違わない(2026-12-25・同じ箱)"
+  },
+  {
+   "file": "weighted.py",
+   "records": [
+    "weighted.txt",
+    "weighted.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p1/local-spaces/weighted.py > tests/repro/p1/local-spaces/weighted.txt",
+   "sec": 5,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "走らせる前に宣言した幅が在る",
+   "priorNote": "最初に数えた時は、走らせる前に幅を宣言したと、台本を書いた側の申し立てが在る(置いた時刻の証しは無い)。比べる測りの値は、どれも先に見ていた。ここの台本は、その後で書き直した物。",
+   "conditions": "質量・距離・密度・限界は、文献の値・原典は未照合。一次の式。重み 質量 ÷ 距離^n(n = 1・2・3)の平均。源は太陽・月・銀河の中心(環)、太陽と地球(像)。継ぎ目の割合 0・0.9(環は 0.99)・1",
+   "check": "OK-R",
+   "rerun": "2 回走らせて、1 字も違わない(2026-12-25・同じ箱)"
+  },
+  {
+   "file": "second_order.py",
+   "records": [
+    "second_order.txt",
+    "second_order.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p1/local-spaces/second_order.py > tests/repro/p1/local-spaces/second_order.txt",
+   "sec": 1,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅は、この記録には無い。比べる測りの値も、同じ量の数も、先に見ていた。",
+   "conditions": "質量・距離・密度・限界は、文献の値・原典は未照合。空間が 1 回で切り替わる時。地球の空間の広さ 2.59e8 m(1/r²)・2.16e9 m(1/r³)。腕の係数 9.144e-16 は、太陽の側が残す速さ 17.98 m/s の時の、1 年の平均で、別に数えた値を入れた",
+   "check": "OK-R",
+   "rerun": "2 回走らせて、1 字も違わない(2026-12-25・同じ箱)"
+  },
+  {
+   "file": "second/steps.py",
+   "records": [
+    "second/steps.txt",
+    "second/steps.json"
+   ],
+   "run": "OPENBLAS_NUM_THREADS=1 python3 -B tests/repro/p1/local-spaces/second/steps.py > tests/repro/p1/local-spaces/second/steps.txt",
+   "sec": 2,
+   "runtime": "python 3.13.18・numpy 2.5.3",
+   "paperTag": "論文 1(光行差・環・腕 —— 空間の動きに残る速さ)",
+   "prior": "もう見ていた数",
+   "priorNote": "走らせる前に宣言した幅は、この記録には無い。比べる測りの値も、同じ量の数も、先に見ていた。",
+   "conditions": "β = 0.001・段 1〜1000。式は β² で割って印字。境の球は、その段の座標で中心が原点",
+   "check": "OK-R",
+   "rerun": "2 回走らせて、1 字も違わない(2026-12-25・同じ箱)"
+  }
+ ]
+}

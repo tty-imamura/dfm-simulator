@@ -2327,6 +2327,17 @@ DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.boxmove373d"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.pairsym373d"
 DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.psrshape373d"
 # ==== 第373便d の塊(ここまで)====
+# ==== 第374便a の塊(ここから)====
+# 第374便a(検証項目 R598 —— 主の式の本 2 冊〔三次元の 2 体に 1PN の式を置いた本〕・前の置き方の本の印・時間の標準の宣言の道): 新設 2 本
+#   (behavior.main1pn374a —— 走らせ直して正本と同じ・門・宣言・抜いた写し / docs.main1pn374a —— 印の字・橋の 1 句・段の行・.gitignore・終了コードの一覧・この塊・§6 の表)と、
+#   置き直した鍵(preset.timeStd297・behavior.pn1x3d314・preset.coord3d298)
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.main1pn374a docs.main1pn374a preset.timeStd297 behavior.pn1x3d314 preset.coord3d298"
+# ==== 第374便a の塊(ここまで)====
+# ==== 第374便e の塊(ここから)====
+# 第374便e(検証項目 R601 —— 論文の印字を、計算の核の値と公開の記録に当てる検査と、検証の経過の文書): 新設 2 本
+#   (behavior.papernums374e —— 24 点を核で走らせ直す・変異 3 つ / docs.papernums374e —— 節・追補・AI_SPEC §475・箱の 7 冊の 1 句・この塊)と、字を足した所を読む在位の鍵。
+DEFAULT_WAVE_IDS="$DEFAULT_WAVE_IDS behavior.papernums374e docs.papernums374e behavior.main1pn374a preset.status docs.repro373"
+# ==== 第374便e の塊(ここまで)====
 WAVE_IDS="${POST_MERGE_WAVE_IDS-$DEFAULT_WAVE_IDS}"
 # ==== 第309便d の塊(ここから)====
 # 第309便d(AN361・R221 —— 細目): 枝 d の新設 2 本(preset.fitRole309 —— 退役の 🌥️ の標的の役割の記録・docs.w309d —— 文書と post-merge の一式)と、

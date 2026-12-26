@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第284便e",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:31:17.843Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T14:54:01.587Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -18,25 +18,25 @@
     "file": "tests/exp-w284e-bgfield.mjs",
     "bytes": 22714,
     "sha256": "e6d8e91ca04528cf85196a66c386e3242847f1a3e5062a9bf31fb5fb84c1d075",
-    "mtime": "2026-12-23T23:38:29.622Z"
+    "mtime": "2026-12-25T08:08:48.421Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    }
   ],
   "codeSha256": "b35ba257df0433d6a26b1179fbbc376837fd997246825938ff23046d49de7f20",
@@ -81,9 +81,9 @@
    "abBody": false,
    "names": 1338,
    "segments": 1169,
-   "closureShare": 0.2778
+   "closureShare": 0.2771
   },
-  "scopeSha256": "c0ef70efe2fd8a7f2f76fed4cce0960d14bf1443d4064ce13dad4a22161af0df",
+  "scopeSha256": "375ea0d30a25f65db903454236bb1dba91d4b30722a8aaf93d32b55374a79908",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -500,7 +500,7 @@
   }
  ],
  "inventory": {
-  "nPresets": 195,
+  "nPresets": 197,
   "rows": [
    {
     "id": "earthMoonDiagOne",
@@ -532,5 +532,5 @@
    }
   ]
  },
- "elapsedS": 8.781
+ "elapsedS": 9.053
 }

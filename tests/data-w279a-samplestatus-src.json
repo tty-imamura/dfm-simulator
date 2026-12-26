@@ -1179,13 +1179,13 @@
   "mmPhaseToy": {
    "purpose": "2 本の水平の腕の位相を、決定力場に対して光が進んだ距離 ÷ 割る波長(2 列)で数える",
    "objective": "met",
-   "state": "場と共に運ばれる装置で差 0・場に対して動く比べる列 16 と 13.856406・正対照の位相差が解析式どおり",
+   "state": "場と運べば差 0・動けば c/f₁ 16 と 13.856406・λ₀ 23.094011 と 16・正対照の位相差が解析式どおり",
    "evidence": [
     "tests/out/mmphasedef-w369m.json"
    ],
    "en": {
     "purpose": "Two arms' phase: field distance ÷ wavelength (2 columns)",
-    "state": "with the field: 0; against the field: 16 vs 13.856406; positive-control phase follows the analytic formula"
+    "state": "with the field: 0; against it: c/f₁ 16, 13.856406; λ₀ 23.094011, 16; positive control follows the formula"
    }
   },
   "ringFogToy": {
@@ -1348,25 +1348,25 @@
   "boxone": {
    "purpose": "天体が 1 つだけの箱で、並進が内部の相対の量に出ないかを見る",
    "objective": "met",
-   "state": "並進ありと並進を引いた写しの 600 步の相対の量の差が門 1e-3 の内・走り直しで指紋が同じ",
+   "state": "並進ありと並進を引いた写しの 600 步の相対の量の差が門 1e-3 の内・走り直しで指紋が同じ・自分の重みは未算入",
    "evidence": [
     "tests/out/boxone-w357d.json"
    ],
    "en": {
     "purpose": "Whether translation shows inside a box with a single body",
-    "state": "relative quantities within the 1e-3 gate; same fingerprint on rerun"
+    "state": "relative quantities within the 1e-3 gate; same fingerprint on rerun; own weight not included yet"
    }
   },
   "boxtrans": {
    "purpose": "並進する箱の中で共動と時計を比べる",
    "objective": "met",
-   "state": "共動 τ/t 1.0000・固有運動 0.9887 が門内",
+   "state": "共動 τ/t 1.0000・固有運動 0.9887 が門内・自分の重みは未算入",
    "evidence": [
     "box.trans-clocks"
    ],
    "en": {
     "purpose": "Compare co-motion and clocks inside a translating box",
-    "state": "co-moving τ/t 1.0000 and peculiar motion 0.9887 pass the gate"
+    "state": "co-moving τ/t 1.0000 and peculiar motion 0.9887 pass the gate; own weight not included yet"
    }
   },
   "boxrot": {
@@ -1397,61 +1397,61 @@
   "boxexpand": {
    "purpose": "膨張させた壁に内側がどこまで追随するかを測る",
    "objective": "met",
-   "state": "追随は a でなく √a(比 0.9996)",
+   "state": "追随は a でなく √a(比 0.9996)・自分の重みは未算入",
    "evidence": [
     "box.expand-sqrt"
    ],
    "en": {
     "purpose": "Measure how far the interior follows an expanded wall",
-    "state": "it follows √a rather than a (ratio 0.9996)"
+    "state": "it follows √a rather than a (ratio 0.9996); own weight not included yet"
    }
   },
   "boxcomoving": {
    "purpose": "連続背景で完全共動と膨張の時計を見せる",
    "objective": "met",
-   "state": "赤方偏移が規定 a(t) と相対 1e-6 未満",
+   "state": "赤方偏移が規定 a(t) と相対 1e-6 未満・自分の重みは未算入",
    "evidence": [
     "box.redshift"
    ],
    "en": {
     "purpose": "Show full co-motion and the expansion clock with a continuous background",
-    "state": "the redshift matches the prescribed a(t) to better than 1e-6"
+    "state": "the redshift matches the prescribed a(t) to better than 1e-6; own weight not included yet"
    }
   },
   "boxbound": {
    "purpose": "膨張の中で連星の束縛が残るかを測る",
    "objective": "met",
-   "state": "宣言した膨張率と時間窓の門を通過",
+   "state": "宣言した膨張率と時間窓の門を通過・自分の重みは未算入",
    "evidence": [
     "behavior.boxbound"
    ],
    "en": {
     "purpose": "Measure whether a bound binary survives expansion",
-    "state": "passes the gate for the declared expansion rate and window"
+    "state": "passes the gate for the declared expansion rate and window; own weight not included yet"
    }
   },
   "boxbreath": {
    "purpose": "膨張と収縮を 1 周期戻して変位を測る",
    "objective": "met",
-   "state": "1 周期後 RMS 0.049 が門 <1 を通過",
+   "state": "1 周期後 RMS 0.049 が門 <1 を通過・自分の重みは未算入",
    "evidence": [
     "box.breath-return"
    ],
    "en": {
     "purpose": "Measure the displacement after one breathing cycle",
-    "state": "RMS 0.049 after one cycle passes the <1 gate"
+    "state": "RMS 0.049 after one cycle passes the <1 gate; own weight not included yet"
    }
   },
   "boxredshift": {
    "purpose": "共動する 3 点の間で光の赤方偏移を比べる",
    "objective": "met",
-   "state": "z_A 2.93・z_B 0.958 が窓内",
+   "state": "z_A 2.93・z_B 0.958 が窓内・自分の重みは未算入",
    "evidence": [
     "box.photon-abc"
    ],
    "en": {
     "purpose": "Compare light redshifts between three co-moving points",
-    "state": "z_A 2.93 and z_B 0.958 lie in their windows"
+    "state": "z_A 2.93 and z_B 0.958 lie in their windows; own weight not included yet"
    }
   },
   "probeH": {
@@ -2159,13 +2159,37 @@
   "binaryPulsarShapeInertial3d": {
    "purpose": "二重パルサーの質量比と離心率だけを借り、受ける側の置き方の近点の移動を見る",
    "objective": "partial",
-   "state": "1PN との比 1.3335・1.3329・1.3328(h・h/2・h/4)= 22.53 度/年で、文献の値 16.90(未照合)と合わない",
+   "state": "1PN との比 1.3328(h/4)・式の 1.3329 倍で 22.53 度/年・文献の値 16.90(未照合)と合わない",
    "evidence": [
     "tests/out/psrshape-w373d.json"
    ],
    "en": {
     "purpose": "Double-pulsar mass ratio and eccentricity; receiver placement",
-    "state": "ratio to 1PN 1.3328 (h/4), i.e. 22.53 deg/yr; disagrees with the literature 16.90 (not cross-checked)"
+    "state": "ratio to 1PN 1.3328 (h/4); formula × 1.3329 = 22.53 deg/yr; literature 16.90 (unchecked) disagrees"
+   }
+  },
+  "mainEqual1pn3d": {
+   "objective": "partial",
+   "purpose": "主の式(1PN の式・引きずりなし)で、等質量の 2 体の近点の進みを見る",
+   "state": "1PN の式を置いた本で、1PN に並ぶのは作りの帰結(確かめに数えない)・画面の近点 0.983 倍・観測は未照合",
+   "evidence": [
+    "tests/out/main1pn-w374a.json"
+   ],
+   "en": {
+    "purpose": "Main set, 1PN form: equal-mass pair, periapsis advance",
+    "state": "1PN is placed, so agreement is by construction, not a check; on-screen 0.983; no observation check"
+   }
+  },
+  "mainPulsarShape1pn3d": {
+   "objective": "partial",
+   "purpose": "主の式(1PN の式・引きずりなし)で、パルサー形の 2 体の近点の進みを見る",
+   "state": "1PN の式を置いた本で、1PN に並ぶのは作りの帰結(確かめに数えない)・画面の近点 0.990 倍・観測は未照合",
+   "evidence": [
+    "tests/out/main1pn-w374a.json"
+   ],
+   "en": {
+    "purpose": "Main set, 1PN form: pulsar-shaped pair, periapsis advance",
+    "state": "1PN is placed, so agreement is by construction, not a check; on-screen 0.990; no observation check"
    }
   },
   "siriusABInertial3d": {
@@ -3628,6 +3652,18 @@
    "boxmove",
    "binarySymmetricEqualInertial3d",
    "binaryPulsarShapeInertial3d"
+  ],
+  "behavior.main1pn374a": [
+   "mainEqual1pn3d",
+   "mainPulsarShape1pn3d"
+  ],
+  "docs.main1pn374a": [
+   "mainEqual1pn3d",
+   "mainPulsarShape1pn3d"
+  ],
+  "behavior.papernums374e": [
+   "mainEqual1pn3d",
+   "mainPulsarShape1pn3d"
   ]
  }
 }

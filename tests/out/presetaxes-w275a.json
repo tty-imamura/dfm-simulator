@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第275便a(R33 の処置 P1・対照の軸)",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:43:51.109Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T15:28:56.940Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -18,13 +18,13 @@
     "file": "tests/exp-w275a-presetaxes.mjs",
     "bytes": 7009,
     "sha256": "c135e99ed3293098ac52f18d38b8c17eeb9d10f7af00c65a45740896a710994a",
-    "mtime": "2026-12-23T23:38:29.614Z"
+    "mtime": "2026-12-25T08:08:48.414Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    }
   ],
   "codeSha256": "dbd5d6c145e45db1ef862869cdf4c1e7c1661678cf035454d9a67a90214d0c96",
@@ -58,12 +58,12 @@
    "abBody": false,
    "names": 1340,
    "segments": 1171,
-   "closureShare": 0.2782
+   "closureShare": 0.2775
   },
-  "scopeSha256": "287b854e8169c37e3b2141dbd29c509ed3121a6a44b30cb072e0b84224a70f22",
+  "scopeSha256": "b77d01144b2356c17b965d7ec87324d359b3b1d39d13ba5daf0be145d588bb5a",
   "scopeComplete": true
  },
- "nPresets": 195,
+ "nPresets": 197,
  "kFrameValues": [
   0,
   1
@@ -3398,6 +3398,48 @@
    "geoPN": 3,
    "nBodyDecl": 2,
    "presetSigHash": "88611b83",
+   "bodiesSha256": "2663da1fd1e7e4328fdf2f5c90464bc86cce85a3f5c0e5055a826e889680ecf3"
+  },
+  {
+   "id": "mainEqual1pn3d",
+   "emoji": "💞",
+   "name": "主の式 — 等質量の 2 体(三次元)",
+   "sampleClass": "principle",
+   "kFrame": 0,
+   "kFrameApprox": null,
+   "massFactor": 1,
+   "massCalibrationDeclared": false,
+   "D0": 0.006,
+   "D0pull": null,
+   "D0eff": 0.006,
+   "q": 4.6111,
+   "frameWeight": "pull",
+   "frameWeightDeclared": true,
+   "softening": 0.01,
+   "geoPN": 1,
+   "nBodyDecl": 2,
+   "presetSigHash": "16c81d08",
+   "bodiesSha256": "9a0114e1ab2f87790c3d2345901698cc82468f248395616ad062665834440491"
+  },
+  {
+   "id": "mainPulsarShape1pn3d",
+   "emoji": "♋",
+   "name": "主の式 — パルサー形の 2 体(三次元)",
+   "sampleClass": "principle",
+   "kFrame": 0,
+   "kFrameApprox": null,
+   "massFactor": 1,
+   "massCalibrationDeclared": false,
+   "D0": 0.006,
+   "D0pull": null,
+   "D0eff": 0.006,
+   "q": 4.6111,
+   "frameWeight": "pull",
+   "frameWeightDeclared": true,
+   "softening": 0.01,
+   "geoPN": 1,
+   "nBodyDecl": 2,
+   "presetSigHash": "3ca78818",
    "bodiesSha256": "2663da1fd1e7e4328fdf2f5c90464bc86cce85a3f5c0e5055a826e889680ecf3"
   },
   {

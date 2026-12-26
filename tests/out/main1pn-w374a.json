@@ -1,0 +1,446 @@
+{
+ "version": "w374a-main1pn-1",
+ "libVersion": "w374a-main1pn-lib-1",
+ "generator": "tests/exp-w374a-main1pn.mjs",
+ "target": "beta/index.html",
+ "targetSha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
+ "notClaim": [
+  "1PN の式を置いた本 —— 値が 1PN に並ぶのは作りの帰結で、確かめに数えない",
+  "二重パルサーの再現ではない(質量比と離心率だけを借りた —— 大きさ・速さ・自転は写していない)・較正ではない",
+  "軟化と刻みの列は感度の記録で、収束の判定に使わない",
+  "同じ宣言の試しの写しの数を、幅を置く前に見ていた"
+ ],
+ "books": [
+  {
+   "id": "mainEqual1pn3d",
+   "shape": {
+    "id": "mainEqual1pn3d",
+    "found": true,
+    "accepted": true,
+    "warnings": 0,
+    "errors": 0,
+    "geoPN": 1,
+    "lambdaPN": 1,
+    "coord": "3d",
+    "kFrame": 0,
+    "hasDrag": false,
+    "hasGLoc": false,
+    "softening": 0.01,
+    "timeScale": 16,
+    "stepsPerOrbit": 5760,
+    "realSteps": 5760,
+    "bodiesSameAsSource": true,
+    "physicsDiff": [
+     "gLoc",
+     "geoPN",
+     "lambdaPN",
+     "relativeDrag",
+     "softening",
+     "stepDt",
+     "timeScale"
+    ],
+    "abPatch": {
+     "lambdaPN": 0
+    }
+   },
+   "rows": [
+    {
+     "soft": 0.05,
+     "div": 1,
+     "ok": true,
+     "a": 100,
+     "e": 0.4999999999999999,
+     "P": 6283.185307179586,
+     "pn1": 0.00027925268031909263,
+     "on": 0.0002703588734913609,
+     "off": -0.000008896116236556395,
+     "screenRatio": 0.968151400310396,
+     "termRatio": 1.0000082699611765
+    },
+    {
+     "soft": 0.02,
+     "div": 1,
+     "ok": true,
+     "a": 100,
+     "e": 0.4999999999999999,
+     "P": 6283.185307179586,
+     "pn1": 0.00027925268031909263,
+     "on": 0.0002738783155677993,
+     "off": -0.000005377571080877885,
+     "screenRatio": 0.9807544738866885,
+     "termRatio": 1.0000114818220576
+    },
+    {
+     "soft": 0.01,
+     "div": 1,
+     "ok": true,
+     "a": 100,
+     "e": 0.4999999999999999,
+     "P": 6283.185307179586,
+     "pn1": 0.00027925268031909263,
+     "on": 0.00027438109450450554,
+     "off": -0.000004874920269237748,
+     "screenRatio": 0.9825549183305224,
+     "termRatio": 1.0000119406361538
+    },
+    {
+     "soft": 0.01,
+     "div": 2,
+     "ok": true,
+     "a": 100,
+     "e": 0.4999999999999999,
+     "P": 6283.185307179586,
+     "pn1": 0.00027925268031909263,
+     "on": 0.000277913151623288,
+     "off": -0.0000013443966375703553,
+     "screenRatio": 0.9952031661996081,
+     "termRatio": 1.0000174320323807
+    }
+   ]
+  },
+  {
+   "id": "mainPulsarShape1pn3d",
+   "shape": {
+    "id": "mainPulsarShape1pn3d",
+    "found": true,
+    "accepted": true,
+    "warnings": 0,
+    "errors": 0,
+    "geoPN": 1,
+    "lambdaPN": 1,
+    "coord": "3d",
+    "kFrame": 0,
+    "hasDrag": false,
+    "hasGLoc": false,
+    "softening": 0.01,
+    "timeScale": 16,
+    "stepsPerOrbit": 5760,
+    "realSteps": 5760,
+    "bodiesSameAsSource": true,
+    "physicsDiff": [
+     "gLoc",
+     "geoPN",
+     "lambdaPN",
+     "relativeDrag",
+     "softening",
+     "stepDt",
+     "timeScale"
+    ],
+    "abPatch": {
+     "lambdaPN": 0
+    }
+   },
+   "rows": [
+    {
+     "soft": 0.05,
+     "div": 1,
+     "ok": true,
+     "a": 100.00000249925888,
+     "e": 0.08777700881363772,
+     "P": 6283.185636355951,
+     "pn1": 0.00021106571860330335,
+     "on": 0.00020675135300152192,
+     "off": -0.000004309583713002496,
+     "screenRatio": 0.9795591362238685,
+     "termRatio": 0.9999773440764773
+    },
+    {
+     "soft": 0.02,
+     "div": 1,
+     "ok": true,
+     "a": 100.00000249925888,
+     "e": 0.08777700881363772,
+     "P": 6283.185636355951,
+     "pn1": 0.00021106571860330335,
+     "on": 0.0002087616332637765,
+     "off": -0.000002299536187244655,
+     "screenRatio": 0.9890835643288081,
+     "termRatio": 0.9999784467496081
+    },
+    {
+     "soft": 0.01,
+     "div": 1,
+     "ok": true,
+     "a": 100.00000249925888,
+     "e": 0.08777700881363772,
+     "P": 6283.185636355951,
+     "pn1": 0.00021106571860330335,
+     "on": 0.00020904881654359997,
+     "off": -0.0000020123860489107415,
+     "screenRatio": 0.9904441987403263,
+     "termRatio": 0.9999786037693732
+    },
+    {
+     "soft": 0.01,
+     "div": 2,
+     "ok": true,
+     "a": 100.00000249925888,
+     "e": 0.08777700881363772,
+     "P": 6283.185636355951,
+     "pn1": 0.00021106571860330335,
+     "on": 0.00021048656095867813,
+     "off": -5.748850124831506e-7,
+     "screenRatio": 0.9972560316831283,
+     "termRatio": 0.9999797568635478
+    }
+   ]
+  }
+ ],
+ "table": [
+  {
+   "id": "mainEqual1pn3d",
+   "e": 0.4999999999999999,
+   "rows": [
+    {
+     "soft": 0.05,
+     "div": 1,
+     "screenRatio": 0.968151400310396,
+     "termRatio": 1.0000082699611765,
+     "offRatio": -0.03185686965078044
+    },
+    {
+     "soft": 0.02,
+     "div": 1,
+     "screenRatio": 0.9807544738866885,
+     "termRatio": 1.0000114818220576,
+     "offRatio": -0.019257007935369202
+    },
+    {
+     "soft": 0.01,
+     "div": 1,
+     "screenRatio": 0.9825549183305224,
+     "termRatio": 1.0000119406361538,
+     "offRatio": -0.017457022305631377
+    },
+    {
+     "soft": 0.01,
+     "div": 2,
+     "screenRatio": 0.9952031661996081,
+     "termRatio": 1.0000174320323807,
+     "offRatio": -0.004814265832772522
+    }
+   ]
+  },
+  {
+   "id": "mainPulsarShape1pn3d",
+   "e": 0.08777700881363772,
+   "rows": [
+    {
+     "soft": 0.05,
+     "div": 1,
+     "screenRatio": 0.9795591362238685,
+     "termRatio": 0.9999773440764773,
+     "offRatio": -0.02041820785260884
+    },
+    {
+     "soft": 0.02,
+     "div": 1,
+     "screenRatio": 0.9890835643288081,
+     "termRatio": 0.9999784467496081,
+     "offRatio": -0.010894882420800028
+    },
+    {
+     "soft": 0.01,
+     "div": 1,
+     "screenRatio": 0.9904441987403263,
+     "termRatio": 0.9999786037693732,
+     "offRatio": -0.009534405029046938
+    },
+    {
+     "soft": 0.01,
+     "div": 2,
+     "screenRatio": 0.9972560316831283,
+     "termRatio": 0.9999797568635478,
+     "offRatio": -0.0027237251804194847
+    }
+   ]
+  }
+ ],
+ "decl": {
+  "termRatio": 1,
+  "termTol": 0.001,
+  "screen": [
+   0.9,
+   1.1
+  ],
+  "orbits": 8,
+  "stepsPerOrbit": 5760,
+  "timeScale": 16,
+  "standardSteps": 360,
+  "softening": 0.01,
+  "softeningScan": [
+   0.05,
+   0.02,
+   0.01
+  ],
+  "source": {
+   "mainEqual1pn3d": "binarySymmetricEqualInertial3d",
+   "mainPulsarShape1pn3d": "binaryPulsarShapeInertial3d"
+  }
+ },
+ "selfTest": {
+  "ok": true,
+  "cases": 5,
+  "bad": []
+ },
+ "settleUnstable": 0,
+ "gates": {
+  "books": true,
+  "accept": true,
+  "shape": true,
+  "runs": true,
+  "term": true,
+  "screen": true,
+  "offOutside": true,
+  "selfTest": true,
+  "settle": true
+ },
+ "ok": true,
+ "pageErrors": [],
+ "timing": {
+  "wallSec": 4.24
+ },
+ "elapsedS": 6.251,
+ "meta": {
+  "provenanceVersion": "w272e-1",
+  "wave": "第374便a",
+  "target": "beta/index.html",
+  "targetSha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
+  "generatedAt": "2026-12-25T09:25:08.974Z",
+  "inputs": [
+   {
+    "file": "beta/index.html",
+    "bytes": 7930563,
+    "sha256": "4e3016ce64e557d6c1e6f504d52ced732343b6fffdcb71113e233eeedd6b7ffb",
+    "mtime": "2026-12-25T08:51:43.708Z"
+   }
+  ],
+  "code": [
+   {
+    "file": "tests/exp-w374a-main1pn.mjs",
+    "bytes": 6721,
+    "sha256": "570f888d903d8346e17ad2ddf4c285fee653d1828db22ad0fec25bc654ec7efd",
+    "mtime": "2026-12-25T09:25:02.637Z"
+   },
+   {
+    "file": "tests/lib-w374a-main1pn.mjs",
+    "bytes": 8519,
+    "sha256": "9e53395fadff4371f72f1bc2182a22ac4b91c15f12fe267cbb09145036b971d4",
+    "mtime": "2026-12-25T09:25:02.636Z"
+   },
+   {
+    "file": "tests/lib-w374a-ids.mjs",
+    "bytes": 1269,
+    "sha256": "dfb589914994b95f38af629741b6ff855dbcb53969fd02547d008e42e7164e04",
+    "mtime": "2026-12-25T09:24:49.727Z"
+   },
+   {
+    "file": "tests/lib-w279b-headless.mjs",
+    "bytes": 6003,
+    "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
+    "mtime": "2026-12-25T08:08:44.133Z"
+   },
+   {
+    "file": "tests/lib-w272e-provenance.mjs",
+    "bytes": 4587,
+    "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
+    "mtime": "2026-12-25T08:08:44.133Z"
+   },
+   {
+    "file": "tests/lib-w281a-scope.mjs",
+    "bytes": 135653,
+    "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
+    "mtime": "2026-12-25T08:08:44.137Z"
+   },
+   {
+    "file": "tests/lib-w338c-recheck.mjs",
+    "bytes": 13023,
+    "sha256": "bcd480aa7e4234dd91f2982dec6f5e2692479ee08ab3aca31874aba2613db439",
+    "mtime": "2026-12-25T08:08:44.161Z"
+   }
+  ],
+  "codeSha256": "8f94355ea5c9f1a33cc897aa8fac46c5c2bcd3b7075c5225c8be619bdf84f540",
+  "harnessVersion": "w374a-main1pn-1",
+  "stage": "main1pn-374a",
+  "engine": "Node(tests/lib-w279b-headless.mjs の loadHtmlHeadless —— html の本文の受理器・build・歩をそのまま実行)",
+  "notClaim": [
+   "1PN の式を置いた本 —— 値が 1PN に並ぶのは作りの帰結で、確かめに数えない",
+   "二重パルサーの再現ではない(質量比と離心率だけを借りた —— 大きさ・速さ・自転は写していない)・較正ではない",
+   "軟化と刻みの列は感度の記録で、収束の判定に使わない",
+   "同じ宣言の試しの写しの数を、幅を置く前に見ていた"
+  ],
+  "recheck": {
+   "version": "w338c-recheck-lib-1",
+   "decl": {
+    "ULP_FNS": [
+     "pow",
+     "sqrt",
+     "cbrt",
+     "hypot",
+     "sin",
+     "cos",
+     "tan",
+     "asin",
+     "acos",
+     "atan",
+     "atan2",
+     "sinh",
+     "cosh",
+     "tanh",
+     "exp",
+     "expm1",
+     "log",
+     "log1p",
+     "log10",
+     "log2"
+    ],
+    "SEEDS": [
+     12345,
+     20261115
+    ],
+    "REL": 1e-9,
+    "ZERO_FACTOR": 4,
+    "ZERO_ACCEPT": 128,
+    "TOL_FACTOR": 8,
+    "why": "尺度 σ は Math の関数の戻り値を ±1〜2 ulp ずらした走り直しの差の最大(葉ごと)。0 と書く係数 4(尺度が値の 1/4 を超える —— 有効数字が 1 桁に満たない葉。打ち消しで 0 になる量はこの内に入り、桁を失っても残る量〔尺度が値の数 % の傾き・近点の率〕は値のまま)・0 と書いた葉の受け入れ 128(0 と書いた葉の Node 24 の作り直しの値 ÷ σ′ の最大 15 —— 約 8 倍の余裕)・照合の係数 8(Node 24 の差 ÷ σ′ の最大 1.7 —— 約 4.7 倍の余裕。16 では統括の検証項目の変異〔環の行の交点の率 → 1e-5 —— 尺度の 14 倍〕を通す —— 第338便c の測り)"
+   },
+   "zeroed": 0,
+   "kept": 134,
+   "zeroPathsHead": [],
+   "unstable": 0,
+   "unstableHead": []
+  },
+  "settleScope": "表を作る部分(deriveAll)だけ。html の歩(runAll)は 1 回だけ",
+  "scope": {
+   "version": "w327c-scope-8",
+   "presets": [
+    "binarySymmetricEqualInertial3d",
+    "binaryPulsarShapeInertial3d",
+    "mainEqual1pn3d",
+    "mainPulsarShape1pn3d"
+   ],
+   "roots": [
+    "$",
+    "HP.allPresets",
+    "HP.coord3d",
+    "HP.validatePreset",
+    "MAIN1PN_BOOKS_VERSION",
+    "T",
+    "ctx"
+   ],
+   "core": true,
+   "consts": [],
+   "complete": true,
+   "keepProse": [
+    "familyRole"
+   ],
+   "names": 1355,
+   "segments": 1186,
+   "closureShare": 0.2802
+  },
+  "scopeSha256": "4ec385595a6a72d17e58fc59503105efde6f5d10935f39e94ef2da8e80967958",
+  "scopeComplete": true,
+  "inputsStable": [],
+  "stableHashVersion": "w282e-stable-1"
+ }
+}

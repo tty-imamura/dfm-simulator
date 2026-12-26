@@ -77,16 +77,17 @@ acc=np.array(acc);wfac,qel=acc.mean(0)
 a=Ms/AU**2;b=Me/Re**2*wfac
 o['E2_uniform_sphere']=dict(weight_factor=wfac,q_from_elements=qel,err=(acc.std(0)/40**.5).tolist(),u_sun=V*a/(a+b),exact='1.5 と 1/2')
 # F. 直交する腕: 直線の道を 2 次元で直に追う
-def arm(b,th,rule):   # rule: 0=c/f1,1=lam0(鏡で決め直す)
+def arm(b,th,rule):   # rule: 0=c/f1,1=lam0(鏡で決め直す・時計の因子は、光が進む方向の成分 —— 前の数え方),2=lam0(同じ・時計の因子は、場に対する全速さ)
     v=np.array([b,0.]);e=np.array([np.cos(th),np.sin(th)]);N=0
     for sg in(1,-1):
         d=sg*e;B=v@d;t=(B+np.sqrt(B*B+1-b*b))/(1-b*b);n=(d+v*t)/t;z=v@n
-        N+=t*(np.sqrt((1+z)/(1-z)) if rule else 1)
+        N+=t*(np.sqrt(1-b*b)/(1-z) if rule==2 else np.sqrt((1+z)/(1-z)) if rule else 1)
     return N
-o['F_b.5_x12']=[[6*arm(.5,t,k) for t in(0,np.pi/2)] for k in(0,1)]
-o['F_coeff']=[float((arm(1e-3,0,k)-arm(1e-3,np.pi/2,k))/arm(1e-3,np.pi/2,k)/1e-6) for k in(0,1)]
+o['F_rows']=['c/f1','lam0(時計の因子は成分 —— 前の数え方)','lam0(時計の因子は全速さ)']
+o['F_b.5_x12']=[[6*arm(.5,t,k) for t in(0,np.pi/2)] for k in(0,1,2)]
+o['F_coeff']=[float((arm(1e-3,0,k)-arm(1e-3,np.pi/2,k))/arm(1e-3,np.pi/2,k)/1e-6) for k in(0,1,2)]
 eq=vE
-o['F_eq']=dict(v=eq,cf1=.5*(eq/c0)**2,lam0=(eq/c0)**2,fringe=2*11/5.5e-7*(eq/c0)**2,v_lim={str(l):[c0*np.sqrt(2*l),c0*np.sqrt(2*l)/eq,c0*np.sqrt(2*l)/(eq*np.cos(np.radians(52.5)))] for l in(1e-17,1e-18)},v1887=[c0*np.sqrt(x*5.5e-7/22)/1e3 for x in(.02,.01)])
+o['F_eq']=dict(v=eq,cf1=.5*(eq/c0)**2,lam0=(eq/c0)**2,lam0_full=1.5*(eq/c0)**2,fringe=2*11/5.5e-7*(eq/c0)**2,v_lim={str(l):[c0*np.sqrt(2*l),c0*np.sqrt(2*l)/eq,c0*np.sqrt(2*l)/(eq*np.cos(np.radians(52.5)))] for l in(1e-17,1e-18)},v1887=[c0*np.sqrt(x*5.5e-7/22)/1e3 for x in(.02,.01)])
 # G. ファイバーとリングレーザー
 S=8*np.pi*715/(1546e-9*c0)
 o['G']=dict(S=S,mrad=S*Om*1e3,S_n2=S*1.444**2,q=[1-38.8/S,1-19.4/S],q_from_phase=[1-2.8/(S*Om*1e3),.2/(S*Om*1e3)],q_h_from_phase=1-1.4/(S*Om*1e3),Gring=4*Om*np.sin(np.radians(49.144))/632.8e-9)

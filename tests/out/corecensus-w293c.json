@@ -3,14 +3,14 @@
   "provenanceVersion": "w272e-1",
   "wave": "第293便c",
   "target": "beta/index.html",
-  "targetSha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-  "generatedAt": "2026-12-24T07:31:41.172Z",
+  "targetSha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+  "generatedAt": "2026-12-25T14:54:10.284Z",
   "inputs": [
    {
     "file": "beta/index.html",
-    "bytes": 7915396,
-    "sha256": "2e915255826d2f6baca46c17d2389363f435a231ce4953de1b248d0d95922f41",
-    "mtime": "2026-12-24T01:42:49.422Z"
+    "bytes": 7937667,
+    "sha256": "0e93dc33eac8c120711fd1bb2de5b9b288a39983be4ad09f28048b44d0e17db6",
+    "mtime": "2026-12-25T11:00:11.745Z"
    }
   ],
   "code": [
@@ -18,37 +18,37 @@
     "file": "tests/exp-w293c-corecensus.mjs",
     "bytes": 15417,
     "sha256": "08bbebbd92baec3d4e0d8ef032833af98a796a88394311624e84ed2e7c8649be",
-    "mtime": "2026-12-23T23:38:29.626Z"
+    "mtime": "2026-12-25T08:08:48.428Z"
    },
    {
     "file": "tests/lib-w293c-corecensus.mjs",
     "bytes": 15598,
     "sha256": "dbe1e7d4013919926a574a3b46105cb6bade14042d8311805b3b432e7957afdf",
-    "mtime": "2026-12-23T23:38:29.678Z"
+    "mtime": "2026-12-25T08:08:48.481Z"
    },
    {
     "file": "tests/lib-w280b-emgrid.mjs",
     "bytes": 10798,
     "sha256": "f3d89c1cf805e5365582995d58db744e2496d6eaeb046b00e1695c64ca65e201",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w279b-headless.mjs",
     "bytes": 6003,
     "sha256": "0dd71997cfc0f011cfb59d4a9f91019b7c55c260fd827c26a5f71526f37471be",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    },
    {
     "file": "tests/lib-w272e-provenance.mjs",
     "bytes": 4587,
     "sha256": "2780e0b6a58ac13017154c4da1cf981be4884e5c87d983095dd2501cf9924a37",
-    "mtime": "2026-12-23T23:38:29.670Z"
+    "mtime": "2026-12-25T08:08:48.470Z"
    },
    {
     "file": "tests/lib-w281a-scope.mjs",
     "bytes": 135653,
     "sha256": "886f43dbfac40f204921a435aea68bcc67498eb5e41fb84b62dd7836d72ded92",
-    "mtime": "2026-12-23T23:38:29.674Z"
+    "mtime": "2026-12-25T08:08:48.474Z"
    }
   ],
   "codeSha256": "4c8bc1830498c30c4b49184a425426dc2a12c60e9d7175076d5f7b55c61ebfb2",
@@ -87,9 +87,9 @@
    ],
    "names": 1343,
    "segments": 1174,
-   "closureShare": 0.2803
+   "closureShare": 0.2796
   },
-  "scopeSha256": "85fbd179c3016c8746a689a592164cf1ddea6bcb1b4a67d3d1e1774eb0687bd8",
+  "scopeSha256": "05cf020143419c662621e3103301e36c59db8bc990438b235ea8be9e2eaa009e",
   "scopeComplete": true,
   "inputsStable": [],
   "stableHashVersion": "w282e-stable-1"
@@ -145,7 +145,7 @@
   "notSame": "「変換可能」(coreV2MigrateReport)・「置換可」(coreV2ReplaceReport の 6 項)・「同等性確認済み」は別の判定。本器のコアなし対照は 2000 步の短期一致であって、光線・描画・帳簿・長期イベントまで不変とは判定しない"
  },
  "census": {
-  "nPresets": 195,
+  "nPresets": 197,
   "nRetired": 65,
   "rows": [
    {
@@ -7958,6 +7958,102 @@
     "textHits": 0
    },
    {
+    "id": "mainEqual1pn3d",
+    "emoji": "💞",
+    "retired": false,
+    "group": "運動と時空",
+    "sampleClass": "principle",
+    "nBodies": 2,
+    "v2": {
+     "n": 0,
+     "convertible": 0,
+     "naked": 0,
+     "cavity": 0,
+     "needsResolve": 0,
+     "rejected": 0,
+     "canReplace": 0,
+     "cannot": 0
+    },
+    "coreModes": [],
+    "coreActive": [],
+    "layers": {
+     "n": 0,
+     "nLayers": 0,
+     "axisDecl": 0
+    },
+    "dragCore": 0,
+    "coreField": false,
+    "relDragLaw": null,
+    "spinAxis": 0,
+    "spinAxisKind": {
+     "display2d": 0,
+     "enable3d": 0,
+     "precess3d": 0
+    },
+    "coreAxis": {
+     "tilt": 0,
+     "axisMode": 0,
+     "azimuthDeg": 0,
+     "precessionRate": 0,
+     "Kalign": 0
+    },
+    "tide": {
+     "book": false,
+     "bodies": 0
+    },
+    "coupleSinkCore": false,
+    "strayCore": [],
+    "textHits": 0
+   },
+   {
+    "id": "mainPulsarShape1pn3d",
+    "emoji": "♋",
+    "retired": false,
+    "group": "運動と時空",
+    "sampleClass": "principle",
+    "nBodies": 2,
+    "v2": {
+     "n": 0,
+     "convertible": 0,
+     "naked": 0,
+     "cavity": 0,
+     "needsResolve": 0,
+     "rejected": 0,
+     "canReplace": 0,
+     "cannot": 0
+    },
+    "coreModes": [],
+    "coreActive": [],
+    "layers": {
+     "n": 0,
+     "nLayers": 0,
+     "axisDecl": 0
+    },
+    "dragCore": 0,
+    "coreField": false,
+    "relDragLaw": null,
+    "spinAxis": 0,
+    "spinAxisKind": {
+     "display2d": 0,
+     "enable3d": 0,
+     "precess3d": 0
+    },
+    "coreAxis": {
+     "tilt": 0,
+     "axisMode": 0,
+     "azimuthDeg": 0,
+     "precessionRate": 0,
+     "Kalign": 0
+    },
+    "tide": {
+     "book": false,
+     "bodies": 0
+    },
+    "coupleSinkCore": false,
+    "strayCore": [],
+    "textHits": 0
+   },
+   {
     "id": "boxBinaryToy",
     "emoji": "🫂",
     "retired": false,
@@ -10011,7 +10107,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.11099999999999999,
+    "wallSec": 0.121,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -10081,7 +10177,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.07300000000000001,
+    "wallSec": 0.06,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -10151,7 +10247,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 1.162,
+    "wallSec": 0.598,
     "cls": "A",
     "why": "差 0・能動の鍵なし",
     "removable": false,
@@ -10223,7 +10319,7 @@
       "physics.coupleSink:\"core\""
      ]
     },
-    "wallSec": 0.063,
+    "wallSec": 0.038000000000000006,
     "cls": "C",
     "why": "差 0・軸の鍵(tilt)",
     "removable": false,
@@ -10297,7 +10393,7 @@
      "desc": 90,
      "physics": []
     },
-    "wallSec": 1.012,
+    "wallSec": 1.097,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10369,7 +10465,7 @@
      "desc": 80,
      "physics": []
     },
-    "wallSec": 0.09999999999999999,
+    "wallSec": 0.13,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10443,7 +10539,7 @@
      "desc": 89,
      "physics": []
     },
-    "wallSec": 0.11399999999999999,
+    "wallSec": 0.15599999999999997,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10515,7 +10611,7 @@
      "desc": 38,
      "physics": []
     },
-    "wallSec": 0.063,
+    "wallSec": 0.075,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数が動いた",
     "removable": false,
@@ -10589,7 +10685,7 @@
      "desc": 29,
      "physics": []
     },
-    "wallSec": 0.768,
+    "wallSec": 0.854,
     "cls": "B",
     "why": "粒子数(放出・融合)・事象の件数・8 量が動いた",
     "removable": false,
@@ -10655,7 +10751,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.10200000000000001
+    "wallSec": 0.13
    }
   ]
  },
@@ -10696,7 +10792,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.103
+    "wallSec": 0.14100000000000001
    },
    {
     "id": "earthMoonOnly3d",
@@ -10733,7 +10829,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.055999999999999994
+    "wallSec": 0.087
    },
    {
     "id": "plutoCharonInertialFit",
@@ -10770,7 +10866,7 @@
       "lSw": 0
      }
     },
-    "wallSec": 0.11
+    "wallSec": 0.219
    }
   ]
  },
@@ -10902,5 +10998,5 @@
   "rule": "A ∧ 在位 ∧ 較正の在位でない ∧ 主張・説明・本の宣言がコアを読まない ∧ 観測層(T_obs・Q・lSw)の差 0(QA・samplestatus の参照は器の外で文書に書く)"
  },
  "ok": true,
- "elapsedS": 4.525
+ "elapsedS": 4.375
 }

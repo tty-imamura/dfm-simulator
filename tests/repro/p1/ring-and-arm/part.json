@@ -7,7 +7,9 @@
   "入力の質量・距離・速さと観測の値は、文献の値・原典は未照合。",
   "python と C は、CI では走らせていない。",
   "1925 年の環の数(縞・割合・要る取り分)は、ここに置かない。記録 tests/out/ringhist-w373a.json(器 tests/exp-w373a-ringhist.mjs)を見る。",
-  "元の台本は、桁の多い計算と求積・求根に、外の道具を使っていた。ここの台本は、標準の道具だけに書き直した物(decmath.py ほか)。"
+  "元の台本は、桁の多い計算と求積・求根に、外の道具を使っていた。ここの台本は、標準の道具だけに書き直した物(decmath.py ほか)。",
+  "λ0(光が保持する波長)で割る列の、時計の因子に入れる速さは、2 つ在る: 場に対する全速さ(2026-12-25 からの、頁の既定)と、光が進む方向の成分(前の数え方)。違うのは、光が運動と斜めに成る所だけ(直交する腕・並進を重ねた環)。",
+  "前の数え方のままの列: ring_motion.json の lam0(comp) と lam0 local・surface.json の rel_lam0・rel_lam0_contr と MG_ の λ0 の列・second/polygon.json の A_ の λ0 の列・second/polygon2.json の once_ の行。全速さの列: ringphase_app.json・ring_motion.json の lam0(full speed)・surface.json の rel_lam0_full・second/polygon.json の F_ の行の 3 つめ。"
  ],
  "parts": [
   {
@@ -28,7 +30,8 @@
   {
    "file": "ringphase_app.mjs",
    "records": [
-    "ringphase_app.json"
+    "ringphase_app.json",
+    "ringphase_app_component.json"
    ],
    "run": "node tests/repro/p1/ring-and-arm/ringphase_app.mjs beta/index.html <出力の階>",
    "sec": 3.5,
@@ -36,9 +39,9 @@
    "paperTag": "論文 1(回る環と直交する腕の位相)",
    "prior": "もう見ていた数",
    "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
-   "conditions": "検証版の頁の関数 dfmRingPhase・dfmMMPhaseCount を、字のまま切り出して呼ぶ",
+   "conditions": "検証版の頁の関数 dfmRingPhase・dfmMMPhaseCount を、字のまま切り出して呼ぶ。ringphase_app.json は頁の既定(時計の因子は全速さ)・ringphase_app_component.json は前の数え方(台本の終わりに component と書く)",
    "check": "OK-R",
-   "rerun": "走らせ直した(2026-12-24・空の場所へ写して)。元の記録と全部の数が同じ"
+   "rerun": "走らせ直した(2026-12-25)。頁の既定が全速さに替わったので、λ0 で割る列の、直交する腕と、並進を重ねた環の行だけが動いた(直交する腕 17.888544 → 16.000000)。前の数え方で走らせた記録は、前の版の ringphase_app.json と同じ字。並進を重ねた環の 8 行は、頁を使わない ring_motion.json の lam0(full speed) の列と相対 3e-10 の内"
   },
   {
    "file": "ring_motion.py",
@@ -81,7 +84,7 @@
    "priorNote": "走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
    "conditions": "地表の四角い環は 612.6 m × 339.2 m(鏡 4 枚を時刻ごとに追う)。空間の動きは重み m/r^p",
    "check": "OK-R",
-   "rerun": "標準の道具だけに書き直して走らせた(2026-12-24)。202 個は同じ数・1 個は、数学では 0 の数(元 −2.7e-51 → 0)",
+   "rerun": "標準の道具だけに書き直して走らせた(2026-12-24)。202 個は同じ数・1 個は、数学では 0 の数(元 −2.7e-51 → 0)。2026-12-25 に rel_lam0_full の列を足して走らせた —— 前からの数は、全部同じ",
    "diff": "1925 年の環の 1 次の行(MG_first_order…)を除いた。鏡 4 枚を追う行(MG_q0・MG_q0.5)は、別の求め方として残した"
   },
   {
@@ -97,7 +100,7 @@
    "priorNote": "上の数を読んだ後の出し直し。一致は独立の裏付けではない。走らせる前の宣言は、残っていない。0 と比べる数に、走らせる前に宣言した幅は無い",
    "conditions": "光の道は直線か円・媒質なし・腕の長さは縮まない。割る波長の列は 2 つ(発光体の時計の周期の列と、場に対する速さで引き直した列)。環を N 枚の鏡の多角形で追い、円へは N^-2 の外挿。乱数の種は 1",
    "check": "OK-R",
-   "rerun": "標準の道具と numpy だけに書き直して走らせた(2026-12-24)。差は相対 1.2e-16 まで",
+   "rerun": "標準の道具と numpy だけに書き直して走らせた(2026-12-24)。差は相対 1.2e-16 まで。2026-12-25 に、腕の行(F_)へ、時計の因子が全速さの列を足して走らせた —— 前からの数は、全部同じ",
    "diff": "1925 年の行(B_MG・C_MG_with_q.25)を除いた"
   },
   {

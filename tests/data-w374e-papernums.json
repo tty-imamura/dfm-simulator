@@ -1,0 +1,816 @@
+{
+ "version": "w374e-papernums-1",
+ "note": [
+  "論文の表と本文に印字した数を、(1) 計算の核か頁の関数を走らせて出した値、(2) 公開の木に在る記録の欄、の 2 つと照らす為の一覧。",
+  "印字は、公開前の原稿の字。公開した版の論文(paper/)の字ではない。",
+  "幅は、印字の最後の桁の半分(丸め)。走らせる前に置いた。ただし、記録の数は、幅を置く前に見ていた。",
+  "core が空の行は、この試験では走らせ直さない。その訳は coreNote。",
+  "近点の比が 1 に成るのは、1PN の式を置いた作りの帰結で、確かめに数えない。歳差の背景の大きさは、置いた値。観測との一致の主張ではない。",
+  "歳差の向きの字(同じ・逆)と、金星の合成の向きは、この一覧に入れていない(金星の向きは、置いた大きさで替わる)。"
+ ],
+ "width": {
+  "rule": "印字の最後の桁の半分",
+  "recordRel": 1e-09,
+  "recordRelPrec": 1e-06,
+  "recordRelPrecNote": "歳差の記録は、別の書き方(python・刻み 20000)で平均した数なので、同じ走りの行より広い 1e-6 に置いた"
+ },
+ "mutants": [
+  "no-sin",
+  "coef4",
+  "clock-component"
+ ],
+ "rows": [
+  {
+   "id": "prec.水星.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "水星・太陽由来の分",
+   "printed": "6.87",
+   "topic": "prec",
+   "core": [
+    "prec24.水星.avgLoc",
+    "precForm.水星.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "水星",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "水星",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.水星.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "水星・合成の大きさ",
+   "printed": "5.88",
+   "topic": "prec",
+   "core": [
+    "prec24.水星.avgComp",
+    "precForm.水星.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "水星",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "水星",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.金星.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "金星・太陽由来の分",
+   "printed": "0.987",
+   "topic": "prec",
+   "core": [
+    "prec24.金星.avgLoc",
+    "precForm.金星.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "金星",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "金星",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.金星.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "金星・合成の大きさ",
+   "printed": "0.040",
+   "topic": "prec",
+   "core": [
+    "prec24.金星.avgComp",
+    "precForm.金星.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "金星",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "金星",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.地球.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "地球・太陽由来の分",
+   "printed": "0.370",
+   "topic": "prec",
+   "core": [
+    "prec24.地球.avgLoc",
+    "precForm.地球.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "地球",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "地球",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.地球.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "地球・合成の大きさ",
+   "printed": "0.630",
+   "topic": "prec",
+   "core": [
+    "prec24.地球.avgComp",
+    "precForm.地球.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "地球",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "地球",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.火星.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "火星・太陽由来の分",
+   "printed": "0.107",
+   "topic": "prec",
+   "core": [
+    "prec24.火星.avgLoc",
+    "precForm.火星.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "火星",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "火星",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.火星.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "火星・合成の大きさ",
+   "printed": "0.894",
+   "topic": "prec",
+   "core": [
+    "prec24.火星.avgComp",
+    "precForm.火星.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "火星",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "火星",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.木星.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "木星・太陽由来の分",
+   "printed": "0.0026",
+   "topic": "prec",
+   "core": [
+    "prec24.木星.avgLoc",
+    "precForm.木星.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "木星",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "木星",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.木星.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "木星・合成の大きさ",
+   "printed": "0.997",
+   "topic": "prec",
+   "core": [
+    "prec24.木星.avgComp",
+    "precForm.木星.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "木星",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "木星",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.土星.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "土星・太陽由来の分",
+   "printed": "0.0004",
+   "topic": "prec",
+   "core": [
+    "prec24.土星.avgLoc",
+    "precForm.土星.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "土星",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "土星",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.土星.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "土星・合成の大きさ",
+   "printed": "1.000",
+   "topic": "prec",
+   "core": [
+    "prec24.土星.avgComp",
+    "precForm.土星.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "土星",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "土星",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.天王星.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "天王星・太陽由来の分",
+   "printed": "5e-5",
+   "topic": "prec",
+   "core": [
+    "prec24.天王星.avgLoc",
+    "precForm.天王星.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "天王星",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "天王星",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.天王星.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "天王星・合成の大きさ",
+   "printed": "1.000",
+   "topic": "prec",
+   "core": [
+    "prec24.天王星.avgComp",
+    "precForm.天王星.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "天王星",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "天王星",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.海王星.avgLoc",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "海王星・太陽由来の分",
+   "printed": "1e-5",
+   "topic": "prec",
+   "core": [
+    "prec24.海王星.avgLoc",
+    "precForm.海王星.avgLoc"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "海王星",
+      "core24",
+      "avgLoc"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "海王星",
+      "avgLoc"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "prec.海王星.avgComp",
+   "paper": 3,
+   "table": "軸引きずりによる歳差の向き",
+   "item": "海王星・合成の大きさ",
+   "printed": "1.000",
+   "topic": "prec",
+   "core": [
+    "prec24.海王星.avgComp",
+    "precForm.海王星.avgComp"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "海王星",
+      "core24",
+      "avgComp"
+     ]
+    ],
+    [
+     "tests/repro/p3/precession/avg_sin.json",
+     [
+      "海王星",
+      "avgComp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "peri.mainEqual1pn3d",
+   "paper": 3,
+   "table": "局所の因子の 2 つの置き方と、質量比(主の計算の近点の列)",
+   "item": "質量比 1・近点 ÷ 1PN の式",
+   "printed": "1.0000",
+   "topic": "peri",
+   "core": [
+    "peri.mainEqual1pn3d"
+   ],
+   "records": [
+    [
+     "tests/out/main1pn-w374a.json",
+     [
+      "books",
+      0,
+      "rows",
+      {
+       "div": 1,
+       "soft": 0.01
+      },
+      "termRatio"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "peri.mainPulsarShape1pn3d",
+   "paper": 3,
+   "table": "局所の因子の 2 つの置き方と、質量比(主の計算の近点の列)",
+   "item": "近点の列(どの質量比でも同じ数 —— 本の質量比 0.4827 : 0.5173 の行は、表に無い)",
+   "printed": "1.0000",
+   "topic": "peri",
+   "core": [
+    "peri.mainPulsarShape1pn3d"
+   ],
+   "records": [
+    [
+     "tests/out/main1pn-w374a.json",
+     [
+      "books",
+      1,
+      "rows",
+      {
+       "div": 1,
+       "soft": 0.01
+      },
+      "termRatio"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "peri.mercury2",
+   "paper": 3,
+   "table": "局所の因子の 2 つの置き方と、質量比(主の計算の近点の列)",
+   "item": "試験粒子・近点 ÷ 1PN の式(水星の 2 体・刻み 1/16)",
+   "printed": "1.0000",
+   "topic": "peri",
+   "core": [
+    "peri.mercury2"
+   ],
+   "records": [
+    [
+     "tests/repro/p3/main-set/main_set_mercury_h16.json",
+     [
+      "rows",
+      0,
+      "diffOverFormula"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "peri.mercuryArcsec",
+   "paper": 3,
+   "table": "水星の近点(二体の 1PN の式・秒角/世紀)",
+   "item": "入れた時 − 切った時の進みを、秒角/世紀に換算した値",
+   "printed": "42.98",
+   "topic": "peri",
+   "core": [
+    "peri.mercuryArcsec"
+   ],
+   "records": []
+  },
+  {
+   "id": "peri.solar16",
+   "paper": 3,
+   "table": "局所の因子の 2 つの置き方と、質量比(主の計算の近点の列)",
+   "item": "試験粒子・近点 ÷ 1PN の式(太陽系 16 体の水星・刻み 1/16)",
+   "printed": "1.0000",
+   "topic": "peri",
+   "core": [],
+   "records": [
+    [
+     "tests/repro/p3/main-set/main_set_solar16_h16.json",
+     [
+      "rows",
+      0,
+      "diffOverFormula"
+     ]
+    ]
+   ],
+   "coreNote": "この試験では走らせ直さない(1 回 9 分ほど)。印字と記録だけを照らす"
+  },
+  {
+   "id": "light.armParA",
+   "paper": 1,
+   "table": "2 本の腕の干渉計(半分の光速で動く装置)",
+   "item": "数え方 (a)・平行な腕",
+   "printed": "16",
+   "topic": "light",
+   "core": [
+    "light.armParA"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/ring-and-arm/ringphase_app.json",
+     [
+      "mm",
+      0
+     ]
+    ],
+    [
+     "tests/repro/p1/arm-ring-counts/counts.json",
+     [
+      "arms",
+      "0.5|0",
+      "arm1",
+      "a"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.armPerpA",
+   "paper": 1,
+   "table": "2 本の腕の干渉計(半分の光速で動く装置)",
+   "item": "数え方 (a)・直交する腕",
+   "printed": "13.856406",
+   "topic": "light",
+   "core": [
+    "light.armPerpA"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/ring-and-arm/ringphase_app.json",
+     [
+      "mm",
+      1
+     ]
+    ],
+    [
+     "tests/repro/p1/arm-ring-counts/counts.json",
+     [
+      "arms",
+      "0.5|0",
+      "arm2",
+      "a"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.armDiffA",
+   "paper": 1,
+   "table": "2 本の腕の干渉計(半分の光速で動く装置)",
+   "item": "数え方 (a)・差",
+   "printed": "2.143594",
+   "topic": "light",
+   "core": [
+    "light.armDiffA"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/arm-ring-counts/counts.json",
+     [
+      "arms",
+      "0.5|0",
+      "diff",
+      "a"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.armDiffClock",
+   "paper": 1,
+   "table": "2 本の腕の干渉計(半分の光速で動く装置)",
+   "item": "差に、時計の遅れの因子を掛けた数",
+   "printed": "1.856406",
+   "topic": "light",
+   "core": [
+    "light.armDiffClock"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/arm-ring-counts/counts.json",
+     [
+      "arms",
+      "0.5|0",
+      "diff",
+      "emit"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.armParB",
+   "paper": 1,
+   "table": "2 本の腕の干渉計(半分の光速で動く装置)",
+   "item": "数え方 (b)・平行な腕",
+   "printed": "23.094011",
+   "topic": "light",
+   "core": [
+    "light.armParB"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/ring-and-arm/ringphase_app.json",
+     [
+      "mm",
+      2
+     ]
+    ],
+    [
+     "tests/repro/p1/arm-ring-counts/counts.json",
+     [
+      "arms",
+      "0.5|0",
+      "arm1",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.armPerpB",
+   "paper": 1,
+   "table": "2 本の腕の干渉計(半分の光速で動く装置)",
+   "item": "数え方 (b)・直交する腕",
+   "printed": "16",
+   "topic": "light",
+   "core": [
+    "light.armPerpB"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/ring-and-arm/ringphase_app.json",
+     [
+      "mm",
+      3
+     ]
+    ],
+    [
+     "tests/repro/p1/arm-ring-counts/counts.json",
+     [
+      "arms",
+      "0.5|0",
+      "arm2",
+      "b"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.ringA",
+   "paper": 1,
+   "table": "環の数え方(R = 1・c = 1・f₁ = 20・β = 0.1)",
+   "item": "数え方 (a)",
+   "printed": "25.386607",
+   "topic": "light",
+   "core": [
+    "light.ringA"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/ring-and-arm/ringphase_app.json",
+     [
+      "ring",
+      8,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.ringB",
+   "paper": 1,
+   "table": "環の数え方(R = 1・c = 1・f₁ = 20・β = 0.1)",
+   "item": "数え方 (b)",
+   "printed": "51.029001",
+   "topic": "light",
+   "core": [
+    "light.ringB"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/ring-and-arm/ringphase_app.json",
+     [
+      "ring",
+      8,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "light.ringClock",
+   "paper": 1,
+   "table": "環の数え方(R = 1・c = 1・f₁ = 20・β = 0.1)",
+   "item": "2 つの着く時刻の差を、環の上の時計で読んだ数",
+   "printed": "25.259355",
+   "topic": "light",
+   "core": [
+    "light.ringClock"
+   ],
+   "records": [
+    [
+     "tests/repro/p1/ring-and-arm/ringphase_app.json",
+     [
+      "ring",
+      8,
+      4
+     ]
+    ]
+   ]
+  }
+ ]
+}

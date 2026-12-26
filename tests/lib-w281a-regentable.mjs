@@ -3939,7 +3939,7 @@ export const REGEN_STEPS = [
     after: [],
     quickVerify: false, quickVerifyWhy: '純関数の 2 方向の積分(1 周 40000 歩)を 20 行ほど数えて 20 s の桁で、簡易一致の窓を持たない',
     volatilePaths: { 'tests/out/ring-w372b.json': META_RUN.concat(['/elapsedS']) },
-    note: '第372便b(版 2): 門 15(受けない入力・主の割る波長と kR 0・静止 0・移動 0・台に固定・台の回転 25.386607・回転だけ 1.269330/25.386607・積分と閉じた式 1e-12・符号・巻き数・正対照 0.2・比べる列 割合 1 で 0・0.5 で 12.597865・決定性・本の形・走り直し)' }),
+    note: '第372便b(版 3 —— 第374便b で時計の因子を全速さに): 門 17(受けない入力・主の割る波長と kR 0・静止 0・移動 0・台に固定・台の回転 25.386607・回転だけ 1.269330/25.386607・積分と閉じた式 1e-12・符号・巻き数・正対照 0.2・比べる列 割合 1 で 0・0.5 で 12.597865・決定性・本の形・並進の無い行は時計の 2 つの数え方でビット同一・並進の在る行と前の数え方の行の記録 1e-5・走り直し)' }),
   // ==== 第372便b の塊(ここまで)====
   // ==== 第370便a の塊(ここから)====
   // ---- 第370便a: **論文 2 の 2 つの検査の器**(段 carryforms-370a —— 正本 tests/out/carryforms-w370a.json)。自己を運ぶ式の 2 つの書き方(分子に自分を入れた平均と v を分けた形)の差 6 群 × 2000 組/
@@ -4036,6 +4036,14 @@ export const REGEN_STEPS = [
     volatilePaths: { 'tests/out/psrshape-w373d.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
     note: '第373便d: 二重パルサーの質量比と離心率だけを借りた 2 体 ♎ の、近点の移動の比(h・h/2・h/4)と、変異の写し 3 つ(Node だけ・html を読む・計算の核は変えない)' }),
   // ==== 第373便d の塊(ここまで)====
+  // ==== 第374便a の塊(ここから)====
+  // ---- 第374便a(検証項目 R598): 主の式の本 2 冊(三次元の 2 体に 1PN の式を置いた本)の器
+  S('main1pn-374a', 'node tests/exp-w374a-main1pn.mjs', ['tests/out/main1pn-w374a.json'], 4, { secSource: 'w374a-branch', node: true,
+    after: ['obscompare', 'samplestatus'],
+    quickVerify: false, quickVerifyWhy: '1 プロセスで全部走らせても数十秒までで、簡易一致の窓を持たない',
+    volatilePaths: { 'tests/out/main1pn-w374a.json': META_RUN.concat(['/elapsedS', '/timing/wallSec']) },
+    note: '第374便a: 主の式の本 2 冊の、1PN の項を入れた時と切った時の近点の進みと、1PN の式(軟化 3 つ・刻み h と h/2。Node だけ・html を読む・計算の核は変えない)' }),
+  // ==== 第374便a の塊(ここまで)====
   // ---- 第305便e(決断事項 AN318・AN333・統括の検証項目 R203): **🟪 plutoCharonInertialFit の基線の監査**(引きずり OFF の +7.221 s の内訳 —— 段 closed〔閉じた式と
   //   PLU060 の平均の要素の定義・解の違い・GM の不確かさ〕・soft〔軟化 ε の外挿〕・window〔M1/第 2 周/M4・8/16 公転〕・band〔h/h2/h4〕・mass〔G と GM〕・tide〔三次元の写しと
   //   太陽の潮汐の等価の質点の桁〕・clock〔観察者の時計への換算 —— 記録だけ〕・fix〔宣言を直す案の確かめ〕)。**本の宣言は変えない**。html と paper/data/solar-observations.csv
